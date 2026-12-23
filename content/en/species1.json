@@ -1,0 +1,65 @@
+{
+  "quality": { "P": "perfect", "M": "major", "m": "minor", "A": "augmented", "d": "diminished" },
+  "number": ["", "unison", "second", "third", "fourth", "fifth", "sixth", "seventh", "octave", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth"],
+  "kind": {
+    "perfect": "a perfect consonance: pure, but a little empty",
+    "imperfect": "an imperfect consonance: warm and full",
+    "dissonant": "a dissonance"
+  },
+  "motion": {
+    "contrary": { "name": "Contrary motion", "text": "The voices move in opposite directions. This is the safest motion and keeps them most independent." },
+    "oblique": { "name": "Oblique motion", "text": "One voice stays while the other moves. Always allowed." },
+    "similar": { "name": "Similar motion", "text": "Both voices move the same way, by different distances. Fine into a third or sixth." },
+    "parallel": { "name": "Parallel motion", "text": "Both voices move the same way and keep the same interval. Fine for thirds and sixths, a few at a time." },
+    "none": { "name": "No motion", "text": "Both voices repeat their note." }
+  },
+  "line": {
+    "same": "Your line stays on the same note.",
+    "step": "Your line moves by step, which is what a singer does most easily.",
+    "smallLeap": "Your line leaps {aLeap}. Small leaps give a line life.",
+    "bigLeap": "Your line leaps {aLeap}. After a big leap, try to turn back by step."
+  },
+  "place": {
+    "first": "The first bar must sound settled, so it opens on a perfect consonance.",
+    "beforeLast": "This is the close: a major sixth that opens out to the octave. The raised note pulls up to the home note.",
+    "last": "Both voices arrive on the home note. The exercise is complete.",
+    "imperfectInside": "Thirds and sixths are the best choice in the middle of an exercise.",
+    "perfectInside": "Fifths and octaves are allowed in the middle when you reach them by contrary or oblique motion."
+  },
+  "marks": {
+    "dissonance": { "title": "Dissonance", "why": "This makes {anInterval} with the cantus. In first species every bar must be a consonance: a unison, third, fifth, sixth, octave or tenth." },
+    "fourth": { "title": "A fourth", "why": "This makes {anInterval} with the cantus. With only two voices the fourth sounds unsupported, so Fux treats it as a dissonance." },
+    "startAbove": { "title": "Opening", "why": "This opens with {anInterval}. A line above the cantus begins with a unison, fifth or octave." },
+    "startBelow": { "title": "Opening", "why": "This opens with {anInterval}. A line below the cantus begins with a unison or octave, so that the home note is the lowest." },
+    "ending": { "title": "Ending", "why": "This ends with {anInterval}. The last bar must be a unison or octave, so that both voices rest on the home note." },
+    "unisonInside": { "title": "Unison in the middle", "why": "Both voices sing the same note, so for a moment one of them disappears. A unison belongs only in the first or last bar." },
+    "closeAbove": { "title": "The close", "why": "This makes {anInterval}. In the bar before the last, the upper voice needs a major sixth above the cantus, which then opens out to the octave. Here that means raising the note with a sharp." },
+    "closeBelow": { "title": "The close", "why": "This makes {anInterval}. In the bar before the last, the lower voice needs a minor third (or tenth) below the cantus, which then closes in to the unison or octave." },
+    "parallelPerfect": { "title": "Parallel perfect intervals", "why": "Both voices move the same way from one {interval} into another. They melt into one sound and stop being two voices." },
+    "hiddenPerfect": { "title": "Hidden perfect interval", "why": "Both voices move in the same direction into {anInterval}. Fux allows a fifth or octave only by contrary or oblique motion." },
+    "tritoneLeap": { "title": "Tritone in the line", "why": "Your line leaps {anInterval}, the tritone. It is hard to sing, and the old rule bans it." },
+    "chromaticStep": { "title": "Chromatic step", "why": "Your line moves between two versions of the same letter. This style only uses notes of the mode, so that step isn't available." },
+    "awkwardLeap": { "title": "Awkward leap", "why": "Your line moves by {anInterval}. Augmented and diminished steps and leaps are not sung in this style." },
+    "tooWideLeap": { "title": "Leap wider than an octave", "why": "Your line leaps {anInterval}. The octave is the widest leap allowed." },
+    "seventhLeap": { "title": "Leap of a seventh", "why": "Your line leaps {anInterval}. A seventh is a dissonance inside the line and hard to sing." },
+    "majorSixthLeap": { "title": "Leap of a major sixth", "why": "Your line leaps {anInterval}. Fux corrects this one in his pupil's work: only the minor sixth may be leapt, and only upwards." },
+    "sixthDown": { "title": "Minor sixth downwards", "why": "The leap of a minor sixth is allowed upwards, but not downwards." },
+    "leadingNoteUp": { "title": "Raised note must rise", "why": "A raised note pulls upwards. It has to go up by step to the home note." },
+    "foreignNote": { "title": "Note outside the mode", "why": "This sharp or flat does not belong here. The only raised note is the one just below the home note, and the only flat is B♭." },
+    "deadEnd": { "title": "No way to the end", "why": "The note itself breaks no rule, but from here every route to the ending would break one." },
+
+    "farApart": { "title": "Voices far apart", "why": "The voices are {anInterval} apart. Staying within a tenth keeps them sounding together." },
+    "crossing": { "title": "Voices cross", "why": "Your line passes to the other side of the cantus here. Fux does this now and then, but it makes the lines harder to follow." },
+    "earlyLeadingNote": { "title": "Early raised note", "why": "The raised note usually waits for the close. Used earlier, it can sound like an ending." },
+    "perfectTwice": { "title": "Same perfect interval twice", "why": "Two {interval}s in a row by contrary motion. Not forbidden here, but the sound stays bare." },
+    "octaveDown": { "title": "Octave downwards", "why": "An octave leap is more natural upwards than downwards." },
+    "flatDown": { "title": "Flat not falling", "why": "B♭ softens the line on its way down, so it is usually followed by a lower note." },
+    "sameNote": { "title": "Same note three times", "why": "The line stands still. Try to keep it moving." },
+    "twoLeaps": { "title": "Two leaps in one direction", "why": "Together these two leaps cover {anInterval}, which is awkward to sing. A step or a turn in between helps." },
+    "leapNotTurned": { "title": "Big leap not balanced", "why": "After a leap of a fifth or more, a line sounds best when it turns back." },
+    "sameInterval": { "title": "Many {interval}s in a row", "why": "Four or more of the same interval in a row makes one voice follow the other. Three is a good limit." },
+    "twoPeaks": { "title": "Highest note used twice", "why": "A line has more shape with one clear high point." },
+    "tritoneOutline": { "title": "Tritone between turning points", "why": "This stretch of the line runs from one end of a tritone to the other, and the ear notices." },
+    "manyLeaps": { "title": "Many leaps", "why": "More than half of the moves are leaps. More steps will make the line easier to sing." }
+  }
+}

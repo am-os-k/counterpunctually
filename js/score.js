@@ -1,0 +1,147 @@
+// Draws the two staves with VexFlow, and adds our own labels, arrows and coloured notes.
+
+import { fromStep } from './music.js';
+
+const SVG = 'http://www.w3.org/2000/svg';
+// All sizes are in VexFlow's units, where two staff lines are 10 apart.
+const TOP = { upper: 40, lower: 148 }; // height of each staff's top line
+const LABEL_Y = 116;
+const HEIGHT = 206;
+const CLEF_WIDTH = 46;
+const MIN_BAR = 58;
+const TOP_LINE_STEP = { treble: 38, bass: 26 }; // F5 and A3
+
+const make = (tag, attributes, text) => {
+  const el = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attributes)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+};
+
+const vexKey = (n) => `${n.name[0].toLowerCase()}${n.name.slice(1, -1)}/${n.name.slice(-1)}`;
+
+export class Score {
+  constructor(box) {
+    this.box = box;
+  }
+
+  // picture: { cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
+  draw(picture) {
+    const { Renderer, Stave, StaveNote, Accidental, TickContext } = window.VexFlow;
+    this.picture = picture;
+    const bars = picture.cantus.length;
+    this.scale = this.box.clientWidth < 700 ? 1.12 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
+    const room = this.box.clientWidth / this.scale;
+    this.bar = Math.max(MIN_BAR, (room - CLEF_WIDTH - 2) / bars);
+    const width = CLEF_WIDTH + this.bar * bars + 2;
+
+    const scroll = this.box.scrollLeft;
+    this.box.innerHTML = '<div></div>'; // VexFlow sets a fixed width on the element it gets
+    const renderer = new Renderer(this.box.firstChild, Renderer.Backends.SVG);
+    renderer.resize(width * this.scale, HEIGHT * this.scale);
+    const context = renderer.getContext();
+    context.scale(this.scale, this.scale);
+    const svg = this.svg = this.box.querySelector('svg');
+    const colours = getComputedStyle(document.documentElement);
+    const ink = colours.getPropertyValue('--ink').trim();
+    const lines = colours.getPropertyValue('--staff').trim();
+
+    const back = make('g', {});
+    svg.prepend(back);
+    if (picture.selected != null) {
+      back.append(make('rect', { x: this.left(picture.selected), y: 16, width: this.bar, height: HEIGHT - 22, rx: 5, class: 'selected-bar' }));
+    }
+    if (picture.playing != null) {
+      back.append(make('rect', { x: this.left(picture.playing), y: 16, width: this.bar, height: HEIGHT - 22, rx: 5, class: 'playing-bar' }));
+    }
+
+    const lineTop = picture.above ? TOP.upper : TOP.lower;
+    const cantusTop = picture.above ? TOP.lower : TOP.upper;
+    this.lineTop = lineTop;
+    for (const [top, notes, clef, own] of [[lineTop, picture.line, picture.clefs.line, true], [cantusTop, picture.cantus, picture.clefs.cantus, false]]) {
+      for (let i = 0; i < bars; i++) {
+        const x = i === 0 ? 1 : this.left(i);
+        const stave = new Stave(x, top - 40, i === 0 ? this.bar + CLEF_WIDTH - 1 : this.bar);
+        stave.setStyle({ strokeStyle: lines, fillStyle: ink });
+        if (i === 0) stave.addClef(clef);
+        if (i === bars - 1) stave.setEndBarType(3);
+        stave.setContext(context).draw();
+        const n = notes[i];
+        if (!n) continue;
+        const group = context.openGroup('note ' + ((own && picture.noteClass[i]) || ''));
+        const vexNote = new StaveNote({ keys: [vexKey(n)], duration: 'w', clef });
+        const own_colour = own && picture.noteClass[i] === 'wrong' ? colours.getPropertyValue('--bad').trim() : ink;
+        vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
+        vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
+        if (n.alter) vexNote.addModifier(new Accidental(n.alter === 1 ? '#' : 'b'), 0);
+        vexNote.setStave(stave);
+        const tick = new TickContext();
+        tick.addTickable(vexNote).preFormat();
+        tick.setX(0);
+        // Move the note so that it stands in the middle of the bar.
+        tick.setX(this.middle(i) - vexNote.getAbsoluteX() - 8.5);
+        vexNote.setContext(context).draw();
+        context.closeGroup();
+      }
+    }
+
+    const front = make('g', {});
+    svg.append(front);
+    this.front = front;
+    for (let i = 0; i < bars; i++) front.append(make('text', { x: this.middle(i), y: 11, class: 'label bar-number' }, i + 1));
+    (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, 'hint')));
+    picture.labels.forEach((label, i) => {
+      if (!label) return;
+      if (label.kind === 'perfect') front.append(make('circle', { cx: this.middle(i), cy: LABEL_Y - 4, r: 10.5, class: 'ring' }));
+      front.append(make('text', { x: this.middle(i), y: LABEL_Y, class: 'label interval ' + label.kind }, label.label));
+    });
+    picture.motions.forEach((m, i) => m && front.append(this.arrows(this.left(i), m)));
+    this.box.scrollLeft = scroll;
+  }
+
+  left(i) { return CLEF_WIDTH + i * this.bar; }
+  middle(i) { return this.left(i) + this.bar / 2; }
+  yOf(step) { return this.lineTop + (TOP_LINE_STEP[this.picture.clefs.line] - step) * 5; }
+
+  ghost(i, n, kind) {
+    const x = this.middle(i), y = this.yOf(n.step);
+    const parts = [make('ellipse', { cx: x, cy: y, rx: 7, ry: 4.4, class: 'ghost ' + kind })];
+    if (n.alter) parts.push(make('text', { x: x - 14, y: y + 4, class: 'label ghost-sign ' + kind }, n.alter === 1 ? '♯' : '♭'));
+    return parts;
+  }
+
+  // Shows the note under the mouse. Pass null to remove it.
+  hover(i, n, kind) {
+    this.front?.querySelectorAll('.hover').forEach((el) => el.remove());
+    if (n) this.front.append(...this.ghost(i, n, 'hover ' + kind));
+  }
+
+  // Two small arrows on the bar line: the upper voice above, the lower voice below.
+  arrows(x, { upper, lower, wrong }) {
+    const g = make('g', { class: 'motion' + (wrong ? ' wrong' : '') });
+    const arrow = (direction, y) => {
+      const d = direction * 4;
+      g.append(make('path', { d: `M${x - 5} ${y + d} L${x + 5} ${y - d} m${direction ? `-4.5 ${direction * -0.4} l4.5 ${direction * 0.4} l${-direction * direction * 1.2} ${direction * 4.4}` : '-3.5 -3 l3.5 3 l-3.5 3'}` }));
+    };
+    arrow(upper, LABEL_Y - 11);
+    arrow(lower, LABEL_Y + 4);
+    return g;
+  }
+
+  // Which bar and which height is under the mouse or finger?
+  locate(event) {
+    const box = this.svg.getBoundingClientRect();
+    const x = (event.clientX - box.left) / this.scale;
+    const y = (event.clientY - box.top) / this.scale;
+    const bar = Math.max(0, Math.min(this.picture.cantus.length - 1, Math.floor((x - CLEF_WIDTH) / this.bar)));
+    const step = Math.round(TOP_LINE_STEP[this.picture.clefs.line] - (y - this.lineTop) / 5);
+    const onOwnStaff = y > this.lineTop - 26 && y < this.lineTop + 62;
+    return { bar, note: step > 0 ? fromStep(step) : null, onOwnStaff };
+  }
+
+  // On a narrow screen, bring a bar to the middle.
+  center(i) {
+    const target = this.middle(i) * this.scale - this.box.clientWidth / 2;
+    this.box.scrollTo({ left: target, behavior: 'smooth' });
+  }
+}

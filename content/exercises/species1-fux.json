@@ -1,0 +1,12 @@
+[
+  {"id": "fux-d-above", "figure": 5, "page": 47, "final": "D", "position": "above", "cantus": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"], "answer": ["A4", "A4", "G4", "A4", "B4", "C5", "C5", "B4", "D5", "C#5", "D5"]},
+  {"id": "fux-d-below", "figure": 6, "page": 48, "final": "D", "position": "below", "cantus": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"], "answer": ["D3", "D3", "A3", "F3", "E3", "D3", "F3", "C4", "D4", "C#4", "D4"]},
+  {"id": "fux-e-above", "figure": 11, "page": 51, "final": "E", "position": "above", "cantus": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"], "answer": ["B4", "C5", "F4", "G4", "A4", "C5", "B4", "E5", "D5", "E5"]},
+  {"id": "fux-e-below", "figure": 12, "page": 51, "final": "E", "position": "below", "cantus": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"], "answer": ["E3", "A3", "D3", "E3", "F3", "F3", "C4", "C4", "D4", "E4"]},
+  {"id": "fux-f-above", "figure": 13, "page": 52, "final": "F", "position": "above", "cantus": ["F3", "G3", "A3", "F3", "D3", "E3", "F3", "C4", "A3", "F3", "G3", "F3"], "answer": ["F4", "E4", "C4", "F4", "F4", "G4", "A4", "G4", "C4", "F4", "E4", "F4"]},
+  {"id": "fux-f-below", "figure": 14, "page": 52, "final": "F", "position": "below", "cantus": ["F3", "G3", "A3", "F3", "D3", "E3", "F3", "C4", "A3", "F3", "G3", "F3"], "answer": ["F3", "E3", "F3", "A3", "Bb3", "G3", "A3", "E3", "F3", "D3", "E3", "F3"]},
+  {"id": "fux-g-above", "figure": 15, "page": 53, "final": "G", "position": "above", "cantus": ["G3", "C4", "B3", "G3", "C4", "E4", "D4", "G4", "E4", "C4", "D4", "B3", "A3", "G3"], "answer": ["G4", "E4", "D4", "G4", "G4", "G4", "A4", "B4", "G4", "C5", "A4", "G4", "F#4", "G4"]},
+  {"id": "fux-g-below", "figure": 21, "page": 54, "final": "G", "position": "below", "cantus": ["G3", "C4", "B3", "G3", "C4", "E4", "D4", "G4", "E4", "C4", "D4", "B3", "A3", "G3"], "answer": ["G3", "A3", "G3", "E3", "E3", "C3", "G3", "B3", "C4", "A3", "F#3", "G3", "F#3", "G3"]},
+  {"id": "fux-a-above", "figure": 22, "page": 55, "final": "A", "position": "above", "cantus": ["A3", "C4", "B3", "D4", "C4", "E4", "F4", "E4", "D4", "C4", "B3", "A3"], "answer": ["A4", "E4", "G4", "F4", "E4", "C5", "A4", "B4", "B4", "A4", "G#4", "A4"]},
+  {"id": "fux-a-below", "figure": 23, "page": 55, "final": "A", "position": "below", "cantus": ["A3", "C4", "B3", "D4", "C4", "E4", "F4", "E4", "D4", "C4", "B3", "A3"], "answer": ["A3", "A3", "G3", "F3", "E3", "E3", "D3", "C3", "G3", "A3", "G#3", "A3"]}
+]

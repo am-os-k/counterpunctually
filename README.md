@@ -1,0 +1,43 @@
+# Counterpoint curriculum
+
+A free, step-by-step course in counterpoint, based on Fux. Version 0.1 is one complete first-species exercise.
+
+## Start it
+
+Double-click `Start on Mac.command`. Your browser opens the page. Close the Terminal window to stop.
+
+Or paste this into Terminal, inside this folder:
+
+    python3 tools/serve.py
+
+To try it on a phone, double-click `Start for phone.command` and open the address it shows, on the same Wi-Fi. While that window is open, others on the same Wi-Fi can open the page too.
+
+MIDI keyboards work in Firefox and Brave, not in Safari.
+
+## Where things are
+
+| File | What it does |
+| --- | --- |
+| `js/species1.js` | the rules of first species |
+| `js/music.js` | notes and intervals |
+| `js/app.js` | the exercise page: input, modes, explanations |
+| `js/score.js` | draws the staves |
+| `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
+| `content/en/` | every text the page shows, ready to be translated |
+| `content/exercises/` | the melodies and Fux's answers |
+
+There is no build step: change a file and reload the page.
+
+## Tests
+
+    node --test
+
+They check that Fux's ten first-species answers contain no mistakes, that planted mistakes are found, and that guided mode never leads into a dead end.
+
+## Licence and credits
+
+GPL-3.0-or-later, see `LICENSE`.
+
+- Exercises: Johann Joseph Fux, *Gradus ad Parnassum* (1725), from the digital edition by Mark Gotham, github.com/MarkGotham/species (scores CC0).
+- Sounds: Versilian Community Sample Library, github.com/sgossner/VCSL (CC0), shortened and converted to MP3.
+- Notation: VexFlow 5.12.0 (MIT) with the fonts Bravura and Academico (SIL Open Font Licence). Licences in `vendor/vexflow/`.

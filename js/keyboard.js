@@ -1,0 +1,40 @@
+// The on-screen piano.
+
+import { fromStep, fromMidi, note, pretty } from './music.js';
+
+export function buildPiano(box, range, onKey) {
+  const [low, high] = range.map((name) => note(name).step);
+  box.innerHTML = '';
+  box.style.setProperty('--keys', high - low + 1);
+  for (let step = low; step <= high; step++) {
+    const white = fromStep(step);
+    box.append(makeKey(white, 'white', step - low, onKey));
+    const above = fromMidi(white.midi + 1);
+    if (above.alter && step < high) box.append(makeKey(above, 'black', step - low, onKey));
+  }
+}
+
+function makeKey(n, colour, position, onKey) {
+  const key = document.createElement('button');
+  key.className = 'key ' + colour;
+  key.dataset.midi = n.midi;
+  key.style.setProperty('--at', position);
+  key.setAttribute('aria-label', n.name);
+  key.tabIndex = -1; // the letter keys do the same job
+  key.innerHTML = `<span>${pretty(n)}</span>`;
+  key.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    onKey(n.midi);
+  });
+  return key;
+}
+
+// allowed: key numbers to light up. chosen and cantus: one key number or undefined.
+export function paintPiano(box, { allowed = [], chosen, cantus }) {
+  for (const key of box.children) {
+    const midi = Number(key.dataset.midi);
+    key.classList.toggle('allowed', allowed.includes(midi));
+    key.classList.toggle('chosen', midi === chosen);
+    key.classList.toggle('cantus', midi === cantus);
+  }
+}

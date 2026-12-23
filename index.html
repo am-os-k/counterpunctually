@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Counterpoint curriculum</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Set the theme before anything is drawn, so the page doesn't flash.
+    try { document.documentElement.dataset.theme = localStorage.getItem('cc.theme') || ''; } catch {}
+  </script>
+  <script src="vendor/vexflow/vexflow-bravura.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Words marked data-t come from content/en/ui.json -->
+  <header>
+    <strong data-t="appName"></strong>
+    <span class="spacer"></span>
+    <button id="help" class="quiet" data-t="help"></button>
+    <button id="version" class="quiet"></button>
+    <button id="theme" class="quiet" data-label="theme"></button>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1 data-t="exerciseTitle"></h1>
+        <p id="source" class="soft"></p>
+      </div>
+      <div class="segments" id="modes" role="group" data-label="modeLabel">
+        <button data-mode="guided" data-t="guided"></button>
+        <button data-mode="practice" data-t="practice"></button>
+        <button data-mode="test" data-t="test"></button>
+      </div>
+    </div>
+    <p id="mode-help" class="soft"></p>
+
+    <section class="card score-card">
+      <div class="segments" id="views" role="group" hidden>
+        <button data-view="mine" data-t="yourLine"></button>
+        <button data-view="fux" data-t="fuxLine"></button>
+      </div>
+      <div id="score" tabindex="0"></div>
+      <div id="tip" role="tooltip" hidden></div>
+    </section>
+
+    <div class="below">
+    <section class="card" id="panel" aria-live="polite"></section>
+
+    <section class="options">
+      <div class="segments" id="voices" role="group">
+        <button data-voice="both" data-t="both"></button>
+        <button data-voice="line" data-t="line"></button>
+        <button data-voice="cantus" data-t="cantus"></button>
+      </div>
+      <label><span data-t="speed"></span>
+        <select id="speed">
+          <option value="2.2" data-t="slow"></option>
+          <option value="1.4" data-t="normal"></option>
+          <option value="0.8" data-t="fast"></option>
+        </select></label>
+      <label><span data-t="sound"></span>
+        <select id="sound">
+          <option value="piano" data-t="piano"></option>
+          <option value="organ" data-t="organ"></option>
+          <option value="harpsichord" data-t="harpsichord"></option>
+          <option value="recorder" data-t="recorder"></option>
+        </select></label>
+      <label><input type="checkbox" id="loop"> <span data-t="loop"></span></label>
+      <label><input type="checkbox" id="from-here"> <span data-t="fromHere"></span></label>
+      <label id="hints-label"><input type="checkbox" id="hints"> <span data-t="showHints"></span></label>
+      <label><input type="checkbox" id="show-piano"> <span data-t="showPiano"></span></label>
+      <button id="midi-connect" data-t="midiConnect"></button>
+      <label id="midi-label" hidden><span data-t="midi"></span> <select id="midi"></select></label>
+      <button id="clear" data-t="clear"></button>
+    </section>
+    </div>
+  </main>
+
+  <footer class="input-bar">
+    <p id="notice" role="status"></p>
+    <div class="edit">
+      <button id="play"></button>
+      <button data-alter="-1" data-label="flat">♭</button>
+      <button data-alter="0" data-label="natural">♮</button>
+      <button data-alter="1" data-label="sharp">♯</button>
+      <button id="delete" data-label="delete">⌫</button>
+      <button id="undo" data-t="undo"></button>
+      <span class="spacer"></span>
+      <button id="check" data-t="check"></button>
+      <button id="next" class="main" data-t="next"></button>
+    </div>
+    <div id="piano"></div>
+  </footer>
+
+  <dialog id="dialog">
+    <div id="dialog-body"></div>
+    <form method="dialog"><button class="main" data-t="close"></button></form>
+  </dialog>
+</body>
+</html>
