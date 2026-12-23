@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (23 December 2026)
+
+- Fixed: a clash between the selected bar and the next one was explained as if it came from the bar before. The text now names both bars and the arrow between them turns red.
+- Play from the selected bar with the triangle above it, or Shift+Space.
+- Play button next to Both, Line and Cantus. Speed is a slider in BPM (two beats in a bar).
+- The keyboard folds away. Sound, MIDI, loop and allowed notes are under Options.
+- "Start over" is now "Clear".
+
 ## 0.1.0 (23 December 2026)
 
 - First complete exercise: Fux's Dorian cantus firmus, first species, line above (Fig. 5).

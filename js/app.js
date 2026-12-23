@@ -44,7 +44,7 @@ const store = {
   },
 };
 
-const settings = store.get('settings', { mode: 'guided', hints: true, piano: true, sound: 'piano', speed: '1.4', midi: false, midiName: '' });
+const settings = { mode: 'guided', hints: true, piano: true, sound: 'piano', bpm: 86, midi: false, midiName: '', ...store.get('settings', {}) };
 const saveSettings = () => store.set('settings', settings);
 
 const emptyLine = () => Array(BARS).fill(null);
@@ -103,11 +103,12 @@ function lineFor(bar) {
   return line().map((n, i) => (drop && i === state.selected ? null : n));
 }
 
-function select(bar, { center = true } = {}) {
+function select(bar) {
   if (bar !== state.selected) dropBlocked();
   state.selected = state.explain = Math.max(0, Math.min(BARS - 1, bar));
   draw();
-  if (center) score.center(state.selected);
+  score.center(state.selected);
+  $('.score-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // on a phone it may have scrolled away
 }
 
 function write(n, { bar = state.selected } = {}) {
@@ -247,10 +248,14 @@ function sound(bars, voice = 'both', length = 1.3) {
 
 let playVoice = 'both';
 
-async function startPlaying() {
+// One bar is a whole note, counted as two beats.
+const barLength = () => 120 / settings.bpm;
+
+// from: the bar to begin with. loopFrom: where a loop goes back to.
+async function startPlaying(from = 0, loopFrom = from) {
   stopPlaying();
-  const length = Number(settings.speed);
-  const first = $('#from-here').checked ? state.selected : 0;
+  const length = barLength();
+  const first = from;
   const bars = Array.from({ length: BARS - first }, (_, k) => first + k);
   state.playing = first;
   drawPlay();
@@ -265,7 +270,8 @@ async function startPlaying() {
     drawScore();
     score.center(bar);
   }, k * length * 1000)));
-  timers.push(setTimeout(() => ($('#loop').checked ? startPlaying() : stopPlaying()), bars.length * length * 1000));
+  state.loopFrom = loopFrom;
+  timers.push(setTimeout(() => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()), bars.length * length * 1000));
 }
 
 function stopPlaying() {
@@ -278,6 +284,9 @@ function stopPlaying() {
   drawScore();
   drawPlay();
 }
+
+// After a change of sound, speed or voice: carry on from the bar that is playing.
+const replay = () => state.playing !== null && startPlaying(state.playing, state.loopFrom);
 
 const togglePlaying = () => (state.playing === null ? startPlaying() : stopPlaying());
 
@@ -295,6 +304,8 @@ function drawScore() {
   const l = shownLine();
   const bad = state.view === 'mine' ? blocked() : null;
   const hidden = openTest();
+  // A blocked note can clash on its way into the next bar. Then that arrow turns red.
+  const badMoves = new Set((bad ?? []).filter((m) => m.from !== undefined).map((m) => m.bar));
   const wrongBars = new Set(state.result && state.view === 'mine' ? state.result.mistakes.map((m) => m.bar) : []);
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && (!l[state.selected] || bad);
@@ -309,12 +320,13 @@ function drawScore() {
     playing: state.playing,
     noteClass: l.map((_, i) => (wrongBars.has(i) || (bad && i === state.selected) ? 'wrong' : '')),
     hints,
+    playLabel: t('playHere', { bar: state.selected + 1 }),
     labels: l.map((n, i) => (n && !hidden ? interval(ex.cantus[i], n) : null)),
     motions: l.map((n, i) => {
       if (hidden || !n || !l[i - 1]) return null;
       const mine = Math.sign(n.midi - l[i - 1].midi);
       const cantus = Math.sign(ex.cantus[i].midi - ex.cantus[i - 1].midi);
-      const wrong = wrongBars.has(i) && state.result.mistakes.some((m) => m.bar === i && /Perfect$/.test(m.id));
+      const wrong = badMoves.has(i) || wrongBars.has(i) && state.result.mistakes.some((m) => m.bar === i && /Perfect$/.test(m.id));
       return { upper: ex.above ? mine : cantus, lower: ex.above ? cantus : mine, wrong };
     }),
   });
@@ -351,7 +363,8 @@ function el(tag, className, ...children) {
 
 function markBox(m, level) {
   const { title, why } = markText(m);
-  return el('div', 'mark ' + level, el('strong', '', title), el('p', '', why));
+  const where = m.from === undefined ? '' : t('moveInto', { from: m.from + 1, to: m.bar + 1 });
+  return el('div', 'mark ' + level, el('strong', '', where + title), el('p', '', why));
 }
 
 function drawPanel() {
@@ -377,11 +390,12 @@ function barParts(i) {
   const from = l[i - 1];
   const how = from ? words.motion[motion(ex.cantus[i - 1], ex.cantus[i], from, n)] : null;
   const parts = [];
-  parts.push(el('div', 'chips', heading(pair), el('span', iv.kind, intervalName(iv)), how && el('span', '', how.name.toLowerCase())));
+  parts.push(el('div', 'chips', heading(pair), el('span', iv.kind, intervalName(iv)), how && el('span', '', t('motionFrom', { motion: how.name.toLowerCase(), from: i }))));
 
   const why = state.view === 'mine' && i === state.selected ? blocked() : null;
   if (why) {
-    parts.push(el('p', 'bad', t('blocked')), ...why.map((m) => markBox(m, 'mistake')));
+    const onlyNext = why.every((m) => m.bar === i + 1);
+    parts.push(el('p', 'bad', onlyNext ? t('clashNext', { next: i + 2 }) : t('blocked')), ...why.map((m) => markBox(m, 'mistake')));
     return parts;
   }
 
@@ -466,6 +480,9 @@ function drawControls() {
   $('#undo').disabled = fux || !state.undo.some((u) => u.mode === settings.mode);
   $('#clear').disabled = fux || !line().some(Boolean);
   $('#piano').hidden = !settings.piano;
+  $('#fold').textContent = settings.piano ? '▾' : t('keyboard') + ' ▴';
+  $('#fold').setAttribute('aria-label', t(settings.piano ? 'foldKeyboard' : 'keyboard'));
+  $('#fold').setAttribute('aria-expanded', settings.piano);
 }
 
 function drawPlay() {
@@ -493,7 +510,7 @@ function showTip(event, where) {
   score.hover(where.bar, n, verdict.allowed ? 'good' : 'bad');
   tip.textContent = verdict.allowed
     ? `${pretty(n)}: ${intervalName(interval(ex.cantus[where.bar], n))}`
-    : `${pretty(n)}: ${markText(verdict.reasons[0]).title}`;
+    : `${pretty(n)}: ${markText(verdict.reasons[0]).title}${verdict.reasons[0].bar > where.bar ? ` (${t('bar', { bar: where.bar + 2 }).toLowerCase()})` : ''}`;
   tip.className = verdict.allowed ? '' : 'bad';
   tip.hidden = false;
   const card = box.parentElement.getBoundingClientRect();
@@ -548,6 +565,7 @@ box.addEventListener('pointercancel', () => {
 
 box.addEventListener('click', (event) => {
   if (justDragged) return;
+  if (event.target.closest('.play-here')) return startPlaying(state.selected);
   const { bar, note: n, onOwnStaff } = score.locate(event);
   state.showResult = false;
   const place = event.pointerType !== 'touch' && state.view === 'mine' && onOwnStaff && n
@@ -584,7 +602,7 @@ $$('#views button').forEach((b) => (b.onclick = () => {
 $$('#voices button').forEach((b) => (b.onclick = () => {
   playVoice = b.dataset.voice;
   drawControls();
-  if (state.playing !== null) startPlaying();
+  replay();
 }));
 $$('[data-alter]').forEach((b) => (b.onclick = () => alter(Number(b.dataset.alter))));
 $('#delete').onclick = erase;
@@ -594,14 +612,17 @@ $('#next').onclick = next;
 $('#check').onclick = runCheck;
 $('#play').onclick = togglePlaying;
 
-$('#speed').value = settings.speed;
-$('#speed').onchange = (e) => { settings.speed = e.target.value; saveSettings(); if (state.playing !== null) startPlaying(); };
+const showBpm = () => ($('#bpm-text').textContent = t('bpm', { bpm: settings.bpm }));
+$('#bpm').value = settings.bpm;
+$('#bpm').oninput = (e) => { settings.bpm = Number(e.target.value); showBpm(); };
+$('#bpm').onchange = () => { saveSettings(); replay(); };
+$('#bpm').setAttribute('aria-label', t('tempo'));
+showBpm();
 $('#sound').value = settings.sound;
-$('#sound').onchange = (e) => { settings.sound = e.target.value; saveSettings(); if (state.playing !== null) startPlaying(); else sound([state.explain]); };
+$('#sound').onchange = (e) => { settings.sound = e.target.value; saveSettings(); if (state.playing !== null) replay(); else sound([state.explain]); };
 $('#hints').checked = settings.hints;
 $('#hints').onchange = (e) => { settings.hints = e.target.checked; saveSettings(); draw(); };
-$('#show-piano').checked = settings.piano;
-$('#show-piano').onchange = (e) => { settings.piano = e.target.checked; saveSettings(); drawControls(); };
+$('#fold').onclick = () => { settings.piano = !settings.piano; saveSettings(); drawControls(); };
 
 $('#theme').onclick = () => {
   const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
@@ -615,7 +636,9 @@ document.addEventListener('keydown', (e) => {
   if ($('#dialog').open || e.target.matches('select, input[type=text]')) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const onButton = e.target.matches('button, input');
+  const onSlider = e.target.matches('input[type=range]');
+  const onButton = e.target.matches('button, summary, input[type=checkbox]');
+  if (onSlider && e.key.startsWith('Arrow')) return; // the arrow keys move the slider
   const actions = {
     ArrowUp: () => shift(e.shiftKey ? 7 : 1),
     ArrowDown: () => shift(e.shiftKey ? -7 : -1),
@@ -626,7 +649,7 @@ document.addEventListener('keydown', (e) => {
     '-': () => alter(-1, true),
   };
   if (!onButton) {
-    actions[' '] = togglePlaying;
+    actions[' '] = () => (e.shiftKey && state.playing === null ? startPlaying(state.selected) : togglePlaying());
     actions.Enter = () => (guided() ? !$('#next').disabled && next() : runCheck());
   }
   const action = actions[e.key] ?? (/^[a-g]$/i.test(e.key) ? () => writeLetter(e.key.toUpperCase()) : null);
@@ -636,8 +659,12 @@ document.addEventListener('keydown', (e) => {
 });
 // After a mouse click on a button, Enter and Space belong to the exercise again.
 document.addEventListener('click', (e) => {
-  if (e.detail > 0 && e.target.closest('button, input[type=checkbox], label')) document.activeElement?.blur();
+  if (e.detail > 0 && e.target.closest('button, input, summary, label')) document.activeElement?.blur();
 });
+
+// The options menu closes with Escape or a click anywhere else.
+document.addEventListener('click', (e) => { if (!e.target.closest('#options')) $('#options').open = false; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#options').open = false; });
 
 // ------------------------------------------------------------------- MIDI
 
@@ -664,7 +691,7 @@ async function startMidi() {
   settings.midi = true;
   saveSettings();
   $('#midi-connect').hidden = true;
-  $('#midi-label').hidden = false;
+  $('#midi').hidden = false;
   fillMidiList();
 }
 $('#midi-connect').onclick = startMidi;
@@ -698,7 +725,7 @@ $$('[data-label]').forEach((node) => {
   node.setAttribute('aria-label', t(node.dataset.label));
   if (node.tagName === 'BUTTON') node.title = t(node.dataset.label);
 });
-$('#source').textContent = t('task') + ' ' + t('exerciseSource', { figure: ex.figure });
+$('#source').textContent = t('exerciseSource', { figure: ex.figure });
 $('#version').textContent = t('version', { version: version.trim() });
 buildPiano($('#piano'), ex.range, (midi) => writeMidi(midi, false));
 drawPlay();

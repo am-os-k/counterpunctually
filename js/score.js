@@ -89,6 +89,7 @@ export class Score {
     svg.append(front);
     this.front = front;
     for (let i = 0; i < bars; i++) front.append(make('text', { x: this.middle(i), y: 11, class: 'label bar-number' }, i + 1));
+    if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
     (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, 'hint')));
     picture.labels.forEach((label, i) => {
       if (!label) return;
@@ -114,6 +115,16 @@ export class Score {
   hover(i, n, kind) {
     this.front?.querySelectorAll('.hover').forEach((el) => el.remove());
     if (n) this.front.append(...this.ghost(i, n, 'hover ' + kind));
+  }
+
+  // The small triangle above the selected bar. The whole strip above the bar can be clicked.
+  playHere(i, label) {
+    const x = this.middle(i) + 12;
+    const g = make('g', { class: 'play-here', role: 'button', 'aria-label': label });
+    g.append(make('title', {}, label));
+    g.append(make('rect', { x: this.left(i), y: -4, width: this.bar, height: 20 }));
+    g.append(make('path', { d: `M${x} 3 L${x + 8} 7.8 L${x} 12.6 Z` }));
+    return g;
   }
 
   // Two small arrows on the bar line: the upper voice above, the lower voice below.
