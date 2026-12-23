@@ -21,11 +21,14 @@
   },
   "place": {
     "first": "The first bar must sound settled, so it opens on a perfect consonance.",
-    "beforeLast": "This is the close: a major sixth that opens out to the octave. The raised note pulls up to the home note.",
+    "beforeLastAbove": "This is the close: a major sixth that opens out to the octave.",
+    "beforeLastBelow": "This is the close: a minor third or tenth that closes in to the unison or octave.",
+    "raised": "The raised note pulls up to the home note.",
     "last": "Both voices arrive on the home note. The exercise is complete.",
     "imperfectInside": "Thirds and sixths are the best choice in the middle of an exercise.",
     "perfectInside": "Fifths and octaves are allowed in the middle when you reach them by contrary or oblique motion."
   },
+  "raiseHint": "Here that means raising the note with a sharp.",
   "marks": {
     "dissonance": { "title": "Dissonance", "why": "This makes {anInterval} with the cantus. In first species every bar must be a consonance: a unison, third, fifth, sixth, octave or tenth." },
     "fourth": { "title": "A fourth", "why": "This makes {anInterval} with the cantus. With only two voices the fourth sounds unsupported, so Fux treats it as a dissonance." },
@@ -33,7 +36,7 @@
     "startBelow": { "title": "Opening", "why": "This opens with {anInterval}. A line below the cantus begins with a unison or octave, so that the home note is the lowest." },
     "ending": { "title": "Ending", "why": "This ends with {anInterval}. The last bar must be a unison or octave, so that both voices rest on the home note." },
     "unisonInside": { "title": "Unison in the middle", "why": "Both voices sing the same note, so for a moment one of them disappears. A unison belongs only in the first or last bar." },
-    "closeAbove": { "title": "The close", "why": "This makes {anInterval}. In the bar before the last, the upper voice needs a major sixth above the cantus, which then opens out to the octave. Here that means raising the note with a sharp." },
+    "closeAbove": { "title": "The close", "why": "This makes {anInterval}. In the bar before the last, the upper voice needs a major sixth above the cantus, which then opens out to the octave." },
     "closeBelow": { "title": "The close", "why": "This makes {anInterval}. In the bar before the last, the lower voice needs a minor third (or tenth) below the cantus, which then closes in to the unison or octave." },
     "parallelPerfect": { "title": "Parallel perfect intervals", "why": "Both voices move the same way from one {interval} into another. They melt into one sound and stop being two voices." },
     "hiddenPerfect": { "title": "Hidden perfect interval", "why": "Both voices move in the same direction into {anInterval}. Fux allows a fifth or octave only by contrary or oblique motion." },
@@ -46,6 +49,7 @@
     "sixthDown": { "title": "Minor sixth downwards", "why": "The leap of a minor sixth is allowed upwards, but not downwards." },
     "leadingNoteUp": { "title": "Raised note must rise", "why": "A raised note pulls upwards. It has to go up by step to the home note." },
     "foreignNote": { "title": "Note outside the mode", "why": "This sharp or flat does not belong here. The only raised note is the one just below the home note, and the only flat is B♭." },
+    "foreignNoteNoSharp": { "title": "Note outside the mode", "why": "This sharp or flat does not belong here. This mode has no raised note, and the only flat is B♭." },
     "deadEnd": { "title": "No way to the end", "why": "The note itself breaks no rule, but from here every route to the ending would break one." },
 
     "farApart": { "title": "Voices far apart", "why": "The voices are {anInterval} apart. Staying within a tenth keeps them sounding together." },

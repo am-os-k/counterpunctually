@@ -1,7 +1,7 @@
 // The exercise page: keeps track of what you wrote and connects all the parts.
 
 import { fromStep, fromMidi, interval, note, pretty } from './music.js';
-import { makeExercise, check, judge, openNotes, motion, candidates } from './species1.js';
+import { makeExercise, check, judge, openNotes, motion, candidates, raises } from './species1.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano } from './keyboard.js';
 import { playNotes, silence, loadInstrument } from './sound.js';
@@ -21,20 +21,7 @@ const [ui, words, exercises, version] = await Promise.all([
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
 
-const ex = makeExercise({
-  ...exercises.find((e) => e.id === 'fux-d-above'),
-  range: ['D4', 'G5'],
-  clefs: { line: 'treble', cantus: 'treble' },
-});
-const BARS = ex.cantus.length;
-const [LOW, HIGH] = ex.range.map(note);
-
-// A sentence from ui.json, with {names} filled in.
-const fill = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
-const t = (key, values) => fill(ui[key], values);
-
-// ---------------------------------------------------------- what is stored
-
+// Everything is kept in this browser only.
 const store = {
   get: (key, fallback) => {
     try { return JSON.parse(localStorage.getItem('cc.' + key)) ?? fallback; } catch { return fallback; }
@@ -43,6 +30,27 @@ const store = {
     try { localStorage.setItem('cc.' + key, JSON.stringify(value)); } catch { /* private window: just don't save */ }
   },
 };
+
+// The address says which exercise: ?exercise=fux-d-above. Without it, the last one opens again.
+const wanted = new URLSearchParams(location.search).get('exercise') ?? store.get('last', '');
+const chosen = exercises.find((e) => e.id === wanted) ?? exercises[0];
+store.set('last', chosen.id);
+const ex = makeExercise(chosen);
+ex.clefs = { line: bestClef(ex.answer), cantus: bestClef(ex.cantus) };
+
+// The clef that needs the fewest ledger lines.
+function bestClef(notes) {
+  const outside = (bottom, top) => notes.reduce((sum, n) => sum + Math.max(0, bottom - n.step, n.step - top), 0);
+  return outside(18, 26) < outside(30, 38) ? 'bass' : 'treble'; // G2 to A3, E4 to F5
+}
+const BARS = ex.cantus.length;
+const [LOW, HIGH] = ex.range.map(note);
+
+// A sentence from ui.json, with {names} filled in.
+const fill = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
+const t = (key, values) => fill(ui[key], values);
+
+// ---------------------------------------------------------- what is stored
 
 const settings = { mode: 'guided', hints: true, piano: true, sound: 'piano', bpm: 86, midi: false, midiName: '', ...store.get('settings', {}) };
 const saveSettings = () => store.set('settings', settings);
@@ -177,7 +185,9 @@ const activeBar = () => (line()[state.selected] ? state.selected : state.explain
 function shift(steps) {
   const bar = activeBar();
   const n = line()[bar] ?? ex.cantus[bar];
-  const moved = fromStep(line()[bar] ? n.step + steps : Math.max(LOW.step, n.step + 2));
+  // In an empty bar, begin with a third from the cantus.
+  const third = Math.max(LOW.step, Math.min(HIGH.step, n.step + (ex.above ? 2 : -2)));
+  const moved = fromStep(line()[bar] ? n.step + steps : third);
   write(moved, { bar });
 }
 
@@ -191,8 +201,8 @@ function alter(sign, relative = false) {
 
 // A letter key means the nearest note with that name.
 function writeLetter(letter) {
-  const near = line()[state.selected] ?? line()[state.selected - 1] ?? line()[state.selected + 1] ?? fromStep(ex.cantus[state.selected].step + 4);
-  const options = [3, 4, 5, 6].map((o) => note(letter + o)).filter((n) => n.step >= LOW.step && n.step <= HIGH.step);
+  const near = line()[state.selected] ?? line()[state.selected - 1] ?? line()[state.selected + 1] ?? fromStep(ex.cantus[state.selected].step + (ex.above ? 4 : -4));
+  const options = [2, 3, 4, 5, 6].map((o) => note(letter + o)).filter((n) => n.step >= LOW.step && n.step <= HIGH.step);
   const distance = (n) => Math.abs(n.step - near.step);
   write(options.reduce((a, b) => (distance(b) < distance(a) ? b : a)));
 }
@@ -228,6 +238,10 @@ function runCheck() {
   notify('');
   state.result = check(ex, line());
   state.showResult = true;
+  if (settings.mode === 'test' && !state.result.mistakes.length) {
+    store.set('passed', [...new Set([...store.get('passed', []), ex.id])]);
+    drawExerciseList();
+  }
   draw();
   $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
@@ -314,6 +328,7 @@ function drawScore() {
   score.draw({
     cantus: ex.cantus,
     line: l,
+    range: [LOW, HIGH],
     above: ex.above,
     clefs: ex.clefs,
     selected: state.playing === null ? state.selected : null,
@@ -350,7 +365,8 @@ const markText = (m) => {
   const values = m.interval ? { interval: m.id === 'sameInterval' ? words.number[m.interval.number] : intervalName(m.interval) } : {};
   if (values.interval) values.anInterval = withArticle(values.interval);
   const { title, why } = words.marks[m.id];
-  return { title: fill(title, values), why: fill(why, values) };
+  const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
+  return { title: fill(title, values), why: fill(why, values) + hint };
 };
 
 // Small helper: el('p', 'soft', 'text') or el('div', '', child, child)
@@ -405,10 +421,11 @@ function barParts(i) {
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
 
   if (!mistakes.length) {
-    const place = i === 0 ? 'first' : i === BARS - 1 ? 'last' : i === BARS - 2 ? 'beforeLast' : iv.kind + 'Inside';
+    const place = i === 0 ? 'first' : i === BARS - 1 ? 'last' : i === BARS - 2 ? (ex.above ? 'beforeLastAbove' : 'beforeLastBelow') : iv.kind + 'Inside';
     const sentences = [t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] })];
     const fits = !marks.mistakes.some(here); // in practice mode, praise only what is right
     if (fits && words.place[place]) sentences.push(words.place[place]);
+    if (fits && i === BARS - 2 && n.alter) sentences.push(words.place.raised);
     parts.push(el('p', '', sentences.join(' ')));
     if (how) parts.push(el('p', '', how.text, ' ', fits ? moveText(from, n) : ''));
   }
@@ -452,7 +469,11 @@ function resultParts() {
   const parts = [el('h2', count ? 'bad' : 'good', title), ...mistakes.map(row)];
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
-  if (!count) parts.push(el('p', 'soft', t('resultCompare')));
+  if (!count) {
+    parts.push(el('p', 'soft', t('resultCompare')));
+    const following = exercises[exercises.indexOf(chosen) + 1];
+    if (following) parts.push(el('p', '', exerciseLink(following, t('nextExercise', { title: titleOf(following) }))));
+  }
   return parts;
 }
 
@@ -637,7 +658,7 @@ document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const onSlider = e.target.matches('input[type=range]');
-  const onButton = e.target.matches('button, summary, input[type=checkbox]');
+  const onButton = e.target.matches('button, summary, a, input[type=checkbox]');
   if (onSlider && e.key.startsWith('Arrow')) return; // the arrow keys move the slider
   const actions = {
     ArrowUp: () => shift(e.shiftKey ? 7 : 1),
@@ -668,9 +689,35 @@ const placeTools = () => (narrow.matches ? $('.edit').prepend($('#tools')) : $('
 narrow.addEventListener('change', () => { placeTools(); drawControls(); });
 placeTools();
 
-// The options menu closes with Escape or a click anywhere else.
-document.addEventListener('click', (e) => { if (!e.target.closest('#options')) $('#options').open = false; });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#options').open = false; });
+// The two menus close with Escape or a click anywhere else.
+document.addEventListener('click', (e) => $$('.popup').forEach((menu) => { if (!menu.contains(e.target)) menu.open = false; }));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.popup').forEach((menu) => (menu.open = false)); });
+
+// ----------------------------------------------------- list of exercises
+
+function titleOf(e) {
+  return t('exerciseTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position] });
+}
+
+function exerciseLink(e, text) {
+  const link = el('a', '', text);
+  link.href = '?exercise=' + e.id;
+  return link;
+}
+
+// One row for each mode: its name, then above and below.
+function drawExerciseList() {
+  const passed = store.get('passed', []);
+  const rows = Object.keys(ui.modeNames).map((final) => el('div', 'mode-row', el('span', '', ui.modeNames[final]),
+    ...exercises.filter((e) => e.final === final).map((e) => {
+      const link = exerciseLink(e, ui.positions[e.position]);
+      if (e === chosen) link.setAttribute('aria-current', 'page');
+      if (passed.includes(e.id)) link.append(el('span', 'good', ' ✓'));
+      if (passed.includes(e.id)) link.title = t('passed');
+      return link;
+    })));
+  $('#exercises nav').replaceChildren(el('p', 'soft', t('species1')), ...rows);
+}
 
 // ------------------------------------------------------------------- MIDI
 
@@ -731,6 +778,9 @@ $$('[data-label]').forEach((node) => {
   node.setAttribute('aria-label', t(node.dataset.label));
   if (node.tagName === 'BUTTON') node.title = t(node.dataset.label);
 });
+$('#title').textContent = titleOf(chosen);
+document.title = titleOf(chosen) + ' · ' + t('appName');
+drawExerciseList();
 $('#source').textContent = t('exerciseSource', { figure: ex.figure });
 $('#version').textContent = t('version', { version: version.trim() });
 buildPiano($('#piano'), ex.range, (midi) => writeMidi(midi, false));

@@ -7,7 +7,7 @@ import { makeExercise, check, judge, openNotes, candidates } from '../js/species
 const read = (p) => JSON.parse(readFileSync(new URL('../' + p, import.meta.url)));
 const fux = read('content/exercises/species1-fux.json').map(makeExercise);
 const words = read('content/en/species1.json');
-const dorian = { ...fux.find((e) => e.id === 'fux-d-above'), range: ['D4', 'G5'] };
+const dorian = fux.find((e) => e.id === 'fux-d-above');
 const ids = (r) => r.mistakes.map((m) => m.id);
 const change = (bar, name) => dorian.answer.map((n, i) => (i === bar - 1 ? note(name) : n));
 
@@ -54,36 +54,44 @@ for (const [id, ...edits] of planted) {
   });
 }
 
-test('guided mode never leads into a dead end', () => {
-  // Walk 300 random lines, always taking an offered note, in random bar order.
-  let seed = 7;
-  const random = (n) => ((seed = (seed * 1103515245 + 12345) % 2147483648), Math.floor((seed / 2147483648) * n));
-  for (let run = 0; run < 300; run++) {
-    const line = dorian.cantus.map(() => null);
-    const order = line.map((_, i) => i).sort(() => random(3) - 1);
-    for (const i of order) {
-      const open = openNotes(dorian, line)[i];
-      assert.ok(open.length, 'nothing left to choose');
-      const pick = open[random(open.length)];
-      assert.ok(judge(dorian, line, i, pick).allowed);
-      line[i] = pick;
+for (const ex of fux) {
+  test('guided mode never leads into a dead end: ' + ex.id, () => {
+    // Walk 60 random lines, always taking an offered note, in random bar order.
+    let seed = 7;
+    const random = (n) => ((seed = (seed * 1103515245 + 12345) % 2147483648), Math.floor((seed / 2147483648) * n));
+    for (let run = 0; run < 60; run++) {
+      const line = ex.cantus.map(() => null);
+      const order = line.map((_, i) => i).sort(() => random(3) - 1);
+      for (const i of order) {
+        const open = openNotes(ex, line)[i];
+        assert.ok(open.length, 'nothing left to choose');
+        const pick = open[random(open.length)];
+        assert.ok(judge(ex, line, i, pick).allowed);
+        line[i] = pick;
+      }
+      assert.deepEqual(check(ex, line).mistakes, []);
     }
-    assert.deepEqual(check(dorian, line).mistakes, []);
-  }
-});
-
-test("guided mode allows Fux's own answer, note by note", () => {
-  const line = dorian.cantus.map(() => null);
-  dorian.answer.forEach((n, i) => {
-    assert.ok(judge(dorian, line, i, n).allowed, 'bar ' + (i + 1));
-    line[i] = n;
   });
+
+  test("guided mode allows Fux's own answer: " + ex.id, () => {
+    const line = ex.cantus.map(() => null);
+    ex.answer.forEach((n, i) => {
+      assert.ok(judge(ex, line, i, n).allowed, 'bar ' + (i + 1));
+      line[i] = n;
+    });
+  });
+}
+
+test('sharps belong only to the modes that raise their leading note', () => {
+  const phrygian = fux.find((e) => e.id === 'fux-e-above');
+  const line = phrygian.answer.map((n, i) => (i === phrygian.answer.length - 2 ? note('D#5') : n));
+  assert.ok(ids(check(phrygian, line)).includes('foreignNoteNoSharp'));
 });
 
 test('every blocked note comes with a reason, and every reason has words', () => {
   const source = readFileSync(new URL('../js/species1.js', import.meta.url), 'utf8');
   const used = new Set([...source.matchAll(/'([a-z]+[A-Za-z]+)', '(?:mistake|weak)'/g)].map((m) => m[1]));
-  ['startAbove', 'startBelow', 'closeAbove', 'closeBelow', 'dissonance', 'fourth', 'parallelPerfect', 'hiddenPerfect',
+  ['foreignNote', 'foreignNoteNoSharp', 'startAbove', 'startBelow', 'closeAbove', 'closeBelow', 'dissonance', 'fourth', 'parallelPerfect', 'hiddenPerfect',
     'tritoneLeap', 'chromaticStep', 'awkwardLeap', 'deadEnd', 'sameNote', 'twoLeaps', 'leapNotTurned', 'sameInterval',
     'twoPeaks', 'tritoneOutline', 'manyLeaps'].forEach((id) => used.add(id));
   for (const id of used) assert.ok(words.marks[id]?.title && words.marks[id]?.why, 'no words for ' + id);

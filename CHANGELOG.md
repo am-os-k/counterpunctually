@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (23 December 2026)
+
+- All ten of Fux's first-species exercises with his answers: Dorian, Phrygian, Lydian, Mixolydian and Aeolian, above and below.
+- Click the title to choose an exercise. A tick shows which tests you have passed.
+- Each exercise has its own address and keeps its own lines.
+- Bass clef where it needs fewer ledger lines.
+
 ## 0.1.2 (23 December 2026)
 
 - Sharp, flat, delete, undo and Clear moved up beside Options (on a phone they stay at the bottom).

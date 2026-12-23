@@ -8,16 +8,29 @@
 import { note, fromStep, interval } from './music.js';
 
 export function makeExercise(data) {
-  return { ...data, cantus: data.cantus.map(note), answer: data.answer.map(note), above: data.position === 'above' };
+  const cantus = data.cantus.map(note);
+  const answer = data.answer.map(note);
+  return { ...data, cantus, answer, above: data.position === 'above', range: data.range ?? rangeAround(answer) };
+}
+
+// The notes on offer: Fux's own answer, with a few notes to spare on both sides.
+function rangeAround(answer) {
+  const steps = answer.map((n) => n.step);
+  const low = Math.min(...steps), high = Math.max(...steps);
+  const spare = high - low >= 6 ? 2 : 3;
+  return [fromStep(low - spare).name, fromStep(high + spare).name];
 }
 
 const last = (ex) => ex.cantus.length - 1;
-const finalLetter = (ex) => ex.cantus[last(ex)].step % 7;
+
+// Dorian, Mixolydian and Aeolian raise the note below the home note at the close (C#, F#, G#).
+// Phrygian and Lydian don't: there the close already works with the notes of the mode.
+export const raises = (ex) => ['D', 'G', 'A'].includes(ex.final);
 
 // The note just below the home note, raised so that it pulls upwards (C# in Dorian).
 export function isRaisedLeadingNote(ex, n) {
   const home = ex.cantus[last(ex)];
-  return n.alter === 1 && n.step % 7 === (home.step + 6) % 7 && (home.midi - n.midi + 120) % 12 === 1;
+  return raises(ex) && n.alter === 1 && n.step % 7 === (home.step + 6) % 7 && (home.midi - n.midi + 120) % 12 === 1;
 }
 
 // ---------------------------------------------------------------- one bar
@@ -28,7 +41,7 @@ function barMarks(ex, i, n) {
   const iv = interval(ex.cantus[i], n);
   const isLast = i === last(ex);
 
-  if (n.alter !== 0 && !isRaisedLeadingNote(ex, n) && !(n.alter === -1 && n.step % 7 === 6)) add('foreignNote', 'mistake');
+  if (n.alter !== 0 && !isRaisedLeadingNote(ex, n) && !(n.alter === -1 && n.step % 7 === 6)) add(raises(ex) ? 'foreignNote' : 'foreignNoteNoSharp', 'mistake');
 
   if (iv.kind === 'dissonant') {
     add(iv.simple === 4 && iv.quality === 'P' ? 'fourth' : 'dissonance', 'mistake', { interval: iv });
@@ -158,6 +171,7 @@ export function check(ex, line) {
   });
   const full = line.every(Boolean);
   if (full) marks.push(...lineMarks(ex, line));
+  marks.sort((a, b) => (a.bar ?? 99) - (b.bar ?? 99)); // in the order of the bars, remarks on the whole line last
   return {
     full,
     mistakes: marks.filter((m) => m.level === 'mistake'),

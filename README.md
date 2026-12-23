@@ -1,6 +1,6 @@
 # Counterpoint curriculum
 
-A free, step-by-step course in counterpoint, based on Fux. Version 0.1 is one complete first-species exercise.
+A free, step-by-step course in counterpoint, based on Fux. So far it has Fux's ten first-species exercises.
 
 ## Start it
 

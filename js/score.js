@@ -4,9 +4,6 @@ import { fromStep } from './music.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 // All sizes are in VexFlow's units, where two staff lines are 10 apart.
-const TOP = { upper: 40, lower: 148 }; // height of each staff's top line
-const LABEL_Y = 116;
-const HEIGHT = 206;
 const CLEF_WIDTH = 46;
 const MIN_BAR = 58;
 const TOP_LINE_STEP = { treble: 38, bass: 26 }; // F5 and A3
@@ -30,6 +27,7 @@ export class Score {
     const { Renderer, Stave, StaveNote, Accidental, TickContext } = window.VexFlow;
     this.picture = picture;
     const bars = picture.cantus.length;
+    this.arrange();
     this.scale = this.box.clientWidth < 700 ? 1.12 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
     const room = this.box.clientWidth / this.scale;
     this.bar = Math.max(MIN_BAR, (room - CLEF_WIDTH - 2) / bars);
@@ -38,7 +36,7 @@ export class Score {
     const scroll = this.box.scrollLeft;
     this.box.innerHTML = '<div></div>'; // VexFlow sets a fixed width on the element it gets
     const renderer = new Renderer(this.box.firstChild, Renderer.Backends.SVG);
-    renderer.resize(width * this.scale, HEIGHT * this.scale);
+    renderer.resize(width * this.scale, this.height * this.scale);
     const context = renderer.getContext();
     context.scale(this.scale, this.scale);
     const svg = this.svg = this.box.querySelector('svg');
@@ -49,15 +47,13 @@ export class Score {
     const back = make('g', {});
     svg.prepend(back);
     if (picture.selected != null) {
-      back.append(make('rect', { x: this.left(picture.selected), y: 16, width: this.bar, height: HEIGHT - 22, rx: 5, class: 'selected-bar' }));
+      back.append(make('rect', { x: this.left(picture.selected), y: 16, width: this.bar, height: this.height - 22, rx: 5, class: 'selected-bar' }));
     }
     if (picture.playing != null) {
-      back.append(make('rect', { x: this.left(picture.playing), y: 16, width: this.bar, height: HEIGHT - 22, rx: 5, class: 'playing-bar' }));
+      back.append(make('rect', { x: this.left(picture.playing), y: 16, width: this.bar, height: this.height - 22, rx: 5, class: 'playing-bar' }));
     }
 
-    const lineTop = picture.above ? TOP.upper : TOP.lower;
-    const cantusTop = picture.above ? TOP.lower : TOP.upper;
-    this.lineTop = lineTop;
+    const { lineTop, cantusTop } = this;
     for (const [top, notes, clef, own] of [[lineTop, picture.line, picture.clefs.line, true], [cantusTop, picture.cantus, picture.clefs.cantus, false]]) {
       for (let i = 0; i < bars; i++) {
         const x = i === 0 ? 1 : this.left(i);
@@ -93,11 +89,28 @@ export class Score {
     (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, 'hint')));
     picture.labels.forEach((label, i) => {
       if (!label) return;
-      if (label.kind === 'perfect') front.append(make('circle', { cx: this.middle(i), cy: LABEL_Y - 4, r: 10.5, class: 'ring' }));
-      front.append(make('text', { x: this.middle(i), y: LABEL_Y, class: 'label interval ' + label.kind }, label.label));
+      if (label.kind === 'perfect') front.append(make('circle', { cx: this.middle(i), cy: this.labelY - 4, r: 10.5, class: 'ring' }));
+      front.append(make('text', { x: this.middle(i), y: this.labelY, class: 'label interval ' + label.kind }, label.label));
     });
     picture.motions.forEach((m, i) => m && front.append(this.arrows(this.left(i), m)));
     this.box.scrollLeft = scroll;
+  }
+
+  // Works out the heights, with room for notes above and below the staff lines.
+  arrange() {
+    const { cantus, range, clefs, above } = this.picture;
+    const steps = cantus.map((n) => n.step);
+    const own = { low: range[0].step, high: range[1].step, top: TOP_LINE_STEP[clefs.line] };
+    const given = { low: Math.min(...steps), high: Math.max(...steps), top: TOP_LINE_STEP[clefs.cantus] };
+    const [upper, lower] = above ? [own, given] : [given, own];
+    const over = (s) => (s.high - s.top) * 5; // how far notes reach above the top line
+    const under = (s) => (s.top - 8 - s.low) * 5; // and below the bottom line
+    const upperTop = Math.max(40, 28 + over(upper));
+    this.labelY = upperTop + 40 + Math.max(36, 26 + under(upper));
+    const lowerTop = this.labelY + Math.max(32, 16 + over(lower));
+    this.height = lowerTop + 40 + Math.max(18, 12 + under(lower));
+    this.lineTop = above ? upperTop : lowerTop;
+    this.cantusTop = above ? lowerTop : upperTop;
   }
 
   left(i) { return CLEF_WIDTH + i * this.bar; }
@@ -108,6 +121,12 @@ export class Score {
     const x = this.middle(i), y = this.yOf(n.step);
     const parts = [make('ellipse', { cx: x, cy: y, rx: 7, ry: 4.4, class: 'ghost ' + kind })];
     if (n.alter) parts.push(make('text', { x: x - 14, y: y + 4, class: 'label ghost-sign ' + kind }, n.alter === 1 ? '♯' : '♭'));
+    // Short ledger lines for notes outside the staff.
+    const top = TOP_LINE_STEP[this.picture.clefs.line];
+    const ledgers = [];
+    for (let s = top + 2; s <= n.step; s += 2) ledgers.push(s);
+    for (let s = top - 10; s >= n.step; s -= 2) ledgers.push(s);
+    parts.push(...ledgers.map((s) => make('path', { d: `M${x - 10} ${this.yOf(s)} h20`, class: 'ghost ledger ' + kind })));
     return parts;
   }
 
@@ -134,8 +153,8 @@ export class Score {
       const d = direction * 4;
       g.append(make('path', { d: `M${x - 5} ${y + d} L${x + 5} ${y - d} m${direction ? `-4.5 ${direction * -0.4} l4.5 ${direction * 0.4} l${-direction * direction * 1.2} ${direction * 4.4}` : '-3.5 -3 l3.5 3 l-3.5 3'}` }));
     };
-    arrow(upper, LABEL_Y - 11);
-    arrow(lower, LABEL_Y + 4);
+    arrow(upper, this.labelY - 11);
+    arrow(lower, this.labelY + 4);
     return g;
   }
 
@@ -146,7 +165,8 @@ export class Score {
     const y = (event.clientY - box.top) / this.scale;
     const bar = Math.max(0, Math.min(this.picture.cantus.length - 1, Math.floor((x - CLEF_WIDTH) / this.bar)));
     const step = Math.round(TOP_LINE_STEP[this.picture.clefs.line] - (y - this.lineTop) / 5);
-    const onOwnStaff = y > this.lineTop - 26 && y < this.lineTop + 62;
+    const [low, high] = this.picture.range;
+    const onOwnStaff = y > this.yOf(high.step) - 6 && y < this.yOf(low.step) + 6;
     return { bar, note: step > 0 ? fromStep(step) : null, onOwnStaff };
   }
 

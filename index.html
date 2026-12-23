@@ -26,7 +26,11 @@
   <main>
     <div class="intro">
       <div>
-        <h1><span data-t="exerciseTitle"></span> <small id="source" class="soft"></small></h1>
+        <details id="exercises" class="popup">
+          <summary data-label="chooseExercise"><h1 id="title"></h1></summary>
+          <nav class="menu"></nav>
+        </details>
+        <small id="source" class="soft"></small>
         <p id="mode-help" class="soft"></p>
       </div>
       <div class="segments" id="modes" role="group" data-label="modeLabel">
@@ -62,7 +66,7 @@
         <button id="undo" data-label="undo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5 3.5 7.5l4 4M4 7.5h7.5a4.5 4.5 0 0 1 0 9H7"/></svg></button>
         <button id="clear" data-t="clear"></button>
       </div>
-      <details id="options">
+      <details id="options" class="popup">
         <summary data-t="options"></summary>
         <div class="menu">
           <label><span data-t="sound"></span>
