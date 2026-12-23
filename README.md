@@ -10,6 +10,8 @@ Or paste this into Terminal, inside this folder:
 
     python3 tools/serve.py
 
+To see it at iPhone size on the computer, add `phone.html` to the address.
+
 To try it on a phone, double-click `Start for phone.command` and open the address it shows, on the same Wi-Fi. While that window is open, others on the same Wi-Fi can open the page too.
 
 MIDI keyboards work in Firefox and Brave, not in Safari.

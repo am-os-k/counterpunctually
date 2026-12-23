@@ -1,0 +1,21 @@
+[
+  { "id": "pupil-1", "group": "pupil", "from": "fux-d-below", "changes": { "1": "G3", "2": "D4" }, "choices": ["startBelow", "dissonance", "parallelPerfect", "hiddenPerfect", "tritoneLeap"] },
+  { "id": "pupil-2", "group": "pupil", "from": "fux-e-below", "changes": { "7": "B3" }, "choices": ["dissonance", "hiddenPerfect", "tritoneLeap", "seventhLeap"] },
+  { "id": "pupil-3", "group": "pupil", "from": "fux-g-above", "changes": { "10": "E5", "11": "D5" }, "choices": ["dissonance", "hiddenPerfect", "tritoneLeap", "majorSixthLeap"] },
+
+  { "id": "single-1", "group": "single", "from": "fux-f-above", "changes": { "7": "G4" }, "choices": ["dissonance", "parallelPerfect", "unisonInside", "seventhLeap"] },
+  { "id": "single-2", "group": "single", "from": "fux-d-above", "changes": { "2": "C5" }, "choices": ["dissonance", "parallelPerfect", "hiddenPerfect", "startAbove"] },
+  { "id": "single-3", "group": "single", "from": "fux-d-below", "changes": { "7": "C4" }, "choices": ["dissonance", "parallelPerfect", "tritoneLeap", "seventhLeap"] },
+  { "id": "single-4", "group": "single", "from": "fux-g-above", "changes": { "6": "A4" }, "choices": ["fourth", "parallelPerfect", "unisonInside", "foreignNote"] },
+  { "id": "single-5", "group": "single", "from": "fux-d-above", "changes": { "10": "C5" }, "choices": ["hiddenPerfect", "closeAbove", "ending", "dissonance"] },
+  { "id": "single-6", "group": "single", "from": "fux-a-below", "changes": { "7": "A3", "8": "C4" }, "choices": ["dissonance", "parallelPerfect", "hiddenPerfect", "seventhLeap"] },
+  { "id": "single-7", "group": "single", "from": "fux-e-below", "changes": { "3": "F#3" }, "choices": ["dissonance", "hiddenPerfect", "tritoneLeap", "foreignNoteNoSharp"] },
+  { "id": "single-8", "group": "single", "from": "fux-e-above", "changes": { "4": "C5" }, "choices": ["dissonance", "parallelPerfect", "hiddenPerfect", "tritoneLeap"] },
+  { "id": "single-9", "group": "single", "from": "fux-a-above", "changes": { "10": "E5" }, "choices": ["closeAbove", "parallelPerfect", "seventhLeap", "sixthDown"] },
+  { "id": "single-10", "group": "single", "from": "fux-f-below", "changes": { "4": "F3" }, "choices": ["fourth", "unisonInside", "hiddenPerfect", "tritoneLeap"] },
+  { "id": "single-11", "group": "single", "from": "fux-e-below", "changes": { "10": "C4" }, "choices": ["ending", "closeBelow", "dissonance", "parallelPerfect"] },
+
+  { "id": "mixed-1", "group": "mixed", "from": "fux-a-above", "changes": { "3": "F4", "6": "B4", "10": "E5" }, "choices": ["dissonance", "closeAbove", "parallelPerfect", "hiddenPerfect", "sixthDown"] },
+  { "id": "mixed-2", "group": "mixed", "from": "fux-g-below", "changes": { "4": "C3", "7": "B3", "13": "F3" }, "choices": ["startBelow", "dissonance", "closeBelow", "hiddenPerfect", "seventhLeap"] },
+  { "id": "mixed-3", "group": "mixed", "from": "fux-f-above", "changes": { "1": "A4", "5": "D4", "9": "D4" }, "choices": ["startAbove", "fourth", "unisonInside", "parallelPerfect", "majorSixthLeap"] }
+]

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone preview</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    /* The size of an iPhone 14 or 15 screen, 390 by 844. Safari's own bars leave 664 for the page. */
+    :root { color-scheme: light dark; }
+    body { margin: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; background: #8a8c92; font: 13px system-ui, sans-serif; }
+    #phone { width: 390px; height: 844px; border: 12px solid #111; border-radius: 56px; overflow: hidden; display: flex; flex-direction: column; background: light-dark(#f2f2f4, #1c1c1f); color: light-dark(#77787d, #a0a2a9); }
+    #phone > div { display: grid; place-items: center; }
+    .top { height: 47px; }
+    iframe { width: 390px; height: 664px; border: 0; background: light-dark(#fff, #17181c); }
+    .bottom { height: 133px; }
+  </style>
+</head>
+<body>
+  <!-- Shows the app at iPhone size. Real Safari can still behave differently, above all with touch and sound. -->
+  <div id="phone">
+    <div class="top"></div>
+    <iframe src="./" title="Counterpoint curriculum at phone size" allow="midi; autoplay"></iframe>
+    <div class="bottom">Safari's own buttons are here</div>
+  </div>
+  <script>
+    // Shrink the phone when the window is too low for it.
+    const fit = () => (document.querySelector('#phone').style.zoom = Math.min(1, (innerHeight - 24) / 868));
+    addEventListener('resize', fit);
+    fit();
+  </script>
+</body>
+</html>

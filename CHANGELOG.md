@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (23 December 2026)
+
+- Spot the mistake: 17 drills, under the title menu. Find the bar, say what is wrong, then repair it.
+  Three are the wrong attempts of Fux's pupil from the book of 1725. The others are Fux's answers with one or three mistakes put in.
+- Lines go down to the violin's low G, and an octave lower in bass clef. On a phone the piano scrolls sideways.
+- Both, Line and Cantus are now Both, Upper and Lower.
+- `phone.html` shows the app at iPhone size.
+- Fixed: a line above that dips under the cantus just before the end got the explanation for the wrong side.
+
 ## 0.2.0 (23 December 2026)
 
 - All ten of Fux's first-species exercises with his answers: Dorian, Phrygian, Lydian, Mixolydian and Aeolian, above and below.

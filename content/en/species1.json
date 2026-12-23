@@ -28,6 +28,36 @@
     "imperfectInside": "Thirds and sixths are the best choice in the middle of an exercise.",
     "perfectInside": "Fifths and octaves are allowed in the middle when you reach them by contrary or oblique motion."
   },
+  "reasons": {
+    "dissonance": "The two voices form a dissonance",
+    "fourth": "The two voices form a fourth",
+    "startAbove": "Wrong interval to begin with",
+    "startBelow": "Wrong interval to begin with",
+    "ending": "Wrong interval to end with",
+    "closeAbove": "Wrong interval just before the end",
+    "closeBelow": "Wrong interval just before the end",
+    "unisonInside": "A unison in the middle",
+    "parallelPerfect": "Parallel fifths or octaves",
+    "hiddenPerfect": "Hidden fifth or octave",
+    "tritoneLeap": "The line leaps a tritone",
+    "majorSixthLeap": "The line leaps a major sixth",
+    "sixthDown": "The line leaps a sixth downwards",
+    "seventhLeap": "The line leaps a seventh",
+    "foreignNote": "A note outside the mode",
+    "foreignNoteNoSharp": "A note outside the mode"
+  },
+  "teacher": {
+    "pupil-1": {
+      "startBelow": "The pupil thought any perfect consonance would do. The teacher explains that a line below has to open on the cantus's own note, otherwise the mode is unclear.",
+      "hiddenPerfect": "The teacher adds that bar 2 is fine by itself. The trouble is how it moves on to bar 3, so bar 2 is the note to change."
+    },
+    "pupil-2": {
+      "tritoneLeap": "The teacher quotes an old saying: this interval is \"the devil in music\". Singers find it hard to hit, so it is avoided."
+    },
+    "pupil-3": {
+      "majorSixthLeap": "The teacher wants every line to be easy to sing. He also remarks on the next move, a tenth closing into an octave by step, but leaves that one to the pupil's choice."
+    }
+  },
   "raiseHint": "Here that means raising the note with a sharp.",
   "marks": {
     "dissonance": { "title": "Dissonance", "why": "This makes {anInterval} with the cantus. In first species every bar must be a consonance: a unison, third, fifth, sixth, octave or tenth." },

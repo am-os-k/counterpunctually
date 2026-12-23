@@ -13,12 +13,20 @@ export function makeExercise(data) {
   return { ...data, cantus, answer, above: data.position === 'above', range: data.range ?? rangeAround(answer) };
 }
 
-// The notes on offer: Fux's own answer, with a few notes to spare on both sides.
+// The notes on offer: from the violin's low G (an octave lower for low lines)
+// up to a few notes above Fux's own answer.
 function rangeAround(answer) {
   const steps = answer.map((n) => n.step);
   const low = Math.min(...steps), high = Math.max(...steps);
   const spare = high - low >= 6 ? 2 : 3;
-  return [fromStep(low - spare).name, fromStep(high + spare).name];
+  const lowG = note(bestClef(answer) === 'bass' ? 'G2' : 'G3').step;
+  return [fromStep(Math.min(lowG, low)).name, fromStep(high + spare).name];
+}
+
+// The clef that needs the fewest ledger lines.
+export function bestClef(notes) {
+  const outside = (bottom, top) => notes.reduce((sum, n) => sum + Math.max(0, bottom - n.step, n.step - top), 0);
+  return outside(18, 26) < outside(30, 38) ? 'bass' : 'treble'; // G2 to A3, E4 to F5
 }
 
 const last = (ex) => ex.cantus.length - 1;
