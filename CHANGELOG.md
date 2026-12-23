@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (23 December 2026)
+
+- Sharp, flat, delete, undo and Clear moved up beside Options (on a phone they stay at the bottom).
+- The box that folds the keyboard has a bigger triangle and says "Fold".
+- "Next" is now "Next bar", and "Finish" when every bar is filled.
+
 ## 0.1.1 (23 December 2026)
 
 - Fixed: a clash between the selected bar and the next one was explained as if it came from the bar before. The text now names both bars and the arrow between them turns red.

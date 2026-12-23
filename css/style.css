@@ -48,7 +48,7 @@ input[type='checkbox'] { accent-color: var(--accent); width: 17px; height: 17px;
 .segments { display: inline-flex; background: var(--tint); border-radius: 8px; padding: 3px; }
 .segments button { border-color: transparent; background: none; min-height: 32px; padding: 3px 14px; border-radius: 6px; }
 .segments button[aria-pressed='true'] { background: var(--card); border-color: var(--edge); font-weight: 600; }
-.edit [data-alter][aria-pressed='true'] { background: var(--tint); }
+[data-alter][aria-pressed='true'] { background: var(--tint); }
 
 /* A small half-filled circle */
 #theme::before { content: ''; display: block; width: 15px; height: 15px; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
@@ -60,9 +60,14 @@ h1 small { font-size: 0.95rem; font-weight: 400; margin-left: 8px; }
 .card { background: var(--card); border: 1px solid var(--edge); border-radius: 10px; margin: 12px 0; position: relative; }
 #panel { scroll-margin-bottom: 170px; padding: 14px 20px; min-height: 170px; }
 #views { margin: 12px 0 0 14px; }
-.transport { display: flex; align-items: center; gap: 12px 18px; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+#tools { display: flex; gap: 6px; }
 #play { min-width: 92px; }
-.tempo input { width: 150px; accent-color: var(--accent); }
+.tempo input { width: 130px; height: 20px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.tempo input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--edge); }
+.tempo input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--edge); }
+.tempo input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--accent); }
+.tempo input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--accent); }
 .tempo output { min-width: 66px; font-variant-numeric: tabular-nums; }
 #options { position: relative; }
 #options summary { list-style: none; cursor: pointer; background: var(--card); border: 1px solid var(--edge); border-radius: 7px; padding: 5px 14px; }
@@ -72,7 +77,9 @@ h1 small { font-size: 0.95rem; font-weight: 400; margin-left: 8px; }
 .menu label, .menu-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; }
 .menu select { max-width: 170px; }
 #fold { white-space: nowrap; }
-#undo { font-size: 1.15rem; line-height: 1; }
+#fold::after { content: ''; display: inline-block; margin-left: 8px; border: 7px solid transparent; border-bottom: 0; border-top: 10px solid currentColor; }
+#fold[aria-expanded='false']::after { border-top: 0; border-bottom: 10px solid currentColor; }
+#undo svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #notice { margin-bottom: 8px; }
 #notice:empty { display: none; }
 
@@ -164,7 +171,10 @@ a { color: var(--accent); }
   #panel p { margin-bottom: 5px; line-height: 1.4; }
   button.row { grid-template-columns: 66px 1fr; }
   .input-bar { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
-  .edit { gap: 3px; }
+  .edit, #tools { gap: 3px; }
+  .transport { flex-wrap: nowrap; }
+  #fold::after { margin-left: 4px; border-width: 5px; border-top-width: 8px; }
+  #fold[aria-expanded='false']::after { border-bottom-width: 8px; }
   .edit button { flex-shrink: 0; }
   .edit button { padding: 6px 5px; min-width: 30px; min-height: 42px; }
   #fold { font-size: 0.75rem; }

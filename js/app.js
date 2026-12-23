@@ -474,14 +474,14 @@ function drawControls() {
   $('#check').disabled = fux;
   $('#check').classList.toggle('main', line().every(Boolean));
   $('#next').hidden = !guided();
+  $('#next').textContent = t(line().every(Boolean) ? 'finish' : narrow.matches ? 'nextShort' : 'next');
   $('#next').disabled = fux || Boolean(blocked()) || !line()[state.selected];
   $('#delete').disabled = fux || !n;
   $$('[data-alter]').forEach((b) => (b.disabled = fux || !n));
   $('#undo').disabled = fux || !state.undo.some((u) => u.mode === settings.mode);
   $('#clear').disabled = fux || !line().some(Boolean);
   $('#piano').hidden = !settings.piano;
-  $('#fold').textContent = settings.piano ? '▾' : t('keyboard') + ' ▴';
-  $('#fold').setAttribute('aria-label', t(settings.piano ? 'foldKeyboard' : 'keyboard'));
+  $('#fold').textContent = t(settings.piano ? 'fold' : 'keyboard'); // the triangle comes from style.css
   $('#fold').setAttribute('aria-expanded', settings.piano);
 }
 
@@ -661,6 +661,12 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('click', (e) => {
   if (e.detail > 0 && e.target.closest('button, input, summary, label')) document.activeElement?.blur();
 });
+
+// ♭ ♮ ♯, delete, undo and Clear sit beside Options. On a phone they sit at the bottom, near the thumb.
+const narrow = matchMedia('(max-width: 700px)');
+const placeTools = () => (narrow.matches ? $('.edit').prepend($('#tools')) : $('#options').before($('#tools')));
+narrow.addEventListener('change', () => { placeTools(); drawControls(); });
+placeTools();
 
 // The options menu closes with Escape or a click anywhere else.
 document.addEventListener('click', (e) => { if (!e.target.closest('#options')) $('#options').open = false; });

@@ -54,6 +54,14 @@
       </div>
       <label class="tempo"><input type="range" id="bpm" min="40" max="160" step="2"> <output id="bpm-text"></output></label>
       <span class="spacer"></span>
+      <div id="tools">
+        <button data-alter="-1" data-label="flat">♭</button>
+        <button data-alter="0" data-label="natural">♮</button>
+        <button data-alter="1" data-label="sharp">♯</button>
+        <button id="delete" data-label="delete">⌫</button>
+        <button id="undo" data-label="undo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5 3.5 7.5l4 4M4 7.5h7.5a4.5 4.5 0 0 1 0 9H7"/></svg></button>
+        <button id="clear" data-t="clear"></button>
+      </div>
       <details id="options">
         <summary data-t="options"></summary>
         <div class="menu">
@@ -79,12 +87,6 @@
   <footer class="input-bar">
     <p id="notice" role="status"></p>
     <div class="edit">
-      <button data-alter="-1" data-label="flat">♭</button>
-      <button data-alter="0" data-label="natural">♮</button>
-      <button data-alter="1" data-label="sharp">♯</button>
-      <button id="delete" data-label="delete">⌫</button>
-      <button id="undo" data-label="undo">↶</button>
-      <button id="clear" data-t="clear"></button>
       <span class="spacer"></span>
       <button id="fold" aria-controls="piano"></button>
       <button id="check" data-t="check"></button>
