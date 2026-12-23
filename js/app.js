@@ -1,52 +1,52 @@
 // The exercise page: keeps track of what you wrote and connects all the parts.
 
 import { fromStep, fromMidi, interval, note, pretty } from './music.js';
-import { makeExercise, check, judge, openNotes, motion, candidates, raises, bestClef } from './species1.js';
+import * as species1 from './species1.js';
+import * as melody from './melody.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadInstrument } from './sound.js';
+import { $, $$, load, store, el, link, fill, isDrill, addressOf, lessonAddress, startPage } from './page.js';
+import { lessonRows, species1Rows } from './lists.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
-
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 // ---------------------------------------------------------------- loading
 
-const [ui, words, exercises, drills, version] = await Promise.all([
-  fetch('content/en/ui.json').then((r) => r.json()),
-  fetch('content/en/species1.json').then((r) => r.json()),
-  fetch('content/exercises/species1-fux.json').then((r) => r.json()),
-  fetch('content/exercises/species1-drills.json').then((r) => r.json()),
-  fetch('VERSION').then((r) => r.text()),
+const [ui, words, lessons, course, speciesExercises, drills, tunes] = await Promise.all([
+  load('content/en/ui.json'),
+  load('content/en/species1.json'),
+  load('content/en/lessons.json'),
+  load('content/course.json'),
+  load('content/exercises/species1-fux.json'),
+  load('content/exercises/species1-drills.json'),
+  load('content/exercises/melody.json'),
 ]);
+Object.assign(words.marks, lessons.marks);
+Object.assign(words.reasons, lessons.reasons);
+const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
-
-// Everything is kept in this browser only.
-const store = {
-  get: (key, fallback) => {
-    try { return JSON.parse(localStorage.getItem('cc.' + key)) ?? fallback; } catch { return fallback; }
-  },
-  set: (key, value) => {
-    try { localStorage.setItem('cc.' + key, JSON.stringify(value)); } catch { /* private window: just don't save */ }
-  },
-};
 
 // The address says what to open: ?exercise=fux-d-above or ?drill=pupil-1.
 // Without either, the last one opens again.
 const address = new URLSearchParams(location.search);
 const wanted = address.get('exercise') ?? address.get('drill') ?? store.get('last', '');
-const chosen = [...exercises, ...drills].find((e) => e.id === wanted) ?? exercises[0];
+const inOrder = [...melodies, ...speciesExercises, ...drills];
+const chosen = inOrder.find((e) => e.id === wanted) ?? inOrder[0];
+const following = inOrder[inOrder.indexOf(chosen) + 1];
 store.set('last', chosen.id);
-const drill = drills.includes(chosen) ? makeDrill(chosen, exercises) : null;
-const ex = drill ? drill.ex : makeExercise(chosen);
-ex.clefs = { line: bestClef(ex.answer), cantus: bestClef(ex.cantus) };
-const BARS = ex.cantus.length;
+
+const drill = isDrill(chosen) ? makeDrill(chosen, speciesExercises) : null;
+const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : species1.makeExercise(chosen);
+// A melody by itself and a line against a cantus have their own rules.
+const { check, judge, openNotes, candidates } = ex.melody ? melody : species1;
+const { motion, raises } = species1;
+ex.clefs = { line: melody.bestClef(ex.answer), cantus: ex.cantus && melody.bestClef(ex.cantus) };
+const BARS = ex.answer.length;
+const isGiven = (bar) => Boolean(ex.given?.[bar]); // written by Fux, not by you
 const [LOW, HIGH] = ex.range.map(note);
 
-// A sentence from ui.json, with {names} filled in.
-const fill = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
 const t = (key, values) => fill(ui[key], values);
 
 // ---------------------------------------------------------- what is stored
@@ -56,12 +56,12 @@ const saveSettings = () => store.set('settings', settings);
 
 let mode = drill ? 'drill' : settings.mode;
 
-const emptyLine = () => Array(BARS).fill(null);
+const emptyLine = () => Array.from({ length: BARS }, (_, i) => ex.given?.[i] ?? null);
 const saved = store.get('lines.' + ex.id, {});
 const lines = {}; // one separate line for each mode
 for (const mode of ['guided', 'practice', 'test']) {
   const names = saved[mode];
-  lines[mode] = Array.isArray(names) && names.length === BARS ? names.map((n) => (n ? note(n) : null)) : emptyLine();
+  lines[mode] = Array.isArray(names) && names.length === BARS ? names.map((n, i) => ex.given?.[i] ?? (n ? note(n) : null)) : emptyLine();
 }
 if (drill) lines.drill = [...drill.draft];
 function saveLines() {
@@ -126,6 +126,7 @@ function select(bar) {
 
 function write(n, { bar = state.selected } = {}) {
   if (state.view === 'fux' || finding()) return;
+  if (isGiven(bar)) return notify(t('givenBar', { bar: bar + 1 }));
   if (n.midi < LOW.midi || n.midi > HIGH.midi) {
     notify(t('outOfRange', { note: n.name.replace('#', '♯').replace('b', '♭'), low: LOW.name, high: HIGH.name }));
     return;
@@ -141,7 +142,10 @@ function write(n, { bar = state.selected } = {}) {
   sound([bar]);
   if (drill && repaired() && !drill.shown) markPassed();
   // Guided mode waits for Next, so that you can read the explanation first.
-  if (!guided() && !drill && bar < BARS - 1) state.selected = bar + 1;
+  if (!guided() && !drill && bar < BARS - 1) {
+    const empty = line().findIndex((note, i) => i > bar && !note);
+    state.selected = ex.melody && empty > 0 ? empty : bar + 1;
+  }
   draw();
   score.center(state.selected);
   if (guided()) $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -151,7 +155,7 @@ function erase() {
   if (state.view === 'fux' || finding()) return;
   // After writing a note in practice or test, the selection has already moved on.
   const bar = line()[state.selected] ? state.selected : state.explain;
-  if (!line()[bar]) return;
+  if (!line()[bar] || isGiven(bar)) return;
   remember();
   line()[bar] = null;
   state.result = null;
@@ -173,16 +177,18 @@ function undo() {
   }
 }
 
+const hasOwnNotes = () => line().some((n, i) => n && !isGiven(i));
+
 function clear() {
-  if (!line().some(Boolean)) return;
+  if (!hasOwnNotes()) return;
   remember(); // so that Undo brings it back
   lines[mode] = emptyLine();
-  state.selected = state.explain = 0;
+  state.selected = state.explain = Math.max(0, line().indexOf(null));
   state.result = null;
   state.view = 'mine';
   saveLines();
   draw();
-  score.center(0);
+  score.center(state.selected);
 }
 
 // The bar that arrow keys and ♭ ♮ ♯ work on: the one you are reading about.
@@ -190,10 +196,9 @@ const activeBar = () => (line()[state.selected] ? state.selected : state.explain
 
 function shift(steps) {
   const bar = activeBar();
-  const n = line()[bar] ?? ex.cantus[bar];
-  // In an empty bar, begin with a third from the cantus.
-  const third = Math.max(LOW.step, Math.min(HIGH.step, n.step + (ex.above ? 2 : -2)));
-  const moved = fromStep(line()[bar] ? n.step + steps : third);
+  // In an empty bar, begin with a third from the cantus, or next to the note before.
+  const start = ex.melody ? (line()[bar - 1] ? line()[bar - 1].step + Math.sign(steps) : ex.home.step) : ex.cantus[bar].step + (ex.above ? 2 : -2);
+  const moved = fromStep(line()[bar] ? line()[bar].step + steps : Math.max(LOW.step, Math.min(HIGH.step, start)));
   write(moved, { bar });
 }
 
@@ -207,7 +212,7 @@ function alter(sign, relative = false) {
 
 // A letter key means the nearest note with that name.
 function writeLetter(letter) {
-  const near = line()[state.selected] ?? line()[state.selected - 1] ?? line()[state.selected + 1] ?? fromStep(ex.cantus[state.selected].step + (ex.above ? 4 : -4));
+  const near = line()[state.selected] ?? line()[state.selected - 1] ?? line()[state.selected + 1] ?? (ex.melody ? ex.home : fromStep(ex.cantus[state.selected].step + (ex.above ? 4 : -4)));
   const options = [2, 3, 4, 5, 6].map((o) => note(letter + o)).filter((n) => n.step >= LOW.step && n.step <= HIGH.step);
   const distance = (n) => Math.abs(n.step - near.step);
   write(options.reduce((a, b) => (distance(b) < distance(a) ? b : a)));
@@ -258,7 +263,7 @@ function markPassed() {
 
 // ------------------------------------------------------ spot the mistake
 
-const repaired = () => { const { full, mistakes } = check(ex, lines.drill); return full && !mistakes.length; };
+const repaired = () => lines.drill.every(Boolean) && !drill.mistakesIn(lines.drill).length;
 
 function sayHere() {
   guessBar(drill, state.selected);
@@ -292,7 +297,7 @@ function sound(bars, voice = 'both', length = 1.3) {
   bars.forEach((bar, k) => {
     const mine = shownLine()[bar];
     if (voice !== given && mine) notes.push({ midi: mine.midi, at: k * length, length });
-    if (voice !== own) notes.push({ midi: ex.cantus[bar].midi, at: k * length, length });
+    if (ex.cantus && voice !== own) notes.push({ midi: ex.cantus[bar].midi, at: k * length, length });
   });
   return playNotes(settings.sound, notes).catch(() => notify(t('soundFailed')));
 }
@@ -357,7 +362,7 @@ function drawScore() {
   const hidden = openTest() || (finding() && state.view === 'mine');
   // A blocked note can clash on its way into the next bar. Then that arrow turns red.
   const badMoves = new Set((bad ?? []).filter((m) => m.from !== undefined).map((m) => m.bar));
-  const wrong = state.view !== 'mine' ? [] : drill ? (finding() ? drill.found : check(ex, l).mistakes) : state.result?.mistakes ?? [];
+  const wrong = state.view !== 'mine' ? [] : drill ? (finding() ? drill.found : drill.mistakesIn(l)) : state.result?.mistakes ?? [];
   const wrongBars = new Set(wrong.map((m) => m.bar));
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && (!l[state.selected] || bad);
@@ -371,12 +376,18 @@ function drawScore() {
     clefs: ex.clefs,
     selected: state.playing === null ? state.selected : null,
     playing: state.playing,
-    noteClass: l.map((_, i) => (wrongBars.has(i) || (bad && i === state.selected) ? 'wrong' : '')),
+    noteClass: l.map((_, i) => (wrongBars.has(i) || (bad && i === state.selected) ? 'wrong' : isGiven(i) ? 'given' : '')),
     hints,
     playLabel: t('playHere', { bar: state.selected + 1 }),
-    labels: l.map((n, i) => (n && !hidden ? interval(ex.cantus[i], n) : null)),
+    labels: l.map((n, i) => (ex.cantus && n && !hidden ? interval(ex.cantus[i], n) : null)),
+    // One voice: name the leaps between the notes.
+    moves: ex.cantus || hidden ? [] : l.map((n, i) => {
+      if (!n || !l[i - 1] || Math.abs(n.step - l[i - 1].step) < 2) return null;
+      const red = badMoves.has(i) || melody.leapMark(l[i - 1], n)?.level === 'mistake';
+      return { label: interval(l[i - 1], n).label, kind: red ? 'wrong' : '' };
+    }),
     motions: l.map((n, i) => {
-      if (hidden || !n || !l[i - 1]) return null;
+      if (!ex.cantus || hidden || !n || !l[i - 1]) return null;
       const mine = Math.sign(n.midi - l[i - 1].midi);
       const cantus = Math.sign(ex.cantus[i].midi - ex.cantus[i - 1].midi);
       const red = badMoves.has(i) || wrong.some((m) => m.bar === i && /Perfect$/.test(m.id));
@@ -387,7 +398,7 @@ function drawScore() {
   paintPiano($('#piano'), {
     allowed: hints.map((n) => n.midi),
     chosen: l[state.explain]?.midi,
-    cantus: ex.cantus[state.selected].midi,
+    cantus: ex.cantus?.[state.selected].midi,
   });
   revealKey($('#piano'), (l[state.explain] ?? l[state.explain - 1] ?? ex.answer[0]).midi);
 }
@@ -401,20 +412,12 @@ function allowedNow() {
 const withArticle = (text) => (/^(aug|oct|ele)/.test(text) ? 'an ' : 'a ') + text;
 const intervalName = (iv) => `${words.quality[iv.quality]} ${words.number[iv.number]}`;
 const markText = (m) => {
-  const values = m.interval ? { interval: m.id === 'sameInterval' ? words.number[m.interval.number] : intervalName(m.interval) } : {};
+  const values = m.home ? { home: pretty(m.home) } : m.interval ? { interval: m.id === 'sameInterval' ? words.number[m.interval.number] : intervalName(m.interval) } : {};
   if (values.interval) values.anInterval = withArticle(values.interval);
   const { title, why } = words.marks[m.id];
   const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
   return { title: fill(title, values), why: fill(why, values) + hint };
 };
-
-// Small helper: el('p', 'soft', 'text') or el('div', '', child, child)
-function el(tag, className, ...children) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.append(...children.filter((c) => c != null));
-  return node;
-}
 
 function markBox(m, level) {
   const { title, why } = markText(m);
@@ -438,6 +441,7 @@ function barParts(i) {
     const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
     return [heading(''), el('p', '', t(key))];
   }
+  if (ex.melody) return melodyParts(i, heading, back);
   const onTop = Math.sign(n.midi - ex.cantus[i].midi);
   const pair = t(onTop > 0 ? 'above' : onTop < 0 ? 'below' : 'same', { note: pretty(n), cantus: pretty(ex.cantus[i]) });
   if (openTest()) return [heading(pretty(n)), el('p', '', t('hiddenTest'))];
@@ -448,12 +452,8 @@ function barParts(i) {
   const parts = [];
   parts.push(el('div', 'chips', heading(pair), el('span', iv.kind, intervalName(iv)), how && el('span', '', t('motionFrom', { motion: how.name.toLowerCase(), from: i }))));
 
-  const why = state.view === 'mine' && i === state.selected ? blocked() : null;
-  if (why) {
-    const onlyNext = why.every((m) => m.bar === i + 1);
-    parts.push(el('p', 'bad', onlyNext ? t('clashNext', { next: i + 2 }) : t('blocked')), ...why.map((m) => markBox(m, 'mistake')));
-    return parts;
-  }
+  const why = whyBlocked(i);
+  if (why) return [...parts, ...why];
 
   const marks = check(ex, l);
   const here = (m) => m.bar === i;
@@ -468,6 +468,39 @@ function barParts(i) {
     if (fits && i === BARS - 2 && n.alter) sentences.push(words.place.raised);
     parts.push(el('p', '', sentences.join(' ')));
     if (how) parts.push(el('p', '', how.text, ' ', fits ? moveText(from, n) : ''));
+  }
+  const weak = mode === 'practice' && !state.result && state.view === 'mine' ? [] : marks.weak.filter(here);
+  if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
+  if (back) parts.push(back);
+  return parts;
+}
+
+// Guided mode: why the note in this bar can't stay, or null.
+function whyBlocked(i) {
+  const why = state.view === 'mine' && i === state.selected ? blocked() : null;
+  if (!why) return null;
+  const onlyNext = why.every((m) => m.bar === i + 1);
+  return [el('p', 'bad', onlyNext ? t('clashNext', { next: i + 2 }) : t('blocked')), ...why.map((m) => markBox(m, 'mistake'))];
+}
+
+// "up a third"
+const moveName = (from, to) => (from.midi === to.midi ? t('moveSame') : t(to.midi > from.midi ? 'moveUp' : 'moveDown', { aLeap: withArticle(intervalName(interval(from, to))) }));
+
+// The panel for one bar of a melody by itself.
+function melodyParts(i, heading, back) {
+  const l = shownLine(), n = l[i], from = l[i - 1];
+  if (openTest()) return [heading(pretty(n)), el('p', '', t(isGiven(i) ? 'givenNote' : 'hiddenTestMelody'))];
+  const parts = [el('div', 'chips', heading(pretty(n)), from && el('span', '', moveName(from, n)))];
+  const why = whyBlocked(i);
+  if (why) return [...parts, ...why];
+
+  const marks = check(ex, l);
+  const here = (m) => m.bar === i;
+  const mistakes = guided() || state.result || state.view === 'fux' ? marks.mistakes.filter(here) : [];
+  parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
+  if (!marks.mistakes.some(here)) {
+    const place = { 0: 'first', [BARS - 2]: 'beforeLast', [BARS - 1]: 'last' }[i];
+    parts.push(el('p', '', [isGiven(i) && t('givenNote'), place && lessons.place[place], from && moveText(from, n)].filter(Boolean).join(' ')));
   }
   const weak = mode === 'practice' && !state.result && state.view === 'mine' ? [] : marks.weak.filter(here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
@@ -505,12 +538,10 @@ function drillParts() {
   }
 
   if (repaired()) {
-    const following = drills[drills.indexOf(chosen) + 1];
     return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t('drillCompare')),
-      following ? el('p', '', exerciseLink(following, t('nextDrill', { title: titleOf(following) }))) : ''];
+      following ? el('p', '', nextLink()) : ''];
   }
-  const left = check(ex, line());
-  return [el('h2', '', t('drillRepair')), el('p', '', t(left.full ? 'drillRepairHelp' : 'drillEmpty')), ...left.mistakes.map(explain)];
+  return [el('h2', '', t('drillRepair')), el('p', '', t(line().every(Boolean) ? 'drillRepairHelp' : 'drillEmpty')), ...drill.mistakesIn(line()).map(explain)];
 }
 
 function moveText(from, to) {
@@ -549,8 +580,7 @@ function resultParts() {
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
     parts.push(el('p', 'soft', t('resultCompare')));
-    const following = exercises[exercises.indexOf(chosen) + 1] ?? drills[0];
-    parts.push(el('p', '', exerciseLink(following, t('nextExercise', { title: titleOf(following) }))));
+    parts.push(el('p', '', nextLink()));
   }
   return parts;
 }
@@ -568,7 +598,7 @@ function drawControls() {
   press($$('[data-alter]'), (b) => Boolean(n) && Number(b.dataset.alter) === n.alter);
   $('#modes').hidden = Boolean(drill);
   $('#views').hidden = !state.result && !fux && !(drill && !finding() && repaired());
-  $('#mode-help').textContent = t(mode + 'Help');
+  $('#mode-help').textContent = t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''));
   $('#hints-label').hidden = !guided();
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
   $('#tools').hidden = $('#fold').hidden = finding();
@@ -581,10 +611,11 @@ function drawControls() {
   $('#next').hidden = !guided();
   $('#next').textContent = t(line().every(Boolean) ? 'finish' : narrow.matches ? 'nextShort' : 'next');
   $('#next').disabled = fux || Boolean(blocked()) || !line()[state.selected];
-  $('#delete').disabled = fux || !n;
-  $$('[data-alter]').forEach((b) => (b.disabled = fux || !n));
+  $('#delete').disabled = fux || !n || isGiven(activeBar());
+  $$('[data-alter]').forEach((b) => (b.disabled = fux || !n || isGiven(activeBar())));
   $('#undo').disabled = fux || !state.undo.some((u) => u.mode === mode);
-  $('#clear').disabled = fux || !line().some(Boolean);
+  $('#clear').disabled = fux || !hasOwnNotes();
+  $('#voices').hidden = !ex.cantus;
   $('#piano').hidden = !settings.piano || finding();
   $('#fold').textContent = t(settings.piano ? 'fold' : 'keyboard'); // the triangle comes from style.css
   $('#fold').setAttribute('aria-expanded', settings.piano);
@@ -605,16 +636,19 @@ const tip = $('#tip');
 let drag = null;
 
 function showTip(event, where) {
-  if (!guided() || state.view === 'fux' || !where.onOwnStaff || !where.note || where.note.step < LOW.step || where.note.step > HIGH.step) {
+  if (!guided() || state.view === 'fux' || isGiven(where.bar) || !where.onOwnStaff || !where.note || where.note.step < LOW.step || where.note.step > HIGH.step) {
     score.hover(0, null);
     tip.hidden = true;
     return;
   }
   const n = forGuided(where.bar, where.note);
-  const verdict = judge(ex, lineFor(where.bar), where.bar, n);
+  const base = lineFor(where.bar);
+  const verdict = judge(ex, base, where.bar, n);
+  const before = base[where.bar - 1];
+  const fits = ex.cantus ? intervalName(interval(ex.cantus[where.bar], n)) : before ? moveName(before, n) : '';
   score.hover(where.bar, n, verdict.allowed ? 'good' : 'bad');
   tip.textContent = verdict.allowed
-    ? `${pretty(n)}: ${intervalName(interval(ex.cantus[where.bar], n))}`
+    ? pretty(n) + (fits && ': ' + fits)
     : `${pretty(n)}: ${markText(verdict.reasons[0]).title}${verdict.reasons[0].bar > where.bar ? ` (${t('bar', { bar: where.bar + 2 }).toLowerCase()})` : ''}`;
   tip.className = verdict.allowed ? '' : 'bad';
   tip.hidden = false;
@@ -629,7 +663,7 @@ box.addEventListener('pointermove', (event) => {
     const inRange = where.note && where.note.step >= LOW.step && where.note.step <= HIGH.step;
     // Outside guided mode only a plain grey note follows the mouse.
     if (guided()) showTip(event, where);
-    else score.hover(where.bar, where.onOwnStaff && inRange && state.view === 'mine' && !finding() ? where.note : null, 'plain');
+    else score.hover(where.bar, where.onOwnStaff && inRange && state.view === 'mine' && !finding() && !isGiven(where.bar) ? where.note : null, 'plain');
     return;
   }
   if (!drag) return;
@@ -650,7 +684,7 @@ box.addEventListener('pointerleave', () => {
 box.addEventListener('pointerdown', (event) => {
   if (event.pointerType === 'mouse' || state.view === 'fux' || finding()) return;
   const { bar } = score.locate(event);
-  const n = line()[bar];
+  const n = isGiven(bar) ? null : line()[bar];
   drag = n ? { bar, note: n, y: event.clientY, step: n.step, moved: false } : null;
   if (drag) box.setPointerCapture(event.pointerId);
 });
@@ -673,7 +707,7 @@ box.addEventListener('click', (event) => {
   if (event.target.closest('.play-here')) return startPlaying(state.selected);
   const { bar, note: n, onOwnStaff } = score.locate(event);
   state.showResult = false;
-  const place = event.pointerType !== 'touch' && state.view === 'mine' && !finding() && onOwnStaff && n
+  const place = event.pointerType !== 'touch' && state.view === 'mine' && !finding() && !isGiven(bar) && onOwnStaff && n
     && n.step >= LOW.step && n.step <= HIGH.step;
   if (!place || line()[bar]?.step === n.step) {
     stopPlaying();
@@ -729,14 +763,6 @@ $('#hints').checked = settings.hints;
 $('#hints').onchange = (e) => { settings.hints = e.target.checked; saveSettings(); draw(); };
 $('#fold').onclick = () => { settings.piano = !settings.piano; saveSettings(); drawControls(); };
 
-$('#theme').onclick = () => {
-  const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
-  document.documentElement.dataset.theme = dark ? 'light' : 'dark';
-  try { localStorage.setItem('cc.theme', document.documentElement.dataset.theme); } catch { /* not saved */ }
-  drawScore();
-};
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawScore);
-
 document.addEventListener('keydown', (e) => {
   if ($('#dialog').open || e.target.matches('select, input[type=text]')) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
@@ -779,34 +805,30 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.popup
 
 // ----------------------------------------------------- list of exercises
 
+const lessonOf = (e) => course.flatMap((part) => part.lessons ?? []).find((lesson) => lesson.exercises.includes(e.id));
+
 function titleOf(e) {
+  const lesson = lessonOf(e);
+  if (lesson) return `${lessons.lessons[lesson.id].title} ${lesson.exercises.indexOf(e.id) + 1}`;
   if (drills.includes(e)) return t('drillTitle', { number: drills.indexOf(e) + 1 });
   return t('exerciseTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position] });
 }
 
-function exerciseLink(e, text) {
-  const link = el('a', '', text);
-  link.href = (drills.includes(e) ? '?drill=' : '?exercise=') + e.id;
-  return link;
+function sourceOf(e) {
+  if (ex.melody) return t(e.blank === 'all' ? 'melodySourceMode' : 'melodySource', { mode: ui.modeNames[ex.home.name[0]] });
+  return t(!drill ? 'exerciseSource' : drill.group === 'pupil' ? 'drillPupilSource' : 'drillSource', { figure: ex.figure });
 }
 
-// One row for each mode: its name, then above and below. Under it the drills, by number.
+// After an exercise: the next one, or the next lesson when this one is done.
+function nextLink() {
+  const lesson = lessonOf(following);
+  if (lesson && lesson !== lessonOf(chosen)) return link(lessonAddress(lesson), '', t('nextLesson', { title: lessons.lessons[lesson.id].title }));
+  return link(addressOf(following), '', t(ex.melody && !lesson ? 'nextPart' : 'nextExercise', { title: titleOf(following) }));
+}
+
+// The menu under the title: the lessons of this part, or all first-species exercises.
 function drawExerciseList() {
-  const passed = store.get('passed', []);
-  const entry = (e, text, done) => {
-    const link = exerciseLink(e, text);
-    if (e === chosen) link.setAttribute('aria-current', 'page');
-    if (passed.includes(e.id)) {
-      link.append(el('span', 'good', ' ✓'));
-      link.title = t(done);
-    }
-    return link;
-  };
-  const modes = Object.keys(ui.modeNames).map((final) => el('div', 'mode-row', el('span', '', ui.modeNames[final]),
-    ...exercises.filter((e) => e.final === final).map((e) => entry(e, ui.positions[e.position], 'passed'))));
-  const groups = Object.keys(ui.drillGroups).map((group) => el('div', 'drill-row', el('span', '', ui.drillGroups[group]),
-    el('div', '', ...drills.filter((e) => e.group === group).map((e) => entry(e, drills.indexOf(e) + 1, 'drillSolved')))));
-  $('#exercises nav').replaceChildren(el('p', 'soft', t('species1')), ...modes, el('p', 'soft', t('drills')), ...groups);
+  $('#exercises nav').replaceChildren(...(ex.melody ? lessonRows : species1Rows)({ lessons, ui, course, melodies, speciesExercises, drills, chosen }));
 }
 
 // ------------------------------------------------------------------- MIDI
@@ -845,15 +867,6 @@ $('#midi').onchange = () => {
   useMidi();
 };
 
-// ---------------------------------------------------------------- dialogs
-
-function openDialog(html) {
-  $('#dialog-body').innerHTML = html; // only our own files end up here
-  $('#dialog').showModal();
-}
-$('#help').onclick = async () => openDialog(await (await fetch('content/en/help.html')).text());
-$('#version').onclick = async () => openDialog(await (await fetch('content/en/whats-new.html')).text());
-
 // ------------------------------------------------------------------ start
 
 function openFirstEmpty() {
@@ -863,23 +876,14 @@ function openFirstEmpty() {
   score.center(state.selected);
 }
 
-$$('[data-t]').forEach((node) => (node.textContent = t(node.dataset.t)));
-$$('[data-label]').forEach((node) => {
-  node.setAttribute('aria-label', t(node.dataset.label));
-  if (node.tagName === 'BUTTON') node.title = t(node.dataset.label);
-});
+await startPage(ui, () => drawScore());
 $('#title').textContent = titleOf(chosen);
 document.title = titleOf(chosen) + ' · ' + t('appName');
 drawExerciseList();
-$('#source').textContent = t(!drill ? 'exerciseSource' : drill.group === 'pupil' ? 'drillPupilSource' : 'drillSource', { figure: ex.figure });
-$('#version').textContent = t('version', { version: version.trim() });
+$('#source').textContent = sourceOf(chosen);
 buildPiano($('#piano'), ex.range, (midi) => writeMidi(midi, false));
 drawPlay();
 openFirstEmpty();
 let resizing;
 addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(drawScore, 100); });
 if (settings.midi && midiSupported()) startMidi();
-if (!store.get('seenHelp', false)) {
-  store.set('seenHelp', true);
-  $('#help').click();
-}

@@ -1,0 +1,95 @@
+{
+  "parts": {
+    "voice": { "title": "One voice", "about": "Write a melody that stands by itself." },
+    "intervals": { "title": "Intervals and motion", "about": "How two notes sound together, and how two voices move." },
+    "twoVoices": { "title": "Two voices", "about": "First species: one note against each note of a given melody." },
+    "moreVoices": { "title": "Three and four voices", "about": "The same steps with full chords." },
+    "free": { "title": "Free counterpoint", "about": "Imitation, canon and fugue." },
+    "modern": { "title": "Harmonic and modern", "about": "Chromatic and atonal lines." }
+  },
+  "lessons": {
+    "home": {
+      "title": "The home note",
+      "blocks": [
+        { "text": "Counterpoint starts with one good melody. The practice melody is called a cantus firmus, Latin for “fixed song”. It has about ten to fourteen notes, all equally long, so nothing distracts from the line itself." },
+        { "text": "Every melody has a home note. It begins there, moves away and comes back. This one is by Fux, and its home note is D:" },
+        { "good": true, "notes": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"] },
+        { "text": "It uses only the white keys. White keys from D to D make the Dorian mode. Start from another note and the half steps fall in other places, so the melody gets another colour. From E it is called Phrygian:" },
+        { "good": true, "notes": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"] },
+        { "text": "If the last note isn't the home note, the melody stays in the air:" },
+        { "good": false, "notes": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "F4"], "bars": [11] },
+        { "text": "Sharps don't belong in these melodies. The only black key is B♭, which softens a line on its way down." }
+      ]
+    },
+    "leaps": {
+      "title": "Steps and leaps",
+      "blocks": [
+        { "text": "Imagine that every line is sung. Steps are the easiest, so most moves are steps. A few leaps keep the line alive." },
+        { "text": "These leaps are easy to hit: a third, a fourth, a fifth and an octave. A minor sixth is fine too, but only upwards." },
+        { "good": true, "notes": ["D4", "F4", "E4", "A4", "G4", "F4", "E4", "D4"] },
+        { "text": "These are not: a tritone, a major sixth, a seventh, and anything wider than an octave. Here is the tritone, F to B:" },
+        { "good": false, "notes": ["D4", "E4", "F4", "B4", "A4", "G4"], "bars": [3, 4] },
+        { "text": "After a leap of a fifth or more, turn back. The line then fills the gap it has just made." },
+        { "good": true, "notes": ["D4", "A4", "G4", "F4", "E4", "D4"] },
+        { "text": "If it runs on in the same direction, it sounds as if it is falling over:" },
+        { "good": false, "notes": ["D4", "A4", "B4", "C5", "B4", "A4"], "bars": [1, 2, 3] },
+        { "text": "Don't repeat a note directly. None of Fux's practice melodies does." }
+      ]
+    },
+    "shape": {
+      "title": "Shape and high point",
+      "blocks": [
+        { "text": "A good melody goes somewhere. The clearest way to do that is one highest note, reached only once." },
+        { "good": true, "notes": ["C4", "E4", "F4", "G4", "E4", "A4", "G4", "E4", "F4", "E4", "D4", "C4"] },
+        { "text": "Reach the same top twice and the second time no longer surprises:" },
+        { "good": false, "notes": ["C4", "E4", "A4", "G4", "E4", "A4", "G4", "E4", "F4", "E4", "D4", "C4"], "bars": [3, 6] },
+        { "text": "Keep the whole melody within an octave, so that any voice can sing it. Be careful with two leaps in the same direction: together they often make a seventh or a ninth." },
+        { "good": false, "notes": ["C4", "E4", "B4", "A4", "G4", "E4"], "bars": [1, 2, 3] },
+        { "text": "The single high point is modern advice, not a rule in Fux's book, though his six practice melodies all follow it. So the checker calls it “worth another look”, not a mistake." }
+      ]
+    },
+    "ending": {
+      "title": "The ending",
+      "blocks": [
+        { "text": "The last move decides whether a melody sounds finished. All of Fux's practice melodies end the same way: one step down to the home note." },
+        { "good": true, "notes": ["A4", "G4", "F4", "E4", "D4"] },
+        { "text": "Coming from below, or by a leap, is weaker:" },
+        { "good": false, "notes": ["A4", "G4", "F4", "C4", "D4"], "bars": [4, 5] },
+        { "text": "There is a second reason. Later you add another voice, and it will close in from the other side. Both voices can only do that if this one leaves room by coming from above." }
+      ]
+    },
+    "own": {
+      "title": "Your own melody",
+      "blocks": [
+        { "text": "Now write whole melodies. Start and end on the home note, and take the last step from above. Between them, look for these things:" },
+        { "list": ["Mostly steps, with a few leaps", "One highest note", "After a big leap, a turn back", "No more than an octave from lowest to highest"] },
+        { "text": "It helps to choose the high point first, somewhere past the middle, and then find a way there and back. Here is one of Fux's:" },
+        { "good": true, "notes": ["A3", "C4", "B3", "D4", "C4", "E4", "F4", "E4", "D4", "C4", "B3", "A3"] }
+      ]
+    }
+  },
+  "marks": {
+    "melodyStart": { "title": "Not the home note", "why": "The melody begins on its home note, here {home}." },
+    "melodyEnd": { "title": "Not the home note", "why": "The melody comes back to the home note where it began, here {home}." },
+    "melodyClose": { "title": "The last step", "why": "The note before the last is one step above the home note, so that the melody comes to rest by step from above." },
+    "sharpInMelody": { "title": "Note outside the mode", "why": "These melodies use the white keys. The only other note is B♭." },
+    "repeated": { "title": "Repeated note", "why": "The line stays on the same note. A cantus firmus keeps moving." },
+    "wideRange": { "title": "Wide range", "why": "From lowest to highest note the melody covers {anInterval}. Within an octave it is easier to sing." },
+    "noLeaps": { "title": "No leaps", "why": "The melody only moves by step. A leap or two would give it more life." }
+  },
+  "reasons": {
+    "melodyStart": "It doesn't begin on the home note",
+    "melodyEnd": "It doesn't end on the home note",
+    "melodyClose": "The last step comes from the wrong side",
+    "sharpInMelody": "A note outside the mode",
+    "repeated": "The same note twice in a row",
+    "leapNotTurned": "No turn back after a big leap",
+    "twoLeaps": "Two leaps in one direction are too wide together",
+    "twoPeaks": "The highest note comes twice"
+  },
+  "place": {
+    "first": "The melody begins at home.",
+    "beforeLast": "One step above the home note: the melody is ready to land.",
+    "last": "The melody is home again."
+  }
+}

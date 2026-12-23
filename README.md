@@ -1,6 +1,6 @@
 # Counterpoint curriculum
 
-A free, step-by-step course in counterpoint, based on Fux. So far it has Fux's ten first-species exercises.
+A free, step-by-step course in counterpoint, based on Fux. So far it teaches how to write a single melody, and first species with Fux's ten exercises.
 
 ## Start it
 
@@ -20,12 +20,17 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 
 | File | What it does |
 | --- | --- |
+| `js/melody.js` | the rules for a single melody |
 | `js/species1.js` | the rules of first species |
+| `js/drills.js` | spot the mistake |
 | `js/music.js` | notes and intervals |
-| `js/app.js` | the exercise page: input, modes, explanations |
+| `js/app.js` | `exercise.html`: input, modes, explanations |
+| `js/course.js`, `js/lesson.js` | `index.html` (the path) and `lesson.html` |
+| `js/page.js`, `js/lists.js` | what the pages share |
 | `js/score.js` | draws the staves |
 | `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
 | `content/en/` | every text the page shows, ready to be translated |
+| `content/course.json` | the order of parts, lessons and exercises |
 | `content/exercises/` | the melodies and Fux's answers |
 
 There is no build step: change a file and reload the page.

@@ -22,13 +22,14 @@ export class Score {
     this.box = box;
   }
 
+  // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
   // picture: { cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
   draw(picture) {
     const { Renderer, Stave, StaveNote, Accidental, TickContext } = window.VexFlow;
     this.picture = picture;
-    const bars = picture.cantus.length;
+    const bars = picture.line.length;
     this.arrange();
-    this.scale = this.box.clientWidth < 700 ? 1.12 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
+    this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
     const room = this.box.clientWidth / this.scale;
     this.bar = Math.max(MIN_BAR, (room - CLEF_WIDTH - 2) / bars);
     const width = CLEF_WIDTH + this.bar * bars + 2;
@@ -54,7 +55,7 @@ export class Score {
     }
 
     const { lineTop, cantusTop } = this;
-    for (const [top, notes, clef, own] of [[lineTop, picture.line, picture.clefs.line, true], [cantusTop, picture.cantus, picture.clefs.cantus, false]]) {
+    for (const [top, notes, clef, own] of [[lineTop, picture.line, picture.clefs.line, true], ...(picture.cantus ? [[cantusTop, picture.cantus, picture.clefs.cantus, false]] : [])]) {
       for (let i = 0; i < bars; i++) {
         const x = i === 0 ? 1 : this.left(i);
         const stave = new Stave(x, top - 40, i === 0 ? this.bar + CLEF_WIDTH - 1 : this.bar);
@@ -66,7 +67,8 @@ export class Score {
         if (!n) continue;
         const group = context.openGroup('note ' + ((own && picture.noteClass[i]) || ''));
         const vexNote = new StaveNote({ keys: [vexKey(n)], duration: 'w', clef });
-        const own_colour = own && picture.noteClass[i] === 'wrong' ? colours.getPropertyValue('--bad').trim() : ink;
+        const variable = own && { wrong: '--bad', given: '--soft' }[picture.noteClass[i]];
+        const own_colour = variable ? colours.getPropertyValue(variable).trim() : ink;
         vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
         vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
         if (n.alter) vexNote.addModifier(new Accidental(n.alter === 1 ? '#' : 'b'), 0);
@@ -87,6 +89,7 @@ export class Score {
     for (let i = 0; i < bars; i++) front.append(make('text', { x: this.middle(i), y: 11, class: 'label bar-number' }, i + 1));
     if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
     (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, 'hint')));
+    (picture.moves || []).forEach((m, i) => m && front.append(make('text', { x: this.left(i), y: this.labelY, class: 'label move ' + m.kind }, m.label)));
     picture.labels.forEach((label, i) => {
       if (!label) return;
       if (label.kind === 'perfect') front.append(make('circle', { cx: this.middle(i), cy: this.labelY - 4, r: 10.5, class: 'ring' }));
@@ -99,12 +102,18 @@ export class Score {
   // Works out the heights, with room for notes above and below the staff lines.
   arrange() {
     const { cantus, range, clefs, above } = this.picture;
-    const steps = cantus.map((n) => n.step);
     const own = { low: range[0].step, high: range[1].step, top: TOP_LINE_STEP[clefs.line] };
-    const given = { low: Math.min(...steps), high: Math.max(...steps), top: TOP_LINE_STEP[clefs.cantus] };
-    const [upper, lower] = above ? [own, given] : [given, own];
     const over = (s) => (s.high - s.top) * 5; // how far notes reach above the top line
     const under = (s) => (s.top - 8 - s.low) * 5; // and below the bottom line
+    if (!cantus) {
+      this.lineTop = Math.max(40, 28 + over(own));
+      this.labelY = this.lineTop + 40 + Math.max(24, 20 + under(own));
+      this.height = this.labelY + 10;
+      return;
+    }
+    const steps = cantus.map((n) => n.step);
+    const given = { low: Math.min(...steps), high: Math.max(...steps), top: TOP_LINE_STEP[clefs.cantus] };
+    const [upper, lower] = above ? [own, given] : [given, own];
     const upperTop = Math.max(40, 28 + over(upper));
     this.labelY = upperTop + 40 + Math.max(36, 26 + under(upper));
     const lowerTop = this.labelY + Math.max(32, 16 + over(lower));
@@ -163,7 +172,7 @@ export class Score {
     const box = this.svg.getBoundingClientRect();
     const x = (event.clientX - box.left) / this.scale;
     const y = (event.clientY - box.top) / this.scale;
-    const bar = Math.max(0, Math.min(this.picture.cantus.length - 1, Math.floor((x - CLEF_WIDTH) / this.bar)));
+    const bar = Math.max(0, Math.min(this.picture.line.length - 1, Math.floor((x - CLEF_WIDTH) / this.bar)));
     const step = Math.round(TOP_LINE_STEP[this.picture.clefs.line] - (y - this.lineTop) / 5);
     const [low, high] = this.picture.range;
     const onOwnStaff = y > this.yOf(high.step) - 6 && y < this.yOf(low.step) + 6;

@@ -1,0 +1,38 @@
+{
+  "tunes": {
+    "d": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "e": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+    "f": ["F3", "G3", "A3", "F3", "D3", "E3", "F3", "C4", "A3", "F3", "G3", "F3"],
+    "g": ["G3", "C4", "B3", "G3", "C4", "E4", "D4", "G4", "E4", "C4", "D4", "B3", "A3", "G3"],
+    "a": ["A3", "C4", "B3", "D4", "C4", "E4", "F4", "E4", "D4", "C4", "B3", "A3"],
+    "c": ["C4", "E4", "F4", "G4", "E4", "A4", "G4", "E4", "F4", "E4", "D4", "C4"]
+  },
+  "exercises": [
+    { "id": "home-1", "tune": "a", "changes": { "12": "E4" }, "choices": ["melodyStart", "melodyEnd", "tritoneLeap", "sharpInMelody"] },
+    { "id": "home-2", "tune": "g", "changes": { "10": "F#4" }, "choices": ["melodyStart", "melodyEnd", "seventhLeap", "sharpInMelody"] },
+    { "id": "home-3", "tune": "d", "blank": [1, 2, 10, 11] },
+    { "id": "home-4", "tune": "e", "blank": [1, 2, 9, 10] },
+
+    { "id": "leaps-1", "tune": "c", "changes": { "8": "B4" }, "choices": ["repeated", "tritoneLeap", "majorSixthLeap", "seventhLeap"] },
+    { "id": "leaps-2", "tune": "f", "changes": { "8": "D4" }, "choices": ["repeated", "tritoneLeap", "majorSixthLeap", "seventhLeap"] },
+    { "id": "leaps-3", "tune": "a", "changes": { "5": "A3" }, "counts": ["leapNotTurned"], "choices": ["repeated", "tritoneLeap", "leapNotTurned", "seventhLeap"] },
+    { "id": "leaps-4", "tune": "f", "blank": [3, 4, 5, 6, 7] },
+    { "id": "leaps-5", "tune": "a", "blank": [3, 4, 5, 6, 7, 8] },
+
+    { "id": "shape-1", "tune": "d", "changes": { "3": "A4" }, "counts": ["twoPeaks"], "choices": ["repeated", "twoPeaks", "seventhLeap", "melodyEnd"] },
+    { "id": "shape-2", "tune": "c", "changes": { "3": "B4" }, "counts": ["twoLeaps"], "choices": ["tritoneLeap", "twoPeaks", "twoLeaps", "repeated"] },
+    { "id": "shape-3", "tune": "g", "blank": [4, 5, 6, 7, 8, 9, 10] },
+    { "id": "shape-4", "tune": "c", "blank": [3, 4, 5, 6, 7, 8, 9] },
+
+    { "id": "ending-1", "tune": "d", "changes": { "10": "C4" }, "choices": ["melodyEnd", "melodyClose", "tritoneLeap", "repeated"] },
+    { "id": "ending-2", "tune": "f", "blank": [8, 9, 10, 11, 12] },
+    { "id": "ending-3", "tune": "a", "blank": [7, 8, 9, 10, 11, 12] },
+
+    { "id": "own-1", "tune": "d", "blank": "all" },
+    { "id": "own-2", "tune": "e", "blank": "all" },
+    { "id": "own-3", "tune": "f", "blank": "all" },
+    { "id": "own-4", "tune": "g", "blank": "all" },
+    { "id": "own-5", "tune": "a", "blank": "all" },
+    { "id": "own-6", "tune": "c", "blank": "all" }
+  ]
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (23 December 2026)
+
+- Part 1 of the course, One voice: five short lessons with examples to play, and 22 exercises.
+  You spot mistakes in a melody, fill gaps in Fux's melodies, and write whole melodies in six modes.
+- The first page now shows the whole path, with ticks and a Continue button.
+- A checker for a single melody, with its own guided, practice and test modes.
+- An exercise now lives at `exercise.html?exercise=...`. Older links still work.
+
 ## 0.3.0 (23 December 2026)
 
 - Spot the mistake: 17 drills, under the title menu. Find the bar, say what is wrong, then repair it.

@@ -101,6 +101,27 @@ input[type='checkbox'] { accent-color: var(--accent); width: 17px; height: 17px;
 #notice { margin-bottom: 8px; }
 #notice:empty { display: none; }
 
+/* The course and its lessons */
+a.app-name { color: inherit; font-weight: 700; text-decoration: none; }
+a.button { display: inline-block; padding: 6px 14px; border: 1px solid var(--edge); border-radius: 7px; background: var(--card); color: inherit; text-decoration: none; }
+a.button:hover { border-color: var(--soft); }
+a.button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+#course, #lesson { max-width: 720px; }
+#course .intro { align-items: center; margin-top: 14px; }
+.part { padding: 14px 20px; }
+.part h2 { margin: 0 0 2px; }
+.part.later { padding-block: 4px; }
+.part .drill-row { grid-template-columns: 200px 1fr; }
+.part .mode-row { grid-template-columns: 200px 84px 84px; justify-content: start; }
+.drill-row a.lesson-name { text-align: left; padding-left: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--soft); }
+.drill-row a.lesson-name:hover { background: none; text-decoration-color: currentColor; }
+#lesson h1 { margin-top: 14px; }
+#lesson h2 { margin-top: 22px; }
+.example { display: grid; grid-template-columns: 96px 1fr; align-items: center; padding-left: 14px; }
+.example-side { display: grid; gap: 6px; justify-items: start; }
+.example-score { overflow-x: auto; overflow-y: hidden; }
+.exercise-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
 /* Explanations */
 .chips { margin-bottom: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 .chips h2 { margin: 0 8px 0 0; }
@@ -120,18 +141,20 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 
 /* Score */
 #score { overflow-x: auto; overflow-y: hidden; touch-action: pan-x; padding: 6px 0; user-select: none; -webkit-user-select: none; cursor: pointer; }
-#score svg { display: block; margin-inline: auto; }
-#score .label { font-family: system-ui, sans-serif; stroke: none; }
+#score svg, .example svg { display: block; margin-inline: auto; }
+.label { font-family: system-ui, sans-serif; stroke: none; }
 .selected-bar { fill: var(--tint); stroke: none; }
 .playing-bar { fill: var(--accent); opacity: 0.18; stroke: none; }
-#score svg { fill: var(--ink); stroke: var(--ink); }
-#score .vf-stave path { stroke: var(--staff); }
+#score svg, .example svg { fill: var(--ink); stroke: var(--ink); }
+.vf-stave path { stroke: var(--staff); }
 #score .play-here { cursor: pointer; stroke: none; pointer-events: all; }
 .play-here rect { fill: transparent; }
 .play-here path { fill: var(--accent); }
-#score .bar-number { font-size: 9px; fill: var(--soft); text-anchor: middle; }
-#score .interval { font-size: 11px; font-weight: 600; text-anchor: middle; }
+.label.bar-number { font-size: 9px; fill: var(--soft); text-anchor: middle; }
+.label.interval { font-size: 11px; font-weight: 600; text-anchor: middle; }
 .interval.perfect { fill: var(--accent); } .interval.imperfect { fill: var(--good); } .interval.dissonant { fill: var(--bad); }
+.label.move { font-size: 10px; fill: var(--soft); text-anchor: middle; }
+.label.move.wrong { fill: var(--bad); font-weight: 600; }
 .ring { fill: none; stroke: var(--accent); stroke-width: 1; }
 .motion path { fill: none; stroke: var(--soft); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .motion.wrong path { stroke: var(--bad); stroke-width: 1.8; }
@@ -172,7 +195,12 @@ a { color: var(--accent); }
 /* Phone: score, explanation and piano fit on one screen. The introduction moves to the end. */
 @media (max-width: 700px) {
   header { padding: 4px 12px; }
-  header strong { font-size: 0.9rem; }
+  .app-name { font-size: 0.9rem; line-height: 1.2; }
+  .part { padding: 12px 14px; }
+  .part .drill-row { grid-template-columns: 1fr; }
+  .part .mode-row { grid-template-columns: 1fr 84px 84px; }
+  .example { grid-template-columns: 1fr; padding: 8px 0 0; }
+  .example-side { grid-auto-flow: column; justify-content: start; align-items: center; padding-left: 12px; }
   header button { padding: 4px 6px; font-size: 0.85rem; white-space: nowrap; }
   main { display: flex; flex-direction: column; padding: 0 12px 16px; }
   .intro { display: contents; }
