@@ -1,0 +1,72 @@
+// A short piece of music on a card, with a play button. Used in lessons and in quizzes.
+
+import { el, store } from './page.js';
+import { ui } from './content.js';
+import { note, interval } from './music.js';
+import { bestClef, leapMark } from './melody.js';
+import { motion } from './species1.js';
+import { Score } from './score.js';
+import { playNotes, silence, loadInstrument } from './sound.js';
+
+const settings = { sound: 'piano', bpm: 86, ...store.get('settings', {}) };
+let stop = () => {};
+export const stopExample = () => stop();
+
+// notes: the upper line. cantus: the lower one, if there are two. bars: the ones to show in red.
+// labels: names for the intervals and arrows, on by default. side: what stands under the play button.
+// Returns { node, draw, play }. Call draw() once the node is on the page.
+export function makeExample({ notes, cantus = null, bars = [], labels = true, side = null }) {
+  const line = notes.map(note), given = cantus && cantus.map(note);
+  const box = el('div', 'example-score');
+  const button = el('button', '', '▶');
+  button.setAttribute('aria-label', ui.play);
+  const steps = line.map((n) => n.step);
+  const score = new Score(box);
+  let playing = null;
+
+  const draw = () => score.draw({
+    line, cantus: given,
+    range: [line[steps.indexOf(Math.min(...steps))], line[steps.indexOf(Math.max(...steps))]],
+    above: true,
+    clefs: { line: bestClef(line), cantus: given && bestClef(given) },
+    playing,
+    noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
+    labels: line.map((n, i) => (given && labels ? interval(given[i], n) : null)),
+    motions: line.map((n, i) => (given && labels && i ? {
+      upper: Math.sign(n.midi - line[i - 1].midi),
+      lower: Math.sign(given[i].midi - given[i - 1].midi),
+      wrong: bars.includes(i + 1) && ['similar', 'parallel'].includes(motion(given[i - 1], given[i], line[i - 1], n)) && interval(given[i], n).kind === 'perfect',
+    } : null)),
+    moves: line.map((n, i) => (!given && labels && i && Math.abs(n.step - line[i - 1].step) > 1
+      ? { label: interval(line[i - 1], n).label, kind: leapMark(line[i - 1], n)?.level === 'mistake' ? 'wrong' : '' } : null)),
+  });
+
+  async function play() {
+    stop();
+    const timers = [];
+    let stopped = false;
+    const mine = stop = () => {
+      stopped = true;
+      timers.forEach(clearTimeout);
+      silence();
+      playing = null;
+      button.textContent = '▶';
+      button.setAttribute('aria-label', ui.play);
+      if (box.isConnected) draw();
+      stop = () => {};
+    };
+    playing = 0;
+    button.textContent = '■';
+    button.setAttribute('aria-label', ui.stop);
+    draw();
+    try { await loadInstrument(settings.sound); } catch { return mine(); }
+    if (stopped) return;
+    const length = 120 / settings.bpm;
+    const sounds = [line, given ?? []].flatMap((voice) => voice.map((n, i) => ({ midi: n.midi, at: i * length, length })));
+    playNotes(settings.sound, sounds).catch(mine);
+    line.forEach((_, i) => timers.push(setTimeout(() => { playing = i; draw(); score.center(i); }, i * length * 1000)));
+    timers.push(setTimeout(mine, line.length * length * 1000));
+  }
+  button.onclick = () => (playing === null ? play() : stop());
+  return { node: el('div', 'card example', el('div', 'example-side', button, side), box), draw, play };
+}

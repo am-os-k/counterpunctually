@@ -19,7 +19,7 @@ export const store = {
 export function el(tag, className, ...children) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  node.append(...children.filter((c) => c != null));
+  node.append(...children.filter((c) => c != null)); // null and undefined are left out
   return node;
 }
 
@@ -34,8 +34,12 @@ export const fill = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => 
 
 // Where an exercise or a drill can be opened.
 export const isDrill = (e) => Boolean(e.changes);
-export const addressOf = (e) => `exercise.html?${isDrill(e) ? 'drill' : 'exercise'}=${e.id}`;
+export const addressOf = (e) => (e.quiz ? 'quiz.html?quiz=' : isDrill(e) ? 'exercise.html?drill=' : 'exercise.html?exercise=') + e.id;
 export const lessonAddress = (lesson) => 'lesson.html?lesson=' + lesson.id;
+
+export function markPassed(id) {
+  store.set('passed', [...new Set([...store.get('passed', []), id])]);
+}
 
 // Fills in the words marked data-t, and makes the buttons at the top work.
 export async function startPage(ui, onTheme = () => {}) {

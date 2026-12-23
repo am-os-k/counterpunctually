@@ -81,10 +81,10 @@ for (const data of all.filter((e) => e.blank)) {
 
 test('the course lists every exercise once, and every lesson has its texts', () => {
   const listed = course.flatMap((part) => part.lessons ?? []);
-  assert.deepEqual(listed.flatMap((l) => l.exercises), exercises.map((e) => e.id));
+  assert.deepEqual(listed.flatMap((l) => l.exercises), [...exercises, ...read('content/exercises/intervals.json')].map((e) => e.id));
   for (const part of course) assert.ok(lessons.parts[part.id]);
   for (const lesson of listed) {
-    for (const block of lessons.lessons[lesson.id].blocks) if (block.notes) block.notes.forEach(note);
+    for (const block of lessons.lessons[lesson.id].blocks) if (block.notes) [...block.notes, ...(block.cantus ?? [])].forEach(note);
   }
 });
 
@@ -94,7 +94,7 @@ test('every mark of a melody has an explanation', () => {
 });
 
 test('files named in the pages exist', () => {
-  for (const page of ['index.html', 'exercise.html', 'lesson.html']) {
+  for (const page of ['index.html', 'exercise.html', 'lesson.html', 'quiz.html']) {
     const text = readFileSync(new URL('../' + page, import.meta.url), 'utf8');
     for (const [, path] of text.matchAll(/(?:src|href)="([^"]+\.(?:js|css|svg))"/g)) assert.ok(existsSync(new URL('../' + path, import.meta.url)), path);
   }

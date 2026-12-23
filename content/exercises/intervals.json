@@ -1,0 +1,13 @@
+[
+  { "id": "consonance-1", "quiz": "number", "count": 8 },
+  { "id": "consonance-2", "quiz": "kind", "count": 8 },
+  { "id": "consonance-3", "quiz": "kind", "count": 8, "byEar": true },
+  { "id": "motion-1", "quiz": "motion", "count": 8 },
+  { "id": "motion-2", "quiz": "motion", "count": 8, "byEar": true },
+  { "id": "rules-1", "quiz": "allowed", "count": 8 },
+  { "id": "rules-2", "quiz": "problem", "count": 8 },
+  { "id": "find-1", "quiz": "problem", "count": 12 },
+  { "id": "find-2", "from": "fux-f-below", "changes": { "9": "D3" }, "choices": ["fourth", "dissonance", "parallelPerfect", "hiddenPerfect"] },
+  { "id": "find-3", "from": "fux-a-above", "changes": { "9": "A4" }, "choices": ["fourth", "dissonance", "parallelPerfect", "hiddenPerfect"] },
+  { "id": "find-4", "from": "fux-e-above", "changes": { "6": "D5" }, "choices": ["fourth", "dissonance", "parallelPerfect", "hiddenPerfect"] }
+]

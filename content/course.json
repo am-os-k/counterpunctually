@@ -1,14 +1,8 @@
 [
-  { "id": "voice", "lessons": [
-    { "id": "home", "exercises": ["home-1", "home-2", "home-3", "home-4"] },
-    { "id": "leaps", "exercises": ["leaps-1", "leaps-2", "leaps-3", "leaps-4", "leaps-5"] },
-    { "id": "shape", "exercises": ["shape-1", "shape-2", "shape-3", "shape-4"] },
-    { "id": "ending", "exercises": ["ending-1", "ending-2", "ending-3"] },
-    { "id": "own", "exercises": ["own-1", "own-2", "own-3", "own-4", "own-5", "own-6"] }
-  ] },
-  { "id": "intervals" },
-  { "id": "twoVoices", "species1": true },
-  { "id": "moreVoices" },
-  { "id": "free" },
-  { "id": "modern" }
+  {"id": "voice", "lessons": [{"id": "home", "exercises": ["home-1", "home-2", "home-3", "home-4"]}, {"id": "leaps", "exercises": ["leaps-1", "leaps-2", "leaps-3", "leaps-4", "leaps-5"]}, {"id": "shape", "exercises": ["shape-1", "shape-2", "shape-3", "shape-4"]}, {"id": "ending", "exercises": ["ending-1", "ending-2", "ending-3"]}, {"id": "own", "exercises": ["own-1", "own-2", "own-3", "own-4", "own-5", "own-6"]}]},
+  {"id": "intervals", "lessons": [{"id": "consonance", "exercises": ["consonance-1", "consonance-2", "consonance-3"]}, {"id": "motion", "exercises": ["motion-1", "motion-2"]}, {"id": "rules", "exercises": ["rules-1", "rules-2"]}, {"id": "find", "exercises": ["find-1", "find-2", "find-3", "find-4"]}]},
+  {"id": "twoVoices", "species1": true},
+  {"id": "moreVoices"},
+  {"id": "free"},
+  {"id": "modern"}
 ]

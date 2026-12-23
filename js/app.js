@@ -7,24 +7,13 @@ import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.j
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadInstrument } from './sound.js';
-import { $, $$, load, store, el, link, fill, isDrill, addressOf, lessonAddress, startPage } from './page.js';
+import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
+import { ui, words, lessons, speciesExercises, drills, bellermann, inOrder, lessonOf, titleOf, nextLink, t } from './content.js';
 import { lessonRows, species1Rows } from './lists.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
 
 // ---------------------------------------------------------------- loading
 
-const [ui, words, lessons, course, speciesExercises, drills, tunes] = await Promise.all([
-  load('content/en/ui.json'),
-  load('content/en/species1.json'),
-  load('content/en/lessons.json'),
-  load('content/course.json'),
-  load('content/exercises/species1-fux.json'),
-  load('content/exercises/species1-drills.json'),
-  load('content/exercises/melody.json'),
-]);
-Object.assign(words.marks, lessons.marks);
-Object.assign(words.reasons, lessons.reasons);
-const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
 
@@ -32,9 +21,8 @@ window.VexFlow.setFonts('Bravura', 'Academico');
 // Without either, the last one opens again.
 const address = new URLSearchParams(location.search);
 const wanted = address.get('exercise') ?? address.get('drill') ?? store.get('last', '');
-const inOrder = [...melodies, ...speciesExercises, ...drills];
-const chosen = inOrder.find((e) => e.id === wanted) ?? inOrder[0];
-const following = inOrder[inOrder.indexOf(chosen) + 1];
+const here = inOrder.filter((e) => !e.quiz); // the short questions have their own page
+const chosen = here.find((e) => e.id === wanted) ?? here[0];
 store.set('last', chosen.id);
 
 const drill = isDrill(chosen) ? makeDrill(chosen, speciesExercises) : null;
@@ -47,7 +35,6 @@ const BARS = ex.answer.length;
 const isGiven = (bar) => Boolean(ex.given?.[bar]); // written by Fux, not by you
 const [LOW, HIGH] = ex.range.map(note);
 
-const t = (key, values) => fill(ui[key], values);
 
 // ---------------------------------------------------------- what is stored
 
@@ -140,7 +127,7 @@ function write(n, { bar = state.selected } = {}) {
   saveLines();
   stopPlaying();
   sound([bar]);
-  if (drill && repaired() && !drill.shown) markPassed();
+  if (drill && repaired() && !drill.shown) tick();
   // Guided mode waits for Next, so that you can read the explanation first.
   if (!guided() && !drill && bar < BARS - 1) {
     const empty = line().findIndex((note, i) => i > bar && !note);
@@ -250,14 +237,14 @@ function runCheck() {
   state.result = check(ex, line());
   state.showResult = true;
   if (mode === 'test' && !state.result.mistakes.length) {
-    markPassed();
+    tick();
   }
   draw();
   $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
-function markPassed() {
-  store.set('passed', [...new Set([...store.get('passed', []), ex.id])]);
+function tick() {
+  markPassed(ex.id);
   drawExerciseList();
 }
 
@@ -539,7 +526,7 @@ function drillParts() {
 
   if (repaired()) {
     return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t('drillCompare')),
-      following ? el('p', '', nextLink()) : ''];
+      el('p', '', nextLink(chosen))];
   }
   return [el('h2', '', t('drillRepair')), el('p', '', t(line().every(Boolean) ? 'drillRepairHelp' : 'drillEmpty')), ...drill.mistakesIn(line()).map(explain)];
 }
@@ -579,8 +566,8 @@ function resultParts() {
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
-    parts.push(el('p', 'soft', t('resultCompare')));
-    parts.push(el('p', '', nextLink()));
+    parts.push(el('p', 'soft', t(bellermann.includes(chosen) ? 'bellermannCompare' : 'resultCompare')));
+    parts.push(el('p', '', nextLink(chosen)));
   }
   return parts;
 }
@@ -805,30 +792,16 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.popup
 
 // ----------------------------------------------------- list of exercises
 
-const lessonOf = (e) => course.flatMap((part) => part.lessons ?? []).find((lesson) => lesson.exercises.includes(e.id));
-
-function titleOf(e) {
-  const lesson = lessonOf(e);
-  if (lesson) return `${lessons.lessons[lesson.id].title} ${lesson.exercises.indexOf(e.id) + 1}`;
-  if (drills.includes(e)) return t('drillTitle', { number: drills.indexOf(e) + 1 });
-  return t('exerciseTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position] });
-}
-
 function sourceOf(e) {
   if (ex.melody) return t(e.blank === 'all' ? 'melodySourceMode' : 'melodySource', { mode: ui.modeNames[ex.home.name[0]] });
+  if (bellermann.includes(e)) return t('bellermannSource', { page: e.page });
   return t(!drill ? 'exerciseSource' : drill.group === 'pupil' ? 'drillPupilSource' : 'drillSource', { figure: ex.figure });
-}
-
-// After an exercise: the next one, or the next lesson when this one is done.
-function nextLink() {
-  const lesson = lessonOf(following);
-  if (lesson && lesson !== lessonOf(chosen)) return link(lessonAddress(lesson), '', t('nextLesson', { title: lessons.lessons[lesson.id].title }));
-  return link(addressOf(following), '', t(ex.melody && !lesson ? 'nextPart' : 'nextExercise', { title: titleOf(following) }));
 }
 
 // The menu under the title: the lessons of this part, or all first-species exercises.
 function drawExerciseList() {
-  $('#exercises nav').replaceChildren(...(ex.melody ? lessonRows : species1Rows)({ lessons, ui, course, melodies, speciesExercises, drills, chosen }));
+  const lesson = lessonOf(chosen);
+  $('#exercises nav').replaceChildren(...(lesson ? lessonRows(lesson.part.id, chosen) : species1Rows(chosen)));
 }
 
 // ------------------------------------------------------------------- MIDI
@@ -877,6 +850,7 @@ function openFirstEmpty() {
 }
 
 await startPage(ui, () => drawScore());
+if (bellermann.includes(chosen)) $('[data-view=fux]').textContent = t('possibleAnswer');
 $('#title').textContent = titleOf(chosen);
 document.title = titleOf(chosen) + ' · ' + t('appName');
 drawExerciseList();

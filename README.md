@@ -1,6 +1,6 @@
 # Counterpoint curriculum
 
-A free, step-by-step course in counterpoint, based on Fux. So far it teaches how to write a single melody, and first species with Fux's ten exercises.
+A free, step-by-step course in counterpoint, based on Fux. So far it teaches how to write a single melody, how two voices sound and move together, and first species with Fux's ten exercises and ten more on melodies by Bellermann.
 
 ## Start it
 
@@ -23,15 +23,17 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/melody.js` | the rules for a single melody |
 | `js/species1.js` | the rules of first species |
 | `js/drills.js` | spot the mistake |
+| `js/quiz.js`, `js/quizpage.js` | the short questions of part 2, and their page `quiz.html` |
 | `js/music.js` | notes and intervals |
 | `js/app.js` | `exercise.html`: input, modes, explanations |
 | `js/course.js`, `js/lesson.js` | `index.html` (the path) and `lesson.html` |
-| `js/page.js`, `js/lists.js` | what the pages share |
+| `js/page.js`, `js/content.js`, `js/lists.js`, `js/example.js` | what the pages share |
 | `js/score.js` | draws the staves |
 | `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
 | `content/en/` | every text the page shows, ready to be translated |
 | `content/course.json` | the order of parts, lessons and exercises |
-| `content/exercises/` | the melodies and Fux's answers |
+| `content/exercises/` | the melodies and answers |
+| `tools/find-answer.mjs` | looks for a good answer to a given melody |
 
 There is no build step: change a file and reload the page.
 
@@ -39,12 +41,13 @@ There is no build step: change a file and reload the page.
 
     node --test
 
-They check that Fux's ten first-species answers contain no mistakes, that planted mistakes are found, and that guided mode never leads into a dead end.
+They check that Fux's ten first-species answers contain no mistakes, that every short question has the right answer, that planted mistakes are found, and that guided mode never leads into a dead end.
 
 ## Licence and credits
 
 GPL-3.0-or-later, see `LICENSE`.
 
 - Exercises: Johann Joseph Fux, *Gradus ad Parnassum* (1725), from the digital edition by Mark Gotham, github.com/MarkGotham/species (scores CC0).
+- More melodies: Heinrich Bellermann, *Der Contrapunkt*, 4th edition (1901), pp. 120-122.
 - Sounds: Versilian Community Sample Library, github.com/sgossner/VCSL (CC0), shortened and converted to MP3.
 - Notation: VexFlow 5.12.0 (MIT) with the fonts Bravura and Academico (SIL Open Font Licence). Licences in `vendor/vexflow/`.

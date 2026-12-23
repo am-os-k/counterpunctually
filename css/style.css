@@ -117,9 +117,16 @@ a.button.main { background: var(--accent); border-color: var(--accent); color: v
 .drill-row a.lesson-name:hover { background: none; text-decoration-color: currentColor; }
 #lesson h1 { margin-top: 14px; }
 #lesson h2 { margin-top: 22px; }
+#lesson ul { margin: 0 0 8px; padding-left: 24px; }
 .example { display: grid; grid-template-columns: 96px 1fr; align-items: center; padding-left: 14px; }
 .example-side { display: grid; gap: 6px; justify-items: start; }
 .example-score { overflow-x: auto; overflow-y: hidden; }
+.quiz-panel { padding: 14px 20px; }
+.quiz-panel .count { float: right; font-weight: 400; font-size: 0.95rem; }
+.quiz-panel .reasons { margin-bottom: 14px; }
+#quiz { max-width: 720px; }
+button.right:disabled { opacity: 1; border-color: var(--good); color: var(--good); font-weight: 600; }
+button.missed:disabled { opacity: 1; border-color: var(--bad); color: var(--bad); }
 .exercise-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
 /* Explanations */
