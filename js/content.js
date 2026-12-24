@@ -57,7 +57,7 @@ export const subjects = course.map((subject) => {
     groups: Object.entries(step.groups ?? {}).map(([id, items]) => {
       const all = items.map(byId);
       // A long group has a page of its own that leads to its exercises.
-      return { title: lessons.pages[step.page].groups[id], items: all, page: all[0].write ? all[0] : null };
+      return { title: lessons.pages[step.page].groups[id], items: all, page: all[0].reading ? all[0] : null };
     }),
   }));
   return made;

@@ -74,6 +74,7 @@ export function barMarks(ex, bar, chord) {
     if (accidental(ex.signature, n) && !isRaisedLeadingNote(ex, n) && !flatB && !(bar === last && isRaisedThird(ex, n))) add(raises(ex) ? 'foreignNote' : 'foreignNoteNoSharp', 'mistake', [v]);
   });
 
+  chord.forEach((n, v) => n && bar !== last - 1 && isRaisedLeadingNote(ex, n) && add('earlyLeadingNote', 'weak', [v]));
   if (bass) {
     if ((bar === 0 || bar === last) && !isHome(ex, bass)) add(bar ? 'trioEnd' : 'trioStart', 'mistake', [low]);
     chord.forEach((n, v) => {
