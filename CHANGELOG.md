@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0 (24 December 2026)
+
+- 42 exercises with an answer by a historical teacher or pupil: 30 by Bellermann, 6 by Beethoven, 4 by Fétis and 2 by Albrechtsberger. Eight of them replace an answer that the checker had worked out.
+- Third and fourth species: two more exercises each in the Practice step, on Fux's melody in G.
+- Two real mistakes by Beethoven as a pupil of Albrechtsberger, in second and fourth species.
+
 ## 0.18.0 (24 December 2026)
 
 - New subject: three voices, second species, with ideas, three pages of examples, 16 sets of mistakes, practice, test and further practice against 28 melodies.
