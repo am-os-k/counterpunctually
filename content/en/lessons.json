@@ -5557,7 +5557,7 @@
       },
       {
        "good": true,
-       "say": "The octave instead “contributes more to the harmony”.",
+       "say": "The octave in its place. A unison “contributes less to the harmony”, says his teacher.",
        "voices": {
         "upper": [
          "A4",
@@ -5584,13 +5584,13 @@
     {
      "rule": "Variety in every line",
      "id": "trio-variety",
-     "text": "Joseph’s line below is correct. But his teacher points out that his own moves more by step, and touches A only once.",
+     "text": "Two versions of the same six bars. Both are correct, but the second middle voice moves more by step and touches A only once. Can you hear why Fux prefers it?",
      "marks": [],
      "ear": true,
      "examples": [
       {
-       "good": false,
-       "say": "Joseph’s middle voice leaps, and comes back to A.",
+       "good": true,
+       "say": "Joseph’s middle voice leaps, and comes back to A. His teacher says that it cannot be rejected.",
        "voices": {
         "upper": [
          "G4",
@@ -5616,19 +5616,11 @@
          "G3",
          "C3"
         ]
-       },
-       "bars": [
-        2,
-        3,
-        4
-       ],
-       "wrong": [
-        "middle"
-       ]
+       }
       },
       {
        "good": true,
-       "say": "The teacher’s middle voice comes down by step.",
+       "say": "The teacher’s middle voice comes down by step. He finds this more natural and more varied.",
        "voices": {
         "upper": [
          "G4",
@@ -5784,7 +5776,7 @@
     {
      "rule": "The last chord",
      "id": "trio-last",
-     "text": "“If the minor third, do you not feel that it is not strong enough to conclude?” In Dorian, Mixolydian and Aeolian the pull upwards is a raised note. Where the home triad is minor, Fux leaves the third out.",
+     "text": "Of a minor third Aloysius asks: “do you not feel that it is not strong enough to conclude an ending?” In Dorian, Mixolydian and Aeolian the pull upwards is a raised note. Where the home triad is minor, Fux leaves the third out.",
      "marks": [
       "trioEnd",
       "trioMinorEnd",

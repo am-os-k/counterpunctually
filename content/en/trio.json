@@ -50,7 +50,7 @@
   },
   "trioHiddenUpper": {
    "title": "Hidden between the upper two",
-   "why": "The {voices} voices move in the same direction into {anInterval}. The rules also count between the upper voices, “where it can be done”."
+   "why": "The {voices} voices move in the same direction into {anInterval}. The rules also count between the upper voices, “wherever it can be done”."
   },
   "trioTwice": {
    "title": "Same perfect interval twice",
@@ -118,7 +118,7 @@
  },
  "teacher": {
   "trio-pupil-1": {
-   "trioAllSame": "The teacher adds what comes of it. Between the upper two voices a fifth is reached in direct motion, “and what is worse”, it is a false fifth, from B to F."
+   "trioAllSame": "The teacher adds what comes of it. Between the upper two voices a fifth is reached in direct motion. “What is worse”, it is a false fifth, from B to F."
   },
   "trio-pupil-2": {
    "trioUnison": "Joseph wanted to repair a hidden fifth. The teacher gives three objections: two similar places follow right after it, the unison “contributes less to the harmony than the octave”, and the voice goes too high for its staff."
