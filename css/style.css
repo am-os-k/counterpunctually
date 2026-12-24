@@ -223,12 +223,12 @@ a { color: var(--accent); }
   .edit button { flex-shrink: 0; }
   .edit button { padding: 6px 5px; min-width: 30px; min-height: 42px; }
   #fold { font-size: 0.75rem; }
-  /* The note lengths get a row of their own, above the other tools */
-  .edit:has(#lengths:not([hidden])) { flex-wrap: wrap; row-gap: 6px; }
-  .edit:has(#lengths:not([hidden])) #tools { display: contents; }
-  .edit #lengths { flex: 1 0 100%; }
-  body:has(.edit #lengths:not([hidden])) #panel { scroll-margin-bottom: 235px; }
-  .edit #lengths button { flex: 1; min-height: 36px; display: grid; place-items: center; }
+  /* The note lengths need room. While the piano is open its black keys do the work of these three. */
+  .edit:has(#lengths:not([hidden])):has(#fold[aria-expanded='true']) [data-alter] { display: none; }
+  .edit:has(#lengths:not([hidden])):has(#fold[aria-expanded='false']) { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+  .edit:has(#lengths:not([hidden])):has(#fold[aria-expanded='false']) #tools { flex-wrap: wrap; }
+  .edit #lengths { padding: 2px; }
+  .edit #lengths button { min-width: 34px; min-height: 38px; padding: 3px; display: grid; place-items: center; }
   .edit .spacer { min-width: 0; margin-left: -3px; }
   #play { min-width: 0; }
   #play .word { display: none; }

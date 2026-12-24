@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.1 (24 December 2026)
+
+- On a small phone screen in fifth species, the note lengths and the tools fit in one row. While the piano is open, its black keys replace the buttons for sharp, flat and natural.
+- An exercise opens with both staves in view above the piano.
+
 ## 0.14.0 (24 December 2026)
 
 - Fifth species, florid counterpoint, as a new subject with the same six steps: the ideas, four pages of good and bad examples, mistakes, practice, a test and further practice.

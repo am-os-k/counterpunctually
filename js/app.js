@@ -997,6 +997,9 @@ $('#source').textContent = sourceOf(chosen);
 buildPiano($('#piano'), ex.range, (midi) => writeMidi(midi, false), ex.signature);
 drawPlay();
 openFirstEmpty();
+// On a small screen the bar with the piano would cover the lower staff.
+const hidden = $('.score-card').getBoundingClientRect().bottom + 8 - $('.input-bar').getBoundingClientRect().top;
+if (hidden > 0) scrollBy(0, Math.min(hidden, $('.score-card').getBoundingClientRect().top));
 let resizing;
 addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(drawScore, 100); });
 if (settings.midi && midiSupported()) startMidi();
