@@ -1,36 +1,96 @@
-// A lesson: a short text with examples you can play, then its exercises.
+// A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
-import { $, store, el, link, addressOf, lessonAddress, startPage } from './page.js';
-import { ui, lessons, allLessons, byId, kindOf, t } from './content.js';
+import { $, store, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
+import { ui, path, byId, stepOf, isDone, titleOf, onward, t } from './content.js';
+import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
 
-const wanted = new URLSearchParams(location.search).get('lesson');
-const lesson = allLessons.find((l) => l.id === wanted) ?? allLessons[0];
-const following = allLessons[allLessons.indexOf(lesson) + 1];
+const wanted = byId(new URLSearchParams(location.search).get('lesson'));
+const page = wanted?.reading ? wanted : path[0];
+const step = stepOf(page);
+store.set('last', page.id);
 const examples = [];
 
-const parts = lessons.lessons[lesson.id].blocks.map((block) => {
-  if (block.text) return el('p', '', block.text);
-  if (block.list) return el('ul', '', ...block.list.map((text) => el('li', '', text)));
-  const example = makeExample({ ...block, side: el('strong', block.good ? 'good' : 'bad', block.good ? ui.soundsRight : ui.soundsWrong) });
+function exampleCard(data) {
+  const example = makeExample({ ...data, side: el('strong', data.good ? 'good' : 'bad', data.good ? ui.soundsRight : ui.soundsWrong) });
+  example.node.append(el('p', 'say', data.say));
   examples.push(example);
   return example.node;
-});
-const passed = store.get('passed', []);
-const buttons = lesson.exercises.map((id, i) => link(addressOf(byId(id)), 'button',
-  el('span', 'soft', `${i + 1} `), kindOf(byId(id)), passed.includes(id) ? el('span', 'good', ' ✓') : null));
+}
+
+function ruleSection(rule) {
+  const section = el('section', 'rule', el('h2', '', rule.rule), el('p', '', rule.text), ...rule.examples.map(exampleCard),
+    rule.ear ? el('p', 'soft', ui.byEarOnly) : null);
+  section.id = rule.id;
+  return section;
+}
+
+const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', ...head.map((c) => el('th', '', c)))),
+  el('tbody', '', ...rows.map((row) => el('tr', '', ...row.map((c) => el('td', '', c))))));
+
+// One question: wrong answers can be tried again, and the right one brings the explanation.
+function questionCard({ ask, answers, right, why }, onRight) {
+  const said = el('p', '');
+  const buttons = answers.map((text, i) => {
+    const button = el('button', '', text);
+    button.onclick = () => {
+      if (i !== right) {
+        button.disabled = true;
+        button.classList.add('missed');
+        said.replaceChildren(el('span', 'bad', ui.tryAgain));
+        return;
+      }
+      buttons.forEach((b) => (b.disabled = true));
+      button.classList.add('right');
+      said.replaceChildren(el('strong', 'good', ui.right + ' '), why);
+      onRight();
+    };
+    return button;
+  });
+  const node = el('div', 'question', el('h3', '', ask), el('div', 'answers', ...buttons), said);
+  node.setAttribute('aria-live', 'polite');
+  return node;
+}
+
+function questions() {
+  let open = page.questions.length;
+  return el('section', 'card questions', el('h2', '', ui.checkYourself), el('p', 'soft', ui.checkYourselfHelp),
+    ...page.questions.map((q) => questionCard(q, () => {
+      open--;
+      if (!open) finish();
+    })));
+}
+
+function finish() {
+  markPassed(page.id);
+  drawPath(page);
+}
+
+const groups = () => step.groups.map((group) => el('section', 'card part', el('h2', '', group.title),
+  el('div', 'exercise-buttons', ...group.items.map((e, i) => link(addressOf(e), 'button', el('span', 'soft', `${i + 1} `),
+    e.changes ? '' : titleOf(e), isDone(e) ? el('span', 'good', ' ✓') : null)))));
 
 const drawAll = () => examples.forEach((example) => example.draw());
 await startPage(ui, drawAll);
-document.title = lesson.title + ' · ' + ui.appName;
+document.title = page.title + ' · ' + ui.appName;
+const text = page.html ? await loadHtml(page.html) : null;
+const next = el('div', 'onward', ...onward(page));
+// A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
+if (page.rules) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
-  el('h1', '', lesson.title), ...parts,
-  el('h2', '', ui.exercises), el('div', 'exercise-buttons', ...buttons),
-  following ? el('p', '', link(lessonAddress(following), '', t('nextLesson', { title: following.title }))) : '',
+  el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
+  ...(text ? text.childNodes : []),
+  page.table ? table(page.table) : '',
+  ...(page.rules ?? []).map(ruleSection),
+  ...(page.questions ? [questions()] : []),
+  ...(page.groups ? groups() : []),
+  next,
 );
+drawPath(page);
 drawAll();
+if (location.hash) $(location.hash)?.scrollIntoView();
 let resizing;
 addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(drawAll, 100); });

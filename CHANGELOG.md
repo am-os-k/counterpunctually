@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 (24 December 2026)
+
+- The course is rebuilt as subjects, each with the same six steps: ideas, examples, mistakes, practice, test, further practice.
+  So far: the cantus firmus and first species. Intervals and motion are now part of the examples of first species.
+- The introduction and the texts on ideas, with five questions each.
+- 31 rules with good and bad examples to play. The tests check every example against the rules.
+- A strip at the top of every page shows the steps. It replaces the menu under the title.
+- The test step gives no help. Practice has Guided and By yourself. Any exercise finished without mistakes gets a tick.
+- Six new lines with mistakes in a single melody, one with two mistakes and one with three.
+- New in the checker: a leap when the voices close in on an octave or unison (a mistake, after Fux), notes that spell out a chord (worth another look, after Schenker), and the octave downwards is now a mistake in a cantus firmus (after Bellermann).
+- Each explanation links to the rule it is about.
+- `source.html` holds the full translations of Bellermann's chapter on melody and Fux's first lesson, with their music examples.
+
 ## 0.5.1 (24 December 2026)
 
 - Parallel and similar motion: the explanations now say that they are not allowed into fifths and octaves, and why.

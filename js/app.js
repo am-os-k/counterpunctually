@@ -8,8 +8,8 @@ import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadInstrument } from './sound.js';
 import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, speciesExercises, drills, bellermann, inOrder, lessonOf, titleOf, nextLink, t } from './content.js';
-import { lessonRows, species1Rows } from './lists.js';
+import { ui, words, lessons, speciesExercises, bellermann, inOrder, stepOf, titleOf, ruleLink, onward, t } from './content.js';
+import { drawPath } from './path.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
 
 // ---------------------------------------------------------------- loading
@@ -21,7 +21,7 @@ window.VexFlow.setFonts('Bravura', 'Academico');
 // Without either, the last one opens again.
 const address = new URLSearchParams(location.search);
 const wanted = address.get('exercise') ?? address.get('drill') ?? store.get('last', '');
-const here = inOrder.filter((e) => !e.quiz); // the short questions have their own page
+const here = inOrder.filter((e) => !e.quiz && !e.reading); // those have their own pages
 const chosen = here.find((e) => e.id === wanted) ?? here[0];
 store.set('last', chosen.id);
 
@@ -41,7 +41,10 @@ const [LOW, HIGH] = ex.range.map(note);
 const settings = { mode: 'guided', hints: true, piano: true, sound: 'piano', bpm: 86, midi: false, midiName: '', ...store.get('settings', {}) };
 const saveSettings = () => store.set('settings', settings);
 
-let mode = drill ? 'drill' : settings.mode;
+// Practice gives help, the test gives none. In further practice you choose.
+const { id: step, about: stepAbout, items: stepItems } = stepOf(chosen);
+const MODES = { practice: ['guided', 'practice'], test: ['test'] }[step] ?? ['guided', 'practice', 'test'];
+let mode = drill ? 'drill' : step === 'practice' ? chosen.start ?? 'guided' : step === 'test' ? 'test' : settings.mode;
 
 const emptyLine = () => Array.from({ length: BARS }, (_, i) => ex.given?.[i] ?? null);
 const saved = store.get('lines.' + ex.id, {});
@@ -236,16 +239,14 @@ function runCheck() {
   notify('');
   state.result = check(ex, line());
   state.showResult = true;
-  if (mode === 'test' && !state.result.mistakes.length) {
-    tick();
-  }
+  if (!state.result.mistakes.length) tick();
   draw();
   $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 function tick() {
   markPassed(ex.id);
-  drawExerciseList();
+  drawPath(chosen);
 }
 
 // ------------------------------------------------------ spot the mistake
@@ -401,7 +402,7 @@ const intervalName = (iv) => `${words.quality[iv.quality]} ${words.number[iv.num
 const markText = (m) => {
   const values = m.home ? { home: pretty(m.home) } : m.interval ? { interval: m.id === 'sameInterval' ? words.number[m.interval.number] : intervalName(m.interval) } : {};
   if (values.interval) values.anInterval = withArticle(values.interval);
-  const { title, why } = words.marks[m.id];
+  const { title, why } = words.marks[ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : m.id];
   const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
   return { title: fill(title, values), why: fill(why, values) + hint };
 };
@@ -409,7 +410,8 @@ const markText = (m) => {
 function markBox(m, level) {
   const { title, why } = markText(m);
   const where = m.from === undefined ? '' : t('moveInto', { from: m.from + 1, to: m.bar + 1 });
-  return el('div', 'mark ' + level, el('strong', '', where + title), el('p', '', why));
+  const rule = ruleLink(m.id, ex.melody);
+  return el('div', 'mark ' + level, el('strong', '', where + title), el('p', '', why, rule && ' ', rule ?? ''));
 }
 
 function drawPanel() {
@@ -526,7 +528,7 @@ function drillParts() {
 
   if (repaired()) {
     return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t('drillCompare')),
-      el('p', '', nextLink(chosen))];
+      el('div', 'onward', ...onward(chosen))];
   }
   return [el('h2', '', t('drillRepair')), el('p', '', t(line().every(Boolean) ? 'drillRepairHelp' : 'drillEmpty')), ...drill.mistakesIn(line()).map(explain)];
 }
@@ -560,14 +562,15 @@ function resultParts() {
       select(m.bar);
       sound(m.from !== undefined ? [m.from, m.bar] : [m.bar]);
     };
-    return button;
+    const rule = ruleLink(m.id, ex.melody);
+    return el('div', 'result', button, rule);
   };
   const parts = [el('h2', count ? 'bad' : 'good', title), ...mistakes.map(row)];
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
     parts.push(el('p', 'soft', t(bellermann.includes(chosen) ? 'bellermannCompare' : 'resultCompare')));
-    parts.push(el('p', '', nextLink(chosen)));
+    parts.push(el('div', 'onward', ...onward(chosen)));
   }
   return parts;
 }
@@ -583,9 +586,10 @@ function drawControls() {
   press($$('#views button'), (b) => b.dataset.view === state.view);
   press($$('#voices button'), (b) => b.dataset.voice === playVoice);
   press($$('[data-alter]'), (b) => Boolean(n) && Number(b.dataset.alter) === n.alter);
-  $('#modes').hidden = Boolean(drill);
+  $('#modes').hidden = Boolean(drill) || MODES.length < 2;
+  $$('#modes button').forEach((b) => (b.hidden = !MODES.includes(b.dataset.mode)));
   $('#views').hidden = !state.result && !fux && !(drill && !finding() && repaired());
-  $('#mode-help').textContent = t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''));
+  $('#mode-help').textContent = (stepItems[0] === chosen ? stepAbout + ' ' : '') + t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''));
   $('#hints-label').hidden = !guided();
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
   $('#tools').hidden = $('#fold').hidden = finding();
@@ -712,8 +716,11 @@ $$('#modes button').forEach((b) => (b.onclick = () => {
   if (b.dataset.mode === mode) return;
   stopPlaying();
   dropBlocked();
-  settings.mode = mode = b.dataset.mode;
-  saveSettings();
+  mode = b.dataset.mode;
+  if (step === 'more') {
+    settings.mode = mode;
+    saveSettings();
+  }
   notify('');
   Object.assign(state, { result: null, view: 'mine' });
   openFirstEmpty();
@@ -790,18 +797,12 @@ placeTools();
 document.addEventListener('click', (e) => $$('.popup').forEach((menu) => { if (!menu.contains(e.target)) menu.open = false; }));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.popup').forEach((menu) => (menu.open = false)); });
 
-// ----------------------------------------------------- list of exercises
+// ------------------------------------------------------- where it is from
 
 function sourceOf(e) {
-  if (ex.melody) return t(e.blank === 'all' ? 'melodySourceMode' : 'melodySource', { mode: ui.modeNames[ex.home.name[0]] });
+  if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
   if (bellermann.includes(e)) return t('bellermannSource', { page: e.page });
   return t(!drill ? 'exerciseSource' : drill.group === 'pupil' ? 'drillPupilSource' : 'drillSource', { figure: ex.figure });
-}
-
-// The menu under the title: the lessons of this part, or all first-species exercises.
-function drawExerciseList() {
-  const lesson = lessonOf(chosen);
-  $('#exercises nav').replaceChildren(...(lesson ? lessonRows(lesson.part.id, chosen) : species1Rows(chosen)));
 }
 
 // ------------------------------------------------------------------- MIDI
@@ -853,7 +854,7 @@ await startPage(ui, () => drawScore());
 if (bellermann.includes(chosen)) $('[data-view=fux]').textContent = t('possibleAnswer');
 $('#title').textContent = titleOf(chosen);
 document.title = titleOf(chosen) + ' · ' + t('appName');
-drawExerciseList();
+drawPath(chosen);
 $('#source').textContent = sourceOf(chosen);
 buildPiano($('#piano'), ex.range, (midi) => writeMidi(midi, false));
 drawPlay();

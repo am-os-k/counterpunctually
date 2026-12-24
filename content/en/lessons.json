@@ -1,646 +1,1743 @@
 {
-  "parts": {
-    "voice": {
-      "title": "One voice",
-      "about": "Write a melody that stands by itself."
-    },
-    "intervals": {
-      "title": "Intervals and motion",
-      "about": "How two notes sound together, and how two voices move."
-    },
-    "twoVoices": {
-      "title": "Two voices",
-      "about": "First species: one note against each note of a given melody."
-    },
-    "moreVoices": {
-      "title": "Three and four voices",
-      "about": "The same steps with full chords."
-    },
-    "free": {
-      "title": "Free counterpoint",
-      "about": "Imitation, canon and fugue."
-    },
-    "modern": {
-      "title": "Harmonic and modern",
-      "about": "Chromatic and atonal lines."
-    }
+ "subjects": {
+  "cantus": {
+   "title": "The cantus firmus",
+   "about": "How to write one graceful melody.",
+   "done": "You have finished the cantus firmus. You know what makes a melody graceful, you can hear where one goes wrong, and you have written your own.",
+   "steps": {
+    "ideas": "What the old teachers wanted to hear, and why their rules help.",
+    "examples": "Hear each rule in a good and a bad example.",
+    "mistakes": "Now listen for yourself. Say where a melody goes wrong and why, then repair it.",
+    "practice": "Fill gaps in Fux’s melodies, then write your own.",
+    "test": "On your own, without help.",
+    "more": "More melodies, for as long as you like."
+   }
   },
-  "lessons": {
-    "home": {
-      "title": "The home note",
-      "blocks": [
-        {
-          "text": "Counterpoint starts with one good melody. The practice melody is called a cantus firmus, Latin for “fixed song”. It has about ten to fourteen notes, all equally long, so nothing distracts from the line itself."
-        },
-        {
-          "text": "Every melody has a home note. It begins there, moves away and comes back. This one is by Fux, and its home note is D:"
-        },
-        {
-          "good": true,
-          "notes": [
-            "D4",
-            "F4",
-            "E4",
-            "D4",
-            "G4",
-            "F4",
-            "A4",
-            "G4",
-            "F4",
-            "E4",
-            "D4"
-          ]
-        },
-        {
-          "text": "It uses only the white keys. White keys from D to D make the Dorian mode. Start from another note and the half steps fall in other places, so the melody gets another colour. From E it is called Phrygian:"
-        },
-        {
-          "good": true,
-          "notes": [
-            "E4",
-            "C4",
-            "D4",
-            "C4",
-            "A3",
-            "A4",
-            "G4",
-            "E4",
-            "F4",
-            "E4"
-          ]
-        },
-        {
-          "text": "If the last note isn't the home note, the melody stays in the air:"
-        },
-        {
-          "good": false,
-          "notes": [
-            "D4",
-            "F4",
-            "E4",
-            "D4",
-            "G4",
-            "F4",
-            "A4",
-            "G4",
-            "F4",
-            "E4",
-            "F4"
-          ],
-          "bars": [
-            11
-          ]
-        },
-        {
-          "text": "Sharps don't belong in these melodies. The only black key is B♭, which softens a line on its way down."
-        }
-      ]
-    },
-    "leaps": {
-      "title": "Steps and leaps",
-      "blocks": [
-        {
-          "text": "Imagine that every line is sung. Steps are the easiest, so most moves are steps. A few leaps keep the line alive."
-        },
-        {
-          "text": "These leaps are easy to hit: a third, a fourth, a fifth and an octave. A minor sixth is fine too, but only upwards."
-        },
-        {
-          "good": true,
-          "notes": [
-            "D4",
-            "F4",
-            "E4",
-            "A4",
-            "G4",
-            "F4",
-            "E4",
-            "D4"
-          ]
-        },
-        {
-          "text": "These are not: a tritone, a major sixth, a seventh, and anything wider than an octave. Here is the tritone, F to B:"
-        },
-        {
-          "good": false,
-          "notes": [
-            "D4",
-            "E4",
-            "F4",
-            "B4",
-            "A4",
-            "G4"
-          ],
-          "bars": [
-            3,
-            4
-          ]
-        },
-        {
-          "text": "After a leap of a fifth or more, turn back. The line then fills the gap it has just made."
-        },
-        {
-          "good": true,
-          "notes": [
-            "D4",
-            "A4",
-            "G4",
-            "F4",
-            "E4",
-            "D4"
-          ]
-        },
-        {
-          "text": "If it runs on in the same direction, it sounds as if it is falling over:"
-        },
-        {
-          "good": false,
-          "notes": [
-            "D4",
-            "A4",
-            "B4",
-            "C5",
-            "B4",
-            "A4"
-          ],
-          "bars": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "text": "Don't repeat a note directly. None of Fux's practice melodies does."
-        }
-      ]
-    },
-    "shape": {
-      "title": "Shape and high point",
-      "blocks": [
-        {
-          "text": "A good melody goes somewhere. The clearest way to do that is one highest note, reached only once."
-        },
-        {
-          "good": true,
-          "notes": [
-            "C4",
-            "E4",
-            "F4",
-            "G4",
-            "E4",
-            "A4",
-            "G4",
-            "E4",
-            "F4",
-            "E4",
-            "D4",
-            "C4"
-          ]
-        },
-        {
-          "text": "Reach the same top twice and the second time no longer surprises:"
-        },
-        {
-          "good": false,
-          "notes": [
-            "C4",
-            "E4",
-            "A4",
-            "G4",
-            "E4",
-            "A4",
-            "G4",
-            "E4",
-            "F4",
-            "E4",
-            "D4",
-            "C4"
-          ],
-          "bars": [
-            3,
-            6
-          ]
-        },
-        {
-          "text": "Keep the whole melody within an octave, so that any voice can sing it. Be careful with two leaps in the same direction: together they often make a seventh or a ninth."
-        },
-        {
-          "good": false,
-          "notes": [
-            "C4",
-            "E4",
-            "B4",
-            "A4",
-            "G4",
-            "E4"
-          ],
-          "bars": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "text": "The single high point is modern advice, not a rule in Fux's book, though his six practice melodies all follow it. So the checker calls it “worth another look”, not a mistake."
-        }
-      ]
-    },
-    "ending": {
-      "title": "The ending",
-      "blocks": [
-        {
-          "text": "The last move decides whether a melody sounds finished. All of Fux's practice melodies end the same way: one step down to the home note."
-        },
-        {
-          "good": true,
-          "notes": [
-            "A4",
-            "G4",
-            "F4",
-            "E4",
-            "D4"
-          ]
-        },
-        {
-          "text": "Coming from below, or by a leap, is weaker:"
-        },
-        {
-          "good": false,
-          "notes": [
-            "A4",
-            "G4",
-            "F4",
-            "C4",
-            "D4"
-          ],
-          "bars": [
-            4,
-            5
-          ]
-        },
-        {
-          "text": "There is a second reason. Later you add another voice, and it will close in from the other side. Both voices can only do that if this one leaves room by coming from above."
-        }
-      ]
-    },
-    "own": {
-      "title": "Your own melody",
-      "blocks": [
-        {
-          "text": "Now write whole melodies. Start and end on the home note, and take the last step from above. Between them, look for these things:"
-        },
-        {
-          "list": [
-            "Mostly steps, with a few leaps",
-            "One highest note",
-            "After a big leap, a turn back",
-            "No more than an octave from lowest to highest"
-          ]
-        },
-        {
-          "text": "It helps to choose the high point first, somewhere past the middle, and then find a way there and back. Here is one of Fux's:"
-        },
-        {
-          "good": true,
-          "notes": [
-            "A3",
-            "C4",
-            "B3",
-            "D4",
-            "C4",
-            "E4",
-            "F4",
-            "E4",
-            "D4",
-            "C4",
-            "B3",
-            "A3"
-          ]
-        }
-      ]
-    },
-    "consonance": {
-      "title": "Consonance and dissonance",
-      "blocks": [
-        {
-          "text": "Now two voices sound together. The distance between them is an interval, counted from the lower note: D to F is a third, because it covers three letters, D, E and F."
-        },
-        {
-          "text": "Unisons, fifths and octaves are perfect consonances. They sound pure and settled, but a little empty:"
-        },
-        {
-          "good": true,
-          "cantus": [
-            "D4",
-            "D4",
-            "C4"
-          ],
-          "notes": [
-            "D4",
-            "A4",
-            "C5"
-          ]
-        },
-        {
-          "text": "Thirds and sixths are imperfect consonances. They sound warm and full, and they keep the music moving. A tenth is a third plus an octave, and counts the same."
-        },
-        {
-          "good": true,
-          "cantus": [
-            "D4",
-            "E4",
-            "G3"
-          ],
-          "notes": [
-            "F4",
-            "C5",
-            "B4"
-          ]
-        },
-        {
-          "text": "Seconds, sevenths and every augmented or diminished interval are dissonances. They sound tense. In first species you don't use them:"
-        },
-        {
-          "good": false,
-          "cantus": [
-            "D4",
-            "D4",
-            "F3"
-          ],
-          "notes": [
-            "E4",
-            "C5",
-            "B3"
-          ],
-          "bars": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "text": "The fourth is the surprise. By itself it sounds pure, but with only two voices it seems to want to move on. So Fux counts it as a dissonance here, and so does this course."
-        },
-        {
-          "good": false,
-          "cantus": [
-            "D4",
-            "G3"
-          ],
-          "notes": [
-            "G4",
-            "C4"
-          ],
-          "bars": [
-            1,
-            2
-          ]
-        }
-      ]
-    },
-    "motion": {
-      "title": "Four kinds of motion",
-      "blocks": [
-        {
-          "text": "When both voices go to the next note, there are four ways to move. The arrows between the staves show them."
-        },
-        {
-          "text": "Contrary: they move in opposite directions. This keeps them most independent."
-        },
-        {
-          "good": true,
-          "cantus": [
-            "D4",
-            "E4"
-          ],
-          "notes": [
-            "A4",
-            "G4"
-          ]
-        },
-        {
-          "text": "Oblique: one stays, the other moves."
-        },
-        {
-          "good": true,
-          "cantus": [
-            "D4",
-            "F4"
-          ],
-          "notes": [
-            "A4",
-            "A4"
-          ]
-        },
-        {
-          "text": "Similar: both go the same way, by different distances."
-        },
-        {
-          "good": true,
-          "cantus": [
-            "D4",
-            "E4"
-          ],
-          "notes": [
-            "A4",
-            "C5"
-          ]
-        },
-        {
-          "text": "Parallel: both go the same way and keep the same interval. Good for a few thirds or sixths, but not for fifths or octaves."
-        },
-        {
-          "good": true,
-          "cantus": [
-            "D4",
-            "E4"
-          ],
-          "notes": [
-            "F4",
-            "G4"
-          ]
-        }
-      ]
-    },
-    "rules": {
-      "title": "Fux's rules for moving",
-      "blocks": [
-        {
-          "text": "Fux gives four rules for going from one consonance to the next:"
-        },
-        {
-          "list": [
-            "From perfect to perfect: contrary or oblique motion",
-            "From perfect to imperfect: any motion",
-            "From imperfect to perfect: contrary or oblique motion",
-            "From imperfect to imperfect: any motion"
-          ]
-        },
-        {
-          "text": "They come down to one sentence: never go into a fifth or an octave with both voices moving in the same direction."
-        },
-        {
-          "text": "Two fifths or two octaves in a row are the clearest case. The voices melt into one:"
-        },
-        {
-          "good": false,
-          "cantus": [
-            "D4",
-            "E4"
-          ],
-          "notes": [
-            "A4",
-            "B4"
-          ],
-          "bars": [
-            1,
-            2
-          ]
-        },
-        {
-          "text": "It is also wrong when the first interval is something else. This is called a hidden fifth or octave:"
-        },
-        {
-          "good": false,
-          "cantus": [
-            "D4",
-            "E4"
-          ],
-          "notes": [
-            "F4",
-            "B4"
-          ],
-          "bars": [
-            1,
-            2
-          ]
-        },
-        {
-          "text": "Contrary motion into the same fifth is fine:"
-        },
-        {
-          "good": true,
-          "cantus": [
-            "F4",
-            "E4"
-          ],
-          "notes": [
-            "A4",
-            "B4"
-          ]
-        }
-      ]
-    },
-    "find": {
-      "title": "Test: find the mistakes",
-      "blocks": [
-        {
-          "text": "Everything from this part, mixed. First short questions about two bars, then whole lines with one mistake to find and repair."
-        },
-        {
-          "text": "Look at the interval in each bar first. If it is a fifth or an octave, look back at how the voices got there."
-        }
-      ]
-    }
+  "species1": {
+   "title": "First species",
+   "about": "Add a second voice, one note against each note.",
+   "done": "You have finished first species. You know why the voices move as they do, you can hear when they stop being two, and you have written lines above and below a melody.",
+   "steps": {
+    "ideas": "What makes two voices sound well together, and why.",
+    "examples": "Hear each rule in a good and a bad example, and learn to recognise the intervals and motions.",
+    "mistakes": "The first three are real mistakes by Fux’s pupil. Say where it goes wrong and why, then repair it.",
+    "practice": "Write a second voice above and below Fux’s melodies.",
+    "test": "On your own, without help.",
+    "more": "More melodies, mistakes and listening."
+   }
   },
-  "marks": {
-    "melodyStart": {
-      "title": "Not the home note",
-      "why": "The melody begins on its home note, here {home}."
-    },
-    "melodyEnd": {
-      "title": "Not the home note",
-      "why": "The melody comes back to the home note where it began, here {home}."
-    },
-    "melodyClose": {
-      "title": "The last step",
-      "why": "The note before the last is one step above the home note, so that the melody comes to rest by step from above."
-    },
-    "sharpInMelody": {
-      "title": "Note outside the mode",
-      "why": "These melodies use the white keys. The only other note is B♭."
-    },
-    "repeated": {
-      "title": "Repeated note",
-      "why": "The line stays on the same note. A cantus firmus keeps moving."
-    },
-    "wideRange": {
-      "title": "Wide range",
-      "why": "From lowest to highest note the melody covers {anInterval}. Within an octave it is easier to sing."
-    },
-    "noLeaps": {
-      "title": "No leaps",
-      "why": "The melody only moves by step. A leap or two would give it more life."
-    }
+  "florid": {
+   "title": "Second to fifth species",
+   "about": "Two voices with shorter notes, passing notes and suspensions."
   },
-  "reasons": {
-    "melodyStart": "It doesn't begin on the home note",
-    "melodyEnd": "It doesn't end on the home note",
-    "melodyClose": "The last step comes from the wrong side",
-    "sharpInMelody": "A note outside the mode",
-    "repeated": "The same note twice in a row",
-    "leapNotTurned": "No turn back after a big leap",
-    "twoLeaps": "Two leaps in one direction are too wide together",
-    "twoPeaks": "The highest note comes twice"
+  "moreVoices": {
+   "title": "Three and four voices",
+   "about": "The same steps with full chords."
   },
-  "place": {
-    "first": "The melody begins at home.",
-    "beforeLast": "One step above the home note: the melody is ready to land.",
-    "last": "The melody is home again."
+  "free": {
+   "title": "Free counterpoint",
+   "about": "Imitation, canon and fugue."
   },
-  "quiz": {
-    "titles": {
-      "number": "Name the interval",
-      "kind": "Perfect, imperfect or dissonant",
-      "motion": "Name the motion",
-      "allowed": "Right or wrong",
-      "problem": "What is wrong"
-    },
-    "ask": {
-      "number": "Which interval is this?",
-      "kind": "What kind of interval is this?",
-      "motion": "How do the voices move?",
-      "allowed": "Is this move allowed?",
-      "problem": "What is wrong here?"
-    },
-    "answers": {
-      "3": "Third",
-      "4": "Fourth",
-      "5": "Fifth",
-      "6": "Sixth",
-      "7": "Seventh",
-      "8": "Octave",
-      "10": "Tenth",
-      "perfect": "Perfect consonance",
-      "imperfect": "Imperfect consonance",
-      "dissonant": "Dissonance",
-      "contrary": "Contrary",
-      "oblique": "Oblique",
-      "similar": "Similar",
-      "parallel": "Parallel",
-      "yes": "Allowed",
-      "no": "Not allowed",
-      "fine": "Nothing",
-      "parallelPerfect": "Parallel fifths or octaves",
-      "hiddenPerfect": "Hidden fifth or octave",
-      "dissonance": "A dissonance",
-      "fourth": "A fourth"
-    },
-    "right": "Yes.",
-    "wrong": "No, it is: {answer}.",
-    "isInterval": "{upper} above {lower} is {anInterval}, {kind}.",
-    "fourthNote": "With only two voices the fourth counts as a dissonance.",
-    "motionNotAllowed": "Here it leads into {anInterval}, so in a real exercise this move would be a mistake.",
-    "allowedInto": "The second interval is imperfect, so any motion is allowed.",
-    "allowedPerfect": "The voices reach the {interval} by {motion}, so it is allowed.",
-    "left": "{count} to go",
-    "again": "This one comes back later.",
-    "done": "All right. Well done!",
-    "byEar": "by ear",
-    "byEarHelp": "Listen, then answer. The notes appear after your answer.",
-    "help": "A question you miss comes back until you get it right.",
-    "restart": "New questions",
-    "listen": "Listen",
-    "next": "Next"
+  "modern": {
+   "title": "Harmonic and modern",
+   "about": "Chromatic and atonal lines."
   }
+ },
+ "steps": {
+  "ideas": "Ideas",
+  "examples": "Examples",
+  "mistakes": "Mistakes",
+  "practice": "Practice",
+  "test": "Test",
+  "more": "Further practice"
+ },
+ "pages": {
+  "cantus-ideas": {
+   "title": "The ideas",
+   "html": "cantus-ideas",
+   "questions": [
+    {
+     "ask": "What does Bellermann mean by the grace of a melody?",
+     "answers": [
+      "It has a lively rhythm",
+      "It uses all the degrees of its range, and answers a larger leap with a smaller interval the other way",
+      "It follows the chords closely"
+     ],
+     "right": 1,
+     "why": "He says the beauty and grace of a melody “consist precisely in this”. Rhythm is left out on purpose, and chords don’t come into it."
+    },
+    {
+     "ask": "Why are all the notes equally long?",
+     "answers": [
+      "So that nothing hides a harsh turn in the line",
+      "Because other rhythms are too hard to sing",
+      "Because Fux had no signs for shorter notes"
+     ],
+     "right": 0,
+     "why": "Rhythm “helps us over certain harmonic harshnesses”. Take it away, and you hear exactly how the line rises and falls."
+    },
+    {
+     "ask": "Why is the tritone left out?",
+     "answers": [
+      "It makes the melody too long",
+      "It is wider than an octave",
+      "It is hard to sing in tune without instruments, and it sounds harsh"
+     ],
+     "right": 2,
+     "why": "The old teachers thought first of the singer. To them the tritone was also “the most proscribed of intervals” for its “strained harshness”."
+    },
+    {
+     "ask": "The major sixth is easy to sing. Why is it avoided all the same?",
+     "answers": [
+      "It is a dissonance",
+      "It seemed too soft and passionate for this strict style",
+      "It is only allowed downwards"
+     ],
+     "right": 1,
+     "why": "This one is taste, not necessity, and Bellermann adds “perhaps”. Schenker says it belongs to the exercise only: free composition may go beyond it."
+    },
+    {
+     "ask": "Where do Bellermann and Schenker disagree?",
+     "answers": [
+      "For Schenker a cantus firmus is an exercise, not yet a real melody",
+      "Schenker wants a livelier rhythm",
+      "Schenker allows the tritone"
+     ],
+     "right": 0,
+     "why": "He still reprints Bellermann’s rules. He explains them by balance: no note may outweigh the others."
+    }
+   ]
+  },
+  "cantus-even": {
+   "title": "An even line",
+   "intro": "Every note counts the same, so that you can follow the line itself. Play each pair and listen for a note that pushes itself forward.",
+   "rules": [
+    {
+     "rule": "Do not repeat a note",
+     "id": "repeat",
+     "text": "A repeated note holds up “the even succession of notes” and gets more weight than its neighbours.",
+     "marks": [
+      "repeated"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The line gets stuck on E.",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "E4",
+        "G4",
+        "F4"
+       ],
+       "bars": [
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux’s melody keeps moving.",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Do not let the bars fall into groups",
+     "id": "groups",
+     "text": "If a pattern comes back, you start counting, and the first note of each group stands out.",
+     "marks": [],
+     "ear": true,
+     "examples": [
+      {
+       "good": false,
+       "say": "Three groups of three. Bars 1, 4 and 7 sound stronger than the rest.",
+       "notes": [
+        "C4",
+        "D4",
+        "E4",
+        "D4",
+        "E4",
+        "F4",
+        "E4",
+        "F4",
+        "G4"
+       ],
+       "bars": [
+        1,
+        4,
+        7
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux again. No pattern returns, so no note gets an accent.",
+       "notes": [
+        "C4",
+        "E4",
+        "F4",
+        "G4",
+        "E4",
+        "A4",
+        "G4",
+        "E4",
+        "F4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Keep it to one thought",
+     "id": "length",
+     "text": "About nine to thirteen notes. When you reach the last one, you should still have the first in your ear.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "One of Bellermann’s own examples, eleven notes long. Sing it, and see if you still remember the beginning.",
+       "notes": [
+        "G4",
+        "A4",
+        "C5",
+        "B4",
+        "E5",
+        "D5",
+        "A4",
+        "C5",
+        "B4",
+        "A4",
+        "G4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cantus-home": {
+   "title": "Leaving home and returning",
+   "intro": "The melody sets out from its ground note, visits the other notes of the mode, and comes to rest where it began.",
+   "rules": [
+    {
+     "rule": "Begin and end on the ground note",
+     "id": "ground",
+     "text": "The ground note is home. If the melody stops anywhere else, it stays in the air.",
+     "marks": [
+      "melodyStart",
+      "melodyEnd"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "It begins on D, but stops on F.",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "F4"
+       ],
+       "bars": [
+        11
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux comes home to D.",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Come down to the last note by step",
+     "id": "close",
+     "text": "For Bellermann this step is what makes a close. Later it also leaves room for the second voice, which will come from the other side.",
+     "marks": [
+      "melodyClose"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The last step comes from below.",
+       "notes": [
+        "A4",
+        "G4",
+        "F4",
+        "C4",
+        "D4"
+       ],
+       "bars": [
+        4,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "The step comes from above. The note before it may be reached by a leap of a third.",
+       "notes": [
+        "F4",
+        "A4",
+        "G4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Use only the notes of the mode",
+     "id": "mode",
+     "text": "These modes use the white keys. The one exception is B♭, which may replace B on the way down in Dorian and Lydian.",
+     "marks": [
+      "sharpInMelody",
+      "flatDown"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "F♯ doesn’t belong to Dorian.",
+       "notes": [
+        "D4",
+        "F4",
+        "G4",
+        "F#4",
+        "G4",
+        "A4"
+       ],
+       "bars": [
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "B♭ softens the way down.",
+       "notes": [
+        "D4",
+        "F4",
+        "A4",
+        "Bb4",
+        "A4",
+        "G4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cantus-leaps": {
+   "title": "Steps and leaps",
+   "intro": "Imagine that every line is sung without an instrument to help. Then you hear why some leaps are welcome and others are not.",
+   "table": {
+    "head": [
+     "Up and down",
+     "Only upwards",
+     "Never"
+    ],
+    "rows": [
+     [
+      "Semitone and whole tone",
+      "Minor sixth",
+      "Tritone"
+     ],
+     [
+      "Minor and major third",
+      "Octave",
+      "Diminished fifth"
+     ],
+     [
+      "Perfect fourth",
+      "",
+      "Major sixth"
+     ],
+     [
+      "Perfect fifth",
+      "",
+      "Sevenths, and anything larger than an octave"
+     ]
+    ]
+   },
+   "rules": [
+    {
+     "rule": "No tritone",
+     "id": "tritone",
+     "text": "F to B is the interval the old composers avoided most. Try to sing it cleanly.",
+     "marks": [
+      "tritoneLeap",
+      "awkwardLeap",
+      "chromaticStep"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A leap of a tritone, F to B.",
+       "notes": [
+        "D4",
+        "E4",
+        "F4",
+        "B4",
+        "A4",
+        "G4"
+       ],
+       "bars": [
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "A third instead: easy to find.",
+       "notes": [
+        "D4",
+        "E4",
+        "F4",
+        "A4",
+        "G4",
+        "F4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No tritone by step either",
+     "id": "outline",
+     "text": "When the line turns round on F and then on B, the ear connects the two. If it moves on past them, the harshness is gone.",
+     "marks": [
+      "tritoneOutline"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Bellermann’s example: the line turns on F and on B.",
+       "notes": [
+        "G4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "A4"
+       ],
+       "bars": [
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "Also his: it doesn’t stop on B but goes on to C.",
+       "notes": [
+        "E4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No sevenths, and nothing wider than an octave",
+     "id": "sevenths",
+     "text": "A seventh is hard to sing in tune.",
+     "marks": [
+      "seventhLeap",
+      "tooWideLeap"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A leap of a seventh.",
+       "notes": [
+        "C4",
+        "B4",
+        "A4",
+        "G4",
+        "E4"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "An octave is allowed upwards, and clear to sing.",
+       "notes": [
+        "C4",
+        "C5",
+        "B4",
+        "G4",
+        "E4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No major sixth",
+     "id": "sixths",
+     "text": "It is easy to sing, but it seemed too soft and sweet for this style. The minor sixth is allowed, upwards only.",
+     "marks": [
+      "majorSixthLeap"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A major sixth, G to E.",
+       "notes": [
+        "F4",
+        "G4",
+        "E5",
+        "D5",
+        "C5"
+       ],
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "Bellermann’s example of the minor sixth, E to C.",
+       "notes": [
+        "G4",
+        "A4",
+        "G4",
+        "E4",
+        "C5",
+        "B4",
+        "A4",
+        "G4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Sixths and octaves only upwards",
+     "id": "down",
+     "text": "These wide leaps rise well but fall heavily.",
+     "marks": [
+      "sixthDown",
+      "octaveDown"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A minor sixth down.",
+       "notes": [
+        "A4",
+        "C5",
+        "E4",
+        "F4",
+        "G4"
+       ],
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same leap, turned upwards.",
+       "notes": [
+        "F4",
+        "E4",
+        "C5",
+        "B4",
+        "A4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cantus-shape": {
+   "title": "The shape of the line",
+   "intro": "Now the whole line: does it rise and fall gracefully? Here the rules are less strict. The checker calls these points “worth another look”, not mistakes, because “most is left to the composer’s right musical feeling”.",
+   "rules": [
+    {
+     "rule": "After a big leap, turn back",
+     "id": "turn",
+     "text": "A leap opens a gap. A step or small leap the other way starts to fill it.",
+     "marks": [
+      "leapNotTurned"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "After the fifth it runs on in the same direction.",
+       "notes": [
+        "D4",
+        "A4",
+        "B4",
+        "C5",
+        "B4",
+        "A4"
+       ],
+       "bars": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "After the fifth it turns, and visits the notes it jumped over.",
+       "notes": [
+        "D4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Not several leaps in one direction",
+     "id": "leaps",
+     "text": "Two leaps can be fine by themselves and still make a seventh, a ninth or a tenth together.",
+     "marks": [
+      "twoLeaps"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Bellermann prints this one as a bad melody. The first two leaps make a ninth.",
+       "notes": [
+        "D4",
+        "A4",
+        "E5",
+        "D5",
+        "A4",
+        "B4",
+        "G4",
+        "D4",
+        "E4",
+        "D4"
+       ],
+       "bars": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "And this one he says everyone will gladly sing.",
+       "notes": [
+        "E4",
+        "A4",
+        "G4",
+        "A4",
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "E4",
+        "F4",
+        "E4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Stay within about an octave",
+     "id": "range",
+     "text": "A tenth is the most. Any voice should be able to sing it.",
+     "marks": [
+      "wideRange"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "From D up to a high G: an eleventh.",
+       "notes": [
+        "D4",
+        "A4",
+        "G4",
+        "C5",
+        "D5",
+        "G5",
+        "F5",
+        "E5"
+       ],
+       "bars": [
+        1,
+        6
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux’s Phrygian melody covers exactly an octave.",
+       "notes": [
+        "E4",
+        "C4",
+        "D4",
+        "C4",
+        "A3",
+        "A4",
+        "G4",
+        "E4",
+        "F4",
+        "E4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Do not spell out a chord",
+     "id": "chord",
+     "text": "This one is Schenker’s. Notes that form a chord join into a group, and the balance between the notes is lost. Fux isn’t so strict about it.",
+     "marks": [
+      "chord"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "You hear a D minor chord, not a melody.",
+       "notes": [
+        "D4",
+        "F4",
+        "A4",
+        "F4",
+        "D4",
+        "E4",
+        "D4"
+       ],
+       "bars": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "Similar notes, but steps between them keep it a line.",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "One highest note",
+     "id": "peak",
+     "text": "This course adds it, because Fux’s six melodies all have one. It gives the line somewhere to go.",
+     "marks": [
+      "twoPeaks"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The top note comes twice. The second time it no longer surprises.",
+       "notes": [
+        "C4",
+        "E4",
+        "A4",
+        "G4",
+        "E4",
+        "A4",
+        "G4",
+        "E4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "bars": [
+        3,
+        6
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux’s original has one high point, in bar 6.",
+       "notes": [
+        "C4",
+        "E4",
+        "F4",
+        "G4",
+        "E4",
+        "A4",
+        "G4",
+        "E4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Mostly steps",
+     "id": "steps",
+     "text": "Schenker calls the step the “rescuer in every need”. A few leaps keep the line alive, and steps bring it back into balance.",
+     "marks": [
+      "manyLeaps",
+      "noLeaps"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Nearly all leaps. Each one is allowed, but there is no line.",
+       "notes": [
+        "C4",
+        "F4",
+        "D4",
+        "G4",
+        "E4",
+        "A4",
+        "F4",
+        "D4",
+        "C4"
+       ],
+       "bars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux mixes the two.",
+       "notes": [
+        "A3",
+        "C4",
+        "B3",
+        "D4",
+        "C4",
+        "E4",
+        "F4",
+        "E4",
+        "D4",
+        "C4",
+        "B3",
+        "A3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species1-ideas": {
+   "title": "The ideas",
+   "html": "species1-ideas",
+   "questions": [
+    {
+     "ask": "Why use more thirds and sixths than fifths and octaves?",
+     "answers": [
+      "They are easier to write",
+      "Fifths and octaves are dissonances",
+      "They sound fuller and let you hear two different voices"
+     ],
+     "right": 2,
+     "why": "Fux calls them “more harmonious”. Bellermann adds that they let the difference of the voices stand out more."
+    },
+    {
+     "ask": "What goes wrong when two voices move in parallel octaves?",
+     "answers": [
+      "They melt together, and you hear only one voice",
+      "They become too loud",
+      "They leave the mode"
+     ],
+     "right": 0,
+     "why": "The notes of an octave blend so completely that the second voice is lost. With fifths it is nearly as bad."
+    },
+    {
+     "ask": "What is a hidden fifth?",
+     "answers": [
+      "A fifth between two notes of the same voice",
+      "A fifth that both voices reach by moving in the same direction",
+      "A fifth in the last bar"
+     ],
+     "right": 1,
+     "why": "If a singer fills in the leap with quicker notes, a second fifth comes out just before it."
+    },
+    {
+     "ask": "Why begin and end with a perfect consonance?",
+     "answers": [
+      "The beginning is a sign of perfection, and the end of rest",
+      "So that the singers can find their note",
+      "Because thirds are not allowed"
+     ],
+     "right": 0,
+     "why": "Those are the teacher’s words. A third or sixth still wants to go on, so it “cannot conclude an end”."
+    },
+    {
+     "ask": "Why no unison in the middle?",
+     "answers": [
+      "It is hard to sing",
+      "It is a kind of fourth",
+      "For a moment one of the voices disappears"
+     ],
+     "right": 2,
+     "why": "It is “heard very little, and seems as it were absorbed and lost”."
+    }
+   ]
+  },
+  "species1-sounds": {
+   "title": "Which intervals to use",
+   "intro": "Two voices now sound together. What matters is the distance between them in each bar.",
+   "rules": [
+    {
+     "rule": "Use only consonances",
+     "id": "consonance",
+     "text": "A consonance can stand alone. A dissonance points beyond itself, and with one note against one note there is no room to explain it.",
+     "marks": [
+      "dissonance"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Perfect consonances: unison, fifth and octave. Pure, but a little empty.",
+       "notes": [
+        "D4",
+        "A4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "D4",
+        "C4"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Imperfect consonances: third, sixth and tenth. Warm and full.",
+       "notes": [
+        "F4",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "G3"
+       ]
+      },
+      {
+       "good": false,
+       "say": "Dissonances: a second, a seventh and an augmented fourth.",
+       "notes": [
+        "E4",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "D4",
+        "F4"
+       ],
+       "bars": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The fourth is a dissonance here",
+     "id": "fourth",
+     "text": "By itself it sounds pure. With only two voices it seems to want to move on.",
+     "marks": [
+      "fourth"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A third, then a fourth.",
+       "notes": [
+        "F4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "A third, then another third.",
+       "notes": [
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "More thirds and sixths than fifths and octaves",
+     "id": "fuller",
+     "text": "A piece full of perfect consonances would be “empty and devoid of all harmony”.",
+     "marks": [
+      "perfectTwice"
+     ],
+     "ear": true,
+     "examples": [
+      {
+       "good": false,
+       "say": "Only fifths and octaves. Every move is allowed, and still it sounds bare.",
+       "notes": [
+        "A4",
+        "C5",
+        "A4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "bars": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same lower voice, now with a sixth and thirds.",
+       "notes": [
+        "A4",
+        "A4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "D4",
+        "C4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species1-ends": {
+   "title": "Beginning and ending",
+   "intro": "The beginning shows where home is. The ending brings both voices back to it, each from its own side.",
+   "rules": [
+    {
+     "rule": "Begin with a perfect consonance",
+     "id": "begin",
+     "text": "A line above may begin with a unison, fifth or octave. A line below begins with a unison or octave, because a fifth below would point to another mode.",
+     "marks": [
+      "startAbove",
+      "startBelow"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph begins like this, with a G below the melody in D. His teacher says he has left the mode.",
+       "notes": [
+        "G3",
+        "D3"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "below": true,
+       "bars": [
+        1
+       ]
+      },
+      {
+       "good": true,
+       "say": "The teacher’s correction, an octave.",
+       "notes": [
+        "D3",
+        "D3"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "below": true
+      }
+     ]
+    },
+    {
+     "rule": "End on the unison or octave",
+     "id": "end",
+     "text": "The end, says the teacher, is a sign “of rest”. Both voices arrive at home.",
+     "marks": [
+      "ending"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "It ends with a sixth, so the music wants to go on.",
+       "notes": [
+        "D5",
+        "C5"
+       ],
+       "cantus": [
+        "F4",
+        "E4"
+       ],
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "It ends with an octave.",
+       "notes": [
+        "D5",
+        "E5"
+       ],
+       "cantus": [
+        "F4",
+        "E4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Just before the end: a major sixth above, or a minor third below",
+     "id": "close",
+     "text": "From there both voices reach home by step, in opposite directions. In Dorian, Mixolydian and Aeolian this needs a sharp.",
+     "marks": [
+      "closeAbove",
+      "closeBelow",
+      "leadingNoteUp",
+      "foreignNote",
+      "foreignNoteNoSharp",
+      "earlyLeadingNote"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "C is a minor sixth above E. It doesn’t pull towards D.",
+       "notes": [
+        "D5",
+        "C5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "With C♯ the sixth is major and opens into the octave.",
+       "notes": [
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Below the cantus firmus: a minor third that closes into the unison.",
+       "notes": [
+        "D4",
+        "C#4",
+        "D4"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "below": true
+      }
+     ]
+    }
+   ]
+  },
+  "species1-motion": {
+   "title": "How the voices move",
+   "intro": "Fux’s idea of variety is passing from one interval to another. There are four ways to do it. The arrows between the staves show them.",
+   "rules": [
+    {
+     "rule": "Use mostly contrary and oblique motion",
+     "id": "motions",
+     "text": "With these “we cannot easily fall into error”.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Contrary: the voices move in opposite directions.",
+       "notes": [
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Oblique: one stays, the other moves.",
+       "notes": [
+        "A4",
+        "A4"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Similar: both go the same way, by different distances. Fine into a third or sixth.",
+       "notes": [
+        "A4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Parallel: both go the same way and keep the same interval. Fine for a few thirds or sixths.",
+       "notes": [
+        "F4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No parallel fifths or octaves",
+     "id": "parallel",
+     "text": "The notes blend so completely that two voices become one.",
+     "marks": [
+      "parallelPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Two fifths in a row.",
+       "notes": [
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": false,
+       "say": "Two octaves in a row are worse still.",
+       "notes": [
+        "D5",
+        "E5"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same lower voice, with a third after the fifth.",
+       "notes": [
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No hidden fifths or octaves",
+     "id": "hidden",
+     "text": "Both voices move in the same direction into a fifth or octave. The interval before it can be anything.",
+     "marks": [
+      "hiddenPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "From a third into a fifth, both upwards.",
+       "notes": [
+        "F4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": false,
+       "say": "Why it matters: fill in the leap, as a singer might with quicker notes, and two fifths come out in a row.",
+       "notes": [
+        "F4",
+        "G4",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "D4",
+        "D4",
+        "E4"
+       ],
+       "bars": [
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same fifth, reached by contrary motion.",
+       "notes": [
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "F4",
+        "E4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species1-lines": {
+   "title": "Two good lines",
+   "intro": "Each voice has to be a melody by itself, and the two have to stay together without melting into one.",
+   "rules": [
+    {
+     "rule": "Keep your line easy to sing",
+     "id": "sing",
+     "text": "Everything you learned about leaps in the cantus firmus counts here too. The one difference: your line may repeat a note, though not over and over.",
+     "marks": [
+      "tritoneLeap",
+      "sameNote"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph writes F to B, a tritone. His teacher calls it “the devil in music”.",
+       "notes": [
+        "F3",
+        "F3",
+        "B3",
+        "C4"
+       ],
+       "cantus": [
+        "A3",
+        "A4",
+        "G4",
+        "E4"
+       ],
+       "below": true,
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "The correction. The repeated notes are fine.",
+       "notes": [
+        "F3",
+        "F3",
+        "C4",
+        "C4"
+       ],
+       "cantus": [
+        "A3",
+        "A4",
+        "G4",
+        "E4"
+       ],
+       "below": true
+      }
+     ]
+    },
+    {
+     "rule": "No unison in the middle",
+     "id": "unison",
+     "text": "One of the voices seems “absorbed and lost”.",
+     "marks": [
+      "unisonInside"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "In bar 2 you hear a single voice.",
+       "notes": [
+        "F4",
+        "F4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4"
+       ],
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "With a third you hear both.",
+       "notes": [
+        "F4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Do not leap when the voices close in on an octave",
+     "id": "closein",
+     "text": "Coming closer by step is fine. Fux won’t accept a leap here, and even less into a unison.",
+     "marks": [
+      "leapIntoOctave"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The upper voice leaps down into the octave while the lower rises.",
+       "notes": [
+        "D5",
+        "A4"
+       ],
+       "cantus": [
+        "G3",
+        "A3"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "The upper voice steps down into it.",
+       "notes": [
+        "B4",
+        "A4"
+       ],
+       "cantus": [
+        "G3",
+        "A3"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Keep the voices within a tenth",
+     "id": "near",
+     "text": "This is Bellermann’s. Wider intervals are hard to sing in tune and sound empty. Crossing the voices is allowed now and then, but harder to follow.",
+     "marks": [
+      "farApart",
+      "crossing"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A twelfth in bar 2.",
+       "notes": [
+        "D5",
+        "G5",
+        "F5"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "D4"
+       ],
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "A tenth at most.",
+       "notes": [
+        "D5",
+        "E5",
+        "F5"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Not more than three thirds or sixths in a row",
+     "id": "row",
+     "text": "This is Schenker’s. One voice only follows the other, and it becomes monotonous.",
+     "marks": [
+      "sameInterval"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Four thirds in a row.",
+       "notes": [
+        "F4",
+        "G4",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "F4",
+        "G4"
+       ],
+       "bars": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same lower voice, with more variety.",
+       "notes": [
+        "F4",
+        "G4",
+        "D5",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "F4",
+        "G4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cantus-more": {
+   "title": "Further practice",
+   "intro": "“The power of invention can be increased by diligence,” says Bellermann. Do as many of these as you like, in any order.",
+   "groups": {
+    "write": "Write a whole melody",
+    "fill": "Fill the gaps",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "species1-more": {
+   "title": "Further practice",
+   "intro": "“Practice is the master of things,” says Fux. Do as many of these as you like, in any order.",
+   "groups": {
+    "fux": "More melodies by Fux",
+    "bellermann": "Melodies by Bellermann",
+    "ear": "By ear and at sight",
+    "mistakes": "Find the mistakes"
+   }
+  }
+ },
+ "marks": {
+  "melodyStart": {
+   "title": "Not the home note",
+   "why": "The melody begins on its home note, here {home}."
+  },
+  "melodyEnd": {
+   "title": "Not the home note",
+   "why": "The melody comes back to the home note where it began, here {home}."
+  },
+  "melodyClose": {
+   "title": "The last step",
+   "why": "The note before the last is one step above the home note, so that the melody comes to rest by step from above."
+  },
+  "sharpInMelody": {
+   "title": "Note outside the mode",
+   "why": "These melodies use the white keys. The only other note is B♭."
+  },
+  "repeated": {
+   "title": "Repeated note",
+   "why": "The line stays on the same note. A cantus firmus keeps moving."
+  },
+  "wideRange": {
+   "title": "Wide range",
+   "why": "From lowest to highest note the melody covers {anInterval}. About an octave is best, and a tenth is the widest Bellermann allows."
+  },
+  "noLeaps": {
+   "title": "No leaps",
+   "why": "The melody only moves by step. A leap or two would give it more life."
+  },
+  "octaveDownMelody": {
+   "title": "Octave downwards",
+   "why": "In a cantus firmus the octave is allowed upwards, but not downwards."
+  },
+  "chord": {
+   "title": "A chord in disguise",
+   "why": "These notes spell out a single chord, so they join into a group. Schenker asks you to avoid that. Fux is less strict."
+  }
+ },
+ "reasons": {
+  "melodyStart": "It doesn't begin on the home note",
+  "melodyEnd": "It doesn't end on the home note",
+  "melodyClose": "The last step comes from the wrong side",
+  "sharpInMelody": "A note outside the mode",
+  "repeated": "The same note twice in a row",
+  "leapNotTurned": "No turn back after a big leap",
+  "twoLeaps": "Two leaps in one direction are too wide together",
+  "twoPeaks": "The highest note comes twice",
+  "tritoneOutline": "The line turns round on both ends of a tritone",
+  "chord": "The notes spell out a chord",
+  "octaveDown": "The line leaps an octave downwards"
+ },
+ "place": {
+  "first": "The melody begins at home.",
+  "beforeLast": "One step above the home note: the melody is ready to land.",
+  "last": "The melody is home again."
+ },
+ "quiz": {
+  "titles": {
+   "number": "Name the interval",
+   "kind": "Name the kind of interval",
+   "motion": "Name the motion",
+   "allowed": "Allowed or not",
+   "problem": "What is wrong"
+  },
+  "ask": {
+   "number": "Which interval is this?",
+   "kind": "What kind of interval is this?",
+   "motion": "How do the voices move?",
+   "allowed": "Is this move allowed?",
+   "problem": "What is wrong here?"
+  },
+  "answers": {
+   "3": "Third",
+   "4": "Fourth",
+   "5": "Fifth",
+   "6": "Sixth",
+   "7": "Seventh",
+   "8": "Octave",
+   "10": "Tenth",
+   "perfect": "Perfect consonance",
+   "imperfect": "Imperfect consonance",
+   "dissonant": "Dissonance",
+   "contrary": "Contrary",
+   "oblique": "Oblique",
+   "similar": "Similar",
+   "parallel": "Parallel",
+   "yes": "Allowed",
+   "no": "Not allowed",
+   "fine": "Nothing",
+   "parallelPerfect": "Parallel fifths or octaves",
+   "hiddenPerfect": "Hidden fifth or octave",
+   "dissonance": "A dissonance",
+   "fourth": "A fourth"
+  },
+  "right": "Yes.",
+  "wrong": "No, it is: {answer}.",
+  "isInterval": "{upper} above {lower} is {anInterval}, {kind}.",
+  "fourthNote": "With only two voices the fourth counts as a dissonance.",
+  "motionNotAllowed": "Here it leads into {anInterval}, so in a real exercise this move would be a mistake.",
+  "allowedInto": "The second interval is imperfect, so any motion is allowed.",
+  "allowedPerfect": "The voices reach the {interval} by {motion}, so it is allowed.",
+  "left": "{count} to go",
+  "again": "This one comes back later.",
+  "done": "All right. Well done!",
+  "byEar": "by ear",
+  "byEarHelp": "Listen, then answer. The notes appear after your answer.",
+  "help": "A question you miss comes back until you get it right.",
+  "restart": "New questions",
+  "listen": "Listen",
+  "next": "Next"
+ }
 }

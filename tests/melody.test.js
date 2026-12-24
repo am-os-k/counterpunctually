@@ -9,7 +9,6 @@ import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
 const { tunes, exercises } = read('content/exercises/melody.json');
-const course = read('content/course.json');
 const lessons = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
 const ids = (marks) => marks.map((m) => m.id);
@@ -38,7 +37,8 @@ test('every kind of mistake is found', () => {
   assert.deepEqual(found({ 4: 'E4' }), ['repeated']);
   assert.deepEqual(found({ 4: 'F#4' }), ['sharpInMelody']);
   assert.deepEqual(found({ 6: 'C4' }), ['majorSixthLeap']);
-  assert.deepEqual(found({ 3: 'A4' }), ['twoPeaks']);
+  assert.deepEqual(found({ 3: 'A4' }), ['chord', 'twoPeaks']);
+  assert.ok(check(ex, [...ex.answer].map((n, i) => note(i === 4 ? 'D5' : i === 5 ? 'D4' : n.name))).mistakes.some((m) => m.id === 'octaveDown'));
   assert.ok(found({ 7: 'B4' }).includes('tritoneLeap'));
 });
 
@@ -46,13 +46,15 @@ const drillMistakes = {
   'home-1': 'melodyEnd 12', 'home-2': 'sharpInMelody 10',
   'leaps-1': 'tritoneLeap 8-9', 'leaps-2': 'majorSixthLeap 7-8', 'leaps-3': 'leapNotTurned 7',
   'shape-1': 'twoPeaks 7', 'shape-2': 'twoLeaps 3', 'ending-1': 'melodyClose 10',
+  'find-repeat': 'repeated 9-10', 'find-outline': 'tritoneOutline 12', 'find-chord': 'chord 7', 'find-down': 'sixthDown 4-5',
+  'find-two': 'repeated 9-10, leapNotTurned 4', 'find-three': 'repeated 3-4, sharpInMelody 7, melodyClose 13',
 };
 for (const data of all.filter((e) => e.changes)) {
-  test(`${data.id} has exactly one mistake, the intended one`, () => {
+  test(`${data.id} has exactly the intended mistakes`, () => {
     const drill = makeDrill(data, []);
     const names = drill.mistakes.map((m) => `${m.id} ${m.from === undefined ? '' : m.from + 1 + '-'}${m.bar + 1}`).join(', ');
     assert.equal(names, drillMistakes[data.id]);
-    assert.ok(data.choices.includes(drill.mistakes[0].id));
+    for (const m of drill.mistakes) assert.ok(data.choices.includes(m.id));
     for (const id of data.choices) assert.ok(lessons.reasons[id] ?? species.reasons[id], id + ' needs a text');
     assert.deepEqual(drill.mistakesIn(drill.ex.answer), [], 'it can be repaired');
   });
@@ -79,22 +81,13 @@ for (const data of all.filter((e) => e.blank)) {
   });
 }
 
-test('the course lists every exercise once, and every lesson has its texts', () => {
-  const listed = course.flatMap((part) => part.lessons ?? []);
-  assert.deepEqual(listed.flatMap((l) => l.exercises), [...exercises, ...read('content/exercises/intervals.json')].map((e) => e.id));
-  for (const part of course) assert.ok(lessons.parts[part.id]);
-  for (const lesson of listed) {
-    for (const block of lessons.lessons[lesson.id].blocks) if (block.notes) [...block.notes, ...(block.cantus ?? [])].forEach(note);
-  }
-});
-
 test('every mark of a melody has an explanation', () => {
-  for (const id of ['melodyStart', 'melodyEnd', 'melodyClose', 'sharpInMelody', 'repeated', 'wideRange', 'noLeaps']) assert.ok(lessons.marks[id], id);
+  for (const id of ['melodyStart', 'melodyEnd', 'melodyClose', 'sharpInMelody', 'repeated', 'wideRange', 'noLeaps', 'chord', 'octaveDownMelody']) assert.ok(lessons.marks[id], id);
   for (const id of ['tritoneLeap', 'chromaticStep', 'awkwardLeap', 'tooWideLeap', 'seventhLeap', 'majorSixthLeap', 'sixthDown', 'octaveDown', 'flatDown', 'twoLeaps', 'leapNotTurned', 'twoPeaks', 'tritoneOutline', 'manyLeaps', 'deadEnd']) assert.ok(species.marks[id], id);
 });
 
 test('files named in the pages exist', () => {
-  for (const page of ['index.html', 'exercise.html', 'lesson.html', 'quiz.html']) {
+  for (const page of ['index.html', 'exercise.html', 'lesson.html', 'quiz.html', 'source.html']) {
     const text = readFileSync(new URL('../' + page, import.meta.url), 'utf8');
     for (const [, path] of text.matchAll(/(?:src|href)="([^"]+\.(?:js|css|svg))"/g)) assert.ok(existsSync(new URL('../' + path, import.meta.url)), path);
   }

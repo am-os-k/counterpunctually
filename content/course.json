@@ -1,8 +1,83 @@
 [
-  {"id": "voice", "lessons": [{"id": "home", "exercises": ["home-1", "home-2", "home-3", "home-4"]}, {"id": "leaps", "exercises": ["leaps-1", "leaps-2", "leaps-3", "leaps-4", "leaps-5"]}, {"id": "shape", "exercises": ["shape-1", "shape-2", "shape-3", "shape-4"]}, {"id": "ending", "exercises": ["ending-1", "ending-2", "ending-3"]}, {"id": "own", "exercises": ["own-1", "own-2", "own-3", "own-4", "own-5", "own-6"]}]},
-  {"id": "intervals", "lessons": [{"id": "consonance", "exercises": ["consonance-1", "consonance-2", "consonance-3"]}, {"id": "motion", "exercises": ["motion-1", "motion-2"]}, {"id": "rules", "exercises": ["rules-1", "rules-2"]}, {"id": "find", "exercises": ["find-1", "find-2", "find-3", "find-4"]}]},
-  {"id": "twoVoices", "species1": true},
-  {"id": "moreVoices"},
-  {"id": "free"},
-  {"id": "modern"}
+  {
+    "id": "cantus",
+    "steps": [
+      {
+        "id": "ideas",
+        "items": ["cantus-ideas"]
+      },
+      {
+        "id": "examples",
+        "items": ["cantus-even", "cantus-home", "cantus-leaps", "cantus-shape"]
+      },
+      {
+        "id": "mistakes",
+        "items": ["find-repeat", "ending-1", "leaps-1", "leaps-2", "leaps-3", "shape-2", "shape-1", "find-two"]
+      },
+      {
+        "id": "practice",
+        "items": ["home-3", "leaps-4", "shape-3", "own-1", "own-2"]
+      },
+      {
+        "id": "test",
+        "items": ["find-three", "own-5", "own-4"]
+      },
+      {
+        "id": "more",
+        "page": "cantus-more",
+        "groups": {
+          "write": ["own-3", "own-6"],
+          "fill": ["home-4", "ending-2", "leaps-5", "shape-4", "ending-3"],
+          "mistakes": ["home-1", "home-2", "find-outline", "find-chord", "find-down"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "species1",
+    "steps": [
+      {
+        "id": "ideas",
+        "items": ["species1-ideas"]
+      },
+      {
+        "id": "examples",
+        "items": ["species1-sounds", "consonance-2", "species1-ends", "species1-motion", "motion-1", "rules-1", "rules-2", "species1-lines"]
+      },
+      {
+        "id": "mistakes",
+        "items": ["pupil-1", "pupil-2", "pupil-3", "single-2", "single-6", "single-4", "single-5", "mixed-2"]
+      },
+      {
+        "id": "practice",
+        "items": ["fux-d-above", "fux-d-below", "fux-e-above", "fux-e-below"]
+      },
+      {
+        "id": "test",
+        "items": ["find-1", "mixed-1", "fux-g-above", "fux-a-below"]
+      },
+      {
+        "id": "more",
+        "page": "species1-more",
+        "groups": {
+          "fux": ["fux-f-above", "fux-f-below", "fux-g-below", "fux-a-above"],
+          "bellermann": ["bell-d-above", "bell-d-below", "bell-e-above", "bell-e-below", "bell-f-above", "bell-f-below", "bell-g-above", "bell-g-below", "bell-a-above", "bell-a-below"],
+          "ear": ["consonance-1", "consonance-3", "motion-2"],
+          "mistakes": ["single-1", "single-3", "single-7", "single-8", "single-9", "single-10", "single-11", "find-2", "find-3", "find-4", "mixed-3"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "florid"
+  },
+  {
+    "id": "moreVoices"
+  },
+  {
+    "id": "free"
+  },
+  {
+    "id": "modern"
+  }
 ]

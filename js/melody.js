@@ -65,6 +65,20 @@ export function shapeMarks(line) {
   return marks;
 }
 
+// Schenker: four or more notes in a row that spell out one chord. Returns the first such run, or null.
+function chordRun(line) {
+  const letters = (n) => n.step % 7;
+  for (let i = 0; i < line.length; i++) {
+    for (let root = 0; root < 7; root++) {
+      let end = i;
+      while (end < line.length && [0, 2, 4].includes((letters(line[end]) - root + 7) % 7)) end++;
+      const run = line.slice(i, end);
+      if (run.length >= 4 && new Set(run.map(letters)).size === 3) return run.map((_, k) => i + k);
+    }
+  }
+  return null;
+}
+
 // Turns a list of marks into a result, in the order of the bars, remarks on the whole line last.
 export function sortMarks(marks, full) {
   marks.sort((a, b) => (a.bar ?? 99) - (b.bar ?? 99));
@@ -140,7 +154,8 @@ function stepMarks(i, from, to) {
   if (from.midi === to.midi) return [{ id: 'repeated', level: 'mistake', ...place }];
   const marks = [];
   const leap = leapMark(from, to);
-  if (leap) marks.push({ ...leap, ...place });
+  // In the melody itself Bellermann allows the octave only upwards. In an added line it is just unusual.
+  if (leap) marks.push({ ...leap, ...(leap.id === 'octaveDown' && { level: 'mistake' }), ...place });
   if (from.alter === -1 && to.midi > from.midi) marks.push({ id: 'flatDown', level: 'weak', ...place });
   return marks;
 }
@@ -155,6 +170,8 @@ export function check(ex, line) {
   const full = line.every(Boolean);
   if (full) {
     marks.push(...shapeMarks(line));
+    const chord = chordRun(line);
+    if (chord) marks.push({ id: 'chord', level: 'weak', bar: chord.at(-1), bars: chord });
     const pitches = [...line].sort((a, b) => a.midi - b.midi);
     const span = interval(pitches[0], pitches.at(-1));
     if (span.number > 8) marks.push({ id: 'wideRange', level: 'weak', bar: null, interval: span });

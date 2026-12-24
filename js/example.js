@@ -12,10 +12,10 @@ const settings = { sound: 'piano', bpm: 86, ...store.get('settings', {}) };
 let stop = () => {};
 export const stopExample = () => stop();
 
-// notes: the upper line. cantus: the lower one, if there are two. bars: the ones to show in red.
+// notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // Returns { node, draw, play }. Call draw() once the node is on the page.
-export function makeExample({ notes, cantus = null, bars = [], labels = true, side = null }) {
+export function makeExample({ notes, cantus = null, below = false, bars = [], labels = true, side = null }) {
   const line = notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
@@ -27,14 +27,14 @@ export function makeExample({ notes, cantus = null, bars = [], labels = true, si
   const draw = () => score.draw({
     line, cantus: given,
     range: [line[steps.indexOf(Math.min(...steps))], line[steps.indexOf(Math.max(...steps))]],
-    above: true,
+    above: !below,
     clefs: { line: bestClef(line), cantus: given && bestClef(given) },
-    playing,
+    playing, fit: true,
     noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
     labels: line.map((n, i) => (given && labels ? interval(given[i], n) : null)),
     motions: line.map((n, i) => (given && labels && i ? {
-      upper: Math.sign(n.midi - line[i - 1].midi),
-      lower: Math.sign(given[i].midi - given[i - 1].midi),
+      [below ? 'lower' : 'upper']: Math.sign(n.midi - line[i - 1].midi),
+      [below ? 'upper' : 'lower']: Math.sign(given[i].midi - given[i - 1].midi),
       wrong: bars.includes(i + 1) && ['similar', 'parallel'].includes(motion(given[i - 1], given[i], line[i - 1], n)) && interval(given[i], n).kind === 'perfect',
     } : null)),
     moves: line.map((n, i) => (!given && labels && i && Math.abs(n.step - line[i - 1].step) > 1

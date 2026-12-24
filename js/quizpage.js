@@ -1,8 +1,8 @@
 // The page that asks the questions of quiz.js, one at a time.
 
 import { $, $$, store, el, fill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, intervals, speciesExercises, titleOf, kindOf, lessonOf, nextLink } from './content.js';
-import { lessonRows } from './lists.js';
+import { ui, words, lessons, intervals, speciesExercises, titleOf, stepOf, onward } from './content.js';
+import { drawPath } from './path.js';
 import { makeQuestions, problemOf, CHOICES } from './quiz.js';
 import { interval, pretty } from './music.js';
 import { motion } from './species1.js';
@@ -47,10 +47,10 @@ function draw() {
   stopExample();
   if (!left.length) {
     markPassed(quiz.id);
-    drawMenu();
+    drawPath(quiz);
     const again = el('button', '', text.restart);
     again.onclick = () => { left = makeQuestions(quiz, speciesExercises); draw(); };
-    $('#quiz').replaceChildren(el('section', 'card quiz-panel', el('h2', 'good', text.done), el('p', '', nextLink(quiz)), again));
+    $('#quiz').replaceChildren(el('section', 'card quiz-panel', el('h2', 'good', text.done), el('div', 'onward', ...onward(quiz), again)));
     return;
   }
   const question = left[0];
@@ -89,19 +89,15 @@ function draw() {
   if (given !== null) next.scrollIntoView({ block: 'nearest' });
 }
 
-const drawMenu = () => $('#exercises nav').replaceChildren(...lessonRows(lessonOf(quiz).part.id, quiz));
 
 await startPage(ui, () => left.length && !example.node.hidden && example.draw());
 document.title = titleOf(quiz) + ' · ' + ui.appName;
 $('#title').textContent = titleOf(quiz);
-$('#source').textContent = kindOf(quiz);
-$('#mode-help').textContent = (quiz.byEar ? text.byEarHelp + ' ' : '') + text.help;
-drawMenu();
+$('#mode-help').textContent = (stepOf(quiz).items[0] === quiz ? stepOf(quiz).about + ' ' : '') + (quiz.byEar ? text.byEarHelp + ' ' : '') + text.help;
+drawPath(quiz);
 draw();
 
-document.addEventListener('click', (e) => $$('.popup').forEach((menu) => { if (!menu.contains(e.target)) menu.open = false; }));
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') $$('.popup').forEach((menu) => (menu.open = false));
   if ($('#dialog').open || !left.length || e.target.matches('button, a, summary')) return;
   const number = Number(e.key);
   const choice = $$('.reasons button')[number - 1];

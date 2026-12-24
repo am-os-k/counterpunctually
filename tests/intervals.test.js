@@ -1,4 +1,4 @@
-// Part 2 (short questions) and Bellermann's melodies. Run with: node --test
+// The short questions and Bellermann's melodies. Run with: node --test
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +13,7 @@ const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta
 const fux = read('content/exercises/species1-fux.json');
 const bellermann = read('content/exercises/species1-bellermann.json');
 const intervals = read('content/exercises/intervals.json');
-const { quiz: text, lessons } = read('content/en/lessons.json');
+const { quiz: text } = read('content/en/lessons.json');
 
 // The same "random" numbers every time.
 function seeded(seed) {
@@ -48,16 +48,6 @@ test('the problems are named as in the lessons', () => {
   assert.equal(p('D4 E4', 'F4 A4'), 'fourth');
   assert.equal(p('D4 E4', 'F4 F4'), 'dissonance');
   assert.equal(p('D4 E4', 'F4 G4'), 'fine');
-});
-
-test('the examples in the lessons of part 2 show what the text says', () => {
-  for (const id of ['consonance', 'motion', 'rules']) {
-    for (const { good, cantus, notes } of lessons[id].blocks.filter((b) => b.cantus)) {
-      const lower = cantus.map(note), upper = notes.map(note);
-      const clean = lower.every((n, i) => interval(n, upper[i]).kind !== 'dissonant') && lower.slice(1).every((_, i) => problemOf(lower.slice(i, i + 2), upper.slice(i, i + 2)) === 'fine');
-      assert.equal(clean, good, cantus + ' / ' + notes);
-    }
-  }
 });
 
 const expected = { 'find-2': 'hiddenPerfect 9', 'find-3': 'parallelPerfect 9', 'find-4': 'fourth 6' };

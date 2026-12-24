@@ -85,6 +85,9 @@ function moveMarks(ex, i, from, to) {
     add('perfectTwice', 'weak', { interval: after });
   }
 
+  // Fux: the voices may not close in on an octave or unison while yours leaps.
+  if (how === 'contrary' && after.simple === 1 && after.number < before.number && Math.abs(to.step - from.step) > 1) add('leapIntoOctave', 'mistake', { interval: after });
+
   const leap = leapMark(from, to);
   if (leap) marks.push({ ...leap, bar: i, from: i - 1 });
 

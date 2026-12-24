@@ -34,11 +34,17 @@ export const fill = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => 
 
 // Where an exercise or a drill can be opened.
 export const isDrill = (e) => Boolean(e.changes);
-export const addressOf = (e) => (e.quiz ? 'quiz.html?quiz=' : isDrill(e) ? 'exercise.html?drill=' : 'exercise.html?exercise=') + e.id;
-export const lessonAddress = (lesson) => 'lesson.html?lesson=' + lesson.id;
+export const addressOf = (e) => (e.reading ? 'lesson.html?lesson=' : e.quiz ? 'quiz.html?quiz=' : isDrill(e) ? 'exercise.html?drill=' : 'exercise.html?exercise=') + e.id;
 
 export function markPassed(id) {
   store.set('passed', [...new Set([...store.get('passed', []), id])]);
+}
+
+// A text with markup, from our own files only.
+export async function loadHtml(name) {
+  const box = document.createElement('div');
+  box.innerHTML = await (await fetch(`content/en/${name}.html`)).text();
+  return box;
 }
 
 // Fills in the words marked data-t, and makes the buttons at the top work.

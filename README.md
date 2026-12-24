@@ -1,6 +1,6 @@
 # Counterpoint curriculum
 
-A free, step-by-step course in counterpoint, based on Fux. So far it teaches how to write a single melody, how two voices sound and move together, and first species with Fux's ten exercises and ten more on melodies by Bellermann.
+A free, step-by-step course in counterpoint, based on Fux. So far it has two subjects, the cantus firmus and first species. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice.
 
 ## Start it
 
@@ -23,15 +23,16 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/melody.js` | the rules for a single melody |
 | `js/species1.js` | the rules of first species |
 | `js/drills.js` | spot the mistake |
-| `js/quiz.js`, `js/quizpage.js` | the short questions of part 2, and their page `quiz.html` |
+| `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |
 | `js/music.js` | notes and intervals |
 | `js/app.js` | `exercise.html`: input, modes, explanations |
-| `js/course.js`, `js/lesson.js` | `index.html` (the path) and `lesson.html` |
-| `js/page.js`, `js/content.js`, `js/lists.js`, `js/example.js` | what the pages share |
+| `js/course.js`, `js/lesson.js`, `js/source.js` | `index.html` (the whole path), `lesson.html` (ideas, examples, further practice), `source.html` (full translations) |
+| `js/path.js` | the strip with the steps at the top of a page |
+| `js/page.js`, `js/content.js`, `js/example.js` | what the pages share |
 | `js/score.js` | draws the staves |
 | `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
 | `content/en/` | every text the page shows, ready to be translated |
-| `content/course.json` | the order of parts, lessons and exercises |
+| `content/course.json` | the order of subjects, steps, pages and exercises |
 | `content/exercises/` | the melodies and answers |
 | `tools/find-answer.mjs` | looks for a good answer to a given melody |
 

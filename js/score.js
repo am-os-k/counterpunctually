@@ -23,15 +23,20 @@ export class Score {
   }
 
   // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
-  // picture: { cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
+  // picture: { fit, cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
   draw(picture) {
     const { Renderer, Stave, StaveNote, Accidental, TickContext } = window.VexFlow;
     this.picture = picture;
     const bars = picture.line.length;
     this.arrange();
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
+    let minBar = MIN_BAR;
+    if (picture.fit && this.box.clientWidth >= 500) { // an example is small enough to be seen whole
+      minBar = 46;
+      this.scale = Math.min(this.scale, this.box.clientWidth / (CLEF_WIDTH + minBar * bars + 2));
+    }
     const room = this.box.clientWidth / this.scale;
-    this.bar = Math.max(MIN_BAR, (room - CLEF_WIDTH - 2) / bars);
+    this.bar = Math.max(minBar, (room - CLEF_WIDTH - 2) / bars);
     const width = CLEF_WIDTH + this.bar * bars + 2;
 
     const scroll = this.box.scrollLeft;

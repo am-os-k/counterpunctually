@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Counterpoint curriculum</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Set the theme before anything is drawn, so the page doesn't flash.
+    try { document.documentElement.dataset.theme = localStorage.getItem('cc.theme') || ''; } catch {}
+  </script>
+  <script type="module" src="js/source.js"></script>
+</head>
+<body>
+  <!-- Words marked data-t come from content/en/ui.json -->
+  <header>
+    <a class="app-name" href="./" data-t="appName"></a>
+    <span class="spacer"></span>
+    <button id="help" class="quiet" data-t="help"></button>
+    <button id="version" class="quiet"></button>
+    <button id="theme" class="quiet" data-label="theme"></button>
+  </header>
+
+  <main id="source-text"></main>
+
+  <dialog id="dialog">
+    <div id="dialog-body"></div>
+    <form method="dialog"><button class="main" data-t="close"></button></form>
+  </dialog>
+</body>
+</html>
