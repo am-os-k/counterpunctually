@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 (24 December 2026)
+
+- Sync between devices with a personal code, without an account. Progress is encrypted on the device; the server (`server/`) keeps packages it can't read.
+- Feedback is a private form in the app. It no longer goes through GitHub.
+- Anonymous counts of devices, and of pages and exercises opened and finished (`js/count.js`). "How it works" says what is counted and has a switch for it. `stats.html` shows the numbers to whoever has the key.
+
 ## 0.7.0 (24 December 2026)
 
 - The app is called Counterpunctually. The folder keeps its old name.

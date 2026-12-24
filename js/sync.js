@@ -11,8 +11,8 @@
 import { FORMAT, allEntries, isNewer, makeBackup, readBackup, restore } from './store.js';
 import { makeCode, openCode } from './code.js';
 
-// The address of the function in server/. Empty: there is no server yet, and the menu leaves sync out.
-export const SERVER = '';
+// The address of the function in server/. Without it, the menu leaves out sync and feedback, and nothing is counted.
+export const SERVER = 'https://counterpunctuallyioe2ljnl-sync.functions.fnc.fr-par.scw.cloud';
 
 // What this device remembers about syncing. Never part of a backup file.
 //   code; at: when it last worked; problem: what went wrong since; drop: an old code that still has to be ended

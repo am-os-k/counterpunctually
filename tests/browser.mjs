@@ -111,17 +111,12 @@ try {
     await second.context.close();
   });
 
-  await step('feedback opens GitHub with the message filled in', async () => {
+  await step('feedback asks for a message first', async () => { // tests/sync.mjs really sends one
     await page.click('#dialog form button');
     await menu(page, 'feedback');
-    await page.evaluate(() => { window.open = (url) => { window.opened = String(url); }; });
-    await page.click('#dialog button:has-text("Continue")');
+    await page.click('#dialog button.main');
     await page.waitForSelector('#dialog .bad:has-text("Write a message")');
-    await page.fill('#dialog textarea', 'Bar 3 & more?\nSecond line');
-    await page.click('#dialog button:has-text("Continue")');
-    const url = new URL(await page.evaluate(() => window.opened));
-    assert.equal(url.searchParams.get('title'), 'Bar 3 & more?');
-    assert.match(url.searchParams.get('body'), /Second line[^]*\d+\.\d+\.\d+/);
+    await page.keyboard.press('Escape');
   });
 
   await step('a new version downloads only what changed, and then takes over', async () => {

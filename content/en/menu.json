@@ -75,9 +75,7 @@
  "feedbackPage": {
   "text": "Something wrong, unclear or missing? Write it here.",
   "label": "Your message",
-  "public": "This opens GitHub with your message filled in. There you press the button to send it. You need a GitHub account, and everyone can read the message, so leave out anything private.",
   "sends": "The version of the app and the page you are on are added at the end.",
-  "go": "Continue on GitHub",
   "email": "Your email address, if you'd like an answer (optional)",
   "wrongEmail": "That email address doesn't look right.",
   "send": "Send",

@@ -8,7 +8,6 @@ import { readCode, showCode } from './code.js';
 import { canCount, isCounting, setCounting, startCounting } from './count.js';
 import { SERVER, ask, changeCode, joinSync, removeCopy, startSync, startSyncing, stopHere, syncNow, syncState } from './sync.js';
 
-const FEEDBACK = 'https://github.com/am-os-k/counterpunctually/issues/new';
 
 let words;
 let version;
@@ -157,7 +156,7 @@ function showFeedback() {
   const say = words.feedbackPage;
   const opened = Date.now();
   const text = el('textarea');
-  text.maxLength = SERVER ? 2000 : 1500; // longer messages don't fit in a web address
+  text.maxLength = 2000;
   text.rows = 5;
   text.value = draft;
   const problem = statusLine();
@@ -169,16 +168,6 @@ function showFeedback() {
     problem.textContent = say.empty;
     return text.focus();
   };
-  if (!SERVER) {
-    const send = checked((message) => {
-      const url = new URL(FEEDBACK);
-      url.searchParams.set('title', message.split('\n')[0].slice(0, 70));
-      url.searchParams.set('body', `${message}\n\n---\n${about}`);
-      window.open(url, '_blank', 'noopener');
-    });
-    openDialog(...start, problem, el('p', 'soft', say.public + ' ' + say.sends), el('p', '', button(say.go, send, 'main')));
-    return;
-  }
   const email = el('input');
   email.type = 'email';
   email.autocomplete = 'email';
