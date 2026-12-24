@@ -75,14 +75,16 @@ function turnMarks(ex, k, A, B, C) {
   const dissonance = middle.at > 0 && !isClose(ex, k - 1) ? clashAt(ex, k - 1, B) : null;
   if (dissonance) {
     const more = { interval: dissonance.interval, voices: dissonance.voices, from: here - 2 };
-    const cambiata = middle.at === 0.25 && into === -1 && out === -2 && !clashAt(ex, k, C);
-    if (!cambiata) {
+    const cambiata = into === -1 && out === -2 && !clashAt(ex, k, C);
+    // Fux begins it with the second quarter. Bellermann also allows it from the fourth into the next bar (p. 163).
+    if (cambiata && middle.at === 0.75) add('trio3Late', 'weak', [here - 1, here - 2, here], more);
+    else if (!cambiata || middle.at === 0.5) {
       if (Math.abs(into) !== 1 || Math.abs(out) !== 1) add('trio3Leap', 'mistake', [here - 1, here - 2, here], more);
       else if (at > 0 && clashAt(ex, k, C)) add('trio3Row', 'mistake', [here - 1, here - 2, here], more);
       else if (into !== out) add('trio3Back', 'weak', [here - 1, here - 2, here], more);
     }
   }
-  if (at === 0.75 && out !== 1 && into === -2 && slotOf(ex, k - 2)?.at === 0.25 && clashAt(ex, k - 2, A)) add('cambiataTurn', 'mistake', [here, here - 1, here - 2]);
+  if ([0.25, 0.75].includes(slotOf(ex, k - 2).at) && into === -2 && out !== 1 && clashAt(ex, k - 2, A)) add('cambiataTurn', 'mistake', [here, here - 1, here - 2]);
 
   // The ear may still connect the third quarter with the next first one, unless a fourth or more lies between.
   if (at === 0 && Math.abs(into) < 3 && Math.abs(out) < 3) {

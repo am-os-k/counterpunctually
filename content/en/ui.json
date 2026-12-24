@@ -7,6 +7,7 @@
  "exerciseTitle": "{mode}, line {position}",
  "trioTitle": "{mode}, melody in the {voice} voice",
  "trioHalvesTitle": "{mode}, half notes in the {voice} voice",
+ "trioQuartersTitle": "{mode}, quarter notes in the {voice} voice",
  "trioOneTitle": "{mode}, add the {voice} voice",
  "modeNames": {
   "D": "Dorian",
@@ -80,6 +81,7 @@
  "barVoice": "Bar {bar}, {voice} voice",
  "barVoiceFirst": "Bar {bar}, {voice} voice, first note",
  "barVoiceSecond": "Bar {bar}, {voice} voice, second note",
+ "barVoiceNote": "Bar {bar}, {voice} voice, note {note}",
  "voiceNames": [
   "upper",
   "middle",

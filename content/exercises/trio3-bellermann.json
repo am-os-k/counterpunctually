@@ -1,0 +1,14 @@
+[
+  {"id": "trio3-bellermann-c-middle", "of": "fux-c", "answerBy": "Bellermann", "page": 211, "final": "C", "firmus": "upper", "trio": 3, "moving": "middle", "write": ["middle", "lower"], "voices": {
+    "upper": ["C4", "E4", "F4", "G4", "E4", "A4", "G4", "E4", "F4", "E4", "D4", "C4"],
+    "middle": ["G3", "A3", "B3", "C4", "G3", "C4", "B3", "A3", "B3", "C4", "D4", "E4", "C4", "E4", "D4", "C4", "D4", "E4", "D4", "C4", "B3", "A3", "B3", "C4", "B3", "A3", "G3", "A3", "B3", "C4", "B3", "A3", "F3", "A3", "B3", "C4", "B3", "G3", "A3", "B3", "G3", "A3", "B3", "C4"],
+    "lower": ["C3", "C3", "D3", "C3", "C3", "F3", "E3", "C3", "D3", "E3", "G3", "C3"]}},
+  {"id": "trio3-bellermann-c-lower", "of": "fux-c", "answerBy": "Bellermann", "page": 211, "final": "C", "firmus": "middle", "trio": 3, "moving": "lower", "write": ["upper", "lower"], "voices": {
+    "upper": ["C5", "C5", "C5", "E5", "E5", "C5", "C5", "C5", "A4", "G4", "B4", "C5"],
+    "middle": ["C4", "E4", "F4", "G4", "E4", "A4", "G4", "E4", "F4", "E4", "D4", "C4"],
+    "lower": ["C3", "C4", "B3", "A3", "B3", "C4", "B3", "A3", "G3", "F3", "E3", "C3", "D3", "E3", "F3", "G3", "A3", "G3", "E3", "F3", "G3", "A3", "B3", "C4", "D4", "E4", "D4", "C4", "B3", "A3", "G3", "F3", "G3", "A3", "B3", "C4", "C3", "E3", "F3", "G3", "F3", "G3", "G2", "C3"]}},
+  {"id": "trio3-bellermann-c-upper", "of": "fux-c", "answerBy": "Bellermann", "page": 212, "final": "C", "firmus": "lower", "trio": 3, "moving": "upper", "write": ["upper", "middle"], "voices": {
+    "upper": ["C4", "E4", "F4", "G4", "F4", "E4", "D4", "C4", "D4", "F4", "E4", "D4", "C4", "B3", "D4", "G4", "E4", "G4", "F4", "E4", "A4", "E4", "F4", "G4", "A4", "B4", "A4", "G4", "F4", "E4", "D4", "C4", "B3", "A3", "B3", "C4", "E4", "B3", "C4", "D4", "C4", "A3", "B3", "C4"],
+    "middle": ["G3", "G3", "A3", "B3", "B3", "C4", "B3", "B3", "A3", "G3", "F3", "G3"],
+    "lower": ["C3", "E3", "F3", "G3", "E3", "A3", "G3", "E3", "F3", "E3", "D3", "C3"]}}
+]

@@ -7,7 +7,8 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   words4, species4Fux, species4Drills, species4Melodies,
   words5, species5Fux, species5Drills, species5Melodies,
   trioWords, trioFux, trioOne, trioDrills, trioMelodies,
-  trio2Words, trio2Fux, trio2One, trio2Drills, trio2Melodies] = await Promise.all([
+  trio2Words, trio2Fux, trio2One, trio2Drills, trio2Melodies,
+  trio3Words, trio3Fux, trio3Bellermann, trio3One, trio3Drills, trio3Melodies] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies', 'exercises/species1-melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills', 'exercises/species2-melodies',
@@ -16,11 +17,12 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'en/species5', 'exercises/species5-fux', 'exercises/species5-drills', 'exercises/species5-melodies',
   'en/trio', 'exercises/trio-fux', 'exercises/trio-one', 'exercises/trio-drills', 'exercises/trio-melodies',
   'en/trio2', 'exercises/trio2-fux', 'exercises/trio2-one', 'exercises/trio2-drills', 'exercises/trio2-melodies',
+  'en/trio3', 'exercises/trio3-fux', 'exercises/trio3-bellermann', 'exercises/trio3-one', 'exercises/trio3-drills', 'exercises/trio3-melodies',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
 Object.assign(words.reasons, lessons.reasons);
-for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part]);
+for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part]);
 words.chord = trioWords.chord;
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
@@ -29,7 +31,8 @@ const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, .
   ...species4Fux, ...species4Drills, ...species4Melodies,
   ...species5Fux, ...species5Drills, ...species5Melodies,
   ...trioFux, ...trioOne, ...trioDrills, ...trioMelodies,
-  ...trio2Fux, ...trio2One, ...trio2Drills, ...trio2Melodies];
+  ...trio2Fux, ...trio2One, ...trio2Drills, ...trio2Melodies,
+  ...trio3Fux, ...trio3Bellermann, ...trio3One, ...trio3Drills, ...trio3Melodies];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
 
@@ -40,13 +43,14 @@ export const studiesOf = (page) => (lessons.pages[page.studies]?.studies ?? page
   items: study.items.map((item) => ({ ...item, ...collection.find((m) => m.id === item.melody), name: item.name })),
 }));
 const linesIn = { 1: [...speciesExercises, ...bellermann, ...onMelodies], 2: [...species2Fux, ...species2Melodies], 3: [...species3Fux, ...species3Melodies], 4: [...species4Fux, ...species4Melodies],
-  5: [...species5Fux, ...species5Melodies], trio: [...trioFux, ...trioMelodies], trio2: [...trio2Fux, ...trio2Melodies] };
+  5: [...species5Fux, ...species5Melodies], trio: [...trioFux, ...trioMelodies], trio2: [...trio2Fux, ...trio2Melodies],
+  trio3: [...trio3Fux, ...trio3Bellermann, ...trio3Melodies] };
 for (const e of masters) linesIn[e.species].push(e); // exercises with an answer by Bellermann, Beethoven and others
 // In three voices the melody can also stand in the middle, and it may have moved an octave to get there.
 export const linesAgainst = ({ id, notes }, species) => (/^trio/.test(species)
   ? ['upper', 'middle', 'lower'].map((firmus) => linesIn[species].find((e) => e.firmus === firmus && e.of === id))
   : ['above', 'below'].map((position) => linesIn[species].find((e) => e.position === position && e.cantus.join() === notes.join())));
-export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux]; // what the lines with mistakes are made from
+export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann]; // what the lines with mistakes are made from
 
 export const byId = (id) => everything.find((e) => e.id === id);
 
@@ -126,10 +130,12 @@ export function titleOf(e) {
   if (e.blank === 'all') return t('ownTitle', { mode: ui.modeNames[e.notes[0][0]] });
   if (e.blank) return t('fillTitle', { mode: ui.modeNames[e.notes[0][0]] });
   const mode = e.name ?? ui.modeNames[e.final];
-  if (e.moving && e.figure && e.write.length > 1) return t(e.trio === 3 ? 'trioQuartersTitle' : 'trioHalvesTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.moving)] });
-  if (e.voices) return t(e.write.length === 1 ? 'trioOneTitle' : 'trioTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.write.length === 1 ? e.write[0] : e.firmus)] });
-  const title = t('exerciseTitle', { mode, position: ui.positions[e.position] });
-  return e.answerBy ? t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') }) : title;
+  const byWhom = (title) => (e.answerBy ? t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') }) : title);
+  const voice = (name) => ui.voiceNames[['upper', 'middle', 'lower'].indexOf(name)];
+  if (e.voices && e.write.length === 1) return byWhom(t('trioOneTitle', { mode, voice: voice(e.write[0]) }));
+  if (e.moving && (e.figure || e.answerBy)) return byWhom(t(e.trio === 3 ? 'trioQuartersTitle' : 'trioHalvesTitle', { mode, voice: voice(e.moving) }));
+  if (e.voices) return t('trioTitle', { mode, voice: voice(e.firmus) });
+  return byWhom(t('exerciseTitle', { mode, position: ui.positions[e.position] }));
 }
 
 // What comes after this item, as a button. After the last step of a subject, a word about what you can do now.
