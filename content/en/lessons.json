@@ -630,6 +630,7 @@
     "wrong": "No, it is: {answer}.",
     "isInterval": "{upper} above {lower} is {anInterval}, {kind}.",
     "fourthNote": "With only two voices the fourth counts as a dissonance.",
+    "motionNotAllowed": "Here it leads into {anInterval}, so in a real exercise this move would be a mistake.",
     "allowedInto": "The second interval is imperfect, so any motion is allowed.",
     "allowedPerfect": "The voices reach the {interval} by {motion}, so it is allowed.",
     "left": "{count} to go",

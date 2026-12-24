@@ -9,8 +9,8 @@
   "motion": {
     "contrary": { "name": "Contrary motion", "text": "The voices move in opposite directions. This is the safest motion and keeps them most independent." },
     "oblique": { "name": "Oblique motion", "text": "One voice stays while the other moves. Always allowed." },
-    "similar": { "name": "Similar motion", "text": "Both voices move the same way, by different distances. Fine into a third or sixth." },
-    "parallel": { "name": "Parallel motion", "text": "Both voices move the same way and keep the same interval. Fine for thirds and sixths, a few at a time." },
+    "similar": { "name": "Similar motion", "text": "Both voices move the same way, by different distances. Fine into a third or sixth, but not allowed into a fifth or octave." },
+    "parallel": { "name": "Parallel motion", "text": "Both voices move the same way and keep the same interval. Fine for a few thirds or sixths in a row, but not allowed for fifths and octaves: they blend so well that the two voices sound like one." },
     "none": { "name": "No motion", "text": "Both voices repeat their note." }
   },
   "line": {

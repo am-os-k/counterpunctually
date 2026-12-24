@@ -3,7 +3,7 @@
 import { $, $$, store, el, fill, markPassed, startPage } from './page.js';
 import { ui, words, lessons, intervals, speciesExercises, titleOf, kindOf, lessonOf, nextLink } from './content.js';
 import { lessonRows } from './lists.js';
-import { makeQuestions, CHOICES } from './quiz.js';
+import { makeQuestions, problemOf, CHOICES } from './quiz.js';
 import { interval, pretty } from './music.js';
 import { motion } from './species1.js';
 import { makeExample, stopExample } from './example.js';
@@ -32,7 +32,10 @@ function why({ lower, upper, answer }) {
   if (last.label === 'P4') names.push(text.fourthNote);
   if (lower.length === 1) return names.join(' ');
   const how = motion(lower[0], lower[1], upper[0], upper[1]);
-  if (quiz.quiz === 'motion') return words.motion[how].text;
+  if (quiz.quiz === 'motion') {
+    const note = problemOf(lower, upper) === 'fine' ? '' : ' ' + fill(text.motionNotAllowed, { anInterval: withArticle(intervalName(last)) });
+    return words.motion[how].text + note;
+  }
   if (last.kind === 'dissonant') return names.slice(1).join(' ');
   if (last.kind === 'imperfect') return text.allowedInto;
   if (answer === 'yes' || answer === 'fine') return fill(text.allowedPerfect, { interval: words.number[last.number], motion: words.motion[how].name.toLowerCase() });

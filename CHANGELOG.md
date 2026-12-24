@@ -1,11 +1,16 @@
 # Changelog
 
+## 0.5.1 (24 December 2026)
+
+- Parallel and similar motion: the explanations now say that they are not allowed into fifths and octaves, and why.
+  In "Name the motion" you are told when the move you see would be a mistake.
+
 ## 0.5.0 (23 December 2026)
 
 - Part 2 of the course, Intervals and motion: four short lessons with two-voice examples to play, and 11 exercises.
   Eight are short questions, two of them by ear, with new bars every time. Three are lines with one mistake to find and repair.
 - More first-species melodies: five by Heinrich Bellermann, one for each mode, above and below.
-  He prints no answers for them, so the example answers were found with `tools/find-answer.mjs`.
+  He prints them without answers beside them, so the example answers were found with `tools/find-answer.mjs`.
 - The pages share one list of all exercises (`js/content.js`).
 
 ## 0.4.0 (23 December 2026)
