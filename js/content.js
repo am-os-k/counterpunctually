@@ -126,7 +126,7 @@ export function titleOf(e) {
   if (e.blank === 'all') return t('ownTitle', { mode: ui.modeNames[e.notes[0][0]] });
   if (e.blank) return t('fillTitle', { mode: ui.modeNames[e.notes[0][0]] });
   const mode = e.name ?? ui.modeNames[e.final];
-  if (e.halves && e.figure && e.write.length > 1) return t('trioHalvesTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.halves)] });
+  if (e.moving && e.figure && e.write.length > 1) return t(e.trio === 3 ? 'trioQuartersTitle' : 'trioHalvesTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.moving)] });
   if (e.voices) return t(e.write.length === 1 ? 'trioOneTitle' : 'trioTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.write.length === 1 ? e.write[0] : e.firmus)] });
   const title = t('exerciseTitle', { mode, position: ui.positions[e.position] });
   return e.answerBy ? t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') }) : title;

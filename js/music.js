@@ -61,6 +61,8 @@ export function respell(n) {
   return other.midi === n.midi ? other : n;
 }
 
+const PERFECT = { '-1': 'd', 0: 'P', 1: 'A' }, IMPERFECT = { '-2': 'd', '-1': 'm', 0: 'M', 1: 'A' };
+
 // The interval between two notes, whichever is higher.
 export function interval(a, b) {
   const [low, high] = a.step < b.step || (a.step === b.step && a.midi <= b.midi) ? [a, b] : [b, a];
@@ -71,8 +73,8 @@ export function interval(a, b) {
   const diff = semitones - natural;
   const canBePerfect = simple === 0 || simple === 3 || simple === 4;
   const quality = canBePerfect
-    ? { '-1': 'd', 0: 'P', 1: 'A' }[diff] ?? (diff < 0 ? 'd' : 'A')
-    : { '-2': 'd', '-1': 'm', 0: 'M', 1: 'A' }[diff] ?? (diff < 0 ? 'd' : 'A');
+    ? PERFECT[diff] ?? (diff < 0 ? 'd' : 'A')
+    : IMPERFECT[diff] ?? (diff < 0 ? 'd' : 'A');
   const number = steps + 1;
   const perfect = quality === 'P' && simple !== 3;
   const imperfect = (quality === 'M' || quality === 'm') && (simple === 2 || simple === 5);
