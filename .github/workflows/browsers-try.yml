@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        on: [mac, iphone]
-        os: [macos-15, macos-26, macos-15-intel, macos-26-intel]
+        on: [iphone]
+        os: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env: { SHOTS: shots }

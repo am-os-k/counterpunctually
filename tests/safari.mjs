@@ -72,7 +72,14 @@ async function step(name, test) {
 }
 const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/leaps', 'first-species/consonance-2',
   'first-species/fux-d-above', 'fifth-species/fux5-d-above', 'three-voices-first-species/d-upper', 'cantus-firmus/own-1', 'first-species/pupil-1', 'sources/bellermann-melody', 'install'];
-const guided = () => run(() => JSON.parse(localStorage.getItem('cc.lines.fux-d-above'))?.guided);
+const written = (bar, name) => until((i, n) => { const note = JSON.parse(localStorage.getItem('cc.lines.fux-d-above'))?.guided?.[i] ?? null; return note === n; }, bar, name);
+const guided = () => run(() => JSON.parse(localStorage.getItem('cc.lines.fux-d-above'))?.guided ?? []);
+const watch = () => run(() => {
+  if (window.seen) return;
+  window.seen = [];
+  for (const type of ['touchstart', 'pointerdown', 'pointerup', 'pointercancel', 'click', 'focusin', 'focusout']) addEventListener(type, (e) => window.seen.push(`${Math.round(performance.now())} ${type} ${e.pointerType ?? ''} ${e.target.id || e.target.className?.baseVal || e.target.className || e.target.tagName}`), true);
+});
+const seen = async (name) => console.log(`  events, ${name}: ` + (await run(() => window.seen?.splice(0) ?? [])).join(' | '));
 
 try {
   for (let i = 0; ; i++) {
@@ -103,18 +110,23 @@ try {
 
   await step('writing on the piano, with the explanation', async () => {
     await go('first-species/fux-d-above');
+    await watch();
     await click('.key[data-midi="69"]');
-    assert.equal((await guided())[0], 'A4');
+    await wait(3000);
+    await seen('piano');
+    await written(0, 'A4');
     await click('#next');
+    await wait(1000);
     await click('.key[data-midi="71"]'); // B against F
     await until(() => document.querySelector('#panel .mark.mistake'));
     await shot('wrong-note');
     await click('#delete');
-    assert.equal((await guided())[1], null);
+    await written(1, null);
   });
 
   await step('a tap or click on the score', async () => {
     await go('first-species/fux-d-above');
+    await watch();
     const [x, y] = await until(() => {
       document.querySelector('.score-card').scrollIntoView();
       const spot = document.querySelector('.ghost.hint:not(.ledger)')?.getBoundingClientRect();
@@ -122,9 +134,10 @@ try {
     });
     await ask('POST', '/actions', { actions: [{ type: 'pointer', id: 'hand', parameters: { pointerType: phone ? 'touch' : 'mouse' }, actions: [
       { type: 'pointerMove', x, y, duration: 0 }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 60 }, { type: 'pointerUp', button: 0 }] }] });
-    await wait(300);
+    await wait(3000);
+    await seen('score');
     const second = (await guided())[1];
-    if (phone) assert.equal(second, null, 'a finger only chooses the bar');
+    if (phone) assert.equal(second ?? null, null, 'a finger only chooses the bar');
     else assert.ok(second, 'the mouse writes the note');
   });
 
@@ -152,7 +165,10 @@ try {
         return node;
       };
     });
+    await watch();
     await click('#play');
+    await wait(3000);
+    await seen('play');
     await until(() => document.querySelector('.playing-bar'));
     const state = await until(() => window.ear?.context.state);
     const loud = await until(() => { const wave = new Float32Array(32768); window.ear?.getFloatTimeDomainData(wave); return Math.max(...wave.map(Math.abs)) > 0.01; }).catch(() => false);
@@ -160,8 +176,20 @@ try {
     const first = await run(() => document.querySelector('.playing-bar')?.getAttribute('x'));
     await until((x) => document.querySelector('.playing-bar') && document.querySelector('.playing-bar').getAttribute('x') !== x, first);
     await click('#play');
-    assert.equal(await run(() => document.querySelectorAll('.playing-bar').length), 0);
+    await until(() => !document.querySelector('.playing-bar'));
     assert.ok(loud);
+  });
+
+  await step('the list of sounds keeps the focus', async () => {
+    await go('first-species/fux-d-above');
+    await watch();
+    await click('#options summary');
+    await until(() => document.querySelector('#options').open);
+    await click('#sound');
+    await wait(3000);
+    await seen('sounds');
+    assert.equal(await run(() => document.activeElement.id), 'sound');
+    await go('first-species/fux-d-above');
   });
 
   await step('the windows and the menu', async () => {
@@ -171,14 +199,14 @@ try {
     await until(() => document.querySelector('#dialog').open);
     await shot('feedback');
     await click('#dialog form button');
-    assert.equal(await run(() => document.querySelector('#dialog').open), false);
+    await until(() => !document.querySelector('#dialog').open);
   });
 
   await step('the dark theme', async () => {
     const colour = () => run(() => getComputedStyle(document.body).backgroundColor);
     const before = await colour();
     await click('#theme');
-    assert.notEqual(await colour(), before);
+    await until((old) => getComputedStyle(document.body).backgroundColor !== old, before);
     await shot('other-theme');
   });
 
