@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.1 (24 December 2026)
+
+- The pictogram: two blue notes above a white note that is also a clock. It stands before the name at the top of every page, with one drawing for each theme (`icons/pictogram-light.svg`, `icons/pictogram-dark.svg`).
+- `icon.svg` and the app icons made from it show the same pictogram, with thicker clock hands so that it stays clear in a browser tab.
+
 ## 0.12.0 (24 December 2026)
 
 - Third species, four notes against one, as a new subject with the same six steps: the ideas, five pages of good and bad examples, mistakes, practice, a test and further practice.
