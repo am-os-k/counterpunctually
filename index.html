@@ -15,6 +15,8 @@
     if (/[?&](exercise|drill)=/.test(location.search)) location.replace('exercise.html' + location.search);
     // Set the theme before anything is drawn, so the page doesn't flash.
     try { document.documentElement.dataset.theme = localStorage.getItem('cc.theme') || ''; } catch {}
+    // Installed on an iPhone: css/style.css keeps the top free there.
+    if (navigator.standalone) document.documentElement.classList.add('ios-app');
     // The browser may offer to install the app before the rest has loaded. js/install.js uses it.
     addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); window.installPrompt = event; });
   </script>

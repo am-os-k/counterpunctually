@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.4 (24 December 2026)
+
+- Installed on an iPhone, iOS blurred the top of the app. A solid strip at the top edge should stop that. Not yet checked on a real iPhone.
+
 ## 0.13.3 (24 December 2026)
 
 - On the first page the cantus firmus is number 0, so that each species has its own number.

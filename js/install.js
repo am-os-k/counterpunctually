@@ -37,6 +37,10 @@ export function colourTop() {
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
 }
 
+// iOS 26 and later blur the top of an installed app, unless something solid and as wide as the screen stands
+// there and stays when you scroll. A strip of 12 pixels is enough; a much thinner one is not.
+if (navigator.standalone) globalThis.document?.body.prepend(Object.assign(document.createElement('div'), { className: 'top-strip' }));
+
 // Updates. The browser downloads a new version in the background. When you open the app it changes over
 // by itself. While you are using it, a dot appears on More instead, and you choose the moment (js/menu.js).
 let registration;

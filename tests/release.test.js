@@ -25,7 +25,7 @@ test('ids that people have progress under never disappear, and new ones are list
 test('every page can be installed and has the menu', () => {
   for (const name of readdirSync(new URL('..', import.meta.url)).filter((n) => n.endsWith('.html') && !['phone.html', 'stats.html'].includes(n))) {
     const page = read(name);
-    for (const part of ['rel="manifest"', 'rel="apple-touch-icon"', 'name="theme-color"', 'beforeinstallprompt', 'id="more"']) {
+    for (const part of ['rel="manifest"', 'rel="apple-touch-icon"', 'name="theme-color"', 'beforeinstallprompt', "classList.add('ios-app')", 'id="more"']) {
       assert.ok(page.includes(part), `${name} needs ${part}`);
     }
   }

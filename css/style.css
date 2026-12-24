@@ -351,3 +351,7 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 #install summary span { font-weight: 400; }
 #install h3 { margin: 14px 0 4px; }
 #install li { margin-bottom: 4px; }
+
+/* In the app on an iPhone: a solid strip, so that iOS doesn't blur the top (js/install.js) */
+.top-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: calc(12px + env(safe-area-inset-top)); background-color: var(--page); }
+.ios-app header { padding-top: calc(12px + env(safe-area-inset-top)); }
