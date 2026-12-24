@@ -52,9 +52,22 @@
     "more": "More melodies and mistakes."
    }
   },
+  "species4": {
+   "title": "Fourth species",
+   "about": "Notes held over the bar line, and suspensions.",
+   "done": "You have finished fourth species. You can prepare a dissonance, hold it and release it, you hear the simpler piece behind it, and you have written chains of suspensions above and below a melody.",
+   "steps": {
+    "ideas": "What a suspension is, and a question that Fux could not answer.",
+    "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
+    "practice": "Hold notes over the bar line against Fux’s melodies.",
+    "test": "On your own, without help.",
+    "more": "More melodies and mistakes."
+   }
+  },
   "florid": {
-   "title": "Fourth and fifth species",
-   "about": "Suspensions, and all species together."
+   "title": "Fifth species",
+   "about": "All species together, in a rhythm of your own."
   },
   "moreVoices": {
    "title": "Three and four voices",
@@ -3576,6 +3589,711 @@
    "title": "Write against any melody",
    "intro": "The same melodies as before, now with four notes in each bar. Choose one, listen to it, and write your own line above or below it.",
    "write": 3,
+   "studies": "cantus-study"
+  },
+  "species4-ideas": {
+   "title": "The ideas",
+   "html": "species4-ideas",
+   "questions": [
+    {
+     "ask": "What is a held note, according to Fux?",
+     "answers": [
+      "A delay of the note that follows",
+      "A way to hide parallel octaves",
+      "An ornament of the cantus firmus"
+     ],
+     "right": 0,
+     "why": "Behind each suspension is a simpler piece in which the note comes on time."
+    },
+    {
+     "ask": "What must the note be before the bar line, in the weak half?",
+     "answers": [
+      "A dissonance",
+      "A consonance",
+      "Either one"
+     ],
+     "right": 1,
+     "why": "The ear has to know the note before it turns into a dissonance. This is called the preparation."
+    },
+    {
+     "ask": "The held note has become a dissonance. Where does it go?",
+     "answers": [
+      "Up by step",
+      "Wherever the line needs it",
+      "Down by step, to a consonance"
+     ],
+     "right": 2,
+     "why": "Fux asks this of every held dissonance."
+    },
+    {
+     "ask": "The held note is still a consonance after the bar line. What may it do?",
+     "answers": [
+      "Step or leap",
+      "Only step down",
+      "Only stay"
+     ],
+     "right": 0,
+     "why": "Only a dissonance has to be released. A consonance is free."
+    },
+    {
+     "ask": "Why is an octave, a held ninth and an octave bad?",
+     "answers": [
+      "A ninth is never allowed",
+      "The voices are too far apart",
+      "Without the delay there are two octaves in a row"
+     ],
+     "right": 2,
+     "why": "A delay hides nothing. From a tenth to a ninth and an octave is good."
+    }
+   ]
+  },
+  "species4-holding": {
+   "title": "Holding a note",
+   "intro": "You hold a note by playing it again after the bar line. The two halves are joined by a bow and sound as one long note.",
+   "rules": [
+    {
+     "rule": "Held, and still a consonance",
+     "id": "consonant",
+     "text": "From there the line is free to step or leap.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s first example. Every held note is a consonance in both bars.",
+       "notes": [
+        "D5",
+        "D5",
+        "B4",
+        "B4",
+        "E5",
+        "E5",
+        "C5",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "G4",
+        "E4",
+        "A4",
+        "F4"
+       ],
+       "slots": "held"
+      }
+     ]
+    },
+    {
+     "rule": "Held, and now a dissonance",
+     "id": "suspension",
+     "text": "This is the suspension. Listen to how the sixth releases the seventh each time.",
+     "marks": [
+      "notHeld"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s second example: a chain of sevenths and sixths.",
+       "notes": [
+        "F5",
+        "F5",
+        "E5",
+        "E5",
+        "D5",
+        "D5",
+        "C5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held"
+      },
+      {
+       "good": false,
+       "say": "Here the line leaps to the seventh. Nothing has prepared the ear for it.",
+       "notes": [
+        "A4",
+        "F5",
+        "E5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "G4",
+        "F4"
+       ],
+       "slots": "held",
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A consonance before the bar line",
+     "id": "prepared",
+     "text": "A note can only be held over if it belonged there to begin with.",
+     "marks": [
+      "unprepared"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The held note is a seventh before the bar line.",
+       "notes": [
+        "B4",
+        "B4",
+        "C5",
+        "A4"
+       ],
+       "cantus": [
+        "C4",
+        "E4",
+        "F4"
+       ],
+       "slots": "held",
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now a sixth is held, and it turns into a fourth.",
+       "notes": [
+        "A4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "C4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held"
+      }
+     ]
+    }
+   ]
+  },
+  "species4-release": {
+   "title": "The way out",
+   "intro": "The held dissonance has only one way to go: down by step, to a consonance.",
+   "rules": [
+    {
+     "rule": "Down by step",
+     "id": "down",
+     "text": "Above the melody 4 goes to 3, 7 to 6, 9 to 8 and 2 to 1.",
+     "marks": [
+      "resolution"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s chain of fourths and thirds.",
+       "notes": [
+        "C5",
+        "C5",
+        "B4",
+        "B4",
+        "A4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held"
+      },
+      {
+       "good": true,
+       "say": "The same with the delay taken away. This is what lies behind it.",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ]
+      },
+      {
+       "good": false,
+       "say": "Joseph’s question: why not up? Fux forbids it, but he calls the question harder than the Gordian knot.",
+       "notes": [
+        "F4",
+        "F4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held",
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": false,
+       "say": "The dissonance leaps away. You keep waiting for the release.",
+       "notes": [
+        "F5",
+        "F5",
+        "D5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "G4",
+        "F4"
+       ],
+       "slots": "held",
+       "bars": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Below the melody",
+     "id": "down-below",
+     "text": "Here 2 goes to 3, 4 to 5 and 9 to 10.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "A second that opens into a third.",
+       "notes": [
+        "D4",
+        "D4",
+        "C4",
+        "A3"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "C4"
+       ],
+       "slots": "held",
+       "below": true
+      },
+      {
+       "good": true,
+       "say": "A fourth that opens into a fifth.",
+       "notes": [
+        "E4",
+        "E4",
+        "D4",
+        "D4"
+       ],
+       "cantus": [
+        "G4",
+        "A4",
+        "F4"
+       ],
+       "slots": "held",
+       "below": true
+      }
+     ]
+    },
+    {
+     "rule": "No seventh below the melody",
+     "id": "seventh",
+     "text": "It would open into an octave. Fux finds hardly any of the great authors who writes that.",
+     "marks": [
+      "seventhBelow"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Fux’s example of what he leaves out.",
+       "notes": [
+        "E3",
+        "E3",
+        "D3",
+        "D3"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "F4"
+       ],
+       "slots": "held",
+       "below": true,
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same notes with the line on top. A second that closes into a unison is good, says Fux.",
+       "notes": [
+        "E4",
+        "E4",
+        "D4",
+        "D4"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "B3"
+       ],
+       "slots": "held"
+      }
+     ]
+    }
+   ]
+  },
+  "species4-behind": {
+   "title": "What lies behind it",
+   "intro": "Take the delay away, and you see the simpler piece behind the suspensions. That one has to be good as well.",
+   "rules": [
+    {
+     "rule": "No octaves behind a held note",
+     "id": "behind",
+     "text": "From an octave to a ninth and back to an octave is a pair of octaves with a delay.",
+     "marks": [
+      "heldParallel",
+      "parallelPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "An octave, a ninth and an octave.",
+       "notes": [
+        "A5",
+        "A5",
+        "G5",
+        "G5"
+       ],
+       "cantus": [
+        "A4",
+        "G4",
+        "E4"
+       ],
+       "slots": "held",
+       "bars": [
+        1,
+        3
+       ]
+      },
+      {
+       "good": false,
+       "say": "The same without the delay. Now you see the octaves.",
+       "notes": [
+        "A5",
+        "G5"
+       ],
+       "cantus": [
+        "A4",
+        "G4"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "If you start from a tenth, the simpler piece is good, and so is the suspension.",
+       "notes": [
+        "A5",
+        "A5",
+        "G5",
+        "G5"
+       ],
+       "cantus": [
+        "F4",
+        "G4",
+        "E4"
+       ],
+       "slots": "held"
+      }
+     ]
+    },
+    {
+     "rule": "Not the same interval all the time",
+     "id": "row",
+     "text": "Three fifths in the weak halves still sound like a row of fifths. The checker marks this as worth another look.",
+     "marks": [
+      "heldRow"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The line comes down in fifths.",
+       "notes": [
+        "C5",
+        "C5",
+        "B4",
+        "B4",
+        "A4",
+        "A4"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "slots": "held",
+       "bars": [
+        1,
+        3,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "Upwards it is different. Here the fifths are in the strong halves, and Bellermann finds them not unpleasant.",
+       "notes": [
+        "A4",
+        "A4",
+        "B4",
+        "B4",
+        "C5",
+        "C5"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "E4",
+        "F4"
+       ],
+       "slots": "held"
+      }
+     ]
+    }
+   ]
+  },
+  "species4-ends": {
+   "title": "Beginning and ending",
+   "intro": "The most important suspension is the last one. It delays the leading note, just before the line comes home.",
+   "rules": [
+    {
+     "rule": "Hold the home note over",
+     "id": "close4",
+     "text": "Above the melody a seventh goes to a major sixth. Below it a second goes to a minor third.",
+     "marks": [
+      "closeHeldAbove",
+      "closeHeldBelow"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Above: the seventh releases into the leading note, and then comes home.",
+       "notes": [
+        "D5",
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held"
+      },
+      {
+       "good": true,
+       "say": "Below: a second, a minor third and the unison.",
+       "notes": [
+        "D4",
+        "D4",
+        "C#4",
+        "D4"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held",
+       "below": true
+      },
+      {
+       "good": false,
+       "say": "The leading note is there, but nothing holds it back.",
+       "notes": [
+        "A4",
+        "B4",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held",
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "In E, no sharp",
+     "id": "close4-e",
+     "text": "As in first species. D is a whole tone below the home note.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Perhaps the shortest exercise there is: a rest, one suspension and the end.",
+       "notes": [
+        "E5",
+        "E5",
+        "D5",
+        "E5"
+       ],
+       "cantus": [
+        "E4",
+        "F4",
+        "E4"
+       ],
+       "slots": "held"
+      }
+     ]
+    },
+    {
+     "rule": "Begin with a rest",
+     "id": "start4",
+     "text": "The line comes in halfway through the bar, on a perfect consonance, and is held from the start.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Joseph’s line above the melody in F.",
+       "notes": [
+        "F4",
+        "F4",
+        "E4",
+        "E4"
+       ],
+       "cantus": [
+        "F3",
+        "G3",
+        "A3"
+       ],
+       "slots": "held"
+      }
+     ]
+    }
+   ]
+  },
+  "species4-free": {
+   "title": "When to hold, and when not",
+   "intro": "“Is every single bar to be given its ligature?” asks Joseph. “Altogether, wherever it can be,” says his teacher.",
+   "rules": [
+    {
+     "rule": "Hold wherever you can",
+     "id": "hold",
+     "text": "If you pass over an opportunity, the checker marks it as worth another look. You may have a good reason.",
+     "marks": [
+      "couldHold"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The A could have been held. It is a fifth in the next bar.",
+       "notes": [
+        "A4",
+        "F4",
+        "A4",
+        "E4"
+       ],
+       "cantus": [
+        "F4",
+        "D4",
+        "C4"
+       ],
+       "slots": "held",
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now it is.",
+       "notes": [
+        "A4",
+        "A4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "F4",
+        "D4",
+        "C4"
+       ],
+       "slots": "held"
+      }
+     ]
+    },
+    {
+     "rule": "Two free notes where it does not work",
+     "id": "free",
+     "text": "Then the rules of second species hold, until there is a new opportunity.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Joseph’s line in D. The third bar is free. His teacher asks about it, and Joseph says that he wanted to avoid “a hateful repetition”.",
+       "notes": [
+        "Bb4",
+        "Bb4",
+        "G4",
+        "A4",
+        "C5",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "G4",
+        "F4",
+        "A4"
+       ],
+       "slots": "held"
+      }
+     ]
+    }
+   ]
+  },
+  "species4-more": {
+   "title": "Further practice",
+   "intro": "“You will never exercise yourself enough” in this species, says Fux.",
+   "groups": {
+    "melodies": "Your own line against any melody",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "species4-melodies": {
+   "title": "Write against any melody",
+   "intro": "The same melodies as before, now with notes held over the bar line. Choose one, listen to it, and write your own line above or below it.",
+   "write": 4,
    "studies": "cantus-study"
   }
  },

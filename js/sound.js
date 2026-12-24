@@ -77,3 +77,13 @@ export function silence() {
   }
   ringing = new Set();
 }
+
+// Notes that are held over the bar line sound as one. ties[i]: note i is the note before it, held.
+export function joinTies(notes, ties) {
+  const joined = [];
+  notes.forEach((n, i) => {
+    if (n && ties[i] && joined.length) joined.at(-1).length += n.length;
+    else if (n) joined.push({ ...n });
+  });
+  return joined;
+}

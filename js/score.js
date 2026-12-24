@@ -27,6 +27,7 @@ export class Score {
   // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
   // picture: { fit, signature, cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
   // slots says where each note of the line stands, when there are more notes than bars: { bar, at, length }[].
+  // ties[i]: note i is the note before it, held over the bar line.
   draw(picture) {
     const { Renderer, Stave } = window.VexFlow;
     this.picture = picture;
@@ -85,6 +86,7 @@ export class Score {
     const front = make('g', {});
     svg.append(front);
     this.front = front;
+    (picture.ties || []).forEach((tie, i) => tie && front.append(this.tie(i, picture.line[i].step)));
     for (let i = 0; i < bars; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + 1));
     if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
     (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, 'hint')));
@@ -107,7 +109,7 @@ export class Score {
     const own_colour = variable ? colours.getPropertyValue(variable).trim() : ink;
     vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
     vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
-    if (n.alter !== keyAlter(signature, n.step)) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
+    if (n.alter !== keyAlter(signature, n.step) && !(own && this.picture.ties?.[k])) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
     this.place(vexNote, stave, this.at(slot) - (slot.length === 1 ? 8.5 : 6), context);
     context.closeGroup();
   }
@@ -147,7 +149,7 @@ export class Score {
     const upperTop = Math.max(40, 28 + over(upper));
     this.labelY = upperTop + 40 + Math.max(36, 26 + under(upper));
     const lowerTop = this.labelY + Math.max(32, 16 + over(lower));
-    this.height = lowerTop + 40 + Math.max(18, 12 + under(lower));
+    this.height = lowerTop + 40 + Math.max(18, (this.picture.ties ? 17 : 12) + under(lower));
     this.lineTop = above ? upperTop : lowerTop;
     this.cantusTop = above ? lowerTop : upperTop;
   }
@@ -189,6 +191,14 @@ export class Score {
     g.append(make('rect', { x: this.slotLeft(i), y: -4, width: this.slotWidth(i), height: 20 }));
     g.append(make('path', { d: `M${x} 3 L${x + 8} 7.8 L${x} 12.6 Z` }));
     return g;
+  }
+
+  // The bow from a note to its second half after the bar line, on the side without the stem.
+  tie(i, step) {
+    const up = step >= TOP_LINE_STEP[this.picture.clefs.line] - 4 ? -1 : 1; // the stem goes down from the middle line on
+    const [from, to, y] = [this.middle(i - 1) + 3, this.middle(i) - 3, this.yOf(step) + 7 * up];
+    const bend = (depth) => `${(from + to) / 2} ${y + depth * up}`;
+    return make('path', { d: `M${from} ${y} Q${bend(11)} ${to} ${y} Q${bend(8)} ${from} ${y} Z`, class: 'tie' });
   }
 
   // Two small arrows on the bar line: the upper voice above, the lower voice below.

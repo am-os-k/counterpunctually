@@ -7,7 +7,7 @@ import * as melody from './melody.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
-import { playNotes, silence, loadInstrument } from './sound.js';
+import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
 import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
 import { ui, words, lessons, byFux, bellermann, inOrder, stepOf, titleOf, ruleLink, onward, t } from './content.js';
 import { drawPath } from './path.js';
@@ -41,6 +41,8 @@ const slots = ex.slots ?? ex.answer.map((_, bar) => ({ bar, at: 0, length: 1 }))
 const several = slots.some((s) => s.length < 1);
 const barOf = (i) => slots[i].bar + 1; // the number printed above the score
 const under = (i) => ex.cantus[slots[i].bar];
+// In fourth species the same note again after the bar line is a note held over.
+const tied = (l, i) => ex.species === 4 && shorter.isTie(slots, l, i);
 const placeName = (i) => t(slots[i].length === 1 ? 'bar' : slots[i].length < 0.5 ? 'barNote' : slots[i].at ? 'barSecond' : 'barFirst', { bar: barOf(i), note: slots[i].at / slots[i].length + 1 });
 const isGiven = (bar) => Boolean(ex.given?.[bar]); // written by Fux, not by you
 const [LOW, HIGH] = ex.range.map(note);
@@ -302,7 +304,9 @@ function sound(bars, voice = 'both', length = 1.3) {
 function soundFrom(first, length) {
   const [own, given] = ex.above ? ['upper', 'lower'] : ['lower', 'upper'];
   const start = startOf(first);
-  const mine = shownLine().map((n, i) => n && { midi: n.midi, at: slots[i].bar + slots[i].at, length: slots[i].length });
+  const l = shownLine();
+  const written = l.map((n, i) => (n && slots[i].bar + slots[i].at >= start ? { midi: n.midi, at: slots[i].bar + slots[i].at, length: slots[i].length } : null));
+  const mine = joinTies(written, l.map((_, i) => tied(l, i) && Boolean(written[i - 1])));
   const cantus = (ex.cantus ?? []).map((n, bar) => ({ midi: n.midi, at: Math.max(bar, start), length: bar + 1 - Math.max(bar, start) }));
   const notes = [...(playVoice === given ? [] : mine), ...(playVoice === own ? [] : cantus)].filter((n) => n && n.at >= start && n.length > 0);
   return playNotes(settings.sound, notes.map((n) => ({ midi: n.midi, at: (n.at - start) * length, length: n.length * length }))).catch(() => notify(t('soundFailed')));
@@ -380,6 +384,7 @@ function drawScore() {
   score.draw({
     signature: ex.signature,
     slots: ex.slots,
+    ties: l.map((_, i) => tied(l, i)),
     cantus: ex.cantus,
     line: l,
     range: [LOW, HIGH],
@@ -415,10 +420,10 @@ function drawScore() {
   revealKey($('#piano'), (l[state.explain] ?? l[state.explain - 1] ?? ex.answer[0]).midi);
 }
 
-// In the weak half a dissonance is nothing to be alarmed about.
+// In the weak half, or when it is held over, a dissonance is nothing to be alarmed about.
 const labelOf = (i, n) => {
   const iv = interval(under(i), n);
-  return slots[i].at && iv.kind === 'dissonant' ? { ...iv, kind: 'passing' } : iv;
+  return (slots[i].at || tied(shownLine(), i)) && iv.kind === 'dissonant' ? { ...iv, kind: 'passing' } : iv;
 };
 
 function allowedNow() {
@@ -461,7 +466,8 @@ function barParts(i) {
 
   if (!n) {
     const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
-    return [heading(''), el('p', '', t(key))];
+    const holding = ex.species === 4 && slots[i].at === 0 && i < BARS - 1 && l[i - 1];
+    return [heading(''), el('p', '', t(key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   const onTop = Math.sign(n.midi - under(i).midi);
@@ -484,14 +490,15 @@ function barParts(i) {
 
   if (!mistakes.length) {
     const mayLeap = slots[i].at === 0.25 && from.step - n.step === 1; // a cambiata can begin here
-    const inside = ex.species === 3 && slots[i].at ? (iv.kind !== 'dissonant' ? 'free' : mayLeap ? 'cambiata' : 'passing3') : slots[i].at ? (iv.kind === 'dissonant' ? 'passing' : 'second') : ex.species === 2 && i === BARS - 3 && iv.simple === 5 ? 'closeFifth' : iv.kind + 'Inside';
+    const inside = ex.species === 4 && (slots[i].at === 0 ? tied(l, i) : iv.kind !== 'dissonant')
+      ? (slots[i].at ? 'canBeHeld' : iv.kind === 'dissonant' ? 'suspension' : 'heldConsonance') : ex.species === 3 && slots[i].at ? (iv.kind !== 'dissonant' ? 'free' : mayLeap ? 'cambiata' : 'passing3') : slots[i].at ? (iv.kind === 'dissonant' ? 'passing' : 'second') : ex.species === 2 && i === BARS - 3 && iv.simple === 5 ? 'closeFifth' : iv.kind + 'Inside';
     const place = i === 0 ? 'first' : i === BARS - 1 ? 'last' : i === BARS - 2 ? (onTop >= 0 ? 'beforeLastAbove' : 'beforeLastBelow') : inside;
     const sentences = [t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] })];
     const fits = !marks.mistakes.some(here); // in practice mode, praise only what is right
     if (fits && words.place[place]) sentences.push(words.place[place]);
     if (fits && i === BARS - 2 && isRaisedLeadingNote(ex, n)) sentences.push(words.place.raised);
     parts.push(el('p', '', sentences.join(' ')));
-    if (from) parts.push(el('p', '', how ? how.text + ' ' : '', fits ? moveText(from, n) : ''));
+    if (from && !tied(l, i)) parts.push(el('p', '', how ? how.text + ' ' : '', fits ? moveText(from, n) : ''));
   }
   const weak = mode === 'practice' && !state.result && state.view === 'mine' ? [] : marks.weak.filter(here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));

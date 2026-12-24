@@ -1,0 +1,55 @@
+{
+ "marks": {
+  "notHeld": {
+   "title": "Dissonance that is not held over",
+   "why": "This makes {anInterval} in the strong half of the bar. A dissonance may only stand there when you hold it over from the bar before, where it was a consonance."
+  },
+  "unprepared": {
+   "title": "Held from a dissonance",
+   "why": "The note that you hold over makes {anInterval} in the weak half, a dissonance. It has to be a consonance there, so that the ear knows it before it turns into a dissonance."
+  },
+  "resolution": {
+   "title": "Where the dissonance goes",
+   "why": "The note you hold over has become {anInterval}, a dissonance. From here the line steps down to a consonance, and nowhere else."
+  },
+  "seventhBelow": {
+   "title": "Seventh below the melody",
+   "why": "Below the cantus firmus Fux leaves out the held seventh. It would step down into an octave, and he finds hardly any great composer who writes that."
+  },
+  "heldParallel": {
+   "title": "Octaves behind the held note",
+   "why": "From one weak half to the next you go from {anInterval} to another one, with a dissonance held in between. Holding a note only delays it. Take the delay away, and two octaves or unisons follow each other."
+  },
+  "heldRow": {
+   "title": "The same interval again and again",
+   "why": "Three weak halves in a row make {anInterval}. A held note is only a delayed one, so the ear still hears them follow each other. Bellermann advises more variety."
+  },
+  "couldHold": {
+   "title": "A note you could hold",
+   "why": "The note before this could have been held over the bar line. Fux wants that wherever it is possible, unless you have a reason, such as avoiding a repetition."
+  },
+  "closeHeldAbove": {
+   "title": "The close",
+   "why": "This makes {anInterval}. Hold the home note over into the last bar but one, where it makes a seventh. Then it steps down to the sixth."
+  },
+  "closeHeldBelow": {
+   "title": "The close",
+   "why": "This makes {anInterval}. Hold the home note over into the last bar but one, where it makes a second below the cantus. Then it steps down to the third."
+  }
+ },
+ "reasons": {
+  "notHeld": "A dissonance that is not held over",
+  "unprepared": "A note held over from a dissonance",
+  "resolution": "A held dissonance that doesn’t step down",
+  "seventhBelow": "A held seventh below the melody",
+  "heldParallel": "Octaves or unisons behind a held note",
+  "closeHeldAbove": "No held note at the close",
+  "closeHeldBelow": "No held note at the close"
+ },
+ "place": {
+  "canBeHeld": "It is a consonance, so you can hold it over the bar line.",
+  "suspension": "You held the note, and the cantus firmus moved on. That turned it into a dissonance. Now it steps down to a consonance.",
+  "heldConsonance": "You held the note, and it is still a consonance. From here you are free to step or leap."
+ },
+ "teacher": {}
+}

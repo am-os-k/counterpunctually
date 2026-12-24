@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.0 (24 December 2026)
+
+- Fourth species, notes held over the bar line, as a new subject with the same six steps: the ideas, five pages of good and bad examples, mistakes, practice, a test and further practice.
+- The rules follow Fux (1725, pp. 69-76), in `js/shorter.js`. His six answers break none of them. A note is held by writing it again after the bar line, so saved lines keep their form.
+- A note that could have been held is a remark ("worth another look"). So is the same perfect interval in the weak half of three bars in a row, after Bellermann.
+- The score draws the bow, and playback sounds a held note as one.
+- Fux's complete fourth lesson in English (`source.html?text=fux-fourth-species`), with the examples from the 1725 print.
+- Further practice: a line above and a line below each of the 28 melodies. For 50 of these `node tools/find-answer.mjs melodies 4` works out the answers.
+
 ## 0.12.0 (24 December 2026)
 
 - Third species, four notes against one, as a new subject with the same six steps: the ideas, five pages of good and bad examples, mistakes, practice, a test and further practice.

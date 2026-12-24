@@ -140,6 +140,7 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 .label.move { font-size: 10px; fill: var(--soft); text-anchor: middle; }
 .label.move.wrong { fill: var(--bad); font-weight: 600; }
 .ring { fill: none; stroke: var(--accent); stroke-width: 1; }
+.tie { fill: var(--ink); }
 .motion path { fill: none; stroke: var(--soft); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .motion.wrong path { stroke: var(--bad); stroke-width: 1.8; }
 .ghost { pointer-events: none; fill: none; stroke-width: 1.8; }

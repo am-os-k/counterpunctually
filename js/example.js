@@ -5,9 +5,9 @@ import { ui } from './content.js';
 import { note, interval } from './music.js';
 import { bestClef, leapMark } from './melody.js';
 import { motion } from './species1.js';
-import { slotsOf } from './shorter.js';
+import { slotsOf, isTie } from './shorter.js';
 import { Score } from './score.js';
-import { playNotes, silence, loadInstrument } from './sound.js';
+import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
 
 const settings = { sound: 'piano', bpm: 86, ...store.get('settings', {}) };
 let stop = () => {};
@@ -22,18 +22,20 @@ export function makeExample({ notes, slots, signature = 0, cantus = null, below 
   const button = el('button', '', '▶');
   button.setAttribute('aria-label', ui.play);
   // Two or four notes against one: slots is 2 or 4, or "rest" when a line in halves comes in after a rest.
-  const places = slots ? slotsOf(cantus.length, slots === 'rest', slots === 4 ? 4 : 2) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
+  // "held" is the same as "rest", and there the same note again after a bar line is held over.
+  const places = slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
   const under = (i) => given[places[i].bar];
+  const ties = line.map((_, i) => slots === 'held' && isTie(places, line, i));
   const labelOf = (i, n) => {
     const iv = interval(under(i), n);
-    return places[i].at && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
+    return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
   };
   const steps = line.map((n) => n.step);
   const score = new Score(box);
   let playing = null;
 
   const draw = () => score.draw({
-    line, cantus: given, signature, slots: places,
+    line, cantus: given, signature, slots: places, ties,
     range: [line[steps.indexOf(Math.min(...steps))], line[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(line), cantus: given && bestClef(given) },
@@ -71,7 +73,7 @@ export function makeExample({ notes, slots, signature = 0, cantus = null, below 
     if (stopped) return;
     const length = 120 / settings.bpm;
     const sounds = [
-      ...line.map((n, i) => ({ midi: n.midi, at: (places[i].bar + places[i].at) * length, length: places[i].length * length })),
+      ...joinTies(line.map((n, i) => ({ midi: n.midi, at: (places[i].bar + places[i].at) * length, length: places[i].length * length })), ties),
       ...(given ?? []).map((n, bar) => ({ midi: n.midi, at: bar * length, length })),
     ];
     playNotes(settings.sound, sounds).catch(mine);

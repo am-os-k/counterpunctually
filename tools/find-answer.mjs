@@ -2,11 +2,12 @@
 //
 //     node tools/find-answer.mjs above D4 E4 F4 D4 D5 C5 G4 A4 G4 F4 G4 F4 E4 D4
 //     node tools/find-answer.mjs melodies
-//     node tools/find-answer.mjs melodies 2     (or 3)
+//     node tools/find-answer.mjs melodies 2     (or 3 or 4)
 //
 // The second one writes content/exercises/species1-melodies.json: a line above and a line below
 // every melody in content/exercises/melodies.json that has no exercise yet. The third one does the
 // same for second species, with a half rest at the beginning, as Fux likes it, or for third species.
+// In fourth species it holds over as many notes as it can.
 // It tries many lines at once, always keeps the most promising ones, and lets the checker choose at the end.
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -19,7 +20,7 @@ function answers({ position, cantus, final = cantus.at(-1)[0], signature = 0 }, 
   const steps = cantus.map((name) => note(name).step);
   const [low, high] = [Math.min(...steps), Math.max(...steps)];
   const range = position === 'above' ? [low + 2, high + 7] : [low - 7, high - 1];
-  const ex = makeExercise({ cantus, answer: cantus, position, final, signature, species, rest: species === 2, range: range.map((s) => fromStep(s).name) });
+  const ex = makeExercise({ cantus, answer: cantus, position, final, signature, species, rest: species % 2 === 0, range: range.map((s) => fromStep(s).name) });
 
   const slots = ex.slots ?? cantus.map((_, bar) => ({ bar, at: 0 }));
   const under = (i) => ex.cantus[slots[i].bar];
@@ -32,8 +33,10 @@ function answers({ position, cantus, final = cantus.at(-1)[0], signature = 0 }, 
     let points = (species >= 2 ? [2, 0, 1.2, 2, 3, 4, 5, 5] : [2, 0, 0.7, 1.2, 2, 3, 4, 4])[Math.min(move, 7)];
     if (now.kind === 'perfect' && !slots[i].at && i < count - 1) points += 1.5;
     if (now.number > 10) points += 4;
+    if (species === 4 && !slots[i].at && i < count - 1) points += from.midi === to.midi ? (now.kind === 'dissonant' ? -3 : 0) : 8;
     if (!slots[i].at && motion(under(i - 1), under(i), from, to) !== 'contrary') points += 0.6;
     if (accidental(signature, to) === -1) points += 1;
+    if (species === 4 && (position === 'above' ? to.midi < under(i).midi : to.midi > under(i).midi)) points += 3;
     return points;
   }
   const known = new Map();
@@ -73,7 +76,7 @@ if (process.argv[2] === 'melodies') {
       const [best] = answers({ position, cantus: notes, final, signature }, species);
       if (!best) throw new Error(`No answer ${position} ${id}`);
       console.log(id, position, best.answer.join(' '), best.weak.join(' '));
-      made.push({ id: `${['', 'second-', 'third-'][species - 1]}${id}-${position}`, ...(species >= 2 && { species }), ...(species === 2 && { rest: true }), by, from: source, name, final, signature, position, cantus: notes, answer: best.answer });
+      made.push({ id: `${['', 'second-', 'third-', 'fourth-'][species - 1]}${id}-${position}`, ...(species >= 2 && { species }), ...(species % 2 === 0 && { rest: true }), by, from: source, name, final, signature, position, cantus: notes, answer: best.answer });
     }
   }
   writeFileSync(file(`species${species}-melodies`), '[\n' + made.map((e) => '  ' + JSON.stringify(e)).join(',\n') + '\n]\n');

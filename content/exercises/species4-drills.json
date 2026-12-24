@@ -1,0 +1,18 @@
+[
+  {"id": "fourth-1", "species": 4, "group": "single", "from": "fux4-d-above", "changes": {"16": "G5"}, "choices": ["notHeld", "resolution", "unprepared", "repeated2"]},
+  {"id": "fourth-2", "species": 4, "group": "single", "from": "fux4-d-below", "changes": {"5": "G3", "6": "G3"}, "choices": ["unprepared", "resolution", "notHeld", "seventhBelow"]},
+  {"id": "fourth-3", "species": 4, "group": "single", "from": "fux4-d-above", "changes": {"13": "B4", "14": "B4"}, "choices": ["resolution", "dissonanceLeap", "unprepared", "closeHeldAbove"]},
+  {"id": "fourth-4", "species": 4, "group": "single", "from": "fux4-d-above", "changes": {"11": "E5"}, "choices": ["dissonanceLeap", "notHeld", "hiddenPerfect", "resolution"]},
+  {"id": "fourth-5", "species": 4, "group": "single", "from": "fux4-e-above", "changes": {"16": "C5"}, "choices": ["unprepared", "resolution", "parallelPerfect", "closeHeldAbove"]},
+  {"id": "fourth-6", "species": 4, "group": "single", "from": "fux4-e-below", "changes": {"15": "A3", "16": "A3"}, "choices": ["notHeld", "closeHeldBelow", "dissonanceLeap", "unprepared"]},
+  {"id": "fourth-mixed-1", "species": 4, "group": "mixed", "from": "fux4-e-above", "changes": {"1": "B4", "2": "B4", "11": "A4", "16": "A4"}, "choices": ["resolution", "notHeld", "closeHeldAbove", "unprepared", "dissonanceLeap"]},
+  {"id": "fourth-mixed-2", "species": 4, "group": "mixed", "from": "fux4-d-above", "changes": {"3": "G4", "4": "G4", "16": "G5", "19": "C5"}, "choices": ["resolution", "unprepared", "closeAbove2", "notHeld", "hiddenPerfect"]},
+  {"id": "fourth-mixed-3", "species": 4, "group": "mixed", "from": "fux4-d-below", "changes": {"5": "G3", "6": "G3", "14": "D4", "19": "C4"}, "choices": ["unprepared", "notHeld", "seventhBelow", "closeBelow2", "resolution"]},
+  {"id": "fourth-7", "species": 4, "group": "single", "from": "fux4-f-above", "changes": {"8": "C5"}, "choices": ["resolution", "notHeld", "parallelPerfect", "unprepared"]},
+  {"id": "fourth-8", "species": 4, "group": "single", "from": "fux4-f-above", "changes": {"9": "Bb4", "10": "Bb4"}, "choices": ["notHeld", "unprepared", "resolution", "dissonanceLeap"]},
+  {"id": "fourth-9", "species": 4, "group": "single", "from": "fux4-f-below", "changes": {"9": "C3", "10": "C3"}, "choices": ["unprepared", "notHeld", "seventhBelow", "resolution"]},
+  {"id": "fourth-10", "species": 4, "group": "single", "from": "fux4-e-below", "changes": {"9": "F3"}, "choices": ["dissonanceLeap", "notHeld", "repeated2", "resolution"]},
+  {"id": "fourth-11", "species": 4, "group": "single", "from": "fux4-e-below", "changes": {"3": "C3", "4": "C3"}, "choices": ["unprepared", "resolution", "dissonanceLeap", "closeHeldBelow"]},
+  {"id": "fourth-12", "species": 4, "group": "single", "from": "fux4-e-above", "changes": {"7": "G4"}, "choices": ["notHeld", "hiddenPerfect", "dissonanceLeap", "parallelPerfect"]},
+  {"id": "fourth-mixed-4", "species": 4, "group": "mixed", "from": "fux4-f-above", "changes": {"8": "C5", "17": "G4", "18": "G4", "20": "D4"}, "choices": ["unprepared", "resolution", "closeHeldAbove", "notHeld", "parallelPerfect"]}
+]

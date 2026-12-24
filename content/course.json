@@ -465,6 +465,125 @@
   ]
  },
  {
+  "id": "species4",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "species4-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "species4-holding",
+     "species4-release",
+     "species4-behind",
+     "species4-ends",
+     "species4-free"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "fourth-1",
+     "fourth-2",
+     "fourth-3",
+     "fourth-4",
+     "fourth-5",
+     "fourth-6",
+     "fourth-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "fux4-d-above",
+     "fux4-d-below",
+     "fux4-e-above",
+     "fux4-e-below"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "fourth-mixed-2",
+     "fourth-mixed-3",
+     "fux4-f-above",
+     "fux4-f-below"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "species4-more",
+    "groups": {
+     "melodies": [
+      "species4-melodies",
+      "fourth-fux-g-above",
+      "fourth-fux-g-below",
+      "fourth-fux-a-above",
+      "fourth-fux-a-below",
+      "fourth-fux-c-above",
+      "fourth-fux-c-below",
+      "fourth-schenker-c-above",
+      "fourth-schenker-c-below",
+      "fourth-salzer-c-above",
+      "fourth-salzer-c-below",
+      "fourth-salzer-d-above",
+      "fourth-salzer-d-below",
+      "fourth-salzer-a-above",
+      "fourth-salzer-a-below",
+      "fourth-salzer-bb-above",
+      "fourth-salzer-bb-below",
+      "fourth-salzer-cm-above",
+      "fourth-salzer-cm-below",
+      "fourth-salzer-gm-above",
+      "fourth-salzer-gm-below",
+      "fourth-salzer-am-above",
+      "fourth-salzer-am-below",
+      "fourth-salzer-bm-above",
+      "fourth-salzer-bm-below",
+      "fourth-jeppesen-d-above",
+      "fourth-jeppesen-d-below",
+      "fourth-bellermann-d1-above",
+      "fourth-bellermann-d1-below",
+      "fourth-bellermann-d2-above",
+      "fourth-bellermann-d2-below",
+      "fourth-bellermann-e1-above",
+      "fourth-bellermann-e1-below",
+      "fourth-bellermann-e2-above",
+      "fourth-bellermann-e2-below",
+      "fourth-bellermann-f1-above",
+      "fourth-bellermann-f1-below",
+      "fourth-bellermann-f2-above",
+      "fourth-bellermann-f2-below",
+      "fourth-bellermann-g1-above",
+      "fourth-bellermann-g1-below",
+      "fourth-bellermann-g2-above",
+      "fourth-bellermann-g2-below",
+      "fourth-bellermann-a1-above",
+      "fourth-bellermann-a1-below",
+      "fourth-bellermann-a2-above",
+      "fourth-bellermann-a2-below",
+      "fourth-bellermann-c1-above",
+      "fourth-bellermann-c1-below",
+      "fourth-bellermann-c2-above",
+      "fourth-bellermann-c2-below"
+     ],
+     "mistakes": [
+      "fourth-7",
+      "fourth-8",
+      "fourth-9",
+      "fourth-10",
+      "fourth-11",
+      "fourth-12",
+      "fourth-mixed-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "florid"
  },
  {
