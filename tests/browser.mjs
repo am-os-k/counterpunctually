@@ -135,11 +135,14 @@ try {
     asked = [];
     writeFileSync(css, after);
     writeFileSync(join(folder, 'sw.js'), worker.replace(hash(before), hash(after)).replace(/counterpunctually-' \+ '\w+/, "counterpunctually-' + 'next").replace(/const CACHE = .*/, "const CACHE = NAME + 'next';"));
-    await page.goto(home);
-    await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; await r.update(); });
-    await page.waitForFunction(async () => (await navigator.serviceWorker.ready).waiting);
+    // The page that is open finds the new version, but only the next page changes over to it.
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      await registration.update();
+      while (!registration.waiting) await new Promise((done) => setTimeout(done, 50));
+    });
     assert.deepEqual(asked.filter((p) => p !== 'sw.js'), ['css/style.css']);
-    await page.goto(home);
+    await page.goto(home, { waitUntil: 'commit' }); // the page reloads itself while it opens
     await page.waitForFunction(() => getComputedStyle(document.body).getPropertyValue('--new').trim() === '1');
     const names = await page.evaluate(() => caches.keys());
     assert.deepEqual(names.sort(), ['another-app', 'counterpunctually-next']);
