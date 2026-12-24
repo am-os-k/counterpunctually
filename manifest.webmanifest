@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Counterpunctually",
   "short_name": "Counterpunctually",
-  "description": "Learn counterpoint step by step, from historical sources.",
+  "description": "Learn counterpoint from historical sources.",
   "lang": "en",
   "categories": ["education", "music"],
   "start_url": "./",

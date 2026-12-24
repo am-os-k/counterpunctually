@@ -1,5 +1,6 @@
 {
  "appName": "Counterpunctually",
+ "subtitle": "Learn counterpoint from historical sources",
  "exerciseTitle": "{mode}, line {position}",
  "modeNames": {
   "D": "Dorian",

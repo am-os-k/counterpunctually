@@ -4,6 +4,7 @@
 
 - Sync between devices with a personal code, without an account. Progress is encrypted on the device; the server (`server/`) keeps packages it can't read.
 - Feedback is a private form in the app. It no longer goes through GitHub.
+- The subtitle "Learn counterpoint from historical sources", also as the title of the welcome text.
 - Anonymous counts of devices, and of pages and exercises opened and finished (`js/count.js`). "How it works" says what is counted and has a switch for it. `stats.html` shows the numbers to whoever has the key.
 
 ## 0.7.0 (24 December 2026)

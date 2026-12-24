@@ -1,5 +1,7 @@
 # Counterpunctually
 
+Learn counterpoint from historical sources.
+
 A free, step-by-step course in counterpoint, based on Fux. So far it has two subjects, the cantus firmus and first species. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice.
 
 ## Start it

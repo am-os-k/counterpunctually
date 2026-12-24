@@ -4,7 +4,7 @@ import { $, store, el, link, addressOf, loadHtml, startPage } from './page.js';
 import { ui, lessons, subjects, path, inOrder, byId, isDone, isStepDone, titleOf, stepOf, t } from './content.js';
 
 await startPage(ui);
-document.title = ui.appName;
+document.title = `${ui.appName}: ${ui.subtitle}`;
 
 // Continue with the first item after the last one you opened that isn't done yet.
 const last = byId(store.get('last', ''));
