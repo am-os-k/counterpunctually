@@ -31,19 +31,18 @@ const home = `http://127.0.0.1:${server.address().port}${BASE}`;
 
 const browser = await openBrowser();
 const problems = [];
+// Firefox reports what is cut off when you leave a page, or when the app reloads itself: a file on its way, or a sound
+// that is starting. When a page really misses a file, ready() below waits in vain, so that is still found.
+const cutOff = (text) => engine === 'firefox' && /NetworkError when attempting to fetch|ServiceWorker intercepted the request|Navigated away from page/.test(text);
 async function open(options) {
   const context = await browser.newContext(options);
   context.on('request', (r) => { if (!r.url().startsWith(home) && !/^(blob|data):/.test(r.url())) problems.push('outside request: ' + r.url()); });
-  context.on('weberror', (e) => problems.push(e.error().stack));
+  context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack); });
   const page = await context.newPage();
-  // Firefox says so when you leave a page while its sound is still starting.
-  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('Navigated away from page')) problems.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !cutOff(m.text())) problems.push('console: ' + m.text()); });
   return { context, page };
 }
-const ready = async (page) => {
-  await page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
-  if (engine === 'firefox') await page.waitForLoadState('networkidle'); // it reports every file that is cut off when a page closes
-};
+const ready = (page) => page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
 const controlled = (page) => page.waitForFunction(() => navigator.serviceWorker.controller);
 const menu = async (page, name) => { await page.click('#more summary'); await page.click(`#more .menu button:has-text("${name}")`); };
 async function step(name, run) {
@@ -61,6 +60,92 @@ const MOVED = { 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas', 'lesso
 const at = (page, address) => page.waitForURL(home + address, { timeout: 10000 });
 
 try {
+  for (const [name, options] of [['computer', { viewport: { width: 1280, height: 800 } }], ['phone', PHONE]]) {
+    await step(`every page opens, ${name}`, async () => {
+      const { context, page } = await open(options);
+      for (const path of PAGES) {
+        await page.goto(home + path);
+        await ready(page);
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert.ok(wide <= 0, `${path || 'index.html'} is ${wide} pixels too wide`);
+      }
+      await context.close();
+    });
+  }
+
+  await step('links on a page, older links and wrong ones lead to the right place', async () => {
+    const { context, page } = await open({ serviceWorkers: 'block' });
+    await page.goto(home + 'cantus-firmus/ideas');
+    await page.waitForSelector('#path a'); // drawn last
+    const links = await page.evaluate(() => [...document.links].map((a) => a.href));
+    assert.ok(links.includes(home + 'sources/bellermann-melody') && links.includes(home + 'cantus-firmus/even') && links.includes(home + '#cantus'), links.join(' '));
+    assert.deepEqual(links.filter((href) => href.startsWith(home) && /\.html/.test(href)), []);
+    for (const [from, to] of Object.entries({ ...MOVED, 'cantus-firmus/leaps?from=mail': 'cantus-firmus/leaps?from=mail' })) {
+      await page.goto(home + from);
+      await at(page, to);
+      await ready(page);
+      if (to.includes('?')) assert.equal(await page.evaluate(() => document.documentElement.dataset.item), 'cantus-leaps');
+    }
+    assert.deepEqual(problems.splice(0), []);
+    // These come with the status 404, which the browser reports.
+    for (const [from, to] of [['cantus-firmus/ideas/', 'cantus-firmus/ideas'], ['fux-d-above', 'first-species/fux-d-above'], ['another/subject/pupil-1', 'first-species/pupil-1']]) {
+      await page.goto(home + from);
+      await at(page, to);
+      await ready(page);
+    }
+    await page.goto(home + 'cantus-firmus/nothing');
+    await page.waitForSelector('#lost a');
+    await page.click('#lost a');
+    await at(page, '');
+    assert.ok(problems.splice(0).every((p) => p.includes('404')));
+    await context.close();
+  });
+
+  await step('an exercise fits on a phone held sideways', async () => {
+    for (const [width, height] of [[844, 390], [844, 320], [667, 325]]) {
+      const { context, page } = await open({ ...PHONE, viewport: { width, height } });
+      await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true })); // the installed app on an iPhone
+      const visible = async (...parts) => {
+        await page.waitForTimeout(200); // the score is drawn again after a change of size
+        for (const part of parts) {
+          const box = await page.locator(part).boundingBox();
+          const name = `${part} at ${width} x ${height}`;
+          assert.ok(box, name + ' is there');
+          assert.ok(box.x >= 0 && box.y >= 12 && box.y + box.height <= height + 1, name + ' is in view, under the strip');
+          if (part !== '#score svg') assert.ok(box.x + box.width <= width + 1, name + ' is not too wide');
+        }
+      };
+      for (const exercise of ['trio-d-lower', 'fux-d-above', 'fux5-d-above', 'own-1']) {
+        await page.goto(home + 'exercise.html?exercise=' + exercise);
+        await ready(page);
+        await page.waitForSelector('#score svg');
+        await visible('#show-top', '#play', '#options summary', '#score svg', '#panel', '#fold', '#next', '#piano');
+        await page.tap('#fold');
+        await visible('#options summary', '#score svg', '#panel', '#fold', '#next');
+        assert.ok(!(await page.isVisible('#piano')));
+        await page.tap('#fold');
+      }
+      // The top of the page comes and goes.
+      assert.ok(!(await page.isVisible('#more')));
+      await page.tap('#show-top');
+      await visible('#more', '#path', '#title', '#show-top');
+      await page.tap('#show-top');
+      await visible('#score svg');
+      // Turning the phone, there and back
+      const place = () => page.evaluate(() => ['.tempo', '#clear', '#tools'].map((s) => document.querySelector(s).parentElement.className + document.querySelector(s).parentElement.id));
+      const before = await place();
+      await page.setViewportSize({ width: 390, height: 664 });
+      await page.waitForTimeout(300);
+      assert.deepEqual(await place(), ['transport', 'tools', 'edit']);
+      const cut = await page.evaluate(() => document.querySelector('.score-card').getBoundingClientRect().bottom - document.querySelector('.input-bar').getBoundingClientRect().top);
+      assert.ok(cut <= 0, `the piano covers ${cut} pixels of the score after turning the phone`);
+      await page.setViewportSize({ width, height });
+      await visible('#score svg', '#panel', '#piano');
+      assert.deepEqual(await place(), before);
+      await context.close();
+    }
+  });
+
   const { context, page } = await open({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
   await step('works without internet after one visit', async () => {
     await page.goto(home);
@@ -132,7 +217,7 @@ try {
       writeFileSync(css, after);
       writeFileSync(join(folder, 'sw.js'), worker.replace(hash(before), hash(after)).replace(/const CACHE = .*/, `const CACHE = NAME + '${name}';`));
     };
-    const shows = (tab, name) => tab.waitForFunction((n) => getComputedStyle(document.body).getPropertyValue('--new').trim() === n, name);
+    const shows = (tab, name) => tab.waitForFunction((n) => document.body && getComputedStyle(document.body).getPropertyValue('--new').trim() === n, name);
     await page.evaluate(async () => { await caches.open('another-app'); });
     await page.clock.install();
     await page.goto(home);
@@ -158,9 +243,9 @@ try {
     await page.setViewportSize({ width: 390, height: 800 });
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
     await page.click('#more .menu button:first-child:has-text("Load update")');
-    await page.setViewportSize({ width: 1280, height: 800 });
     await shows(page, 'next');
     await ready(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
     assert.ok(!(await page.isVisible('#more.has-update')));
     // When the app is opened afresh, it changes over by itself.
     publish('newest');
