@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0 (24 December 2026)
+
+- New subject: three voices, second species, with ideas, three pages of examples, 16 sets of mistakes, practice, test and further practice against 28 melodies.
+- Fux's lesson on it (1725, pp. 94-99) in full in English, with his music.
+- Three voices: an octave leap into a fifth or octave with the lowest voice is now allowed, as Fux does.
+- Fixed: in practice, the end of one voice now leads on to the other voice.
+- Fixed: in keys with flats or sharps, the piano shows the outermost black key, and that note can be written.
+
 ## 0.17.2 (24 December 2026)
 
 - Fixed: on an iPhone the list of sounds closed as soon as you tapped it. On exercise pages the text fields under Feedback and Sync lost the focus in the same way.
