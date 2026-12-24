@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const svg = readFileSync(new URL('../icon.svg', import.meta.url), 'utf8');
-const full = svg.replace(/ rx="\d+"/, ''); // iPhones and Android cut the corners themselves
+// iPhones and Android cut the corners themselves, sometimes to a circle, so there the drawing is smaller.
+const full = svg.replace(/ rx="\d+"/, '').replace('scale(.82)', 'scale(.72)');
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
 const page = await browser.newPage();
 for (const [name, size, art] of [['180', 180, full], ['192', 192, svg], ['512', 512, svg], ['512-full', 512, full]]) {
