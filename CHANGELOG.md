@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0 (25 December 2026)
+
+- New subject: three voices, third species, with ideas, examples, mistakes, practice, test and further practice, with Fux's own answers and three by Bellermann.
+- Fux's lesson on it in full in English, with his music.
+- In exercises for three voices you can switch between writing one voice after the other and bar by bar.
+
 ## 0.20.0 (24 December 2026)
 
 - Two new subjects, Imitation and Canon, each with one page to read and four questions. Their examples and exercises come later.
