@@ -137,12 +137,15 @@ export function makeMelody(data) {
   return { ...data, melody: true, answer, given, home: answer[0], above: true, range: rangeAround(answer) };
 }
 
+// B flat belongs to Dorian and Lydian only, the melodies on D and on F.
+const mayBeFlat = (ex) => !ex.signature && [1, 3].includes(ex.home.step % 7);
+
 function noteMarks(ex, i, n) {
   const marks = [];
   const add = (id) => marks.push({ id, level: 'mistake', bar: i, home: ex.home });
   const last = ex.answer.length - 1;
   const outside = accidental(ex.signature, n);
-  const isFlatB = !ex.signature && n.alter === -1 && n.step % 7 === 6;
+  const isFlatB = mayBeFlat(ex) && n.alter === -1 && n.step % 7 === 6;
   if (outside && !isFlatB) add('sharpInMelody');
   if (i === 0 && n.midi !== ex.home.midi) add('melodyStart');
   if (i === last && n.midi !== ex.home.midi) add('melodyEnd');
@@ -181,13 +184,13 @@ export function check(ex, line) {
   return sortMarks(marks, full);
 }
 
-// The white keys and B flat.
+// The white keys, and B flat in Dorian and Lydian.
 export function candidates(ex) {
   const [low, high] = ex.range.map((name) => note(name).step);
   const list = [];
   for (let step = low; step <= high; step++) {
     list.push(fromStep(step));
-    if (step % 7 === 6) list.push(fromStep(step, -1));
+    if (step % 7 === 6 && mayBeFlat(ex)) list.push(fromStep(step, -1));
   }
   return list;
 }

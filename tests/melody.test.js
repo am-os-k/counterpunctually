@@ -81,6 +81,17 @@ for (const data of all.filter((e) => e.blank)) {
   });
 }
 
+test('B flat belongs to Dorian and Lydian only', () => {
+  for (const [name, notes] of Object.entries(tunes)) {
+    const ex = makeMelody({ id: name, notes, blank: 'all' });
+    const flat = candidates(ex).find((n) => n.alter === -1) ?? note('Bb4');
+    const line = ex.answer.map((n, i) => (i === 3 ? flat : n));
+    const free = name === 'd' || name === 'f';
+    assert.equal(candidates(ex).some((n) => n.alter === -1), free, name);
+    assert.equal(ids(check(ex, line).mistakes).includes('sharpInMelody'), !free, name);
+  }
+});
+
 test('every mark of a melody has an explanation', () => {
   for (const id of ['melodyStart', 'melodyEnd', 'melodyClose', 'sharpInMelody', 'repeated', 'wideRange', 'noLeaps', 'chord', 'octaveDownMelody']) assert.ok(lessons.marks[id], id);
   for (const id of ['tritoneLeap', 'chromaticStep', 'awkwardLeap', 'tooWideLeap', 'seventhLeap', 'majorSixthLeap', 'sixthDown', 'octaveDown', 'flatDown', 'twoLeaps', 'leapNotTurned', 'twoPeaks', 'tritoneOutline', 'manyLeaps', 'deadEnd']) assert.ok(species.marks[id], id);

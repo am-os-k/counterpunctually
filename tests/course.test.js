@@ -68,7 +68,7 @@ function findings({ notes, cantus, below, slots, rhythm, start }, rule) {
     const ex = makeExercise({ cantus, answer: notes, position: below ? 'below' : 'above', final });
     result = checkSpecies(ex, ex.answer);
   } else {
-    const home = rule.id === 'ground' ? notes[0] : notes.at(-1);
+    const home = ['ground', 'mode'].includes(rule.id) ? notes[0] : notes.at(-1);
     const ex = { ...makeMelody({ notes, blank: 'all' }), home: note(home) };
     result = checkMelody(ex, ex.answer);
   }
