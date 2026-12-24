@@ -172,6 +172,7 @@
  "continue": "Continue",
  "done": "Done",
  "comingLater": "Coming later",
+ "firstVersion": "This is a first version. Examples and exercises come later.",
  "soundsRight": "Good",
  "soundsWrong": "Not good",
  "goodInterval": "This makes {anInterval}, {kind}.",

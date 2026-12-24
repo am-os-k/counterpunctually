@@ -108,9 +108,23 @@
    "title": "More in three and four voices",
    "about": "The other species in three voices, and then four."
   },
+  "imitation": {
+   "title": "Imitation",
+   "about": "Both voices are yours, and the second follows the first.",
+   "steps": {
+    "ideas": "How one voice follows another, and how both stay independent."
+   }
+  },
   "free": {
-   "title": "Free counterpoint",
-   "about": "Imitation, canon and fugue."
+   "title": "Fugue",
+   "about": "Simple fugues, and counterpoint that can be turned upside down."
+  },
+  "canon": {
+   "title": "Canon",
+   "about": "Imitation that goes on from beginning to end.",
+   "steps": {
+    "ideas": "How one melody can be good counterpoint to itself."
+   }
   },
   "modern": {
    "title": "Harmonic and modern",
@@ -6432,6 +6446,98 @@
    "intro": "The same melodies again. One of your voices has half notes and the other has whole notes.",
    "write": "trio2",
    "studies": "cantus-study"
+  },
+  "imitation-ideas": {
+   "title": "The ideas",
+   "html": "imitation-ideas",
+   "questions": [
+    {
+     "ask": "How much of the first voice does the second have to imitate?",
+     "answers": [
+      "Everything, to the last note",
+      "At least what the first sang before the second came in",
+      "Only the first note"
+     ],
+     "right": 1,
+     "why": "After that both voices may go on freely. Repeating everything is the task of a canon."
+    },
+    {
+     "ask": "You copy a melody one step higher and stay in the scale. What can change?",
+     "answers": [
+      "The direction of the leaps",
+      "The number of notes",
+      "A whole tone can become a semitone"
+     ],
+     "right": 2,
+     "why": "The steps and leaps stay, but their exact size may differ. That is free imitation."
+    },
+    {
+     "ask": "Why does a voice rest before it brings in a new idea?",
+     "answers": [
+      "So that you notice when it comes in",
+      "To make the piece longer",
+      "To avoid dissonances"
+     ],
+     "right": 0,
+     "why": "A voice that has been silent is noticed when it returns. Without room for a rest, a leap can do the same work."
+    },
+    {
+     "ask": "Your copy forces a bad interval between the voices. What do you do?",
+     "answers": [
+      "Leave it, because the imitation is what counts",
+      "Change the opening notes and try again",
+      "Let both voices rest"
+     ],
+     "right": 1,
+     "why": "All the rules of counterpoint still hold. The listener hears two melodies."
+    }
+   ]
+  },
+  "canon-ideas": {
+   "title": "The ideas",
+   "html": "canon-ideas",
+   "questions": [
+    {
+     "ask": "What makes a canon different from imitation?",
+     "answers": [
+      "The second voice repeats everything, until the canon ends",
+      "It always has three voices",
+      "The voices begin together"
+     ],
+     "right": 0,
+     "why": "In imitation the copy may stop after a few notes. In a canon it goes on."
+    },
+    {
+     "ask": "You have written the first bars of a canon and copied them into the second voice. What comes next?",
+     "answers": [
+      "A free melody in the second voice",
+      "The close",
+      "New counterpoint in the first voice, against the copy"
+     ],
+     "right": 2,
+     "why": "Then you copy that too, and so on. Everything you write comes back as something to write against."
+    },
+    {
+     "ask": "Why should the second voice not wait too long?",
+     "answers": [
+      "The singers would get tired",
+      "The listener forgets what is being copied",
+      "The canon would need sharps"
+     ],
+     "right": 1,
+     "why": "Prout suggests one or two bars, and three at most."
+    },
+    {
+     "ask": "Why is a canon at the octave easier to follow than one at the unison?",
+     "answers": [
+      "The voices cross less",
+      "It is louder",
+      "It has fewer notes"
+     ],
+     "right": 0,
+     "why": "Each voice has its own space, so you can tell them apart. At the unison they keep crossing."
+    }
+   ]
   }
  },
  "marks": {

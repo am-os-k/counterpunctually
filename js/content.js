@@ -64,6 +64,7 @@ export const subjects = course.map((subject) => {
       return { title: lessons.pages[step.page].groups[id], items: all, page: all[0].reading ? all[0] : null };
     }),
   }));
+  made.unfinished = made.steps.length > 0 && !made.steps.some((step) => step.page); // only the ideas so far
   return made;
 });
 export const steps = subjects.flatMap((subject) => subject.steps);
@@ -71,7 +72,7 @@ export const stepOf = (e) => steps.find((step) => [...step.items, ...step.groups
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
-const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|second|third|fourth|fifth|trio\d?)-/, '');
+const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|second|third|fourth|fifth|trio\d?|imitation|canon)-/, '');
 for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
 
 // The path you follow with "Next": everything except the exercises for further practice.
@@ -142,7 +143,8 @@ export function onward(e, className = 'button main') {
   const after = next && stepOf(next);
   if (after === step) return [link(addressOf(next), className, t('nextItem'))];
   if (after && after.id !== 'more' && after.subject === step.subject) return [link(addressOf(next), className, t('nextStep', { step: after.title }))];
-  if (step.page) return next ? [link(addressOf(next), className, t('nextSubject', { title: after.subject.title }))] : [];
+  if (step.subject.unfinished && !next) return [link('./', className, t('toFirstPage'))];
+  if (step.page || step.subject.unfinished) return next ? [link(addressOf(next), className, t('nextSubject', { title: after.subject.title }))] : [];
   // The test is done.
   const subject = steps.find((s) => s.id === 'ideas' && steps.indexOf(s) > steps.indexOf(step))?.subject;
   const finished = step.items.every(isDone);

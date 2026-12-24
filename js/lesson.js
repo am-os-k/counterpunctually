@@ -95,6 +95,7 @@ const next = el('div', 'onward', ...onward(page));
 if (page.rules || page.studies) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
   el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
+  step.subject.unfinished ? el('p', 'soft', ui.firstVersion) : '',
   ...(text ? text.childNodes : []),
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
