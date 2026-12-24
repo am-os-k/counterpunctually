@@ -1,0 +1,35 @@
+name: browsers-try
+concurrency: { group: browsers-try, cancel-in-progress: true }
+on:
+  push:
+    branches: [safari-try]
+permissions:
+  contents: read
+jobs:
+  safari:
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [mac, iphone]
+        os: [macos-15, macos-26, macos-15-intel, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env: { SHOTS: shots }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: sw_vers; sudo safaridriver --enable && echo enabled; xcrun simctl list devices available | grep -E 'iOS|iPhone'
+      - run: npm ci --no-audit --no-fund && node tools/build.mjs beta
+      - if: matrix.on == 'iphone'
+        run: |
+          id=$(xcrun simctl list devices available | grep -E 'iPhone' | tail -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot $id && xcrun simctl bootstatus $id -b | tail -3
+      - if: matrix.on == 'mac'
+        run: open -a Safari; sleep 60; ps ax | grep -c '[S]afari.app'; defaults read com.apple.Safari AllowRemoteAutomation || true; pkill -x Safari || true; sleep 5
+      - run: node tests/safari.mjs ${{ matrix.on }}
+      - if: failure()
+        run: tail -60 ~/Library/Logs/com.apple.WebDriver/* 2>/dev/null | cut -c1-300 || true
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: "shots-safari-${{ matrix.on }}-${{ matrix.os }}", path: shots }
