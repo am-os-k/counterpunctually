@@ -115,7 +115,7 @@ try {
           if (part !== '#score svg') assert.ok(box.x + box.width <= width + 1, name + ' is not too wide');
         }
       };
-      for (const exercise of ['trio-d-lower', 'fux-d-above', 'fux5-d-above', 'own-1']) {
+      for (const exercise of ['trio-d-lower', 'trio2-d-middle', 'fux-d-above', 'fux5-d-above', 'own-1']) {
         await page.goto(home + 'exercise.html?exercise=' + exercise);
         await ready(page);
         await page.waitForSelector('#score svg');

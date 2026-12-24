@@ -1,0 +1,44 @@
+{
+ "marks": {
+  "trioPassLeap": {
+   "title": "Leap with a dissonance",
+   "why": "The {voices} voices make {anInterval} in the weak half. That is fine in passing, but then the voice has to step to this note and step on. If you want to leap here, choose a consonance."
+  },
+  "trioPassBack": {
+   "title": "Dissonance that turns back",
+   "why": "The {voices} voices make {anInterval} in the weak half, and the moving voice steps back from it. A passing note goes on in the same direction, so that it fills the space of a third."
+  },
+  "trioBeats": {
+   "title": "Parallels in the strong halves",
+   "why": "The {voices} voices make {anInterval} in two strong halves in a row. The note between them is too close to hide that. A leap of a fourth or more would."
+  },
+  "trioThirdLeap": {
+   "title": "Two fifths, saved by a third",
+   "why": "The {voices} voices make fifths in two strong halves in a row, with a leap of a third between them. With three voices Fux allows this now and then, for the sake of a full triad."
+  },
+  "trioHeldEarly": {
+   "title": "Held over too early",
+   "why": "The {voices} voice stays on the same note over the bar line. Here the half notes keep moving. Only the close may be held over."
+  },
+  "trioResolve": {
+   "title": "The held note",
+   "why": "You held this note into the last bar but one, and there it became a dissonance. Now it has to step down to a consonance."
+  },
+  "trioCloseE": {
+   "title": "The close",
+   "why": "No voice steps up to the home note here. In Phrygian Fux does this once himself, but a D that rises to E makes the end clearer."
+  }
+ },
+ "reasons": {
+  "trioPassLeap": "A leap to or from a dissonance",
+  "trioPassBack": "A dissonance that turns back",
+  "trioBeats": "Fifths or octaves in two strong halves in a row",
+  "trioHeldEarly": "A note held over the bar line too early",
+  "trioResolve": "A held dissonance that doesn’t step down"
+ },
+ "place": {
+  "trioPassing": "This note is a dissonance, and in the weak half that is fine as a passing note. Go on by step in the same direction.",
+  "trioSuspension": "You held the note, and the other voices moved on. That turned it into a dissonance. Now it steps down to a consonance."
+ },
+ "teacher": {}
+}

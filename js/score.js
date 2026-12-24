@@ -25,9 +25,10 @@ export class Score {
   }
 
   // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
-  // For three voices there are "staves", from the top down: { notes, clef, low, high, room, from }. "from" is where the notes
-  // of that staff begin in the line, when they are yours. Then "rows" has the labels and motions between the staves,
-  // one row for each space and one entry for each bar. "room" is how low and high the notes will usually go.
+  // For three voices there are "staves", from the top down: { notes, slots, clef, low, high, room, from }. "from" is where the
+  // notes of that staff begin in the line, when they are yours. Then "rows" has the labels and motions between the staves,
+  // one row for each space: a label for each of its "slots", and a motion for each bar.
+  // "room" is how low and high the notes will usually go.
   // picture: { fit, fitHeight, signature, cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
   // slots says where each note of the line stands, when there are more notes than bars: { bar, at, length }[].
   // ties[i]: note i is the note before it, held over the bar line.
@@ -82,7 +83,8 @@ export class Score {
       back.append(make('rect', { x: this.slotLeft(picture.playing), y: 16, width: this.slotWidth(picture.playing), height: this.height - 22, rx: 5, class: 'playing-bar' }));
     }
 
-    for (const { top, notes, clef, from } of this.staves) {
+    const whole = Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }));
+    for (const { top, notes, clef, from, slots = from === undefined ? whole : this.slots } of this.staves) {
       const own = from !== undefined;
       for (let i = 0; i < bars; i++) {
         const x = i === 0 ? 1 : this.left(i);
@@ -92,8 +94,8 @@ export class Score {
         if (i === 0 && signature) stave.addKeySignature(KEYS[signature]);
         if (i === bars - 1) stave.setEndBarType(3);
         stave.setContext(context).draw();
-        for (const [k, slot] of (own && !picture.staves ? this.slots : [{ bar: i, at: 0, length: 1 }]).entries()) if (slot.bar === i) this.drawNote(notes[own && !picture.staves ? k : i], { slot, k: picture.staves ? from + i : k, own, stave, clef, signature, context, colours, ink });
-        if (own && i === 0 && this.slots[0].at) this.drawRest({ stave, clef, context, ink });
+        for (const [k, slot] of slots.entries()) if (slot.bar === i) this.drawNote(notes[k], { slot, k: from + k, own, stave, clef, signature, context, colours, ink });
+        if (i === 0 && slots[0].at) this.drawRest({ stave, clef, context, ink });
       }
     }
 
@@ -105,14 +107,14 @@ export class Score {
     if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
     (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, 'hint')));
     (picture.moves || []).forEach((m, i) => m && front.append(make('text', { x: this.slotLeft(i), y: this.labelY, class: 'label move ' + m.kind }, m.label)));
-    (picture.rows ?? [picture]).forEach(({ labels, motions }, k) => {
+    (picture.rows ?? [picture]).forEach(({ labels, motions, slots = this.slots }, k) => {
       const y = this.labelYs[k];
       labels.forEach((label, i) => {
         if (!label) return;
-        if (label.kind === 'perfect') front.append(make('circle', { cx: this.middle(i), cy: y - 4, r: 10.5, class: 'ring' }));
-        front.append(make('text', { x: this.middle(i), y, class: 'label interval ' + label.kind }, label.label));
+        if (label.kind === 'perfect') front.append(make('circle', { cx: this.at(slots[i]), cy: y - 4, r: 10.5, class: 'ring' }));
+        front.append(make('text', { x: this.at(slots[i]), y, class: 'label interval ' + label.kind }, label.label));
       });
-      motions.forEach((m, i) => m && front.append(this.arrows(this.slotLeft(i), y, m)));
+      motions.forEach((m, i) => m && front.append(this.arrows(picture.rows ? this.left(i) : this.slotLeft(i), y, m)));
     });
     this.box.scrollLeft = scroll;
   }
@@ -250,7 +252,7 @@ export class Score {
     // Of two staves of your own, the nearest one counts.
     const staff = this.staves.filter((s) => s.from !== undefined).reduce((a, b) => (Math.abs(y - b.top - 20) < Math.abs(y - a.top - 20) ? b : a));
     // the place in the line
-    const bar = staves ? staff.from + Math.max(0, Math.min(staff.notes.length - 1, Math.floor(time))) : Math.max(0, this.slots.findLastIndex((s) => s.bar + s.at <= time));
+    const bar = (staves ? staff.from : 0) + Math.max(0, (staves ? staff.slots : this.slots).findLastIndex((s) => s.bar + s.at <= time));
     const step = Math.round(TOP_LINE_STEP[staff.clef] - (y - staff.top) / 5);
     const onOwnStaff = y > this.yOf(staff.high, staff) - 6 && y < this.yOf(staff.low, staff) + 6;
     return { bar, note: step > 0 ? inKey(this.picture.signature, step) : null, onOwnStaff };

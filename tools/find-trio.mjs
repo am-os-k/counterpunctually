@@ -6,17 +6,18 @@
 // It works like find-answer.mjs: many answers at once, the most promising ones stay, and the checker chooses at the end.
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { VOICES, makeExercise, check, barMarks, moveMarks, candidates, chordKind } from '../js/trio.js';
 import { accidental, fromStep, interval, note } from '../js/music.js';
 
 const file = (name) => new URL(`../content/exercises/${name}.json`, import.meta.url);
 const read = (name) => JSON.parse(readFileSync(file(name)));
-const RANGES = { upper: ['C4', 'F5'], middle: ['G3', 'C5'], lower: ['E2', 'C4'] };
+export const RANGES = { upper: ['C4', 'F5'], middle: ['G3', 'C5'], lower: ['E2', 'C4'] };
 const MIDDLE = { upper: 69, middle: 62, lower: 53 }; // where a voice feels at home, as a key number
 const KEEP = 4000;
 
 // The melody in the octave that suits the voice.
-function moved(notes, voice) {
+export function moved(notes, voice) {
   const all = notes.map(note);
   const centre = (Math.min(...all.map((n) => n.midi)) + Math.max(...all.map((n) => n.midi))) / 2;
   const octaves = Math.round((MIDDLE[voice] - centre) / 12);
@@ -75,17 +76,20 @@ function answer(data) {
   }).sort((a, b) => a.total - b.total)[0];
 }
 
-const have = read('trio-fux').map((e) => e.of + e.firmus);
-const made = [];
-for (const { id, by, from, name, final, signature, notes } of read('melodies')) {
-  for (const firmus of VOICES) {
-    if (have.includes(id + firmus)) continue;
-    const best = answer({ final, signature, firmus, notes: moved(notes, firmus) });
-    if (!best || best.wrong) throw new Error(`No answer: ${id} ${firmus}`);
-    const voices = Object.fromEntries(VOICES.map((v, k) => [v, best.list.map((chord) => chord[k].name)]));
-    console.log(id, firmus, best.total.toFixed(1), best.weak.map((m) => m.id).join(' '));
-    for (const v of VOICES) console.log('   ', voices[v].join(' '));
-    made.push({ id: `trio-${id}-${firmus}`, of: id, by, from, name, final, signature, firmus, write: VOICES.filter((v) => v !== firmus), voices });
+function writeAll() {
+  const have = read('trio-fux').map((e) => e.of + e.firmus);
+  const made = [];
+  for (const { id, by, from, name, final, signature, notes } of read('melodies')) {
+    for (const firmus of VOICES) {
+      if (have.includes(id + firmus)) continue;
+      const best = answer({ final, signature, firmus, notes: moved(notes, firmus) });
+      if (!best || best.wrong) throw new Error(`No answer: ${id} ${firmus}`);
+      const voices = Object.fromEntries(VOICES.map((v, k) => [v, best.list.map((chord) => chord[k].name)]));
+      console.log(id, firmus, best.total.toFixed(1), best.weak.map((m) => m.id).join(' '));
+      for (const v of VOICES) console.log('   ', voices[v].join(' '));
+      made.push({ id: `trio-${id}-${firmus}`, of: id, by, from, name, final, signature, firmus, write: VOICES.filter((v) => v !== firmus), voices });
+    }
   }
+  writeFileSync(file('trio-melodies'), '[\n' + made.map((e) => '  ' + JSON.stringify(e)).join(',\n') + '\n]\n');
 }
-writeFileSync(file('trio-melodies'), '[\n' + made.map((e) => '  ' + JSON.stringify(e)).join(',\n') + '\n]\n');
+if (process.argv[1] === fileURLToPath(import.meta.url)) writeAll(); // find-trio2.mjs borrows a part of this

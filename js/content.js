@@ -6,7 +6,8 @@ export const [ui, words, lessons, course, speciesExercises, drills, tunes, inter
   words2, species2Fux, species2Drills, species2Melodies, words3, species3Fux, species3Drills, species3Melodies,
   words4, species4Fux, species4Drills, species4Melodies,
   words5, species5Fux, species5Drills, species5Melodies,
-  trioWords, trioFux, trioOne, trioDrills, trioMelodies] = await Promise.all([
+  trioWords, trioFux, trioOne, trioDrills, trioMelodies,
+  trio2Words, trio2Fux, trio2One, trio2Drills, trio2Melodies] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies', 'exercises/species1-melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills', 'exercises/species2-melodies',
@@ -14,11 +15,12 @@ export const [ui, words, lessons, course, speciesExercises, drills, tunes, inter
   'en/species4', 'exercises/species4-fux', 'exercises/species4-drills', 'exercises/species4-melodies',
   'en/species5', 'exercises/species5-fux', 'exercises/species5-drills', 'exercises/species5-melodies',
   'en/trio', 'exercises/trio-fux', 'exercises/trio-one', 'exercises/trio-drills', 'exercises/trio-melodies',
+  'en/trio2', 'exercises/trio2-fux', 'exercises/trio2-one', 'exercises/trio2-drills', 'exercises/trio2-melodies',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
 Object.assign(words.reasons, lessons.reasons);
-for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part]);
+for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part]);
 words.chord = trioWords.chord;
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
@@ -26,7 +28,8 @@ const exercises = [...melodies, ...intervals, ...speciesExercises, ...drills, ..
   ...species3Fux, ...species3Drills, ...species3Melodies,
   ...species4Fux, ...species4Drills, ...species4Melodies,
   ...species5Fux, ...species5Drills, ...species5Melodies,
-  ...trioFux, ...trioOne, ...trioDrills, ...trioMelodies];
+  ...trioFux, ...trioOne, ...trioDrills, ...trioMelodies,
+  ...trio2Fux, ...trio2One, ...trio2Drills, ...trio2Melodies];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
 
@@ -37,12 +40,12 @@ export const studiesOf = (page) => (lessons.pages[page.studies]?.studies ?? page
   items: study.items.map((item) => ({ ...item, ...collection.find((m) => m.id === item.melody), name: item.name })),
 }));
 const linesIn = { 1: [...speciesExercises, ...bellermann, ...onMelodies], 2: [...species2Fux, ...species2Melodies], 3: [...species3Fux, ...species3Melodies], 4: [...species4Fux, ...species4Melodies],
-  5: [...species5Fux, ...species5Melodies] };
+  5: [...species5Fux, ...species5Melodies], trio: [...trioFux, ...trioMelodies], trio2: [...trio2Fux, ...trio2Melodies] };
 // In three voices the melody can also stand in the middle, and it may have moved an octave to get there.
-export const linesAgainst = ({ id, notes }, species) => (species === 'trio'
-  ? ['upper', 'middle', 'lower'].map((firmus) => [...trioFux, ...trioMelodies].find((e) => e.firmus === firmus && e.of === id))
+export const linesAgainst = ({ id, notes }, species) => (/^trio/.test(species)
+  ? ['upper', 'middle', 'lower'].map((firmus) => linesIn[species].find((e) => e.firmus === firmus && e.of === id))
   : ['above', 'below'].map((position) => linesIn[species].find((e) => e.position === position && e.cantus.join() === notes.join())));
-export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux]; // what the lines with mistakes are made from
+export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux]; // what the lines with mistakes are made from
 
 export const byId = (id) => everything.find((e) => e.id === id);
 
@@ -67,7 +70,7 @@ export const stepOf = (e) => steps.find((step) => [...step.items, ...step.groups
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
-const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|second|third|fourth|fifth|trio)-/, '');
+const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|second|third|fourth|fifth|trio\d?)-/, '');
 for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
 
 // The path you follow with "Next": everything except the exercises for further practice.
@@ -121,6 +124,7 @@ export function titleOf(e) {
   if (e.blank === 'all') return t('ownTitle', { mode: ui.modeNames[e.notes[0][0]] });
   if (e.blank) return t('fillTitle', { mode: ui.modeNames[e.notes[0][0]] });
   const mode = e.name ?? ui.modeNames[e.final];
+  if (e.halves && e.figure && e.write.length > 1) return t('trioHalvesTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.halves)] });
   if (e.voices) return t(e.write.length === 1 ? 'trioOneTitle' : 'trioTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.write.length === 1 ? e.write[0] : e.firmus)] });
   return t('exerciseTitle', { mode, position: ui.positions[e.position] });
 }

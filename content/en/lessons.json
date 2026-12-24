@@ -91,6 +91,19 @@
     "more": "More melodies and mistakes."
    }
   },
+  "trio2": {
+   "title": "Three voices, second species",
+   "about": "One of the three voices moves in half notes.",
+   "done": "You have finished second species in three voices. You can move one voice through a full chord, and you look a bar ahead while you write.",
+   "steps": {
+    "ideas": "How a moving voice and a full chord go together.",
+    "examples": "Passing notes over a chord, two fifths that are allowed, and a held close.",
+    "mistakes": "Now a mistake can also be in the weak half of a bar.",
+    "practice": "First add the moving voice to two of Fux’s, and then write two voices yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies and mistakes."
+   }
+  },
   "moreVoices": {
    "title": "More in three and four voices",
    "about": "The other species in three voices, and then four."
@@ -5878,6 +5891,542 @@
    "title": "Write with any melody",
    "intro": "The same melodies as before, now with two voices of your own. The melody can be above, in the middle or below.",
    "write": "trio",
+   "studies": "cantus-study"
+  },
+  "trio2-ideas": {
+   "title": "The ideas",
+   "html": "trio2-ideas",
+   "questions": [
+    {
+     "ask": "The strong half of a bar has only a third. What can you do?",
+     "answers": [
+      "Nothing, the bar is wrong",
+      "Let the second half note complete the triad",
+      "Leave the second half empty"
+     ],
+     "right": 1,
+     "why": "Bellermann advises this, and Fux does it in 15 bars of his nine examples."
+    },
+    {
+     "ask": "What does a passing dissonance do to the chord?",
+     "answers": [
+      "It changes the chord",
+      "It leaves the chord as it was",
+      "It takes the third away"
+     ],
+     "right": 1,
+     "why": "We keep the first chord in our memory while the voice passes on, says Schenker."
+    },
+    {
+     "ask": "When may two strong halves in a row have a fifth between the same voices?",
+     "answers": [
+      "When a leap of a third stands between them",
+      "When a step stands between them",
+      "Always"
+     ],
+     "right": 0,
+     "why": "That is new with three voices, and Fux allows it only now and then, for the sake of the triad."
+    },
+    {
+     "ask": "Where may the moving voice hold a note over the bar line?",
+     "answers": [
+      "In every bar",
+      "Nowhere",
+      "At the close"
+     ],
+     "right": 2,
+     "why": "There two separate notes would give a unison or an empty octave."
+    },
+    {
+     "ask": "What does Aloysius say makes this species possible?",
+     "answers": [
+      "Knowing the next bar or two before you write",
+      "Writing very fast",
+      "Using only thirds"
+     ],
+     "right": 0,
+     "why": "Otherwise it can hardly be done, he says."
+    }
+   ]
+  },
+  "trio2-chords": {
+   "title": "What the second note can do",
+   "intro": "The first half note belongs to the chord. The second one can complete it, change it, or pass through.",
+   "rules": [
+    {
+     "rule": "Complete the chord",
+     "id": "trio2-full",
+     "text": "Look for a full triad on the strong half. If it doesn’t come, the second note may bring what is missing.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s first example. In the third bar there are only C and E at first. The second note adds the A.",
+       "voices": {
+        "upper": [
+         "D4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "F3",
+         "A3",
+         "B3",
+         "C4",
+         "A3",
+         "B3"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "C3",
+         "G3"
+        ]
+       },
+       "halves": "middle"
+      }
+     ]
+    },
+    {
+     "rule": "Pass by step",
+     "id": "trio2-pass",
+     "text": "A dissonance in the weak half is a bridge between two notes a third apart. Step onto it and step off it, in the same direction.",
+     "marks": [
+      "trioPassLeap",
+      "trioPassBack"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Fux’s example in E. The G in the second bar is a fourth above the others, and it leads from F to A.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "G4",
+         "A4"
+        ],
+        "middle": [
+         "C4",
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "F3",
+         "D3",
+         "F3"
+        ]
+       },
+       "halves": "upper"
+      },
+      {
+       "good": false,
+       "say": "The same G, but now the voice leaps away from it.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "G4",
+         "C4"
+        ],
+        "middle": [
+         "C4",
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "F3",
+         "D3",
+         "F3"
+        ]
+       },
+       "halves": "upper",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper"
+       ]
+      },
+      {
+       "good": false,
+       "say": "Here it turns back to F.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "G4",
+         "F4"
+        ],
+        "middle": [
+         "C4",
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "F3",
+         "D3",
+         "F3"
+        ]
+       },
+       "halves": "upper",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The lowest voice can pass too",
+     "id": "trio2-low",
+     "text": "Then the other two are left hanging for a moment over a note that doesn’t belong to them. It sounds right because you still have the first note in your ear.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Fux’s last example. Listen to the C in the lowest voice, on its way from D to B♭.",
+       "voices": {
+        "upper": [
+         "D4",
+         "F4",
+         "G4"
+        ],
+        "middle": [
+         "F3",
+         "D3",
+         "E3"
+        ],
+        "lower": [
+         "D3",
+         "C3",
+         "Bb2",
+         "A2",
+         "G2"
+        ]
+       },
+       "halves": "lower"
+      }
+     ]
+    }
+   ]
+  },
+  "trio2-beats": {
+   "title": "From one strong half to the next",
+   "intro": "The ear connects the strong halves with each other. Two octaves or fifths there are still a fault, but with three voices there is one more way out.",
+   "rules": [
+    {
+     "rule": "A third can save two fifths",
+     "id": "trio2-third",
+     "text": "With two voices this was forbidden. Now it is allowed now and then, because both bars get a full triad. The checker lets it pass and asks you to look again.",
+     "marks": [
+      "trioThirdLeap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s own example. The middle and the lowest voice make a fifth in each bar, with a leap of a third between them.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "A3",
+         "F3",
+         "G3"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "halves": "middle"
+      }
+     ]
+    },
+    {
+     "rule": "But not two octaves",
+     "id": "trio2-beats",
+     "text": "Fux speaks only of fifths. Octaves need a leap of a fourth or more between them, and so do fifths when there is only a step.",
+     "marks": [
+      "trioBeats"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Two octaves between the middle and the lowest voice. The third between them is too small to help.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "D4",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "halves": "middle",
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "middle",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "With a leap of a fourth between them.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "D4",
+         "A3",
+         "C4"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "halves": "middle"
+      }
+     ]
+    }
+   ]
+  },
+  "trio2-ends": {
+   "title": "Beginning and end",
+   "intro": "The moving voice may come in late, and at the close it may hold back.",
+   "rules": [
+    {
+     "rule": "Come in after a rest",
+     "id": "trio2-rest",
+     "text": "Fux always begins this way. You hear the melody first, and then the new voice. Together they need the same chord as before, with the home note at the bottom.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s example in E.",
+       "voices": {
+        "upper": [
+         "G4",
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "middle": [
+         "E4",
+         "C4",
+         "D4"
+        ],
+        "lower": [
+         "E3",
+         "F3",
+         "D3"
+        ]
+       },
+       "halves": "upper"
+      }
+     ]
+    },
+    {
+     "rule": "Hold the close",
+     "id": "trio2-close",
+     "text": "The note before the last bar line is held, becomes a dissonance and steps down to the leading note. Anywhere else the half notes keep moving.",
+     "marks": [
+      "trioHeldEarly",
+      "trioResolve"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s first example. The D is held over and steps down to C♯.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "A3",
+         "D4",
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "A3",
+         "D3"
+        ]
+       },
+       "halves": "middle"
+      },
+      {
+       "good": false,
+       "say": "The held D leaps down, so the dissonance is never released.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "A3",
+         "D4",
+         "D4",
+         "A3",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "A3",
+         "D3"
+        ]
+       },
+       "halves": "middle",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "middle"
+       ]
+      },
+      {
+       "good": false,
+       "say": "Held over in the middle of a piece. The movement stops.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4",
+         "D4",
+         "F4"
+        ],
+        "middle": [
+         "F3",
+         "A3",
+         "A3",
+         "G3",
+         "B3",
+         "C4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "C3",
+         "G3",
+         "D3"
+        ]
+       },
+       "halves": "middle",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "middle"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "With the leading note at the bottom",
+     "id": "trio2-tritone",
+     "text": "If the lowest voice has the leading note, a diminished fifth stands above it. Bellermann finds that good only when the three voices are close together.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s third example, with C♯ and G. He ends with a major third, because a fifth would follow another fifth.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F#4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "D4",
+         "D4",
+         "C#4",
+         "D4"
+        ]
+       },
+       "halves": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "The close in Phrygian",
+     "id": "trio2-close-e",
+     "text": "F steps down to E, and D steps up to it. Often nothing needs to be held.",
+     "marks": [
+      "trioCloseE"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux ends his first example in E like this. The upper voice passes through the last bar but one without stopping.",
+       "voices": {
+        "upper": [
+         "C5",
+         "B4",
+         "A4",
+         "B4",
+         "G#4"
+        ],
+        "middle": [
+         "E4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "C4",
+         "D4",
+         "E4"
+        ]
+       },
+       "halves": "upper"
+      }
+     ]
+    }
+   ]
+  },
+  "trio2-more": {
+   "title": "Further practice",
+   "intro": "Whoever is well versed in this will later write “almost at play”, says Fux.",
+   "groups": {
+    "melodies": "Two voices with any melody",
+    "fux": "More melodies by Fux",
+    "one": "Add one voice",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "trio2-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies again. One of your voices has half notes and the other has whole notes.",
+   "write": "trio2",
    "studies": "cantus-study"
   }
  },

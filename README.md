@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, and first species for three voices. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, and first and second species for three voices. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice.
 
 ## Start it
 
@@ -26,6 +26,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/species1.js` | the rules of first species |
 | `js/shorter.js` | the rules of second, third and fourth species |
 | `js/trio.js` | the rules of first species in three voices |
+| `js/trio2.js` | the rules of second species in three voices |
 | `js/florid.js`, `js/rhythm.js` | the rules of fifth species, and its note lengths |
 | `js/drills.js` | spot the mistake |
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |
@@ -40,7 +41,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `content/course.json` | the order of subjects, steps, pages and exercises |
 | `404.html`, `js/lost.js` | for an address that doesn't exist |
 | `content/exercises/` | the melodies and answers |
-| `tools/find-answer.mjs`, `tools/find-trio.mjs` | look for a good answer to a given melody, in two and in three voices |
+| `tools/find-answer.mjs`, `tools/find-trio.mjs`, `tools/find-trio2.mjs` | look for a good answer to a given melody, in two and in three voices |
 | `js/store.js` | what you have done, kept in the browser, and backup files |
 | `js/menu.js`, `js/install.js` | the More menu; installing and updating the app |
 | `install.html`, `js/install-page.js` | how to install the app on each device |
