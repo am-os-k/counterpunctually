@@ -149,7 +149,14 @@ try {
     await page.evaluate(async () => { for (const name of await caches.keys()) await caches.delete(name); });
     await page.goto(home);
     await ready(page);
-    await page.waitForFunction(async () => (await (await caches.open('counterpunctually-next')).keys()).length > 40);
+    // The worker writes its list of files last, so then the copy is complete.
+    await page.evaluate(async () => {
+      const complete = async () => (await (await caches.open('counterpunctually-next')).keys()).some((r) => r.url.endsWith('__files'));
+      for (let tries = 0; !(await complete()); tries++) {
+        if (tries > 200) throw new Error('The copy is not complete');
+        await new Promise((done) => setTimeout(done, 50));
+      }
+    });
     await context.setOffline(true);
     await page.goto(home + 'exercise.html?exercise=own-1');
     await ready(page);
