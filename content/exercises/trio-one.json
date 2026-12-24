@@ -1,0 +1,38 @@
+[
+  {"id": "trio-one-d-middle", "of": "fux-d", "figure": 105, "page": 89, "final": "D", "firmus": "lower", "write": ["middle"], "voices": {
+    "upper": ["F4", "A4", "G4", "F4", "E4", "F4", "E4", "G4", "D4", "C#4", "D4"],
+    "middle": ["D4", "C4", "C4", "D4", "Bb3", "A3", "C4", "Bb3", "A3", "G3", "A3"],
+    "lower": ["D3", "F3", "E3", "D3", "G3", "F3", "A3", "G3", "F3", "E3", "D3"]}},
+  {"id": "trio-one-d-lower", "of": "fux-d", "figure": 101, "page": 87, "final": "D", "firmus": "upper", "write": ["lower"], "voices": {
+    "upper": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "middle": ["F3", "A3", "C4", "A3", "B3", "D4", "C4", "E4", "D4", "C#4", "D4"],
+    "lower": ["D3", "D3", "A3", "F3", "E3", "D3", "F3", "C3", "D3", "A3", "D3"]}},
+  {"id": "trio-one-d-upper", "of": "fux-d", "figure": 104, "page": 88, "final": "D", "firmus": "middle", "write": ["upper"], "voices": {
+    "upper": ["F4", "A4", "C5", "B4", "B4", "D5", "C5", "E5", "D5", "C#5", "D5"],
+    "middle": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "lower": ["D3", "D3", "E3", "G3", "E3", "D3", "F3", "C3", "D3", "A3", "D3"]}},
+  {"id": "trio-one-e-lower", "of": "fux-e", "figure": 108, "page": 90, "final": "E", "firmus": "middle", "write": ["lower"], "voices": {
+    "upper": ["G4", "E4", "F4", "A4", "C5", "C5", "E5", "C5", "A4", "G#4"],
+    "middle": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+    "lower": ["E3", "A3", "D3", "F3", "F3", "F3", "C4", "C4", "D4", "E4"]}},
+  {"id": "trio-one-e-upper", "of": "fux-e", "figure": 109, "page": 91, "final": "E", "firmus": "lower", "write": ["upper"], "voices": {
+    "upper": ["G4", "E4", "F4", "E4", "E4", "E4", "G4", "G4", "D4", "E4"],
+    "middle": ["B3", "C4", "A3", "A3", "C4", "C4", "B3", "B3", "A3", "B3"],
+    "lower": ["E3", "C3", "D3", "C3", "A2", "A3", "G3", "E3", "F3", "E3"]}},
+  {"id": "trio-one-f-middle", "of": "fux-f", "figure": 112, "page": 91, "final": "F", "firmus": "lower", "write": ["middle"], "voices": {
+    "upper": ["A4", "Bb4", "C5", "A4", "Bb4", "C5", "A4", "G4", "C5", "A4", "Bb4", "A4"],
+    "middle": ["F4", "D4", "C4", "C4", "F4", "G4", "C4", "E4", "E4", "F4", "E4", "F4"],
+    "lower": ["F3", "G3", "A3", "F3", "D3", "E3", "F3", "C4", "A3", "F3", "G3", "F3"]}},
+  {"id": "trio-one-g-upper", "of": "fux-g", "figure": 114, "page": 92, "final": "G", "firmus": "middle", "write": ["upper"], "voices": {
+    "upper": ["B4", "G4", "G4", "B4", "G4", "A4", "B4", "B4", "C5", "E4", "F#4", "G4", "F#4", "G4"],
+    "middle": ["G3", "C4", "B3", "G3", "C4", "E4", "D4", "G4", "E4", "C4", "D4", "B3", "A3", "G3"],
+    "lower": ["G3", "E3", "E3", "E3", "E3", "C3", "G3", "E3", "C3", "C3", "B2", "G2", "D3", "G2"]}},
+  {"id": "trio-one-a-middle", "of": "fux-a", "figure": 115, "page": 92, "final": "A", "firmus": "upper", "write": ["middle"], "voices": {
+    "upper": ["A4", "C5", "B4", "D5", "C5", "E5", "F5", "E5", "D5", "C5", "B4", "A4"],
+    "middle": ["C4", "E4", "G4", "F4", "E4", "G4", "A4", "G4", "F4", "A4", "G#4", "A4"],
+    "lower": ["A3", "A3", "E4", "D4", "A3", "G3", "F3", "C4", "D4", "A3", "E4", "A3"]}},
+  {"id": "trio-one-c-lower", "of": "fux-c", "figure": 118, "page": 93, "final": "C", "firmus": "upper", "write": ["lower"], "voices": {
+    "upper": ["C4", "E4", "F4", "G4", "E4", "A4", "G4", "E4", "F4", "E4", "D4", "C4"],
+    "middle": ["G3", "C4", "A3", "G3", "C4", "C4", "E4", "C4", "B3", "C4", "B3", "C4"],
+    "lower": ["C3", "C3", "D3", "E3", "C3", "F3", "E3", "A3", "D3", "C3", "G3", "C3"]}}
+]

@@ -5,20 +5,25 @@ import { note } from './music.js';
 import * as species1 from './species1.js';
 import * as shorter from './shorter.js';
 import * as florid from './florid.js';
+import * as trio from './trio.js';
 import * as melody from './melody.js';
 import { slotsFrom } from './rhythm.js';
 
 // data: { id, changes, choices } and the correct line it starts from, either
 // "from" (an exercise by Fux) or "notes" (one of his melodies).
 // In fifth species a changed "rhythm" comes with the whole "line". "better" is a correct line where Fux's own has the fault.
+// In three voices the changes say which voice: { "middle 3": "C4" }.
+// "right" is a whole short exercise of its own.
 // "counts" lists remarks that count as mistakes in this drill.
 export function makeDrill(data, exercises) {
-  const rules = data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
+  const source = data.right ?? exercises.find((e) => e.id === data.from);
+  const rules = source?.voices ? trio : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
   const { check, make } = data.notes
     ? { check: melody.check, make: melody.makeMelody }
     : { check: rules.check, make: rules.makeExercise };
-  const ex = make(data.notes ? { id: data.id, notes: data.notes } : { ...exercises.find((e) => e.id === data.from), ...data.better, id: data.id });
-  const draft = data.line?.map(note) ?? ex.answer.map((n, i) => (data.changes[i + 1] ? note(data.changes[i + 1]) : n));
+  const ex = make(data.notes ? { id: data.id, notes: data.notes } : { ...source, ...data.better, id: data.id });
+  const nameOf = (i) => (ex.trio ? `${trio.VOICES[ex.slots[i].voice]} ${ex.slots[i].bar + 1}` : i + 1);
+  const draft = data.line?.map(note) ?? ex.answer.map((n, i) => (data.changes[nameOf(i)] ? note(data.changes[nameOf(i)]) : n));
   const slots = data.rhythm ? slotsFrom(data.rhythm) : ex.slots;
   const mistakesIn = (line, slots) => {
     const { mistakes, weak } = check({ ...ex, slots }, line);

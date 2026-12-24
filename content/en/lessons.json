@@ -78,9 +78,22 @@
     "more": "More melodies and mistakes."
    }
   },
+  "trio1": {
+   "title": "Three voices, first species",
+   "about": "Two more voices with a melody, one note against each note.",
+   "done": "You have finished first species in three voices. You can fill a bar with a complete chord, and you know when the melody matters more.",
+   "steps": {
+    "ideas": "Why Fux calls three voices the most perfect.",
+    "examples": "Hear each rule in a good and a bad example. Many of them are by Fux and his pupil.",
+    "mistakes": "The first three are real proposals by Fux’s pupil. Say where it goes wrong and why, then repair it.",
+    "practice": "First add one voice to two of Fux’s, and then write two yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies and mistakes."
+   }
+  },
   "moreVoices": {
-   "title": "Three and four voices",
-   "about": "The same steps with full chords."
+   "title": "More in three and four voices",
+   "about": "The other species in three voices, and then four."
   },
   "free": {
    "title": "Free counterpoint",
@@ -4936,6 +4949,943 @@
    "title": "Write against any melody",
    "intro": "The same melodies as before, now in a rhythm of your own. Choose one, listen to it, and write your own line above or below it.",
    "write": 5,
+   "studies": "cantus-study"
+  },
+  "trio-ideas": {
+   "title": "The ideas",
+   "html": "trio-ideas",
+   "questions": [
+    {
+     "ask": "Why does Fux call writing for three voices the most perfect?",
+     "answers": [
+      "It is the hardest to write",
+      "Three voices can sing a complete triad",
+      "It has the most notes"
+     ],
+     "right": 1,
+     "why": "With two voices one of the notes is always missing. A fourth voice only repeats one that is there."
+    },
+    {
+     "ask": "A full triad would spoil the melody of one voice. What do you do?",
+     "answers": [
+      "Choose the better melody",
+      "Always choose the triad",
+      "Leave the bar empty"
+     ],
+     "right": 0,
+     "why": "Aloysius does the same in his own example. Much must be granted to the melody."
+    },
+    {
+     "ask": "Where is a fourth allowed?",
+     "answers": [
+      "Nowhere",
+      "Between the lowest voice and another",
+      "Between the two upper voices"
+     ],
+     "right": 2,
+     "why": "Consonance is counted from the lowest note. Two notes above it may well be a fourth apart."
+    },
+    {
+     "ask": "Why should the fifth and the sixth not sound in the same bar?",
+     "answers": [
+      "Both are too high",
+      "They are next to each other and clash",
+      "That makes four voices"
+     ],
+     "right": 1,
+     "why": "Each of them fits the lowest note, but together they make a second or a seventh."
+    },
+    {
+     "ask": "How does Fux test the upper two voices?",
+     "answers": [
+      "He takes the lowest voice away and listens to the other two",
+      "He plays them an octave lower",
+      "He sings them backwards"
+     ],
+     "right": 0,
+     "why": "Every pair of voices has to be good two-part writing by itself, as far as that is possible."
+    }
+   ]
+  },
+  "trio-chords": {
+   "title": "Full chords",
+   "intro": "With three voices you can have a third and a fifth at the same time. The numbers give the interval of each voice with the lowest one.",
+   "rules": [
+    {
+     "rule": "A full triad wherever you can",
+     "id": "trio-full",
+     "text": "A triad is a note with its third and its fifth. The checker reminds you when a bar has no third at all, or when there are few full chords in the whole piece.",
+     "marks": [
+      "trioBare",
+      "trioThin"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s first example, with the melody in the upper voice. Three triads in a row.",
+       "voices": {
+        "upper": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "F3",
+         "A3",
+         "C4"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "A3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "The second bar has only a fifth and an octave. It sounds empty between the others.",
+       "voices": {
+        "upper": [
+         "E4",
+         "D4",
+         "C4",
+         "C4"
+        ],
+        "middle": [
+         "C4",
+         "A3",
+         "G3",
+         "A3"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3",
+         "F3"
+        ]
+       },
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Or a sixth in place of the fifth",
+     "id": "trio-sixth",
+     "text": "It is the same triad with another note at the bottom. Fux likes it when the lowest voice steps up from E to F, or from B to C. When it leaps away, he prefers the fifth.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The lowest voice steps up from E to F: a third and a sixth.",
+       "voices": {
+        "upper": [
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "C4",
+         "A3"
+        ],
+        "lower": [
+         "E3",
+         "F3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "Here it leaps down from E to C: a third and a fifth. Both examples are Fux’s.",
+       "voices": {
+        "upper": [
+         "B3",
+         "C4"
+        ],
+        "middle": [
+         "G3",
+         "E3"
+        ],
+        "lower": [
+         "E3",
+         "C3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Count from the lowest note",
+     "id": "trio-lowest",
+     "text": "Every note makes a consonance with the lowest one, and there a fourth is still a dissonance. Between the upper two it does no harm.",
+     "marks": [
+      "trioFourth",
+      "trioDissonance"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The middle voice is a fourth above the lowest one.",
+       "voices": {
+        "upper": [
+         "E4",
+         "C4",
+         "D4"
+        ],
+        "middle": [
+         "G3",
+         "A3",
+         "G3"
+        ],
+        "lower": [
+         "C3",
+         "E3",
+         "B2"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "middle",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "The upper two voices are a fourth apart in the second bar. Both fit the lowest voice.",
+       "voices": {
+        "upper": [
+         "E4",
+         "C4",
+         "D4"
+        ],
+        "middle": [
+         "G3",
+         "G3",
+         "G3"
+        ],
+        "lower": [
+         "C3",
+         "E3",
+         "B2"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Not the fifth and the sixth together",
+     "id": "trio-clash",
+     "text": "Either of them is good. Both at once are neighbours, and they clash.",
+     "marks": [
+      "trioClash"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "B and C sound together over E.",
+       "voices": {
+        "upper": [
+         "D4",
+         "C4",
+         "C4"
+        ],
+        "middle": [
+         "B3",
+         "B3",
+         "A3"
+        ],
+        "lower": [
+         "G3",
+         "E3",
+         "F3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "middle"
+       ]
+      },
+      {
+       "good": true,
+       "say": "With the sixth alone.",
+       "voices": {
+        "upper": [
+         "D4",
+         "C4",
+         "C4"
+        ],
+        "middle": [
+         "B3",
+         "G3",
+         "A3"
+        ],
+        "lower": [
+         "G3",
+         "E3",
+         "F3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "trio-motion": {
+   "title": "Three pairs of voices",
+   "intro": "Three voices make three duets. Cover one voice with your hand, and the other two should still go well together.",
+   "rules": [
+    {
+     "rule": "No parallels in any pair",
+     "id": "trio-pairs",
+     "text": "Two fifths or octaves in a row are just as wrong between the upper two voices.",
+     "marks": [
+      "trioParallel",
+      "trioTwice"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The upper two voices move from one fifth to the next. Each of them is fine with the lowest voice.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4"
+        ],
+        "middle": [
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "F3",
+         "E3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "middle"
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same notes turned round. Now the upper voices are a fourth apart, and that is fine.",
+       "voices": {
+        "upper": [
+         "D5",
+         "C5"
+        ],
+        "middle": [
+         "A4",
+         "G4"
+        ],
+        "lower": [
+         "F3",
+         "E3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Not all in the same direction",
+     "id": "trio-together",
+     "text": "It can go well when you arrive on a chord with a sixth. Mostly something goes wrong between two of the voices.",
+     "marks": [
+      "trioAllSame",
+      "trioHiddenUpper"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph wrote this beginning. All voices go up, and the upper two leap into a false fifth.",
+       "voices": {
+        "upper": [
+         "E4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "G3",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3"
+        ]
+       },
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "His teacher’s own beginning. The lowest voice climbs, and the others come down to meet it.",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Hidden fifths and octaves",
+     "id": "trio-hidden",
+     "text": "The old rule still counts: go into a fifth or octave by contrary or oblique motion. With three voices there is one excuse. The lowest voice leaps a fourth or more, and the other takes a small step. The checker lets that pass, and asks you to look again.",
+     "marks": [
+      "trioHidden",
+      "trioHiddenBass"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The upper and the lowest voice both go up into a fifth.",
+       "voices": {
+        "upper": [
+         "E4",
+         "A4"
+        ],
+        "middle": [
+         "G3",
+         "F3"
+        ],
+        "lower": [
+         "C3",
+         "D3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "With contrary motion into the fifth.",
+       "voices": {
+        "upper": [
+         "C5",
+         "A4"
+        ],
+        "middle": [
+         "G3",
+         "F3"
+        ],
+        "lower": [
+         "C3",
+         "D3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Begin with room to move",
+     "id": "trio-room",
+     "text": "If the lowest voice is going up, begin with the others far above it.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "This is Fux’s whole example. The lowest voice climbs step by step, and at the end it falls back home.",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4",
+         "D4",
+         "D4",
+         "C4"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "C4",
+         "A3",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "C3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "trio-voices": {
+   "title": "Three singers",
+   "intro": "Each voice should be a line that someone would like to sing. That includes the middle one.",
+   "rules": [
+    {
+     "rule": "No forbidden leaps, not even in the lowest voice",
+     "id": "trio-leaps",
+     "text": "The lowest voice leaps more often than the others, but only by intervals that can be sung. A minor sixth downwards is a last resort.",
+     "marks": [
+      "seventhLeap",
+      "majorSixthLeap",
+      "trioSixthDown",
+      "trioChromatic"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph tried this to avoid a hidden fifth. The lowest voice leaps down a seventh.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "C4",
+         "E4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "F3",
+         "C4",
+         "D3",
+         "A3"
+        ]
+       },
+       "bars": [
+        3
+       ],
+       "wrong": [
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "His teacher’s way. The hidden fifth in the second bar is the lesser evil.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "C4",
+         "E4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "F3",
+         "C3",
+         "D3",
+         "A3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Three voices, three notes",
+     "id": "trio-unison",
+     "text": "When two voices meet on one note, you lose one of them. Voices that cross or drift far apart are harder to follow.",
+     "marks": [
+      "trioUnison",
+      "trioCrossing",
+      "trioApart"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Another of Joseph’s ideas. In the third bar the middle and the lowest voice are the same.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "C4",
+         "E4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "F3",
+         "C4",
+         "D4",
+         "A3"
+        ]
+       },
+       "bars": [
+        3
+       ],
+       "wrong": [
+        "middle",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "The octave instead “contributes more to the harmony”.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "C4",
+         "E4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "F3",
+         "C3",
+         "D3",
+         "A3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Variety in every line",
+     "id": "trio-variety",
+     "text": "Joseph’s line below is correct. But his teacher points out that his own moves more by step, and touches A only once.",
+     "marks": [],
+     "ear": true,
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph’s middle voice leaps, and comes back to A.",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4",
+         "D4",
+         "D4",
+         "C4"
+        ],
+        "middle": [
+         "E4",
+         "A3",
+         "G3",
+         "A3",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "C3"
+        ]
+       },
+       "bars": [
+        2,
+        3,
+        4
+       ],
+       "wrong": [
+        "middle"
+       ]
+      },
+      {
+       "good": true,
+       "say": "The teacher’s middle voice comes down by step.",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4",
+         "D4",
+         "D4",
+         "C4"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "C4",
+         "A3",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "C3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "trio-ends": {
+   "title": "Beginning and end",
+   "intro": "The first and the last bar make the mode clear, and there the lowest voice has the most to say.",
+   "rules": [
+    {
+     "rule": "The home note at the bottom",
+     "id": "trio-begin",
+     "text": "Begin with the home note in the lowest voice, and a third, fifth or octave above it.",
+     "marks": [
+      "trioStart"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux opens his Dorian example with D at the bottom.",
+       "voices": {
+        "upper": [
+         "F4",
+         "A4",
+         "C5"
+        ],
+        "middle": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "E3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "With B♭ on top there is a sixth over the home note. It does not sound like home.",
+       "voices": {
+        "upper": [
+         "Bb4",
+         "A4",
+         "C5"
+        ],
+        "middle": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "E3"
+        ]
+       },
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "One voice steps up, another steps down",
+     "id": "trio-close",
+     "text": "At the close you still need the two steps you know from two voices. The third voice, if it is the lowest, leaps from the fifth of the mode. If two voices took the raised note, both would have to rise together.",
+     "marks": [
+      "trioClose",
+      "trioLeadingTwice"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s first example. The upper voice comes down, the middle one goes up, and the lowest one leaps.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "A3",
+         "D3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "The raised note is missing, so nothing pulls up to the end.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "D4",
+         "C4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "A3",
+         "D3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "middle"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The last chord",
+     "id": "trio-last",
+     "text": "“If the minor third, do you not feel that it is not strong enough to conclude?” In Dorian, Mixolydian and Aeolian the pull upwards is a raised note. Where the home triad is minor, Fux leaves the third out.",
+     "marks": [
+      "trioEnd",
+      "trioMinorEnd",
+      "trioRaisedEnd"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux ends with a fifth above the home note, and no third.",
+       "voices": {
+        "upper": [
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "middle": [
+         "A3",
+         "G3",
+         "A3"
+        ],
+        "lower": [
+         "F3",
+         "E3",
+         "D3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "The same with a minor third.",
+       "voices": {
+        "upper": [
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "middle": [
+         "A3",
+         "G3",
+         "F3"
+        ],
+        "lower": [
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "bars": [
+        3
+       ],
+       "wrong": [
+        "middle"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The close in Phrygian",
+     "id": "trio-close-e",
+     "text": "Here F steps down to E and D steps up to it, without a sharp. Fux ends with a major third, because a fifth would bring two fifths in a row.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph’s own close. His teacher praises his “very prudent judgement”.",
+       "voices": {
+        "upper": [
+         "C5",
+         "A4",
+         "G#4"
+        ],
+        "middle": [
+         "E4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "C4",
+         "D4",
+         "E4"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "trio-more": {
+   "title": "Further practice",
+   "intro": "“This exercise I commend to you most highly again and again,” says Fux.",
+   "groups": {
+    "melodies": "Two voices with any melody",
+    "fux": "More melodies by Fux",
+    "one": "Add one voice",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "trio-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies as before, now with two voices of your own. The melody can be above, in the middle or below.",
+   "write": "trio",
    "studies": "cantus-study"
   }
  },

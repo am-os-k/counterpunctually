@@ -135,6 +135,7 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 #score svg, .example svg { display: block; margin-inline: auto; }
 .label { font-family: system-ui, sans-serif; stroke: none; }
 .selected-bar { fill: var(--tint); stroke: none; }
+.selected-staff { fill: none; stroke: var(--accent); stroke-width: 1.2; }
 .playing-bar { fill: var(--accent); opacity: 0.18; stroke: none; }
 #score svg, .example svg { fill: var(--ink); stroke: var(--ink); }
 .vf-stave path { stroke: var(--staff); }

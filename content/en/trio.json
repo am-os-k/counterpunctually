@@ -1,0 +1,130 @@
+{
+ "marks": {
+  "trioFourth": {
+   "title": "A fourth with the lowest voice",
+   "why": "The {voices} voices make {anInterval}. Over the lowest note a fourth counts as a dissonance, here as well. Between the two voices above it, a fourth is fine."
+  },
+  "trioDissonance": {
+   "title": "Dissonance with the lowest voice",
+   "why": "The {voices} voices make {anInterval}. Every note must be a consonance with the lowest one."
+  },
+  "trioClash": {
+   "title": "The upper two clash",
+   "why": "Each of these notes fits the lowest voice, but together the {voices} voices make {anInterval}. A fifth and a sixth cannot stand in one chord here."
+  },
+  "trioStart": {
+   "title": "Opening",
+   "why": "The first bar needs the home note in the lowest voice, with the third, fifth or octave above it. A sixth does not sound settled enough."
+  },
+  "trioEnd": {
+   "title": "Ending",
+   "why": "The last bar needs the home note in the lowest voice, with only the third, fifth or octave above it."
+  },
+  "trioMinorEnd": {
+   "title": "Minor third at the end",
+   "why": "A minor third is not fit to conclude, says Fux. Leave the third out, or use a major third where the mode allows it."
+  },
+  "trioRaisedEnd": {
+   "title": "Raised third at the end",
+   "why": "The third is minor all through this melody, so a sharp at the end can offend the ear. Fux prefers to leave the third out. Later composers often did use it."
+  },
+  "trioClose": {
+   "title": "The close",
+   "why": "In the bar before the last, one voice must step up to the home note and another must step down to it. One of those two notes is missing here."
+  },
+  "trioLeadingTwice": {
+   "title": "Leading note doubled",
+   "why": "The {voices} voices both have the raised note. Both would have to rise to the home note, and that makes parallel octaves."
+  },
+  "trioParallel": {
+   "title": "Parallel perfect intervals",
+   "why": "The {voices} voices move the same way from one {interval} into another. The rule holds for every pair of voices, not only for the pair with the lowest one."
+  },
+  "trioHidden": {
+   "title": "Hidden perfect interval",
+   "why": "The {voices} voices move in the same direction into {anInterval}. Use contrary or oblique motion here. It is only excused when the lowest voice leaps a fourth or more and the other takes a small step."
+  },
+  "trioHiddenBass": {
+   "title": "Hidden, but excused",
+   "why": "The {voices} voices move in the same direction into {anInterval}. Fux allows it in three voices when it avoids something worse. Is there really no better way here?"
+  },
+  "trioHiddenUpper": {
+   "title": "Hidden between the upper two",
+   "why": "The {voices} voices move in the same direction into {anInterval}. The rules also count between the upper voices, “where it can be done”."
+  },
+  "trioTwice": {
+   "title": "Same perfect interval twice",
+   "why": "The {voices} voices have two of the same perfect interval in a row by contrary motion. That is not forbidden here, but the sound stays bare."
+  },
+  "trioAllSame": {
+   "title": "All three the same way",
+   "why": "All three voices move in the same direction. Fux warns that this “can hardly happen without some inconvenience”. Let one of them go against the others."
+  },
+  "trioCrossing": {
+   "title": "Voices cross",
+   "why": "The {voices} voices trade places here. Fux does it now and then, but it makes the lines harder to follow."
+  },
+  "trioUnison": {
+   "title": "Unison in the middle",
+   "why": "The {voices} voices sing the same note, so for a moment you hear only two. An octave gives more harmony, says Fux."
+  },
+  "trioApart": {
+   "title": "Upper voices far apart",
+   "why": "The upper two voices are {anInterval} apart. They sound better together when they stay closer. The wide space belongs between them and the lowest voice."
+  },
+  "trioBare": {
+   "title": "A bare chord",
+   "why": "There is no third or sixth in this bar, so it sounds empty. Can one of the voices take the third?"
+  },
+  "trioThin": {
+   "title": "Few full chords",
+   "why": "Less than a third of the bars have three different notes. Look for places where a voice could take the third or the fifth."
+  },
+  "trioSixthDown": {
+   "title": "Minor sixth downwards",
+   "why": "A minor sixth is easier to sing upwards. Fux writes it downwards twice in his three-voice answers, when he has no better way."
+  },
+  "trioChromatic": {
+   "title": "Chromatic step",
+   "why": "This voice moves between two versions of the same letter. Fux does it once in these exercises, but it is hard to sing in tune."
+  }
+ },
+ "reasons": {
+  "trioFourth": "A fourth with the lowest voice",
+  "trioDissonance": "A dissonance with the lowest voice",
+  "trioClash": "The upper two voices clash",
+  "trioStart": "The opening chord isn't settled",
+  "trioEnd": "The last chord isn't settled",
+  "trioMinorEnd": "A minor third in the last chord",
+  "trioClose": "The close misses one of its two steps",
+  "trioLeadingTwice": "The raised note is doubled",
+  "trioParallel": "Parallel fifths or octaves between two of the voices",
+  "trioHidden": "A hidden fifth or octave with the lowest voice",
+  "trioAllSame": "All three voices move the same way",
+  "trioUnison": "Two voices sing the same note",
+  "trioBare": "A bare chord without a third"
+ },
+ "place": {
+  "trioFirst": "The opening: the home note is the lowest, so the mode is clear from the start.",
+  "trioClose": "This is the close. One voice is about to step up to the home note and another to step down to it.",
+  "trioLast": "All voices have arrived, and the home note is the lowest."
+ },
+ "chord": {
+  "triad": "Together the voices make {notes}: a full triad, the sound to look for in every bar.",
+  "sixth": "Together the voices make {notes}: a third and a sixth above the lowest note. That is the triad with another note at the bottom, and it is just as full.",
+  "thin": "Together the voices make {notes}. There are only two different notes, but one of them is a third or a sixth, so it still sounds warm.",
+  "bare": "Together the voices make {notes}. Without a third this is a bare sound. It suits the first and the last bar best.",
+  "open": "One of the voices is still missing in this bar."
+ },
+ "teacher": {
+  "trio-pupil-1": {
+   "trioAllSame": "The teacher adds what comes of it. Between the upper two voices a fifth is reached in direct motion, “and what is worse”, it is a false fifth, from B to F."
+  },
+  "trio-pupil-2": {
+   "trioUnison": "Joseph wanted to repair a hidden fifth. The teacher gives three objections: two similar places follow right after it, the unison “contributes less to the harmony than the octave”, and the voice goes too high for its staff."
+  },
+  "trio-pupil-3": {
+   "seventhLeap": "“Do you not remember that the leap of a major sixth is forbidden? What is to be thought of the leap of a seventh?” The singing has to stay natural and easy."
+  }
+ }
+}

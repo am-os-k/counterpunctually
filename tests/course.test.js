@@ -7,6 +7,7 @@ import { makeMelody, check as checkMelody } from '../js/melody.js';
 import { makeExercise, check as checkSpecies } from '../js/species1.js';
 import { makeExercise as makeSecond, check as checkSecond } from '../js/shorter.js';
 import { makeExercise as makeFlorid, check as checkFlorid } from '../js/florid.js';
+import { VOICES, makeExercise as makeTrio, check as checkTrio } from '../js/trio.js';
 import { note } from '../js/music.js';
 
 const url = (path) => new URL('../' + path, import.meta.url);
@@ -14,8 +15,8 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks);
-const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies']
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks);
+const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies', 'trio-fux', 'trio-one', 'trio-drills', 'trio-melodies']
   .flatMap((name) => read(`content/exercises/${name}.json`).exercises ?? read(`content/exercises/${name}.json`));
 
 const stepsOf = course.flatMap((subject) => (subject.steps ?? []).map((step) => ({ ...step, subject: subject.id })));
@@ -50,10 +51,15 @@ test('the ideas have a text, and each question has a right answer and a reason',
 
 // What the checker says about a few bars taken by themselves. The rules for beginning and ending
 // only count when the example is about them.
-const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp'];
-function findings({ notes, cantus, below, slots, rhythm, start }, rule) {
+const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',
+  'trioStart', 'trioEnd', 'trioMinorEnd', 'trioRaisedEnd', 'trioClose'];
+function findings({ notes, cantus, below, slots, rhythm, start, voices }, rule) {
   let result;
-  if (rhythm) {
+  if (voices) {
+    const ex = makeTrio({ voices, firmus: 'lower', write: VOICES, final: rule.id === 'trio-close-e' ? 'E' : 'D', part: true });
+    if (rule.id === 'trio-begin') ex.home = ex.cantus[0];
+    result = checkTrio(ex, ex.answer);
+  } else if (rhythm) {
     const ex = makeFlorid({ cantus, answer: notes, rhythm, start, position: below ? 'below' : 'above', final: 'D', part: true });
     assert.equal(ex.slots.length, notes.length, notes.join(' '));
     assert.ok(ex.slots.at(-1).bar < cantus.length);
@@ -82,9 +88,11 @@ for (const [name, page] of Object.entries(pages)) {
       for (const id of rule.marks) assert.ok(marks[id] ?? species.marks[id], id + ' has a text');
       for (const example of rule.examples) {
         const { mistakes, weak } = findings(example, rule);
-        const shown = `${example.notes.join(' ')}: ${[...mistakes, ...weak]}`;
-        for (const bar of example.bars ?? []) assert.ok(bar <= example.notes.length);
-        if (!example.slots && !example.rhythm) assert.equal(example.cantus?.length ?? example.notes.length, example.notes.length);
+        const notes = example.notes ?? example.voices.lower;
+        const shown = `${notes.join(' ')}: ${[...mistakes, ...weak]}`;
+        for (const bar of example.bars ?? []) assert.ok(bar <= notes.length);
+        if (example.voices) assert.equal(new Set(Object.values(example.voices).map((v) => v.length)).size, 1);
+        else if (!example.slots && !example.rhythm) assert.equal(example.cantus?.length ?? example.notes.length, example.notes.length);
         const hits = [...mistakes, ...weak].filter((id) => rule.marks.includes(id) || (rule.id === 'hidden' && id === 'parallelPerfect') || (rule.id === 'beats' && id === 'parallelPerfect'));
         if (example.good) {
           assert.deepEqual(mistakes, [], shown);
@@ -106,7 +114,7 @@ test('every mark the checker can give leads to a page that explains it', () => {
 });
 
 test('the full translations are complete, with all their pictures', () => {
-  for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23], ['fux-third-species', 20], ['fux-fourth-species', 21], ['fux-fifth-species', 8]]) {
+  for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23], ['fux-third-species', 20], ['fux-fourth-species', 21], ['fux-fifth-species', 8], ['fux-three-voices-first-species', 30]]) {
     const html = readFileSync(url(`content/en/sources/${name}.html`), 'utf8');
     const files = [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(files.length, pictures);
@@ -129,6 +137,7 @@ test('the melodies to study break no rule, and each has lines to write in every 
       const lines = exercises.filter((e) => e.cantus?.join() === notes.join() && e.position === position && e.answer && e.species === kind);
       assert.ok(lines.length, `${melody} ${position}`);
     }
+    for (const voice of VOICES) assert.equal(exercises.filter((e) => e.of === melody && e.firmus === voice && e.write.length === 2).length, 1, `${melody} ${voice}`);
   }
 });
 
