@@ -6,6 +6,7 @@ import * as shorter from './shorter.js';
 import * as florid from './florid.js';
 import * as three from './trio.js';
 import * as three2 from './trio2.js';
+import * as three3 from './trio3.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.js';
@@ -29,8 +30,9 @@ const chosen = await openItem(isExercise, here.find((e) => e.id === store.get('l
 
 const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
 const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
+const threeRules = [three, three2, three3][ex.trio - 1];
 // A melody by itself and each species have their own rules.
-const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? (ex.halves < 0 ? three : three2) : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
+const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;
 // The note on this line or space, as the key signature has it.
 const onStaff = (step) => inKey(ex.signature, step);
@@ -53,13 +55,13 @@ const before = (i) => (trio && Object.values(ex.starts).includes(i) ? -1 : i - 1
 const mine = () => (mixed ? { ...ex, slots: myPlaces(), size: state.size } : ex);
 const shown = () => (mixed ? { ...ex, slots: places() } : ex);
 // In fourth and fifth species the same note again after the bar line is a note held over.
-const tied = (l, i) => (mixed ? tiesOf(places(), l)[i] : trio ? three2.isHeld(ex, l, i) : ex.species === 4 && shorter.isTie(places(), l, i));
-// The three notes that sound at this place. While the voice in halves still rests, the second half of the bar counts.
-const halfOf = (i) => (trio && (places()[i].at || (places()[i].bar === 0 && ex.halves >= 0 && ex.tracks[ex.halves][0].at)) ? 1 : 0);
-const chordOf = (l, i) => three.chordAt(ex, l, places()[i].bar, halfOf(i));
+const tied = (l, i) => (mixed ? tiesOf(places(), l)[i] : trio ? Boolean(threeRules.isHeld?.(ex, l, i)) : ex.species === 4 && shorter.isTie(places(), l, i));
+// The three notes that sound at this place. While one voice still rests, the moment it comes in counts.
+const atOf = (i) => places()[i].at || (places()[i].bar === 0 && ex.moving >= 0 ? ex.tracks[ex.moving][0].at : 0);
+const chordOf = (l, i) => three.chordAt(ex, l, places()[i].bar, atOf(i));
 function placeName(i) {
   const { at, length, voice } = places()[i];
-  if (trio) return t(length === 1 ? 'barVoice' : at ? 'barVoiceSecond' : 'barVoiceFirst', { bar: barOf(i), voice: ui.voiceNames[voice] });
+  if (trio) return t(length === 1 ? 'barVoice' : length < 0.5 ? 'barVoiceNote' : at ? 'barVoiceSecond' : 'barVoiceFirst', { bar: barOf(i), voice: ui.voiceNames[voice], note: at / length + 1 });
   if (mixed && i < LAST()) return t((at * 8) % 2 ? 'barBeatHalf' : 'barBeat', { bar: barOf(i), beat: Math.floor(at * 4) + 1 });
   return t(length === 1 ? 'bar' : length < 0.5 ? 'barNote' : at ? 'barSecond' : 'barFirst', { bar: barOf(i), note: at / length + 1 });
 }
@@ -433,7 +435,7 @@ async function startPlaying(from = 0, loopFrom = from) {
   stopPlaying();
   const length = barLength();
   // The mark that moves along follows the line. In three voices that is the one with the most notes.
-  const track = [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.halves < 0 ? ex.own[0] : ex.halves));
+  const track = [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving));
   const first = trio ? track.find((i) => startOf(i) >= startOf(from)) : from;
   const bars = track.filter((i) => i >= first);
   state.playing = first;
@@ -491,7 +493,7 @@ function drawScore() {
   const badMoves = new Set((bad ?? []).filter((m) => m.from !== undefined).map((m) => m.bar));
   // While you repair a line nothing turns red. That comes with Check answer.
   const wrong = state.view === 'draft' || finding() ? drill.found : state.view === 'mine' ? state.result?.mistakes ?? [] : [];
-  const wrongBars = new Set(wrong.flatMap((m) => (/^trio(Beats|ThirdLeap)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
+  const wrongBars = new Set(wrong.flatMap((m) => (/^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && (!l[state.selected] || bad);
   const hints = showHints ? allowedNow() : [];
@@ -551,9 +553,9 @@ function trioPicture(l, hidden, marks) {
       const room = sideways.matches ? [Math.min(...steps), Math.max(...steps)] : [low, high];
       return { notes, slots: ex.tracks[voice], clef, low, high, room, ...(from >= 0 && { from }) };
     }),
-    rows: hidden ? [] : three.rowsOf(ex.tracks, ex.halves, (bar, half) => three.chordAt(ex, l, bar, half),
+    rows: hidden ? [] : three.rowsOf(ex.tracks, ex.moving, (bar, at) => three.chordAt(ex, l, bar, at),
       (voice, bar) => marks.some((m) => /Parallel|Hidden/.test(m.id) && here(m, bar, voice) && m.voices.includes(2)),
-      (voice, bar, half) => marks.some((m) => /Fourth|Dissonance|Clash|Pass|Resolve/.test(m.id) && here(m, bar, voice) && places()[m.bar].at * 2 === half)),
+      (voice, bar, at) => marks.some((m) => /Fourth|[dD]issonance|Clash|Pass|Resolve/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
   };
 }
 
@@ -605,7 +607,7 @@ function barParts(i) {
 
   if (!n) {
     const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
-    const holding = trio ? ex.halves === slots[i].voice && slots[i].bar === ex.cantus.length - 2 && !slots[i].at && l[i - 1] : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
+    const holding = trio ? ex.trio === 2 && ex.moving === slots[i].voice && slots[i].bar === ex.cantus.length - 2 && !slots[i].at && l[i - 1] : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
     const none = mixed && guided() && settings.hints && !allowedNow().length;
     return [heading(''), mixed && i < LAST() ? el('p', '', t('chooseLength')) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
@@ -709,7 +711,7 @@ function trioParts(i, heading, back) {
   if (!marks.mistakes.some(here)) {
     const notes = [...new Set([...chord].reverse().filter(Boolean).map(pretty))].join(', ');
     const place = bar === 0 ? 'trioFirst' : bar === ex.cantus.length - 1 ? 'trioLast' : bar === ex.cantus.length - 2 ? 'trioClose' : null;
-    const special = ex.halves < 0 || !full ? null : bar === ex.cantus.length - 2 && tied(l, three.placeOf(ex, ex.halves, bar)) && !at ? 'trioSuspension' : voice === ex.halves && at && three2.isPassing(ex, bar, chord) ? 'trioPassing' : null;
+    const special = ex.moving < 0 || !full ? null : bar === ex.cantus.length - 2 && tied(l, three.placeOf(ex, ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from.step - n.step === 1 ? 'cambiata' : 'passing3') : null;
     parts.push(el('p', '', special ? words.place[special] : full ? fill(words.chord[three.chordKind(chord)], { notes }) : words.chord.open, full && !special && place ? ' ' + words.place[place] : ''));
     if (from) parts.push(el('p', '', moveText(from, n)));
   }

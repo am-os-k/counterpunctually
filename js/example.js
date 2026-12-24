@@ -18,11 +18,11 @@ export const stopExample = () => stop();
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // voices: three lines in place of notes and cantus, as in js/trio.js. wrong: the ones that are red in those bars.
-// halves: the one with two notes in a bar.
+// trio, moving: the species, and the voice with more than one note in a bar.
 // Returns { node, draw, play }. Call draw() once the node is on the page.
-export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong = VOICES, halves }) {
+export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong = VOICES, trio: species, moving }) {
   const three = voices && VOICES.map((name) => voices[name].map(note));
-  const { tracks, halves: h } = three ? tracksOf({ voices, halves }) : {};
+  const { tracks, moving: h } = three ? tracksOf({ voices, trio: species, moving }) : {};
   const line = three ? three.flat() : notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
@@ -39,8 +39,8 @@ export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus
   };
   const steps = line.map((n) => n.step);
   const bad = (i) => bars.includes(places[i].bar + 1) && wrong.includes(VOICES[places[i].voice]);
-  // The notes that sound together in this half of a bar.
-  const chordAt = (bar, half) => three.map((each, v) => each[tracks[v].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at * 2 <= half))] ?? null);
+  // The notes that sound together at this moment.
+  const chordAt = (bar, at) => three.map((each, v) => each[tracks[v].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at))] ?? null);
   const trio = three && {
     staves: three.map((each, k) => {
       const heights = each.map((n) => n.step);

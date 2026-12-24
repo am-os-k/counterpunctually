@@ -54,7 +54,7 @@ export function closeCanBeHeld(ex) {
 
 // In Aeolian the step up to the raised note is raised as well: F sharp, G sharp, A (Fux, p. 62).
 const sixthDegree = (ex) => (ex.cantus.at(-1).step + 5) % 7;
-const isSixthRaised = (ex, n) => ex.final === 'A' && accidental(ex.signature, n) === 1 && n.step % 7 === sixthDegree(ex);
+export const isSixthRaised = (ex, n) => ex.final === 'A' && accidental(ex.signature, n) === 1 && n.step % 7 === sixthDegree(ex);
 const isRaisedSixth = (ex, i, n) => isSixthRaised(ex, n) && inClosingBar(ex, i) && !isClose(ex, i);
 
 // Is this a note of the mode? The raised sixth only belongs in the last bar but one.

@@ -5,48 +5,48 @@
 // The words are in content/en/trio2.json.
 
 import { interval } from './music.js';
-import { leapMark, sortMarks } from './melody.js';
+import { sortMarks } from './melody.js';
 import { isRaisedLeadingNote, motion } from './species1.js';
-import { placeOf, chordAt, chordKind, barMarks, moveMarks, lineMarks, inOrder, candidates, fine, judgeWith } from './trio.js';
+import { placeOf, chordAt, chordKind, barMarks, moveMarks, lineMarks, inOrder, candidates, fine, judgeWith, leapMarks } from './trio.js';
 
 const lastBar = (ex) => ex.cantus.length - 1;
 const CLASH = ['trioFourth', 'trioDissonance', 'trioClash'];
-// The marks that say that the voice in halves makes a dissonance with one of the others.
-const clashes = (ex, bar, chord, half) => barMarks(ex, bar, chord, half).filter((m) => CLASH.includes(m.id) && m.voices.includes(ex.halves) && !isCloseFifth(ex, bar, half, chord));
+// The marks that say that the voice in half notes makes a dissonance with one of the others.
+const clashes = (ex, bar, chord, at) => barMarks(ex, bar, chord, at).filter((m) => CLASH.includes(m.id) && m.voices.includes(ex.moving) && !isCloseFifth(ex, bar, at, chord));
 // At the close the leading note may be the lowest: then a diminished fifth stands above it (Fux, p. 96; Bellermann, p. 203).
-const isCloseFifth = (ex, bar, half, chord) => half === 1 && bar === lastBar(ex) - 1 && ex.halves === 2 && chord.every(Boolean)
+const isCloseFifth = (ex, bar, at, chord) => at === 0.5 && bar === lastBar(ex) - 1 && ex.moving === 2 && chord.every(Boolean)
   && isRaisedLeadingNote(ex, chord[2]) && ['d5', 'm3'].every((label) => [0, 1].some((v) => interval(chord[2], chord[v]).label === label));
 
 // Is this place the second half of a note that is held over the bar line?
 export function isHeld(ex, line, i) {
   const slot = ex.slots[i];
-  return slot.voice === ex.halves && slot.at === 0 && slot.bar > 0 && Boolean(line[i]) && line[i - 1]?.midi === line[i].midi && slot.length < 1;
+  return slot.voice === ex.moving && slot.at === 0 && slot.bar > 0 && Boolean(line[i]) && line[i - 1]?.midi === line[i].midi && slot.length < 1;
 }
 // Is the note in the weak half of this bar a dissonance?
-export const isPassing = (ex, bar, chord) => bar < lastBar(ex) && clashes(ex, bar, chord, 1).length > 0;
+export const isPassing = (ex, bar, chord) => bar < lastBar(ex) && clashes(ex, bar, chord, 0.5).length > 0;
 
 // ------------------------------------------------- one bar with its two halves
 
-const comesAfterRest = (ex, bar) => bar === 0 && ex.tracks[ex.halves][0].at > 0;
+const comesAfterRest = (ex, bar) => bar === 0 && ex.tracks[ex.moving][0].at > 0;
 
 // After a rest the first bar is judged by its second half. held: the note comes from the bar before, at the close.
 const strongMarks = (ex, bar, strong, held) => (comesAfterRest(ex, bar) ? [] : barMarks(ex, bar, strong)
-  .filter((m) => m.id !== 'trioClose' && !(held && CLASH.includes(m.id) && m.voices.includes(ex.halves))));
+  .filter((m) => m.id !== 'trioClose' && !(held && CLASH.includes(m.id) && m.voices.includes(ex.moving))));
 
 // In the weak half a unison is fine, and a dissonance too if it is in passing. That needs the notes around it: see intoMarks.
-const weakMarks = (ex, bar, weak) => barMarks(ex, bar, weak, 1)
-  .filter((m) => !['trioUnison', 'trioBare'].includes(m.id) && (comesAfterRest(ex, bar) || (m.voices.includes(ex.halves) && !CLASH.includes(m.id))))
+const weakMarks = (ex, bar, weak) => barMarks(ex, bar, weak, 0.5)
+  .filter((m) => !['trioUnison', 'trioBare'].includes(m.id) && (comesAfterRest(ex, bar) || (m.voices.includes(ex.moving) && !CLASH.includes(m.id))))
   // In Phrygian Fux once closes without the step up to the home note (p. 97).
   .map((m) => (m.id === 'trioClose' && ex.final === 'E' ? { ...m, id: 'trioCloseE', level: 'weak' } : m));
 
 // From the first note of the bar to the second.
 function pairMarks(ex, bar, strong, weak, held) {
-  const h = ex.halves, first = strong[h], second = weak[h];
+  const h = ex.moving, first = strong[h], second = weak[h];
   if (!first || !second) return [];
-  const place = placeOf(ex, h, bar, 1);
+  const place = placeOf(ex, h, bar, 0.5);
   const marks = leapMarks(ex, h, first, second);
   if (first.midi === second.midi) marks.push({ id: 'repeated2', level: 'mistake', voices: [h] });
-  if (held && clashes(ex, bar, strong, 0).length && (first.step - second.step !== 1 || clashes(ex, bar, weak, 1).length)) marks.push({ id: 'trioResolve', level: 'mistake', voices: [h] });
+  if (held && clashes(ex, bar, strong, 0).length && (first.step - second.step !== 1 || clashes(ex, bar, weak, 0.5).length)) marks.push({ id: 'trioResolve', level: 'mistake', voices: [h] });
   return marks.map((m) => ({ bar: place, from: place - 1, places: [place, place - 1], ...m }));
 }
 
@@ -58,25 +58,14 @@ export function insideMarks(ex, bar, strong, weak, held) {
   return [...marks, ...weakMarks(ex, bar, weak).filter(isNew), ...pairMarks(ex, bar, strong, weak, held)];
 }
 
-// The leaps and the raised notes of one voice, inside a bar. moveMarks does this from bar to bar.
-function leapMarks(ex, voice, from, to) {
-  const marks = [];
-  const leap = leapMark(from, to);
-  const id = { sixthDown: 'trioSixthDown', chromaticStep: 'trioChromatic' }[leap?.id];
-  if (leap) marks.push({ id: id ?? leap.id, level: id ? 'weak' : leap.level, interval: leap.interval, voices: [voice] });
-  if (isRaisedLeadingNote(ex, from) && to.midi !== from.midi + 1) marks.push({ id: 'leadingNoteUp', level: 'mistake', voices: [voice] });
-  if (!ex.signature && from.alter === -1 && to.midi > from.midi) marks.push({ id: 'flatDown', level: 'weak', voices: [voice] });
-  return marks;
-}
-
 // ------------------------------------------------------- from one bar into the next
 
 // from: { strong, weak } of the bar before, to: the first chord of this one.
 export const intoMarks = (ex, bar, from, to) => [...moveMarks(ex, bar, from.weak, to), ...lineIntoMarks(ex, bar, from, to)];
 
-// The part of it that is about the voice in halves and the note it had before.
+// The part of it that is about the voice in half notes and the note it had before.
 function lineIntoMarks(ex, bar, from, to, dissonant = isPassing(ex, bar - 1, from.weak)) {
-  const h = ex.halves, marks = [];
+  const h = ex.moving, marks = [];
   const [a, b, c] = [from.strong[h], from.weak[h], to[h]];
   if (!b || !c) return marks;
   const here = placeOf(ex, h, bar), closing = bar === lastBar(ex) - 1;
@@ -85,7 +74,7 @@ function lineIntoMarks(ex, bar, from, to, dissonant = isPassing(ex, bar - 1, fro
   if (b.midi === c.midi && (!closing || dissonant)) add('trioHeldEarly', 'mistake', [here, here - 1]);
   // A dissonance in the weak half only fills the space of a third.
   if (dissonant && a) {
-    const { interval: iv, voices } = clashes(ex, bar - 1, from.weak, 1)[0];
+    const { interval: iv, voices } = clashes(ex, bar - 1, from.weak, 0.5)[0];
     const [into, out] = [b.step - a.step, c.step - b.step];
     if (Math.abs(into) !== 1 || Math.abs(out) !== 1) add('trioPassLeap', 'mistake', [here - 1, here - 2, here], { interval: iv, voices, from: here - 2 });
     else if (into !== out) add('trioPassBack', 'mistake', [here - 1, here - 2, here], { interval: iv, voices, from: here - 2 });
@@ -106,10 +95,10 @@ function lineIntoMarks(ex, bar, from, to, dissonant = isPassing(ex, bar - 1, fro
 
 // ------------------------------------------------------------ public parts
 
-export const isHeldHere = (ex, bar, from, to) => bar === lastBar(ex) - 1 && Boolean(from?.[ex.halves]) && from[ex.halves].midi === to[ex.halves]?.midi;
+export const isHeldHere = (ex, bar, from, to) => bar === lastBar(ex) - 1 && Boolean(from?.[ex.moving]) && from[ex.moving].midi === to[ex.moving]?.midi;
 
 export function check(ex, line) {
-  const bars = ex.cantus.map((_, bar) => ({ strong: chordAt(ex, line, bar, 0), weak: chordAt(ex, line, bar, 1) }));
+  const bars = ex.cantus.map((_, bar) => ({ strong: chordAt(ex, line, bar, 0), weak: chordAt(ex, line, bar, 0.5) }));
   const marks = bars.flatMap(({ strong, weak }, bar) => [
     ...insideMarks(ex, bar, strong, weak, isHeldHere(ex, bar, bars[bar - 1]?.weak, strong)),
     ...(bar ? intoMarks(ex, bar, bars[bar - 1], strong) : []),
@@ -121,7 +110,7 @@ export function check(ex, line) {
 
 // Everything that can stand in each bar by itself: { strong, weak } chords, worked out once for each exercise.
 export function choicesOf(ex) {
-  const h = ex.halves, last = lastBar(ex);
+  const h = ex.moving, last = lastBar(ex);
   const spread = (list, voice, place) => (place < 0 ? list : list.flatMap((chord) => candidates(ex, place).map((n) => chord.map((old, v) => (v === voice ? n : old)))));
   return ex.cantus.map((_, bar) => {
     let chords = [ex.voices.map((notes, v) => (ex.own.includes(v) ? null : notes[bar]))];
@@ -129,7 +118,7 @@ export function choicesOf(ex) {
     return chords.flatMap((base) => {
       const strongs = spread([base], h, placeOf(ex, h, bar, 0));
       if (bar === last) return strongs.filter((strong) => fine(barMarks(ex, bar, strong))).map((strong) => ({ strong, weak: strong, free: true }));
-      const weaks = spread([base], h, placeOf(ex, h, bar, 1)).filter((weak) => fine(weakMarks(ex, bar, weak)));
+      const weaks = spread([base], h, placeOf(ex, h, bar, 0.5)).filter((weak) => fine(weakMarks(ex, bar, weak)));
       return strongs.flatMap((strong) => {
         // free: the first note can be a new one. In the last bar but one it can also be right only when it is held over.
         const free = fine(strongMarks(ex, bar, strong, false));
@@ -150,9 +139,9 @@ export function openAt(ex, line, i) {
   const key = i + ' ' + line.map((n) => n?.name).join(' ');
   if (found.has(key)) return found.get(key);
 
-  const h = ex.halves, last = lastBar(ex), here = ex.slots[i].bar;
-  const written = (chord, bar, half) => chord.every((n, v) => { const place = placeOf(ex, v, bar, half); return place < 0 || !line[place] || line[place].name === n.name; });
-  const options = choices.map((list, bar) => list.filter(({ strong, weak }) => written(strong, bar, 0) && written(weak, bar, 1)));
+  const h = ex.moving, last = lastBar(ex), here = ex.slots[i].bar;
+  const written = (chord, bar, at) => chord.every((n, v) => { const place = placeOf(ex, v, bar, at); return place < 0 || !line[place] || line[place].name === n.name; });
+  const options = choices.map((list, bar) => list.filter(({ strong, weak }) => written(strong, bar, 0) && written(weak, bar, 0.5)));
   // Whether two chords can follow each other doesn't depend on the rest of the line, so that is kept.
   const canMove = (bar, from, to) => {
     if (!moves.has(from)) moves.set(from, new Map());

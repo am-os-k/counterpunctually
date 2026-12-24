@@ -6002,7 +6002,8 @@
          "G3"
         ]
        },
-       "halves": "middle"
+       "trio": 2,
+       "moving": "middle"
       }
      ]
     },
@@ -6037,7 +6038,8 @@
          "F3"
         ]
        },
-       "halves": "upper"
+       "trio": 2,
+       "moving": "upper"
       },
       {
        "good": false,
@@ -6061,7 +6063,8 @@
          "F3"
         ]
        },
-       "halves": "upper",
+       "trio": 2,
+       "moving": "upper",
        "bars": [
         2
        ],
@@ -6091,7 +6094,8 @@
          "F3"
         ]
        },
-       "halves": "upper",
+       "trio": 2,
+       "moving": "upper",
        "bars": [
         2
        ],
@@ -6129,7 +6133,8 @@
          "G2"
         ]
        },
-       "halves": "lower"
+       "trio": 2,
+       "moving": "lower"
       }
      ]
     }
@@ -6165,7 +6170,8 @@
          "C3"
         ]
        },
-       "halves": "middle"
+       "trio": 2,
+       "moving": "middle"
       }
      ]
     },
@@ -6195,7 +6201,8 @@
          "C3"
         ]
        },
-       "halves": "middle",
+       "trio": 2,
+       "moving": "middle",
        "bars": [
         1,
         2
@@ -6223,7 +6230,8 @@
          "C3"
         ]
        },
-       "halves": "middle"
+       "trio": 2,
+       "moving": "middle"
       }
      ]
     }
@@ -6260,7 +6268,8 @@
          "D3"
         ]
        },
-       "halves": "upper"
+       "trio": 2,
+       "moving": "upper"
       }
      ]
     },
@@ -6295,7 +6304,8 @@
          "D3"
         ]
        },
-       "halves": "middle"
+       "trio": 2,
+       "moving": "middle"
       },
       {
        "good": false,
@@ -6319,7 +6329,8 @@
          "D3"
         ]
        },
-       "halves": "middle",
+       "trio": 2,
+       "moving": "middle",
        "bars": [
         2
        ],
@@ -6353,7 +6364,8 @@
          "D3"
         ]
        },
-       "halves": "middle",
+       "trio": 2,
+       "moving": "middle",
        "bars": [
         2
        ],
@@ -6391,7 +6403,8 @@
          "D4"
         ]
        },
-       "halves": "lower"
+       "trio": 2,
+       "moving": "lower"
       }
      ]
     },
@@ -6425,7 +6438,8 @@
          "E4"
         ]
        },
-       "halves": "upper"
+       "trio": 2,
+       "moving": "upper"
       }
      ]
     }
