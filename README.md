@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. So far it has two subjects, the cantus firmus and first species. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice.
 
 ## Start it
 
@@ -24,6 +24,8 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | --- | --- |
 | `js/melody.js` | the rules for a single melody |
 | `js/species1.js` | the rules of first species |
+| `js/shorter.js` | the rules of second, third and fourth species |
+| `js/florid.js`, `js/rhythm.js` | the rules of fifth species, and its note lengths |
 | `js/drills.js` | spot the mistake |
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |
 | `js/music.js` | notes and intervals |
@@ -70,7 +72,7 @@ Those run without installing anything. To test the online version in Chrome:
     node tests/browser.mjs
     node tests/sync.mjs
 
-The first ones check that Fux's ten first-species answers contain no mistakes, that every short question has the right answer, that planted mistakes are found, and that guided mode never leads into a dead end.
+The first ones check that Fux's own answers contain no mistakes, that every short question has the right answer, that planted mistakes are found, and that guided mode never leads into a dead end.
 
 ## Licence and credits
 

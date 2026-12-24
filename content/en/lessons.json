@@ -2152,16 +2152,16 @@
        "good": false,
        "say": "With octaves it is the same.",
        "notes": [
+        "E5",
+        "C5",
         "D5",
         "B4",
-        "C5",
-        "A4",
-        "B4"
+        "C5"
        ],
        "cantus": [
+        "E4",
         "D4",
-        "C4",
-        "B3"
+        "C4"
        ],
        "slots": 2,
        "bars": [
@@ -2174,16 +2174,16 @@
        "good": true,
        "say": "The same octaves with leaps of a fourth. Now the ear forgets the first one, and Fux writes “good” beside it.",
        "notes": [
+        "E5",
+        "B4",
         "D5",
         "A4",
-        "C5",
-        "G4",
-        "B4"
+        "C5"
        ],
        "cantus": [
+        "E4",
         "D4",
-        "C4",
-        "B3"
+        "C4"
        ],
        "slots": 2
       }
@@ -2378,7 +2378,7 @@
     {
      "rule": "Make room with a sixth or an octave",
      "id": "room",
-     "text": "When the voices have come so close that you “hardly know where to go”, Fux leaps a minor sixth or an octave.",
+     "text": "When the voices have come so close that “one hardly knows where to go”, Fux leaps a minor sixth or an octave.",
      "marks": [
       "sixthDown2"
      ],
@@ -2509,7 +2509,7 @@
       },
       {
        "good": false,
-       "say": "A fifth that stays too low. The close is missing.",
+       "say": "After the fifth the line goes down instead of up to the leading note, so the close is missing.",
        "notes": [
         "D5",
         "A4",
@@ -2768,7 +2768,7 @@
       },
       {
        "good": true,
-       "say": "The same below: this is how his lower line begins.",
+       "say": "His line below begins with the same steps. Here only the second note is a dissonance, because G under D is a fifth.",
        "notes": [
         "D3",
         "E3",
@@ -3425,7 +3425,7 @@
       },
       {
        "good": true,
-       "say": "Two bars from Joseph’s line in F. A run, a leap, and a run in the other direction.",
+       "say": "Two bars from Joseph’s line in F. A leap, a run up, a run down and another leap.",
        "notes": [
         "G4",
         "E4",
@@ -3670,21 +3670,21 @@
        "good": true,
        "say": "Fux’s first example. Every held note is a consonance in both bars.",
        "notes": [
-        "D5",
-        "D5",
-        "B4",
-        "B4",
-        "E5",
-        "E5",
         "C5",
-        "C5"
+        "C5",
+        "A4",
+        "A4",
+        "D5",
+        "D5",
+        "B4",
+        "B4"
        ],
        "cantus": [
+        "C4",
+        "F4",
         "D4",
         "G4",
-        "E4",
-        "A4",
-        "F4"
+        "E4"
        ],
        "slots": "held"
       }
@@ -3702,21 +3702,21 @@
        "good": true,
        "say": "Fux’s second example: a chain of sevenths and sixths.",
        "notes": [
-        "F5",
-        "F5",
         "E5",
         "E5",
         "D5",
         "D5",
         "C5",
-        "D5"
+        "C5",
+        "B4",
+        "C5"
        ],
        "cantus": [
-        "D4",
-        "G4",
+        "C4",
         "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
        ],
        "slots": "held"
       },
@@ -3805,21 +3805,21 @@
        "good": true,
        "say": "Fux’s chain of fourths and thirds.",
        "notes": [
-        "C5",
-        "C5",
-        "B4",
-        "B4",
-        "A4",
-        "A4",
         "G4",
-        "F4"
-       ],
-       "cantus": [
-        "A4",
         "G4",
         "F4",
+        "F4",
         "E4",
-        "D4"
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "C4",
+        "B3",
+        "A3"
        ],
        "slots": "held"
       },
@@ -3827,18 +3827,18 @@
        "good": true,
        "say": "The same with the delay taken away. This is what lies behind it.",
        "notes": [
-        "C5",
-        "B4",
-        "A4",
-        "G4",
-        "F4"
-       ],
-       "cantus": [
-        "A4",
         "G4",
         "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "C4",
+        "B3",
+        "A3"
        ]
       },
       {
@@ -3928,7 +3928,7 @@
     {
      "rule": "No seventh below the melody",
      "id": "seventh",
-     "text": "It would open into an octave. Fux finds hardly any of the great authors who writes that.",
+     "text": "It would open into an octave. Fux says that hardly any of the great authors wrote it.",
      "marks": [
       "seventhBelow"
      ],
@@ -3937,15 +3937,15 @@
        "good": false,
        "say": "Fux’s example of what he leaves out.",
        "notes": [
-        "E3",
-        "E3",
-        "D3",
-        "D3"
+        "B2",
+        "B2",
+        "A2",
+        "A2"
        ],
        "cantus": [
-        "C4",
-        "D4",
-        "F4"
+        "G3",
+        "A3",
+        "C4"
        ],
        "slots": "held",
        "below": true,
@@ -3958,15 +3958,15 @@
        "good": true,
        "say": "The same notes with the line on top. A second that closes into a unison is good, says Fux.",
        "notes": [
-        "E4",
-        "E4",
-        "D4",
-        "D4"
+        "B3",
+        "B3",
+        "A3",
+        "A3"
        ],
        "cantus": [
-        "C4",
-        "D4",
-        "B3"
+        "G3",
+        "A3",
+        "F3"
        ],
        "slots": "held"
       }
@@ -4538,7 +4538,7 @@
     {
      "rule": "On the second or fourth beat",
      "id": "eighths",
-     "text": "“Never on the first and third,” says Fux.",
+     "text": "“Never in the first and third,” says Fux.",
      "marks": [
       "eighthsPlace"
      ],
@@ -4925,7 +4925,7 @@
   },
   "species5-more": {
    "title": "Further practice",
-   "intro": "“Never cease exercising yourself more and more in this kind of composition,” says Fux.",
+   "intro": "Fux asks you “never to cease exercising yourself more and more in this kind of composition”.",
    "groups": {
     "melodies": "Your own line against any melody",
     "fux": "More melodies by Fux",
@@ -4954,7 +4954,7 @@
   },
   "sharpInMelody": {
    "title": "Note outside the mode",
-   "why": "These melodies use the white keys. The only other note is B♭."
+   "why": "These melodies use the white keys. The only other note is B♭, in Dorian and Lydian."
   },
   "repeated": {
    "title": "Repeated note",
