@@ -17,5 +17,5 @@ export const PHONE = engine === 'firefox' ? small : { ...small, isMobile };
 
 // Firefox and WebKit report what is cut off when you leave a page or when the app reloads itself: a file on its way, or a
 // sound that is starting. Chrome doesn't, so there every file that really fails is still a problem.
-const CUT_OFF = { firefox: /NetworkError when attempting to fetch|ServiceWorker intercepted the request|Navigated away from page/, webkit: /^(TypeError: )?Load failed/ };
+const CUT_OFF = { firefox: /NetworkError when attempting to fetch|ServiceWorker intercepted the request|Navigated away from page|^(AbortError: )?The operation was aborted/, webkit: /^(TypeError: )?Load failed/ };
 export const cutOff = (text) => Boolean(CUT_OFF[engine]?.test(text));
