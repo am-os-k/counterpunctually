@@ -3,7 +3,7 @@
 import { $, loadHtml, startPage } from './page.js';
 import { ui } from './content.js';
 
-const TEXTS = ['bellermann-melody', 'fux-first-species', 'fux-second-species'];
+const TEXTS = ['bellermann-melody', 'fux-first-species', 'fux-second-species', 'fux-third-species'];
 const wanted = new URLSearchParams(location.search).get('text');
 await startPage(ui);
 const text = await loadHtml('sources/' + (TEXTS.includes(wanted) ? wanted : TEXTS[0]));

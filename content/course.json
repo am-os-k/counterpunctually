@@ -346,6 +346,125 @@
   ]
  },
  {
+  "id": "species3",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "species3-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "species3-passing",
+     "species3-cambiata",
+     "species3-barline",
+     "species3-ends",
+     "species3-lines"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "third-1",
+     "third-2",
+     "third-3",
+     "third-4",
+     "third-5",
+     "third-6",
+     "third-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "fux3-d-above",
+     "fux3-d-below",
+     "fux3-e-above",
+     "fux3-e-below"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "third-mixed-2",
+     "third-mixed-3",
+     "fux3-f-above",
+     "fux3-f-below"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "species3-more",
+    "groups": {
+     "melodies": [
+      "species3-melodies",
+      "third-fux-g-above",
+      "third-fux-g-below",
+      "third-fux-a-above",
+      "third-fux-a-below",
+      "third-fux-c-above",
+      "third-fux-c-below",
+      "third-schenker-c-above",
+      "third-schenker-c-below",
+      "third-salzer-c-above",
+      "third-salzer-c-below",
+      "third-salzer-d-above",
+      "third-salzer-d-below",
+      "third-salzer-a-above",
+      "third-salzer-a-below",
+      "third-salzer-bb-above",
+      "third-salzer-bb-below",
+      "third-salzer-cm-above",
+      "third-salzer-cm-below",
+      "third-salzer-gm-above",
+      "third-salzer-gm-below",
+      "third-salzer-am-above",
+      "third-salzer-am-below",
+      "third-salzer-bm-above",
+      "third-salzer-bm-below",
+      "third-jeppesen-d-above",
+      "third-jeppesen-d-below",
+      "third-bellermann-d1-above",
+      "third-bellermann-d1-below",
+      "third-bellermann-d2-above",
+      "third-bellermann-d2-below",
+      "third-bellermann-e1-above",
+      "third-bellermann-e1-below",
+      "third-bellermann-e2-above",
+      "third-bellermann-e2-below",
+      "third-bellermann-f1-above",
+      "third-bellermann-f1-below",
+      "third-bellermann-f2-above",
+      "third-bellermann-f2-below",
+      "third-bellermann-g1-above",
+      "third-bellermann-g1-below",
+      "third-bellermann-g2-above",
+      "third-bellermann-g2-below",
+      "third-bellermann-a1-above",
+      "third-bellermann-a1-below",
+      "third-bellermann-a2-above",
+      "third-bellermann-a2-below",
+      "third-bellermann-c1-above",
+      "third-bellermann-c1-below",
+      "third-bellermann-c2-above",
+      "third-bellermann-c2-below"
+     ],
+     "mistakes": [
+      "third-7",
+      "third-8",
+      "third-9",
+      "third-10",
+      "third-11",
+      "third-12",
+      "third-mixed-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "florid"
  },
  {

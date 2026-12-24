@@ -1,0 +1,36 @@
+{
+ "marks": {
+  "firstDissonance": {
+   "title": "Dissonance on the first note",
+   "why": "This makes {anInterval} on the first note of the bar. That note carries the bar, so it must be a consonance: a third, fifth, sixth, octave or tenth."
+  },
+  "firstUnison": {
+   "title": "Unison on the first note",
+   "why": "Both voices sing the same note, so one of them seems to disappear. Inside an exercise the unison is only allowed on the second, third or fourth note of a bar."
+  },
+  "dissonanceRow": {
+   "title": "Two dissonances in a row",
+   "why": "This note makes {anInterval}, and the next one is a dissonance too. A dissonance has to stand between two consonances, so that you can hear where it comes from and where it goes."
+  },
+  "cambiataTurn": {
+   "title": "After the cambiata",
+   "why": "The line has leapt down from a dissonance. In Fux’s figure it now steps up, back to the note that the leap passed over."
+  },
+  "parallelNear": {
+   "title": "Fifths or octaves close together",
+   "why": "The third note of the bar and the first of the next one both make {anInterval}, in the same direction. Only one short note lies between them. Fux says nothing about this, but for Schenker it is better avoided."
+  }
+ },
+ "reasons": {
+  "firstDissonance": "A dissonance on the first note of a bar",
+  "firstUnison": "A unison on the first note of a bar",
+  "dissonanceRow": "Two dissonances in a row",
+  "cambiataTurn": "No step up after the cambiata’s leap"
+ },
+ "place": {
+  "passing3": "Here that is fine as a passing note. Go on by step in the same direction, to a consonance.",
+  "cambiata": "Here that is fine. Go on down by step, or make a cambiata: leap a third down to a consonance and then step up.",
+  "free": "From a consonance you are free to step or leap."
+ },
+ "teacher": {}
+}

@@ -39,9 +39,22 @@
     "more": "More melodies and mistakes."
    }
   },
+  "species3": {
+   "title": "Third species",
+   "about": "Four notes against one, and the cambiata.",
+   "done": "You have finished third species. You can lead a run of notes through passing dissonances to its goal, you know the cambiata and why it was allowed, and you have written quick lines above and below a melody.",
+   "steps": {
+    "ideas": "How a quick line keeps its direction, and one famous exception.",
+    "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
+    "practice": "Write four notes against each note of Fux’s melodies.",
+    "test": "On your own, without help.",
+    "more": "More melodies and mistakes."
+   }
+  },
   "florid": {
-   "title": "Third to fifth species",
-   "about": "Four notes against one, suspensions, and all of them together."
+   "title": "Fourth and fifth species",
+   "about": "Suspensions, and all species together."
   },
   "moreVoices": {
    "title": "Three and four voices",
@@ -2600,6 +2613,970 @@
      ]
     }
    ]
+  },
+  "species3-ideas": {
+   "title": "The ideas",
+   "html": "species3-ideas",
+   "questions": [
+    {
+     "ask": "Which note of the bar must always be a consonance?",
+     "answers": [
+      "The first",
+      "The third",
+      "The fourth"
+     ],
+     "right": 0,
+     "why": "It carries the bar. Each of the others may be a passing dissonance if it stands between two consonances."
+    },
+    {
+     "ask": "When may the third note be a dissonance?",
+     "answers": [
+      "Never, because it is stronger than the second",
+      "When the second and fourth notes are consonances and the line moves by step",
+      "When the second note is a dissonance too"
+     ],
+     "right": 1,
+     "why": "It then fills a leap of a third. Fux says that this space “never refuses” to be filled."
+    },
+    {
+     "ask": "What is unusual about the cambiata?",
+     "answers": [
+      "The line leaps away from a dissonance",
+      "It begins with a dissonance",
+      "It is only allowed at the end"
+     ],
+     "right": 0,
+     "why": "The second note is a dissonance, and the line leaps a third down from it. Then it steps up again."
+    },
+    {
+     "ask": "Why did the older composers put the leap there, according to Bellermann?",
+     "answers": [
+      "To avoid parallel fifths",
+      "To make the dissonance stand out",
+      "In quick notes, a leap from weak to strong was easier to sing"
+     ],
+     "right": 2,
+     "why": "They accepted a short dissonance rather than an awkward line."
+    },
+    {
+     "ask": "Why should you not repeat one figure bar after bar?",
+     "answers": [
+      "It breaks the rules of motion",
+      "The work gets easy and the result dull",
+      "It makes the line too high"
+     ],
+     "right": 1,
+     "why": "Bellermann finds such a line “not much better than mere thirds or sixths”."
+    }
+   ]
+  },
+  "species3-passing": {
+   "title": "Passing notes",
+   "intro": "The first note of each bar carries the weight. The other three lead on, and each of them may pass through a dissonance.",
+   "rules": [
+    {
+     "rule": "A consonance on the first note",
+     "id": "first",
+     "text": "It sounds together with a new note of the cantus firmus.",
+     "marks": [
+      "firstDissonance"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The second bar begins with an augmented fourth.",
+       "notes": [
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "slots": 4,
+       "bars": [
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "One note further down it begins with a fifth. Notice that the third note of the first bar is a dissonance, in passing.",
+       "notes": [
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "rule": "A dissonance between two consonances",
+     "id": "between",
+     "text": "In a run by step, consonance and dissonance take turns.",
+     "marks": [
+      "dissonanceRow",
+      "dissonanceBack"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph begins his line in D like this. The second and fourth notes pass.",
+       "notes": [
+        "D4",
+        "E4",
+        "F4",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": true,
+       "say": "The same below: this is how his lower line begins.",
+       "notes": [
+        "D3",
+        "E3",
+        "F3",
+        "G3",
+        "A3"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "slots": 4,
+       "below": true
+      },
+      {
+       "good": false,
+       "say": "Two dissonances in a row. The ear loses its hold.",
+       "notes": [
+        "D4",
+        "E4",
+        "F4",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "B3",
+        "C4"
+       ],
+       "slots": 4,
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": false,
+       "say": "The fourth turns back to the third. That keeps the notes moving “without effort”, and the line goes nowhere.",
+       "notes": [
+        "E4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "cantus": [
+        "C4",
+        "A3"
+       ],
+       "slots": 4,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The third note may pass too",
+     "id": "third",
+     "text": "Then the second and fourth notes are consonances, and the dissonance fills the space between them.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "One of Fux’s figures: a sixth, a fifth, a fourth and a third.",
+       "notes": [
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "cantus": [
+        "C4",
+        "B3"
+       ],
+       "slots": 4
+      },
+      {
+       "good": true,
+       "say": "Another one, with a leap at the beginning.",
+       "notes": [
+        "E4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "cantus": [
+        "C4",
+        "B3"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "rule": "Leap only between consonances",
+     "id": "leaps3",
+     "text": "As in second species.",
+     "marks": [
+      "dissonanceLeap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph’s line above the melody in E begins with a leap from a fifth to a third.",
+       "notes": [
+        "B4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": false,
+       "say": "Here the line leaps to a seventh.",
+       "notes": [
+        "E4",
+        "B4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "C4",
+        "D4"
+       ],
+       "slots": 4,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species3-cambiata": {
+   "title": "The cambiata",
+   "intro": "This figure has five notes, and it is the only place where you may leap away from a dissonance. In the music of the fifteenth and sixteenth centuries it goes downwards.",
+   "rules": [
+    {
+     "rule": "Down to a dissonance, then a leap of a third",
+     "id": "cambiata",
+     "text": "The second note is the dissonance. The third is a consonance.",
+     "marks": [
+      "dissonanceLeap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "An octave, a seventh, a fifth and a sixth. This is the figure in Fux’s lesson.",
+       "notes": [
+        "D5",
+        "C5",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": true,
+       "say": "The same figure below a melody.",
+       "notes": [
+        "C4",
+        "B3",
+        "G3",
+        "A3",
+        "B3"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4,
+       "below": true
+      },
+      {
+       "good": true,
+       "say": "What it comes from, says Fux. Here the leap is between the first two notes, and both are consonances.",
+       "notes": [
+        "D5",
+        "B4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": false,
+       "say": "A leap up from a dissonance. That is no cambiata, and the fourth sticks out.",
+       "notes": [
+        "A4",
+        "G4",
+        "B4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "slots": 4,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "After the leap, step up",
+     "id": "turn",
+     "text": "The line comes back to the note that it leapt over. In Fux’s examples it then takes one more step up.",
+     "marks": [
+      "cambiataTurn"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The line leaps on down, and the dissonance is left hanging.",
+       "notes": [
+        "D5",
+        "C5",
+        "A4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4,
+       "bars": [
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "In Joseph’s line in D, the cambiata ends on the first note of the next bar.",
+       "notes": [
+        "E5",
+        "D5",
+        "B4",
+        "C5",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4
+      }
+     ]
+    }
+   ]
+  },
+  "species3-barline": {
+   "title": "From bar to bar",
+   "intro": "Only at the bar line do both voices move together. That is where you look for parallels.",
+   "rules": [
+    {
+     "rule": "No fifths or octaves across the bar line",
+     "id": "barline3",
+     "text": "From the fourth note to the next first one, the rule of first species holds. Never go in the same direction into a fifth or octave.",
+     "marks": [
+      "parallelPerfect",
+      "hiddenPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A fifth on the fourth note, and another right after it.",
+       "notes": [
+        "A4",
+        "F4",
+        "G4",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "slots": 4,
+       "bars": [
+        4,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same bar, now leading down to a third.",
+       "notes": [
+        "A4",
+        "F4",
+        "G4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": false,
+       "say": "Both voices go up into the fifth.",
+       "notes": [
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "slots": 4,
+       "bars": [
+        4,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now the upper voice comes down into it.",
+       "notes": [
+        "F4",
+        "A4",
+        "B4",
+        "D5",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "rule": "Better not from the third note either",
+     "id": "near",
+     "text": "Fux says nothing about this. Schenker finds that the ear may still connect the two, unless a leap of a fourth or more lies between. So it is marked as worth another look.",
+     "marks": [
+      "parallelNear"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Two fifths with one short note between them.",
+       "notes": [
+        "D5",
+        "B4",
+        "A4",
+        "F4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4,
+       "bars": [
+        3,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same bar, now leading to a third.",
+       "notes": [
+        "D5",
+        "B4",
+        "A4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "rule": "Three notes between are enough",
+     "id": "three",
+     "text": "Two bars may begin with the same perfect interval. Schenker still advises you to avoid it in the middle of an exercise when you can.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "In Joseph’s line in D, two bars in a row begin with an octave.",
+       "notes": [
+        "E5",
+        "D5",
+        "B4",
+        "C5",
+        "D5",
+        "C5",
+        "Bb4",
+        "A4",
+        "Bb4"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "G4"
+       ],
+       "slots": 4
+      }
+     ]
+    }
+   ]
+  },
+  "species3-ends": {
+   "title": "Beginning and ending",
+   "intro": "“For the most part,” says Fux, the last bar but one “has more difficulty than the others.” It helps to know a few ways through it.",
+   "rules": [
+    {
+     "rule": "Lead to the close",
+     "id": "close3",
+     "text": "The last of the four notes makes the close you know: a major sixth above, or a minor third below.",
+     "marks": [
+      "closeAbove2",
+      "closeBelow2",
+      "ending"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s first ending above. The line runs up to the octave.",
+       "notes": [
+        "G4",
+        "A4",
+        "B4",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": true,
+       "say": "His second one, with a cambiata.",
+       "notes": [
+        "E5",
+        "D5",
+        "B4",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": true,
+       "say": "And his ending below.",
+       "notes": [
+        "C#4",
+        "A3",
+        "B3",
+        "C#4",
+        "D4"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4,
+       "below": true
+      },
+      {
+       "good": false,
+       "say": "The run turns back too early. The close is missing.",
+       "notes": [
+        "G4",
+        "A4",
+        "B4",
+        "A4",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4,
+       "bars": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "In A, raise two notes",
+     "id": "close3-a",
+     "text": "The run up to A needs F♯ and G♯, as in second species.",
+     "marks": [
+      "foreignNoteA"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "An ending above the melody in A.",
+       "notes": [
+        "D4",
+        "E4",
+        "F#4",
+        "G#4",
+        "A4"
+       ],
+       "cantus": [
+        "B3",
+        "A3"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "rule": "Begin at once, on a perfect consonance",
+     "id": "start3",
+     "text": "None of Joseph’s six lines begins with a rest.",
+     "marks": [
+      "startAbove",
+      "startBelow"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "In E he begins on the fifth.",
+       "notes": [
+        "B4",
+        "G4",
+        "A4",
+        "B4",
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": false,
+       "say": "A sixth is not firm enough for the beginning.",
+       "notes": [
+        "C5",
+        "G4",
+        "A4",
+        "B4",
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "slots": 4,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species3-lines": {
+   "title": "A line that flows",
+   "intro": "Your line now has about forty notes. It should not sound like an exercise for the fingers.",
+   "rules": [
+    {
+     "rule": "Change the figure",
+     "id": "figure",
+     "text": "The checker does not mark this, so listen for it yourself.",
+     "marks": [],
+     "examples": [
+      {
+       "good": false,
+       "say": "The same figure three times. Bellermann calls this dull.",
+       "notes": [
+        "G4",
+        "A4",
+        "B4",
+        "G4",
+        "F4",
+        "G4",
+        "A4",
+        "F4",
+        "E4",
+        "F4",
+        "G4",
+        "E4",
+        "F4"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "C4",
+        "D4"
+       ],
+       "slots": 4,
+       "bars": [
+        1,
+        5,
+        9
+       ]
+      },
+      {
+       "good": true,
+       "say": "Two bars from Joseph’s line in F. A run, a leap, and a run in the other direction.",
+       "notes": [
+        "G4",
+        "E4",
+        "F4",
+        "G4",
+        "A4",
+        "G4",
+        "F4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "E3",
+        "F3",
+        "C4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "rule": "Do not repeat a note",
+     "id": "repeat3",
+     "text": "Four notes in a bar should be four steps on the way.",
+     "marks": [
+      "repeated2"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The line stops on A.",
+       "notes": [
+        "F4",
+        "G4",
+        "A4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "slots": 4,
+       "bars": [
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now it goes on.",
+       "notes": [
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "rule": "A unison, but not on the first note",
+     "id": "unison3",
+     "text": "On the other three it goes by quickly.",
+     "marks": [
+      "firstUnison"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The second bar begins with a unison.",
+       "notes": [
+        "A4",
+        "B4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "slots": 4,
+       "bars": [
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "From Joseph’s line in D: an octave leap down to the unison, and away again.",
+       "notes": [
+        "F5",
+        "F4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "F4",
+        "A4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "rule": "B♭ where B would be harsh",
+     "id": "flat",
+     "text": "Joseph writes it when the line comes near F.",
+     "marks": [
+      "tritoneLeap"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "From B up to F is a diminished fifth, hard to sing and harsh to hear.",
+       "notes": [
+        "D5",
+        "A4",
+        "B4",
+        "F5",
+        "E5"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4,
+       "bars": [
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "In Joseph’s line below the melody in F, B♭ makes the leap to F a pure fifth.",
+       "notes": [
+        "Bb2",
+        "F3",
+        "Bb3",
+        "A3",
+        "G3"
+       ],
+       "cantus": [
+        "D3",
+        "E3"
+       ],
+       "slots": 4,
+       "below": true
+      }
+     ]
+    }
+   ]
+  },
+  "species3-more": {
+   "title": "Further practice",
+   "intro": "The modes of G, A and C Fux leaves to Joseph for “private study”. You find them, and all the others, under “Write against any melody”.",
+   "groups": {
+    "melodies": "Your own line against any melody",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "species3-melodies": {
+   "title": "Write against any melody",
+   "intro": "The same melodies as before, now with four notes in each bar. Choose one, listen to it, and write your own line above or below it.",
+   "write": 3,
+   "studies": "cantus-study"
   }
  },
  "marks": {

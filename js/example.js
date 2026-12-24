@@ -5,7 +5,7 @@ import { ui } from './content.js';
 import { note, interval } from './music.js';
 import { bestClef, leapMark } from './melody.js';
 import { motion } from './species1.js';
-import { slotsOf } from './species2.js';
+import { slotsOf } from './shorter.js';
 import { Score } from './score.js';
 import { playNotes, silence, loadInstrument } from './sound.js';
 
@@ -21,8 +21,8 @@ export function makeExample({ notes, slots, signature = 0, cantus = null, below 
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
   button.setAttribute('aria-label', ui.play);
-  // Two notes against one: slots is 2, or "rest" when the line comes in after a half rest.
-  const places = slots ? slotsOf(cantus.length, slots === 'rest') : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
+  // Two or four notes against one: slots is 2 or 4, or "rest" when a line in halves comes in after a rest.
+  const places = slots ? slotsOf(cantus.length, slots === 'rest', slots === 4 ? 4 : 2) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
   const under = (i) => given[places[i].bar];
   const labelOf = (i, n) => {
     const iv = interval(under(i), n);

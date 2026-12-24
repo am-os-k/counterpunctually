@@ -1,19 +1,19 @@
-// The rules of second species: two notes against one.
+// The rules of second and third species: two or four notes against one.
 //
 // The line is a list of notes, and ex.slots says where each one stands: { bar, at, length },
 // with at and length as parts of a bar. In a mark, "bar" and "from" are places in that list.
-// Marks look the same as in species1.js. The words are in content/en/species2.json.
+// Marks look the same as in species1.js. The words are in content/en/species2.json and species3.json.
 
 import { note, fromStep, interval, accidental, keyAlter } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, judgeWith, rangeAround } from './melody.js';
 import { motion, isRaisedLeadingNote, raises, candidates as firstCandidates } from './species1.js';
 
-// Two notes in every bar and one in the last. With "rest" the line enters halfway through the first bar.
-export function slotsOf(bars, rest) {
+// Two notes in every bar (or four) and one in the last. With "rest" the line leaves out the first one.
+export function slotsOf(bars, rest, count = 2) {
   const slots = [];
   for (let bar = 0; bar < bars; bar++) {
     if (bar === bars - 1) slots.push({ bar, at: 0, length: 1 });
-    else slots.push(...(bar === 0 && rest ? [] : [{ bar, at: 0, length: 0.5 }]), { bar, at: 0.5, length: 0.5 });
+    else for (let k = bar === 0 && rest ? 1 : 0; k < count; k++) slots.push({ bar, at: k / count, length: 1 / count });
   }
   return slots;
 }
@@ -21,18 +21,20 @@ export function slotsOf(bars, rest) {
 export function makeExercise(data) {
   const cantus = data.cantus.map(note);
   const answer = data.answer.map(note);
-  return { signature: 0, ...data, cantus, answer, slots: slotsOf(cantus.length, data.rest), above: data.position === 'above', range: data.range ?? rangeAround(answer) };
+  return { signature: 0, ...data, cantus, answer, slots: slotsOf(cantus.length, data.rest, data.species === 3 ? 4 : 2), above: data.position === 'above', range: data.range ?? rangeAround(answer) };
 }
 
 const under = (ex, i) => ex.cantus[ex.slots[i].bar];
 const isStrong = (ex, i) => ex.slots[i].at === 0;
+const four = (ex) => ex.species === 3;
 // The last note of the last bar but one: from here both voices step into the end.
+const inClosingBar = (ex, i) => !ex.part && ex.slots[i].bar === ex.cantus.length - 2;
 const isClose = (ex, i) => !ex.part && i === ex.slots.length - 2;
 const intervalAt = (ex, i, n) => interval(under(ex, i), n);
 
-// In Aeolian the fifth in the last bar but one is raised as well as the sixth after it: F sharp, G sharp, A (Fux, p. 62).
+// In Aeolian the step up to the raised note is raised as well: F sharp, G sharp, A (Fux, p. 62).
 const sixthDegree = (ex) => (ex.cantus.at(-1).step + 5) % 7;
-const isRaisedSixth = (ex, i, n) => ex.final === 'A' && i === ex.slots.length - 3 && accidental(ex.signature, n) === 1 && n.step % 7 === sixthDegree(ex);
+const isRaisedSixth = (ex, i, n) => ex.final === 'A' && inClosingBar(ex, i) && !isClose(ex, i) && accidental(ex.signature, n) === 1 && n.step % 7 === sixthDegree(ex);
 
 // --------------------------------------------------------- one note by itself
 
@@ -55,16 +57,16 @@ function noteMarks(ex, i, n) {
     const onTop = n.midi >= under(ex, i).midi;
     if (!(onTop ? iv.simple === 6 && iv.quality === 'M' : iv.simple === 3 && iv.quality === 'm')) add(ex.above ? 'closeAbove2' : 'closeBelow2', 'mistake');
   } else if (strong && iv.kind === 'dissonant') {
-    add('strongDissonance', 'mistake');
-  } else if (strong && iv.number === 1) {
-    add('strongUnison', 'mistake');
+    add(four(ex) ? 'firstDissonance' : 'strongDissonance', 'mistake');
+  } else if (strong && iv.number === 1 && (i || !ex.part)) {
+    add(four(ex) ? 'firstUnison' : 'strongUnison', 'mistake');
   }
   // Fux wants a fifth on the first beat of that bar. Below a Phrygian melody there is none.
-  if (!ex.part && i === ex.slots.length - 3 && iv.kind !== 'dissonant' && iv.simple !== 5 && (ex.above || ex.final !== 'E')) add('closeFifth', 'weak');
+  if (!four(ex) && !ex.part && i === ex.slots.length - 3 && iv.kind !== 'dissonant' && iv.simple !== 5 && (ex.above || ex.final !== 'E')) add('closeFifth', 'weak');
 
   if (iv.number > 10) add('farApart', 'weak');
   if (ex.above ? n.midi < under(ex, i).midi : n.midi > under(ex, i).midi) add('crossing', 'weak');
-  if (isRaisedLeadingNote(ex, n) && !isClose(ex, i)) add('earlyLeadingNote', 'weak');
+  if (isRaisedLeadingNote(ex, n) && !(four(ex) ? inClosingBar(ex, i) : isClose(ex, i))) add('earlyLeadingNote', 'weak');
   return marks;
 }
 
@@ -88,7 +90,7 @@ function stepMarks(ex, i, from, to) {
   const leap = leapMark(from, to);
   // With shorter notes Fux twice leaps a minor sixth down (in his G below and A above).
   if (leap) marks.push({ ...leap, ...(leap.id === 'sixthDown' && { id: 'sixthDown2', level: 'weak' }), bar: i, from: i - 1 });
-  if (isRaisedLeadingNote(ex, from) && to.midi !== from.midi + 1) add('leadingNoteUp', isClose(ex, i - 1) ? 'mistake' : 'weak');
+  if (isRaisedLeadingNote(ex, from) && to.midi !== from.midi + 1 && !(four(ex) && inClosingBar(ex, i))) add('leadingNoteUp', isClose(ex, i - 1) ? 'mistake' : 'weak');
   if (isRaisedSixth(ex, i - 1, from) && !isRaisedLeadingNote(ex, to)) add('leadingNoteUp', 'mistake');
   if (accidental(ex.signature, from) === -1 && to.midi > from.midi) add('flatDown', 'weak');
   return marks;
@@ -96,15 +98,27 @@ function stepMarks(ex, i, from, to) {
 
 // ------------------------------------------------------- three notes in a row
 
+// The cambiata: the second of four notes steps down to a dissonance, leaps a third down to a consonance,
+// and then the line steps up again (Fux, p. 65).
+const isCambiata = (ex, i, a, b, c) => isCambiataLeap(ex, i + 1, b, c) && b.step - a.step === -1;
+const isCambiataLeap = (ex, i, b, c) => four(ex) && ex.slots[i].at === 0.5 && c.step - b.step === -2
+  && intervalAt(ex, i - 1, b).kind === 'dissonant' && intervalAt(ex, i, c).kind !== 'dissonant';
+
 // a may be missing at the very beginning: then only b and c count.
 function turnMarks(ex, i, a, b, c) {
   const marks = [];
-  // A dissonance on the second beat only fills the space of a third.
+  // A dissonance away from the first beat only fills the space of a third.
   if (!isStrong(ex, i - 1) && intervalAt(ex, i - 1, b).kind === 'dissonant' && !isClose(ex, i - 1) && i > 1) {
     const inStep = Math.abs(b.step - a.step) === 1, outStep = Math.abs(c.step - b.step) === 1;
     const add = (id) => marks.push({ id, level: 'mistake', bar: i - 1, from: i - 2, bars: [i - 2, i - 1, i], interval: intervalAt(ex, i - 1, b) });
+    if (isCambiata(ex, i - 1, a, b, c)) return marks; // the one exception
     if (!inStep || !outStep) add('dissonanceLeap');
     else if (b.step - a.step !== c.step - b.step) add('dissonanceBack');
+    else if (four(ex) && !isStrong(ex, i) && intervalAt(ex, i, c).kind === 'dissonant') add('dissonanceRow');
+  }
+  if (four(ex)) {
+    if (i > 2 && isCambiataLeap(ex, i - 1, a, b) && c.step - b.step !== 1) marks.push({ id: 'cambiataTurn', level: 'mistake', bar: i, from: i - 1, bars: [i - 2, i - 1, i] });
+    return marks;
   }
   // From one first beat to the next, unless a fourth or more lies between.
   if (isStrong(ex, i) && isStrong(ex, i - 2) && Math.abs(b.step - a.step) < 3) {
@@ -113,6 +127,22 @@ function turnMarks(ex, i, a, b, c) {
     if (after.kind === 'perfect' && (how === 'similar' || how === 'parallel')) {
       const same = before.kind === 'perfect' && before.simple === after.simple;
       marks.push({ id: same ? 'parallelBeats' : 'hiddenBeats', level: 'mistake', bar: i, from: i - 2, bars: [i - 2, i - 1, i], interval: after });
+    }
+  }
+  return marks;
+}
+
+// With four notes in a bar the ear may still connect the third one with the next first one,
+// unless a leap of a fourth or more lies between. Fux doesn't mention it, Schenker does (p. 303).
+function nearMarks(ex, line) {
+  const marks = [];
+  for (let i = 4; i < line.length; i += 4) {
+    const [a, b, c] = [line[i - 2], line[i - 1], line[i]];
+    if (!a || !b || !c || Math.abs(c.step - b.step) > 2 || Math.abs(b.step - a.step) > 2) continue;
+    const before = intervalAt(ex, i - 2, a), after = intervalAt(ex, i, c);
+    const how = motion(under(ex, i - 2), under(ex, i), a, c);
+    if (after.kind === 'perfect' && before.simple === after.simple && (how === 'similar' || how === 'parallel')) {
+      marks.push({ id: 'parallelNear', level: 'weak', bar: i, from: i - 2, bars: [i - 2, i - 1, i], interval: after });
     }
   }
   return marks;
@@ -129,10 +159,13 @@ export function check(ex, line) {
     if (i && before) marks.push(...stepMarks(ex, i, before, n));
     if (i > 1 && before && line[i - 2]) marks.push(...turnMarks(ex, i, line[i - 2], before, n));
   });
-  // When the voices stay crossed for a while, once is enough.
-  const crossed = new Set(marks.filter((m) => m.id === 'crossing').map((m) => m.bar));
-  for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === 'crossing' && crossed.has(marks[k].bar - 1)) marks.splice(k, 1);
+  // When the voices stay crossed or far apart for a while, once is enough.
+  for (const id of ['crossing', 'farApart']) {
+    const places = new Set(marks.filter((m) => m.id === id).map((m) => m.bar));
+    for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === id && places.has(marks[k].bar - 1)) marks.splice(k, 1);
+  }
   const full = line.every(Boolean);
+  if (four(ex)) marks.push(...nearMarks(ex, line));
   if (full) marks.push(...shapeMarks(line));
   return sortMarks(marks, full);
 }

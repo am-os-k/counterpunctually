@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 (24 December 2026)
+
+- Third species, four notes against one, as a new subject with the same six steps: the ideas, five pages of good and bad examples, mistakes, practice, a test and further practice.
+- The rules follow Fux (1725, pp. 63-69). `js/species2.js` is now `js/shorter.js` and holds second and third species. Fux's six answers in third species break none of the rules.
+- The cambiata is the one leap from a dissonance that is allowed. Two fifths or octaves from the third note of a bar to the next bar are a remark ("worth another look"), after Schenker.
+- Fux's complete third lesson in English (`source.html?text=fux-third-species`), with the examples from the 1725 print.
+- Further practice: a line above and a line below each of the 28 melodies. For 50 of these `node tools/find-answer.mjs melodies 3` works out the answers.
+
 ## 0.11.0 (24 December 2026)
 
 - Second species, two notes against one, as a new subject with the same six steps as first species: the ideas, four pages of good and bad examples, mistakes, practice, a test and further practice.

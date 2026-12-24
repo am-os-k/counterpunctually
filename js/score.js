@@ -38,9 +38,9 @@ export class Score {
     const signature = picture.signature ?? 0;
     this.clefWidth = CLEF_WIDTH + 11 * Math.abs(signature);
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
-    let minBar = perBar > 1 ? 37 * perBar : MIN_BAR;
+    let minBar = perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
     if (picture.fit && this.box.clientWidth >= 500) { // an example is small enough to be seen whole
-      minBar = perBar > 1 ? 32 * perBar : 46;
+      minBar = perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
       this.scale = Math.min(this.scale, this.box.clientWidth / (this.clefWidth + minBar * bars + 2));
     }
     const room = this.box.clientWidth / this.scale;

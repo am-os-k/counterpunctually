@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { makeExercise, check, openNotes, judge, slotsOf } from '../js/species2.js';
+import { makeExercise, check, openNotes, judge, slotsOf } from '../js/shorter.js';
 import { makeDrill, guessBar, guessReason, allFound } from '../js/drills.js';
 import { note } from '../js/music.js';
 

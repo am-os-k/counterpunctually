@@ -10,11 +10,11 @@
   },
   "dissonanceLeap": {
    "title": "Leap with a dissonance",
-   "why": "The note in the weak half makes {anInterval}, a dissonance. It has to be reached by step and left by step. If you want to leap here, choose a consonance."
+   "why": "This note makes {anInterval}, a dissonance. It has to be reached by step and left by step. If you want to leap here, choose a consonance."
   },
   "dissonanceBack": {
    "title": "Dissonance that turns back",
-   "why": "The note in the weak half makes {anInterval}, a dissonance, and your line steps back from it. A passing note goes on in the same direction, so that it fills the space of a third."
+   "why": "This note makes {anInterval}, a dissonance, and your line steps back from it. A passing note goes on in the same direction, so that it fills the space of a third."
   },
   "parallelBeats": {
    "title": "Parallel perfect intervals in the strong halves",
@@ -26,7 +26,7 @@
   },
   "repeated2": {
    "title": "Repeated note",
-   "why": "Your line stays on the same note. In second species it keeps moving."
+   "why": "Your line stays on the same note. Here it keeps moving."
   },
   "closeAbove2": {
    "title": "The close",
@@ -42,11 +42,11 @@
   },
   "sixthDown2": {
    "title": "Minor sixth downwards",
-   "why": "The leap of a minor sixth is easier to sing upwards. Fux does use it downwards now and then in this species."
+   "why": "The leap of a minor sixth is easier to sing upwards. With shorter notes Fux does use it downwards now and then."
   },
   "foreignNoteA": {
    "title": "Note outside the mode",
-   "why": "This sharp or flat does not belong here. At the close G is raised to G♯, and in this species the F just before it to F♯. The only flat is B♭."
+   "why": "This sharp or flat does not belong here. At the close G is raised to G♯, and with shorter notes the F just before it to F♯. The only flat is B♭."
   }
  },
  "reasons": {

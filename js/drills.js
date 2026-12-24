@@ -3,14 +3,14 @@
 
 import { note } from './music.js';
 import * as species1 from './species1.js';
-import * as species2 from './species2.js';
+import * as shorter from './shorter.js';
 import * as melody from './melody.js';
 
 // data: { id, changes, choices } and the correct line it starts from, either
 // "from" (an exercise by Fux) or "notes" (one of his melodies).
 // "counts" lists remarks that count as mistakes in this drill.
 export function makeDrill(data, exercises) {
-  const rules = data.species === 2 ? species2 : species1;
+  const rules = data.species >= 2 ? shorter : species1;
   const { check, make } = data.notes
     ? { check: melody.check, make: melody.makeMelody }
     : { check: rules.check, make: rules.makeExercise };

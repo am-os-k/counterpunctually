@@ -2,7 +2,7 @@
 
 import { fromStep, inKey, fromMidi, interval, note, pretty } from './music.js';
 import * as species1 from './species1.js';
-import * as species2 from './species2.js';
+import * as shorter from './shorter.js';
 import * as melody from './melody.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.js';
 import { Score } from './score.js';
@@ -27,9 +27,9 @@ const chosen = here.find((e) => e.id === wanted) ?? here[0];
 store.set('last', chosen.id);
 
 const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
-const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.species === 2 ? species2 : species1).makeExercise(chosen);
+const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
 // A melody by itself and each species have their own rules.
-const { check, judge, openNotes, candidates } = ex.melody ? melody : ex.species === 2 ? species2 : species1;
+const { check, judge, openNotes, candidates } = ex.melody ? melody : ex.species >= 2 ? shorter : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;
 // The note on this line or space, as the key signature has it.
 const onStaff = (step) => inKey(ex.signature, step);
@@ -41,7 +41,7 @@ const slots = ex.slots ?? ex.answer.map((_, bar) => ({ bar, at: 0, length: 1 }))
 const several = slots.some((s) => s.length < 1);
 const barOf = (i) => slots[i].bar + 1; // the number printed above the score
 const under = (i) => ex.cantus[slots[i].bar];
-const placeName = (i) => t(slots[i].length === 1 ? 'bar' : slots[i].at ? 'barSecond' : 'barFirst', { bar: barOf(i) });
+const placeName = (i) => t(slots[i].length === 1 ? 'bar' : slots[i].length < 0.5 ? 'barNote' : slots[i].at ? 'barSecond' : 'barFirst', { bar: barOf(i), note: slots[i].at / slots[i].length + 1 });
 const isGiven = (bar) => Boolean(ex.given?.[bar]); // written by Fux, not by you
 const [LOW, HIGH] = ex.range.map(note);
 
@@ -483,7 +483,8 @@ function barParts(i) {
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
 
   if (!mistakes.length) {
-    const inside = slots[i].at ? (iv.kind === 'dissonant' ? 'passing' : 'second') : several && i === BARS - 3 && iv.simple === 5 ? 'closeFifth' : iv.kind + 'Inside';
+    const mayLeap = slots[i].at === 0.25 && from.step - n.step === 1; // a cambiata can begin here
+    const inside = ex.species === 3 && slots[i].at ? (iv.kind !== 'dissonant' ? 'free' : mayLeap ? 'cambiata' : 'passing3') : slots[i].at ? (iv.kind === 'dissonant' ? 'passing' : 'second') : ex.species === 2 && i === BARS - 3 && iv.simple === 5 ? 'closeFifth' : iv.kind + 'Inside';
     const place = i === 0 ? 'first' : i === BARS - 1 ? 'last' : i === BARS - 2 ? (onTop >= 0 ? 'beforeLastAbove' : 'beforeLastBelow') : inside;
     const sentences = [t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] })];
     const fits = !marks.mistakes.some(here); // in practice mode, praise only what is right

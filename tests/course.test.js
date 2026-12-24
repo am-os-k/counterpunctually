@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { makeMelody, check as checkMelody } from '../js/melody.js';
 import { makeExercise, check as checkSpecies } from '../js/species1.js';
-import { makeExercise as makeSecond, check as checkSecond } from '../js/species2.js';
+import { makeExercise as makeSecond, check as checkSecond } from '../js/shorter.js';
 import { note } from '../js/music.js';
 
 const url = (path) => new URL('../' + path, import.meta.url);
@@ -13,8 +13,8 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks);
-const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies']
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks);
+const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies']
   .flatMap((name) => read(`content/exercises/${name}.json`).exercises ?? read(`content/exercises/${name}.json`));
 
 const stepsOf = course.flatMap((subject) => (subject.steps ?? []).map((step) => ({ ...step, subject: subject.id })));
@@ -53,8 +53,8 @@ const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'startAbove', 'startBel
 function findings({ notes, cantus, below, slots }, rule) {
   let result;
   if (slots) {
-    const ends = ['close2', 'close-e', 'close-a', 'rest'].includes(rule.id);
-    const ex = makeSecond({ cantus, answer: notes, position: below ? 'below' : 'above', final: { 'close-e': 'E', rest: 'E', 'close-a': 'A' }[rule.id] ?? 'D', rest: slots === 'rest', part: !ends });
+    const ends = ['close2', 'close-e', 'close-a', 'rest', 'close3', 'close3-a', 'start3'].includes(rule.id);
+    const ex = makeSecond({ cantus, answer: notes, position: below ? 'below' : 'above', final: { 'close-e': 'E', rest: 'E', start3: 'E', 'close-a': 'A', 'close3-a': 'A' }[rule.id] ?? 'D', species: slots === 4 ? 3 : 2, rest: slots === 'rest', part: !ends });
     assert.equal(ex.slots.length, notes.length, notes.join(' '));
     result = checkSecond(ex, ex.answer);
   } else if (cantus) {
@@ -100,7 +100,7 @@ test('every mark the checker can give leads to a page that explains it', () => {
 });
 
 test('the full translations are complete, with all their pictures', () => {
-  for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23]]) {
+  for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23], ['fux-third-species', 20]]) {
     const html = readFileSync(url(`content/en/sources/${name}.html`), 'utf8');
     const files = [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(files.length, pictures);
@@ -108,7 +108,7 @@ test('the full translations are complete, with all their pictures', () => {
   }
 });
 
-test('the melodies to study break no rule, and each has two lines to write', () => {
+test('the melodies to study break no rule, and each has lines to write in every species', () => {
   const collection = read('content/exercises/melodies.json');
   const { studies } = pages['cantus-study'];
   const items = studies.flatMap((s) => s.items);
@@ -119,7 +119,7 @@ test('the melodies to study break no rule, and each has two lines to write', () 
     assert.deepEqual(checkMelody(ex, ex.answer).mistakes, [], melody);
     assert.ok(name.replace('Ending on ', '').startsWith(notes.at(-1).slice(0, -1).replace('b', '♭')), melody);
     assert.ok(say && by);
-    for (const position of ['above', 'below']) for (const kind of [undefined, 2]) {
+    for (const position of ['above', 'below']) for (const kind of [undefined, 2, 3]) {
       const lines = exercises.filter((e) => e.cantus?.join() === notes.join() && e.position === position && e.answer && e.species === kind);
       assert.ok(lines.length, `${melody} ${position}`);
     }
