@@ -3,6 +3,7 @@
 import { store } from './store.js';
 import { countChoice, startMenu } from './menu.js';
 import { startApp, colourTop } from './install.js';
+import { OWN_ADDRESSES } from './build.js';
 
 export const $ = (selector) => document.querySelector(selector);
 export const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -30,7 +31,18 @@ export const fill = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => 
 
 // Where an exercise or a drill can be opened.
 export const isDrill = (e) => Boolean(e.changes);
-export const addressOf = (e) => (e.reading ? 'lesson.html?lesson=' : e.quiz ? 'quiz.html?quiz=' : isDrill(e) ? 'exercise.html?drill=' : 'exercise.html?exercise=') + e.id;
+export const addressOf = (e) => (OWN_ADDRESSES ? e.address : (e.reading ? 'lesson.html?lesson=' : e.quiz ? 'quiz.html?quiz=' : isDrill(e) ? 'exercise.html?drill=' : 'exercise.html?exercise=') + e.id);
+
+// Where this page is in the app, like "cantus-firmus/ideas" or "lesson.html".
+export const pathHere = () => decodeURIComponent(location.pathname).slice(new URL('.', document.baseURI).pathname.length);
+
+// The page says what it shows. Older links, like lesson.html?lesson=cantus-ideas, move on to the page's own address.
+export async function showsItem(id, address) {
+  document.documentElement.dataset.item = id; // js/count.js uses it
+  if (!OWN_ADDRESSES || pathHere() === address) return;
+  location.replace(address + location.hash);
+  await new Promise(() => {}); // nothing is drawn here anymore
+}
 
 export function markPassed(id) {
   store.set('done.' + id, true);

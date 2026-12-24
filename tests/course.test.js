@@ -147,3 +147,16 @@ test('the answers that were worked out break no rule, also in keys with sharps a
   assert.ok(wrong('salzer-d-above', 4, 'C5').includes('foreignNoteNoSharp'));
   assert.ok(wrong('salzer-cm-above', 9, 'Bb4').includes('closeAbove'));
 });
+
+test('every subject with steps has an address, and no address is used twice', async () => {
+  const addresses = course.filter((subject) => subject.steps).map((subject) => subject.address);
+  for (const address of addresses) assert.match(address ?? '', /^[a-z]+(-[a-z]+)*$/);
+  assert.equal(new Set(addresses).size, addresses.length);
+  assert.ok(!addresses.includes('sources') && !addresses.some((address) => existsSync(url(address))), 'this folder is already used');
+  globalThis.fetch = async (path) => new Response(readFileSync(url(path)));
+  const { inOrder } = await import('../js/content.js');
+  const all = inOrder.map((e) => e.address);
+  assert.equal(new Set(all).size, all.length);
+  for (const address of all) assert.match(address, /^[a-z-]+\/[a-z0-9-]+$/);
+  assert.equal(inOrder.find((e) => e.id === 'cantus-ideas').address, 'cantus-firmus/ideas');
+});

@@ -1,17 +1,15 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
-import { $, store, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, path, byId, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, t } from './content.js';
+import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
+import { ui, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
 
-const wanted = byId(new URLSearchParams(location.search).get('lesson'));
-const page = wanted?.reading ? wanted : path[0];
+const page = await openItem((e) => e.reading, path[0]);
 const step = stepOf(page);
-store.set('last', page.id);
 const examples = [];
 
 function exampleCard(data) {
@@ -90,7 +88,7 @@ const groups = () => step.groups.map((group) => el('section', 'card part', el('h
 
 const drawAll = () => examples.forEach((example) => example.draw());
 await startPage(ui, drawAll);
-document.title = page.title + ' · ' + ui.appName;
+document.title = titleOfPage(page);
 const text = page.html ? await loadHtml(page.html) : null;
 const next = el('div', 'onward', ...onward(page));
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.

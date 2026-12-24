@@ -3,7 +3,8 @@
 //     node tools/build.mjs          the live version
 //     node tools/build.mjs beta     the beta version
 //
-// It copies the app, and adds the service worker with a list of every file.
+// It copies the app, gives every page of the course a file at its own address, like cantus-firmus/ideas.html (a web
+// server shows that as cantus-firmus/ideas), and adds the service worker with a list of every file.
 
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -24,10 +25,63 @@ rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST);
 for (const name of APP) cpSync(join(ROOT, name), join(DIST, name), { recursive: true, filter: (path) => !path.endsWith('.DS_Store') });
 
+// ------------------------------------------------------------- addresses
+
+// Reads the course the way a page does.
+globalThis.fetch = async (path) => new Response(readFileSync(join(ROOT, path)));
+const { subjects, inOrder, stepOf, titleOfPage, ui } = await import('../js/content.js');
+
+const HOME = channel === 'beta' ? '/counterpunctually/' : '/'; // where the folder is on its web server
+const PAGES = {}; // address -> the page it shows, or for a subject its place on the first page
+const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const withBase = (html) => fillIn(html, '<head>', `<head>\n  <base href="${HOME}">`);
+function describe(html, title, about) {
+  const head = `<title>${escape(title)}</title>\n  <meta name="description" content="${escape(about)}">
+  <meta property="og:title" content="${escape(title)}">\n  <meta property="og:description" content="${escape(about)}">`;
+  return fillIn(html, '<title>Counterpunctually</title>', head);
+}
+function addPage(address, template, title, about) {
+  if (PAGES[address]) throw new Error('Two pages at ' + address);
+  PAGES[address] = template;
+  mkdirSync(join(DIST, address, '..'), { recursive: true });
+  writeFileSync(join(DIST, address + '.html'), withBase(describe(readFileSync(join(ROOT, template), 'utf8'), title, about)));
+}
+for (const e of inOrder) {
+  addPage(e.address, e.reading ? 'lesson.html' : e.quiz ? 'quiz.html' : 'exercise.html', titleOfPage(e), e.intro ?? stepOf(e).subject.about);
+}
+for (const file of readdirSync(join(ROOT, 'content/en/sources')).filter((name) => name.endsWith('.html'))) {
+  const title = /<h1[^>]*>(.*?)<\/h1>/s.exec(readFileSync(join(ROOT, 'content/en/sources', file), 'utf8'))[1].replace(/<[^>]*>/g, '');
+  addPage('sources/' + file.replace('.html', ''), 'source.html', `${title} · ${ui.appName}`, ui.subtitle);
+}
+// The address of a subject leads to its place on the first page.
+for (const { id, address, title, about } of subjects.filter((s) => s.steps.length)) {
+  PAGES[address] = '#' + id;
+  writeFileSync(join(DIST, address, 'index.html'), describe(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Counterpunctually</title>
+  <script>location.replace('${HOME}#${id}');</script>
+</head>
+<body><a href="${HOME}#${id}">${escape(title)}</a></body>
+</html>
+`, `${title} · ${ui.appName}`, about));
+}
+writeFileSync(join(DIST, '404.html'), withBase(readFileSync(join(ROOT, '404.html'), 'utf8')));
+// Links in the texts.
+for (const name of readdirSync(join(DIST, 'content/en')).filter((n) => n.endsWith('.html'))) {
+  const path = join(DIST, 'content/en', name);
+  writeFileSync(path, readFileSync(path, 'utf8').replaceAll('source.html?text=', 'sources/'));
+}
+
+// ------------------------------------------------------------- the service worker
+
 const hash = (data) => createHash('sha256').update(data).digest('hex').slice(0, 16);
+const made = new Set(Object.keys(PAGES).flatMap((address) => [address + '.html', address + '/index.html']));
 function list() {
   return Object.fromEntries(readdirSync(DIST, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
     .map((f) => relative(DIST, join(f.parentPath, f.name)).split(sep).join('/')).sort()
+    .filter((path) => path !== '404.html' && !made.has(path)) // the worker makes these from the page they show
     .map((path) => [path, hash(readFileSync(join(DIST, path)))]));
 }
 function fillIn(text, from, to) {
@@ -37,14 +91,16 @@ function fillIn(text, from, to) {
 
 // The build has a name made from its contents, so the same files always give the same name.
 const worker = readFileSync(join(ROOT, 'web/sw.js'), 'utf8');
-const build = hash(JSON.stringify(list()) + worker + channel);
+const build = hash(JSON.stringify([list(), PAGES]) + worker + channel);
 const buildFile = join(DIST, 'js/build.js');
-writeFileSync(buildFile, fillIn(fillIn(readFileSync(buildFile, 'utf8'), "BUILD = 'dev'", `BUILD = '${build}'`), "CHANNEL = ''", `CHANNEL = '${channel}'`));
+writeFileSync(buildFile, fillIn(fillIn(fillIn(readFileSync(buildFile, 'utf8'), "BUILD = 'dev'", `BUILD = '${build}'`), "CHANNEL = ''", `CHANNEL = '${channel}'`),
+  'OWN_ADDRESSES = false', 'OWN_ADDRESSES = true'));
 
 const files = list();
 const first = Object.keys(files).filter((path) => !LATER.test(path));
-writeFileSync(join(DIST, 'sw.js'), fillIn(fillIn(fillIn(worker, '__BUILD__', build),
+writeFileSync(join(DIST, 'sw.js'), fillIn(fillIn(fillIn(fillIn(worker, '__BUILD__', build),
+  '{}; /* PAGES */', JSON.stringify(PAGES) + ';'),
   '{}; /* FILES */', JSON.stringify(files) + ';'), '[]; /* FIRST */', JSON.stringify(first) + ';'));
 
 const size = first.reduce((sum, path) => sum + readFileSync(join(DIST, path)).length, 0);
-console.log(`dist/ is ready: ${channel || 'live'} build ${build}, ${Object.keys(files).length} files, ${(size / 1e6).toFixed(1)} MB for a first visit before compression`);
+console.log(`dist/ is ready: ${channel || 'live'} build ${build}, ${Object.keys(files).length} files, ${Object.keys(PAGES).length} addresses, ${(size / 1e6).toFixed(1)} MB for a first visit before compression`);

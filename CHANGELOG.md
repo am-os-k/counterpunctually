@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 (24 December 2026)
+
+- Online, every page of the course has its own address, like `cantus-firmus/ideas` or `second-species/mistake-4`: a subject's `address` in `content/course.json` and a name made from the id. `cantus-firmus` alone leads to that subject on the first page.
+- `tools/build.mjs` makes a file for each address, with its own title and description for search engines and shared links. The service worker makes the same pages from the few it keeps, so the download stays small and they work offline.
+- Older links, like `lesson.html?lesson=cantus-ideas`, move on to the new address. An unknown address shows `404.html`, which finds a page that has moved by the last part of its address.
+- Ids, saved work and counts stay as they were. In the folder on your own computer the links keep the older form.
+
 ## 0.14.1 (24 December 2026)
 
 - On a small phone screen in fifth species, the note lengths and the tools fit in one row. While the piano is open, its black keys replace the buttons for sharp, flat and natural.

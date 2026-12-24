@@ -8,6 +8,7 @@ const NAME = 'counterpunctually-';
 const CACHE = NAME + '__BUILD__';
 const FILES = {}; /* FILES */ // every file -> the start of its sha256
 const FIRST = []; /* FIRST */ // fetched at once; sounds and pictures follow when they are first used
+const PAGES = {}; /* PAGES */ // address, like cantus-firmus/ideas -> the page it shows, or a place on the first page
 const LIST = '__files';
 
 const address = (path) => new URL(path, self.registration.scope).href;
@@ -66,14 +67,27 @@ self.addEventListener('message', (event) => {
   if (event.data === 'complete') event.waitUntil(complete().catch(() => {}));
 });
 
+async function getFile(path) {
+  const cache = await caches.open(CACHE);
+  return (await cache.match(address(path))) ?? fetchAndKeep(path, cache);
+}
+
+// Hundreds of addresses share a few pages. In each, <base> says where the other files are.
+async function showPage(path) {
+  const file = await getFile(path);
+  if (!file.ok) return file;
+  const html = (await file.text()).replace('<head>', `<head><base href="${self.registration.scope}">`);
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
   const wanted = decodeURIComponent(new URL(request.url).pathname.slice(new URL(self.registration.scope).pathname.length)) || 'index.html';
+  const page = Object.hasOwn(PAGES, wanted) ? PAGES[wanted] : null;
+  if (page?.startsWith('#')) return event.respondWith(Response.redirect(address(page)));
+  if (page) return event.respondWith(showPage(page));
   const path = [wanted, wanted + '.html'].find((name) => Object.hasOwn(FILES, name));
   if (!path) return;
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    return (await cache.match(address(path))) ?? fetchAndKeep(path, cache);
-  })());
+  event.respondWith(getFile(path));
 });

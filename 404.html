@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Counterpunctually</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Set the theme before anything is drawn, so the page doesn't flash.
+    try { document.documentElement.dataset.theme = localStorage.getItem('cc.theme') || ''; } catch {}
+    // Installed on an iPhone: css/style.css keeps the top free there.
+    if (navigator.standalone) document.documentElement.classList.add('ios-app');
+    // The browser may offer to install the app before the rest has loaded. js/install.js uses it.
+    addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); window.installPrompt = event; });
+  </script>
+  <script type="module" src="js/lost.js"></script>
+</head>
+<body>
+  <!-- Words marked data-t come from content/en/ui.json -->
+  <header>
+    <a class="app-name" href="./" data-t="appName"></a>
+    <span class="spacer"></span>
+    <button id="help" class="quiet" data-t="help"></button>
+    <details id="more" class="popup"><summary class="quiet" data-t="more"></summary><div class="menu"></div></details>
+    <button id="theme" class="quiet" data-label="theme"></button>
+  </header>
+
+  <main id="lost"></main>
+
+  <dialog id="dialog">
+    <div id="dialog-body"></div>
+    <form method="dialog"><button class="main" data-t="close"></button></form>
+  </dialog>
+</body>
+</html>

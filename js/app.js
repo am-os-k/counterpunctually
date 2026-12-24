@@ -11,7 +11,7 @@ import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
 import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, byFux, bellermann, inOrder, stepOf, titleOf, ruleLink, onward, t } from './content.js';
+import { ui, words, lessons, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, onward, t } from './content.js';
 import { drawPath } from './path.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
 
@@ -20,13 +20,10 @@ import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './m
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
 
-// The address says what to open: ?exercise=fux-d-above or ?drill=pupil-1.
-// Without either, the last one opens again.
-const address = new URLSearchParams(location.search);
-const wanted = address.get('exercise') ?? address.get('drill') ?? store.get('last', '');
-const here = inOrder.filter((e) => !e.quiz && !e.reading); // those have their own pages
-const chosen = here.find((e) => e.id === wanted) ?? here[0];
-store.set('last', chosen.id);
+// The address says what to open. Without one, the last exercise opens again.
+const isExercise = (e) => !e.quiz && !e.reading; // those have their own pages
+const here = inOrder.filter(isExercise);
+const chosen = await openItem(isExercise, here.find((e) => e.id === store.get('last', '')) ?? here[0]);
 
 const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
 const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
@@ -991,7 +988,7 @@ function openFirstEmpty() {
 await startPage(ui, () => drawScore());
 if (bellermann.includes(chosen) || chosen.by) $('[data-view=fux]').textContent = t('possibleAnswer');
 $('#title').textContent = titleOf(chosen);
-document.title = titleOf(chosen) + ' · ' + t('appName');
+document.title = titleOfPage(chosen);
 drawPath(chosen);
 $('#source').textContent = sourceOf(chosen);
 buildPiano($('#piano'), ex.range, (midi) => writeMidi(midi, false), ex.signature);

@@ -1,7 +1,7 @@
 // The page that asks the questions of quiz.js, one at a time.
 
 import { $, $$, store, el, fill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, intervals, speciesExercises, titleOf, stepOf, onward } from './content.js';
+import { ui, words, lessons, intervals, speciesExercises, titleOf, titleOfPage, openItem, stepOf, onward } from './content.js';
 import { drawPath } from './path.js';
 import { makeQuestions, problemOf, CHOICES } from './quiz.js';
 import { interval, pretty } from './music.js';
@@ -11,9 +11,7 @@ import { makeExample, stopExample } from './example.js';
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
 
-const wanted = new URLSearchParams(location.search).get('quiz');
-const quiz = intervals.find((e) => e.quiz && e.id === wanted) ?? intervals[0];
-store.set('last', quiz.id);
+const quiz = await openItem((e) => e.quiz, intervals[0]);
 const text = lessons.quiz;
 
 let left = makeQuestions(quiz, speciesExercises); // the first one is on the screen
@@ -91,7 +89,7 @@ function draw() {
 
 
 await startPage(ui, () => left.length && !example.node.hidden && example.draw());
-document.title = titleOf(quiz) + ' · ' + ui.appName;
+document.title = titleOfPage(quiz);
 $('#title').textContent = titleOf(quiz);
 $('#mode-help').textContent = (stepOf(quiz).items[0] === quiz ? stepOf(quiz).about + ' ' : '') + (quiz.byEar ? text.byEarHelp + ' ' : '') + text.help;
 drawPath(quiz);

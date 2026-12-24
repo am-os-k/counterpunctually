@@ -35,6 +35,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
 | `content/en/` | every text the page shows, ready to be translated |
 | `content/course.json` | the order of subjects, steps, pages and exercises |
+| `404.html`, `js/lost.js` | for an address that doesn't exist |
 | `content/exercises/` | the melodies and answers |
 | `tools/find-answer.mjs` | looks for a good answer to a given melody |
 | `js/store.js` | what you have done, kept in the browser, and backup files |
@@ -53,6 +54,8 @@ On your own computer there is no build step: change a file and reload the page.
 - A push to the branch `beta` is tested and then published at https://am-os-k.github.io/counterpunctually/.
 - Work happens on branches. When it is ready it goes to `beta`, and from there to `main`.
 - People's progress is saved under the ids of the exercises, so an id never changes. After adding exercises, run `node tools/ids.mjs`.
+- Online each page has its own address: the `address` of its subject in `content/course.json`, and a name made from its id (`js/content.js`). A new subject needs an address, which then never changes. Make links with `addressOf(e)`.
+- `tools/build.mjs` knows where each version stands on its web server: the beta in `/counterpunctually/`, the live one at the top.
 - New kinds of progress can be added under a new key, without changing the server. When the shape of an existing piece changes, raise `FORMAT` in `js/store.js`; a test tells you if you forget.
 - The function in `server/` keeps working with apps of every age: add to it, but never change what a request means.
 

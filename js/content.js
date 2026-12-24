@@ -1,6 +1,6 @@
 // Loads the texts and exercises, and knows their order and names.
 
-import { load, link, el, fill, store, addressOf } from './page.js';
+import { load, link, el, fill, store, addressOf, pathHere, showsItem } from './page.js';
 
 export const [ui, words, lessons, course, speciesExercises, drills, tunes, intervals, bellermann, collection, onMelodies,
   words2, species2Fux, species2Drills, species2Melodies, words3, species3Fux, species3Drills, species3Melodies,
@@ -58,12 +58,38 @@ export const subjects = course.map((subject) => {
 });
 export const steps = subjects.flatMap((subject) => subject.steps);
 export const stepOf = (e) => steps.find((step) => [...step.items, ...step.groups.flatMap((g) => g.items)].includes(e));
+
+// Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
+// addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
+const nameOf = (id) => id.replace(/^(second|third|fourth|fifth)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|second|third|fourth|fifth)-/, '');
+for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
+
 // The path you follow with "Next": everything except the exercises for further practice.
 export const path = steps.flatMap((step) => step.items);
 export const inOrder = steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)]);
 
 export const isDone = (e) => store.get('done.' + e.id, false);
 export const isStepDone = (step) => !step.page && step.items.every(isDone);
+
+export const titleOfPage = (e) => `${titleOf(e)} · ${stepOf(e).subject.title} · ${ui.appName}`;
+
+// The item that an address belongs to. One that has moved to another subject is found by its name.
+export function byAddress(address) {
+  const path = address.replace(/(\.html|\/)$/, '');
+  const name = path.split('/').pop();
+  const same = inOrder.filter((e) => e.id === name || e.address.split('/').pop() === name);
+  return inOrder.find((e) => e.address === path) ?? (same.length === 1 ? same[0] : undefined);
+}
+
+// The item this page was opened for, or the other one if it isn't one for this page.
+export async function openItem(fits, other) {
+  const old = [...new URLSearchParams(location.search).values()].map(byId).find(Boolean); // lesson.html?lesson=cantus-ideas
+  const wanted = old ?? byAddress(pathHere());
+  const item = wanted && fits(wanted) ? wanted : other;
+  store.set('last', item.id);
+  await showsItem(item.id, item.address);
+  return item;
+}
 
 // Where a rule is explained: the page and the place on it. An exercise looks in its own subject first,
 // then in the ones before it, because many rules are shared, and last in the ones after it.

@@ -5,7 +5,7 @@
 // It uses Chrome, or the browser that CHROME points to.
 
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
@@ -22,10 +22,9 @@ let asked = [];
 const server = createServer((request, response) => {
   const path = decodeURIComponent(new URL(request.url, 'http://x').pathname).slice(BASE.length) || 'index.html';
   asked.push(path);
-  try {
-    const data = readFileSync(join(folder, path));
-    response.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'text/plain' }).end(data);
-  } catch { response.writeHead(404).end(); }
+  // Like GitHub Pages: "a/b" is the file a/b.html or a/b/index.html, and anything unknown is 404.html.
+  const file = [path, path + '.html', join(path, 'index.html')].find((name) => statSync(join(folder, name), { throwIfNoEntry: false })?.isFile());
+  response.writeHead(file ? 200 : 404, { 'Content-Type': TYPES[extname(file ?? '404.html')] ?? 'text/plain' }).end(readFileSync(join(folder, file ?? '404.html')));
 }).listen(0, '127.0.0.1');
 await new Promise((done) => server.once('listening', done));
 const home = `http://127.0.0.1:${server.address().port}${BASE}`;
@@ -49,8 +48,13 @@ async function step(name, run) {
   console.log('✓ ' + name);
 }
 
-const PAGES = ['', 'lesson.html?lesson=cantus-ideas', 'lesson.html?lesson=cantus-leaps', 'lesson.html?lesson=species1-more', 'quiz.html?quiz=consonance-2',
-  'exercise.html?exercise=fux-d-above', 'exercise.html?exercise=own-1', 'exercise.html?drill=pupil-1', 'source.html?text=bellermann-melody', 'install.html'];
+const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/leaps', 'first-species/more', 'first-species/consonance-2',
+  'first-species/fux-d-above', 'cantus-firmus/own-1', 'first-species/pupil-1', 'sources/bellermann-melody', 'install'];
+// Older links, and what they lead to now.
+const MOVED = { 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas', 'lesson.html?lesson=cantus-leaps#sixths': 'cantus-firmus/leaps#sixths', 'quiz.html?quiz=consonance-2': 'first-species/consonance-2',
+  'exercise.html?exercise=fux2-d-above': 'second-species/fux2-d-above', 'exercise.html?drill=second-1': 'second-species/mistake-1', 'source.html?text=fux-first-species': 'sources/fux-first-species',
+  'cantus-firmus': '#cantus', 'first-species/': '#species1' };
+const at = (page, address) => page.waitForURL(home + address, { timeout: 10000 });
 
 try {
   for (const [name, options] of [['computer', { viewport: { width: 1280, height: 800 } }], ['phone', { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }]]) {
@@ -66,6 +70,34 @@ try {
     });
   }
 
+  await step('links on a page, older links and wrong ones lead to the right place', async () => {
+    const { context, page } = await open({ serviceWorkers: 'block' });
+    await page.goto(home + 'cantus-firmus/ideas');
+    await ready(page);
+    const links = await page.evaluate(() => [...document.links].map((a) => a.href));
+    assert.ok(links.includes(home + 'sources/bellermann-melody') && links.includes(home + 'cantus-firmus/even') && links.includes(home + '#cantus'), links.join(' '));
+    assert.deepEqual(links.filter((href) => href.startsWith(home) && /\.html/.test(href)), []);
+    for (const [from, to] of Object.entries({ ...MOVED, 'cantus-firmus/leaps?from=mail': 'cantus-firmus/leaps?from=mail' })) {
+      await page.goto(home + from);
+      await at(page, to);
+      await ready(page);
+      if (to.includes('?')) assert.equal(await page.evaluate(() => document.documentElement.dataset.item), 'cantus-leaps');
+    }
+    assert.deepEqual(problems.splice(0), []);
+    // These come with the status 404, which the browser reports.
+    for (const [from, to] of [['cantus-firmus/ideas/', 'cantus-firmus/ideas'], ['fux-d-above', 'first-species/fux-d-above'], ['another/subject/pupil-1', 'first-species/pupil-1']]) {
+      await page.goto(home + from);
+      await at(page, to);
+      await ready(page);
+    }
+    await page.goto(home + 'cantus-firmus/nothing');
+    await page.waitForSelector('#lost a');
+    await page.click('#lost a');
+    await at(page, '');
+    assert.ok(problems.splice(0).every((p) => p.includes('404')));
+    await context.close();
+  });
+
   const { context, page } = await open({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
   await step('works without internet after one visit', async () => {
     await page.goto(home);
@@ -74,8 +106,14 @@ try {
     for (const path of PAGES.filter((p) => !p.startsWith('source'))) {
       await page.goto(home + path);
       await ready(page);
+      assert.equal(page.url(), home + path);
     }
-    await page.goto(home + 'exercise.html?exercise=fux-d-above');
+    for (const [from, to] of Object.entries(MOVED).filter(([p]) => !p.startsWith('source') && !p.endsWith('/'))) {
+      await page.goto(home + from);
+      await at(page, to);
+      await ready(page);
+    }
+    await page.goto(home + 'first-species/fux-d-above');
     await ready(page);
     await page.click('#play');
     await page.waitForSelector('.playing-bar');
@@ -83,7 +121,7 @@ try {
   });
 
   await step('progress goes into a file and into another browser', async () => {
-    await page.goto(home + 'exercise.html?exercise=fux-d-above');
+    await page.goto(home + 'first-species/fux-d-above');
     await ready(page);
     await page.keyboard.press('Escape');
     await page.click('#score', { position: { x: 5, y: 5 } });
@@ -144,7 +182,7 @@ try {
     await page.waitForSelector('#more.has-update');
     assert.deepEqual(asked.filter((p) => p !== 'sw.js'), ['css/style.css']);
     // It waits until you choose, also on the next page.
-    await page.goto(home + 'install.html');
+    await page.goto(home + 'install');
     await page.waitForSelector('#more.has-update');
     await page.click('#more summary');
     // The text stays inside the box and in line with the other items, also on a phone.
@@ -187,7 +225,7 @@ try {
       }
     });
     await context.setOffline(true);
-    await page.goto(home + 'exercise.html?exercise=own-1');
+    await page.goto(home + 'cantus-firmus/own-1');
     await ready(page);
   });
 } finally {

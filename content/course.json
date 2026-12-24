@@ -1,6 +1,7 @@
 [
  {
   "id": "cantus",
+  "address": "cantus-firmus",
   "steps": [
    {
     "id": "ideas",
@@ -79,6 +80,7 @@
  },
  {
   "id": "species1",
+  "address": "first-species",
   "steps": [
    {
     "id": "ideas",
@@ -225,6 +227,7 @@
  },
  {
   "id": "species2",
+  "address": "second-species",
   "steps": [
    {
     "id": "ideas",
@@ -347,6 +350,7 @@
  },
  {
   "id": "species3",
+  "address": "third-species",
   "steps": [
    {
     "id": "ideas",
@@ -466,6 +470,7 @@
  },
  {
   "id": "species4",
+  "address": "fourth-species",
   "steps": [
    {
     "id": "ideas",
@@ -585,6 +590,7 @@
  },
  {
   "id": "species5",
+  "address": "fifth-species",
   "steps": [
    {
     "id": "ideas",

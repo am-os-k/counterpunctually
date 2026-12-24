@@ -1,9 +1,9 @@
 // The More menu at the top of every page: what's new, progress, installing and feedback. A new version shows here too.
 
-import { $, el, load, loadHtml, fill, openDialog } from './page.js';
+import { $, el, load, loadHtml, fill, openDialog, pathHere } from './page.js';
 import { allEntries, makeBackup, readBackup, restore } from './store.js';
 import { loadUpdate, updateReady } from './install.js';
-import { CHANNEL } from './build.js';
+import { CHANNEL, OWN_ADDRESSES } from './build.js';
 import { readCode, showCode } from './code.js';
 import { canCount, isCounting, setCounting, startCounting } from './count.js';
 import { SERVER, ask, changeCode, joinSync, removeCopy, startSync, startSyncing, stopHere, syncNow, syncState } from './sync.js';
@@ -45,7 +45,7 @@ export async function startMenu() {
       el('small', 'soft', fill(CHANNEL ? words.versionBeta : words.version, { version }))),
     SERVER ? item(words.sync, showSync, syncNote) : '',
     item(words.progress, showProgress),
-    item(words.install, () => location.assign('install.html')),
+    item(words.install, () => location.assign(OWN_ADDRESSES ? 'install' : 'install.html')),
     item(words.feedback, showFeedback),
   );
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
@@ -161,7 +161,7 @@ function showFeedback() {
   text.value = draft;
   const problem = statusLine();
   text.oninput = () => { draft = text.value; problem.textContent = ''; };
-  const about = `${version}${CHANNEL && ' ' + CHANNEL}, ${location.pathname.split('/').pop() + location.search || 'index.html'}`;
+  const about = `${version}${CHANNEL && ' ' + CHANNEL}, ${pathHere() + location.search || 'index.html'}`;
   const start = [el('h2', '', words.feedback), el('p', '', say.text), el('label', 'message', say.label, text)];
   const checked = (run) => () => {
     if (text.value.trim()) return run(text.value.trim());

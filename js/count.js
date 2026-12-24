@@ -74,9 +74,8 @@ export function startCounting(version) {
   if (!state.month && !Object.keys(allEntries()).some((key) => key.startsWith('done.'))) names.push('new');
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) names.push('as.app');
   if (syncState()) names.push('with.sync');
-  const id = [...new URLSearchParams(location.search).values()].find((value) => /^[a-z0-9-]{1,60}$/.test(value));
   const page = location.pathname.split('/').pop().replace('.html', '');
-  names.push('open.' + (id ?? (/^(index)?$/.test(page) ? 'home' : page)));
+  names.push('open.' + (document.documentElement.dataset.item ?? (/^(index)?$/.test(page) ? 'home' : page)));
   count(...names);
   write({ ...read(), week: mondayOf(now), month: dayOf(now).slice(0, 7) });
   if (read().waiting?.length) plan();
