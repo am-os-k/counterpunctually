@@ -26,9 +26,22 @@
     "more": "More melodies, mistakes and listening."
    }
   },
+  "species2": {
+   "title": "Second species",
+   "about": "Two notes against one, and the first dissonances.",
+   "done": "You have finished second species. You know what makes the two halves of a bar different, you can let a dissonance pass, and you have written flowing lines above and below a melody.",
+   "steps": {
+    "ideas": "Why the two halves of a bar are not the same, and what that makes possible.",
+    "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "mistakes": "The first line is by Fux’s pupil. Say where it goes wrong and why, then repair it.",
+    "practice": "Write two notes against each note of Fux’s melodies.",
+    "test": "On your own, without help.",
+    "more": "More melodies and mistakes."
+   }
+  },
   "florid": {
-   "title": "Second to fifth species",
-   "about": "Two voices with shorter notes, passing notes and suspensions."
+   "title": "Third to fifth species",
+   "about": "Four notes against one, suspensions, and all of them together."
   },
   "moreVoices": {
    "title": "Three and four voices",
@@ -1814,8 +1827,779 @@
   "species1-melodies": {
    "title": "Write against any melody",
    "intro": "All the melodies you can study in the first subject. Choose one, listen to it, and write your own line above or below it.",
-   "write": true,
+   "write": 1,
    "studies": "cantus-study"
+  },
+  "species2-ideas": {
+   "title": "The ideas",
+   "html": "species2-ideas",
+   "questions": [
+    {
+     "ask": "Which half of the bar must always be a consonance?",
+     "answers": [
+      "The weak half",
+      "The strong half",
+      "Either one, as long as the other is a dissonance"
+     ],
+     "right": 1,
+     "why": "The strong half falls on the ear more. The weak half may be a consonance or a passing dissonance."
+    },
+    {
+     "ask": "When may the note in the weak half be a dissonance?",
+     "answers": [
+      "When it fills the space of a third by step",
+      "When it is reached by a leap",
+      "Whenever the next note is a consonance"
+     ],
+     "right": 0,
+     "why": "It comes by step and goes on by step in the same direction. You then hear a path from one consonance to the next."
+    },
+    {
+     "ask": "Two strong halves in a row are fifths, with a note a third away between them. What does Fux say?",
+     "answers": [
+      "That is fine, because there is a note between them",
+      "That is fine if the voices move in contrary motion",
+      "The ear skips over the short note and hears two fifths in a row"
+     ],
+     "right": 2,
+     "why": "The note is regarded “as if it had not been added”. A leap of a fourth or more does separate the fifths."
+    },
+    {
+     "ask": "How do you fill the last bar but one above the cantus firmus?",
+     "answers": [
+      "A sixth, then a fifth",
+      "A fifth, then a major sixth",
+      "An octave, then a third"
+     ],
+     "right": 1,
+     "why": "The sixth is the close you know, and the fifth leads into it by step."
+    },
+    {
+     "ask": "Why should a dissonance not turn back to the note it came from?",
+     "answers": [
+      "The line then only decorates one note and goes nowhere",
+      "It is too hard to sing",
+      "It makes parallel fifths"
+     ],
+     "right": 0,
+     "why": "Schenker says that the three notes join into one, as if a single note had been unfolded."
+    }
+   ]
+  },
+  "species2-halves": {
+   "title": "Strong and weak",
+   "intro": "The first half of each bar carries the weight. The second half leads on, and that gives a dissonance its place.",
+   "rules": [
+    {
+     "rule": "A consonance in the strong half",
+     "id": "strong",
+     "text": "This is the note the ear holds on to.",
+     "marks": [
+      "strongDissonance"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The second bar begins with a fourth.",
+       "notes": [
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "D4"
+       ],
+       "slots": 2,
+       "bars": [
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now it begins with a sixth, and the fifth follows in the weak half.",
+       "notes": [
+        "A4",
+        "B4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "D4"
+       ],
+       "slots": 2
+      }
+     ]
+    },
+    {
+     "rule": "A dissonance only in passing",
+     "id": "passing",
+     "text": "It fills the space between two notes a third apart, by step and in one direction.",
+     "marks": [
+      "dissonanceLeap",
+      "dissonanceBack"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "This is Fux’s first example. A fifth and a third, with a fourth in between.",
+       "notes": [
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "C4",
+        "C4"
+       ],
+       "slots": 2
+      },
+      {
+       "good": true,
+       "say": "The same below a melody.",
+       "notes": [
+        "C4",
+        "B3",
+        "A3"
+       ],
+       "cantus": [
+        "E4",
+        "C4"
+       ],
+       "slots": 2,
+       "below": true
+      },
+      {
+       "good": false,
+       "say": "The line leaps to a seventh. You hear it stick out.",
+       "notes": [
+        "E4",
+        "B4",
+        "A4"
+       ],
+       "cantus": [
+        "C4",
+        "F4"
+       ],
+       "slots": 2,
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": false,
+       "say": "The fourth turns back to the note it came from. Bellermann calls this a neighbour note.",
+       "notes": [
+        "G4",
+        "F4",
+        "G4"
+       ],
+       "cantus": [
+        "C4",
+        "E4"
+       ],
+       "slots": 2,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Leap only between consonances",
+     "id": "leaps2",
+     "text": "When both notes of the bar are consonances you can go where you like, as long as the line is easy to sing.",
+     "marks": [
+      "dissonanceLeap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The opening of Fux’s own line in D. In every leap both notes are consonances.",
+       "notes": [
+        "A4",
+        "D5",
+        "A4",
+        "B4",
+        "C5",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": 2
+      },
+      {
+       "good": false,
+       "say": "Leaping away from a seventh.",
+       "notes": [
+        "G4",
+        "B4",
+        "E5"
+       ],
+       "cantus": [
+        "C4",
+        "C5"
+       ],
+       "slots": 2,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species2-between": {
+   "title": "From bar to bar",
+   "intro": "Between two bars both voices move, so the rules of first species return. But the ear also connects the strong halves with each other.",
+   "rules": [
+    {
+     "rule": "No fifths or octaves in two strong halves in a row",
+     "id": "beats",
+     "text": "A note only a third away does not hide them.",
+     "marks": [
+      "parallelBeats"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph’s mistake. Three fifths in the strong halves, with thirds in between.",
+       "notes": [
+        "D5",
+        "B4",
+        "C5",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "slots": 2,
+       "bars": [
+        1,
+        3,
+        5
+       ]
+      },
+      {
+       "good": false,
+       "say": "This is how the ear hears it, says his teacher.",
+       "notes": [
+        "D5",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "bars": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "good": false,
+       "say": "With octaves it is the same.",
+       "notes": [
+        "D5",
+        "B4",
+        "C5",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "B3"
+       ],
+       "slots": 2,
+       "bars": [
+        1,
+        3,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same octaves with leaps of a fourth. Now the ear forgets the first one, and Fux writes “good” beside it.",
+       "notes": [
+        "D5",
+        "A4",
+        "C5",
+        "G4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "B3"
+       ],
+       "slots": 2
+      }
+     ]
+    },
+    {
+     "rule": "No hidden ones between the strong halves",
+     "id": "beats-hidden",
+     "text": "If both voices go the same way from one strong half into a fifth or octave in the next, a step or a third in between does not help.",
+     "marks": [
+      "hiddenBeats"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "From a third into a fifth, both downwards. The note between them is only a third away.",
+       "notes": [
+        "B4",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "G4",
+        "D4"
+       ],
+       "slots": 2,
+       "bars": [
+        1,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "From a sixth into a fifth, also downwards. Here Fux puts a leap of a fourth in between, and that is enough.",
+       "notes": [
+        "C5",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 2
+      }
+     ]
+    },
+    {
+     "rule": "Take care at the bar line",
+     "id": "barline",
+     "text": "From the weak half into the next bar both voices move together. There the rule of first species holds: never in the same direction into a fifth or octave.",
+     "marks": [
+      "parallelPerfect",
+      "hiddenPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A fifth in the weak half and another right after it.",
+       "notes": [
+        "D5",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "slots": 2,
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same melody, with a sixth after the bar line.",
+       "notes": [
+        "D5",
+        "A4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "E4"
+       ],
+       "slots": 2
+      }
+     ]
+    }
+   ]
+  },
+  "species2-lines": {
+   "title": "A line that keeps moving",
+   "intro": "Your line now has nearly twenty notes. It should flow like a melody, and it needs space to do so.",
+   "rules": [
+    {
+     "rule": "Do not repeat a note",
+     "id": "repeat2",
+     "text": "In first species that was allowed. Bellermann asks for a melody that keeps moving here.",
+     "marks": [
+      "repeated2"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The line stops on A.",
+       "notes": [
+        "F4",
+        "A4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "D4"
+       ],
+       "slots": 2,
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now it goes on.",
+       "notes": [
+        "F4",
+        "G4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "D4"
+       ],
+       "slots": 2
+      }
+     ]
+    },
+    {
+     "rule": "A unison only in the weak half",
+     "id": "unison2",
+     "text": "There it goes by quickly. Bellermann likes it best when the line then steps back the way it came.",
+     "marks": [
+      "strongUnison"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The second bar begins with a unison.",
+       "notes": [
+        "A4",
+        "G4",
+        "F4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4"
+       ],
+       "slots": 2,
+       "bars": [
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "The unison comes in the weak half, and the line steps back up.",
+       "notes": [
+        "A4",
+        "B4",
+        "A4",
+        "F4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4"
+       ],
+       "slots": 2
+      }
+     ]
+    },
+    {
+     "rule": "Make room with a sixth or an octave",
+     "id": "room",
+     "text": "When the voices have come so close that you “hardly know where to go”, Fux leaps a minor sixth or an octave.",
+     "marks": [
+      "sixthDown2"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s example with a minor sixth.",
+       "notes": [
+        "E4",
+        "C5",
+        "B4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "E4"
+       ],
+       "slots": 2
+      },
+      {
+       "good": true,
+       "say": "And with an octave.",
+       "notes": [
+        "E4",
+        "E5",
+        "D5",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "C4",
+        "F4",
+        "G4"
+       ],
+       "slots": 2
+      },
+      {
+       "good": false,
+       "say": "A minor sixth downwards is harder to sing. Fux does it twice, but it is worth another look.",
+       "notes": [
+        "E5",
+        "C5",
+        "E4",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "C4",
+        "C4",
+        "F4"
+       ],
+       "slots": 2,
+       "bars": [
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species2-more": {
+   "title": "Further practice",
+   "intro": "“The drop hollows the stone, not by force, but by falling often,” says Fux. Do as many of these as you like, in any order.",
+   "groups": {
+    "melodies": "Your own line against any melody",
+    "fux": "More melodies by Fux",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "species2-melodies": {
+   "title": "Write against any melody",
+   "intro": "The same melodies as before, now with two notes in each bar. Choose one, listen to it, and write your own line above or below it.",
+   "write": 2,
+   "studies": "cantus-study"
+  },
+  "species2-ends": {
+   "title": "Beginning and ending",
+   "intro": "Fux advises you to look at the ending before you begin to write. In this species it nearly always goes the same way.",
+   "rules": [
+    {
+     "rule": "A fifth, then the close",
+     "id": "close2",
+     "text": "The last bar but one has a fifth and then the note that leads home.",
+     "marks": [
+      "closeAbove2",
+      "closeBelow2",
+      "closeFifth",
+      "ending"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Above: a fifth and a major sixth, opening out to the octave.",
+       "notes": [
+        "D5",
+        "A4",
+        "B4",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": 2
+      },
+      {
+       "good": true,
+       "say": "Below: a fifth and a minor third, closing in to the unison.",
+       "notes": [
+        "D4",
+        "D3",
+        "A3",
+        "C#4",
+        "D4"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": 2,
+       "below": true
+      },
+      {
+       "good": false,
+       "say": "A fifth that stays too low. The close is missing.",
+       "notes": [
+        "D5",
+        "A4",
+        "B4",
+        "G4",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": 2,
+       "bars": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Below the melody in E, a sixth first",
+     "id": "close-e",
+     "text": "A fifth below F would be B, and that is a dissonance. Joseph chooses a sixth, and his teacher is delighted.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph’s ending: a sixth and a minor third.",
+       "notes": [
+        "C4",
+        "B3",
+        "A3",
+        "D4",
+        "E4"
+       ],
+       "cantus": [
+        "E4",
+        "F4",
+        "E4"
+       ],
+       "slots": 2,
+       "below": true
+      }
+     ]
+    },
+    {
+     "rule": "In A, raise two notes",
+     "id": "close-a",
+     "text": "The close needs G♯, as in first species. A fifth above B needs F♯, and it also makes the step up to G♯ easy to sing.",
+     "marks": [
+      "foreignNoteA"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s ending above the melody in A: a fifth, a major sixth and the octave.",
+       "notes": [
+        "C5",
+        "E4",
+        "F#4",
+        "G#4",
+        "A4"
+       ],
+       "cantus": [
+        "C4",
+        "B3",
+        "A3"
+       ],
+       "slots": 2
+      }
+     ]
+    },
+    {
+     "rule": "You may begin with a rest",
+     "id": "rest",
+     "text": "The line comes in halfway through the bar. That lets you hear both voices from the start, and Fux does it in all but one of his examples.",
+     "marks": [
+      "startAbove",
+      "startBelow"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s line above the melody in E comes in on a fifth.",
+       "notes": [
+        "B4",
+        "C5",
+        "B4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "slots": "rest"
+      },
+      {
+       "good": false,
+       "say": "A sixth to begin with. The first note is still the beginning, so it has to be a perfect consonance.",
+       "notes": [
+        "C5",
+        "E5",
+        "C5",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "slots": "rest",
+       "bars": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
   }
  },
  "marks": {

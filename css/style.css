@@ -136,7 +136,7 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 .play-here path { fill: var(--accent); }
 .label.bar-number { font-size: 9px; fill: var(--soft); text-anchor: middle; }
 .label.interval { font-size: 11px; font-weight: 600; text-anchor: middle; }
-.interval.perfect { fill: var(--accent); } .interval.imperfect { fill: var(--good); } .interval.dissonant { fill: var(--bad); }
+.interval.perfect { fill: var(--accent); } .interval.imperfect { fill: var(--good); } .interval.dissonant { fill: var(--bad); } .interval.passing { fill: var(--ink); }
 .label.move { font-size: 10px; fill: var(--soft); text-anchor: middle; }
 .label.move.wrong { fill: var(--bad); font-weight: 600; }
 .ring { fill: none; stroke: var(--accent); stroke-width: 1; }

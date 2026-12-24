@@ -1,0 +1,74 @@
+{
+ "marks": {
+  "strongDissonance": {
+   "title": "Dissonance in the strong half",
+   "why": "This makes {anInterval} in the strong half of the bar. The ear holds on to that note, so it must be a consonance: a third, fifth, sixth, octave or tenth."
+  },
+  "strongUnison": {
+   "title": "Unison in the strong half",
+   "why": "Both voices sing the same note, so one of them seems to disappear. Inside an exercise the unison is only allowed in the weak half of a bar."
+  },
+  "dissonanceLeap": {
+   "title": "Leap with a dissonance",
+   "why": "The note in the weak half makes {anInterval}, a dissonance. It has to be reached by step and left by step. If you want to leap here, choose a consonance."
+  },
+  "dissonanceBack": {
+   "title": "Dissonance that turns back",
+   "why": "The note in the weak half makes {anInterval}, a dissonance, and your line steps back from it. A passing note goes on in the same direction, so that it fills the space of a third."
+  },
+  "parallelBeats": {
+   "title": "Parallel perfect intervals in the strong halves",
+   "why": "Two strong halves in a row make {anInterval}. The note between them is too close to hide that: the ear skips over it. Only a leap of a fourth or more separates them."
+  },
+  "hiddenBeats": {
+   "title": "Hidden perfect interval in the strong half",
+   "why": "From one strong half to the next, both voices move in the same direction into {anInterval}. The note between them is too close to change that. A leap of a fourth or more would, and so would contrary motion."
+  },
+  "repeated2": {
+   "title": "Repeated note",
+   "why": "Your line stays on the same note. In second species it keeps moving."
+  },
+  "closeAbove2": {
+   "title": "The close",
+   "why": "This makes {anInterval}. The last note before the end needs to be a major sixth above the cantus, which then opens out to the octave."
+  },
+  "closeBelow2": {
+   "title": "The close",
+   "why": "This makes {anInterval}. The last note before the end needs to be a minor third (or tenth) below the cantus, which then closes in to the unison or octave."
+  },
+  "closeFifth": {
+   "title": "Before the close",
+   "why": "Fux begins the last bar but one with a fifth, so that the line steps into the close. Here you have {anInterval}."
+  },
+  "sixthDown2": {
+   "title": "Minor sixth downwards",
+   "why": "The leap of a minor sixth is easier to sing upwards. Fux does use it downwards now and then in this species."
+  },
+  "foreignNoteA": {
+   "title": "Note outside the mode",
+   "why": "This sharp or flat does not belong here. At the close G is raised to G♯, and in this species the F just before it to F♯. The only flat is B♭."
+  }
+ },
+ "reasons": {
+  "strongDissonance": "A dissonance in the strong half",
+  "strongUnison": "A unison in the strong half",
+  "dissonanceLeap": "A leap to or from a dissonance",
+  "dissonanceBack": "A dissonance that turns back",
+  "parallelBeats": "Fifths or octaves in two strong halves in a row",
+  "hiddenBeats": "A hidden fifth or octave from one strong half to the next",
+  "repeated2": "A repeated note",
+  "closeAbove2": "Wrong interval just before the end",
+  "closeBelow2": "Wrong interval just before the end",
+  "foreignNoteA": "A note outside the mode"
+ },
+ "place": {
+  "passing": "In the weak half that is fine as a passing note. Go on by step in the same direction.",
+  "second": "In the weak half you are free to step or leap from here.",
+  "closeFifth": "This fifth prepares the close. Fux writes it in almost every ending."
+ },
+ "teacher": {
+  "second-pupil": {
+   "parallelBeats": "Joseph thought the third in between would help. The teacher explains that the ear hears such a short note “as if it had not been added”, so the fifths of the strong halves follow each other."
+  }
+ }
+}

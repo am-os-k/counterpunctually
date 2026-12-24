@@ -2,16 +2,19 @@
 
 import { load, link, el, fill, store, addressOf } from './page.js';
 
-export const [ui, words, lessons, course, speciesExercises, drills, tunes, intervals, bellermann, collection, onMelodies] = await Promise.all([
+export const [ui, words, lessons, course, speciesExercises, drills, tunes, intervals, bellermann, collection, onMelodies,
+  words2, species2Fux, species2Drills, species2Melodies] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies', 'exercises/species1-melodies',
+  'en/species2', 'exercises/species2-fux', 'exercises/species2-drills', 'exercises/species2-melodies',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
 Object.assign(words.reasons, lessons.reasons);
+for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part]);
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
-const exercises = [...melodies, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...onMelodies];
+const exercises = [...melodies, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...onMelodies, ...species2Fux, ...species2Drills, ...species2Melodies];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
 
@@ -21,8 +24,10 @@ export const studiesOf = (page) => (lessons.pages[page.studies]?.studies ?? page
   ...study,
   items: study.items.map((item) => ({ ...item, ...collection.find((m) => m.id === item.melody), name: item.name })),
 }));
-export const linesAgainst = ({ notes }) => ['above', 'below'].map((position) => [...speciesExercises, ...bellermann, ...onMelodies]
+const linesIn = { 1: [...speciesExercises, ...bellermann, ...onMelodies], 2: [...species2Fux, ...species2Melodies] };
+export const linesAgainst = ({ notes }, species) => ['above', 'below'].map((position) => linesIn[species]
   .find((e) => e.position === position && e.cantus.join() === notes.join()));
+export const byFux = [...speciesExercises, ...species2Fux]; // what the lines with mistakes are made from
 
 export const byId = (id) => everything.find((e) => e.id === id);
 
@@ -51,10 +56,13 @@ export const inOrder = steps.flatMap((step) => [...step.items, ...step.groups.fl
 export const isDone = (e) => store.get('done.' + e.id, false);
 export const isStepDone = (step) => !step.page && step.items.every(isDone);
 
-// Where a rule is explained: the page and the place on it. A melody looks in the first subject first,
-// a second voice in its own subject, and then in the first, because the rules for leaps are shared.
-export function ruleLink(mark, melody) {
-  const order = melody ? pages : [...pages].reverse();
+// Where a rule is explained: the page and the place on it. An exercise looks in its own subject first,
+// then in the ones before it, because many rules are shared, and last in the ones after it.
+export function ruleLink(mark, e) {
+  const place = (item) => subjects.indexOf(stepOf(item)?.subject);
+  const own = place(e);
+  const far = (page) => (place(page) <= own ? own - place(page) : 100);
+  const order = [...pages].sort((a, b) => far(a) - far(b));
   for (const page of order) {
     const rule = page.rules?.find((r) => r.marks.includes(mark));
     if (rule) return link(`${addressOf(page)}#${rule.id}`, 'rule-link', t('seeRule'));

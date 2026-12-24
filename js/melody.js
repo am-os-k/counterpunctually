@@ -103,7 +103,7 @@ export function openPaths(options, joins) {
 // Guided mode: may this note stand in bar i, and if not, why?
 export function judgeWith({ check, openNotes }, ex, line, i, n) {
   const { mistakes, weak } = check(ex, line.map((old, k) => (k === i ? n : old)));
-  const near = (m) => m.bar === i || m.from === i;
+  const near = (m) => m.bar === i || m.from === i || (m.level === 'mistake' && m.bars?.includes(i));
   const reasons = mistakes.filter(near);
   if (!reasons.length) {
     const open = openNotes(ex, line.map((old, k) => (k === i ? null : old)))[i];

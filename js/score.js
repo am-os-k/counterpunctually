@@ -7,6 +7,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const CLEF_WIDTH = 46; // and more when there is a key signature
 const KEYS = { '-3': 'Eb', '-2': 'Bb', '-1': 'F', 1: 'G', 2: 'D', 3: 'A' }; // the major key with that signature
 const MIN_BAR = 58;
+const DURATION = { 1: 'w', 0.5: 'h', 0.25: 'q' };
 const TOP_LINE_STEP = { treble: 38, bass: 26 }; // F5 and A3
 
 const make = (tag, attributes, text) => {
@@ -25,17 +26,21 @@ export class Score {
 
   // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
   // picture: { fit, signature, cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
+  // slots says where each note of the line stands, when there are more notes than bars: { bar, at, length }[].
   draw(picture) {
-    const { Renderer, Stave, StaveNote, Accidental, TickContext } = window.VexFlow;
+    const { Renderer, Stave } = window.VexFlow;
     this.picture = picture;
-    const bars = picture.line.length;
+    this.slots = picture.slots ?? picture.line.map((_, bar) => ({ bar, at: 0, length: 1 }));
+    const bars = this.slots.at(-1).bar + 1;
+    this.shortest = Math.min(...this.slots.map((s) => s.length));
+    const perBar = Math.round(1 / this.shortest);
     this.arrange();
     const signature = picture.signature ?? 0;
     this.clefWidth = CLEF_WIDTH + 11 * Math.abs(signature);
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
-    let minBar = MIN_BAR;
+    let minBar = perBar > 1 ? 37 * perBar : MIN_BAR;
     if (picture.fit && this.box.clientWidth >= 500) { // an example is small enough to be seen whole
-      minBar = 46;
+      minBar = perBar > 1 ? 32 * perBar : 46;
       this.scale = Math.min(this.scale, this.box.clientWidth / (this.clefWidth + minBar * bars + 2));
     }
     const room = this.box.clientWidth / this.scale;
@@ -56,10 +61,10 @@ export class Score {
     const back = make('g', {});
     svg.prepend(back);
     if (picture.selected != null) {
-      back.append(make('rect', { x: this.left(picture.selected), y: 16, width: this.bar, height: this.height - 22, rx: 5, class: 'selected-bar' }));
+      back.append(make('rect', { ...this.marked(picture.selected, picture.wholeBar), height: this.height - 22, rx: 5, class: 'selected-bar' }));
     }
     if (picture.playing != null) {
-      back.append(make('rect', { x: this.left(picture.playing), y: 16, width: this.bar, height: this.height - 22, rx: 5, class: 'playing-bar' }));
+      back.append(make('rect', { x: this.slotLeft(picture.playing), y: 16, width: this.slotWidth(picture.playing), height: this.height - 22, rx: 5, class: 'playing-bar' }));
     }
 
     const { lineTop, cantusTop } = this;
@@ -72,40 +77,56 @@ export class Score {
         if (i === 0 && signature) stave.addKeySignature(KEYS[signature]);
         if (i === bars - 1) stave.setEndBarType(3);
         stave.setContext(context).draw();
-        const n = notes[i];
-        if (!n) continue;
-        const group = context.openGroup('note ' + ((own && picture.noteClass[i]) || ''));
-        const vexNote = new StaveNote({ keys: [vexKey(n)], duration: 'w', clef });
-        const variable = own && { wrong: '--bad', given: '--soft' }[picture.noteClass[i]];
-        const own_colour = variable ? colours.getPropertyValue(variable).trim() : ink;
-        vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
-        vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
-        if (n.alter !== keyAlter(signature, n.step)) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
-        vexNote.setStave(stave);
-        const tick = new TickContext();
-        tick.addTickable(vexNote).preFormat();
-        tick.setX(0);
-        // Move the note so that it stands in the middle of the bar.
-        tick.setX(this.middle(i) - vexNote.getAbsoluteX() - 8.5);
-        vexNote.setContext(context).draw();
-        context.closeGroup();
+        for (const [k, slot] of (own ? this.slots : [{ bar: i, at: 0, length: 1 }]).entries()) if (slot.bar === i) this.drawNote(notes[own ? k : i], { slot, k, own, stave, clef, signature, context, colours, ink });
+        if (own && i === 0 && this.slots[0].at) this.drawRest({ stave, clef, context, ink });
       }
     }
 
     const front = make('g', {});
     svg.append(front);
     this.front = front;
-    for (let i = 0; i < bars; i++) front.append(make('text', { x: this.middle(i), y: 11, class: 'label bar-number' }, i + 1));
+    for (let i = 0; i < bars; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + 1));
     if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
     (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, 'hint')));
-    (picture.moves || []).forEach((m, i) => m && front.append(make('text', { x: this.left(i), y: this.labelY, class: 'label move ' + m.kind }, m.label)));
+    (picture.moves || []).forEach((m, i) => m && front.append(make('text', { x: this.slotLeft(i), y: this.labelY, class: 'label move ' + m.kind }, m.label)));
     picture.labels.forEach((label, i) => {
       if (!label) return;
       if (label.kind === 'perfect') front.append(make('circle', { cx: this.middle(i), cy: this.labelY - 4, r: 10.5, class: 'ring' }));
       front.append(make('text', { x: this.middle(i), y: this.labelY, class: 'label interval ' + label.kind }, label.label));
     });
-    picture.motions.forEach((m, i) => m && front.append(this.arrows(this.left(i), m)));
+    picture.motions.forEach((m, i) => m && front.append(this.arrows(this.slotLeft(i), m)));
     this.box.scrollLeft = scroll;
+  }
+
+  drawNote(n, { slot, k, own, stave, clef, signature, context, colours, ink }) {
+    if (!n) return;
+    const { StaveNote, Accidental } = window.VexFlow;
+    const group = context.openGroup('note ' + ((own && this.picture.noteClass[k]) || ''));
+    const vexNote = new StaveNote({ keys: [vexKey(n)], duration: DURATION[slot.length], clef, autoStem: true });
+    const variable = own && { wrong: '--bad', given: '--soft' }[this.picture.noteClass[k]];
+    const own_colour = variable ? colours.getPropertyValue(variable).trim() : ink;
+    vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
+    vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
+    if (n.alter !== keyAlter(signature, n.step)) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
+    this.place(vexNote, stave, this.at(slot) - (slot.length === 1 ? 8.5 : 6), context);
+    context.closeGroup();
+  }
+
+  // The line may come in after a half rest.
+  drawRest({ stave, clef, context, ink }) {
+    const rest = new window.VexFlow.StaveNote({ keys: [clef === 'bass' ? 'd/3' : 'b/4'], duration: 'hr', clef });
+    rest.setStyle({ fillStyle: ink, strokeStyle: ink });
+    this.place(rest, stave, this.at({ bar: 0, at: 0, length: 0.5 }) - 6, context);
+  }
+
+  // VexFlow would space the notes itself. Here each one gets its own place.
+  place(vexNote, stave, x, context) {
+    vexNote.setStave(stave);
+    const tick = new window.VexFlow.TickContext();
+    tick.addTickable(vexNote).preFormat();
+    tick.setX(0);
+    tick.setX(x - vexNote.getAbsoluteX());
+    vexNote.setContext(context).draw();
   }
 
   // Works out the heights, with room for notes above and below the staff lines.
@@ -132,7 +153,13 @@ export class Score {
   }
 
   left(i) { return this.clefWidth + i * this.bar; }
-  middle(i) { return this.left(i) + this.bar / 2; }
+  // These count the notes of the line, not the bars.
+  slotLeft(i) { return this.left(this.slots[i].bar) + this.slots[i].at * this.bar; }
+  slotWidth(i) { return this.slots[i].length * this.bar; }
+  marked(i, wholeBar) { return { x: wholeBar ? this.left(this.slots[i].bar) : this.slotLeft(i), y: 16, width: wholeBar ? this.bar : this.slotWidth(i) }; }
+  middle(i) { return this.at(this.slots[i]); }
+  // Against shorter notes a whole note stands at the beginning of its bar, right under or over the first one.
+  at({ bar, at, length }) { return this.left(bar) + (at + (length === 1 ? this.shortest : length) / 2) * this.bar; }
   yOf(step) { return this.lineTop + (TOP_LINE_STEP[this.picture.clefs.line] - step) * 5; }
 
   ghost(i, n, kind) {
@@ -159,7 +186,7 @@ export class Score {
     const x = this.middle(i) + 12;
     const g = make('g', { class: 'play-here', role: 'button', 'aria-label': label });
     g.append(make('title', {}, label));
-    g.append(make('rect', { x: this.left(i), y: -4, width: this.bar, height: 20 }));
+    g.append(make('rect', { x: this.slotLeft(i), y: -4, width: this.slotWidth(i), height: 20 }));
     g.append(make('path', { d: `M${x} 3 L${x + 8} 7.8 L${x} 12.6 Z` }));
     return g;
   }
@@ -181,7 +208,8 @@ export class Score {
     const box = this.svg.getBoundingClientRect();
     const x = (event.clientX - box.left) / this.scale;
     const y = (event.clientY - box.top) / this.scale;
-    const bar = Math.max(0, Math.min(this.picture.line.length - 1, Math.floor((x - this.clefWidth) / this.bar)));
+    const time = (x - this.clefWidth) / this.bar;
+    const bar = Math.max(0, this.slots.findLastIndex((s) => s.bar + s.at <= time)); // the place in the line
     const step = Math.round(TOP_LINE_STEP[this.picture.clefs.line] - (y - this.lineTop) / 5);
     const [low, high] = this.picture.range;
     const onOwnStaff = y > this.yOf(high.step) - 6 && y < this.yOf(low.step) + 6;

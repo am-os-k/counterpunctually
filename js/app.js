@@ -2,13 +2,14 @@
 
 import { fromStep, inKey, fromMidi, interval, note, pretty } from './music.js';
 import * as species1 from './species1.js';
+import * as species2 from './species2.js';
 import * as melody from './melody.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadInstrument } from './sound.js';
 import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, speciesExercises, bellermann, inOrder, stepOf, titleOf, ruleLink, onward, t } from './content.js';
+import { ui, words, lessons, byFux, bellermann, inOrder, stepOf, titleOf, ruleLink, onward, t } from './content.js';
 import { drawPath } from './path.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
 
@@ -25,15 +26,22 @@ const here = inOrder.filter((e) => !e.quiz && !e.reading); // those have their o
 const chosen = here.find((e) => e.id === wanted) ?? here[0];
 store.set('last', chosen.id);
 
-const drill = isDrill(chosen) ? makeDrill(chosen, speciesExercises) : null;
-const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : species1.makeExercise(chosen);
-// A melody by itself and a line against a cantus have their own rules.
-const { check, judge, openNotes, candidates } = ex.melody ? melody : species1;
+const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
+const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.species === 2 ? species2 : species1).makeExercise(chosen);
+// A melody by itself and each species have their own rules.
+const { check, judge, openNotes, candidates } = ex.melody ? melody : ex.species === 2 ? species2 : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;
 // The note on this line or space, as the key signature has it.
 const onStaff = (step) => inKey(ex.signature, step);
 ex.clefs = { line: melody.bestClef(ex.answer), cantus: ex.cantus && melody.bestClef(ex.cantus) };
+// The places for notes. In first species that is one for each bar, so there "bar" can mean both.
+// With more notes in a bar, a "bar" in the state, in a mark and in these functions is a place in the line.
 const BARS = ex.answer.length;
+const slots = ex.slots ?? ex.answer.map((_, bar) => ({ bar, at: 0, length: 1 }));
+const several = slots.some((s) => s.length < 1);
+const barOf = (i) => slots[i].bar + 1; // the number printed above the score
+const under = (i) => ex.cantus[slots[i].bar];
+const placeName = (i) => t(slots[i].length === 1 ? 'bar' : slots[i].at ? 'barSecond' : 'barFirst', { bar: barOf(i) });
 const isGiven = (bar) => Boolean(ex.given?.[bar]); // written by Fux, not by you
 const [LOW, HIGH] = ex.range.map(note);
 
@@ -118,7 +126,7 @@ function select(bar) {
 
 function write(n, { bar = state.selected } = {}) {
   if (state.view !== 'mine' || finding()) return;
-  if (isGiven(bar)) return notify(t('givenBar', { bar: bar + 1 }));
+  if (isGiven(bar)) return notify(t('givenBar', { bar: barOf(bar) }));
   if (n.midi < LOW.midi || n.midi > HIGH.midi) {
     notify(t('outOfRange', { note: n.name.replace('#', '♯').replace('b', '♭'), low: LOW.name, high: HIGH.name }));
     return;
@@ -189,7 +197,7 @@ const activeBar = () => (line()[state.selected] ? state.selected : state.explain
 function shift(steps) {
   const bar = activeBar();
   // In an empty bar, begin with a third from the cantus, or next to the note before.
-  const start = ex.melody ? (line()[bar - 1] ? line()[bar - 1].step + Math.sign(steps) : ex.home.step) : ex.cantus[bar].step + (ex.above ? 2 : -2);
+  const start = ex.melody ? (line()[bar - 1] ? line()[bar - 1].step + Math.sign(steps) : ex.home.step) : under(bar).step + (ex.above ? 2 : -2);
   const moved = onStaff(line()[bar] ? line()[bar].step + steps : Math.max(LOW.step, Math.min(HIGH.step, start)));
   write(moved, { bar });
 }
@@ -204,7 +212,7 @@ function alter(sign, relative = false) {
 
 // A letter key means the nearest note with that name.
 function writeLetter(letter) {
-  const near = line()[state.selected] ?? line()[state.selected - 1] ?? line()[state.selected + 1] ?? (ex.melody ? ex.home : onStaff(ex.cantus[state.selected].step + (ex.above ? 4 : -4)));
+  const near = line()[state.selected] ?? line()[state.selected - 1] ?? line()[state.selected + 1] ?? (ex.melody ? ex.home : onStaff(under(state.selected).step + (ex.above ? 4 : -4)));
   const options = [2, 3, 4, 5, 6].map((o) => onStaff(note(letter + o).step)).filter((n) => n.step >= LOW.step && n.step <= HIGH.step);
   const distance = (n) => Math.abs(n.step - near.step);
   write(options.reduce((a, b) => (distance(b) < distance(a) ? b : a)));
@@ -236,8 +244,8 @@ function next() {
 
 function runCheck() {
   if (blocked()) return;
-  const empty = line().map((n, i) => (n ? null : i + 1)).filter(Boolean);
-  if (empty.length) return notify(t('fillFirst', { bars: empty.join(', ') }));
+  const empty = new Set(line().map((n, i) => (n ? null : barOf(i))).filter(Boolean));
+  if (empty.size) return notify(t('fillFirst', { bars: [...empty].join(', ') }));
   notify('');
   state.result = drill ? { mistakes: drill.mistakesIn(line()), weak: [] } : check(ex, line());
   state.showResult = true;
@@ -285,10 +293,22 @@ function sound(bars, voice = 'both', length = 1.3) {
   bars.forEach((bar, k) => {
     const mine = shownLine()[bar];
     if (voice !== given && mine) notes.push({ midi: mine.midi, at: k * length, length });
-    if (ex.cantus && voice !== own) notes.push({ midi: ex.cantus[bar].midi, at: k * length, length });
+    if (ex.cantus && voice !== own) notes.push({ midi: under(bar).midi, at: k * length, length });
   });
   return playNotes(settings.sound, notes).catch(() => notify(t('soundFailed')));
 }
+
+// Everything from this place to the end. length: how long a bar lasts.
+function soundFrom(first, length) {
+  const [own, given] = ex.above ? ['upper', 'lower'] : ['lower', 'upper'];
+  const start = startOf(first);
+  const mine = shownLine().map((n, i) => n && { midi: n.midi, at: slots[i].bar + slots[i].at, length: slots[i].length });
+  const cantus = (ex.cantus ?? []).map((n, bar) => ({ midi: n.midi, at: Math.max(bar, start), length: bar + 1 - Math.max(bar, start) }));
+  const notes = [...(playVoice === given ? [] : mine), ...(playVoice === own ? [] : cantus)].filter((n) => n && n.at >= start && n.length > 0);
+  return playNotes(settings.sound, notes.map((n) => ({ midi: n.midi, at: (n.at - start) * length, length: n.length * length }))).catch(() => notify(t('soundFailed')));
+}
+// A line that comes in after a rest still starts with the whole first bar.
+const startOf = (i) => (i ? slots[i].bar + slots[i].at : 0);
 
 let playVoice = 'both';
 
@@ -308,14 +328,14 @@ async function startPlaying(from = 0, loopFrom = from) {
   try { await loadInstrument(settings.sound); } catch { stopPlaying(); return notify(t('soundFailed')); }
   notify('');
   if (startPlaying.token !== token) return; // stopped while loading
-  sound(bars, playVoice, length);
-  bars.forEach((bar, k) => timers.push(setTimeout(() => {
+  soundFrom(first, length);
+  bars.forEach((bar) => timers.push(setTimeout(() => {
     state.playing = bar;
     drawScore();
     score.center(bar);
-  }, k * length * 1000)));
+  }, (slots[bar].bar + slots[bar].at - startOf(first)) * length * 1000)));
   state.loopFrom = loopFrom;
-  timers.push(setTimeout(() => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()), bars.length * length * 1000));
+  timers.push(setTimeout(() => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()), (slots.at(-1).bar + 1 - startOf(first)) * length * 1000));
 }
 
 function stopPlaying() {
@@ -352,24 +372,26 @@ function drawScore() {
   const badMoves = new Set((bad ?? []).filter((m) => m.from !== undefined).map((m) => m.bar));
   // While you repair a line nothing turns red. That comes with Check answer.
   const wrong = state.view === 'draft' || finding() ? drill.found : state.view === 'mine' ? state.result?.mistakes ?? [] : [];
-  const wrongBars = new Set(wrong.map((m) => m.bar));
+  const wrongBars = new Set(wrong.flatMap((m) => (/Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && (!l[state.selected] || bad);
   const hints = showHints ? allowedNow() : [];
 
   score.draw({
     signature: ex.signature,
+    slots: ex.slots,
     cantus: ex.cantus,
     line: l,
     range: [LOW, HIGH],
     above: ex.above,
     clefs: ex.clefs,
     selected: state.playing === null ? state.selected : null,
+    wholeBar: Boolean(finding()), // there you choose a bar, not a note
     playing: state.playing,
     noteClass: l.map((_, i) => (wrongBars.has(i) || (bad && i === state.selected) ? 'wrong' : isGiven(i) ? 'given' : '')),
     hints,
-    playLabel: t('playHere', { bar: state.selected + 1 }),
-    labels: l.map((n, i) => (ex.cantus && n && !hidden ? interval(ex.cantus[i], n) : null)),
+    playLabel: t('playHere', { bar: barOf(state.selected) }),
+    labels: l.map((n, i) => (ex.cantus && n && !hidden ? labelOf(i, n) : null)),
     // One voice: name the leaps between the notes.
     moves: ex.cantus || hidden ? [] : l.map((n, i) => {
       if (!n || !l[i - 1] || Math.abs(n.step - l[i - 1].step) < 2) return null;
@@ -377,10 +399,10 @@ function drawScore() {
       return { label: interval(l[i - 1], n).label, kind: red ? 'wrong' : '' };
     }),
     motions: l.map((n, i) => {
-      if (!ex.cantus || hidden || !n || !l[i - 1]) return null;
+      if (!ex.cantus || hidden || !n || !l[i - 1] || slots[i].at) return null; // inside a bar the cantus lies still
       const mine = Math.sign(n.midi - l[i - 1].midi);
-      const cantus = Math.sign(ex.cantus[i].midi - ex.cantus[i - 1].midi);
-      const red = badMoves.has(i) || wrong.some((m) => m.bar === i && /Perfect$/.test(m.id));
+      const cantus = Math.sign(under(i).midi - under(i - 1).midi);
+      const red = badMoves.has(i) || wrong.some((m) => m.bar === i && /(Perfect|Beats)$/.test(m.id));
       return { upper: ex.above ? mine : cantus, lower: ex.above ? cantus : mine, wrong: red };
     }),
   });
@@ -388,10 +410,16 @@ function drawScore() {
   paintPiano($('#piano'), {
     allowed: hints.map((n) => n.midi),
     chosen: l[state.explain]?.midi,
-    cantus: ex.cantus?.[state.selected].midi,
+    cantus: ex.cantus && under(state.selected).midi,
   });
   revealKey($('#piano'), (l[state.explain] ?? l[state.explain - 1] ?? ex.answer[0]).midi);
 }
+
+// In the weak half a dissonance is nothing to be alarmed about.
+const labelOf = (i, n) => {
+  const iv = interval(under(i), n);
+  return slots[i].at && iv.kind === 'dissonant' ? { ...iv, kind: 'passing' } : iv;
+};
 
 function allowedNow() {
   const without = line().map((n, i) => (i === state.selected ? null : n));
@@ -409,10 +437,13 @@ const markText = (m) => {
   return { title: fill(title, values), why: fill(why, values) + hint };
 };
 
+// Where a mistake between two notes or two bars is.
+const whereTo = (m) => (barOf(m.from) === barOf(m.bar) ? t('moveInside', { bar: barOf(m.bar) }) : t('moveInto', { from: barOf(m.from), to: barOf(m.bar) }));
+
 function markBox(m, level) {
   const { title, why } = markText(m);
-  const where = m.from === undefined ? '' : t('moveInto', { from: m.from + 1, to: m.bar + 1 });
-  const rule = ruleLink(m.id, ex.melody);
+  const where = m.from === undefined ? '' : whereTo(m);
+  const rule = ruleLink(m.id, chosen);
   return el('div', 'mark ' + level, el('strong', '', where + title), el('p', '', why, rule && ' ', rule ?? ''));
 }
 
@@ -425,7 +456,7 @@ function drawPanel() {
 function barParts(i) {
   const l = shownLine();
   const n = l[i];
-  const heading = (text) => el('h2', '', el('span', 'soft', t('bar', { bar: i + 1 }) + ' '), text);
+  const heading = (text) => el('h2', '', el('span', 'soft', placeName(i) + ' '), text);
   const back = state.result && state.view === 'mine' ? backToResult() : null;
 
   if (!n) {
@@ -433,15 +464,15 @@ function barParts(i) {
     return [heading(''), el('p', '', t(key))];
   }
   if (ex.melody) return melodyParts(i, heading, back);
-  const onTop = Math.sign(n.midi - ex.cantus[i].midi);
-  const pair = t(onTop > 0 ? 'above' : onTop < 0 ? 'below' : 'same', { note: pretty(n), cantus: pretty(ex.cantus[i]) });
+  const onTop = Math.sign(n.midi - under(i).midi);
+  const pair = t(onTop > 0 ? 'above' : onTop < 0 ? 'below' : 'same', { note: pretty(n), cantus: pretty(under(i)) });
   if (openTest()) return [heading(pretty(n)), el('p', '', t('hiddenTest'))];
 
-  const iv = interval(ex.cantus[i], n);
+  const iv = interval(under(i), n);
   const from = l[i - 1];
-  const how = from ? words.motion[motion(ex.cantus[i - 1], ex.cantus[i], from, n)] : null;
+  const how = from && !slots[i].at ? words.motion[motion(under(i - 1), under(i), from, n)] : null;
   const parts = [];
-  parts.push(el('div', 'chips', heading(pair), el('span', iv.kind, intervalName(iv)), how && el('span', '', t('motionFrom', { motion: how.name.toLowerCase(), from: i }))));
+  parts.push(el('div', 'chips', heading(pair), el('span', labelOf(i, n).kind, intervalName(iv)), how && el('span', '', t('motionFrom', { motion: how.name.toLowerCase(), from: barOf(i - 1) }))));
 
   const why = whyBlocked(i);
   if (why) return [...parts, ...why];
@@ -452,13 +483,14 @@ function barParts(i) {
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
 
   if (!mistakes.length) {
-    const place = i === 0 ? 'first' : i === BARS - 1 ? 'last' : i === BARS - 2 ? (onTop >= 0 ? 'beforeLastAbove' : 'beforeLastBelow') : iv.kind + 'Inside';
+    const inside = slots[i].at ? (iv.kind === 'dissonant' ? 'passing' : 'second') : several && i === BARS - 3 && iv.simple === 5 ? 'closeFifth' : iv.kind + 'Inside';
+    const place = i === 0 ? 'first' : i === BARS - 1 ? 'last' : i === BARS - 2 ? (onTop >= 0 ? 'beforeLastAbove' : 'beforeLastBelow') : inside;
     const sentences = [t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] })];
     const fits = !marks.mistakes.some(here); // in practice mode, praise only what is right
     if (fits && words.place[place]) sentences.push(words.place[place]);
     if (fits && i === BARS - 2 && isRaisedLeadingNote(ex, n)) sentences.push(words.place.raised);
     parts.push(el('p', '', sentences.join(' ')));
-    if (how) parts.push(el('p', '', how.text, ' ', fits ? moveText(from, n) : ''));
+    if (from) parts.push(el('p', '', how ? how.text + ' ' : '', fits ? moveText(from, n) : ''));
   }
   const weak = mode === 'practice' && !state.result && state.view === 'mine' ? [] : marks.weak.filter(here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
@@ -471,7 +503,7 @@ function whyBlocked(i) {
   const why = state.view === 'mine' && i === state.selected ? blocked() : null;
   if (!why) return null;
   const onlyNext = why.every((m) => m.bar === i + 1);
-  return [el('p', 'bad', onlyNext ? t('clashNext', { next: i + 2 }) : t('blocked')), ...why.map((m) => markBox(m, 'mistake'))];
+  return [el('p', 'bad', onlyNext ? t(several ? 'clashNextNote' : 'clashNext', { next: i + 2 }) : t('blocked')), ...why.map((m) => markBox(m, 'mistake'))];
 }
 
 // "up a third"
@@ -520,11 +552,11 @@ function drillParts() {
         button.onclick = () => sayReason(id);
         return button;
       });
-      return [el('h2', '', el('span', 'soft', t('bar', { bar: state.selected + 1 }) + ' '), t('drillWhy')),
+      return [el('h2', '', el('span', 'soft', t('bar', { bar: barOf(state.selected) }) + ' '), t('drillWhy')),
         el('div', 'reasons', ...choices), wrong.length ? el('p', 'bad', t('drillNotThat')) : '', drill.missed ? show : ''];
     }
     return [el('h2', '', count === 1 ? t('drillFindOne') : t('drillFindMore', { count, found: found.length })),
-      fine === null ? '' : el('p', 'bad', fine === 'already' ? t('drillAlready') : t('drillFine', { bar: fine + 1 })),
+      fine === null ? '' : el('p', 'bad', fine === 'already' ? t('drillAlready') : t('drillFine', { bar: barOf(fine) })),
       el('p', '', t('drillFind')), drill.missed ? show : '', ...found.map(explain)];
   }
 
@@ -561,7 +593,7 @@ function resultParts() {
   const title = count === 0 ? t(mode === 'test' ? 'resultPassTest' : 'resultPass') : count === 1 ? t('resultFailOne') : t('resultFail', { count });
   const row = (m) => {
     const { title: name, why } = markText(m);
-    const where = m.bar === null ? t('wholeLine') : t('bar', { bar: m.from !== undefined ? `${m.from + 1}–${m.bar + 1}` : m.bar + 1 });
+    const where = m.bar === null ? t('wholeLine') : t('bar', { bar: m.from !== undefined && barOf(m.from) !== barOf(m.bar) ? `${barOf(m.from)}–${barOf(m.bar)}` : barOf(m.bar) });
     const button = el('button', 'row ' + m.level, el('span', 'where', where), el('span', '', el('strong', '', name), el('span', 'why', why)));
     button.onclick = () => {
       if (m.bar === null) return;
@@ -569,7 +601,7 @@ function resultParts() {
       select(m.bar);
       sound(m.from !== undefined ? [m.from, m.bar] : [m.bar]);
     };
-    const rule = ruleLink(m.id, ex.melody);
+    const rule = ruleLink(m.id, chosen);
     return el('div', 'result', button, rule);
   };
   const parts = [el('h2', count ? 'bad' : 'good', title), ...mistakes.map(row)];
@@ -610,7 +642,7 @@ function drawControls() {
   $('#check').classList.toggle('main', line().every(Boolean));
   $('.input-bar').hidden = Boolean(drill?.asking);
   $('#next').hidden = !guided();
-  $('#next').textContent = t(line().every(Boolean) ? 'finish' : narrow.matches ? 'nextShort' : 'next');
+  $('#next').textContent = t(line().every(Boolean) ? 'finish' : narrow.matches ? 'nextShort' : several ? 'nextNote' : 'next');
   $('#next').disabled = reading || Boolean(blocked()) || !line()[state.selected];
   $('#delete').disabled = reading || !n || isGiven(activeBar());
   $$('[data-alter]').forEach((b) => (b.disabled = reading || !n || isGiven(activeBar())));
@@ -646,11 +678,11 @@ function showTip(event, where) {
   const base = lineFor(where.bar);
   const verdict = judge(ex, base, where.bar, n);
   const before = base[where.bar - 1];
-  const fits = ex.cantus ? intervalName(interval(ex.cantus[where.bar], n)) : before ? moveName(before, n) : '';
+  const fits = ex.cantus ? intervalName(interval(under(where.bar), n)) : before ? moveName(before, n) : '';
   score.hover(where.bar, n, verdict.allowed ? 'good' : 'bad');
   tip.textContent = verdict.allowed
     ? pretty(n) + (fits && ': ' + fits)
-    : `${pretty(n)}: ${markText(verdict.reasons[0]).title}${verdict.reasons[0].bar > where.bar ? ` (${t('bar', { bar: where.bar + 2 }).toLowerCase()})` : ''}`;
+    : `${pretty(n)}: ${markText(verdict.reasons[0]).title}${verdict.reasons[0].bar > where.bar ? ` (${placeName(where.bar + 1).toLowerCase()})` : ''}`;
   tip.className = verdict.allowed ? '' : 'bad';
   tip.hidden = false;
   const card = box.parentElement.getBoundingClientRect();
@@ -813,7 +845,7 @@ function sourceOf(e) {
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
   if (e.by) return t(e.from ? 'melodyByFrom' : 'melodyBy', e);
   if (bellermann.includes(e)) return t('bellermannSource', { page: e.page });
-  return t(!drill ? 'exerciseSource' : drill.group === 'pupil' ? 'drillPupilSource' : 'drillSource', { figure: ex.figure });
+  return t(!drill ? 'exerciseSource' : drill.group === 'pupil' ? 'drillPupilSource' : 'drillSource', { figure: drill?.figure ?? ex.figure });
 }
 
 // ------------------------------------------------------------------- MIDI

@@ -5,6 +5,7 @@ import { ui } from './content.js';
 import { note, interval } from './music.js';
 import { bestClef, leapMark } from './melody.js';
 import { motion } from './species1.js';
+import { slotsOf } from './species2.js';
 import { Score } from './score.js';
 import { playNotes, silence, loadInstrument } from './sound.js';
 
@@ -15,27 +16,34 @@ export const stopExample = () => stop();
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // Returns { node, draw, play }. Call draw() once the node is on the page.
-export function makeExample({ notes, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null }) {
+export function makeExample({ notes, slots, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null }) {
   const line = notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
   button.setAttribute('aria-label', ui.play);
+  // Two notes against one: slots is 2, or "rest" when the line comes in after a half rest.
+  const places = slots ? slotsOf(cantus.length, slots === 'rest') : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
+  const under = (i) => given[places[i].bar];
+  const labelOf = (i, n) => {
+    const iv = interval(under(i), n);
+    return places[i].at && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
+  };
   const steps = line.map((n) => n.step);
   const score = new Score(box);
   let playing = null;
 
   const draw = () => score.draw({
-    line, cantus: given, signature,
+    line, cantus: given, signature, slots: places,
     range: [line[steps.indexOf(Math.min(...steps))], line[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(line), cantus: given && bestClef(given) },
     playing, fit: true,
     noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
-    labels: line.map((n, i) => (given && labels ? interval(given[i], n) : null)),
-    motions: line.map((n, i) => (given && labels && i ? {
+    labels: line.map((n, i) => (given && labels ? labelOf(i, n) : null)),
+    motions: line.map((n, i) => (given && labels && i && !places[i].at ? {
       [below ? 'lower' : 'upper']: Math.sign(n.midi - line[i - 1].midi),
-      [below ? 'upper' : 'lower']: Math.sign(given[i].midi - given[i - 1].midi),
-      wrong: bars.includes(i + 1) && ['similar', 'parallel'].includes(motion(given[i - 1], given[i], line[i - 1], n)) && interval(given[i], n).kind === 'perfect',
+      [below ? 'upper' : 'lower']: Math.sign(under(i).midi - under(i - 1).midi),
+      wrong: bars.includes(i + 1) && ['similar', 'parallel'].includes(motion(under(i - 1), under(i), line[i - 1], n)) && interval(under(i), n).kind === 'perfect',
     } : null)),
     moves: line.map((n, i) => (!given && labels && i && Math.abs(n.step - line[i - 1].step) > 1
       ? { label: interval(line[i - 1], n).label, kind: leapMark(line[i - 1], n)?.level === 'mistake' ? 'wrong' : '' } : null)),
@@ -62,10 +70,13 @@ export function makeExample({ notes, signature = 0, cantus = null, below = false
     try { await loadInstrument(settings.sound); } catch { return mine(); }
     if (stopped) return;
     const length = 120 / settings.bpm;
-    const sounds = [line, given ?? []].flatMap((voice) => voice.map((n, i) => ({ midi: n.midi, at: i * length, length })));
+    const sounds = [
+      ...line.map((n, i) => ({ midi: n.midi, at: (places[i].bar + places[i].at) * length, length: places[i].length * length })),
+      ...(given ?? []).map((n, bar) => ({ midi: n.midi, at: bar * length, length })),
+    ];
     playNotes(settings.sound, sounds).catch(mine);
-    line.forEach((_, i) => timers.push(setTimeout(() => { playing = i; draw(); score.center(i); }, i * length * 1000)));
-    timers.push(setTimeout(mine, line.length * length * 1000));
+    line.forEach((_, i) => timers.push(setTimeout(() => { playing = i; draw(); score.center(i); }, (places[i].bar + places[i].at) * length * 1000)));
+    timers.push(setTimeout(mine, (places.at(-1).bar + 1) * length * 1000));
   }
   button.onclick = () => (playing === null ? play() : stop());
   return { node: el('div', 'card example', el('div', 'example-side', button, side), box), draw, play };

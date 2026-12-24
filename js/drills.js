@@ -3,15 +3,17 @@
 
 import { note } from './music.js';
 import * as species1 from './species1.js';
+import * as species2 from './species2.js';
 import * as melody from './melody.js';
 
 // data: { id, changes, choices } and the correct line it starts from, either
 // "from" (an exercise by Fux) or "notes" (one of his melodies).
 // "counts" lists remarks that count as mistakes in this drill.
 export function makeDrill(data, exercises) {
+  const rules = data.species === 2 ? species2 : species1;
   const { check, make } = data.notes
     ? { check: melody.check, make: melody.makeMelody }
-    : { check: species1.check, make: species1.makeExercise };
+    : { check: rules.check, make: rules.makeExercise };
   const ex = make(data.notes ? { id: data.id, notes: data.notes } : { ...exercises.find((e) => e.id === data.from), id: data.id });
   const draft = ex.answer.map((n, i) => (data.changes[i + 1] ? note(data.changes[i + 1]) : n));
   const mistakesIn = (line) => {
@@ -25,7 +27,9 @@ export const allFound = (drill) => drill.found.length === drill.mistakes.length;
 
 // "The mistake is in this bar." A mistake between bars counts in each of them.
 export function guessBar(drill, bar) {
-  const here = (list) => list.find((m) => m.bar === bar) ?? list.find((m) => m.from === bar || m.bars?.includes(bar));
+  const { slots } = drill.ex; // with several notes in a bar, any of them will do
+  const same = (i) => (slots && i != null ? slots[i].bar === slots[bar].bar : i === bar);
+  const here = (list) => list.find((m) => same(m.bar)) ?? list.find((m) => same(m.from) || m.bars?.some(same));
   const open = here(drill.mistakes.filter((m) => !drill.found.includes(m)));
   drill.wrong = [];
   drill.asking = open ?? null;

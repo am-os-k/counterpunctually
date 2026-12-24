@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0 (24 December 2026)
+
+- Second species, two notes against one, as a new subject with the same six steps as first species: the ideas, four pages of good and bad examples, mistakes, practice, a test and further practice.
+- The rules follow Fux (1725, pp. 56-63) in `js/species2.js`. His twelve answers break none of them. The first line with mistakes is the one his pupil makes on p. 57.
+- Fux's complete second lesson in English (`source.html?text=fux-second-species`), with the examples from the 1725 print.
+- Further practice: a line above and a line below each of the 28 melodies. For 45 of these `node tools/find-answer.mjs melodies 2` works out the answers.
+- The score, the piano, playback and guided help can handle more than one note in a bar, and a rest at the beginning. This is also meant for the species that follow.
+
 ## 0.10.0 (24 December 2026)
 
 - Updates: the app looks for a new version when you come back to it and every half hour. A blue dot on More shows that one is ready, and "Load update" at the top of the menu changes over. When the app is opened afresh it still changes over by itself.
