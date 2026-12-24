@@ -15,7 +15,8 @@ const lastBar = (ex) => ex.cantus.length - 1;
 const slotOf = (ex, k) => ex.tracks[ex.moving][k];
 const placeAt = (ex, k) => ex.starts[ex.moving] + k;
 const inClosingBar = (ex, k) => !ex.part && slotOf(ex, k).bar === lastBar(ex) - 1;
-const isClose = (ex, k) => slotOf(ex, k).bar === lastBar(ex) - 1 && slotOf(ex, k).at === 0.75;
+const isClose = (ex, k) => slotOf(ex, k).at === 0.75 && slotOf(ex, k).bar === lastBar(ex) - 1;
+const endsHere = (ex, k) => !ex.part && isClose(ex, k); // with ex.part it is only a part of a piece
 
 // The dissonances that the moving voice makes with the other two.
 function clashes(ex, chord, bar, at) {
@@ -42,7 +43,7 @@ function noteMarks(ex, k, chord) {
     if (m.id.startsWith('foreignNote') && inClosingBar(ex, k) && at > 0 && isSixthRaised(ex, chord[m.voices[0]])) return false;
     if (first) return true;
     if (!m.voices.includes(ex.moving)) return false; // said at the first note
-    if (CLASH.includes(m.id)) return at === 0.75 && isClose(ex, k) && clashes(ex, chord, bar, at).some((c) => c.id === m.id); // see turnMarks
+    if (CLASH.includes(m.id)) return endsHere(ex, k) && clashes(ex, chord, bar, at).some((c) => c.id === m.id); // see turnMarks
     return !['trioUnison', 'trioCrossing', 'trioApart', 'trioStart'].includes(m.id);
   });
 }
@@ -72,7 +73,7 @@ function turnMarks(ex, k, A, B, C) {
 
   // The cambiata: the second of four notes steps down to a dissonance, leaps a third down to a consonance,
   // and then the line steps up again (Fux, p. 65).
-  const dissonance = middle.at > 0 && !isClose(ex, k - 1) ? clashAt(ex, k - 1, B) : null;
+  const dissonance = middle.at > 0 && !endsHere(ex, k - 1) ? clashAt(ex, k - 1, B) : null;
   if (dissonance) {
     const more = { interval: dissonance.interval, voices: dissonance.voices, from: here - 2 };
     const cambiata = into === -1 && out === -2 && !clashAt(ex, k, C);

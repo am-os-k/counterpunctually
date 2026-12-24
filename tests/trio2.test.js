@@ -35,8 +35,8 @@ test('the melodies are the ones the course uses, and their answers are right', (
     const ex = makeExercise(data);
     const { notes } = twoVoices.find((m) => m.id === data.of);
     assert.deepEqual(ex.cantus.map((n) => n.name.slice(0, -1)), notes.map((n) => n.slice(0, -1)), data.id);
-    for (const voice of VOICES) assert.equal(data.voices[voice].length, voice === data.halves ? 2 * notes.length - 2 : notes.length);
-    assert.ok(data.write.includes(data.halves) && !data.write.includes(data.firmus));
+    for (const voice of VOICES) assert.equal(data.voices[voice].length, voice === data.moving ? 2 * notes.length - 2 : notes.length);
+    assert.ok(data.write.includes(data.moving) && !data.write.includes(data.firmus));
     assert.deepEqual(check(ex, ex.answer).mistakes, [], data.id);
   }
 });
@@ -46,7 +46,7 @@ const ids = (list) => list.map((m) => m.id);
 
 test('a dissonance is fine in the weak half, but only in passing', () => {
   const ex = made('trio2-e-upper');
-  const place = placeOf(ex, 0, 2, 1); // the G over D, on its way from F to A
+  const place = placeOf(ex, 0, 2, 0.5); // the G over D, on its way from F to A
   assert.equal(ex.answer[place].name, 'G4');
   const next = (name) => ids(check(ex, ex.answer.map((n, i) => (i === place + 1 ? note(name) : n))).mistakes);
   assert.ok(next('C5').includes('trioPassLeap'));

@@ -1078,6 +1078,163 @@
   ]
  },
  {
+  "id": "trio3",
+  "address": "three-voices-third-species",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "trio3-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "trio3-chords",
+     "trio3-between",
+     "trio3-ends"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "trio3-1",
+     "trio3-2",
+     "trio3-3",
+     "trio3-4",
+     "trio3-5",
+     "trio3-6",
+     "trio3-7",
+     "trio3-8",
+     "trio3-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "trio3-one-d-upper-1",
+     "trio3-one-d-middle",
+     "trio3-one-bellermann-c-lower",
+     "trio3-d-upper-1",
+     "trio3-bellermann-c-middle",
+     "trio3-d-lower"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "trio3-mixed-2",
+     "trio3-mixed-3",
+     "trio3-d-middle",
+     "trio3-bellermann-c-upper"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "trio3-more",
+    "groups": {
+     "melodies": [
+      "trio3-melodies",
+      "trio3-fux-e-upper",
+      "trio3-fux-e-middle",
+      "trio3-fux-e-lower",
+      "trio3-fux-f-upper",
+      "trio3-fux-f-middle",
+      "trio3-fux-f-lower",
+      "trio3-fux-g-upper",
+      "trio3-fux-g-middle",
+      "trio3-fux-g-lower",
+      "trio3-fux-a-upper",
+      "trio3-fux-a-middle",
+      "trio3-fux-a-lower",
+      "trio3-schenker-c-upper",
+      "trio3-schenker-c-middle",
+      "trio3-schenker-c-lower",
+      "trio3-salzer-c-upper",
+      "trio3-salzer-c-middle",
+      "trio3-salzer-c-lower",
+      "trio3-salzer-d-upper",
+      "trio3-salzer-d-middle",
+      "trio3-salzer-d-lower",
+      "trio3-salzer-a-upper",
+      "trio3-salzer-a-middle",
+      "trio3-salzer-a-lower",
+      "trio3-salzer-bb-upper",
+      "trio3-salzer-bb-middle",
+      "trio3-salzer-bb-lower",
+      "trio3-salzer-cm-upper",
+      "trio3-salzer-cm-middle",
+      "trio3-salzer-cm-lower",
+      "trio3-salzer-gm-upper",
+      "trio3-salzer-gm-middle",
+      "trio3-salzer-gm-lower",
+      "trio3-salzer-am-upper",
+      "trio3-salzer-am-middle",
+      "trio3-salzer-am-lower",
+      "trio3-salzer-bm-upper",
+      "trio3-salzer-bm-middle",
+      "trio3-salzer-bm-lower",
+      "trio3-jeppesen-d-upper",
+      "trio3-jeppesen-d-middle",
+      "trio3-jeppesen-d-lower",
+      "trio3-bellermann-d1-upper",
+      "trio3-bellermann-d1-middle",
+      "trio3-bellermann-d1-lower",
+      "trio3-bellermann-d2-upper",
+      "trio3-bellermann-d2-middle",
+      "trio3-bellermann-d2-lower",
+      "trio3-bellermann-e1-upper",
+      "trio3-bellermann-e1-middle",
+      "trio3-bellermann-e1-lower",
+      "trio3-bellermann-e2-upper",
+      "trio3-bellermann-e2-middle",
+      "trio3-bellermann-e2-lower",
+      "trio3-bellermann-f1-upper",
+      "trio3-bellermann-f1-middle",
+      "trio3-bellermann-f1-lower",
+      "trio3-bellermann-f2-upper",
+      "trio3-bellermann-f2-middle",
+      "trio3-bellermann-f2-lower",
+      "trio3-bellermann-g1-upper",
+      "trio3-bellermann-g1-middle",
+      "trio3-bellermann-g1-lower",
+      "trio3-bellermann-g2-upper",
+      "trio3-bellermann-g2-middle",
+      "trio3-bellermann-g2-lower",
+      "trio3-bellermann-a1-upper",
+      "trio3-bellermann-a1-middle",
+      "trio3-bellermann-a1-lower",
+      "trio3-bellermann-a2-upper",
+      "trio3-bellermann-a2-middle",
+      "trio3-bellermann-a2-lower",
+      "trio3-bellermann-c1-upper",
+      "trio3-bellermann-c1-middle",
+      "trio3-bellermann-c1-lower",
+      "trio3-bellermann-c2-upper",
+      "trio3-bellermann-c2-middle",
+      "trio3-bellermann-c2-lower"
+     ],
+     "answers": [
+      "trio3-d-upper-2",
+      "trio3-bellermann-c-lower"
+     ],
+     "one": [
+      "trio3-one-d-upper-2",
+      "trio3-one-d-lower",
+      "trio3-one-bellermann-c-upper",
+      "trio3-one-bellermann-c-middle"
+     ],
+     "mistakes": [
+      "trio3-9",
+      "trio3-10",
+      "trio3-11",
+      "trio3-mixed-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "moreVoices"
  },
  {

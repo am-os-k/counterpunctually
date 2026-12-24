@@ -1,0 +1,33 @@
+{
+ "marks": {
+  "trio3Leap": {
+   "title": "Leap with a dissonance",
+   "why": "The {voices} voices make {anInterval} here. That is fine in passing, but then the line has to step to this note and step on. Only the cambiata may leap away from it, a third down."
+  },
+  "trio3Row": {
+   "title": "Two dissonances in a row",
+   "why": "The {voices} voices make {anInterval} here, and the next note is a dissonance too. A dissonance has to stand between two consonances, so that the chord stays clear."
+  },
+  "trio3Back": {
+   "title": "A dissonance that turns back",
+   "why": "The {voices} voices make {anInterval} here, and the line returns to the note before. In three voices Fux writes this now and then, and Schenker allows it. A line that goes on has more direction."
+  },
+  "trio3Late": {
+   "title": "A cambiata over the bar line",
+   "why": "The line steps down to a dissonance and leaps a third down into the next bar. Bellermann allows this. In Fux the figure always begins with the second note of a bar."
+  },
+  "trio3Near": {
+   "title": "Fifths or octaves close together",
+   "why": "The third note of the bar and the first of the next one both make {anInterval} between the {voices} voices. Only one short note lies between them, and for Schenker that is better avoided."
+  }
+ },
+ "reasons": {
+  "trio3Leap": "A leap to or from a dissonance",
+  "trio3Row": "Two dissonances in a row"
+ },
+ "place": {
+  "trio3Passing": "This note is a dissonance. In passing that is fine. Go on by step in the same direction, to a consonance.",
+  "trio3Cambiata": "This note is a dissonance, and here that is fine. Go on down by step, or make a cambiata: leap a third down to a consonance and then step up."
+ },
+ "teacher": {}
+}

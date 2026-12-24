@@ -104,6 +104,19 @@
     "more": "More melodies and mistakes."
    }
   },
+  "trio3": {
+   "title": "Three voices, third species",
+   "about": "One of the three voices runs in quarter notes.",
+   "done": "You have finished third species in three voices. You can keep a quick line moving through full chords, and you hear every note of it against two others.",
+   "steps": {
+    "ideas": "How a quick line fits between two slow ones.",
+    "examples": "A chord that fills up on the way, dissonances against two voices, and the close.",
+    "mistakes": "The mistake can be in any of the four notes of a bar.",
+    "practice": "First add the quick voice, and then write two voices yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies, answers and mistakes."
+   }
+  },
   "moreVoices": {
    "title": "More in three and four voices",
    "about": "The other species in three voices, and then four."
@@ -6459,6 +6472,598 @@
    "title": "Write with any melody",
    "intro": "The same melodies again. One of your voices has half notes and the other has whole notes.",
    "write": "trio2",
+   "studies": "cantus-study"
+  },
+  "trio3-ideas": {
+   "title": "The ideas",
+   "html": "trio3-ideas",
+   "questions": [
+    {
+     "ask": "The first quarter note gives no full chord. When should it come, according to Fux?",
+     "answers": [
+      "With the second or third note",
+      "In the next bar",
+      "It doesn’t matter"
+     ],
+     "right": 0,
+     "why": "Aloysius asks for this when Joseph starts to write. In the seven examples here it happens in 13 bars."
+    },
+    {
+     "ask": "What do the quarter notes have to agree with?",
+     "answers": [
+      "Only the melody",
+      "Only the lowest voice",
+      "Both of the other voices"
+     ],
+     "right": 2,
+     "why": "That is the one difference that Fux names between two and three voices."
+    },
+    {
+     "ask": "Which notes matter most?",
+     "answers": [
+      "The ones on the first beat",
+      "The highest ones",
+      "The last ones in each bar"
+     ],
+     "right": 0,
+     "why": "Fux says so for this species and for all the others."
+    },
+    {
+     "ask": "A quarter note is a dissonance. What usually comes next?",
+     "answers": [
+      "A leap away from it",
+      "A step on in the same direction",
+      "The same note again"
+     ],
+     "right": 1,
+     "why": "It is a passing note, as in second species. The cambiata is the famous exception."
+    },
+    {
+     "ask": "Schenker compares a note above and one below that you visit for a moment. Which does he find better?",
+     "answers": [
+      "The one above",
+      "The one below, in most cases",
+      "Neither may be used"
+     ],
+     "right": 1,
+     "why": "The lower one reminds him of a passing note. It is a matter of feeling, he adds, and hard to put in a rule."
+    }
+   ]
+  },
+  "trio3-chords": {
+   "title": "A chord that fills up",
+   "intro": "Four notes in a bar give you more than one chance to complete the chord.",
+   "rules": [
+    {
+     "rule": "By the third note at the latest",
+     "id": "trio3-full",
+     "text": "Look for a full chord on the first beat. If you can’t have it there, bring the missing note with the second or third quarter.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Fux’s first example. The second bar begins with only C and E. The third note, G, completes the triad.",
+       "voices": {
+        "upper": [
+         "A4",
+         "F4",
+         "A4",
+         "B4",
+         "C5",
+         "B4",
+         "G4",
+         "A4",
+         "B4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      },
+      {
+       "good": true,
+       "say": "In the lowest voice, from an example by Bellermann. The first bar has only C and E until the A comes.",
+       "voices": {
+        "upper": [
+         "C5",
+         "A4"
+        ],
+        "middle": [
+         "E4",
+         "F4"
+        ],
+        "lower": [
+         "C4",
+         "B3",
+         "A3",
+         "G3",
+         "F3"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "Agree with both voices",
+     "id": "trio3-both",
+     "text": "A note that sounds well with one voice can still clash with the other. On the first beat it has to agree with both.",
+     "marks": [
+      "trioClash"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "C is an octave above the lowest voice and a third below the highest.",
+       "voices": {
+        "upper": [
+         "E4",
+         "G4"
+        ],
+        "middle": [
+         "C4",
+         "D4",
+         "E4",
+         "C4",
+         "B3"
+        ],
+        "lower": [
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 3,
+       "moving": "middle"
+      },
+      {
+       "good": false,
+       "say": "The D agrees with G, a fifth below it. With the E above it is a second.",
+       "voices": {
+        "upper": [
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "D4",
+         "C4",
+         "B3",
+         "A3",
+         "B3"
+        ],
+        "lower": [
+         "G3",
+         "G3"
+        ]
+       },
+       "trio": 3,
+       "moving": "middle",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper",
+        "middle"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "trio3-between": {
+   "title": "Dissonances against two voices",
+   "intro": "The rules are the ones you know. There are only two voices to listen to now.",
+   "rules": [
+    {
+     "rule": "Pass by step",
+     "id": "trio3-pass",
+     "text": "The second, third or fourth note may be a dissonance. Step to it and step on, to a consonance.",
+     "marks": [
+      "trio3Leap",
+      "trio3Row"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s second example. E passes between D and F, and G leads on to A.",
+       "voices": {
+        "upper": [
+         "D4",
+         "E4",
+         "F4",
+         "G4",
+         "A4"
+        ],
+        "middle": [
+         "A3",
+         "A3"
+        ],
+        "lower": [
+         "D3",
+         "F3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "The line leaps away from the E.",
+       "voices": {
+        "upper": [
+         "D4",
+         "E4",
+         "A4",
+         "G4",
+         "A4"
+        ],
+        "middle": [
+         "A3",
+         "A3"
+        ],
+        "lower": [
+         "D3",
+         "F3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper"
+       ]
+      },
+      {
+       "good": false,
+       "say": "Two dissonances in a row: B clashes with the A in the middle, and C with the low D.",
+       "voices": {
+        "upper": [
+         "A4",
+         "B4",
+         "C5",
+         "D5",
+         "C5"
+        ],
+        "middle": [
+         "A3",
+         "A3"
+        ],
+        "lower": [
+         "D3",
+         "F3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The cambiata",
+     "id": "trio3-cambiata",
+     "text": "Step down to a dissonance, leap a third down to a consonance and step up again. Fux begins the figure with the second note of the bar. Bellermann also begins it with the fourth, over the bar line.",
+     "marks": [
+      "cambiataTurn",
+      "trio3Late"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux, first example. B is the dissonance, and after the leap to G the line steps up to A.",
+       "voices": {
+        "upper": [
+         "C5",
+         "B4",
+         "G4",
+         "A4",
+         "B4"
+        ],
+        "middle": [
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "After the leap the line goes on down. The B is never answered.",
+       "voices": {
+        "upper": [
+         "C5",
+         "B4",
+         "G4",
+         "E4",
+         "G4"
+        ],
+        "middle": [
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "C3",
+         "G2"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Bellermann’s form, in the lowest voice. E is the dissonance, and the leap to C crosses the bar line.",
+       "voices": {
+        "upper": [
+         "C5",
+         "E5",
+         "E5"
+        ],
+        "middle": [
+         "F4",
+         "G4",
+         "E4"
+        ],
+        "lower": [
+         "A3",
+         "G3",
+         "F3",
+         "E3",
+         "C3",
+         "D3",
+         "E3",
+         "F3",
+         "G3"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "A quick visit next door",
+     "id": "trio3-back",
+     "text": "A dissonance that steps back to where it came from is easy to write, and in two voices Bellermann doesn’t allow it. Fux does it here once, in the lowest voice at a close. The checker lets it pass and asks you to look again.",
+     "marks": [
+      "trio3Back"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s third example. G is a step below A, and the line returns.",
+       "voices": {
+        "upper": [
+         "C#5",
+         "D5"
+        ],
+        "middle": [
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "A3",
+         "G3",
+         "A3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "Not too close together",
+     "id": "trio3-near",
+     "text": "Fifths or octaves on the third note of a bar and the first of the next one are still easy to hear. It isn’t forbidden, but often there is a better way.",
+     "marks": [
+      "trio3Near"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A over D, one short note, and then G over C: two fifths.",
+       "voices": {
+        "upper": [
+         "F4",
+         "G4",
+         "A4",
+         "F4",
+         "G4"
+        ],
+        "middle": [
+         "D4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper",
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Here the A comes earlier, and the line walks down before it turns.",
+       "voices": {
+        "upper": [
+         "F4",
+         "A4",
+         "G4",
+         "F4",
+         "G4"
+        ],
+        "middle": [
+         "D4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      }
+     ]
+    }
+   ]
+  },
+  "trio3-ends": {
+   "title": "Beginning and end",
+   "intro": "Both ends of the exercise are simple, and Fux and Bellermann agree about them.",
+   "rules": [
+    {
+     "rule": "Begin at once, or after a rest",
+     "id": "trio3-start",
+     "text": "Fux begins straight away with all three voices, or with a quarter rest when the lowest voice moves.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s third example.",
+       "voices": {
+        "upper": [
+         "A4",
+         "A4",
+         "C5"
+        ],
+        "middle": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "F3",
+         "E3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "A3"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "Around the leading note",
+     "id": "trio3-close",
+     "text": "In the last bar but one the line may touch the leading note early and circle around it. The last quarter note still has to lead home.",
+     "marks": [
+      "trioClose"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s first example. C♯ comes first, and again at the end.",
+       "voices": {
+        "upper": [
+         "C#5",
+         "A4",
+         "B4",
+         "C#5",
+         "D5"
+        ],
+        "middle": [
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "A3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "The last note is A, and nobody steps up to D.",
+       "voices": {
+        "upper": [
+         "C#5",
+         "B4",
+         "C#5",
+         "A4",
+         "D5"
+        ],
+        "middle": [
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "A3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "trio3-more": {
+   "title": "Further practice",
+   "intro": "“I commend them to you, to be worked out in private study at home,” says Fux about the modes that he leaves open.",
+   "groups": {
+    "melodies": "Two voices with any melody",
+    "answers": "With an answer by Fux or Bellermann",
+    "one": "Add one voice",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "trio3-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies again. One of your voices has quarter notes and the other has whole notes.",
+   "write": "trio3",
    "studies": "cantus-study"
   },
   "imitation-ideas": {
