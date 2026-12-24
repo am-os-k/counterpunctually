@@ -17,7 +17,7 @@ const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
 Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks);
-const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies', 'trio-fux', 'trio-one', 'trio-drills', 'trio-melodies', 'trio2-fux', 'trio2-one', 'trio2-drills', 'trio2-melodies']
+const exercises = ['masters', 'melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies', 'trio-fux', 'trio-one', 'trio-drills', 'trio-melodies', 'trio2-fux', 'trio2-one', 'trio2-drills', 'trio2-melodies']
   .flatMap((name) => read(`content/exercises/${name}.json`).exercises ?? read(`content/exercises/${name}.json`));
 
 const stepsOf = course.flatMap((subject) => (subject.steps ?? []).map((step) => ({ ...step, subject: subject.id })));

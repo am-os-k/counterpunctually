@@ -203,6 +203,10 @@
       "bell-a-above",
       "bell-a-below"
      ],
+     "masters": [
+      "first-by-beethoven-d-above-1",
+      "first-by-beethoven-d-above-2"
+     ],
      "ear": [
       "consonance-1",
       "consonance-3",
@@ -335,7 +339,16 @@
       "fux2-c-above",
       "fux2-c-below"
      ],
+     "masters": [
+      "second-by-bellermann-d-above-1",
+      "second-by-bellermann-d-above-2",
+      "second-by-bellermann-d-above-3",
+      "second-by-bellermann-d-below",
+      "second-by-beethoven-c-above",
+      "second-by-beethoven-c-below"
+     ],
      "mistakes": [
+      "second-beethoven",
       "second-7",
       "second-8",
       "second-9",
@@ -386,7 +399,9 @@
      "fux3-d-above",
      "fux3-d-below",
      "fux3-e-above",
-     "fux3-e-below"
+     "fux3-e-below",
+     "third-fux-g-above",
+     "third-fux-g-below"
     ]
    },
    {
@@ -404,8 +419,6 @@
     "groups": {
      "melodies": [
       "species3-melodies",
-      "third-fux-g-above",
-      "third-fux-g-below",
       "third-fux-a-above",
       "third-fux-a-below",
       "third-fux-c-above",
@@ -454,6 +467,20 @@
       "third-bellermann-c1-below",
       "third-bellermann-c2-above",
       "third-bellermann-c2-below"
+     ],
+     "masters": [
+      "third-by-bellermann-d-above-1",
+      "third-by-bellermann-d-above-2",
+      "third-by-bellermann-d-above-3",
+      "third-by-bellermann-d-below-1",
+      "third-by-bellermann-d-below-2",
+      "third-by-bellermann-d-below-3",
+      "third-by-bellermann-d-below-4",
+      "third-by-bellermann-e-above",
+      "third-by-bellermann-c-below",
+      "third-by-beethoven-d-below",
+      "third-by-fetis-c-above",
+      "third-by-fetis-c-below"
      ],
      "mistakes": [
       "third-7",
@@ -506,7 +533,9 @@
      "fux4-d-above",
      "fux4-d-below",
      "fux4-e-above",
-     "fux4-e-below"
+     "fux4-e-below",
+     "fourth-fux-g-above",
+     "fourth-fux-g-below"
     ]
    },
    {
@@ -524,8 +553,6 @@
     "groups": {
      "melodies": [
       "species4-melodies",
-      "fourth-fux-g-above",
-      "fourth-fux-g-below",
       "fourth-fux-a-above",
       "fourth-fux-a-below",
       "fourth-fux-c-above",
@@ -575,7 +602,24 @@
       "fourth-bellermann-c2-above",
       "fourth-bellermann-c2-below"
      ],
+     "masters": [
+      "fourth-by-bellermann-d-above-1",
+      "fourth-by-bellermann-d-above-2",
+      "fourth-by-bellermann-d-above-3",
+      "fourth-by-bellermann-d-below-1",
+      "fourth-by-bellermann-d-below-2",
+      "fourth-by-bellermann-d-below-3",
+      "fourth-by-bellermann-e-above",
+      "fourth-by-bellermann-c-above",
+      "fourth-by-bellermann-c-below",
+      "fourth-by-beethoven-d-above",
+      "fourth-by-albrechtsberger-c-below",
+      "fourth-by-albrechtsberger-a-above",
+      "fourth-by-fetis-c-above",
+      "fourth-by-fetis-c-below"
+     ],
      "mistakes": [
+      "fourth-beethoven",
       "fourth-7",
       "fourth-8",
       "fourth-9",

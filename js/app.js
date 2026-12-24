@@ -750,12 +750,12 @@ function drillParts() {
 
   if (state.view === 'draft') return [el('h2', '', t('drillWas')), ...found.map(explain)];
   if (state.result && !state.result.mistakes.length) {
-    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t('drillCompare')),
+    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy ? 'drillCompareBy' : 'drillCompare')),
       el('div', 'onward', ...onward(chosen))];
   }
   if (state.result) {
     const left = state.result.mistakes;
-    return [el('h2', 'bad', left.length === 1 ? t('resultFailOne') : t('resultFail', { count: left.length })), el('p', '', t('drillAgain')), ...left.map(explain)];
+    return [el('h2', 'bad', left.length === 1 ? t('resultFailOne') : t('resultFail', { count: left.length })), el('p', '', t(drill.lineBy ? 'drillAgainBy' : 'drillAgain')), ...left.map(explain)];
   }
   return [el('h2', '', t('drillRepair')), el('p', '', t('drillRepairHelp')), el('h3', '', t('drillWas')), ...found.map(explain)];
 }
@@ -796,7 +796,7 @@ function resultParts() {
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
-    parts.push(el('p', 'soft', t(bellermann.includes(chosen) ? 'bellermannCompare' : chosen.by ? 'workedOutCompare' : 'resultCompare')));
+    parts.push(el('p', 'soft', t(chosen.answerBy ? 'answerCompare' : bellermann.includes(chosen) ? 'bellermannCompare' : chosen.by ? 'workedOutCompare' : 'resultCompare', chosen)));
     parts.push(el('div', 'onward', ...onward(chosen)));
   }
   return parts;
@@ -1076,6 +1076,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.popup
 
 function sourceOf(e) {
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
+  if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
+  if (drill?.lineBy) return t('drillBy', drill);
   if (e.by) return t(e.from ? 'melodyByFrom' : 'melodyBy', e);
   if (bellermann.includes(e)) return t('bellermannSource', { page: e.page });
   if (drill?.page) return t('drillPupilPage', { page: drill.page });
@@ -1129,6 +1131,7 @@ function openFirstEmpty() {
 
 await startPage(ui, () => drawScore());
 if (bellermann.includes(chosen) || chosen.by) $('[data-view=fux]').textContent = t('possibleAnswer');
+if (chosen.answerBy || drill?.lineBy) $('[data-view=fux]').textContent = chosen.answerBy ?? t('drillCorrected');
 $('#title').textContent = titleOf(chosen);
 document.title = titleOfPage(chosen);
 drawPath(chosen);

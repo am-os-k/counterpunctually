@@ -2,13 +2,13 @@
 
 import { load, link, el, fill, store, addressOf, pathHere, showsItem } from './page.js';
 
-export const [ui, words, lessons, course, speciesExercises, drills, tunes, intervals, bellermann, collection, onMelodies,
+export const [ui, words, lessons, course, masters, speciesExercises, drills, tunes, intervals, bellermann, collection, onMelodies,
   words2, species2Fux, species2Drills, species2Melodies, words3, species3Fux, species3Drills, species3Melodies,
   words4, species4Fux, species4Drills, species4Melodies,
   words5, species5Fux, species5Drills, species5Melodies,
   trioWords, trioFux, trioOne, trioDrills, trioMelodies,
   trio2Words, trio2Fux, trio2One, trio2Drills, trio2Melodies] = await Promise.all([
-  'en/ui', 'en/species1', 'en/lessons', 'course',
+  'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies', 'exercises/species1-melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills', 'exercises/species2-melodies',
   'en/species3', 'exercises/species3-fux', 'exercises/species3-drills', 'exercises/species3-melodies',
@@ -24,7 +24,7 @@ for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words
 words.chord = trioWords.chord;
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
-const exercises = [...melodies, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...onMelodies, ...species2Fux, ...species2Drills, ...species2Melodies,
+const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...onMelodies, ...species2Fux, ...species2Drills, ...species2Melodies,
   ...species3Fux, ...species3Drills, ...species3Melodies,
   ...species4Fux, ...species4Drills, ...species4Melodies,
   ...species5Fux, ...species5Drills, ...species5Melodies,
@@ -41,6 +41,7 @@ export const studiesOf = (page) => (lessons.pages[page.studies]?.studies ?? page
 }));
 const linesIn = { 1: [...speciesExercises, ...bellermann, ...onMelodies], 2: [...species2Fux, ...species2Melodies], 3: [...species3Fux, ...species3Melodies], 4: [...species4Fux, ...species4Melodies],
   5: [...species5Fux, ...species5Melodies], trio: [...trioFux, ...trioMelodies], trio2: [...trio2Fux, ...trio2Melodies] };
+for (const e of masters) linesIn[e.species].push(e); // exercises with an answer by Bellermann, Beethoven and others
 // In three voices the melody can also stand in the middle, and it may have moved an octave to get there.
 export const linesAgainst = ({ id, notes }, species) => (/^trio/.test(species)
   ? ['upper', 'middle', 'lower'].map((firmus) => linesIn[species].find((e) => e.firmus === firmus && e.of === id))
@@ -126,7 +127,8 @@ export function titleOf(e) {
   const mode = e.name ?? ui.modeNames[e.final];
   if (e.halves && e.figure && e.write.length > 1) return t('trioHalvesTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.halves)] });
   if (e.voices) return t(e.write.length === 1 ? 'trioOneTitle' : 'trioTitle', { mode, voice: ui.voiceNames[['upper', 'middle', 'lower'].indexOf(e.write.length === 1 ? e.write[0] : e.firmus)] });
-  return t('exerciseTitle', { mode, position: ui.positions[e.position] });
+  const title = t('exerciseTitle', { mode, position: ui.positions[e.position] });
+  return e.answerBy ? t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') }) : title;
 }
 
 // What comes after this item, as a button. After the last step of a subject, a word about what you can do now.
