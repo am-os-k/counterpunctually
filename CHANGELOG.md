@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.3 (24 December 2026)
+
+- On the first page the cantus firmus is number 0, so that each species has its own number.
+
 ## 0.13.2 (24 December 2026)
 
 - On a phone, the text in the "Load update" box stays inside the box and lines up with the rest of the menu.

@@ -32,7 +32,7 @@ function stepRow(step, i) {
 }
 
 const cards = subjects.map((subject, i) => {
-  const heading = el('h2', '', el('span', 'soft', `${i + 1} `), subject.title);
+  const heading = el('h2', '', el('span', 'soft', `${i} `), subject.title); // the cantus firmus is 0, so each species has its own number
   const node = subject.steps.length
     ? el('section', 'card part', heading, el('p', 'soft', subject.about), ...subject.steps.map(stepRow))
     : el('section', 'part later', heading, el('p', 'soft', subject.about + ' ' + ui.comingLater + '.'));
