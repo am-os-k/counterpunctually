@@ -12,7 +12,7 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann']
+const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies']
   .flatMap((name) => read(`content/exercises/${name}.json`).exercises ?? read(`content/exercises/${name}.json`));
 
 const stepsOf = course.flatMap((subject) => (subject.steps ?? []).map((step) => ({ ...step, subject: subject.id })));
@@ -88,7 +88,7 @@ for (const [name, page] of Object.entries(pages)) {
 
 test('every mark the checker can give leads to a page that explains it', () => {
   const explained = new Set(Object.values(pages).flatMap((page) => (page.rules ?? []).flatMap((rule) => rule.marks)));
-  const missing = [...Object.keys(marks), ...Object.keys(species.marks)].filter((id) => !explained.has(id) && !['deadEnd', 'octaveDownMelody'].includes(id));
+  const missing = [...Object.keys(marks), ...Object.keys(species.marks)].filter((id) => !explained.has(id) && !['deadEnd', 'octaveDownMelody', 'foreignNoteInKey'].includes(id));
   assert.deepEqual(missing, []);
 });
 
@@ -101,15 +101,36 @@ test('the full translations are complete, with all their pictures', () => {
   }
 });
 
-test('the melodies to study break no rule', () => {
+test('the melodies to study break no rule, and each has two lines to write', () => {
+  const collection = read('content/exercises/melodies.json');
   const { studies } = pages['cantus-study'];
-  assert.equal(studies.flatMap((s) => s.items).length, 19);
-  for (const { items } of studies) {
-    for (const { name, notes, say } of items) {
-      const ex = makeMelody({ notes });
-      assert.deepEqual(checkMelody(ex, ex.answer).mistakes, [], notes.join(' '));
-      assert.equal(name, 'Ending on ' + notes.at(-1)[0]);
-      assert.ok(say);
+  const items = studies.flatMap((s) => s.items);
+  assert.deepEqual(items.map((i) => i.melody).sort(), collection.map((m) => m.id).sort());
+  for (const { melody, name, say } of items) {
+    const { notes, signature, by } = collection.find((m) => m.id === melody);
+    const ex = makeMelody({ notes, signature });
+    assert.deepEqual(checkMelody(ex, ex.answer).mistakes, [], melody);
+    assert.ok(name.replace('Ending on ', '').startsWith(notes.at(-1).slice(0, -1).replace('b', '♭')), melody);
+    assert.ok(say && by);
+    for (const position of ['above', 'below']) {
+      const lines = exercises.filter((e) => e.cantus?.join() === notes.join() && e.position === position && e.answer);
+      assert.ok(lines.length, `${melody} ${position}`);
     }
   }
+});
+
+test('the answers that were worked out break no rule, also in keys with sharps and flats', () => {
+  const made = read('content/exercises/species1-melodies.json');
+  assert.equal(made.length, 46);
+  for (const data of made) {
+    const ex = makeExercise(data);
+    assert.deepEqual(checkSpecies(ex, ex.answer).mistakes, [], data.id);
+  }
+  // In D major the C natural is outside the key, and in C minor the raised note is a B natural.
+  const wrong = (id, bar, name) => {
+    const ex = makeExercise(made.find((e) => e.id === id));
+    return checkSpecies(ex, ex.answer.map((n, i) => (i === bar ? note(name) : n))).mistakes.map((m) => m.id);
+  };
+  assert.ok(wrong('salzer-d-above', 4, 'C5').includes('foreignNoteNoSharp'));
+  assert.ok(wrong('salzer-cm-above', 9, 'Bb4').includes('closeAbove'));
 });

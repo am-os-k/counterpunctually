@@ -97,7 +97,7 @@
    "majorSixthLeap": "The teacher wants every line to be easy to sing. He also remarks on the next move, a tenth closing into an octave by step, but leaves that one to the pupil's choice."
   }
  },
- "raiseHint": "Here that means raising the note with a sharp.",
+ "raiseHint": "Here that means raising the note by a semitone.",
  "marks": {
   "dissonance": {
    "title": "Dissonance",
@@ -174,6 +174,10 @@
   "foreignNote": {
    "title": "Note outside the mode",
    "why": "This sharp or flat does not belong here. The only raised note is the one just below the home note, and the only flat is B♭."
+  },
+  "foreignNoteInKey": {
+   "title": "Note outside the key",
+   "why": "Keep to the notes of the key signature. Only in minor is one note raised: the one just below the home note, at the close."
   },
   "foreignNoteNoSharp": {
    "title": "Note outside the mode",

@@ -1623,6 +1623,7 @@
    "title": "Further practice",
    "intro": "“Practice is the master of things,” says Fux. Do as many of these as you like, in any order.",
    "groups": {
+    "melodies": "Your own line against any melody",
     "fux": "More melodies by Fux",
     "bellermann": "Melodies by Bellermann",
     "ear": "By ear and at sight",
@@ -1631,117 +1632,40 @@
   },
   "cantus-study": {
    "title": "Melodies to study",
-   "intro": "Good melodies by teachers, to play, sing and look at by yourself. For each one, ask: where is the highest note, and how does the line get there? Where are the leaps, and what comes after them? How does it reach its last note?",
+   "intro": "Twenty-eight melodies by teachers of counterpoint, to play, sing and look at by yourself. In the next subject you can write your own lines against them. For each one, ask: where is the highest note, and how does the line get there? Where are the leaps, and what comes after them? How does it reach its last note?",
    "studies": [
     {
      "title": "Johann Joseph Fux, 1725",
      "text": "The six melodies he builds his exercises on. You will meet them again and again.",
      "items": [
       {
+       "melody": "fux-d",
        "name": "Ending on D",
-       "notes": [
-        "D4",
-        "F4",
-        "E4",
-        "D4",
-        "G4",
-        "F4",
-        "A4",
-        "G4",
-        "F4",
-        "E4",
-        "D4"
-       ],
        "say": "Each leap up is answered by a step down. The highest note, A, comes in the second half."
       },
       {
+       "melody": "fux-e",
        "name": "Ending on E",
-       "notes": [
-        "E4",
-        "C4",
-        "D4",
-        "C4",
-        "A3",
-        "A4",
-        "G4",
-        "E4",
-        "F4",
-        "E4"
-       ],
        "say": "The line sinks to the low A, leaps a whole octave, and comes down again to where it began."
       },
       {
+       "melody": "fux-f",
        "name": "Ending on F",
-       "notes": [
-        "F3",
-        "G3",
-        "A3",
-        "F3",
-        "D3",
-        "E3",
-        "F3",
-        "C4",
-        "A3",
-        "F3",
-        "G3",
-        "F3"
-       ],
        "say": "A fifth leads to the highest note, and two thirds lead back down through the chord. The checker calls those thirds worth another look. Fux writes them anyway."
       },
       {
+       "melody": "fux-g",
        "name": "Ending on G",
-       "notes": [
-        "G3",
-        "C4",
-        "B3",
-        "G3",
-        "C4",
-        "E4",
-        "D4",
-        "G4",
-        "E4",
-        "C4",
-        "D4",
-        "B3",
-        "A3",
-        "G3"
-       ],
        "say": "More leaps than steps. Listen to the high points: C, then E, then G. What does that do for the line?"
       },
       {
+       "melody": "fux-a",
        "name": "Ending on A",
-       "notes": [
-        "A3",
-        "C4",
-        "B3",
-        "D4",
-        "C4",
-        "E4",
-        "F4",
-        "E4",
-        "D4",
-        "C4",
-        "B3",
-        "A3"
-       ],
        "say": "Up by thirds, home by steps. Compare how the climb feels with the way down."
       },
       {
+       "melody": "fux-c",
        "name": "Ending on C",
-       "notes": [
-        "C4",
-        "E4",
-        "F4",
-        "G4",
-        "E4",
-        "A4",
-        "G4",
-        "E4",
-        "F4",
-        "E4",
-        "D4",
-        "C4"
-       ],
        "say": "E comes back four times. Look at the notes around it: are they ever the same?"
       }
      ]
@@ -1751,21 +1675,66 @@
      "text": "From the collection of model cantus firmi in Open Music Theory.",
      "items": [
       {
-       "name": "Ending on C",
-       "notes": [
-        "C4",
-        "D4",
-        "F4",
-        "E4",
-        "F4",
-        "G4",
-        "A4",
-        "G4",
-        "E4",
-        "D4",
-        "C4"
-       ],
+       "melody": "schenker-c",
+       "name": "C major",
        "say": "Only two leaps, both of them thirds. It climbs, takes one step back, and climbs on to its one highest note."
+      }
+     ]
+    },
+    {
+     "title": "Knud Jeppesen",
+     "text": "From the collection of model cantus firmi in Open Music Theory.",
+     "items": [
+      {
+       "melody": "jeppesen-d",
+       "name": "D minor",
+       "say": "A fifth up, and then the way back, step by step. A third gives it one last turn before the end."
+      }
+     ]
+    },
+    {
+     "title": "Felix Salzer and Carl Schachter",
+     "text": "From the collection of model cantus firmi in Open Music Theory.",
+     "items": [
+      {
+       "melody": "salzer-c",
+       "name": "C major",
+       "say": "Four steps up, and then a fall of a fourth. How does the line find its way after that?"
+      },
+      {
+       "melody": "salzer-d",
+       "name": "D major",
+       "say": "Two fourths up, each answered by a step down. The highest note comes early."
+      },
+      {
+       "melody": "salzer-a",
+       "name": "A major",
+       "say": "Halfway it is back on its home note. What makes it sound as if the melody is not over yet?"
+      },
+      {
+       "melody": "salzer-bb",
+       "name": "B♭ major",
+       "say": "A fifth leads to the highest note in bar 4. From there it winds its way home."
+      },
+      {
+       "melody": "salzer-cm",
+       "name": "C minor",
+       "say": "Two leaps up, each answered by a step down. The highest note is a sixth above home."
+      },
+      {
+       "melody": "salzer-gm",
+       "name": "G minor",
+       "say": "It opens with a fifth, and goes only one step higher than that in the whole melody."
+      },
+      {
+       "melody": "salzer-am",
+       "name": "A minor",
+       "say": "Short, and within a single fifth. What gives it a shape all the same?"
+      },
+      {
+       "melody": "salzer-bm",
+       "name": "B minor",
+       "say": "It starts by going down a fourth. The highest note comes after a leap of a sixth, just before the end."
       }
      ]
     },
@@ -1774,245 +1743,79 @@
      "text": "Twelve of the model melodies he prints on pages 120 to 122, two for each home note.",
      "items": [
       {
+       "melody": "bellermann-d1",
        "name": "Ending on D",
-       "notes": [
-        "D4",
-        "E4",
-        "A4",
-        "G4",
-        "E4",
-        "F4",
-        "C5",
-        "A4",
-        "B4",
-        "C5",
-        "G4",
-        "A4",
-        "F4",
-        "E4",
-        "D4"
-       ],
        "say": "The highest note, C, sounds twice. Which of the two feels like the goal?"
       },
       {
+       "melody": "bellermann-d2",
        "name": "Ending on D",
-       "notes": [
-        "D4",
-        "C4",
-        "A3",
-        "B3",
-        "C4",
-        "E4",
-        "D4",
-        "A4",
-        "G4",
-        "E4",
-        "F4",
-        "E4",
-        "D4"
-       ],
        "say": "First down to the A below the home note, and only then a fifth up to the highest note."
       },
       {
+       "melody": "bellermann-e1",
        "name": "Ending on E",
-       "notes": [
-        "E4",
-        "B4",
-        "C5",
-        "B4",
-        "E5",
-        "D5",
-        "B4",
-        "G4",
-        "A4",
-        "G4",
-        "F4",
-        "E4"
-       ],
        "say": "After the opening fifth it goes on up, against the usual advice to turn back. Does the long way down make up for it?"
       },
       {
+       "melody": "bellermann-e2",
        "name": "Ending on E",
-       "notes": [
-        "E4",
-        "D4",
-        "C4",
-        "B3",
-        "C4",
-        "E4",
-        "D4",
-        "E4",
-        "F4",
-        "A4",
-        "G4",
-        "F4",
-        "E4"
-       ],
        "say": "Nearly all steps, with only two leaps. The highest note comes late."
       },
       {
+       "melody": "bellermann-f1",
        "name": "Ending on F",
-       "notes": [
-        "F4",
-        "G4",
-        "A4",
-        "C5",
-        "A4",
-        "B4",
-        "C5",
-        "E5",
-        "D5",
-        "C5",
-        "G4",
-        "A4",
-        "G4",
-        "F4"
-       ],
        "say": "It rises in two waves, first to C and then to E."
       },
       {
+       "melody": "bellermann-f2",
        "name": "Ending on F",
-       "notes": [
-        "F4",
-        "G4",
-        "F4",
-        "C4",
-        "D4",
-        "E4",
-        "F4",
-        "A4",
-        "G4",
-        "C5",
-        "A4",
-        "G4",
-        "F4"
-       ],
        "say": "From the low C to the high C it climbs a whole octave. Which leaps help it on its way?"
       },
       {
+       "melody": "bellermann-g1",
        "name": "Ending on G",
-       "notes": [
-        "G3",
-        "A3",
-        "B3",
-        "E4",
-        "D4",
-        "F4",
-        "E4",
-        "D4",
-        "E4",
-        "C4",
-        "B3",
-        "A3",
-        "G3"
-       ],
        "say": "You may expect it to reach the high G. It turns back at F. What does that do to the ending?"
       },
       {
+       "melody": "bellermann-g2",
        "name": "Ending on G",
-       "notes": [
-        "G4",
-        "B4",
-        "A4",
-        "G4",
-        "E4",
-        "F4",
-        "G4",
-        "C5",
-        "B4",
-        "D5",
-        "C5",
-        "A4",
-        "G4"
-       ],
        "say": "The home note lies in the middle: the line goes a third below it and a fifth above."
       },
       {
+       "melody": "bellermann-a1",
        "name": "Ending on A",
-       "notes": [
-        "A3",
-        "B3",
-        "C4",
-        "E4",
-        "D4",
-        "G4",
-        "F4",
-        "E4",
-        "G4",
-        "D4",
-        "C4",
-        "B3",
-        "A3"
-       ],
        "say": "The highest note, G, comes twice, and each time the way down from it is different."
       },
       {
+       "melody": "bellermann-a2",
        "name": "Ending on A",
-       "notes": [
-        "A4",
-        "G4",
-        "E4",
-        "F4",
-        "G4",
-        "A4",
-        "B4",
-        "C5",
-        "E5",
-        "D5",
-        "B4",
-        "C5",
-        "B4",
-        "A4"
-       ],
        "say": "One long climb from the low E to the high E, with a single leap just before the top."
       },
       {
+       "melody": "bellermann-c1",
        "name": "Ending on C",
-       "notes": [
-        "C4",
-        "G4",
-        "E4",
-        "F4",
-        "A4",
-        "G4",
-        "C5",
-        "B4",
-        "G4",
-        "A4",
-        "G4",
-        "D4",
-        "E4",
-        "D4",
-        "C4"
-       ],
        "say": "Look at the leaps up, and at what follows each of them."
       },
       {
+       "melody": "bellermann-c2",
        "name": "Ending on C",
-       "notes": [
-        "C4",
-        "E4",
-        "G4",
-        "D4",
-        "E4",
-        "A3",
-        "B3",
-        "C4",
-        "F4",
-        "E4",
-        "D4",
-        "C4"
-       ],
        "say": "The highest note comes in bar 3 already. How does the rest of the line stay interesting?"
       }
      ]
     }
    ],
    "further": {
-    "text": "Open Music Theory’s collection has more, also by later authors: Felix Salzer and Carl Schachter, and Knud Jeppesen.",
-    "link": "Open the collection (PDF)",
+    "text": "The melodies by Schenker, Jeppesen, and Salzer and Schachter come from Open Music Theory, a free textbook (CC BY-SA 4.0).",
+    "link": "See its collection (PDF)",
     "url": "https://openmusictheory.github.io/Graphics/counterpoint/cantusFirmi.pdf"
    }
+  },
+  "species1-melodies": {
+   "title": "Write against any melody",
+   "intro": "All the melodies you can study in the first subject. Choose one, listen to it, and write your own line above or below it.",
+   "write": true,
+   "studies": "cantus-study"
   }
  },
  "marks": {

@@ -5,25 +5,26 @@
 //   level "weak"     is allowed, but worth another look
 // The words that explain each id are in content/en/species1.json.
 
-import { note, fromStep, interval } from './music.js';
+import { note, fromStep, interval, inKey, accidental } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, openPaths, judgeWith, rangeAround } from './melody.js';
 
 export function makeExercise(data) {
   const cantus = data.cantus.map(note);
   const answer = data.answer.map(note);
-  return { ...data, cantus, answer, above: data.position === 'above', range: data.range ?? rangeAround(answer) };
+  return { signature: 0, ...data, cantus, answer, above: data.position === 'above', range: data.range ?? rangeAround(answer) };
 }
 
 const last = (ex) => ex.cantus.length - 1;
 
 // Dorian, Mixolydian and Aeolian raise the note below the home note at the close (C#, F#, G#).
-// Phrygian and Lydian don't: there the close already works with the notes of the mode.
+// Phrygian, Lydian and Ionian don't: there the close already works with the notes of the mode.
+// "final" names the mode by its white keys. A melody in D major counts as C, one in B minor as A.
 export const raises = (ex) => ['D', 'G', 'A'].includes(ex.final);
 
 // The note just below the home note, raised so that it pulls upwards (C# in Dorian).
 export function isRaisedLeadingNote(ex, n) {
   const home = ex.cantus[last(ex)];
-  return raises(ex) && n.alter === 1 && n.step % 7 === (home.step + 6) % 7 && (home.midi - n.midi + 120) % 12 === 1;
+  return raises(ex) && accidental(ex.signature, n) === 1 && n.step % 7 === (home.step + 6) % 7 && (home.midi - n.midi + 120) % 12 === 1;
 }
 
 // ---------------------------------------------------------------- one bar
@@ -34,7 +35,8 @@ function barMarks(ex, i, n) {
   const iv = interval(ex.cantus[i], n);
   const isLast = i === last(ex);
 
-  if (n.alter !== 0 && !isRaisedLeadingNote(ex, n) && !(n.alter === -1 && n.step % 7 === 6)) add(raises(ex) ? 'foreignNote' : 'foreignNoteNoSharp', 'mistake');
+  const flatB = !ex.signature && n.alter === -1 && n.step % 7 === 6;
+  if (accidental(ex.signature, n) && !isRaisedLeadingNote(ex, n) && !flatB) add(raises(ex) ? 'foreignNote' : 'foreignNoteNoSharp', 'mistake');
 
   if (iv.kind === 'dissonant') {
     add(iv.simple === 4 && iv.quality === 'P' ? 'fourth' : 'dissonance', 'mistake', { interval: iv });
@@ -92,7 +94,7 @@ function moveMarks(ex, i, from, to) {
   if (leap) marks.push({ ...leap, bar: i, from: i - 1 });
 
   if (isRaisedLeadingNote(ex, from) && !(to.step === from.step + 1 && to.midi === from.midi + 1)) add('leadingNoteUp', 'mistake');
-  if (from.alter === -1 && to.midi >= from.midi) add('flatDown', 'weak');
+  if (accidental(ex.signature, from) === -1 && to.midi >= from.midi) add('flatDown', 'weak');
   return marks;
 }
 
@@ -125,15 +127,16 @@ export function check(ex, line) {
   return sortMarks(marks, full);
 }
 
-// Every note that may be offered: the white keys, B flat and the raised leading note.
+// Every note that may be offered: the notes of the key (the white keys and B flat, when it has no signature) and the raised leading note.
 export function candidates(ex) {
   const [low, high] = ex.range.map((name) => note(name).step);
   const list = [];
   for (let step = low; step <= high; step++) {
-    list.push(fromStep(step));
-    if (step % 7 === 6) list.push(fromStep(step, -1));
-    const raised = fromStep(step, 1);
-    if (step % 7 !== 6 && step % 7 !== 2 && isRaisedLeadingNote(ex, raised)) list.push(raised);
+    const plain = inKey(ex.signature, step);
+    list.push(plain);
+    if (!ex.signature && step % 7 === 6) list.push(fromStep(step, -1));
+    const raised = plain.alter < 1 && fromStep(step, plain.alter + 1);
+    if (raised && isRaisedLeadingNote(ex, raised)) list.push(raised);
   }
   return list;
 }

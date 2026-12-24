@@ -2,17 +2,17 @@
 
 import { fromStep, fromMidi, note, pretty } from './music.js';
 
-export function buildPiano(box, range, onKey) {
+export function buildPiano(box, range, onKey, signature) {
   const [low, high] = range.map((name) => note(name).step);
   const keys = document.createElement('div'); // wider than the screen on a phone, so it scrolls
   keys.className = 'keys';
   box.replaceChildren(keys);
   keys.style.setProperty('--keys', high - low + 1);
   for (let step = low; step <= high; step++) {
-    const white = fromStep(step);
+    const white = fromMidi(fromStep(step).midi, signature);
     keys.append(makeKey(white, 'white', step - low, onKey));
-    const above = fromMidi(white.midi + 1);
-    if (above.alter && step < high) keys.append(makeKey(above, 'black', step - low, onKey));
+    const above = fromMidi(white.midi + 1, signature);
+    if ([1, 3, 6, 8, 10].includes(above.midi % 12) && step < high) keys.append(makeKey(above, 'black', step - low, onKey));
   }
 }
 

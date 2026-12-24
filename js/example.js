@@ -15,7 +15,7 @@ export const stopExample = () => stop();
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // Returns { node, draw, play }. Call draw() once the node is on the page.
-export function makeExample({ notes, cantus = null, below = false, bars = [], labels = true, side = null }) {
+export function makeExample({ notes, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null }) {
   const line = notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
@@ -25,7 +25,7 @@ export function makeExample({ notes, cantus = null, below = false, bars = [], la
   let playing = null;
 
   const draw = () => score.draw({
-    line, cantus: given,
+    line, cantus: given, signature,
     range: [line[steps.indexOf(Math.min(...steps))], line[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(line), cantus: given && bestClef(given) },

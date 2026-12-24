@@ -3,7 +3,7 @@
 //
 // Marks look the same as in species1.js: { id, level, bar, ...details }.
 
-import { note, fromStep, interval } from './music.js';
+import { note, fromStep, interval, accidental } from './music.js';
 
 // The rule this move breaks, or null.
 export function leapMark(from, to) {
@@ -141,11 +141,12 @@ function noteMarks(ex, i, n) {
   const marks = [];
   const add = (id) => marks.push({ id, level: 'mistake', bar: i, home: ex.home });
   const last = ex.answer.length - 1;
-  const isFlatB = n.alter === -1 && n.step % 7 === 6;
-  if (n.alter && !isFlatB) add('sharpInMelody');
+  const outside = accidental(ex.signature, n);
+  const isFlatB = !ex.signature && n.alter === -1 && n.step % 7 === 6;
+  if (outside && !isFlatB) add('sharpInMelody');
   if (i === 0 && n.midi !== ex.home.midi) add('melodyStart');
   if (i === last && n.midi !== ex.home.midi) add('melodyEnd');
-  if (i === last - 1 && (n.step !== ex.home.step + 1 || n.alter)) add('melodyClose');
+  if (i === last - 1 && (n.step !== ex.home.step + 1 || outside)) add('melodyClose');
   return marks;
 }
 

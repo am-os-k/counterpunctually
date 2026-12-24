@@ -1,7 +1,7 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
 import { $, store, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, path, byId, stepOf, isDone, titleOf, onward, t } from './content.js';
+import { ui, path, byId, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 
@@ -32,7 +32,10 @@ function ruleSection(rule) {
 function studySection({ title, text, items }) {
   return el('section', 'rule', el('h2', '', title), el('p', '', text), ...items.map((data) => {
     const example = makeExample(data);
-    example.node.append(el('p', 'say', el('strong', '', data.name + '. '), data.say));
+    example.node.append(page.write
+      ? el('p', 'say write', el('strong', '', data.name), ...linesAgainst(data).map((e) => link(addressOf(e), 'button',
+        t(e.position === 'above' ? 'lineAbove' : 'lineBelow'), isDone(e) ? el('span', 'good', ' ✓') : null)))
+      : el('p', 'say', el('strong', '', data.name + '. '), data.say));
     examples.push(example);
     return example.node;
   }));
@@ -82,7 +85,7 @@ function finish() {
 }
 
 const groups = () => step.groups.map((group) => el('section', 'card part', el('h2', '', group.title),
-  el('div', 'exercise-buttons', ...group.items.map((e, i) => link(addressOf(e), 'button', el('span', 'soft', `${i + 1} `),
+  el('div', 'exercise-buttons', ...(group.page ? [group.page] : group.items).map((e, i) => link(addressOf(e), 'button', el('span', 'soft', `${i + 1} `),
     e.changes ? '' : titleOf(e), isDone(e) ? el('span', 'good', ' ✓') : null)))));
 
 const drawAll = () => examples.forEach((example) => example.draw());
@@ -97,7 +100,7 @@ $('#lesson').replaceChildren(
   ...(text ? text.childNodes : []),
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
-  ...(page.studies ?? []).map(studySection),
+  ...studiesOf(page).map(studySection),
   page.further ? further(page.further) : '',
   ...(page.questions ? [questions()] : []),
   ...(page.groups ? groups() : []),

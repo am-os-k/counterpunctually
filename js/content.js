@@ -2,18 +2,28 @@
 
 import { load, link, el, fill, store, addressOf } from './page.js';
 
-export const [ui, words, lessons, course, speciesExercises, drills, tunes, intervals, bellermann] = await Promise.all([
+export const [ui, words, lessons, course, speciesExercises, drills, tunes, intervals, bellermann, collection, onMelodies] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course',
-  'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann',
+  'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies', 'exercises/species1-melodies',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
 Object.assign(words.reasons, lessons.reasons);
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
-const exercises = [...melodies, ...intervals, ...speciesExercises, ...drills, ...bellermann];
+const exercises = [...melodies, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...onMelodies];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
+
+// The collection of melodies, for every subject. A page of studies gives each one its words.
+// A second page can use the same ones to write against: then the words stay away and the exercises are linked.
+export const studiesOf = (page) => (lessons.pages[page.studies]?.studies ?? page.studies ?? []).map((study) => ({
+  ...study,
+  items: study.items.map((item) => ({ ...item, ...collection.find((m) => m.id === item.melody), name: item.name })),
+}));
+export const linesAgainst = ({ notes }) => ['above', 'below'].map((position) => [...speciesExercises, ...bellermann, ...onMelodies]
+  .find((e) => e.position === position && e.cantus.join() === notes.join()));
+
 export const byId = (id) => everything.find((e) => e.id === id);
 
 // The course: subjects, each with six steps. A step is a row of items: pages to read, and exercises.
@@ -24,7 +34,11 @@ export const subjects = course.map((subject) => {
   made.steps = (subject.steps ?? []).map((step) => ({
     ...step, subject: made, title: lessons.steps[step.id], about: text.steps[step.id],
     items: (step.items ?? [step.page]).map(byId),
-    groups: Object.entries(step.groups ?? {}).map(([id, items]) => ({ title: lessons.pages[step.page].groups[id], items: items.map(byId) })),
+    groups: Object.entries(step.groups ?? {}).map(([id, items]) => {
+      const all = items.map(byId);
+      // A long group has a page of its own that leads to its exercises.
+      return { title: lessons.pages[step.page].groups[id], items: all, page: all[0].write ? all[0] : null };
+    }),
   }));
   return made;
 });
@@ -57,13 +71,15 @@ export function titleOf(e) {
   if (e.changes) return t('drillTitle');
   if (e.blank === 'all') return t('ownTitle', { mode: ui.modeNames[e.notes[0][0]] });
   if (e.blank) return t('fillTitle', { mode: ui.modeNames[e.notes[0][0]] });
-  return t('exerciseTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position] });
+  return t('exerciseTitle', { mode: e.name ?? ui.modeNames[e.final], position: ui.positions[e.position] });
 }
 
 // What comes after this item, as a button. After the last step of a subject, a word about what you can do now.
 export function onward(e, className = 'button main') {
   const step = stepOf(e);
   const here = path.indexOf(e);
+  const list = step.groups.find((g) => g.page && g.page !== e && g.items.includes(e))?.page;
+  if (list) return [link(addressOf(list), className, t('backToMelodies'))];
   if (here < 0) return [link(addressOf(byId(step.page)), className, t('backToMore'))]; // further practice
   const next = path[here + 1];
   const after = next && stepOf(next);

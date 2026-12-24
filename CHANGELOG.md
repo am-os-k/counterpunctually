@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 (24 December 2026)
+
+- One collection of 28 melodies, `content/exercises/melodies.json`, for every subject and every species.
+  New in it: eight melodies by Salzer and Schachter and one by Jeppesen, as given in Open Music Theory's "Model cantus firmi".
+- New page "Write against any melody" (`species1-melodies`), with a line above and a line below each of them. 46 of these exercises are new.
+  The books give no answers, so `node tools/find-answer.mjs melodies` works them out.
+- Key signatures from three flats to three sharps: in the score, on the piano, with the letter keys and in the rules.
+
 ## 0.8.0 (24 December 2026)
 
 - Sync between devices with a personal code, without an account. Progress is encrypted on the device; the server (`server/`) keeps packages it can't read.

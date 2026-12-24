@@ -16,7 +16,7 @@ export function drawPath(here) {
     return node;
   });
   const group = step.groups.find((g) => g.items.includes(here));
-  const items = group ? group.items : step.items;
+  const items = group ? (group.page ? [] : group.items) : step.items;
   const dots = items.length < 2 ? [] : items.map((e, i) => {
     const node = link(addressOf(e), isDone(e) ? 'done' : '', i + 1);
     node.title = titleOf(e) + (isDone(e) ? `, ${ui.done.toLowerCase()}` : '');
@@ -28,6 +28,6 @@ export function drawPath(here) {
   $('#path').replaceChildren(
     link('./#' + subject.id, 'subject', subject.title),
     el('div', 'steps', ...steps),
-    group ? el('div', 'items', link(addressOf(byId(step.page)), 'group', group.title), ...dots) : dots.length ? el('div', 'items', ...dots) : '',
+    group ? el('div', 'items', link(addressOf(group.page && group.page !== here ? group.page : byId(step.page)), 'group', group.title), ...dots) : dots.length ? el('div', 'items', ...dots) : '',
   );
 }

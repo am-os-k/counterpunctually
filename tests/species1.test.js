@@ -27,6 +27,9 @@ test('intervals', () => {
 test('black keys', () => {
   assert.equal(fromMidi(73).name, 'C#5');
   assert.equal(fromMidi(70).name, 'Bb4');
+  assert.equal(fromMidi(68, -3).name, 'Ab4');
+  assert.equal(fromMidi(71, -3).name, 'B4');
+  assert.equal(fromMidi(70, 2).name, 'A#4');
   assert.equal(respell(note('C#5')).name, 'Db5');
   assert.equal(respell(note('Bb4')).name, 'A#4');
 });

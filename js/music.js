@@ -29,14 +29,27 @@ export function pretty(n) {
   return n.name.replace(/-?\d/, '').replace('#', '♯').replace('b', '♭');
 }
 
+// A key signature is a number: 2 is two sharps, -3 is three flats, 0 is none.
+const SHARPS = 'FCGDAEB';
+export function keyAlter(signature = 0, step) {
+  const place = SHARPS.indexOf(LETTERS[step % 7]);
+  return place < signature ? 1 : 6 - place < -signature ? -1 : 0;
+}
+// The note on this line or space, with the sharp or flat of the key signature.
+export const inKey = (signature, step) => fromStep(step, keyAlter(signature, step));
+// How far a note is raised or lowered from what the key signature says.
+export const accidental = (signature, n) => n.alter - keyAlter(signature, n.step);
+
 // Which letter a black key gets when it is played on a piano or MIDI keyboard.
 const BLACK_KEYS = { 1: ['C', 1], 3: ['E', -1], 6: ['F', 1], 8: ['G', 1], 10: ['B', -1] };
 
-export function fromMidi(midi) {
+export function fromMidi(midi, signature = 0) {
   const pitch = midi % 12;
   const octave = Math.floor(midi / 12) - 1;
+  for (let step = octave * 7; signature && step < octave * 7 + 7; step++) if (inKey(signature, step).midi === midi) return inKey(signature, step);
   const white = LETTER_SEMITONES.indexOf(pitch);
   if (white >= 0) return note(LETTERS[white] + octave);
+  if (signature > 0) return note(LETTERS[LETTER_SEMITONES.indexOf(pitch - 1)] + '#' + octave);
   const [letter, alter] = BLACK_KEYS[pitch];
   return note(letter + SIGN[alter] + octave);
 }

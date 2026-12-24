@@ -61,6 +61,21 @@
         "id": "more",
         "page": "species1-more",
         "groups": {
+          "melodies": [
+            "species1-melodies",
+            "fux-c-above", "fux-c-below", "schenker-c-above", "schenker-c-below",
+            "salzer-c-above", "salzer-c-below", "salzer-d-above", "salzer-d-below",
+            "salzer-a-above", "salzer-a-below", "salzer-bb-above", "salzer-bb-below",
+            "salzer-cm-above", "salzer-cm-below", "salzer-gm-above", "salzer-gm-below",
+            "salzer-am-above", "salzer-am-below", "salzer-bm-above", "salzer-bm-below",
+            "jeppesen-d-above", "jeppesen-d-below", "bellermann-d1-above", "bellermann-d1-below",
+            "bellermann-d2-above", "bellermann-d2-below", "bellermann-e1-above", "bellermann-e1-below",
+            "bellermann-e2-above", "bellermann-e2-below", "bellermann-f1-above", "bellermann-f1-below",
+            "bellermann-f2-above", "bellermann-f2-below", "bellermann-g1-above", "bellermann-g1-below",
+            "bellermann-g2-above", "bellermann-g2-below", "bellermann-a1-above", "bellermann-a1-below",
+            "bellermann-a2-above", "bellermann-a2-below", "bellermann-c1-above", "bellermann-c1-below",
+            "bellermann-c2-above", "bellermann-c2-below"
+          ],
           "fux": ["fux-f-above", "fux-f-below", "fux-g-below", "fux-a-above"],
           "bellermann": ["bell-d-above", "bell-d-below", "bell-e-above", "bell-e-below", "bell-f-above", "bell-f-below", "bell-g-above", "bell-g-below", "bell-a-above", "bell-a-below"],
           "ear": ["consonance-1", "consonance-3", "motion-2"],
