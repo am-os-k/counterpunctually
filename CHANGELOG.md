@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.1 (24 December 2026)
+
+- Fixed: in Safari, tapping the score with a finger wrote a note straight away. Now it only chooses the bar, as in other browsers.
+- Every version is now also tested in Firefox and in WebKit, the engine of Safari.
+
 ## 0.17.0 (24 December 2026)
 
 - First species in three voices, a new subject with the same six steps. Fux's sixteen exercises, nine exercises with one voice to add, 18 lines with mistakes (three of them by Fux's pupil) and all 28 melodies with the melody above, in the middle or below.
