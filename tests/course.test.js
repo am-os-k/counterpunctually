@@ -9,6 +9,7 @@ import { makeExercise as makeSecond, check as checkSecond } from '../js/shorter.
 import { makeExercise as makeFlorid, check as checkFlorid } from '../js/florid.js';
 import { VOICES, makeExercise as makeTrio, check as checkTrio } from '../js/trio.js';
 import { check as checkTrio2 } from '../js/trio2.js';
+import { check as checkTrio3 } from '../js/trio3.js';
 import { note } from '../js/music.js';
 
 const url = (path) => new URL('../' + path, import.meta.url);
@@ -16,8 +17,9 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks);
-const exercises = ['masters', 'melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies', 'trio-fux', 'trio-one', 'trio-drills', 'trio-melodies', 'trio2-fux', 'trio2-one', 'trio2-drills', 'trio2-melodies']
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks);
+const exercises = ['masters', 'melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies', 'trio-fux', 'trio-one', 'trio-drills', 'trio-melodies', 'trio2-fux', 'trio2-one', 'trio2-drills', 'trio2-melodies',
+  'trio3-fux', 'trio3-bellermann', 'trio3-one', 'trio3-drills', 'trio3-melodies']
   .flatMap((name) => read(`content/exercises/${name}.json`).exercises ?? read(`content/exercises/${name}.json`));
 
 const stepsOf = course.flatMap((subject) => (subject.steps ?? []).map((step) => ({ ...step, subject: subject.id })));
@@ -57,12 +59,12 @@ test('the ideas have a text, and each question has a right answer and a reason',
 // only count when the example is about them.
 const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',
   'trioStart', 'trioEnd', 'trioMinorEnd', 'trioRaisedEnd', 'trioClose'];
-function findings({ notes, cantus, below, slots, rhythm, start, voices, halves }, rule) {
+function findings({ notes, cantus, below, slots, rhythm, start, voices, trio, moving }, rule) {
   let result;
   if (voices) {
-    const ex = makeTrio({ voices, halves, firmus: halves === 'lower' ? 'middle' : 'lower', write: VOICES, final: /close-e$|^trio2-rest/.test(rule.id) ? 'E' : 'D', part: true });
+    const ex = makeTrio({ voices, trio, moving, firmus: moving === 'lower' ? 'middle' : 'lower', write: VOICES, final: /close-e$|^trio2-rest/.test(rule.id) ? 'E' : 'D', part: true });
     if (rule.id === 'trio-begin') ex.home = ex.cantus[0];
-    result = (halves ? checkTrio2 : checkTrio)(ex, ex.answer);
+    result = (trio === 3 ? checkTrio3 : trio === 2 ? checkTrio2 : checkTrio)(ex, ex.answer);
   } else if (rhythm) {
     const ex = makeFlorid({ cantus, answer: notes, rhythm, start, position: below ? 'below' : 'above', final: 'D', part: true });
     assert.equal(ex.slots.length, notes.length, notes.join(' '));
@@ -92,16 +94,19 @@ for (const [name, page] of Object.entries(pages)) {
       for (const id of rule.marks) assert.ok(marks[id] ?? species.marks[id], id + ' has a text');
       for (const example of rule.examples) {
         const { mistakes, weak } = findings(example, rule);
-        const notes = example.notes ?? example.voices[example.halves === 'lower' ? 'middle' : 'lower'];
+        const notes = example.notes ?? example.voices[example.moving === 'lower' ? 'middle' : 'lower'];
         const shown = `${notes.join(' ')}: ${[...mistakes, ...weak]}`;
         for (const bar of example.bars ?? []) assert.ok(bar <= notes.length);
-        if (example.halves) assert.ok([1, 2].includes(2 * notes.length - example.voices[example.halves].length));
+        if (example.moving) {
+          const count = example.trio === 3 ? 4 : 2;
+          assert.ok([count - 1, count].includes(count * notes.length - example.voices[example.moving].length));
+        }
         else if (example.voices) assert.equal(new Set(Object.values(example.voices).map((v) => v.length)).size, 1);
         else if (!example.slots && !example.rhythm) assert.equal(example.cantus?.length ?? example.notes.length, example.notes.length);
         const hits = [...mistakes, ...weak].filter((id) => rule.marks.includes(id) || (rule.id === 'hidden' && id === 'parallelPerfect') || (rule.id === 'beats' && id === 'parallelPerfect'));
         if (example.good) {
           assert.deepEqual(mistakes, [], shown);
-          if (rule.id !== 'trio2-third') assert.deepEqual(hits, [], shown); // Fux allows it, but it is worth a look
+          if (!['trio2-third', 'trio3-back', 'trio3-cambiata'].includes(rule.id)) assert.deepEqual(hits, [], shown); // Fux allows it, but it is worth a look
         } else {
           if (rule.marks.length && !rule.ear) assert.ok(hits.length, 'found: ' + shown);
           assert.ok(example.bars?.length, 'a bad example shows where it goes wrong');
@@ -119,7 +124,7 @@ test('every mark the checker can give leads to a page that explains it', () => {
 });
 
 test('the full translations are complete, with all their pictures', () => {
-  for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23], ['fux-third-species', 20], ['fux-fourth-species', 21], ['fux-fifth-species', 8], ['fux-three-voices-first-species', 30], ['fux-three-voices-second-species', 10]]) {
+  for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23], ['fux-third-species', 20], ['fux-fourth-species', 21], ['fux-fifth-species', 8], ['fux-three-voices-first-species', 30], ['fux-three-voices-second-species', 10], ['fux-three-voices-third-species', 5]]) {
     const html = readFileSync(url(`content/en/sources/${name}.html`), 'utf8');
     const files = [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(files.length, pictures);
@@ -142,10 +147,10 @@ test('the melodies to study break no rule, and each has lines to write in every 
       const lines = exercises.filter((e) => e.cantus?.join() === notes.join() && e.position === position && e.answer && e.species === kind);
       assert.ok(lines.length, `${melody} ${position}`);
     }
-    const against = (voice, halves) => exercises.filter((e) => e.of === melody && e.firmus === voice && e.write.length === 2 && Boolean(e.halves) === halves).length;
+    const against = (voice, trio) => exercises.filter((e) => e.of === melody && e.firmus === voice && e.write.length === 2 && (e.trio ?? 1) === trio).length;
     for (const voice of VOICES) {
-      assert.equal(against(voice, false), 1, `${melody} ${voice}`);
-      assert.ok(against(voice, true), `${melody} ${voice} in halves`);
+      assert.equal(against(voice, 1), 1, `${melody} ${voice}`);
+      for (const trio of [2, 3]) assert.ok(against(voice, trio), `${melody} ${voice}, species ${trio}`);
     }
   }
 });

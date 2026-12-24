@@ -1,0 +1,17 @@
+[
+  {"id": "trio3-1", "group": "single", "from": "trio3-d-upper-1", "changes": {"upper 9c": "G4"}, "choices": ["trio3Leap", "trio3Row", "trioFourth", "cambiataTurn"]},
+  {"id": "trio3-2", "group": "single", "from": "trio3-d-lower", "changes": {"lower 9": "A3"}, "choices": ["trioFourth", "trioDissonance", "trioHidden", "trio3Leap"]},
+  {"id": "trio3-3", "group": "single", "from": "trio3-d-upper-1", "changes": {"upper 3d": "C5"}, "choices": ["cambiataTurn", "trio3Leap", "trioClash", "trioParallel"]},
+  {"id": "trio3-4", "group": "single", "from": "trio3-d-upper-1", "changes": {"upper 8d": "G4"}, "choices": ["trioParallel", "trioHidden", "trio3Leap", "trioDissonance"]},
+  {"id": "trio3-5", "group": "single", "from": "trio3-d-lower", "changes": {"lower 4c": "E3"}, "choices": ["trio3Row", "trio3Leap", "cambiataTurn", "trioFourth"]},
+  {"id": "trio3-6", "group": "single", "from": "trio3-bellermann-c-middle", "changes": {"middle 4": "G3"}, "choices": ["trioHidden", "trioParallel", "trioFourth", "trio3Row"]},
+  {"id": "trio3-7", "group": "single", "from": "trio3-d-lower", "changes": {"upper 3": "G4"}, "choices": ["trioDissonance", "trioClash", "trioParallel", "trio3Leap"]},
+  {"id": "trio3-8", "group": "single", "from": "trio3-d-middle", "changes": {"middle 10d": "C4"}, "choices": ["trioClose", "trioDissonance", "trio3Leap", "trioHidden"]},
+  {"id": "trio3-9", "group": "single", "from": "trio3-bellermann-c-upper", "changes": {"upper 5": "C4"}, "choices": ["trioClash", "trioFourth", "trio3Row", "trioParallel"]},
+  {"id": "trio3-10", "group": "single", "from": "trio3-d-upper-1", "changes": {"upper 1d": "A4"}, "choices": ["repeated2", "trio3Leap", "trioParallel", "trio3Row"]},
+  {"id": "trio3-11", "group": "single", "from": "trio3-d-upper-2", "changes": {"middle 11": "F3"}, "choices": ["trioMinorEnd", "trioClose", "trioEnd", "trioHidden"]},
+  {"id": "trio3-mixed-1", "group": "mixed", "from": "trio3-d-upper-1", "changes": {"upper 3d": "C5", "upper 8d": "G4", "upper 10d": "C5"}, "choices": ["trioParallel", "cambiataTurn", "trioClose", "trio3Leap", "trioFourth"]},
+  {"id": "trio3-mixed-2", "group": "mixed", "from": "trio3-bellermann-c-middle", "changes": {"middle 4": "B3", "middle 7b": "Bb3", "lower 11": "B2"}, "choices": ["trioDissonance", "trio3Row", "trioParallel", "trio3Leap", "trioHidden"]},
+  {"id": "trio3-mixed-3", "group": "mixed", "from": "trio3-d-lower", "changes": {"upper 3": "G4", "lower 6": "A3", "lower 10c": "E3"}, "choices": ["trioFourth", "cambiataTurn", "trioDissonance", "trioClash", "trio3Row"]},
+  {"id": "trio3-mixed-4", "group": "mixed", "from": "trio3-d-upper-2", "changes": {"upper 2d": "F4", "middle 8": "C4", "upper 10d": "C4"}, "choices": ["trioFourth", "trioClose", "trioParallel", "trio3Leap", "trioHidden"]}
+]
