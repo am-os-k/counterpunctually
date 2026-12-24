@@ -2,14 +2,14 @@
 //
 //     node tests/sync.mjs
 //
-// It uses Chrome, or the browser that CHROME points to.
+// It uses Chrome, or another browser: see which-browser.mjs.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
-import { chromium } from 'playwright-core';
 import { startFakes } from './fake-scaleway.mjs';
+import { openBrowser } from './which-browser.mjs';
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg' };
 let fakes;
@@ -26,7 +26,7 @@ await new Promise((done) => site.listen(0, '127.0.0.1', done));
 const home = `http://127.0.0.1:${site.address().port}`;
 fakes = await startFakes(home);
 
-const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
+const browser = await openBrowser();
 const problems = [];
 async function device() {
   const context = await browser.newContext();

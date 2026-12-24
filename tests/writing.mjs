@@ -1,0 +1,299 @@
+// Reads, writes, listens and repairs in a real browser, as someone who takes the course.
+// First `npm install` and `node tools/build.mjs beta`, then:
+//
+//     node tests/writing.mjs
+//
+// It uses Chrome, or another browser: see which-browser.mjs. SHOTS=folder keeps pictures of the screens.
+
+import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PHONE, engine, openBrowser } from './which-browser.mjs';
+
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const BASE = '/counterpunctually/';
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
+const site = createServer((request, response) => {
+  const path = decodeURIComponent(new URL(request.url, 'http://x').pathname).slice(BASE.length) || 'index.html';
+  const file = [path, path + '.html', join(path, 'index.html')].find((name) => statSync(join(DIST, name), { throwIfNoEntry: false })?.isFile());
+  response.writeHead(file ? 200 : 404, { 'Content-Type': TYPES[extname(file ?? '404.html')] ?? 'text/plain' }).end(readFileSync(join(DIST, file ?? '404.html')));
+});
+await new Promise((done) => site.listen(0, '127.0.0.1', done));
+const home = `http://127.0.0.1:${site.address().port}${BASE}`;
+const read = (name) => JSON.parse(readFileSync(new URL(`../content/exercises/${name}.json`, import.meta.url)));
+const fux = read('species1-fux').find((e) => e.id === 'fux-d-above');
+const trio = read('trio-fux').find((e) => e.id === 'trio-d-upper');
+const midi = (name) => ({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 })[name[0]] + (name.includes('#') ? 1 : 0) + 12 * (Number(name.at(-1)) + 1);
+
+const COMPUTER = { viewport: { width: 1280, height: 800 } };
+const browser = await openBrowser();
+console.log(engine, browser.version());
+const problems = [];
+let page;
+async function open(options) {
+  await page?.context().close();
+  const context = await browser.newContext(options);
+  context.on('weberror', (e) => problems.push(e.error().stack ?? String(e.error())));
+  // Listens to what the app really plays: the loudest moment since the last look.
+  await context.addInitScript(() => {
+    const Real = window.AudioContext;
+    window.AudioContext = class extends Real {
+      constructor() { super(); window.audio = this; this.ear = this.createAnalyser(); this.ear.fftSize = 32768; }
+      createDynamicsCompressor() { const node = super.createDynamicsCompressor(); node.connect(this.ear); return node; }
+    };
+    window.loudest = () => {
+      if (!window.audio) return 0;
+      const wave = new Float32Array(32768);
+      window.audio.ear.getFloatTimeDomainData(wave);
+      return Math.max(...wave.map(Math.abs));
+    };
+  });
+  page = await context.newPage();
+  // Firefox says so when you leave a page while its sound is still starting.
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('Navigated away from page')) problems.push('console: ' + m.text()); });
+}
+async function go(path) {
+  await page.goto(home + path);
+  await page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
+  await page.evaluate(() => document.fonts.ready);
+}
+async function shot(name) {
+  if (!process.env.SHOTS) return;
+  mkdirSync(process.env.SHOTS, { recursive: true });
+  await page.screenshot({ path: join(process.env.SHOTS, `${name}-${engine}.png`) });
+}
+const saved = (id, mode) => page.evaluate(([i, m]) => JSON.parse(localStorage.getItem('cc.lines.' + i))?.[m], [id, mode]);
+const text = (selector) => page.textContent(selector);
+const key = (name) => page.keyboard.press(name);
+// The lower part of a white key, where no black key covers it.
+const piano = (name) => page.click(`.key[data-midi="${midi(name)}"]`, { position: { x: 8, y: name.includes('#') ? 20 : 80 } });
+const heard = () => page.waitForFunction(() => window.loudest() > 0.01, null, { timeout: 15000 });
+// The number of the bar with the grey background.
+const selected = () => page.evaluate(() => {
+  const middle = (node) => { const r = node.getBoundingClientRect(); return r.left + r.width / 2; };
+  const at = middle(document.querySelector('.selected-bar'));
+  const numbers = [...document.querySelectorAll('.bar-number')];
+  return 1 + numbers.map((n) => Math.abs(middle(n) - at)).reduce((best, x, i, all) => (x < all[best] ? i : best), 0);
+});
+const failed = [];
+async function step(name, run) {
+  try {
+    await run();
+    assert.deepEqual(problems.splice(0), []);
+    console.log('✓ ' + name);
+  } catch (error) {
+    problems.length = 0;
+    failed.push(name);
+    console.log(`✗ ${name}\n${error.stack}`);
+    await shot('failed-' + name.replace(/\W+/g, '-')).catch(() => {});
+  }
+}
+
+try {
+  await open(COMPUTER);
+  await step('guided: a green note is written by a click, and sounds', async () => {
+    await go('first-species/fux-d-above');
+    await shot('guided');
+    const hint = await page.locator('.ghost.hint:not(.ledger)').first().boundingBox();
+    const [x, y] = [hint.x + hint.width / 2, hint.y + hint.height / 2];
+    await page.mouse.move(x, y);
+    await page.waitForSelector('#tip:not([hidden])');
+    await page.mouse.click(x, y);
+    assert.ok((await saved('fux-d-above', 'guided'))[0], 'the note is written');
+    await heard();
+    assert.equal(await selected(), 1, 'it waits for Next');
+    await key('Enter');
+    assert.equal(await selected(), 2);
+  });
+
+  await step('guided: a wrong note is explained and does not stay', async () => {
+    await key('b'); // against F
+    await page.waitForSelector('#panel .mark.mistake');
+    assert.ok(await page.isDisabled('#next'));
+    await key('ArrowRight');
+    assert.equal((await saved('fux-d-above', 'guided'))[1], null);
+  });
+
+  await step('letters, arrows, delete and undo', async () => {
+    await page.click('[data-mode=practice]');
+    await key('a');
+    assert.equal(await selected(), 2);
+    await key('ArrowLeft');
+    await key('ArrowUp');
+    assert.equal((await saved('fux-d-above', 'practice'))[0], 'B4');
+    await key('-');
+    assert.equal((await saved('fux-d-above', 'practice'))[0], 'Bb4');
+    await key('Control+z');
+    assert.equal((await saved('fux-d-above', 'practice'))[0], 'B4');
+    await key('ArrowLeft');
+    await key('Backspace');
+    assert.equal((await saved('fux-d-above', 'practice'))[0], null);
+    await page.click('#undo');
+    assert.equal((await saved('fux-d-above', 'practice'))[0], 'B4');
+    await page.click('#clear');
+    assert.ok((await saved('fux-d-above', 'practice')).every((n) => n === null));
+  });
+
+  await step('the whole line on the piano, and Check', async () => {
+    for (const name of fux.answer) await piano(name);
+    assert.deepEqual(await saved('fux-d-above', 'practice'), fux.answer);
+    await page.click('#check');
+    await page.waitForSelector('#panel h2.good');
+    assert.equal(await page.evaluate(() => localStorage.getItem('cc.done.fux-d-above')), 'true');
+    await shot('checked');
+  });
+
+  await step('playing: the bar moves on, and Space stops it', async () => {
+    await page.fill('#bpm', '160');
+    await page.click('#play');
+    const at = () => page.locator('.playing-bar').getAttribute('x');
+    const first = await at();
+    await heard();
+    await page.waitForFunction((x) => { const bar = document.querySelector('.playing-bar'); return bar && bar.getAttribute('x') !== x; }, first);
+    await key(' ');
+    assert.equal(await page.locator('.playing-bar').count(), 0);
+    await key(' ');
+    await page.waitForSelector('.playing-bar');
+    await key(' ');
+  });
+
+  await step('every instrument sounds', async () => {
+    for (const name of ['organ', 'harpsichord', 'recorder', 'piano']) {
+      await page.click('#options summary');
+      await page.waitForFunction(() => window.loudest() < 0.005);
+      await page.selectOption('#sound', name);
+      await heard();
+      await key('Escape');
+      assert.ok(!(await page.isVisible('#options .menu')));
+    }
+  });
+
+  await step('a menu opens with the keyboard and closes with a click elsewhere', async () => {
+    await page.focus('#more summary');
+    await key('Enter');
+    assert.ok(await page.isVisible('#more .menu'));
+    await page.click('#title');
+    assert.ok(!(await page.isVisible('#more .menu')));
+    await page.click('#help');
+    await page.waitForSelector('#dialog[open]');
+    await shot('help');
+    await key('Escape');
+    assert.ok(!(await page.isVisible('#dialog')));
+  });
+
+  await step('fifth species: notes of different lengths', async () => {
+    await go('fifth-species/fux5-d-above');
+    if (await page.isVisible('[data-mode=practice]')) await page.click('[data-mode=practice]');
+    await key('a');
+    await key('4');
+    for (const letter of 'agfe') await key(letter);
+    const line = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('cc.lines.fux5-d-above'))).find((l) => l.some(Boolean)));
+    assert.ok(line.filter(Boolean).length >= 5, JSON.stringify(line));
+    await shot('fifth-species');
+  });
+
+  await step('three voices: both lines of Fux on the piano, and Check', async () => {
+    await go('three-voices-first-species/d-upper');
+    await page.click('[data-mode=practice]');
+    for (const voice of trio.write) for (const name of trio.voices[voice]) await piano(name);
+    assert.deepEqual(await saved('trio-d-upper', 'practice'), trio.write.flatMap((voice) => trio.voices[voice]));
+    await page.click('#check');
+    await page.waitForSelector('#panel h2.good');
+    await page.click('#voices [data-voice=middle]');
+    await page.click('#play');
+    await page.waitForSelector('.playing-bar');
+    await heard();
+    await key(' ');
+    await shot('three-voices');
+  });
+
+  await step('spot the mistake', async () => {
+    await go('first-species/pupil-2'); // the mistake is in bar 7
+    for (let i = 0; i < 6; i++) await key('ArrowRight');
+    await key('Enter');
+    await page.waitForSelector('.reasons button');
+    for (let i = 0; i < 4 && await page.locator('.reasons button:not(:disabled)').count(); i++) await page.locator('.reasons button:not(:disabled)').first().click();
+    await page.waitForSelector('#tools:not([hidden])');
+    await key('c');
+    await page.click('#check');
+    await page.waitForSelector('#panel h2');
+    await shot('drill');
+  });
+
+  await step('a quiz by keyboard', async () => {
+    await go('first-species/consonance-2');
+    for (let i = 0; i < 3; i++) {
+      await key('1');
+      await page.waitForSelector('.reasons button:disabled');
+      await key('Enter');
+      await page.waitForSelector('.reasons button:not(:disabled)');
+    }
+    await shot('quiz');
+  });
+
+  await step('a lesson: examples play, questions answer', async () => {
+    await go('cantus-firmus/ideas');
+    await page.waitForSelector('.answers button');
+    await page.locator('.answers button').first().click();
+    await go('cantus-firmus/leaps');
+    await page.locator('.example button').first().click();
+    await page.waitForSelector('.playing-bar');
+    await heard();
+    await shot('lesson');
+  });
+
+  await step('the dark theme', async () => {
+    await page.click('#theme');
+    await go('first-species/fux-d-above');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(23, 24, 28)');
+    await shot('dark');
+  });
+
+  await open(PHONE);
+  await step('phone: everything has its place', async () => {
+    for (const path of ['first-species/fux-d-above', 'fifth-species/fux5-d-above', 'three-voices-first-species/d-upper', 'cantus-firmus/own-1']) {
+      await go(path);
+      await shot('phone-' + path.split('/')[1]);
+      const { over, header, bar } = await page.evaluate(() => ({
+        over: document.documentElement.scrollWidth - innerWidth,
+        header: document.querySelector('header').offsetHeight,
+        bar: innerHeight - document.querySelector('.input-bar').getBoundingClientRect().bottom,
+      }));
+      assert.ok(over <= 0, `${path}: ${over} pixels too wide`);
+      assert.ok(header < 60, `${path}: the top is ${header} pixels high`);
+      assert.ok(Math.abs(bar) < 2, `${path}: the piano is not at the bottom (${bar})`);
+    }
+  });
+
+  await step('phone: a tap on the score only chooses a bar, a tap on the piano writes', async () => {
+    await go('first-species/fux-d-above');
+    const hint = await page.locator('.ghost.hint:not(.ledger)').first().boundingBox();
+    await page.touchscreen.tap(hint.x + hint.width / 2, hint.y + hint.height / 2);
+    assert.ok(!(await saved('fux-d-above', 'guided'))?.[0], 'nothing is written');
+    await page.locator('.key[data-midi="69"]').tap();
+    assert.equal((await saved('fux-d-above', 'guided'))[0], 'A4');
+    await heard();
+  });
+
+  await step('phone: dragging a note moves it', async () => {
+    const box = await page.locator('.selected-bar').boundingBox();
+    // The same events that a finger gives.
+    await page.evaluate(([x, y]) => {
+      const score = document.querySelector('#score');
+      score.setPointerCapture = () => {}; // these are not real fingers
+      const send = (type, up) => score.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: 'touch', pointerId: 5, clientX: x, clientY: y - up }));
+      send('pointerdown', 0);
+      send('pointermove', 26);
+      send('pointermove', 36);
+      send('pointerup', 36);
+    }, [box.x + box.width / 2, box.y + box.height / 2]);
+    assert.equal((await saved('fux-d-above', 'guided'))[0], 'D5');
+  });
+} finally {
+  await browser.close();
+  site.close();
+}
+assert.deepEqual(failed, []);
+console.log('Everything works.');

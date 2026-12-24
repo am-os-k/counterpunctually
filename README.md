@@ -66,11 +66,12 @@ On your own computer there is no build step: change a file and reload the page.
 
     node --test
 
-Those run without installing anything. To test the online version in Chrome:
+Those run without installing anything. To test the online version in Chrome (or in another browser, see `tests/which-browser.mjs`):
 
     npm install
     node tools/build.mjs beta
     node tests/browser.mjs
+    node tests/writing.mjs
     node tests/sync.mjs
 
 The first ones check that Fux's own answers contain no mistakes, that every short question has the right answer, that planted mistakes are found, and that guided mode never leads into a dead end.

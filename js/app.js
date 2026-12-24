@@ -850,6 +850,7 @@ const notify = (text) => ($('#notice').textContent = text);
 const box = $('#score');
 const tip = $('#tip');
 let drag = null;
+let finger = false; // the last press was a finger. In Safari the click itself doesn't say so.
 
 function showTip(event, where) {
   if (!guided() || state.view !== 'mine' || isGiven(where.bar) || !where.onOwnStaff || !where.note || !inRange(where.note, where.bar)) {
@@ -899,6 +900,7 @@ box.addEventListener('pointerleave', () => {
 
 // Touch: a vertical drag on a note moves it. A tap is handled by "click" below.
 box.addEventListener('pointerdown', (event) => {
+  finger = event.pointerType === 'touch';
   if (event.pointerType === 'mouse' || state.view !== 'mine' || finding()) return;
   const { bar } = score.locate(event);
   const n = isGiven(bar) ? null : line()[bar];
@@ -924,7 +926,7 @@ box.addEventListener('click', (event) => {
   if (event.target.closest('.play-here')) return startPlaying(state.selected);
   const { bar, note: n, onOwnStaff } = score.locate(event);
   state.showResult = false;
-  const place = event.pointerType !== 'touch' && state.view === 'mine' && !finding() && !isGiven(bar) && onOwnStaff && n && inRange(n, bar);
+  const place = !finger && state.view === 'mine' && !finding() && !isGiven(bar) && onOwnStaff && n && inRange(n, bar);
   if (!place || line()[bar]?.step === n.step) {
     stopPlaying();
     select(bar);

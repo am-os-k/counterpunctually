@@ -2,7 +2,7 @@
 //
 //     node tests/browser.mjs
 //
-// It uses Chrome, or the browser that CHROME points to.
+// It uses Chrome, or another browser: see which-browser.mjs.
 
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { PHONE, engine, openBrowser } from './which-browser.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const BASE = '/counterpunctually/'; // GitHub Pages puts the app in a folder too
@@ -29,14 +29,17 @@ const server = createServer((request, response) => {
 await new Promise((done) => server.once('listening', done));
 const home = `http://127.0.0.1:${server.address().port}${BASE}`;
 
-const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
+const browser = await openBrowser();
 const problems = [];
+// Firefox reports what is cut off when you leave a page, or when the app reloads itself: a file on its way, or a sound
+// that is starting. When a page really misses a file, ready() below waits in vain, so that is still found.
+const cutOff = (text) => engine === 'firefox' && /NetworkError when attempting to fetch|ServiceWorker intercepted the request|Navigated away from page/.test(text);
 async function open(options) {
   const context = await browser.newContext(options);
   context.on('request', (r) => { if (!r.url().startsWith(home) && !/^(blob|data):/.test(r.url())) problems.push('outside request: ' + r.url()); });
-  context.on('weberror', (e) => problems.push(e.error().stack));
+  context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack); });
   const page = await context.newPage();
-  page.on('console', (m) => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !cutOff(m.text())) problems.push('console: ' + m.text()); });
   return { context, page };
 }
 const ready = (page) => page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
@@ -57,7 +60,7 @@ const MOVED = { 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas', 'lesso
 const at = (page, address) => page.waitForURL(home + address, { timeout: 10000 });
 
 try {
-  for (const [name, options] of [['computer', { viewport: { width: 1280, height: 800 } }], ['phone', { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }]]) {
+  for (const [name, options] of [['computer', { viewport: { width: 1280, height: 800 } }], ['phone', PHONE]]) {
     await step(`every page opens, ${name}`, async () => {
       const { context, page } = await open(options);
       for (const path of PAGES) {
@@ -73,7 +76,7 @@ try {
   await step('links on a page, older links and wrong ones lead to the right place', async () => {
     const { context, page } = await open({ serviceWorkers: 'block' });
     await page.goto(home + 'cantus-firmus/ideas');
-    await ready(page);
+    await page.waitForSelector('#path a'); // drawn last
     const links = await page.evaluate(() => [...document.links].map((a) => a.href));
     assert.ok(links.includes(home + 'sources/bellermann-melody') && links.includes(home + 'cantus-firmus/even') && links.includes(home + '#cantus'), links.join(' '));
     assert.deepEqual(links.filter((href) => href.startsWith(home) && /\.html/.test(href)), []);
@@ -100,7 +103,7 @@ try {
 
   await step('an exercise fits on a phone held sideways', async () => {
     for (const [width, height] of [[844, 390], [844, 320], [667, 325]]) {
-      const { context, page } = await open({ viewport: { width, height }, hasTouch: true, isMobile: true });
+      const { context, page } = await open({ ...PHONE, viewport: { width, height } });
       await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true })); // the installed app on an iPhone
       const visible = async (...parts) => {
         await page.waitForTimeout(200); // the score is drawn again after a change of size
@@ -214,7 +217,7 @@ try {
       writeFileSync(css, after);
       writeFileSync(join(folder, 'sw.js'), worker.replace(hash(before), hash(after)).replace(/const CACHE = .*/, `const CACHE = NAME + '${name}';`));
     };
-    const shows = (tab, name) => tab.waitForFunction((n) => getComputedStyle(document.body).getPropertyValue('--new').trim() === n, name);
+    const shows = (tab, name) => tab.waitForFunction((n) => document.body && getComputedStyle(document.body).getPropertyValue('--new').trim() === n, name);
     await page.evaluate(async () => { await caches.open('another-app'); });
     await page.clock.install();
     await page.goto(home);
@@ -240,9 +243,9 @@ try {
     await page.setViewportSize({ width: 390, height: 800 });
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
     await page.click('#more .menu button:first-child:has-text("Load update")');
-    await page.setViewportSize({ width: 1280, height: 800 });
     await shows(page, 'next');
     await ready(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
     assert.ok(!(await page.isVisible('#more.has-update')));
     // When the app is opened afresh, it changes over by itself.
     publish('newest');
@@ -253,6 +256,7 @@ try {
     await shows(fresh, 'newest');
     await fresh.close();
     await page.goto(home);
+    await ready(page);
     const names = await page.evaluate(() => caches.keys());
     assert.deepEqual(names.sort(), ['another-app', 'counterpunctually-newest']);
   });
