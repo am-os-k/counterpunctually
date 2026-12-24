@@ -49,7 +49,7 @@ async function step(name, run) {
 }
 
 const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/leaps', 'first-species/more', 'first-species/consonance-2',
-  'first-species/fux-d-above', 'cantus-firmus/own-1', 'first-species/pupil-1', 'sources/bellermann-melody', 'install'];
+  'first-species/fux-d-above', 'cantus-firmus/own-1', 'first-species/pupil-1', 'imitation/ideas', 'canon/ideas', 'sources/bellermann-melody', 'install'];
 // Older links, and what they lead to now.
 const MOVED = { 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas', 'lesson.html?lesson=cantus-leaps#sixths': 'cantus-firmus/leaps#sixths', 'quiz.html?quiz=consonance-2': 'first-species/consonance-2',
   'exercise.html?exercise=fux2-d-above': 'second-species/fux2-d-above', 'exercise.html?drill=second-1': 'second-species/mistake-1', 'source.html?text=fux-first-species': 'sources/fux-first-species',

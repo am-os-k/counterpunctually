@@ -876,7 +876,31 @@
   "id": "moreVoices"
  },
  {
+  "id": "imitation",
+  "address": "imitation",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "imitation-ideas"
+    ]
+   }
+  ]
+ },
+ {
   "id": "free"
+ },
+ {
+  "id": "canon",
+  "address": "canon",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "canon-ideas"
+    ]
+   }
+  ]
  },
  {
   "id": "modern"

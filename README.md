@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, and first species for three voices. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, and first species for three voices. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. Imitation and canon have only their ideas so far.
 
 ## Start it
 
