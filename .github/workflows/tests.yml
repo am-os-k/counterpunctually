@@ -15,3 +15,27 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/tests
+  # The same in Firefox, and in WebKit, the engine of Safari.
+  other-browsers:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright-core install --with-deps $BROWSER
+      # Firefox only plays when there is a sound card, so it gets one that nobody hears.
+      - if: matrix.browser == 'firefox'
+        run: sudo apt-get install -y pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink
+      - run: node tools/build.mjs beta
+      - run: node tests/browser.mjs
+      - run: node tests/writing.mjs
+      - run: node tests/sync.mjs
