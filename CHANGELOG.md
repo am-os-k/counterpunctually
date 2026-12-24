@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.1 (24 December 2026)
+
+- Eight examples from Fux in second and fourth species now have the notes of his 1725 print. They had been moved to another pitch.
+- Clearer captions in second, third and fourth species, and quotations that match the course's own translations word for word.
+- When you write your own melody, B♭ is accepted only in Dorian and Lydian, as the text says.
+- First species: Fux's remark on leaving a unison by a leap.
+- The README names all the subjects and the files with their rules.
+
 ## 0.16.0 (24 December 2026)
 
 - On a phone held sideways, an exercise has its own layout: the buttons on top, the score beside the explanation and the piano below, all on one screen. The menu, steps, title and modes are behind a button at the top left. Speed and Clear are under Options there. The other pages have a lower top.
