@@ -100,3 +100,16 @@ test('the full translations are complete, with all their pictures', () => {
     for (const file of files) assert.ok(existsSync(url(file)), file);
   }
 });
+
+test('the melodies to study break no rule', () => {
+  const { studies } = pages['cantus-study'];
+  assert.equal(studies.flatMap((s) => s.items).length, 19);
+  for (const { items } of studies) {
+    for (const { name, notes, say } of items) {
+      const ex = makeMelody({ notes });
+      assert.deepEqual(checkMelody(ex, ex.answer).mistakes, [], notes.join(' '));
+      assert.equal(name, 'Ending on ' + notes.at(-1)[0]);
+      assert.ok(say);
+    }
+  }
+});

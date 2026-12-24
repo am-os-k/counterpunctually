@@ -28,6 +28,18 @@ function ruleSection(rule) {
   return section;
 }
 
+// Melodies to study by yourself: whose they are, and something to listen for.
+function studySection({ title, text, items }) {
+  return el('section', 'rule', el('h2', '', title), el('p', '', text), ...items.map((data) => {
+    const example = makeExample(data);
+    example.node.append(el('p', 'say', el('strong', '', data.name + '. '), data.say));
+    examples.push(example);
+    return example.node;
+  }));
+}
+
+const further = ({ text, link: label, url }) => el('p', '', text, ' ', link(url, '', label));
+
 const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', ...head.map((c) => el('th', '', c)))),
   el('tbody', '', ...rows.map((row) => el('tr', '', ...row.map((c) => el('td', '', c))))));
 
@@ -79,12 +91,14 @@ document.title = page.title + ' · ' + ui.appName;
 const text = page.html ? await loadHtml(page.html) : null;
 const next = el('div', 'onward', ...onward(page));
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
-if (page.rules) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
+if (page.rules || page.studies) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
   el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
   ...(text ? text.childNodes : []),
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
+  ...(page.studies ?? []).map(studySection),
+  page.further ? further(page.further) : '',
   ...(page.questions ? [questions()] : []),
   ...(page.groups ? groups() : []),
   next,

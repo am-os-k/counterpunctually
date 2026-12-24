@@ -55,7 +55,7 @@ def main():
         except OSError:
             sys.exit("This computer is not connected to a network.")
     else:
-        print(f"\nCounterpoint curriculum: http://localhost:{port}\n")
+        print(f"\nCounterpunctually: http://localhost:{port}\n")
         if "--no-browser" not in sys.argv:
             threading.Timer(0.5, webbrowser.open, [f"http://localhost:{port}"]).start()
     print("Close this window to stop.")

@@ -26,6 +26,7 @@
         "id": "more",
         "page": "cantus-more",
         "groups": {
+          "study": ["cantus-study"],
           "write": ["own-3", "own-6"],
           "fill": ["home-4", "ending-2", "leaps-5", "shape-4", "ending-3"],
           "mistakes": ["home-1", "home-2", "find-outline", "find-chord", "find-down"]

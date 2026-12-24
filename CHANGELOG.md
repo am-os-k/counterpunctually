@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 (24 December 2026)
+
+- The app is called Counterpunctually. The folder keeps its old name.
+- Find the mistakes: no comments and no red while you repair a line. "Check answer" gives them, and you can change several notes before that.
+- Three views above the score: the line with the mistake, your line, Fux's answer. The first two are there while you repair, the third after checking.
+- New page "Melodies to study" (`cantus-study`), in further practice of the cantus firmus: six melodies by Fux, one by Schenker and twelve of Bellermann's models (pp. 120-122).
+  The Schenker melody is taken from Open Music Theory's "Model cantus firmi" (CC BY-SA 4.0). The page links to that collection for its other melodies, by authors whose work may still be in copyright.
+
 ## 0.6.0 (24 December 2026)
 
 - The course is rebuilt as subjects, each with the same six steps: ideas, examples, mistakes, practice, test, further practice.
