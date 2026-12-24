@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.2 (24 December 2026)
+
+- Fixed: on an iPhone the list of sounds closed as soon as you tapped it. On exercise pages the text fields under Feedback and Sync lost the focus in the same way.
+
 ## 0.17.1 (24 December 2026)
 
 - Fixed: in Safari, tapping the score with a finger wrote a note straight away. Now it only chooses the bar, as in other browsers.
