@@ -5,6 +5,7 @@ import { allEntries, makeBackup, readBackup, restore } from './store.js';
 import { installWay, askInstall } from './install.js';
 import { CHANNEL } from './build.js';
 import { readCode, showCode } from './code.js';
+import { canCount, isCounting, setCounting, startCounting } from './count.js';
 import { SERVER, ask, changeCode, joinSync, removeCopy, startSync, startSyncing, stopHere, syncNow, syncState } from './sync.js';
 
 const FEEDBACK = 'https://github.com/am-os-k/counterpunctually/issues/new';
@@ -43,6 +44,17 @@ export async function startMenu() {
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
   startSyncing();
+  startCounting(version);
+}
+
+// Under "How it works": what is counted, and a way to say no.
+export function countChoice() {
+  if (!canCount()) return '';
+  const box = el('input');
+  box.type = 'checkbox';
+  box.checked = isCounting();
+  box.onchange = () => setCounting(box.checked);
+  return el('div', '', el('h3', '', words.counts.title), el('p', '', words.counts.text), el('label', '', box, words.counts.choice));
 }
 
 // Runs one of the actions of js/sync.js. The buttons wait, and a problem is shown in words.

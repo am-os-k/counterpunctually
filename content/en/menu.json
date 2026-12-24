@@ -32,6 +32,11 @@
   "remove": "Remove the online copy",
   "removeAbout": "Syncing stops on all devices, and the code stops working. Every device keeps its own progress."
  },
+ "counts": {
+  "title": "Counting visits",
+  "text": "To know what is useful, the app counts how many devices use it each day, which kind, and which pages and exercises are opened and finished. There are no cookies, and nothing says who you are.",
+  "choice": "Count this device"
+ },
  "problems": {
   "offline": "No connection. It will try again later.",
   "gone": "This code no longer works, because it was replaced or removed on another device. Your progress on this device is still here. Choose “Stop on this device”, then enter the new code.",

@@ -23,7 +23,7 @@ const UPGRADES = {
 
 const PREFIX = 'cc.';
 const APP = 'counterpunctually';
-const OWN = ['changed', 'format', 'sync', 'theme']; // about this browser, never in a backup or on another device
+const OWN = ['changed', 'format', 'sync', 'theme', 'count', 'stats']; // about this browser, never in a backup or on another device
 
 const readRaw = (key) => { try { return JSON.parse(localStorage.getItem(PREFIX + key)); } catch { return undefined; } };
 const read = (key, fallback) => readRaw(key) ?? fallback;
@@ -39,7 +39,7 @@ export const store = {
     const changed = read('changed', {});
     // Always later than before, also when another device's clock is ahead.
     write('changed', { ...changed, [key]: Math.max(Date.now(), (changed[key] ?? 0) + 1) });
-    globalThis.dispatchEvent?.(new Event('cc-changed')); // js/sync.js listens
+    globalThis.dispatchEvent?.(new CustomEvent('cc-changed', { detail: { key, value } })); // js/sync.js and js/count.js listen
   },
   remove: (key) => store.set(key, null),
 };

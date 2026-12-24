@@ -39,6 +39,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/menu.js`, `js/install.js` | the More menu; installing and updating the app |
 | `js/code.js`, `js/sync.js` | the personal code, and syncing between devices |
 | `server/` | the small function that syncing and feedback need; each file explains its part |
+| `js/count.js`, `js/stats.js` | anonymous counts, and the private page `stats.html` that shows them |
 | `web/sw.js` | keeps the app on the device, so it works offline |
 | `tools/build.mjs` | makes `dist/`, the online version |
 

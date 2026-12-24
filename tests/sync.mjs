@@ -17,6 +17,7 @@ const site = createServer((request, response) => {
   const path = new URL(request.url, 'http://x').pathname.slice(1) || 'index.html';
   try {
     let data = readFileSync(new URL('../' + path, import.meta.url));
+    if (path === 'js/build.js') data = String(data).replace("'dev'", "'test'").replace("CHANNEL = ''", "CHANNEL = 'beta'");
     if (path === 'js/sync.js') data = String(data).replace(/SERVER = '.*'/, `SERVER = '${fakes.address}'`);
     response.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'text/plain' }).end(data);
   } catch { response.writeHead(404).end(); }
@@ -42,7 +43,15 @@ const put = (page, entries) => page.evaluate(async (all) => { const { store } = 
 const get = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem('cc.' + k)), key);
 const bothDone = async (page) => (await get(page, 'done.fux-d-above')) && get(page, 'done.own-2');
 const arrived = (page, key) => page.waitForFunction((k) => JSON.parse(localStorage.getItem('cc.sync')).sent[k] === JSON.parse(localStorage.getItem('cc.changed'))[k], key, { timeout: 20000 });
-const later = (page) => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('cc.sync')); localStorage.setItem('cc.sync', JSON.stringify({ ...s, at: Date.now() - 3600000 })); });
+// As if the last sync was an hour ago. A page that has just received something reloads itself, so it can take a second try.
+const later = async (page) => {
+  const set = () => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('cc.sync')); localStorage.setItem('cc.sync', JSON.stringify({ ...s, at: Date.now() - 3600000 })); });
+  try { await set(); } catch (error) {
+    if (!/context was destroyed/.test(error.message)) throw error;
+    await ready(page);
+    await set();
+  }
+};
 const until = (page, key, value) => page.waitForFunction(([k, v]) => localStorage.getItem('cc.' + k) === v, [key, JSON.stringify(value)]);
 const say = (name) => console.log('✓ ' + name);
 const line = (note) => ({ guided: [note, null] });
@@ -157,6 +166,46 @@ try {
   await mac.waitForSelector('#dialog p:has-text("Thank you")');
   assert.ok([...fakes.files.entries()].some(([name, file]) => name.startsWith('feedback/') && JSON.parse(file).message === 'Lovely'));
   say('feedback arrives');
+
+  process.env.COUNTS_KEY = 'numbers';
+  const guest = await browser.newContext();
+  await guest.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+  await guest.addInitScript(() => Object.defineProperty(navigator, 'userAgent', { get: () => 'Someone' }));
+  const visitor = await guest.newPage();
+  const counted = () => Object.values(JSON.parse([...fakes.files.entries()].find(([name]) => name.startsWith('counts/'))?.[1] ?? '{}')).length;
+  const countFile = () => JSON.parse([...fakes.files.entries()].find(([name]) => name.startsWith('counts/'))[1]);
+  await visitor.goto(home + '/lesson.html?lesson=cantus-ideas');
+  await ready(visitor);
+  await put(visitor, { 'done.cantus-ideas': true });
+  for (let i = 0; i < 100 && !counted(); i++) await visitor.waitForTimeout(100);
+  await visitor.reload();
+  await ready(visitor);
+  await visitor.goto(home + '/exercise.html?exercise=own-1');
+  await ready(visitor);
+  for (let i = 0; i < 100 && !countFile()['beta.open.own-1']; i++) await visitor.waitForTimeout(100);
+  const version = readFileSync(new URL('../VERSION', import.meta.url), 'utf8').trim();
+  assert.deepEqual(countFile(), Object.fromEntries(['day', 'on.computer', 'version.' + version, 'week', 'month', 'new', 'open.cantus-ideas', 'done.cantus-ideas', 'open.own-1'].map((name) => ['beta.' + name, 1])));
+  say('a visit counts once a day, without saying whose it is');
+
+  await visitor.click('#help');
+  await visitor.click('#dialog label:has-text("Count this device")');
+  await visitor.goto(home + '/exercise.html?exercise=own-2');
+  await ready(visitor);
+  await visitor.waitForTimeout(3500);
+  assert.ok(!countFile()['beta.open.own-2']);
+  say('and not at all for who says no');
+
+  await visitor.goto(home + '/stats.html');
+  await visitor.fill('#stats input', 'wrong');
+  await visitor.click('#stats button');
+  await visitor.waitForSelector('#stats .bad:has-text("not the right key")');
+  await visitor.fill('#stats input', 'numbers');
+  await visitor.click('#stats button');
+  await visitor.waitForSelector('#stats .tile strong:text-is("1")');
+  assert.match(await visitor.textContent('#stats tr:has-text("(cantus-ideas)")'), /11$/);
+  assert.ok(await visitor.isVisible('#stats .letter:has-text("Lovely")'));
+  if (process.env.SHOT) await visitor.screenshot({ path: process.env.SHOT, fullPage: true });
+  say('the private page shows the numbers and the messages, with the key');
   assert.deepEqual(problems, []);
 } finally {
   await browser.close();

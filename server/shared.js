@@ -31,12 +31,11 @@ export async function inTurn(key, run) {
   try { return await turn; } finally { if (waiting.get(key) === turn) waiting.delete(key); }
 }
 
-// Adds one to a number in a small file: { name: number }.
-export const addOne = (storage, key, name, most) => inTurn(key, async () => {
-  const counts = JSON.parse((await storage.get(key)) ?? '{}');
-  if (!Object.hasOwn(counts, name) && Object.keys(counts).length >= most) return;
-  counts[name] = (counts[name] ?? 0) + 1;
-  await storage.put(key, JSON.stringify(counts));
+// Adds one to each of these numbers in a small file: { name: number }. most: how many names it can hold.
+export const addOne = (storage, key, names, most) => inTurn(key, async () => {
+  const counts = new Map(Object.entries(JSON.parse((await storage.get(key)) ?? '{}')));
+  for (const name of names) if (counts.has(name) || counts.size < most) counts.set(name, (counts.get(name) ?? 0) + 1);
+  await storage.put(key, JSON.stringify(Object.fromEntries(counts)));
 });
 
 export const EMAIL_SETTINGS = ['TEM_SECRET_KEY', 'TEM_PROJECT_ID', 'MAIL_FROM'];

@@ -131,14 +131,17 @@ test('feedback is kept, spam is not, and one email brings what is new', async ()
 });
 
 test('counts and email codes are off until they have a key', async () => {
-  assert.equal((await send({ op: 'count', what: 'visit' }))[0], 404);
-  assert.equal((await send({ op: 'counts', key: '' }))[0], 403);
+  assert.equal((await send({ op: 'count', what: ['visit'] }))[0], 404);
+  assert.equal((await send({ op: 'report', key: '' }))[0], 403);
   assert.equal((await send({ op: 'email-code', email: 'me@example.org' }))[0], 404);
   Object.assign(process.env, { COUNTS_KEY: 'numbers', EMAIL_CODE_KEY: 'k'.repeat(32) });
 
-  await Promise.all([1, 2, 3].map(() => send({ op: 'count', what: 'visit' })));
-  assert.equal((await send({ op: 'count', what: '__proto__' }))[0], 400);
-  assert.deepEqual(Object.values((await send({ op: 'counts', key: 'numbers' }))[1].days), [{ visit: 3 }]);
+  await Promise.all([1, 2, 3].map((n) => send({ op: 'count', what: ['live.day', 'live.day', 'live.constructor', `live.open.harmony-${n}`] })));
+  for (const what of ['live.day', [], ['__proto__'], ['a b'], [5], Array(201).fill('a')]) assert.equal((await send({ op: 'count', what }))[0], 400);
+  const [, { days, messages, errors }] = await send({ op: 'report', key: 'numbers', days: 4000 });
+  assert.deepEqual(Object.values(days), [{ 'live.day': 3, 'live.constructor': 3, 'live.open.harmony-1': 1, 'live.open.harmony-2': 1, 'live.open.harmony-3': 1 }]);
+  assert.equal(messages[0].message, 'Bar 3 <b>');
+  assert.ok(errors['2026-01-02']);
 
   fakes.mails.length = 0;
   for (const email of ['Me@Example.org', 'me@example.org']) assert.deepEqual(await send({ op: 'email-code', email }), [200, { ok: true }]);

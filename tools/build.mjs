@@ -15,7 +15,7 @@ const DIST = join(ROOT, 'dist');
 const APP = ['css', 'js', 'content', 'sounds', 'vendor', 'icons', 'icon.svg', 'manifest.webmanifest', 'VERSION', 'LICENSE',
   ...readdirSync(ROOT).filter((name) => name.endsWith('.html'))];
 // These are kept on the device when they are first used, not before. The piano is there from the start.
-const LATER = /^(sounds\/(?!piano\/|sounds\.json)|content\/en\/sources\/images\/|phone\.html)/;
+const LATER = /^(sounds\/(?!piano\/|sounds\.json)|content\/en\/sources\/images\/|phone\.html|stats\.html|js\/stats\.js)/;
 
 const channel = process.argv[2] ?? '';
 if (!['', 'beta'].includes(channel)) throw new Error('Unknown version: ' + channel);

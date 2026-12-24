@@ -1,7 +1,7 @@
 // What every page needs: texts, storage, and the buttons at the top.
 
 import { store } from './store.js';
-import { startMenu } from './menu.js';
+import { countChoice, startMenu } from './menu.js';
 import { startApp, colourTop } from './install.js';
 
 export const $ = (selector) => document.querySelector(selector);
@@ -55,7 +55,7 @@ export async function startPage(ui, onTheme = () => {}) {
     node.setAttribute('aria-label', ui[node.dataset.label]);
     if (node.tagName === 'BUTTON') node.title = ui[node.dataset.label];
   });
-  $('#help').onclick = async () => openDialog(await loadHtml('help'));
+  $('#help').onclick = async () => openDialog(await loadHtml('help'), countChoice());
   $('#theme').onclick = () => {
     const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
     document.documentElement.dataset.theme = dark ? 'light' : 'dark';

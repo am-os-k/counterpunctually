@@ -37,7 +37,7 @@ export async function ask(request) {
     answer = await fetch(SERVER, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body, keepalive: body.length < 60000 });
   } catch { throw new Problem('offline'); }
   if (answer.ok) return answer.json();
-  throw new Problem({ 404: 'unknown', 410: 'gone', 413: 'big', 429: 'busy', 503: 'full' }[answer.status] ?? 'server');
+  throw new Problem({ 403: 'refused', 404: 'unknown', 410: 'gone', 413: 'big', 429: 'busy', 503: 'full' }[answer.status] ?? 'server');
 }
 
 const endCopy = async (code) => ask({ op: 'end', id: (await openCode(code)).id });

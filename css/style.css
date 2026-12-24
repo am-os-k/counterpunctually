@@ -311,3 +311,18 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 .unseen { position: absolute; left: -9999px; }
 #dialog-body details { margin: 12px 0; }
 #dialog-body details div { margin-top: 12px; }
+
+/* The private page with the counts */
+#stats { max-width: 760px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.tile { display: grid; align-content: start; padding: 12px 16px; margin-bottom: 0; }
+.tile strong { font-size: 1.8rem; line-height: 1.2; }
+.bars { display: flex; align-items: stretch; gap: 2px; height: 150px; border-bottom: 1px solid var(--edge); }
+.bar { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
+.bar span { width: 100%; max-width: 24px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.bar:hover { background: var(--tint); }
+.ends { display: flex; justify-content: space-between; }
+#stats td:not(:first-child), #stats th:not(:first-child) { font-variant-numeric: tabular-nums; }
+.letter { border-top: 1px solid var(--edge); padding-top: 10px; }
+.letter p:last-child { white-space: pre-wrap; overflow-wrap: anywhere; }

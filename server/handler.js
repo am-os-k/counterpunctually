@@ -5,7 +5,7 @@
 // "op" says what is asked. Each part explains its own:
 //   sync, end          server/mailbox.js      syncing between devices
 //   feedback, daily    server/feedback.js     the feedback form, and the daily email
-//   count, counts      server/counts.js       anonymous counts
+//   count, report      server/counts.js       anonymous counts, and the private page that shows them
 //   email-code         server/email-code.js   a code that belongs to an email address
 // Everything after sync, end and feedback is off until its settings are filled in, in Scaleway.
 //
@@ -19,7 +19,7 @@
 import { bucket } from './s3.js';
 import { mailbox } from './mailbox.js';
 import { DAILY_SETTINGS, daily, saveFeedback } from './feedback.js';
-import { count, readCounts } from './counts.js';
+import { count, report } from './counts.js';
 import { EMAIL_CODE_SETTINGS, emailCode } from './email-code.js';
 import { addOne, day, env, setting } from './shared.js';
 
@@ -32,7 +32,7 @@ const OPS = {
   feedback: (request, sender) => saveFeedback(storage(), request, sender),
   daily: (request) => daily(storage(), request),
   count: (request, sender) => count(storage(), request, sender),
-  counts: (request) => readCounts(storage(), request),
+  report: (request) => report(storage(), request),
   'email-code': (request, sender) => emailCode(request, sender),
 };
 
@@ -75,7 +75,7 @@ export async function handle(event) {
     // Our own errors have a short message. Those of Node can quote what was sent, so only their name is kept.
     const what = `${op}: ${/^(storage|email) /.test(error.message) ? error.message : error.name}`.slice(0, 120);
     console.error(what);
-    await addOne(storage(), `errors/${day()}.json`, what, 50).catch(() => {}); // for the daily email
+    await addOne(storage(), `errors/${day()}.json`, [what], 50).catch(() => {}); // for the daily email
     return reply([500, { error: 'server' }]);
   }
 }

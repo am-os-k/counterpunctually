@@ -7,7 +7,7 @@
 // { op: 'daily', key }
 //   Called once a day by a CRON trigger of the function. Emails new messages, errors in the function, and
 //   an app that doesn't answer (SITES: addresses with commas between). Nothing to say: no email.
-//   Messages and counts older than a year are deleted.
+//   Messages and errors older than a year are deleted.
 //
 // Switched on by the settings DAILY_KEY (secret, any long random text, also in the trigger), MAIL_TO, and those for
 // sending email: TEM_SECRET_KEY (secret, an API key that may send email), TEM_PROJECT_ID and MAIL_FROM
@@ -42,7 +42,7 @@ async function siteProblem(address) {
 
 export async function daily(storage, request) {
   if (!isKey(request.key, 'DAILY_KEY')) return [403, { error: 'key' }];
-  for (const folder of ['feedback/', 'errors/', 'counts/']) {
+  for (const folder of ['feedback/', 'errors/']) {
     for (const name of await storage.list(folder)) if (name < folder + day(Date.now() - 365 * 864e5)) await storage.del(name);
   }
   const state = JSON.parse((await storage.get(STATE)) ?? '{}');
