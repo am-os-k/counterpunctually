@@ -1,0 +1,40 @@
+{
+ "whatsNew": "What's new",
+ "version": "Version {version}",
+ "versionBeta": "Version {version}, beta",
+ "progress": "Save or restore progress",
+ "install": "Install as an app",
+ "feedback": "Send feedback",
+ "progressPage": {
+  "text": "Your progress is kept only in this browser. A file with your progress is a backup, and it takes your work to another device.",
+  "save": "Save to a file",
+  "restore": "Restore from a file",
+  "adds": "Restoring adds to what is already here. Ticks are never lost, and where both have a line for the same exercise, the newest one stays.",
+  "wrong": "This isn't a progress file from Counterpunctually. Nothing was changed.",
+  "newer": "This file comes from a newer version of the app. Reload this page to update, then try again.",
+  "failed": "The browser didn't store it. This can happen in a private window."
+ },
+ "installPage": {
+  "text": "As an app it has its own icon and window, and it works without internet. A sound works offline once you have used it.",
+  "install": "Install",
+  "separate": "On Apple devices, the app keeps its own progress, apart from Safari. If you have already started, save your progress to a file first and restore it in the app.",
+  "safari": "Safari can erase what a website has saved when you don't visit for a week. The installed app doesn't have that problem.",
+  "ways": {
+   "installed": "You are using the installed app.",
+   "button": "",
+   "iphone": "Tap the share button, then “Add to Home Screen”. In some versions of Safari, the share button is behind the three dots.",
+   "android": "Open the browser's menu and choose “Install app” or “Add to Home screen”.",
+   "macSafari": "In the menu bar, choose File, then “Add to Dock”.",
+   "firefox": "Firefox on a computer may not be able to install web apps. Open this page in Safari or Brave to install it. You can also keep using it here.",
+   "other": "Look for an install button at the right of the address bar, or “Install” in the browser's menu."
+  }
+ },
+ "feedbackPage": {
+  "text": "Something wrong, unclear or missing? Write it here.",
+  "label": "Your message",
+  "public": "This opens GitHub with your message filled in. There you press the button to send it. You need a GitHub account, and everyone can read the message, so leave out anything private.",
+  "sends": "The version of the app and the page you are on are added at the end.",
+  "go": "Continue on GitHub",
+  "empty": "Write a message first."
+ }
+}

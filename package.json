@@ -4,5 +4,12 @@
   "private": true,
   "type": "module",
   "license": "GPL-3.0-or-later",
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
 }

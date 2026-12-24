@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Counterpunctually",
+  "short_name": "Counterpunctually",
+  "description": "Learn counterpoint step by step, from historical sources.",
+  "lang": "en",
+  "categories": ["education", "music"],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/512-full.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,17 @@
+# Runs the tests on every push, on every branch except beta, where beta.yml runs them before publishing.
+name: tests
+on:
+  push:
+    branches-ignore: [beta]
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/tests

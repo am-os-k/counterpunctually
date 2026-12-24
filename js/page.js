@@ -1,19 +1,15 @@
 // What every page needs: texts, storage, and the buttons at the top.
 
+import { store } from './store.js';
+import { startMenu } from './menu.js';
+import { startApp, colourTop } from './install.js';
+
 export const $ = (selector) => document.querySelector(selector);
 export const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 export const load = (path) => fetch(path).then((r) => r.json());
 
-// Everything is kept in this browser only.
-export const store = {
-  get: (key, fallback) => {
-    try { return JSON.parse(localStorage.getItem('cc.' + key)) ?? fallback; } catch { return fallback; }
-  },
-  set: (key, value) => {
-    try { localStorage.setItem('cc.' + key, JSON.stringify(value)); } catch { /* private window: just don't save */ }
-  },
-};
+export { store };
 
 // Small helper: el('p', 'soft', 'text') or el('div', '', child, child)
 export function el(tag, className, ...children) {
@@ -47,6 +43,11 @@ export async function loadHtml(name) {
   return box;
 }
 
+export function openDialog(...content) {
+  $('#dialog-body').replaceChildren(...content);
+  if (!$('#dialog').open) $('#dialog').showModal();
+}
+
 // Fills in the words marked data-t, and makes the buttons at the top work.
 export async function startPage(ui, onTheme = () => {}) {
   $$('[data-t]').forEach((node) => (node.textContent = ui[node.dataset.t]));
@@ -54,19 +55,16 @@ export async function startPage(ui, onTheme = () => {}) {
     node.setAttribute('aria-label', ui[node.dataset.label]);
     if (node.tagName === 'BUTTON') node.title = ui[node.dataset.label];
   });
-  const openDialog = async (path) => {
-    $('#dialog-body').innerHTML = await (await fetch(path)).text(); // only our own files end up here
-    $('#dialog').showModal();
-  };
-  $('#help').onclick = () => openDialog('content/en/help.html');
-  $('#version').onclick = () => openDialog('content/en/whats-new.html');
+  $('#help').onclick = async () => openDialog(await loadHtml('help'));
   $('#theme').onclick = () => {
     const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
     document.documentElement.dataset.theme = dark ? 'light' : 'dark';
     try { localStorage.setItem('cc.theme', document.documentElement.dataset.theme); } catch { /* not saved */ }
+    colourTop();
     onTheme();
   };
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', onTheme);
-  const version = await (await fetch('VERSION')).text();
-  $('#version').textContent = fill(ui.version, { version: version.trim() });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colourTop(); onTheme(); });
+  colourTop();
+  await startMenu();
+  startApp();
 }

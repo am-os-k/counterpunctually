@@ -63,7 +63,7 @@
  "theme": "Light or dark",
  "help": "How it works",
  "close": "Close",
- "version": "Version {version}",
+ "more": "More",
  "bar": "Bar {bar}",
  "emptyGuided": "Choose a note for this bar. The green ones are allowed.",
  "emptyGuidedNoHints": "Choose a note for this bar.",
