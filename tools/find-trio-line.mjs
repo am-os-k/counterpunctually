@@ -1,5 +1,5 @@
 // Looks for a good answer in three voices to every melody of the collection, with the melody above, in the
-// middle and below, where Fux has no exercise for it. It writes content/exercises/trio3-melodies.json:
+// middle and below, where neither Fux nor Bellermann has one. It writes content/exercises/trio3-melodies.json:
 //
 //     node tools/find-trio-line.mjs 3
 //
@@ -80,7 +80,7 @@ function answer(data) {
   }).sort((a, b) => a.total - b.total)[0];
 }
 
-const have = read(`trio${species}-fux`).map((e) => e.of + e.firmus);
+const have = [...read(`trio${species}-fux`), ...read(`trio${species}-bellermann`)].map((e) => e.of + e.firmus);
 const made = [];
 read('melodies').forEach(({ id, by, from, name, final, signature, notes }, i) => VOICES.forEach((firmus, place) => {
   if (have.includes(id + firmus)) return;
