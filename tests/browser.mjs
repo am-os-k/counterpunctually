@@ -147,8 +147,17 @@ try {
     await page.goto(home + 'install.html');
     await page.waitForSelector('#more.has-update');
     await page.click('#more summary');
+    // The text stays inside the box and in line with the other items, also on a phone.
+    for (const width of [1280, 390, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      const box = await page.evaluate(() => [...document.querySelectorAll('#more .menu button')].slice(0, 2).map((b) => ({ over: b.scrollWidth - b.clientWidth, left: b.querySelector('span').getBoundingClientRect().left })));
+      assert.ok(box[0].over <= 0, `the update text is ${box[0].over} pixels too wide at ${width}`);
+      assert.equal(box[0].left, box[1].left);
+    }
+    await page.setViewportSize({ width: 390, height: 800 });
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
     await page.click('#more .menu button:first-child:has-text("Load update")');
+    await page.setViewportSize({ width: 1280, height: 800 });
     await shows(page, 'next');
     await ready(page);
     assert.ok(!(await page.isVisible('#more.has-update')));

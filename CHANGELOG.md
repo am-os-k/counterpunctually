@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.2 (24 December 2026)
+
+- On a phone, the text in the "Load update" box stays inside the box and lines up with the rest of the menu.
+
 ## 0.13.1 (24 December 2026)
 
 - The pictogram: two blue notes above a white note that is also a clock. It stands before the name at the top of every page, with one drawing for each theme (`icons/pictogram-light.svg`, `icons/pictogram-dark.svg`).

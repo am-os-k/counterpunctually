@@ -307,7 +307,7 @@ th, td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-
 #more summary { padding: 6px 12px; min-height: 36px; color: var(--soft); border-radius: 7px; }
 #more summary:hover, #more[open] summary { color: var(--ink); }
 #more .menu { width: 250px; padding: 6px; }
-#more .menu button { display: block; width: 100%; min-height: 42px; text-align: left; color: var(--ink); }
+#more .menu button { display: block; width: 100%; min-height: 42px; padding: 6px 12px; text-align: left; white-space: normal; color: var(--ink); }
 #more .menu button:hover { background: var(--tint); }
 #more .menu small { display: block; }
 .message { display: grid; gap: 4px; justify-items: stretch; margin-bottom: 8px; }
@@ -340,7 +340,7 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 
 /* A new version is ready */
 #more.has-update summary::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
-#more .menu button.update { color: var(--on-accent); padding: 8px 12px; margin-bottom: 6px; }
+#more .menu button.update { color: var(--on-accent); padding-block: 8px; margin-bottom: 6px; }
 #more .menu button.update:hover { background: var(--accent); }
 #more .menu button.update[hidden] { display: none; }
 .update small { font-weight: 400; }
