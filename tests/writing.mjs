@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PHONE, engine, openBrowser } from './which-browser.mjs';
+import { PHONE, cutOff, engine, openBrowser } from './which-browser.mjs';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const BASE = '/counterpunctually/';
@@ -35,7 +35,7 @@ let page;
 async function open(options) {
   await page?.context().close();
   const context = await browser.newContext(options);
-  context.on('weberror', (e) => problems.push(e.error().stack ?? String(e.error())));
+  context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack ?? String(e.error())); });
   // Listens to what the app really plays: the loudest moment since the last look.
   await context.addInitScript(() => {
     const Real = window.AudioContext;
@@ -51,8 +51,7 @@ async function open(options) {
     };
   });
   page = await context.newPage();
-  // Firefox says so when you leave a page while its sound is still starting.
-  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('Navigated away from page')) problems.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !cutOff(m.text())) problems.push('console: ' + m.text()); });
 }
 async function go(path) {
   await page.goto(home + path);
@@ -265,6 +264,35 @@ try {
       assert.ok(header < 60, `${path}: the top is ${header} pixels high`);
       assert.ok(Math.abs(bar) < 2, `${path}: the piano is not at the bottom (${bar})`);
     }
+  });
+
+  // On an iPhone the list of a menu closes, and so does the keyboard, when the field loses the focus.
+  const keepsFocus = async (field) => {
+    await page.tap(field);
+    await page.waitForTimeout(100);
+    assert.ok(await page.evaluate((s) => document.activeElement === document.querySelector(s), field), field + ' keeps the focus');
+  };
+  await step('phone: the list of sounds stays open, upright and sideways', async () => {
+    for (const viewport of [PHONE.viewport, { width: 844, height: 390 }]) {
+      await page.setViewportSize(viewport);
+      for (const path of ['first-species/fux-d-above', 'three-voices-first-species/d-upper']) {
+        await go(path);
+        await page.tap('#options summary');
+        await keepsFocus('#sound');
+        await page.selectOption('#sound', 'organ');
+        assert.equal(await page.evaluate(() => document.activeElement === document.body), true, 'afterwards the keys belong to the exercise');
+        await page.selectOption('#sound', 'piano');
+      }
+    }
+    await page.setViewportSize(PHONE.viewport);
+  });
+
+  await step('phone: you can type in the windows of an exercise', async () => {
+    await page.tap('#more summary');
+    await page.tap('#more .menu button:has-text("feedback")');
+    await keepsFocus('#dialog textarea');
+    await keepsFocus('#dialog input[type=email]');
+    await page.tap('#dialog form button');
   });
 
   await step('phone: a tap on the score only chooses a bar, a tap on the piano writes', async () => {

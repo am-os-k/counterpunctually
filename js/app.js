@@ -1017,10 +1017,16 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault();
   action();
 });
-// After a mouse click on a button, Enter and Space belong to the exercise again.
+// After a click on a button, Enter and Space belong to the exercise again. A menu or a text field keeps the focus while
+// you use it: without it an iPhone closes the list or the keyboard at once. A menu gives it back when you have chosen.
+let pressed = false; // chosen with the mouse or a finger, not with the keys
+addEventListener('pointerdown', () => (pressed = true), true);
+addEventListener('keydown', () => (pressed = false), true);
 document.addEventListener('click', (e) => {
-  if (e.detail > 0 && e.target.closest('button, input, summary, label')) document.activeElement?.blur();
+  const field = document.activeElement?.matches('select, textarea, input:not([type=checkbox], [type=range])');
+  if (e.detail > 0 && !field && e.target.closest('button, input, summary, label')) document.activeElement?.blur();
 });
+document.addEventListener('change', (e) => { if (pressed && e.target.matches('select')) e.target.blur(); });
 
 // ♭ ♮ ♯, delete, undo and Clear sit beside Options. On a phone they sit at the bottom, near the thumb.
 // Sideways the speed and Clear move into Options, so that all buttons fit in one row.

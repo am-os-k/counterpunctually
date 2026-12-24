@@ -10,7 +10,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PHONE, engine, openBrowser } from './which-browser.mjs';
+import { PHONE, cutOff, openBrowser } from './which-browser.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const BASE = '/counterpunctually/'; // GitHub Pages puts the app in a folder too
@@ -31,9 +31,6 @@ const home = `http://127.0.0.1:${server.address().port}${BASE}`;
 
 const browser = await openBrowser();
 const problems = [];
-// Firefox reports what is cut off when you leave a page, or when the app reloads itself: a file on its way, or a sound
-// that is starting. When a page really misses a file, ready() below waits in vain, so that is still found.
-const cutOff = (text) => engine === 'firefox' && /NetworkError when attempting to fetch|ServiceWorker intercepted the request|Navigated away from page/.test(text);
 async function open(options) {
   const context = await browser.newContext(options);
   context.on('request', (r) => { if (!r.url().startsWith(home) && !/^(blob|data):/.test(r.url())) problems.push('outside request: ' + r.url()); });
