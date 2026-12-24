@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 (24 December 2026)
+
+- First species in three voices, a new subject with the same six steps. Fux's sixteen exercises, nine exercises with one voice to add, 18 lines with mistakes (three of them by Fux's pupil) and all 28 melodies with the melody above, in the middle or below.
+- The complete lesson from Fux, pages 81 to 94, in English.
+- Voice buttons All, Upper, Middle and Lower, each switched on or off by itself.
+
 ## 0.16.1 (24 December 2026)
 
 - Eight examples from Fux in second and fourth species now have the notes of his 1725 print. They had been moved to another pitch.
