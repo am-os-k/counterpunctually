@@ -425,6 +425,9 @@ const togglePlaying = () => (state.playing === null ? startPlaying() : stopPlayi
 // ---------------------------------------------------------------- drawing
 
 const score = new Score($('#score'));
+// The same two conditions as in css/style.css: a phone held upright, and one held sideways.
+const narrow = matchMedia('(max-width: 500px), (max-width: 700px) and (min-height: 501px)');
+const sideways = matchMedia('(min-width: 501px) and (max-height: 500px)');
 
 function draw() {
   drawScore();
@@ -446,6 +449,7 @@ function drawScore() {
   const hints = showHints ? allowedNow() : [];
 
   score.draw({
+    fitHeight: sideways.matches,
     signature: ex.signature,
     slots: mixed ? slots : ex.slots,
     mixed,
@@ -519,6 +523,7 @@ function markBox(m, level) {
 
 function drawPanel() {
   const panel = $('#panel');
+  panel.scrollTop = 0; // sideways on a phone the panel scrolls by itself
   if (drill && state.view !== 'fux') return panel.replaceChildren(...drillParts());
   panel.replaceChildren(...(state.result && state.showResult && state.view === 'mine' ? resultParts() : barParts(state.explain)));
 }
@@ -730,7 +735,7 @@ function drawControls() {
   $('#check').classList.toggle('main', line().every(Boolean));
   $('.input-bar').hidden = Boolean(drill?.asking);
   $('#next').hidden = !guided();
-  $('#next').textContent = t(line().every(Boolean) ? 'finish' : narrow.matches ? 'nextShort' : several ? 'nextNote' : 'next');
+  $('#next').textContent = t(line().every(Boolean) ? 'finish' : narrow.matches || innerWidth <= 700 ? 'nextShort' : several ? 'nextNote' : 'next');
   $('#next').disabled = reading || Boolean(blocked()) || !line()[state.selected];
   $('#delete').disabled = reading || !n || isGiven(activeBar());
   $$('[data-alter]').forEach((b) => (b.disabled = reading || !n || isGiven(activeBar())));
@@ -853,6 +858,7 @@ $$('#modes button').forEach((b) => (b.onclick = () => {
   }
   notify('');
   Object.assign(state, { result: null, view: 'mine' });
+  showTop(false);
   openFirstEmpty();
 }));
 $$('#views button').forEach((b) => (b.onclick = () => {
@@ -872,7 +878,7 @@ $$('[data-size]').forEach((b) => (b.onclick = () => setLength(Number(b.dataset.s
 $$('[data-alter]').forEach((b) => (b.onclick = () => alter(Number(b.dataset.alter))));
 $('#delete').onclick = erase;
 $('#undo').onclick = undo;
-$('#clear').onclick = clear;
+$('#clear').onclick = () => { clear(); $('#options').open = false; };
 $('#next').onclick = next;
 $('#check').onclick = () => (finding() ? sayHere() : runCheck());
 $('#play').onclick = togglePlaying;
@@ -921,9 +927,26 @@ document.addEventListener('click', (e) => {
 });
 
 // ♭ ♮ ♯, delete, undo and Clear sit beside Options. On a phone they sit at the bottom, near the thumb.
-const narrow = matchMedia('(max-width: 700px)');
-const placeTools = () => (narrow.matches ? $('.edit').prepend($('#tools')) : $('#options').before($('#tools')));
-narrow.addEventListener('change', () => { placeTools(); drawControls(); });
+// Sideways the speed and Clear move into Options, so that all buttons fit in one row.
+function placeTools() {
+  if (narrow.matches) $('.edit').prepend($('#tools'));
+  else $('#options').before($('#tools'));
+  if (sideways.matches) {
+    $('#options .menu').prepend($('.tempo'));
+    $('#options .menu').append($('#clear'));
+  } else {
+    $('#voices').after($('.tempo'));
+    $('#tools').append($('#clear'));
+  }
+  showTop(false);
+}
+// Sideways the top of the page (menu, steps, title and modes) comes in place of the exercise when you ask for it.
+function showTop(open) {
+  document.body.classList.toggle('top-open', open);
+  $('#show-top').setAttribute('aria-expanded', open);
+}
+$('#show-top').onclick = () => showTop(!document.body.classList.contains('top-open'));
+for (const query of [narrow, sideways]) query.addEventListener('change', () => { placeTools(); drawControls(); });
 placeTools();
 
 // The two menus close with Escape or a click anywhere else.
@@ -995,8 +1018,22 @@ buildPiano($('#piano'), ex.range, (midi) => writeMidi(midi, false), ex.signature
 drawPlay();
 openFirstEmpty();
 // On a small screen the bar with the piano would cover the lower staff.
-const hidden = $('.score-card').getBoundingClientRect().bottom + 8 - $('.input-bar').getBoundingClientRect().top;
-if (hidden > 0) scrollBy(0, Math.min(hidden, $('.score-card').getBoundingClientRect().top));
-let resizing;
-addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(drawScore, 100); });
+function showStaves() {
+  if (sideways.matches) return; // there it always fits
+  const hidden = $('.score-card').getBoundingClientRect().bottom + 8 - $('.input-bar').getBoundingClientRect().top;
+  if (hidden > 0) scrollBy(0, Math.min(hidden, $('.score-card').getBoundingClientRect().top));
+}
+showStaves();
+let resizing, turned = false;
+sideways.addEventListener('change', () => (turned = true));
+addEventListener('resize', () => {
+  clearTimeout(resizing);
+  resizing = setTimeout(() => {
+    drawScore();
+    if (turned) { score.center(state.selected); showStaves(); }
+    turned = false;
+  }, 100);
+});
+// Sideways the score fills the height that is left. That changes when the piano folds.
+new ResizeObserver(() => sideways.matches && box.clientHeight && drawScore()).observe(box);
 if (settings.midi && midiSupported()) startMidi();

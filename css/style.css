@@ -186,8 +186,8 @@ dialog li { margin-bottom: 5px; }
 kbd { font: inherit; font-size: 0.9em; border: 1px solid var(--edge); border-radius: 4px; padding: 0 5px; background: var(--page); }
 a { color: var(--accent); }
 
-/* Phone: score, explanation and piano fit on one screen. The introduction moves to the end. */
-@media (max-width: 700px) {
+/* Phone, held upright: score, explanation and piano fit on one screen. The introduction moves to the end. */
+@media (max-width: 500px), (max-width: 700px) and (min-height: 501px) {
   header { padding: 4px 12px; }
   a.app-name { gap: 7px; font-size: 0.9rem; line-height: 1.2; }
   .part { padding: 12px 14px; }
@@ -366,3 +366,79 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 /* In the app on an iPhone: a solid strip, so that iOS doesn't blur the top (js/install.js) */
 .top-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: calc(12px + env(safe-area-inset-top)); background-color: var(--page); }
 .ios-app header { padding-top: calc(12px + env(safe-area-inset-top)); }
+
+/* Phone, held sideways: there is little height, so things stand side by side. The conditions are in js/app.js too. */
+#show-top { display: none; }
+@media (min-width: 501px) and (max-height: 500px) {
+  /* The camera takes a piece of one side. */
+  header, main { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  header { padding-block: 2px; }
+  .app-name::before { height: 28px; }
+  /* The steps and their items in one line */
+  #path { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; margin: 0 0 10px; }
+  .steps { margin: 0; border: 0; }
+  .steps a { padding: 4px 6px; margin: 0; }
+  .steps a:not([aria-current]) .name { display: none; }
+  .items { margin: 0; }
+  .menu { max-height: calc(100dvh - 64px); overflow-y: auto; }
+
+  /* An exercise: the buttons on top, the score beside the explanation, the piano below. Only the parts themselves scroll. */
+  .exercise {
+    --side: clamp(200px, 28vw, 280px);
+    padding: 4px max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  .ios-app .exercise { padding-top: calc(12px + env(safe-area-inset-top)); }
+  .exercise header, .exercise main { padding: 0; max-width: none; }
+  .exercise #show-top { display: grid; place-items: center; padding: 0 8px; }
+  #show-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  #show-top[aria-expanded='false'] .cross, #show-top[aria-expanded='true'] .bars { display: none; }
+
+  .exercise:not(.top-open) {
+    display: grid; height: 100dvh; min-height: 0; overflow: hidden; gap: 4px 8px;
+    grid-template: 'bar bar' auto 'score panel' minmax(0, 1fr) 'score edit' auto 'piano piano' auto / minmax(0, 1fr) var(--side);
+  }
+  .exercise:not(.top-open) :is(header, #path, .intro) { display: none; }
+  .exercise:not(.top-open) :is(main, .input-bar) { display: contents; }
+  .transport { grid-area: bar; flex-wrap: nowrap; gap: 6px; }
+  .transport button, #options summary { min-height: 34px; padding: 3px 9px; }
+  .transport .segments { padding: 2px; }
+  .transport .segments button { min-height: 30px; }
+  #play { min-width: 0; }
+  #play .word { display: none; }
+  .transport .menu .tempo input { flex: 1; min-width: 0; }
+  .menu #clear { width: 100%; margin: 4px 0 8px; }
+  .exercise .card, #source { margin: 0; }
+  .score-card { grid-area: score; display: flex; flex-direction: column; min-height: 0; }
+  #views { margin: 4px 0 0 8px; align-self: start; }
+  #views button { min-height: 28px; padding: 1px 10px; font-size: 0.9rem; }
+  #score { flex: 1; min-height: 0; padding: 0; display: grid; align-content: center; }
+  #panel { grid-area: panel; min-height: 0; overflow-y: auto; padding: 8px 12px; font-size: 0.9rem; line-height: 1.4; }
+  #panel h2 { font-size: 1rem; }
+  .chips { gap: 4px 6px; margin-bottom: 4px; }
+  button.row { grid-template-columns: 1fr; gap: 0; }
+  .reasons button { width: 100%; }
+  .edit { grid-area: edit; width: 100%; margin: 0; }
+  .edit .spacer { display: none; }
+  .edit button { min-height: 38px; padding: 4px 8px; white-space: nowrap; }
+  .edit #next, .edit #check { flex: 1; min-width: 0; }
+  #piano { grid-area: piano; width: 100%; max-width: none; height: clamp(62px, 22dvh, 88px); margin: 0; }
+  /* A message lies over the foot of the explanation. */
+  #notice { grid-area: panel; align-self: end; z-index: 3; margin: 6px; padding: 4px 12px; background: var(--card); border: 1px solid var(--accent); border-radius: 7px; }
+  /* With the note lengths there, the black keys do the work of these three while the piano is open. */
+  .exercise:has(#lengths:not([hidden])):has(#fold[aria-expanded='true']) [data-alter] { display: none; }
+
+  /* The top of the page in place of the exercise */
+  .top-open main { display: flex; flex-direction: column; }
+  .top-open :is(.score-card, #panel, .input-bar) { display: none; }
+  .top-open .transport > :not(#show-top) { display: none; }
+  .top-open .transport { position: absolute; top: 4px; }
+  .ios-app .top-open .transport { top: calc(12px + env(safe-area-inset-top)); }
+  .top-open header { padding: 0 0 6px 44px !important; }
+}
+/* Small phones, held sideways */
+@media (min-width: 501px) and (max-width: 700px) and (max-height: 500px) {
+  .exercise .transport { gap: 4px; }
+  .exercise .transport button, .exercise #options summary { padding-inline: 6px; }
+  .exercise #tools { gap: 3px; }
+}
+@media (min-width: 501px) and (max-width: 600px) and (max-height: 500px) { .exercise .transport { flex-wrap: wrap; } }

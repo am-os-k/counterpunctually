@@ -25,7 +25,7 @@ export class Score {
   }
 
   // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
-  // picture: { fit, signature, cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
+  // picture: { fit, fitHeight, signature, cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
   // slots says where each note of the line stands, when there are more notes than bars: { bar, at, length }[].
   // ties[i]: note i is the note before it, held over the bar line.
   // mixed: the notes have different lengths, which can change while you write. Then every bar has room for four and a bit.
@@ -44,6 +44,11 @@ export class Score {
     if (picture.fit && this.box.clientWidth >= 500) { // an example is small enough to be seen whole
       minBar = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
       this.scale = Math.min(this.scale, this.box.clientWidth / (this.clefWidth + minBar * bars + 2));
+    }
+    if (picture.fitHeight) { // on a phone held sideways the staves have to fit in the height that is left
+      minBar = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 40;
+      const whole = this.box.clientWidth / (this.clefWidth + minBar * bars + 2); // all bars in view, if they needn't get small for it
+      this.scale = Math.min(1.4, this.box.clientHeight / this.height, Math.max(1, whole));
     }
     const room = this.box.clientWidth / this.scale;
     this.bar = Math.max(minBar, (room - this.clefWidth - 2) / bars);

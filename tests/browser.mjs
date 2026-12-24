@@ -98,6 +98,51 @@ try {
     await context.close();
   });
 
+  await step('an exercise fits on a phone held sideways', async () => {
+    for (const [width, height] of [[844, 390], [844, 320], [667, 325]]) {
+      const { context, page } = await open({ viewport: { width, height }, hasTouch: true, isMobile: true });
+      await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true })); // the installed app on an iPhone
+      const visible = async (...parts) => {
+        await page.waitForTimeout(200); // the score is drawn again after a change of size
+        for (const part of parts) {
+          const box = await page.locator(part).boundingBox();
+          const name = `${part} at ${width} x ${height}`;
+          assert.ok(box, name + ' is there');
+          assert.ok(box.x >= 0 && box.y >= 12 && box.y + box.height <= height + 1, name + ' is in view, under the strip');
+          if (part !== '#score svg') assert.ok(box.x + box.width <= width + 1, name + ' is not too wide');
+        }
+      };
+      for (const exercise of ['fux-d-above', 'fux5-d-above', 'own-1']) {
+        await page.goto(home + 'exercise.html?exercise=' + exercise);
+        await ready(page);
+        await page.waitForSelector('#score svg');
+        await visible('#show-top', '#play', '#options summary', '#score svg', '#panel', '#fold', '#next', '#piano');
+        await page.tap('#fold');
+        await visible('#options summary', '#score svg', '#panel', '#fold', '#next');
+        assert.ok(!(await page.isVisible('#piano')));
+        await page.tap('#fold');
+      }
+      // The top of the page comes and goes.
+      assert.ok(!(await page.isVisible('#more')));
+      await page.tap('#show-top');
+      await visible('#more', '#path', '#title', '#show-top');
+      await page.tap('#show-top');
+      await visible('#score svg');
+      // Turning the phone, there and back
+      const place = () => page.evaluate(() => ['.tempo', '#clear', '#tools'].map((s) => document.querySelector(s).parentElement.className + document.querySelector(s).parentElement.id));
+      const before = await place();
+      await page.setViewportSize({ width: 390, height: 664 });
+      await page.waitForTimeout(300);
+      assert.deepEqual(await place(), ['transport', 'tools', 'edit']);
+      const cut = await page.evaluate(() => document.querySelector('.score-card').getBoundingClientRect().bottom - document.querySelector('.input-bar').getBoundingClientRect().top);
+      assert.ok(cut <= 0, `the piano covers ${cut} pixels of the score after turning the phone`);
+      await page.setViewportSize({ width, height });
+      await visible('#score svg', '#panel', '#piano');
+      assert.deepEqual(await place(), before);
+      await context.close();
+    }
+  });
+
   const { context, page } = await open({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
   await step('works without internet after one visit', async () => {
     await page.goto(home);
