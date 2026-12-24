@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.0 (24 December 2026)
+
+- Two new subjects, Imitation and Canon, each with one page to read and four questions. Their examples and exercises come later.
+- "Free counterpoint" on the first page is now "Fugue", between the two, and still comes later.
+
 ## 0.19.0 (24 December 2026)
 
 - 42 exercises with an answer by a historical teacher or pupil: 30 by Bellermann, 6 by Beethoven, 4 by Fétis and 2 by Albrechtsberger. Eight of them replace an answer that the checker had worked out.
