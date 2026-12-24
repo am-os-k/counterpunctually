@@ -1,4 +1,7 @@
 {
+ "update": "Load update",
+ "updateAbout": "A new version is ready. Your work is saved.",
+ "moreWithUpdate": "More, a new version is ready",
  "whatsNew": "What's new",
  "version": "Version {version}",
  "versionBeta": "Version {version}, beta",
@@ -56,21 +59,6 @@
   "wrong": "This isn't a progress file from Counterpunctually. Nothing was changed.",
   "newer": "This file comes from a newer version of the app. Reload this page to update, then try again.",
   "failed": "The browser didn't store it. This can happen in a private window."
- },
- "installPage": {
-  "text": "As an app it has its own icon and window, and it works without internet. A sound works offline once you have used it.",
-  "install": "Install",
-  "separate": "On Apple devices, the app keeps its own progress, apart from Safari. If you have already started, save your progress to a file first and restore it in the app.",
-  "safari": "Safari can erase what a website has saved when you don't visit for a week. The installed app doesn't have that problem.",
-  "ways": {
-   "installed": "You are using the installed app.",
-   "button": "",
-   "iphone": "Tap the share button, then “Add to Home Screen”. In some versions of Safari, the share button is behind the three dots.",
-   "android": "Open the browser's menu and choose “Install app” or “Add to Home screen”.",
-   "macSafari": "In the menu bar, choose File, then “Add to Dock”.",
-   "firefox": "Firefox on a computer may not be able to install web apps. Open this page in Safari or Brave to install it. You can also keep using it here.",
-   "other": "Look for an install button at the right of the address bar, or “Install” in the browser's menu."
-  }
  },
  "feedbackPage": {
   "text": "Something wrong, unclear or missing? Write it here.",

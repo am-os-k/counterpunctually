@@ -25,6 +25,11 @@ const mondayOf = (d) => dayOf(new Date(d.getFullYear(), d.getMonth(), d.getDate(
 
 export const canCount = () => Boolean(SERVER) && BUILD !== 'dev';
 export const isCounting = () => !read().off;
+// For stats.html: 'off', 'waiting' (couldn't be sent yet), 'counted' (today) or 'no'.
+export function countState() {
+  const { off, day, waiting = [] } = read();
+  return off ? 'off' : waiting.length ? 'waiting' : day === dayOf(new Date()) ? 'counted' : 'no';
+}
 export const setCounting = (on) => write({ ...read(), off: !on, waiting: [] });
 
 // Not from tests, robots, or the phone preview, which is a frame.
@@ -70,7 +75,8 @@ export function startCounting(version) {
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) names.push('as.app');
   if (syncState()) names.push('with.sync');
   const id = [...new URLSearchParams(location.search).values()].find((value) => /^[a-z0-9-]{1,60}$/.test(value));
-  names.push('open.' + (id ?? (/(^|\/)(index\.html)?$/.test(location.pathname) ? 'home' : 'other')));
+  const page = location.pathname.split('/').pop().replace('.html', '');
+  names.push('open.' + (id ?? (/^(index)?$/.test(page) ? 'home' : page)));
   count(...names);
   write({ ...read(), week: mondayOf(now), month: dayOf(now).slice(0, 7) });
   if (read().waiting?.length) plan();

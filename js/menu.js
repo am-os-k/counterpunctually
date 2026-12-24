@@ -1,13 +1,12 @@
-// The More menu at the top of every page: what's new, progress, installing and feedback.
+// The More menu at the top of every page: what's new, progress, installing and feedback. A new version shows here too.
 
 import { $, el, load, loadHtml, fill, openDialog } from './page.js';
 import { allEntries, makeBackup, readBackup, restore } from './store.js';
-import { installWay, askInstall } from './install.js';
+import { loadUpdate, updateReady } from './install.js';
 import { CHANNEL } from './build.js';
 import { readCode, showCode } from './code.js';
 import { canCount, isCounting, setCounting, startCounting } from './count.js';
 import { SERVER, ask, changeCode, joinSync, removeCopy, startSync, startSyncing, stopHere, syncNow, syncState } from './sync.js';
-
 
 let words;
 let version;
@@ -32,12 +31,21 @@ export async function startMenu() {
   drawNote();
   addEventListener('cc-sync', drawNote);
   const item = (text, open, ...more) => button(el('span', '', text, ...more), () => { menu.open = false; open(); }, 'quiet');
+  const update = button(el('span', '', words.update, el('small', '', words.updateAbout)), () => { update.disabled = true; loadUpdate(); }, 'main update');
+  const drawUpdate = () => {
+    update.hidden = !updateReady();
+    menu.classList.toggle('has-update', updateReady());
+    if (updateReady()) menu.querySelector('summary').setAttribute('aria-label', words.moreWithUpdate);
+  };
+  drawUpdate();
+  addEventListener('cc-update', drawUpdate);
   menu.querySelector('.menu').replaceChildren(
+    update,
     item(words.whatsNew, async () => openDialog(await loadHtml('whats-new')),
       el('small', 'soft', fill(CHANNEL ? words.versionBeta : words.version, { version }))),
     SERVER ? item(words.sync, showSync, syncNote) : '',
     item(words.progress, showProgress),
-    item(words.install, showInstall),
+    item(words.install, () => location.assign('install.html')),
     item(words.feedback, showFeedback),
   );
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
@@ -142,14 +150,6 @@ async function saveFile() {
   link.download = file.name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-}
-
-function showInstall() {
-  const say = words.installPage;
-  const way = installWay();
-  openDialog(el('h2', '', words.install), el('p', '', say.text),
-    way === 'button' ? el('p', '', button(say.install, async () => { await askInstall(); $('#dialog').close(); }, 'main')) : el('p', '', el('strong', '', say.ways[way])),
-    ...(['iphone', 'macSafari'].includes(way) ? [el('p', 'soft', say.separate), el('p', 'soft', say.safari)] : []));
 }
 
 function showFeedback() {

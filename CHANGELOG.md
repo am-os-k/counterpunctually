@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 (24 December 2026)
+
+- Updates: the app looks for a new version when you come back to it and every half hour. A blue dot on More shows that one is ready, and "Load update" at the top of the menu changes over. When the app is opened afresh it still changes over by itself.
+- `install.html`: how to install the app, with the part for this device and browser first. It replaces the window under More.
+- `stats.html` says whether this device was counted, and when nothing was counted yet.
+
 ## 0.9.0 (24 December 2026)
 
 - One collection of 28 melodies, `content/exercises/melodies.json`, for every subject and every species.

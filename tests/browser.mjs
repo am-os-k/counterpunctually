@@ -50,7 +50,7 @@ async function step(name, run) {
 }
 
 const PAGES = ['', 'lesson.html?lesson=cantus-ideas', 'lesson.html?lesson=cantus-leaps', 'lesson.html?lesson=species1-more', 'quiz.html?quiz=consonance-2',
-  'exercise.html?exercise=fux-d-above', 'exercise.html?exercise=own-1', 'exercise.html?drill=pupil-1', 'source.html?text=bellermann-melody'];
+  'exercise.html?exercise=fux-d-above', 'exercise.html?exercise=own-1', 'exercise.html?drill=pupil-1', 'source.html?text=bellermann-melody', 'install.html'];
 
 try {
   for (const [name, options] of [['computer', { viewport: { width: 1280, height: 800 } }], ['phone', { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }]]) {
@@ -123,24 +123,46 @@ try {
     const css = join(folder, 'css/style.css');
     const { createHash } = await import('node:crypto');
     const hash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 16);
-    const before = readFileSync(css, 'utf8');
-    const after = before + '\nbody { --new: 1; }\n';
-    const worker = readFileSync(join(folder, 'sw.js'), 'utf8');
+    const publish = (name) => {
+      const before = readFileSync(css, 'utf8');
+      const after = before + `\nbody { --new: ${name}; }\n`;
+      const worker = readFileSync(join(folder, 'sw.js'), 'utf8');
+      asked = [];
+      writeFileSync(css, after);
+      writeFileSync(join(folder, 'sw.js'), worker.replace(hash(before), hash(after)).replace(/const CACHE = .*/, `const CACHE = NAME + '${name}';`));
+    };
+    const shows = (tab, name) => tab.waitForFunction((n) => getComputedStyle(document.body).getPropertyValue('--new').trim() === n, name);
     await page.evaluate(async () => { await caches.open('another-app'); });
-    asked = [];
-    writeFileSync(css, after);
-    writeFileSync(join(folder, 'sw.js'), worker.replace(hash(before), hash(after)).replace(/counterpunctually-' \+ '\w+/, "counterpunctually-' + 'next").replace(/const CACHE = .*/, "const CACHE = NAME + 'next';"));
-    // The page that is open finds the new version, but only the next page changes over to it.
-    await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.ready;
-      await registration.update();
-      while (!registration.waiting) await new Promise((done) => setTimeout(done, 50));
-    });
+    await page.clock.install();
+    await page.goto(home);
+    await controlled(page);
+    await ready(page);
+    publish('next');
+    // The page that is open finds the new version when you come back to it, and shows a dot.
+    await page.clock.fastForward(6 * 60000);
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await page.waitForSelector('#more.has-update');
     assert.deepEqual(asked.filter((p) => p !== 'sw.js'), ['css/style.css']);
-    await page.goto(home, { waitUntil: 'commit' }); // the page reloads itself while it opens
-    await page.waitForFunction(() => getComputedStyle(document.body).getPropertyValue('--new').trim() === '1');
+    // It waits until you choose, also on the next page.
+    await page.goto(home + 'install.html');
+    await page.waitForSelector('#more.has-update');
+    await page.click('#more summary');
+    if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+    await page.click('#more .menu button:first-child:has-text("Load update")');
+    await shows(page, 'next');
+    await ready(page);
+    assert.ok(!(await page.isVisible('#more.has-update')));
+    // When the app is opened afresh, it changes over by itself.
+    publish('newest');
+    await page.goto(home);
+    await page.waitForSelector('#more.has-update');
+    const fresh = await context.newPage();
+    await fresh.goto(home, { waitUntil: 'commit' }); // it reloads itself while it opens
+    await shows(fresh, 'newest');
+    await fresh.close();
+    await page.goto(home);
     const names = await page.evaluate(() => caches.keys());
-    assert.deepEqual(names.sort(), ['another-app', 'counterpunctually-next']);
+    assert.deepEqual(names.sort(), ['another-app', 'counterpunctually-newest']);
   });
 
   await step('the offline copy repairs itself when another app removes it', async () => {
@@ -149,7 +171,7 @@ try {
     await ready(page);
     // The worker writes its list of files last, so then the copy is complete.
     await page.evaluate(async () => {
-      const complete = async () => (await (await caches.open('counterpunctually-next')).keys()).some((r) => r.url.endsWith('__files'));
+      const complete = async () => (await (await caches.open('counterpunctually-newest')).keys()).some((r) => r.url.endsWith('__files'));
       for (let tries = 0; !(await complete()); tries++) {
         if (tries > 200) throw new Error('The copy is not complete');
         await new Promise((done) => setTimeout(done, 50));

@@ -1,5 +1,8 @@
 {
  "appName": "Counterpunctually",
+ "thisDevice": "this device",
+ "isInstalled": "You are using the installed app right now.",
+ "wasInstalled": "Installed. Open Counterpunctually from your home screen, Dock, Start menu or apps.",
  "subtitle": "Learn counterpoint from historical sources",
  "exerciseTitle": "{mode}, line {position}",
  "modeNames": {

@@ -3,7 +3,7 @@
 import { $, el } from './page.js';
 import { subjects, titleOf } from './content.js';
 import { ask } from './sync.js';
-import { isCounting, setCounting } from './count.js';
+import { countState, isCounting, setCounting } from './count.js';
 
 const KEY = 'cc.stats'; // the key, kept in this browser
 const PERIODS = { 7: '7 days', 31: '31 days', 92: '3 months', 365: 'A year' };
@@ -63,7 +63,7 @@ function chart(days) {
   const most = Math.max(1, ...bars.map((b) => b.value));
   const readout = el('p', 'soft');
   const rest = () => (readout.textContent = `Highest: ${most}. Point at a bar for its number.`);
-  rest();
+  if (bars.some((b) => b.value)) rest(); else readout.textContent = 'Nothing counted in this period yet.';
   const plot = el('div', 'bars', ...bars.map(({ from, value }) => {
     const bar = el('div', 'bar', el('span', ''));
     bar.firstChild.style.height = (value / most) * 100 + '%';
@@ -103,10 +103,16 @@ function draw() {
     .filter((name) => !known.test(name) && !seen.has(name.replace(/^(open|done)\./, ''))));
   const kinds = { 'on.computer': 'Computer', 'on.phone': 'Phone', 'on.tablet': 'Tablet', 'as.app': 'Installed as an app', 'with.sync': 'With sync' };
 
+  const states = {
+    off: 'This device is not counted.',
+    waiting: "This device has something to send that hasn't arrived yet. It tries again when you open a page of the app.",
+    counted: 'This device was counted today.',
+    no: "This device hasn't been counted today. That happens when you open a page of the app, not this one.",
+  };
   const mine = el('input');
   mine.type = 'checkbox';
   mine.checked = !isCounting();
-  mine.onchange = () => setCounting(!mine.checked);
+  mine.onchange = () => { setCounting(!mine.checked); draw(); };
 
   $('#stats').replaceChildren(
     el('h1', '', 'Counts'),
@@ -122,7 +128,7 @@ function draw() {
       el('p', 'soft', `${m.at.slice(0, 16).replace('T', ' ')} UTC · ${m.email || 'no address'} · ${m.about}`), el('p', '', m.message))) : [el('p', 'soft', 'None.')])),
     Object.keys(report.errors).length ? el('section', 'card part', el('h2', '', 'Errors on the server'), table(['Day', 'What', 'Times'],
       Object.entries(report.errors).reverse().flatMap(([day, all]) => Object.entries(all).map(([what, n]) => [day, what, String(n)])))) : '',
-    el('p', '', el('label', '', mine, "Don't count this device")),
+    el('p', '', el('label', '', mine, "Don't count this device")), el('p', 'soft', states[countState()]),
     el('p', '', button('Forget the key on this device', null, () => { localStorage.removeItem(KEY); askKey(); })),
   );
 }
