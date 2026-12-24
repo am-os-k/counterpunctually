@@ -155,12 +155,20 @@
  "nextSubject": "Next subject: {title}",
  "backToMore": "Back to further practice",
  "holdOver": "To hold {note} over the bar line, play it again.",
- "nextLater": "The next subject, fifth species, is still being made.",
+ "nextLater": "The next subject, more than two voices, is still being made.",
  "seeRule": "See the rule",
  "byEarOnly": "The checker can’t judge this one. Your ear can.",
  "checkYourself": "Do you have the idea?",
  "checkYourselfHelp": "A few questions before you go on. You can try again as often as you like.",
  "right": "Yes.",
  "tryAgain": "Not quite. Try another answer.",
- "pathLabel": "Steps of {title}"
+ "pathLabel": "Steps of {title}",
+ "noteLength": "Note length",
+ "halfNote": "Half note",
+ "quarterNote": "Quarter note",
+ "eighthNote": "Eighth note",
+ "barBeat": "Bar {bar}, beat {beat}",
+ "barBeatHalf": "Bar {bar}, after beat {beat}",
+ "chooseLength": "First choose how long the note lasts, then play it.",
+ "noneAtLength": "No note of this length is possible here. Try another length."
 }

@@ -6,6 +6,7 @@ import { note, interval } from './music.js';
 import { bestClef, leapMark } from './melody.js';
 import { motion } from './species1.js';
 import { slotsOf, isTie } from './shorter.js';
+import { slotsFrom, tiesOf } from './rhythm.js';
 import { Score } from './score.js';
 import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
 
@@ -16,16 +17,17 @@ export const stopExample = () => stop();
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // Returns { node, draw, play }. Call draw() once the node is on the page.
-export function makeExample({ notes, slots, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null }) {
+export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null }) {
   const line = notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
   button.setAttribute('aria-label', ui.play);
   // Two or four notes against one: slots is 2 or 4, or "rest" when a line in halves comes in after a rest.
   // "held" is the same as "rest", and there the same note again after a bar line is held over.
-  const places = slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
+  // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
+  const places = rhythm ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
   const under = (i) => given[places[i].bar];
-  const ties = line.map((_, i) => slots === 'held' && isTie(places, line, i));
+  const ties = rhythm ? tiesOf(places, line) : line.map((_, i) => slots === 'held' && isTie(places, line, i));
   const labelOf = (i, n) => {
     const iv = interval(under(i), n);
     return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
@@ -35,7 +37,7 @@ export function makeExample({ notes, slots, signature = 0, cantus = null, below 
   let playing = null;
 
   const draw = () => score.draw({
-    line, cantus: given, signature, slots: places, ties,
+    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm),
     range: [line[steps.indexOf(Math.min(...steps))], line[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(line), cantus: given && bestClef(given) },

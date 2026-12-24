@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { makeMelody, check as checkMelody } from '../js/melody.js';
 import { makeExercise, check as checkSpecies } from '../js/species1.js';
 import { makeExercise as makeSecond, check as checkSecond } from '../js/shorter.js';
+import { makeExercise as makeFlorid, check as checkFlorid } from '../js/florid.js';
 import { note } from '../js/music.js';
 
 const url = (path) => new URL('../' + path, import.meta.url);
@@ -13,8 +14,8 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks);
-const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies']
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks);
+const exercises = ['melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies']
   .flatMap((name) => read(`content/exercises/${name}.json`).exercises ?? read(`content/exercises/${name}.json`));
 
 const stepsOf = course.flatMap((subject) => (subject.steps ?? []).map((step) => ({ ...step, subject: subject.id })));
@@ -50,9 +51,14 @@ test('the ideas have a text, and each question has a right answer and a reason',
 // What the checker says about a few bars taken by themselves. The rules for beginning and ending
 // only count when the example is about them.
 const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp'];
-function findings({ notes, cantus, below, slots }, rule) {
+function findings({ notes, cantus, below, slots, rhythm, start }, rule) {
   let result;
-  if (slots) {
+  if (rhythm) {
+    const ex = makeFlorid({ cantus, answer: notes, rhythm, start, position: below ? 'below' : 'above', final: 'D', part: true });
+    assert.equal(ex.slots.length, notes.length, notes.join(' '));
+    assert.ok(ex.slots.at(-1).bar < cantus.length);
+    result = checkFlorid(ex, ex.answer);
+  } else if (slots) {
     const ends = ['close2', 'close-e', 'close-a', 'rest', 'close3', 'close3-a', 'start3', 'close4', 'close4-e'].includes(rule.id);
     const ex = makeSecond({ cantus, answer: notes, position: below ? 'below' : 'above', final: { 'close-e': 'E', rest: 'E', start3: 'E', 'close4-e': 'E', 'close-a': 'A', 'close3-a': 'A' }[rule.id] ?? 'D', species: slots === 'held' ? 4 : slots === 4 ? 3 : 2, rest: slots === 'rest' || slots === 'held', part: !ends });
     assert.equal(ex.slots.length, notes.length, notes.join(' '));
@@ -78,7 +84,7 @@ for (const [name, page] of Object.entries(pages)) {
         const { mistakes, weak } = findings(example, rule);
         const shown = `${example.notes.join(' ')}: ${[...mistakes, ...weak]}`;
         for (const bar of example.bars ?? []) assert.ok(bar <= example.notes.length);
-        if (!example.slots) assert.equal(example.cantus?.length ?? example.notes.length, example.notes.length);
+        if (!example.slots && !example.rhythm) assert.equal(example.cantus?.length ?? example.notes.length, example.notes.length);
         const hits = [...mistakes, ...weak].filter((id) => rule.marks.includes(id) || (rule.id === 'hidden' && id === 'parallelPerfect') || (rule.id === 'beats' && id === 'parallelPerfect'));
         if (example.good) {
           assert.deepEqual(mistakes, [], shown);
@@ -100,7 +106,7 @@ test('every mark the checker can give leads to a page that explains it', () => {
 });
 
 test('the full translations are complete, with all their pictures', () => {
-  for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23], ['fux-third-species', 20], ['fux-fourth-species', 21]]) {
+  for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23], ['fux-third-species', 20], ['fux-fourth-species', 21], ['fux-fifth-species', 8]]) {
     const html = readFileSync(url(`content/en/sources/${name}.html`), 'utf8');
     const files = [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(files.length, pictures);
@@ -119,7 +125,7 @@ test('the melodies to study break no rule, and each has lines to write in every 
     assert.deepEqual(checkMelody(ex, ex.answer).mistakes, [], melody);
     assert.ok(name.replace('Ending on ', '').startsWith(notes.at(-1).slice(0, -1).replace('b', '♭')), melody);
     assert.ok(say && by);
-    for (const position of ['above', 'below']) for (const kind of [undefined, 2, 3, 4]) {
+    for (const position of ['above', 'below']) for (const kind of [undefined, 2, 3, 4, 5]) {
       const lines = exercises.filter((e) => e.cantus?.join() === notes.join() && e.position === position && e.answer && e.species === kind);
       assert.ok(lines.length, `${melody} ${position}`);
     }

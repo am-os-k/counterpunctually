@@ -42,19 +42,27 @@ const ties = (ex, i, from, to) => held(ex) && ex.slots[i].at === 0 && from.midi 
 
 // Fux's close has the home note held over: a seventh above or a second below, which steps down to the
 // leading note. That needs a melody whose third note from the end agrees with the home note.
-function heldClose(ex, i, n) {
-  const home = ex.cantus.at(-1), iv = intervalAt(ex, i, n);
+export function heldClose(ex, cantus, n) {
+  const home = ex.cantus.at(-1), iv = interval(cantus, n);
   if (n.step % 7 !== home.step % 7) return false;
-  return n.midi >= under(ex, i).midi ? iv.simple === 7 : iv.simple === 2;
+  return n.midi >= cantus.midi ? iv.simple === 7 : iv.simple === 2;
 }
-function closeCanBeHeld(ex) {
+export function closeCanBeHeld(ex) {
   const [before, second, home] = ex.cantus.slice(-3);
   return ex.cantus.length > 2 && second.step === home.step + 1 && interval(before, home).kind !== 'dissonant';
 }
 
 // In Aeolian the step up to the raised note is raised as well: F sharp, G sharp, A (Fux, p. 62).
 const sixthDegree = (ex) => (ex.cantus.at(-1).step + 5) % 7;
-const isRaisedSixth = (ex, i, n) => ex.final === 'A' && inClosingBar(ex, i) && !isClose(ex, i) && accidental(ex.signature, n) === 1 && n.step % 7 === sixthDegree(ex);
+const isSixthRaised = (ex, n) => ex.final === 'A' && accidental(ex.signature, n) === 1 && n.step % 7 === sixthDegree(ex);
+const isRaisedSixth = (ex, i, n) => isSixthRaised(ex, n) && inClosingBar(ex, i) && !isClose(ex, i);
+
+// Is this a note of the mode? The raised sixth only belongs in the last bar but one.
+export function foreignMarks(ex, n, sixthToo) {
+  const flatB = !ex.signature && n.alter === -1 && n.step % 7 === 6;
+  if (!accidental(ex.signature, n) || isRaisedLeadingNote(ex, n) || flatB || (sixthToo && isSixthRaised(ex, n))) return [];
+  return [{ id: ex.final === 'A' && !ex.signature ? 'foreignNoteA' : raises(ex) ? 'foreignNote' : 'foreignNoteNoSharp', level: 'mistake' }];
+}
 
 // --------------------------------------------------------- one note by itself
 
@@ -66,8 +74,7 @@ function noteMarks(ex, i, n) {
   const last = !ex.part && i === ex.slots.length - 1;
   const strong = isStrong(ex, i);
 
-  const flatB = !ex.signature && n.alter === -1 && n.step % 7 === 6;
-  if (accidental(ex.signature, n) && !isRaisedLeadingNote(ex, n) && !isRaisedSixth(ex, i, n) && !flatB) add(ex.final === 'A' && !ex.signature ? 'foreignNoteA' : raises(ex) ? 'foreignNote' : 'foreignNoteNoSharp', 'mistake');
+  for (const { id, level } of foreignMarks(ex, n, inClosingBar(ex, i) && !isClose(ex, i))) add(id, level);
 
   if (i === 0 && !ex.part) {
     if (iv.kind !== 'perfect' || (iv.simple === 5 && n.midi < ex.cantus[0].midi)) add(ex.above ? 'startAbove' : 'startBelow', 'mistake');
@@ -100,7 +107,7 @@ function stepMarks(ex, i, from, to) {
   if (held(ex) && isStrong(ex, i)) {
     const iv = intervalAt(ex, i, to);
     const closing = inClosingBar(ex, i);
-    if (closing && closeCanBeHeld(ex) && !(ties(ex, i, from, to) && heldClose(ex, i, to))) add(ex.above ? 'closeHeldAbove' : 'closeHeldBelow', 'mistake', { interval: iv });
+    if (closing && closeCanBeHeld(ex) && !(ties(ex, i, from, to) && heldClose(ex, under(ex, i), to))) add(ex.above ? 'closeHeldAbove' : 'closeHeldBelow', 'mistake', { interval: iv });
     if (ties(ex, i, from, to)) {
       if (intervalAt(ex, i - 1, from).kind === 'dissonant') add('unprepared', 'mistake', { interval: intervalAt(ex, i - 1, from) });
       return marks; // one long note: nothing moves here but the cantus

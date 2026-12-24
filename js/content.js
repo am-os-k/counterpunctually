@@ -4,22 +4,25 @@ import { load, link, el, fill, store, addressOf } from './page.js';
 
 export const [ui, words, lessons, course, speciesExercises, drills, tunes, intervals, bellermann, collection, onMelodies,
   words2, species2Fux, species2Drills, species2Melodies, words3, species3Fux, species3Drills, species3Melodies,
-  words4, species4Fux, species4Drills, species4Melodies] = await Promise.all([
+  words4, species4Fux, species4Drills, species4Melodies,
+  words5, species5Fux, species5Drills, species5Melodies] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies', 'exercises/species1-melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills', 'exercises/species2-melodies',
   'en/species3', 'exercises/species3-fux', 'exercises/species3-drills', 'exercises/species3-melodies',
   'en/species4', 'exercises/species4-fux', 'exercises/species4-drills', 'exercises/species4-melodies',
+  'en/species5', 'exercises/species5-fux', 'exercises/species5-drills', 'exercises/species5-melodies',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
 Object.assign(words.reasons, lessons.reasons);
-for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part]);
+for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part]);
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
 const exercises = [...melodies, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...onMelodies, ...species2Fux, ...species2Drills, ...species2Melodies,
   ...species3Fux, ...species3Drills, ...species3Melodies,
-  ...species4Fux, ...species4Drills, ...species4Melodies];
+  ...species4Fux, ...species4Drills, ...species4Melodies,
+  ...species5Fux, ...species5Drills, ...species5Melodies];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
 
@@ -29,10 +32,11 @@ export const studiesOf = (page) => (lessons.pages[page.studies]?.studies ?? page
   ...study,
   items: study.items.map((item) => ({ ...item, ...collection.find((m) => m.id === item.melody), name: item.name })),
 }));
-const linesIn = { 1: [...speciesExercises, ...bellermann, ...onMelodies], 2: [...species2Fux, ...species2Melodies], 3: [...species3Fux, ...species3Melodies], 4: [...species4Fux, ...species4Melodies] };
+const linesIn = { 1: [...speciesExercises, ...bellermann, ...onMelodies], 2: [...species2Fux, ...species2Melodies], 3: [...species3Fux, ...species3Melodies], 4: [...species4Fux, ...species4Melodies],
+  5: [...species5Fux, ...species5Melodies] };
 export const linesAgainst = ({ notes }, species) => ['above', 'below'].map((position) => linesIn[species]
   .find((e) => e.position === position && e.cantus.join() === notes.join()));
-export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux]; // what the lines with mistakes are made from
+export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux]; // what the lines with mistakes are made from
 
 export const byId = (id) => everything.find((e) => e.id === id);
 

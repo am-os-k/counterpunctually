@@ -1,0 +1,82 @@
+// Lines in which you choose the length of each note yourself, as in fifth species.
+//
+// Everywhere else each place of the line has a fixed length. Here a line is kept as a row of eighth notes: the grid.
+// A longer note fills several cells, and a note that is held over the bar line simply goes on. Only a note that
+// begins on the first or third quarter can go on like that. After a shorter one the same note is played again:
+// Fux does that when a held dissonance is resolved early.
+// The last bar is one whole note, so it is one cell. That row of names is also what is stored.
+//
+// For the screen the grid becomes slots, as in shorter.js: { bar, at, length } for each written or empty place.
+
+export const CELLS = 8; // eighth notes in a bar
+const LETTERS = { w: 8, d: 6, h: 4, q: 2, e: 1 }; // whole, dotted half, half, quarter, eighth
+
+export const cellsIn = (bars) => (bars - 1) * CELLS + 1;
+export const cellOf = (slot) => slot.bar * CELLS + slot.at * CELLS;
+export const sizeOf = (slot) => slot.length * CELLS;
+const slotAt = (cell, size) => ({ bar: Math.floor(cell / CELLS), at: (cell % CELLS) / CELLS, length: size / CELLS });
+
+// "h hqq w" -> slots. The line comes in after a half rest. Spaces are only there to read it more easily.
+export function slotsFrom(rhythm, start = CELLS / 2) {
+  let cell = start;
+  return [...rhythm.replace(/\s/g, '')].map((letter) => {
+    const slot = slotAt(cell, LETTERS[letter]);
+    cell += LETTERS[letter];
+    return slot;
+  });
+}
+export const rhythmOf = (slots) => slots.map((s) => Object.keys(LETTERS).find((k) => LETTERS[k] === sizeOf(s))).join('');
+
+export function toGrid(slots, line, bars) {
+  const grid = Array(cellsIn(bars)).fill(null);
+  slots.forEach((slot, i) => grid.fill(line[i], cellOf(slot), Math.min(grid.length, cellOf(slot) + sizeOf(slot))));
+  return grid;
+}
+
+// The notes and the empty places, in pieces that can be written down.
+export function fromGrid(grid, start = CELLS / 2) {
+  const slots = [], line = [];
+  const last = grid.length - 1;
+  const add = (cell, size) => { slots.push(slotAt(cell, size)); line.push(grid[cell]); };
+  for (let from = start; from < last;) {
+    const barEnd = (Math.floor(from / CELLS) + 1) * CELLS;
+    let to = from + 1;
+    while (to < barEnd && grid[to]?.midi === grid[from]?.midi) to++;
+    while (from < to) {
+      const room = to - from;
+      const size = (grid[from] && [8, 6].find((s) => s === room && s <= roomAt(from))) || [4, 2, 1].find((s) => s <= Math.min(room, roomAt(from)));
+      add(from, size);
+      from += size;
+    }
+  }
+  add(last, CELLS);
+  return { slots, line };
+}
+
+// How long a note can be that begins here, inside its bar.
+export const roomAt = (cell) => (cell % 2 ? 1 : cell % 4 ? 2 : CELLS - (cell % CELLS));
+
+// Which pieces are only the rest of the note before them?
+export function tiesOf(slots, line) {
+  let goesOn = false; // can the note we are in be held?
+  return slots.map((slot, i) => {
+    const before = slots[i - 1];
+    const same = Boolean(line[i]) && line[i - 1]?.midi === line[i].midi && cellOf(before) + sizeOf(before) === cellOf(slot);
+    const tied = same && goesOn;
+    if (!tied) goesOn = cellOf(slot) % 4 === 0;
+    return tied;
+  });
+}
+
+// Writes a note (or null) of this many cells. It stays inside its bar, and what stood there gives way.
+// If the same note already follows in this bar, the two would become one longer note. The length was chosen, so that
+// note goes away. After a short note on a weak place it stays, because there it is played again.
+export function put(grid, cell, size, n) {
+  const written = [...grid];
+  if (cell === grid.length - 1) return written.fill(n, cell);
+  const end = cell + Math.min(size, roomAt(cell));
+  const barEnd = (Math.floor(cell / CELLS) + 1) * CELLS;
+  written.fill(n, cell, end);
+  if (n && cell % 4 === 0) for (let c = end; c < barEnd && written[c]?.midi === n.midi; c++) written[c] = null;
+  return written;
+}

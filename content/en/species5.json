@@ -1,0 +1,45 @@
+{
+ "marks": {
+  "eighthsPlace": {
+   "title": "Eighth note on a strong beat",
+   "why": "Two eighth notes belong on the second or fourth beat of a bar. Fux says that they never stand on the first or third."
+  },
+  "eighthsLeap": {
+   "title": "Leap with an eighth note",
+   "why": "Eighth notes are a small ornament, and in Fux’s own lines they always move by step."
+  },
+  "limping": {
+   "title": "The line seems to limp",
+   "why": "Two quarter notes and then a half note that is not held over: here the melody seems to stop. Fux calls this advice, not a rule. Hold the half note over, go on in quarter notes, or put the half note first."
+  },
+  "wholeInside": {
+   "title": "A whole note inside the line",
+   "why": "All other notes move and here the line stands still. Bellermann finds this lame. The same length held over the bar line sounds good."
+  },
+  "neighbour": {
+   "title": "Dissonance that turns back",
+   "why": "This note makes {anInterval}, a dissonance, and your line steps back from it. Fux’s rule is that a dissonance goes on in the same direction. He does write this once himself, on the fourth beat, and Bellermann allows it."
+  },
+  "noTies": {
+   "title": "No held notes",
+   "why": "Before the close no note is held over the bar line. Fux praises his pupil for the held notes, because they bring much grace to the counterpoint."
+  },
+  "oneSpecies": {
+   "title": "One species takes over",
+   "why": "Here the line keeps to the same note length for a long time. Albrechtsberger and Schenker ask for a real mixture: no more than three free half notes in a row, and no more than three bars of quarter notes."
+  }
+ },
+ "reasons": {
+  "eighthsPlace": "Eighth notes on the first or third beat",
+  "limping": "Two quarter notes and then a half note that stops the line"
+ },
+ "place": {
+  "suspension5": "You held the note, and the cantus firmus moved on. That turned it into a dissonance. Now it steps down to a consonance, at once or on beat 3.",
+  "eighth": "In two eighth notes that is fine, if the line moves by step."
+ },
+ "teacher": {
+  "fifth-pupil": {
+   "limping": "This is Joseph’s own line, with the sign NB printed above this bar. The teacher tells him not to worry, because he hadn’t explained it yet. It is “not a rule, but advice”."
+  }
+ }
+}

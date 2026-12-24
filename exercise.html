@@ -65,6 +65,11 @@
       <label class="tempo"><input type="range" id="bpm" min="40" max="160" step="2"> <output id="bpm-text"></output></label>
       <span class="spacer"></span>
       <div id="tools">
+        <div class="segments" id="lengths" role="group" data-label="noteLength" hidden>
+          <button data-size="4" data-label="halfNote"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="8" cy="19" rx="4.6" ry="3.2" transform="rotate(-20 8 19)" fill="none" stroke-width="1.8"/><path d="M12.3 17.6V3"/></svg></button>
+          <button data-size="2" data-label="quarterNote"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="8" cy="19" rx="4.8" ry="3.4" transform="rotate(-20 8 19)" class="full"/><path d="M12.3 17.6V3"/></svg></button>
+          <button data-size="1" data-label="eighthNote"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="8" cy="19" rx="4.8" ry="3.4" transform="rotate(-20 8 19)" class="full"/><path d="M12.3 17.6V3c.6 3.8 5 4.4 3.6 9.5"/></svg></button>
+        </div>
         <button data-alter="-1" data-label="flat">♭</button>
         <button data-alter="0" data-label="natural">♮</button>
         <button data-alter="1" data-label="sharp">♯</button>

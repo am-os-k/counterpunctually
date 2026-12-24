@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0 (24 December 2026)
+
+- Fifth species, florid counterpoint, as a new subject with the same six steps: the ideas, four pages of good and bad examples, mistakes, practice, a test and further practice.
+- You choose the length of each note: half, quarter or eighth, with the buttons under the score or the keys 2, 4 and 8. The same note written again on a strong place is held.
+- The rules follow Fux (1725, pp. 76-81), in `js/florid.js`. His twelve answers break none of them. His advice about a bar that seems to limp is a remark ("worth another look"), and so are the later advice on whole notes and on a species that takes over.
+- `js/rhythm.js` keeps such a line as a row of eighth notes, so a saved line is still a row of note names.
+- Fux's complete fifth lesson in English (`source.html?text=fux-fifth-species`), with the examples from the 1725 print.
+- Further practice: a line above and a line below each of the 28 melodies. For 44 of these `node tools/find-answer.mjs melodies 5` works out the answers.
+
 ## 0.13.4 (24 December 2026)
 
 - Installed on an iPhone, iOS blurred the top of the app. A solid strip at the top edge should stop that. Not yet checked on a real iPhone.

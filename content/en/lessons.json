@@ -65,9 +65,18 @@
     "more": "More melodies and mistakes."
    }
   },
-  "florid": {
+  "species5": {
    "title": "Fifth species",
-   "about": "All species together, in a rhythm of your own."
+   "about": "All species together, in a rhythm of your own.",
+   "done": "You have finished fifth species, and with it Fux’s whole course in two voices. You can mix all kinds of movement in one line that sings, and you know why each of them is there.",
+   "steps": {
+    "ideas": "Why Fux compares this species to a garden.",
+    "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "mistakes": "The first line is by Fux’s pupil. In the others a mistake was put in. Say where it goes wrong and why, then repair it.",
+    "practice": "Choose the length of each note yourself, against Fux’s melodies.",
+    "test": "On your own, without help.",
+    "more": "More melodies and mistakes."
+   }
   },
   "moreVoices": {
    "title": "Three and four voices",
@@ -4294,6 +4303,639 @@
    "title": "Write against any melody",
    "intro": "The same melodies as before, now with notes held over the bar line. Choose one, listen to it, and write your own line above or below it.",
    "write": 4,
+   "studies": "cantus-study"
+  },
+  "species5-ideas": {
+   "title": "The ideas",
+   "html": "species5-ideas",
+   "questions": [
+    {
+     "ask": "Why does Fux call this counterpoint florid?",
+     "answers": [
+      "It flowers with ornament and variety",
+      "It is meant for music about nature",
+      "It has more notes than any other species"
+     ],
+     "right": 0,
+     "why": "It gathers all the earlier species, “as a garden flowers with little blossoms”."
+    },
+    {
+     "ask": "What does Fux say is new in this species?",
+     "answers": [
+      "New dissonances",
+      "Only the elegance of the melody",
+      "A new kind of close"
+     ],
+     "right": 1,
+     "why": "All the rules are known. What needs care now is the melody."
+    },
+    {
+     "ask": "Where may two eighth notes stand?",
+     "answers": [
+      "Anywhere in the bar",
+      "On the first or third beat",
+      "On the second or fourth beat"
+     ],
+     "right": 2,
+     "why": "They are a small ornament and belong on the light beats."
+    },
+    {
+     "ask": "A bar has two quarter notes and then a half note. How do you keep it from limping?",
+     "answers": [
+      "Hold the half note over the bar line",
+      "Make the half note louder",
+      "Let the next bar do the same"
+     ],
+     "right": 0,
+     "why": "Then the cantus firmus moves against the held note, and the line goes on. Four quarter notes would help as well."
+    },
+    {
+     "ask": "What did the teacher praise in Joseph’s lines?",
+     "answers": [
+      "Their speed",
+      "The many eighth notes",
+      "The melody and the held notes"
+     ],
+     "right": 2,
+     "why": "Held notes into the strong half bring “very much grace”."
+    }
+   ]
+  },
+  "species5-mixing": {
+   "title": "Long and short",
+   "intro": "The first half of the bar is strong, so it likes the longer note. Joseph once did it the other way round, and these are his teacher’s examples of how to do better.",
+   "rules": [
+    {
+     "rule": "Two quarters and a half note",
+     "id": "limp",
+     "text": "At the beginning of a bar this seems to limp, unless the half note is held over. The upper line in these examples is by Fux, and the lower one was added here.",
+     "marks": [
+      "limping"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The rhythm of Joseph’s bar, marked NB in the book. The line stops on the half note.",
+       "rhythm": "qqh w",
+       "notes": [
+        "D5",
+        "C5",
+        "B4",
+        "A4"
+       ],
+       "cantus": [
+        "G4",
+        "F4"
+       ],
+       "start": 0,
+       "bars": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "Better, says Fux: first the half note, then the quarters.",
+       "rhythm": "hqq w",
+       "notes": [
+        "D5",
+        "C5",
+        "B4",
+        "A4"
+       ],
+       "cantus": [
+        "G4",
+        "F4"
+       ],
+       "start": 0
+      },
+      {
+       "good": true,
+       "say": "Or go on with two more quarter notes.",
+       "rhythm": "qqqq w",
+       "notes": [
+        "D5",
+        "C5",
+        "B4",
+        "D5",
+        "A4"
+       ],
+       "cantus": [
+        "G4",
+        "F4"
+       ],
+       "start": 0
+      },
+      {
+       "good": true,
+       "say": "Or hold the half note over the bar line. Here it becomes a suspension.",
+       "rhythm": "qqh hh w",
+       "notes": [
+        "D5",
+        "C5",
+        "B4",
+        "B4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "start": 0
+      }
+     ]
+    },
+    {
+     "rule": "Let no species take over",
+     "id": "mixture",
+     "text": "Mix the lengths. A whole note stands still while everything else moves, and too much of one length soon sounds like an exercise.",
+     "marks": [
+      "oneSpecies",
+      "wholeInside"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Four free half notes in a row. This has become second species.",
+       "rhythm": "hh hh w",
+       "notes": [
+        "A4",
+        "F4",
+        "A4",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "G4"
+       ],
+       "start": 0,
+       "bars": [
+        4
+       ]
+      },
+      {
+       "good": false,
+       "say": "The line stops for a whole bar.",
+       "rhythm": "qqqq w hqq h",
+       "notes": [
+        "E4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C5",
+        "B4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "C4",
+        "G3",
+        "A3",
+        "E3"
+       ],
+       "start": 0,
+       "bars": [
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "Joseph’s beginning above the melody in F: a held note, quarters, a half note and another held note.",
+       "rhythm": "h hqq qqh qqh",
+       "notes": [
+        "F4",
+        "F4",
+        "E4",
+        "D4",
+        "C4",
+        "A3",
+        "C4",
+        "C4",
+        "A3",
+        "D4"
+       ],
+       "cantus": [
+        "F3",
+        "G3",
+        "A3",
+        "F3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species5-eighths": {
+   "title": "Eighth notes",
+   "intro": "Two eighth notes together are a small ornament. Fux shows where they belong.",
+   "rules": [
+    {
+     "rule": "On the second or fourth beat",
+     "id": "eighths",
+     "text": "“Never on the first and third,” says Fux.",
+     "marks": [
+      "eighthsPlace"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "On the fourth beat, from Joseph’s line above the melody in G.",
+       "rhythm": "h qqqee h",
+       "notes": [
+        "G4",
+        "G4",
+        "F4",
+        "E4",
+        "D4",
+        "C4",
+        "D4"
+       ],
+       "cantus": [
+        "G3",
+        "C4",
+        "B3"
+       ]
+      },
+      {
+       "good": true,
+       "say": "On the second beat, from Fux’s own line below the melody in D.",
+       "rhythm": "h qeeqq qqqq",
+       "notes": [
+        "C4",
+        "C4",
+        "B3",
+        "A3",
+        "B3",
+        "A3",
+        "G3",
+        "A3",
+        "B3",
+        "C4"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "G4"
+       ],
+       "below": true
+      },
+      {
+       "good": false,
+       "say": "On the third beat. The ornament gets more weight than the notes around it.",
+       "rhythm": "qqeeq h",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "A4",
+        "C5"
+       ],
+       "cantus": [
+        "A3",
+        "F3"
+       ],
+       "start": 0,
+       "bars": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Two at a time, by step",
+     "id": "eighths-step",
+     "text": "In all twelve of Fux’s lines the eighth notes move by step. The checker marks a leap as worth another look.",
+     "marks": [
+      "eighthsLeap"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The line leaps out of the eighth notes.",
+       "rhythm": "qeeqq h",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "C5",
+        "D5",
+        "E5"
+       ],
+       "cantus": [
+        "A3",
+        "C4"
+       ],
+       "start": 0,
+       "bars": [
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now they run on to the next beat.",
+       "rhythm": "qeeqq h",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "A3",
+        "C4"
+       ],
+       "start": 0
+      }
+     ]
+    },
+    {
+     "rule": "Dissonances still pass",
+     "id": "passing5",
+     "text": "A quarter note that makes a dissonance goes on in the same direction, as in third species. Fux turns back once himself, on the fourth beat, so the checker only marks it as worth another look. The second of two eighth notes may always turn back.",
+     "marks": [
+      "neighbour"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The last quarter note is a dissonance and turns back.",
+       "rhythm": "hqq h",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "E4",
+        "B3"
+       ],
+       "start": 0,
+       "bars": [
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "This one goes on in the same direction.",
+       "rhythm": "hqq h",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "E4",
+        "B3"
+       ],
+       "start": 0
+      }
+     ]
+    }
+   ]
+  },
+  "species5-release": {
+   "title": "A richer release",
+   "intro": "In fourth species the held dissonance went straight to its consonance. Now it may take a small detour. Fux says that the substance stays the same.",
+   "rules": [
+    {
+     "rule": "The substance, and the same with an ornament",
+     "id": "ornament",
+     "text": "The release comes on the third beat. Until then the line can touch another note.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The plain suspension of fourth species.",
+       "rhythm": "h hh w",
+       "notes": [
+        "D5",
+        "D5",
+        "C5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "D4"
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same with two eighth notes: the consonance is touched early and then comes to rest.",
+       "rhythm": "h qeeh w",
+       "notes": [
+        "D5",
+        "D5",
+        "C5",
+        "B4",
+        "C5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "D4"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Here the line first leaps down to another consonance.",
+       "rhythm": "h qqh w",
+       "notes": [
+        "D5",
+        "D5",
+        "G4",
+        "C5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The release may come early",
+     "id": "early",
+     "text": "Then you may play it again on the third beat. Everywhere else a repeated note is still a mistake.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Joseph’s line above the melody in A, at the end of a chain of held notes.",
+       "rhythm": "h qqh hh",
+       "notes": [
+        "D5",
+        "D5",
+        "C5",
+        "C5",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "But it has to come",
+     "id": "must-come",
+     "text": "A detour does not take the place of the release.",
+     "marks": [
+      "resolution"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The held seventh never reaches its sixth.",
+       "rhythm": "h qqh h",
+       "notes": [
+        "D5",
+        "D5",
+        "G4",
+        "B4",
+        "A4"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "F4"
+       ],
+       "bars": [
+        2,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species5-lines": {
+   "title": "A line that flowers",
+   "intro": "Aloysius praised Joseph for two things: he listened to the melody, and he came into the strong half with held notes.",
+   "rules": [
+    {
+     "rule": "Held notes bring grace",
+     "id": "grace",
+     "text": "If you write no held note before the close, the checker reminds you.",
+     "marks": [
+      "noTies"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Joseph’s line above the melody in A. Hear how each held note leans into the next bar.",
+       "rhythm": "h hqq qqh hqq",
+       "notes": [
+        "A4",
+        "A4",
+        "G4",
+        "A4",
+        "B4",
+        "G4",
+        "B4",
+        "B4",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "A3",
+        "C4",
+        "B3",
+        "D4"
+       ]
+      },
+      {
+       "good": true,
+       "say": "From his line below the melody in F, with two held notes in a row.",
+       "rhythm": "h hh qqh qqh",
+       "notes": [
+        "F3",
+        "E3",
+        "F3",
+        "F3",
+        "E3",
+        "D3",
+        "D3",
+        "E3",
+        "F3"
+       ],
+       "cantus": [
+        "F3",
+        "C4",
+        "A3",
+        "F3"
+       ],
+       "below": true
+      }
+     ]
+    },
+    {
+     "rule": "Quarter notes with a direction",
+     "id": "direction5",
+     "text": "They run through dissonances towards a goal, as in third species.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of the line that Fux wrote for Joseph as a model.",
+       "rhythm": "h qqqq qqqq qqh",
+       "notes": [
+        "A4",
+        "A4",
+        "D4",
+        "E4",
+        "F4",
+        "G4",
+        "F4",
+        "E4",
+        "G4",
+        "F4",
+        "D4",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species5-more": {
+   "title": "Further practice",
+   "intro": "“Never cease exercising yourself more and more in this kind of composition,” says Fux.",
+   "groups": {
+    "melodies": "Your own line against any melody",
+    "fux": "More melodies by Fux",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "species5-melodies": {
+   "title": "Write against any melody",
+   "intro": "The same melodies as before, now in a rhythm of your own. Choose one, listen to it, and write your own line above or below it.",
+   "write": 5,
    "studies": "cantus-study"
   }
  },

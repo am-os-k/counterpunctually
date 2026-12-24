@@ -7,7 +7,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const CLEF_WIDTH = 46; // and more when there is a key signature
 const KEYS = { '-3': 'Eb', '-2': 'Bb', '-1': 'F', 1: 'G', 2: 'D', 3: 'A' }; // the major key with that signature
 const MIN_BAR = 58;
-const DURATION = { 1: 'w', 0.5: 'h', 0.25: 'q' };
+const DURATION = { 1: 'w', 0.75: 'hd', 0.5: 'h', 0.25: 'q', 0.125: '8' };
 const TOP_LINE_STEP = { treble: 38, bass: 26 }; // F5 and A3
 
 const make = (tag, attributes, text) => {
@@ -28,20 +28,21 @@ export class Score {
   // picture: { fit, signature, cantus, line, above, clefs, selected, playing, noteClass[], labels[], motions[], hints[] }
   // slots says where each note of the line stands, when there are more notes than bars: { bar, at, length }[].
   // ties[i]: note i is the note before it, held over the bar line.
+  // mixed: the notes have different lengths, which can change while you write. Then every bar has room for four and a bit.
   draw(picture) {
     const { Renderer, Stave } = window.VexFlow;
     this.picture = picture;
     this.slots = picture.slots ?? picture.line.map((_, bar) => ({ bar, at: 0, length: 1 }));
     const bars = this.slots.at(-1).bar + 1;
-    this.shortest = Math.min(...this.slots.map((s) => s.length));
+    this.shortest = picture.mixed ? 0.25 : Math.min(...this.slots.map((s) => s.length));
     const perBar = Math.round(1 / this.shortest);
     this.arrange();
     const signature = picture.signature ?? 0;
     this.clefWidth = CLEF_WIDTH + 11 * Math.abs(signature);
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
-    let minBar = perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
+    let minBar = picture.mixed ? 148 : perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
     if (picture.fit && this.box.clientWidth >= 500) { // an example is small enough to be seen whole
-      minBar = perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
+      minBar = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
       this.scale = Math.min(this.scale, this.box.clientWidth / (this.clefWidth + minBar * bars + 2));
     }
     const room = this.box.clientWidth / this.scale;
@@ -102,7 +103,7 @@ export class Score {
 
   drawNote(n, { slot, k, own, stave, clef, signature, context, colours, ink }) {
     if (!n) return;
-    const { StaveNote, Accidental } = window.VexFlow;
+    const { StaveNote, Accidental, Dot } = window.VexFlow;
     const group = context.openGroup('note ' + ((own && this.picture.noteClass[k]) || ''));
     const vexNote = new StaveNote({ keys: [vexKey(n)], duration: DURATION[slot.length], clef, autoStem: true });
     const variable = own && { wrong: '--bad', given: '--soft' }[this.picture.noteClass[k]];
@@ -110,6 +111,7 @@ export class Score {
     vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
     vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
     if (n.alter !== keyAlter(signature, n.step) && !(own && this.picture.ties?.[k])) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
+    if (slot.length === 0.75) Dot.buildAndAttach([vexNote]);
     this.place(vexNote, stave, this.at(slot) - (slot.length === 1 ? 8.5 : 6), context);
     context.closeGroup();
   }
@@ -161,7 +163,8 @@ export class Score {
   marked(i, wholeBar) { return { x: wholeBar ? this.left(this.slots[i].bar) : this.slotLeft(i), y: 16, width: wholeBar ? this.bar : this.slotWidth(i) }; }
   middle(i) { return this.at(this.slots[i]); }
   // Against shorter notes a whole note stands at the beginning of its bar, right under or over the first one.
-  at({ bar, at, length }) { return this.left(bar) + (at + (length === 1 ? this.shortest : length) / 2) * this.bar; }
+  // Where the lengths are mixed, all notes stand at the beginning of their time.
+  at({ bar, at, length }) { return this.left(bar) + (at + (length === 1 ? this.shortest : this.picture.mixed ? Math.min(length, this.shortest) : length) / 2) * this.bar; }
   yOf(step) { return this.lineTop + (TOP_LINE_STEP[this.picture.clefs.line] - step) * 5; }
 
   ghost(i, n, kind) {
