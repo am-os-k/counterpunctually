@@ -1,34 +1,67 @@
-// Backup files, and combining the work of two devices. Run with: node --test
+// Backup files, older formats, and combining the work of two devices. Run with: node --test
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { combine, FORMAT, makeBackup, readBackup } from '../js/store.js';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// A stand-in for the browser's storage, filled as version 0.7.0 left it.
+const kept = new Map(Object.entries({
+  'cc.passed': '["own-1"]', 'cc.last': '"own-1"', 'cc.theme': 'dark', 'cc.changed': '{"passed":500}', 'other.app': '1',
+}));
+globalThis.localStorage = new Proxy({
+  getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, String(v)), removeItem: (k) => kept.delete(k),
+}, { ownKeys: () => [...kept.keys()], getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) });
+const { FORMAT, allEntries, combine, makeBackup, readBackup, restore, store } = await import('../js/store.js');
 
 const line = (name) => ({ guided: [name, null], practice: [null, null], test: [null, null] });
 const mine = {
-  passed: { value: ['own-1', 'fux-d-above'], changed: 200 },
+  'done.own-1': { value: true, changed: 200 },
+  'done.own-2': { value: null, changed: 300 },
   'lines.own-1': { value: line('D4'), changed: 100 },
   'lines.own-2': { value: line('E4'), changed: 300 },
 };
 const other = {
-  passed: { value: ['fux-d-above', 'own-3'], changed: 100 },
+  'done.own-2': { value: true, changed: 100 },
+  'done.own-3': { value: true, changed: 100 },
   'lines.own-1': { value: line('F#4'), changed: 150 },
   'lines.own-2': { value: line('G4'), changed: 250 },
-  'lines.own-3': { value: line('Bb3'), changed: 50 },
 };
 
-test('ticks add up, and the newest line wins', () => {
-  const both = combine(mine, other);
-  assert.deepEqual(both.passed.value, ['own-1', 'fux-d-above', 'own-3']);
-  assert.equal(both['lines.own-1'].value.guided[0], 'F#4');
-  assert.equal(both['lines.own-2'].value.guided[0], 'E4');
-  assert.equal(both['lines.own-3'].value.guided[0], 'Bb3');
+test('what version 0.7.0 stored is brought up to date', () => {
+  assert.equal(store.get('done.own-1'), true);
+  assert.ok(!kept.has('cc.passed') && kept.get('cc.theme') === 'dark' && kept.get('other.app') === '1');
+  assert.equal(allEntries()['done.own-1'].changed, 500);
 });
 
-test('combining in either order, or twice, gives the same work', () => {
-  const sorted = (entries) => Object.fromEntries(Object.entries(entries).map(([k, e]) => [k, k === 'passed' ? [...e.value].sort() : e.value]).sort());
-  assert.deepEqual(sorted(combine(mine, other)), sorted(combine(other, mine)));
-  assert.deepEqual(combine(combine(mine, other), other), combine(mine, other));
+test('of every piece the newest wins, and what was removed stays removed', () => {
+  const both = combine(mine, other);
+  assert.deepEqual(Object.fromEntries(Object.entries(both).filter(([k]) => k.startsWith('done')).map(([k, e]) => [k, e.value])), { 'done.own-1': true, 'done.own-2': null, 'done.own-3': true });
+  assert.equal(both['lines.own-1'].value.guided[0], 'F#4');
+  assert.equal(both['lines.own-2'].value.guided[0], 'E4');
+});
+
+test('combining in any order, or twice, gives the same work', () => {
+  const undated = (entries, letter) => ({ ...entries, 'lines.own-4': { value: line(letter), changed: 0 } });
+  const [a, b] = [undated(mine, 'A4'), undated(other, 'B4')];
+  assert.deepEqual(combine(a, b), combine(b, a));
+  assert.deepEqual(combine(combine(a, b), b), combine(a, b));
+});
+
+test('work from another device is added here', () => {
+  store.set('lines.own-1', line('C4'));
+  const news = restore({ 'done.own-3': { value: true, changed: 5 }, 'lines.own-1': { value: line('D4'), changed: 5 } });
+  assert.deepEqual(news, ['done.own-3']);
+  assert.equal(store.get('lines.own-1').guided[0], 'C4');
+  store.remove('done.own-3');
+  assert.deepEqual(restore({ 'done.own-3': { value: true, changed: 5 } }), []);
+  assert.equal(store.get('done.own-3', false), false);
+});
+
+test('a new change is always the newest, also when a clock was ahead', () => {
+  const ahead = Date.now() + 3600e3;
+  restore({ 'done.own-5': { value: true, changed: ahead } });
+  store.remove('done.own-5');
+  assert.ok(allEntries()['done.own-5'].changed > ahead);
 });
 
 test('a backup comes back as it was', () => {
@@ -37,23 +70,35 @@ test('a backup comes back as it was', () => {
 
 test('a wrong or newer file is refused', () => {
   const file = makeBackup(mine, '1.2.3');
-  for (const text of ['', 'null', '[]', '{}', JSON.stringify({ ...file, app: 'visuallychess' }), JSON.stringify({ ...file, entries: [] })]) {
+  for (const text of ['', 'null', '[]', '{}', JSON.stringify({ ...file, app: 'visuallychess' }), JSON.stringify({ ...file, entries: [] }), JSON.stringify({ ...file, format: 0 })]) {
     assert.throws(() => readBackup(text), { message: 'wrong' });
   }
   assert.throws(() => readBackup(JSON.stringify({ ...file, format: FORMAT + 1 })), { message: 'newer' });
 });
 
-test('only what the app writes itself is taken from a file', () => {
+test('of the known pieces only what the app writes itself gets in, and unknown ones are kept', () => {
   const entries = {
-    passed: { value: ['own-1', '<b>', 5], changed: 1e99 },
-    'lines.own-1': { value: { guided: ['H9'], practice: ['D4'] }, changed: 1 },
+    'done.own-1': { value: '<b>', changed: 1 },
+    'lines.own-1': { value: { guided: ['H9'], practice: ['D4'] }, changed: 1e99 },
     'lines.../x': { value: line('D4'), changed: 1 },
     theme: { value: 'dark', changed: 1 },
-    last: { value: { a: 1 }, changed: 1 },
+    sync: { value: { code: 'x' }, changed: 1 },
+    'compositions.7': { value: { from: 'the future' }, changed: 9 },
   };
-  const good = readBackup(JSON.stringify(makeBackup(entries, '1')));
-  assert.deepEqual(Object.keys(good), ['passed', 'lines.own-1']);
-  assert.deepEqual(good.passed.value, ['own-1']);
-  assert.ok(good.passed.changed <= Date.now());
-  assert.deepEqual(good['lines.own-1'].value, { practice: ['D4'] });
+  assert.deepEqual(readBackup(JSON.stringify(makeBackup(entries, '1'))), {
+    'lines.own-1': { value: { practice: ['D4'] }, changed: 0 },
+    'compositions.7': { value: { from: 'the future' }, changed: 9 },
+  });
+});
+
+// If this fails, the shape of the saved work has changed. Raise FORMAT in js/store.js, add a step to
+// UPGRADES and a new file here. Never change an existing file: people have backups like it.
+test('files of every format still open, and the newest format is written as in its example', () => {
+  const files = readdirSync(new URL('formats/', import.meta.url)).map((name) => readFileSync(new URL('formats/' + name, import.meta.url), 'utf8'));
+  assert.equal(files.length, FORMAT, 'every format has an example');
+  const newest = JSON.parse(files.find((text) => JSON.parse(text).format === FORMAT)).entries;
+  for (const text of files) assert.deepEqual(readBackup(text), newest);
+  const kinds = (code) => new Set([...code.matchAll(/store\.set\('([a-z]+)/g)].map((m) => m[1]));
+  const written = new Set(['page', 'app', 'lesson', 'quizpage'].flatMap((name) => [...kinds(readFileSync(new URL(`../js/${name}.js`, import.meta.url), 'utf8'))]));
+  assert.deepEqual([...written].sort(), [...new Set(Object.keys(newest).map((key) => key.split('.')[0]))].sort(), 'the example has every kind of piece the app writes');
 });

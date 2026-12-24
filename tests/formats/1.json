@@ -1,0 +1,9 @@
+{
+ "app": "counterpunctually", "format": 1, "version": "0.7.0", "saved": "2026-12-24T12:00:00.000Z",
+ "entries": {
+  "passed": { "value": ["cantus-ideas", "fux-d-above"], "changed": 1798113600000 },
+  "last": { "value": "fux-d-above", "changed": 1798113600001 },
+  "settings": { "value": { "mode": "guided", "sound": "piano", "bpm": 86 }, "changed": 1798113600002 },
+  "lines.fux-d-above": { "value": { "guided": ["A4", null], "practice": [null, null], "test": [null, null] }, "changed": 1798113600003 }
+ }
+}

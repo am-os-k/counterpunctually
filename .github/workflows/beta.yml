@@ -1,6 +1,5 @@
 # Every push to the beta branch is tested, and then published on GitHub Pages:
 # https://am-os-k.github.io/counterpunctually/
-# Needs, once: Settings → Pages → Source: GitHub Actions, and Settings → Environments → github-pages → allow the branch "beta".
 name: beta
 on:
   push:

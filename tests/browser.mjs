@@ -88,7 +88,7 @@ try {
     await page.keyboard.press('Escape');
     await page.click('#score', { position: { x: 5, y: 5 } });
     await page.keyboard.press('a');
-    await page.evaluate(() => localStorage.setItem('cc.passed', '["fux-d-above"]'));
+    await page.evaluate(() => localStorage.setItem('cc.done.fux-d-above', 'true'));
     const line = await page.evaluate(() => localStorage.getItem('cc.lines.fux-d-above'));
     assert.ok(line, 'the note was saved');
     await menu(page, 'progress');
@@ -107,7 +107,7 @@ try {
     await Promise.all([second.page.waitForEvent('load'), second.page.setInputFiles('#dialog input[type=file]', file)]);
     await ready(second.page);
     assert.equal(await second.page.evaluate(() => localStorage.getItem('cc.lines.fux-d-above')), line);
-    assert.equal(await second.page.evaluate(() => localStorage.getItem('cc.passed')), '["fux-d-above"]');
+    assert.equal(await second.page.evaluate(() => localStorage.getItem('cc.done.fux-d-above')), 'true');
     await second.context.close();
   });
 

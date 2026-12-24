@@ -37,6 +37,8 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `tools/find-answer.mjs` | looks for a good answer to a given melody |
 | `js/store.js` | what you have done, kept in the browser, and backup files |
 | `js/menu.js`, `js/install.js` | the More menu; installing and updating the app |
+| `js/code.js`, `js/sync.js` | the personal code, and syncing between devices |
+| `server/` | the small function that syncing and feedback need; each file explains its part |
 | `web/sw.js` | keeps the app on the device, so it works offline |
 | `tools/build.mjs` | makes `dist/`, the online version |
 
@@ -47,7 +49,8 @@ On your own computer there is no build step: change a file and reload the page.
 - A push to the branch `beta` is tested and then published at https://am-os-k.github.io/counterpunctually/.
 - Work happens on branches. When it is ready it goes to `beta`, and from there to `main`.
 - People's progress is saved under the ids of the exercises, so an id never changes. After adding exercises, run `node tools/ids.mjs`.
-- When the shape of the saved progress changes, raise `FORMAT` in `js/store.js` and add a step to `UPGRADES`.
+- New kinds of progress can be added under a new key, without changing the server. When the shape of an existing piece changes, raise `FORMAT` in `js/store.js`; a test tells you if you forget.
+- The function in `server/` keeps working with apps of every age: add to it, but never change what a request means.
 
 ## Tests
 
@@ -58,6 +61,7 @@ Those run without installing anything. To test the online version in Chrome:
     npm install
     node tools/build.mjs beta
     node tests/browser.mjs
+    node tests/sync.mjs
 
 The first ones check that Fux's ten first-species answers contain no mistakes, that every short question has the right answer, that planted mistakes are found, and that guided mode never leads into a dead end.
 

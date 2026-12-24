@@ -34,7 +34,7 @@ export const stepOf = (e) => steps.find((step) => [...step.items, ...step.groups
 export const path = steps.flatMap((step) => step.items);
 export const inOrder = steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)]);
 
-export const isDone = (e) => store.get('passed', []).includes(e.id);
+export const isDone = (e) => store.get('done.' + e.id, false);
 export const isStepDone = (step) => !step.page && step.items.every(isDone);
 
 // Where a rule is explained: the page and the place on it. A melody looks in the first subject first,

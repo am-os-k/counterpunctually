@@ -303,7 +303,11 @@ th, td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-
 #more .menu button:hover { background: var(--tint); }
 #more .menu small { display: block; }
 .message { display: grid; gap: 4px; justify-items: stretch; margin-bottom: 8px; }
-textarea { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--edge); border-radius: 7px; padding: 8px 10px; resize: vertical; }
+textarea, input.code, input[type='email'] { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--edge); border-radius: 7px; padding: 8px 10px; resize: vertical; }
 @media (max-width: 700px) { #more summary { padding: 7px 6px; font-size: 0.85rem; min-height: 0; } }
 /* One coloured button at a time: when a window has its own, Close steps back. */
 #dialog-body:has(button.main) + form button { background: none; border-color: var(--edge); color: var(--ink); font-weight: 400; }
+.code { font-family: ui-monospace, monospace !important; font-size: 1.05rem; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.unseen { position: absolute; left: -9999px; }
+#dialog-body details { margin: 12px 0; }
+#dialog-body details div { margin-top: 12px; }

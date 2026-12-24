@@ -14,3 +14,5 @@ runs:
         npm ci --no-audit --no-fund
         node tools/build.mjs beta
         node tests/browser.mjs
+        node tests/sync.mjs
+        node server/build.mjs

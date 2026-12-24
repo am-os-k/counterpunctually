@@ -33,7 +33,7 @@ export const isDrill = (e) => Boolean(e.changes);
 export const addressOf = (e) => (e.reading ? 'lesson.html?lesson=' : e.quiz ? 'quiz.html?quiz=' : isDrill(e) ? 'exercise.html?drill=' : 'exercise.html?exercise=') + e.id;
 
 export function markPassed(id) {
-  store.set('passed', [...new Set([...store.get('passed', []), id])]);
+  store.set('done.' + id, true);
 }
 
 // A text with markup, from our own files only.
