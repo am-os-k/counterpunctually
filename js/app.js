@@ -1025,13 +1025,11 @@ document.addEventListener('click', (e) => {
 function placeTools() {
   if (narrow.matches) $('.edit').prepend($('#tools'));
   else $('#options').before($('#tools'));
-  if (sideways.matches) {
-    $('#options .menu').prepend($('.tempo'));
-    $('#options .menu').append($('#clear'));
-  } else {
-    $('#voices').after($('.tempo'));
-    $('#tools').append($('#clear'));
-  }
+  // Three voices have more buttons, so upright the speed goes there too.
+  if (sideways.matches || (narrow.matches && trio)) $('#options .menu').prepend($('.tempo'));
+  else $('#voices').after($('.tempo'));
+  if (sideways.matches) $('#options .menu').append($('#clear'));
+  else $('#tools').append($('#clear'));
   showTop(false);
 }
 // Sideways the top of the page (menu, steps, title and modes) comes in place of the exercise when you ask for it.

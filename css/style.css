@@ -210,6 +210,10 @@ a { color: var(--accent); }
   .tempo { flex: 1; min-width: 0; flex-direction: column; gap: 0; font-size: 0.8rem; }
   .tempo input, .transport:has(#lengths:not([hidden])) .tempo input { width: 100%; margin: 0; }
   .tempo output { min-width: 0; white-space: nowrap; font-size: 0.75rem; line-height: 1.2; }
+  /* With three voices the speed stands in Options, and there it is a row again. */
+  .transport .menu .tempo { flex-direction: row; }
+  .transport .menu .tempo input { flex: 1; width: auto; min-width: 0; }
+  #voices:has([data-voice='middle']:not([hidden])) button { padding-inline: 5px; }
   #options summary { padding: 5px 9px; font-size: 0.9rem; }
   #panel { padding: 10px 14px; min-height: 0; font-size: 0.95rem; scroll-margin-bottom: 185px; }
   .chips { margin-bottom: 4px; }

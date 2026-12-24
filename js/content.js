@@ -83,8 +83,8 @@ export const titleOfPage = (e) => `${titleOf(e)} Â· ${stepOf(e).subject.title} Â
 export function byAddress(address) {
   const path = address.replace(/(\.html|\/)$/, '');
   const name = path.split('/').pop();
-  const same = inOrder.filter((e) => e.id === name || e.address.split('/').pop() === name);
-  return inOrder.find((e) => e.address === path) ?? (same.length === 1 ? same[0] : undefined);
+  const same = inOrder.filter((e) => e.address.split('/').pop() === name);
+  return inOrder.find((e) => e.address === path) ?? byId(name) ?? (same.length === 1 ? same[0] : undefined);
 }
 
 // The item this page was opened for, or the other one if it isn't one for this page.
