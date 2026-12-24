@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0 (24 December 2026)
+
+- On a phone held sideways, an exercise has its own layout: the buttons on top, the score beside the explanation and the piano below, all on one screen. The menu, steps, title and modes are behind a button at the top left. Speed and Clear are under Options there. The other pages have a lower top.
+
 ## 0.15.0 (24 December 2026)
 
 - Online, every page of the course has its own address, like `cantus-firmus/ideas` or `second-species/mistake-4`: a subject's `address` in `content/course.json` and a name made from the id. `cantus-firmus` alone leads to that subject on the first page.
