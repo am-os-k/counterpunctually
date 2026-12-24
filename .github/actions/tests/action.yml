@@ -1,0 +1,16 @@
+# All tests, as one step for the workflows. Run it after actions/checkout.
+name: all tests
+description: The rules and texts, then the published version in Chrome
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+    - shell: bash
+      run: node --test
+    - shell: bash
+      run: |
+        npm ci --no-audit --no-fund
+        node tools/build.mjs beta
+        node tests/browser.mjs

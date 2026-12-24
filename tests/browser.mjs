@@ -1,0 +1,162 @@
+// Opens the published version (dist/) in a real browser. First `npm install` and `node tools/build.mjs beta`, then:
+//
+//     node tests/browser.mjs
+//
+// It uses Chrome, or the browser that CHROME points to.
+
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const BASE = '/counterpunctually/'; // GitHub Pages puts the app in a folder too
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
+
+const folder = mkdtempSync(join(tmpdir(), 'cp-'));
+cpSync(join(ROOT, 'dist'), folder, { recursive: true });
+let asked = [];
+const server = createServer((request, response) => {
+  const path = decodeURIComponent(new URL(request.url, 'http://x').pathname).slice(BASE.length) || 'index.html';
+  asked.push(path);
+  try {
+    const data = readFileSync(join(folder, path));
+    response.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'text/plain' }).end(data);
+  } catch { response.writeHead(404).end(); }
+}).listen(0, '127.0.0.1');
+await new Promise((done) => server.once('listening', done));
+const home = `http://127.0.0.1:${server.address().port}${BASE}`;
+
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
+const problems = [];
+async function open(options) {
+  const context = await browser.newContext(options);
+  context.on('request', (r) => { if (!r.url().startsWith(home) && !/^(blob|data):/.test(r.url())) problems.push('outside request: ' + r.url()); });
+  context.on('weberror', (e) => problems.push(e.error().stack));
+  const page = await context.newPage();
+  page.on('console', (m) => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
+  return { context, page };
+}
+const ready = (page) => page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
+const controlled = (page) => page.waitForFunction(() => navigator.serviceWorker.controller);
+const menu = async (page, name) => { await page.click('#more summary'); await page.click(`#more .menu button:has-text("${name}")`); };
+async function step(name, run) {
+  await run();
+  assert.deepEqual(problems.splice(0), [], name);
+  console.log('✓ ' + name);
+}
+
+const PAGES = ['', 'lesson.html?lesson=cantus-ideas', 'lesson.html?lesson=cantus-leaps', 'lesson.html?lesson=species1-more', 'quiz.html?quiz=consonance-2',
+  'exercise.html?exercise=fux-d-above', 'exercise.html?exercise=own-1', 'exercise.html?drill=pupil-1', 'source.html?text=bellermann-melody'];
+
+try {
+  for (const [name, options] of [['computer', { viewport: { width: 1280, height: 800 } }], ['phone', { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }]]) {
+    await step(`every page opens, ${name}`, async () => {
+      const { context, page } = await open(options);
+      for (const path of PAGES) {
+        await page.goto(home + path);
+        await ready(page);
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        assert.ok(wide <= 0, `${path || 'index.html'} is ${wide} pixels too wide`);
+      }
+      await context.close();
+    });
+  }
+
+  const { context, page } = await open({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
+  await step('works without internet after one visit', async () => {
+    await page.goto(home);
+    await controlled(page);
+    await context.setOffline(true);
+    for (const path of PAGES.filter((p) => !p.startsWith('source'))) {
+      await page.goto(home + path);
+      await ready(page);
+    }
+    await page.goto(home + 'exercise.html?exercise=fux-d-above');
+    await ready(page);
+    await page.click('#play');
+    await page.waitForSelector('.playing-bar');
+    await context.setOffline(false);
+  });
+
+  await step('progress goes into a file and into another browser', async () => {
+    await page.goto(home + 'exercise.html?exercise=fux-d-above');
+    await ready(page);
+    await page.keyboard.press('Escape');
+    await page.click('#score', { position: { x: 5, y: 5 } });
+    await page.keyboard.press('a');
+    await page.evaluate(() => localStorage.setItem('cc.passed', '["fux-d-above"]'));
+    const line = await page.evaluate(() => localStorage.getItem('cc.lines.fux-d-above'));
+    assert.ok(line, 'the note was saved');
+    await menu(page, 'progress');
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#dialog button:has-text("Save to a file")')]);
+    assert.match(download.suggestedFilename(), /^counterpunctually-progress-\d{4}-\d\d-\d\d\.json$/);
+    const file = join(folder, 'backup.json');
+    await download.saveAs(file);
+
+    const second = await open({});
+    await second.page.goto(home);
+    await ready(second.page);
+    await menu(second.page, 'progress');
+    writeFileSync(join(folder, 'wrong.json'), '{}');
+    await second.page.setInputFiles('#dialog input[type=file]', join(folder, 'wrong.json'));
+    await second.page.waitForSelector('#dialog .bad:has-text("Nothing was changed")');
+    await Promise.all([second.page.waitForEvent('load'), second.page.setInputFiles('#dialog input[type=file]', file)]);
+    await ready(second.page);
+    assert.equal(await second.page.evaluate(() => localStorage.getItem('cc.lines.fux-d-above')), line);
+    assert.equal(await second.page.evaluate(() => localStorage.getItem('cc.passed')), '["fux-d-above"]');
+    await second.context.close();
+  });
+
+  await step('feedback opens GitHub with the message filled in', async () => {
+    await page.click('#dialog form button');
+    await menu(page, 'feedback');
+    await page.evaluate(() => { window.open = (url) => { window.opened = String(url); }; });
+    await page.click('#dialog button:has-text("Continue")');
+    await page.waitForSelector('#dialog .bad:has-text("Write a message")');
+    await page.fill('#dialog textarea', 'Bar 3 & more?\nSecond line');
+    await page.click('#dialog button:has-text("Continue")');
+    const url = new URL(await page.evaluate(() => window.opened));
+    assert.equal(url.searchParams.get('title'), 'Bar 3 & more?');
+    assert.match(url.searchParams.get('body'), /Second line[^]*\d+\.\d+\.\d+/);
+  });
+
+  await step('a new version downloads only what changed, and then takes over', async () => {
+    const css = join(folder, 'css/style.css');
+    const { createHash } = await import('node:crypto');
+    const hash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 16);
+    const before = readFileSync(css, 'utf8');
+    const after = before + '\nbody { --new: 1; }\n';
+    const worker = readFileSync(join(folder, 'sw.js'), 'utf8');
+    await page.evaluate(async () => { await caches.open('another-app'); });
+    asked = [];
+    writeFileSync(css, after);
+    writeFileSync(join(folder, 'sw.js'), worker.replace(hash(before), hash(after)).replace(/counterpunctually-' \+ '\w+/, "counterpunctually-' + 'next").replace(/const CACHE = .*/, "const CACHE = NAME + 'next';"));
+    await page.goto(home);
+    await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; await r.update(); });
+    await page.waitForFunction(async () => (await navigator.serviceWorker.ready).waiting);
+    assert.deepEqual(asked.filter((p) => p !== 'sw.js'), ['css/style.css']);
+    await page.goto(home);
+    await page.waitForFunction(() => getComputedStyle(document.body).getPropertyValue('--new').trim() === '1');
+    const names = await page.evaluate(() => caches.keys());
+    assert.deepEqual(names.sort(), ['another-app', 'counterpunctually-next']);
+  });
+
+  await step('the offline copy repairs itself when another app removes it', async () => {
+    await page.evaluate(async () => { for (const name of await caches.keys()) await caches.delete(name); });
+    await page.goto(home);
+    await ready(page);
+    await page.waitForFunction(async () => (await (await caches.open('counterpunctually-next')).keys()).length > 40);
+    await context.setOffline(true);
+    await page.goto(home + 'exercise.html?exercise=own-1');
+    await ready(page);
+  });
+} finally {
+  await browser.close();
+  server.close();
+  rmSync(folder, { recursive: true, force: true });
+}
+console.log('Everything works.');

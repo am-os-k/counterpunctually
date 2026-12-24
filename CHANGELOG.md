@@ -7,6 +7,8 @@
 - Three views above the score: the line with the mistake, your line, Fux's answer. The first two are there while you repair, the third after checking.
 - New page "Melodies to study" (`cantus-study`), in further practice of the cantus firmus: six melodies by Fux, one by Schenker and twelve of Bellermann's models (pp. 120-122).
   The Schenker melody is taken from Open Music Theory's "Model cantus firmi" (CC BY-SA 4.0). The page links to that collection for its other melodies, by authors whose work may still be in copyright.
+- The More menu: what's new, save or restore progress, install, feedback. Installing and feedback need the online version.
+- Ready to go online: manifest, service worker, icons, `tools/build.mjs`, tests on GitHub, and `content/ids.json`, which guards the ids that progress is saved under.
 
 ## 0.6.0 (24 December 2026)
 

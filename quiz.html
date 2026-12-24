@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Counterpunctually</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f6f4ef">
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Set the theme before anything is drawn, so the page doesn't flash.
     try { document.documentElement.dataset.theme = localStorage.getItem('cc.theme') || ''; } catch {}
+    // The browser may offer to install the app before the rest has loaded. js/install.js uses it.
+    addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); window.installPrompt = event; });
   </script>
   <script src="vendor/vexflow/vexflow-bravura.js" defer></script>
   <script type="module" src="js/quizpage.js"></script>
@@ -19,7 +24,7 @@
     <a class="app-name" href="./" data-t="appName"></a>
     <span class="spacer"></span>
     <button id="help" class="quiet" data-t="help"></button>
-    <button id="version" class="quiet"></button>
+    <details id="more" class="popup"><summary class="quiet" data-t="more"></summary><div class="menu"></div></details>
     <button id="theme" class="quiet" data-label="theme"></button>
   </header>
 
