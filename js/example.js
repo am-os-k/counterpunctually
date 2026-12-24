@@ -7,7 +7,7 @@ import { bestClef, leapMark } from './melody.js';
 import { motion } from './species1.js';
 import { slotsOf, isTie } from './shorter.js';
 import { slotsFrom, tiesOf } from './rhythm.js';
-import { VOICES, rowsOf } from './trio.js';
+import { VOICES, rowsOf, tracksOf } from './trio.js';
 import { Score } from './score.js';
 import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
 
@@ -18,9 +18,11 @@ export const stopExample = () => stop();
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // voices: three lines in place of notes and cantus, as in js/trio.js. wrong: the ones that are red in those bars.
+// halves: the one with two notes in a bar.
 // Returns { node, draw, play }. Call draw() once the node is on the page.
-export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong = VOICES }) {
+export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong = VOICES, halves }) {
   const three = voices && VOICES.map((name) => voices[name].map(note));
+  const { tracks, halves: h } = three ? tracksOf({ voices, halves }) : {};
   const line = three ? three.flat() : notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
@@ -28,21 +30,23 @@ export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus
   // Two or four notes against one: slots is 2 or 4, or "rest" when a line in halves comes in after a rest.
   // "held" is the same as "rest", and there the same note again after a bar line is held over.
   // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
-  const places = rhythm ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : three ? three.flatMap((each) => each.map((_, bar) => ({ bar, at: 0, length: 1 }))) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
+  const places = rhythm ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : three ? tracks.flatMap((slots, voice) => slots.map((slot) => ({ ...slot, voice }))) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
   const under = (i) => given[places[i].bar];
-  const ties = rhythm ? tiesOf(places, line) : line.map((_, i) => slots === 'held' && isTie(places, line, i));
+  const ties = rhythm ? tiesOf(places, line) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i));
   const labelOf = (i, n) => {
     const iv = interval(under(i), n);
     return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
   };
   const steps = line.map((n) => n.step);
-  const bad = (i) => bars.includes(places[i].bar + 1) && wrong.includes(VOICES[Math.floor(i / three[0].length)]);
+  const bad = (i) => bars.includes(places[i].bar + 1) && wrong.includes(VOICES[places[i].voice]);
+  // The notes that sound together in this half of a bar.
+  const chordAt = (bar, half) => three.map((each, v) => each[tracks[v].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at * 2 <= half))] ?? null);
   const trio = three && {
     staves: three.map((each, k) => {
       const heights = each.map((n) => n.step);
-      return { notes: each, clef: bestClef(each), low: Math.min(...heights), high: Math.max(...heights), from: k * each.length };
+      return { notes: each, slots: tracks[k], clef: bestClef(each), low: Math.min(...heights), high: Math.max(...heights), from: places.findIndex((s) => s.voice === k) };
     }),
-    rows: rowsOf(labels ? three[0].map((_, bar) => three.map((each) => each[bar])) : [], (voice, bar) => bars.includes(bar + 1) && wrong.includes('lower') && wrong.includes(VOICES[voice])),
+    rows: labels ? rowsOf(tracks, h, chordAt, (voice, bar) => bars.includes(bar + 1) && wrong.includes('lower') && wrong.includes(VOICES[voice]), (voice, bar) => bars.includes(bar + 1)) : [],
     noteClass: line.map((_, i) => (bad(i) ? 'wrong' : '')),
     cantus: three[2], moves: [], // three staves have no names of leaps
   };
@@ -93,7 +97,9 @@ export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus
       ...(given ?? []).map((n, bar) => ({ midi: n.midi, at: bar * length, length })),
     ];
     playNotes(settings.sound, sounds).catch(mine);
-    (three?.[0] ?? line).forEach((_, i) => timers.push(setTimeout(() => { playing = i; draw(); score.center(i); }, (places[i].bar + places[i].at) * length * 1000)));
+    // The mark that moves along follows the voice with the most notes.
+    const lead = places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
+    lead.forEach((i) => timers.push(setTimeout(() => { playing = i; draw(); score.center(i); }, (places[i].bar + places[i].at) * length * 1000)));
     timers.push(setTimeout(mine, (places.at(-1).bar + 1) * length * 1000));
   }
   button.onclick = () => (playing === null ? play() : stop());

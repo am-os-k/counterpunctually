@@ -1,9 +1,12 @@
 // The on-screen piano.
 
-import { fromStep, fromMidi, note, pretty } from './music.js';
+import { fromStep, fromMidi, keyAlter, note, pretty } from './music.js';
 
 export function buildPiano(box, range, onKey, signature) {
-  const [low, high] = range.map((name) => note(name).step);
+  let [low, high] = range.map((name) => note(name).step);
+  // With a key signature the lowest note can be a black key to the left of the first white one, and the highest one to the right.
+  if (keyAlter(signature, low) < 0) low--;
+  if (keyAlter(signature, high) > 0) high++;
   const keys = document.createElement('div'); // wider than the screen on a phone, so it scrolls
   keys.className = 'keys';
   box.replaceChildren(keys);

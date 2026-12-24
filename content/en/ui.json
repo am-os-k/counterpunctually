@@ -6,6 +6,7 @@
  "subtitle": "Learn counterpoint from historical sources",
  "exerciseTitle": "{mode}, line {position}",
  "trioTitle": "{mode}, melody in the {voice} voice",
+ "trioHalvesTitle": "{mode}, half notes in the {voice} voice",
  "trioOneTitle": "{mode}, add the {voice} voice",
  "modeNames": {
   "D": "Dorian",
@@ -77,6 +78,8 @@
  "more": "More",
  "bar": "Bar {bar}",
  "barVoice": "Bar {bar}, {voice} voice",
+ "barVoiceFirst": "Bar {bar}, {voice} voice, first note",
+ "barVoiceSecond": "Bar {bar}, {voice} voice, second note",
  "voiceNames": [
   "upper",
   "middle",

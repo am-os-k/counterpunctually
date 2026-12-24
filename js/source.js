@@ -3,7 +3,7 @@
 import { $, loadHtml, pathHere, showsItem, startPage } from './page.js';
 import { ui } from './content.js';
 
-const TEXTS = ['bellermann-melody', 'fux-first-species', 'fux-second-species', 'fux-third-species', 'fux-fourth-species', 'fux-fifth-species', 'fux-three-voices-first-species'];
+const TEXTS = ['bellermann-melody', 'fux-first-species', 'fux-second-species', 'fux-third-species', 'fux-fourth-species', 'fux-fifth-species', 'fux-three-voices-first-species', 'fux-three-voices-second-species'];
 const wanted = new URLSearchParams(location.search).get('text') ?? pathHere().replace(/^sources\//, '');
 const name = TEXTS.includes(wanted) ? wanted : TEXTS[0];
 await showsItem(name, 'sources/' + name);

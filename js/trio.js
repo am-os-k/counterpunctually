@@ -1,13 +1,16 @@
 // The rules of first species in three voices: a cantus firmus and two more lines, note against note.
+// What the other species in three voices share with it is here too. The rules of second species are in trio2.js.
 //
 // The voices are "upper", "middle" and "lower". One of them is the cantus. "write" lists the ones that are yours, from
-// the top down. Your notes are kept in one row: first all bars of the first of them, then all bars of the next.
+// the top down. Your notes are kept in one row: first all notes of the first of them, then all notes of the next.
 // Such a place in the row is what the marks call "bar", as in shorter.js. "places" lists all your notes a mark is about.
+// In second species "halves" names the voice with two notes in a bar. Then "half" is 0 for the first of them, 1 for the second.
 // The words that explain each id are in content/en/trio.json.
 
 import { note, fromStep, interval, inKey, accidental } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround } from './melody.js';
 import { motion, raises, isRaisedLeadingNote } from './species1.js';
+import { slotsOf } from './shorter.js';
 
 export const VOICES = ['upper', 'middle', 'lower'];
 const PAIRS = [[0, 1], [0, 2], [1, 2]];
@@ -16,16 +19,31 @@ export function makeExercise(data) {
   const voices = VOICES.map((name) => data.voices[name].map(note));
   const own = data.write.map((name) => VOICES.indexOf(name));
   const cantus = voices[VOICES.indexOf(data.firmus)];
-  const slots = own.flatMap((voice) => cantus.map((_, bar) => ({ bar, at: 0, length: 1, voice })));
+  const { tracks, halves } = tracksOf(data);
+  const slots = own.flatMap((voice) => tracks[voice].map((slot) => ({ ...slot, voice })));
+  const starts = Object.fromEntries(own.map((voice) => [voice, slots.findIndex((s) => s.voice === voice)]));
   const ranges = Object.fromEntries(own.map((voice) => [voice, rangeAround(voices[voice])]));
-  return { signature: 0, final: null, ...data, trio: true, voices, own, cantus, home: cantus.at(-1), slots, ranges, answer: own.flatMap((voice) => voices[voice]) };
+  return { signature: 0, final: null, ...data, trio: true, voices, own, cantus, tracks, halves, home: cantus.at(-1), slots, starts, ranges, answer: own.flatMap((voice) => voices[voice]) };
+}
+
+// Where the notes of each voice stand: { bar, at, length }. The voice in halves may come in after a rest.
+export function tracksOf({ voices, halves: name }) {
+  const halves = VOICES.indexOf(name); // -1 when there is none
+  const bars = voices[VOICES[halves === 0 ? 1 : 0]].length;
+  const tracks = VOICES.map((each, voice) => (voice === halves ? slotsOf(bars, voices[each].length === 2 * bars - 2) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
+  return { tracks, halves };
 }
 
 const lastBar = (ex) => ex.cantus.length - 1;
-// Where the note of this voice in this bar stands in your row, or -1 when it is given.
-export const placeOf = (ex, voice, bar) => (ex.own.includes(voice) ? ex.own.indexOf(voice) * ex.cantus.length + bar : -1);
-// The three notes of a bar, from the top down. What you haven't written is null.
-export const chordAt = (ex, line, bar) => VOICES.map((_, voice) => (ex.own.includes(voice) ? line[placeOf(ex, voice, bar)] : ex.voices[voice][bar]) ?? null);
+// Which note of its voice sounds in this half of the bar, or -1 where there is a rest.
+const indexOf = (ex, voice, bar, half) => (voice !== ex.halves ? bar : 2 * bar + (bar < lastBar(ex) ? half : 0) - (ex.tracks[voice][0].at ? 1 : 0));
+// Where that note stands in your row, or -1 when it is given.
+export function placeOf(ex, voice, bar, half = 0) {
+  const index = indexOf(ex, voice, bar, half);
+  return ex.own.includes(voice) && index >= 0 ? ex.starts[voice] + index : -1;
+}
+// The three notes that sound together, from the top down. What you haven't written is null.
+export const chordAt = (ex, line, bar, half = 0) => VOICES.map((_, voice) => (ex.own.includes(voice) ? line[placeOf(ex, voice, bar, half)] : ex.voices[voice][indexOf(ex, voice, bar, half)]) ?? null);
 // The lowest note of a full bar. While notes are missing, the lower voice counts, if it is there.
 export const bassOf = (chord) => (chord.every(Boolean) ? chord.reduce((a, b) => (b.midi <= a.midi ? b : a)) : chord[2]);
 
@@ -39,14 +57,18 @@ export function chordKind(chord) {
 }
 
 // For the score: under each upper voice its interval with the lowest note, and how it moves against the lower voice.
-// isWrong(voice, bar) says which arrows turn red.
-export const rowsOf = (chords, isWrong) => [0, 1].map((voice) => ({
-  labels: chords.map((chord) => {
-    const bass = bassOf(chord);
-    return !bass || !chord[voice] || bass === chord[voice] ? null : interval(bass, chord[voice]);
+// chords(bar, half) gives the notes. isWrong(voice, bar) says which arrows turn red, isBad(voice, bar, half) which intervals
+// are more than a dissonance in passing. "slots" says where the intervals stand.
+export const rowsOf = (tracks, halves, chords, isWrong, isBad = () => false) => [0, 1].map((voice) => ({
+  slots: tracks[[voice, 2].includes(halves) ? halves : voice],
+  labels: tracks[[voice, 2].includes(halves) ? halves : voice].map(({ bar, at }) => {
+    const chord = chords(bar, at * 2), bass = bassOf(chord);
+    if (!bass || !chord[voice] || bass === chord[voice]) return null;
+    const iv = interval(bass, chord[voice]);
+    return halves >= 0 && iv.kind === 'dissonant' && !isBad(voice, bar, at * 2) ? { ...iv, kind: 'passing' } : iv;
   }),
-  motions: chords.map((chord, bar) => {
-    const from = chords[bar - 1];
+  motions: tracks[voice === halves ? 2 : voice].map((_, bar) => {
+    const from = bar && chords(bar - 1, 1), chord = chords(bar, 0);
     if (!from || ![from, chord].every((c) => c[voice] && c[2])) return null;
     const way = (v) => Math.sign(chord[v].midi - from[v].midi);
     return { upper: way(voice), lower: way(2), wrong: isWrong(voice, bar) };
@@ -59,11 +81,14 @@ const isRaisedThird = (ex, n) => accidental(ex.signature, n) === 1 && (n.midi - 
 
 // ---------------------------------------------------------------- one bar
 
-export function barMarks(ex, bar, chord) {
+// The place a mark is shown at: the shorter note, if it is about one.
+export const main = (ex, places) => places.find((p) => ex.slots[p].voice === ex.halves) ?? places[0];
+
+export function barMarks(ex, bar, chord, half = 0) {
   const marks = [];
   const add = (id, level, voices, more = {}) => {
-    const places = voices.map((v) => placeOf(ex, v, bar)).filter((p) => p >= 0);
-    if (places.length) marks.push({ id, level, bar: places[0], places, voices, ...more });
+    const places = voices.map((v) => placeOf(ex, v, bar, half)).filter((p) => p >= 0);
+    if (places.length) marks.push({ id, level, bar: main(ex, places), places, voices, ...more });
   };
   const last = lastBar(ex), full = chord.every(Boolean);
   const bass = bassOf(chord), low = chord.lastIndexOf(bass);
@@ -118,7 +143,7 @@ export function moveMarks(ex, bar, from, to) {
   const marks = [];
   const add = (id, level, voices, more = {}) => {
     const places = voices.map((v) => placeOf(ex, v, bar)).filter((p) => p >= 0);
-    if (places.length) marks.push({ id, level, bar: places[0], from: places[0] - 1, places: places.flatMap((p) => [p, p - 1]), voices, ...more });
+    if (places.length) marks.push({ id, level, bar: main(ex, places), from: main(ex, places) - 1, places: places.flatMap((p) => [p, p - 1]), voices, ...more });
   };
   const there = (v) => from[v] && to[v];
   const steps = (v) => to[v].step - from[v].step;
@@ -135,7 +160,8 @@ export function moveMarks(ex, bar, from, to) {
     if (same) add('trioParallel', 'mistake', [a, b], { interval: after });
     else if (b !== 2) add('trioHiddenUpper', 'weak', [a, b], { interval: after });
     // The bass leaps a fourth or fifth and the other voice takes a small step. At the close that is how it should be.
-    else if (Math.abs(steps(b)) >= 3 && Math.abs(steps(a)) <= 2) { if (bar < lastBar(ex)) add('trioHiddenBass', 'weak', [a, b], { interval: after }); }
+    // After an octave leap it is still the same note, so that counts as a small step too (Fux, p. 97).
+    else if ((Math.abs(steps(b)) >= 3 && Math.abs(steps(a)) <= 2) || Math.abs(steps(a)) === 7) { if (bar < lastBar(ex)) add('trioHiddenBass', 'weak', [a, b], { interval: after }); }
     else add('trioHidden', 'mistake', [a, b], { interval: after });
   }
 
@@ -158,19 +184,19 @@ export function moveMarks(ex, bar, from, to) {
 
 // --------------------------------------------------- the lines as a whole
 
-function lineMarks(ex, line) {
+export function lineMarks(ex, line) {
   const marks = [], bars = ex.cantus.length;
-  ex.own.forEach((v, k) => {
-    const shift = k * bars;
-    for (const m of shapeMarks(line.slice(shift, shift + bars))) {
+  ex.own.forEach((v) => {
+    const shift = ex.starts[v];
+    for (const m of shapeMarks(line.slice(shift, shift + ex.tracks[v].length))) {
       // A bass has to leap, and it may stay where it is: Fux repeats a low note up to four times.
       if (v === 2 && ['manyLeaps', 'twoLeaps', 'sameNote', 'twoPeaks', 'leapNotTurned'].includes(m.id)) continue;
       if (m.id === 'sameNote') continue;
       marks.push({ ...m, bar: m.bar === null ? null : m.bar + shift, bars: m.bars?.map((b) => b + shift), voices: [v] });
     }
   });
-  const chords = ex.cantus.map((_, bar) => chordKind(chordAt(ex, line, bar)));
-  if (chords.filter((kind) => kind === 'triad' || kind === 'sixth').length < bars / 3) marks.push({ id: 'trioThin', level: 'weak', bar: null });
+  const isFull = (bar) => [0, 1].map((half) => chordAt(ex, line, bar, half)).some((chord) => chord.every(Boolean) && ['triad', 'sixth'].includes(chordKind(chord)));
+  if (ex.cantus.filter((_, bar) => isFull(bar)).length < bars / 3) marks.push({ id: 'trioThin', level: 'weak', bar: null });
   return marks;
 }
 
@@ -182,10 +208,13 @@ export function check(ex, line) {
   const marks = chords.flatMap((chord, bar) => [...barMarks(ex, bar, chord), ...(bar ? moveMarks(ex, bar, chords[bar - 1], chord) : [])]);
   const full = line.every(Boolean);
   if (full && !ex.part) marks.push(...lineMarks(ex, line));
-  const result = sortMarks(marks, full);
-  const inOrder = (a, b) => (a.bar === null) - (b.bar === null) || (a.bar % ex.cantus.length) - (b.bar % ex.cantus.length);
-  result.mistakes.sort(inOrder);
-  result.weak.sort(inOrder);
+  return inOrder(ex, sortMarks(marks, full));
+}
+
+// Bar by bar, and what is about the whole line at the end.
+export function inOrder(ex, result) {
+  const when = (m) => (m.bar === null ? Infinity : ex.slots[m.bar].bar + ex.slots[m.bar].at);
+  for (const list of [result.mistakes, result.weak]) list.sort((a, b) => (when(a) === when(b) ? 0 : when(a) - when(b)));
   return result;
 }
 
@@ -204,7 +233,7 @@ export function candidates(ex, i = 0) {
   return list;
 }
 
-const fine = (marks) => !marks.some((m) => m.level === 'mistake');
+export const fine = (marks) => !marks.some((m) => m.level === 'mistake');
 
 // The notes that can stand in this place, so that the rest can still be completed without a mistake.
 // It tries every pair of notes in every bar, from both ends towards this place.
@@ -226,7 +255,8 @@ export function openAt(ex, line, i) {
 }
 
 // Guided mode: may this note stand here, and if not, why?
-export function judge(ex, line, i, n) {
+export const judge = (ex, line, i, n) => judgeWith({ check, openAt }, ex, line, i, n);
+export function judgeWith({ check, openAt }, ex, line, i, n) {
   const { mistakes, weak } = check(ex, line.map((old, k) => (k === i ? n : old)));
   const near = (m) => m.places?.includes(i);
   const reasons = mistakes.filter(near);
