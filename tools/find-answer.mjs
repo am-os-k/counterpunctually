@@ -133,7 +133,7 @@ if (process.argv[2] === 'melodies') {
   const read = (name) => JSON.parse(readFileSync(file(name)));
   const species = Number(process.argv[3] ?? 1);
   const from = species >= 2 ? [`species${species}-fux`] : ['species1-fux', 'species1-bellermann'];
-  const have = from.flatMap(read).map((e) => e.position + e.cantus.join());
+  const have = [...from.flatMap(read), ...read('masters').filter((e) => e.species === species)].map((e) => e.position + e.cantus.join());
   const made = [];
   for (const { id, by, from: source, name, final, signature, notes } of read('melodies')) {
     for (const position of ['above', 'below']) {

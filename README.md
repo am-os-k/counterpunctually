@@ -82,6 +82,7 @@ GPL-3.0-or-later, see `LICENSE`.
 
 - Exercises: Johann Joseph Fux, *Gradus ad Parnassum* (1725), from the digital edition by Mark Gotham, github.com/MarkGotham/species (scores CC0).
 - More melodies: Heinrich Bellermann, *Der Contrapunkt*, 4th edition (1901), pp. 120-122.
+- Answers by other masters: Bellermann, pp. 157-181 of the same book; Beethoven, in Gustav Nottebohm, *Beethovens Studien* (1873); Johann Georg Albrechtsberger and François-Joseph Fétis, in Gordon Saunders, *Examples in Strict Counterpoint, Old and New* (1890). Read from the scans at archive.org.
 - Sounds: Versilian Community Sample Library, github.com/sgossner/VCSL (CC0), shortened and converted to MP3.
 - The melodies by Schenker, Jeppesen, and Salzer and Schachter come from "Model cantus firmi" in Open Music Theory (CC BY-SA 4.0).
 - Notation: VexFlow 5.12.0 (MIT) with the fonts Bravura and Academico (SIL Open Font Licence). Licences in `vendor/vexflow/`.

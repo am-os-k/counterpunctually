@@ -51,5 +51,9 @@
   "suspension": "You held the note, and the cantus firmus moved on. That turned it into a dissonance. Now it steps down to a consonance.",
   "heldConsonance": "You held the note, and it is still a consonance. From here you are free to step or leap."
  },
- "teacher": {}
+ "teacher": {
+  "fourth-beethoven": {
+   "closeHeldBelow": "Beethoven wrote this as a pupil of Albrechtsberger, who allowed such a close, but “not often”. Beethoven then improved it himself."
+  }
+ }
 }

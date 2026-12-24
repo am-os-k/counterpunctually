@@ -1685,6 +1685,7 @@
    "intro": "“Practice is the master of things,” says Fux. Do as many of these as you like, in any order.",
    "groups": {
     "melodies": "Your own line against any melody",
+    "masters": "With an answer by Beethoven",
     "fux": "More melodies by Fux",
     "bellermann": "Melodies by Bellermann",
     "ear": "By ear and at sight",
@@ -2460,6 +2461,7 @@
    "intro": "“The drop hollows the stone, not by force, but by falling often,” says Fux. Do as many of these as you like, in any order.",
    "groups": {
     "melodies": "Your own line against any melody",
+    "masters": "With an answer by Bellermann or Beethoven",
     "fux": "More melodies by Fux",
     "mistakes": "Find the mistakes"
    }
@@ -3604,6 +3606,7 @@
    "intro": "The modes of G, A and C Fux leaves to Joseph for “private study”. You find them, and all the others, under “Write against any melody”.",
    "groups": {
     "melodies": "Your own line against any melody",
+    "masters": "With an answer by Bellermann, Beethoven or Fétis",
     "mistakes": "Find the mistakes"
    }
   },
@@ -4309,6 +4312,7 @@
    "intro": "“You will never exercise yourself enough” in this species, says Fux.",
    "groups": {
     "melodies": "Your own line against any melody",
+    "masters": "With an answer by Bellermann, Beethoven, Albrechtsberger or Fétis",
     "mistakes": "Find the mistakes"
    }
   },
