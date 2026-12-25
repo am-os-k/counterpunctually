@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.0 (25 December 2026)
+
+- New subject: four voices, first species, with ideas, examples, mistakes, practice, test and further practice, with Fux's eleven answers.
+- Fux's lesson on it in full in English, with all his examples.
+- Each of the four voices can be switched on and off for listening. The four staves fit on a phone, upright and sideways, and on a computer the explanation stands beside them.
+- Further practice has one of Beethoven's exercises with the mistake that Haydn marked, and 101 melodies to write against.
+
 ## 0.26.0 (25 December 2026)
 
 - Albrechtsberger's seven faulty lines are now exercises. Find his fictive mistakes yourself or let them all be shown, choose a bar to see what is wrong there, and then correct the line.
