@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.28.1 (25 December 2026)
+
+- Where staves stand close together (four voices, or three on a phone held sideways), green notes and notes you wrote no longer run through the interval between the staves. An interval in the way of the green notes comes back once you have chosen, and the staves move apart for a high or low note of yours.
+
 ## 0.28.0 (25 December 2026)
 
 - Worked-out answers of our own are gone. A melody without an answer by an old teacher is there to write against, with the checker's feedback only.
