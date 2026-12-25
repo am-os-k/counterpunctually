@@ -8,6 +8,7 @@ import * as three from './trio.js';
 import * as three2 from './trio2.js';
 import * as three3 from './trio3.js';
 import * as three4 from './trio4.js';
+import * as three5 from './trio5.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.js';
@@ -31,7 +32,7 @@ const chosen = await openItem(isExercise, here.find((e) => e.id === store.get('l
 
 const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
 const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
-const threeRules = [three, three2, three3, three4][ex.trio - 1];
+const threeRules = [three, three2, three3, three4, three5][ex.trio - 1];
 // A melody by itself and each species have their own rules.
 const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;
@@ -41,7 +42,7 @@ const { trio } = ex; // three voices, of which one or two are yours. Then the li
 ex.clefs = { line: melody.bestClef(ex.answer), cantus: ex.cantus && melody.bestClef(ex.cantus) };
 // The places for notes. In first species that is one for each bar, so there "bar" can mean both.
 // With more notes in a bar, a "bar" in the state, in a mark and in these functions is a place in the line.
-const mixed = ex.species === 5; // here you choose the length of each note, so the places change with the line
+const mixed = ex.species === 5 || trio === 5; // here you choose the length of each note, so the places change with the line
 const fixedPlaces = ex.slots ?? ex.answer.map((_, bar) => ({ bar, at: 0, length: 1 }));
 const several = fixedPlaces.some((s) => s.length < 1);
 const rhythms = {}; // for each mode the places of its line, when they can change
@@ -51,24 +52,28 @@ const LAST = () => places().length - 1;
 const barOf = (i) => places()[i].bar + 1; // the number printed above the score
 const under = (i) => ex.cantus[places()[i].bar];
 // The place of the note before this one in the same voice. The first note of a voice has none.
-const before = (i) => (trio && Object.values(ex.starts).includes(i) ? -1 : i - 1);
+const before = (i) => (trio && Object.values(shown().starts).includes(i) ? -1 : i - 1);
 // The exercise as the rules want it: with the places as they are now, and the length of the note you will write.
-const mine = () => (mixed ? { ...ex, slots: myPlaces(), size: state.size } : ex);
-const shown = () => (mixed ? { ...ex, slots: places() } : ex);
+const laid = (slots) => (trio ? three.withPlaces(ex, slots) : { ...ex, slots });
+const mine = () => (mixed ? { ...laid(myPlaces()), size: state.size } : ex);
+const shown = () => (mixed ? laid(places()) : ex);
+// Can you choose how long the note in this place is? Not in the last bar, and in three voices only in the voice that moves.
+const isFree = (i) => mixed && (trio ? places()[i].voice === ex.moving && barOf(i) < ex.cantus.length : i < LAST());
 // In fourth and fifth species the same note again after the bar line is a note held over.
-const tied = (l, i) => (mixed ? tiesOf(places(), l)[i] : trio ? Boolean(threeRules.isHeld?.(ex, l, i)) : ex.species === 4 && shorter.isTie(places(), l, i));
+const tied = (l, i) => (trio ? Boolean(threeRules.isHeld?.(shown(), l, i)) : mixed ? tiesOf(places(), l)[i] : ex.species === 4 && shorter.isTie(places(), l, i));
 // The three notes that sound at this place. While one voice still rests, the moment it comes in counts.
-const atOf = (i) => places()[i].at || (places()[i].bar === 0 && ex.moving >= 0 ? ex.tracks[ex.moving][0].at : 0);
-const chordOf = (l, i) => three.chordAt(ex, l, places()[i].bar, atOf(i));
+const atOf = (i) => places()[i].at || (places()[i].bar === 0 && ex.moving >= 0 ? shown().tracks[ex.moving][0].at : 0);
+const chordOf = (l, i) => three.chordAt(shown(), l, places()[i].bar, atOf(i));
 function placeName(i) {
   const { at, length, voice } = places()[i];
+  if (trio && isFree(i)) return t((at * 8) % 2 ? 'barVoiceBeatHalf' : 'barVoiceBeat', { bar: barOf(i), voice: ui.voiceNames[voice], beat: Math.floor(at * 4) + 1 });
   if (trio) return t(length === 1 ? 'barVoice' : length < 0.5 ? 'barVoiceNote' : at ? 'barVoiceSecond' : 'barVoiceFirst', { bar: barOf(i), voice: ui.voiceNames[voice], note: at / length + 1 });
   if (mixed && i < LAST()) return t((at * 8) % 2 ? 'barBeatHalf' : 'barBeat', { bar: barOf(i), beat: Math.floor(at * 4) + 1 });
   return t(length === 1 ? 'bar' : length < 0.5 ? 'barNote' : at ? 'barSecond' : 'barFirst', { bar: barOf(i), note: at / length + 1 });
 }
 const isGiven = (bar) => Boolean(ex.given?.[bar]); // written by Fux, not by you
 // The lowest and highest note on offer, in three voices for the voice you are writing.
-const rangeAt = (i) => (trio ? ex.ranges[ex.slots[i].voice] : ex.range).map(note);
+const rangeAt = (i) => (trio ? ex.ranges[places()[i].voice] : ex.range).map(note);
 const inRange = (n, i) => rangeAt(i)[0].step <= n.step && n.step <= rangeAt(i)[1].step;
 
 
@@ -82,14 +87,14 @@ const { id: step, about: stepAbout, items: stepItems } = stepOf(chosen);
 const MODES = { practice: ['guided', 'practice'], test: ['test'] }[step] ?? ['guided', 'practice', 'test'];
 let mode = drill ? 'drill' : step === 'practice' ? chosen.start ?? 'guided' : step === 'test' ? 'test' : settings.mode;
 
-const LENGTH = mixed ? cellsIn(ex.cantus.length) : ex.answer.length; // of a line as it is stored
+const LENGTH = trio === 5 ? three5.cellsOf(ex) : mixed ? cellsIn(ex.cantus.length) : ex.answer.length; // of a line as it is stored
 const emptyLine = () => Array.from({ length: LENGTH }, (_, i) => ex.given?.[i] ?? null);
 // With mixed lengths a stored line is a row of eighth notes. Here it gets its notes and its places.
 function unpack(mode, stored) {
   if (!mixed) return (lines[mode] = stored);
-  ({ slots: rhythms[mode], line: lines[mode] } = fromGrid(stored));
+  ({ slots: rhythms[mode], line: lines[mode] } = trio ? three5.fromRow(ex, stored) : fromGrid(stored));
 }
-const pack = (mode, line) => (mixed ? toGrid(rhythms[mode], line, ex.cantus.length) : line);
+const pack = (mode, line) => (!mixed ? line : trio ? three5.toRow(laid(rhythms[mode]), line) : toGrid(rhythms[mode], line, ex.cantus.length));
 
 const saved = store.get('lines.' + ex.id, {});
 const lines = {}; // one separate line for each mode
@@ -170,7 +175,7 @@ function select(bar) {
 const cellHere = (i = state.selected) => cellOf(myPlaces()[i]);
 const lengthHere = () => (line()[state.selected] ? sizeOf(myPlaces()[state.selected]) : Math.min(state.size, roomAt(cellHere())));
 function takeLength() {
-  if (mixed && line()[state.selected] && state.selected < LAST()) state.size = Math.min(4, lengthHere());
+  if (isFree(state.selected) && line()[state.selected]) state.size = Math.min(4, lengthHere());
 }
 
 // Puts a note, or null, in the line and works out the places again. Returns the place where it now stands.
@@ -179,13 +184,18 @@ function putNote(n, bar, size) {
     line()[bar] = n;
     return bar;
   }
+  if (trio) {
+    const written = three5.putIn(mine(), line(), bar, n, size);
+    [lines[mode], rhythms[mode]] = [written.line, written.ex.slots];
+    return written.place;
+  }
   const cell = cellHere(bar), old = line()[bar] ? sizeOf(myPlaces()[bar]) : 0;
   unpack(mode, put(put(pack(mode, line()), cell, old, null), cell, size ?? (old || state.size), n));
   return myPlaces().findIndex((slot) => cellOf(slot) <= cell && cell < cellOf(slot) + sizeOf(slot));
 }
 
 function setLength(size) {
-  if (!mixed || state.view !== 'mine' || finding() || size > roomAt(cellHere()) || state.selected === LAST()) return;
+  if (!isFree(state.selected) || state.view !== 'mine' || finding() || size > roomAt(cellHere())) return;
   state.size = size;
   const n = line()[state.selected];
   if (n && size !== lengthHere()) {
@@ -210,8 +220,9 @@ function write(n, { bar = state.selected } = {}) {
   if (bar !== state.selected) dropBlocked();
   state.selected = bar;
   remember();
-  const end = mixed && cellHere(bar) + (line()[bar] ? sizeOf(myPlaces()[bar]) : Math.min(state.size, roomAt(cellHere(bar))));
-  const second = mixed && cellHere(bar) % 2 === 1;
+  const free = isFree(bar), { voice } = myPlaces()[bar];
+  const end = free && cellHere(bar) + (line()[bar] ? sizeOf(myPlaces()[bar]) : Math.min(state.size, roomAt(cellHere(bar))));
+  const second = free && cellHere(bar) % 2 === 1;
   bar = state.selected = state.explain = putNote(n, bar);
   if (second) state.size = 2; // after two eighth notes comes something longer
   state.result = null;
@@ -221,7 +232,7 @@ function write(n, { bar = state.selected } = {}) {
   // Guided mode waits for Next, so that you can read the explanation first.
   if (!guided() && !drill && (bar < LAST() || (trio && emptyPlaces().length))) {
     const empty = line().findIndex((note, i) => i > bar && !note);
-    const after = mixed ? myPlaces().findIndex((slot) => cellOf(slot) >= end) : Math.min(LAST(), bar + 1);
+    const after = free ? myPlaces().findIndex((slot) => slot.voice === voice && cellOf(slot) >= end) : Math.min(LAST(), bar + 1);
     // At the end of one voice it goes on with the other.
     state.selected = ex.melody && empty > 0 ? empty : trio && (after === bar || places()[after].voice !== places()[bar].voice) ? emptyPlaces()[0] ?? after : after;
     takeLength();
@@ -316,14 +327,14 @@ function forGuided(bar, n) {
   if (!guided()) return n;
   const base = lineFor(bar);
   if (judge(mine(), base, bar, n).allowed) return n;
-  const same = candidates(ex, bar).find((c) => c.step === n.step && c.name !== n.name && judge(mine(), base, bar, c).allowed);
+  const same = candidates(mine(), bar).find((c) => c.step === n.step && c.name !== n.name && judge(mine(), base, bar, c).allowed);
   return same ?? n;
 }
 
 // With two lines to write, you fill one bar in both before you go on.
 function emptyPlaces() {
   const empty = [...line().keys()].filter((i) => !line()[i]);
-  return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || places()[b].length - places()[a].length) : empty; // the whole note first
+  return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || (places()[b].length === 1) - (places()[a].length === 1) || places()[a].at - places()[b].at) : empty; // the whole note first
 }
 
 function next() {
@@ -401,12 +412,12 @@ function sound(bars, voice = 'both', length = 1.3) {
 // Everything from this place to the end. length: how long a bar lasts.
 function soundFrom(first, length) {
   if (trio) {
-    const start = startOf(first), l = shownLine();
+    const start = startOf(first), l = shownLine(), { starts, tracks } = shown();
     const notes = ex.voices.flatMap((given, voice) => {
       if (!heard.has(three.VOICES[voice])) return [];
-      const from = ex.starts[voice], line = from === undefined ? given : given.map((_, i) => l[from + i]);
+      const from = starts[voice], line = from === undefined ? given : tracks[voice].map((_, i) => l[from + i]);
       // Whatever is still sounding at the start is played from there on.
-      const cut = ex.tracks[voice].map(({ bar, at, length }, i) => {
+      const cut = tracks[voice].map(({ bar, at, length }, i) => {
         const begin = Math.max(bar + at, start), end = bar + at + length;
         return line[i] && end > begin ? { midi: line[i].midi, at: begin - start, length: end - begin } : null;
       });
@@ -542,21 +553,22 @@ function drawScore() {
 
 // The three staves. Under each upper voice stands its interval with the lowest voice, as Fux prints it.
 function trioPicture(l, hidden, marks) {
+  const { starts, tracks } = shown();
   const here = (m, bar, voice) => barOf(m.bar) === bar + 1 && m.voices?.includes(voice);
   return {
     staves: ex.voices.map((given, voice) => {
-      const from = ex.starts[voice] ?? -1;
-      const notes = from < 0 ? given : l.slice(from, from + given.length);
+      const from = starts[voice] ?? -1;
+      const notes = from < 0 ? given : l.slice(from, from + tracks[voice].length);
       const steps = given.map((n) => n.step);
       const clef = melody.bestClef(given);
       const [low, high] = from < 0 ? [Math.min(...steps), Math.max(...steps)] : rangeAt(from).map((n) => n.step);
       // Sideways on a phone the staves stand closer together, with room for Fux's own notes.
       const room = sideways.matches ? [Math.min(...steps), Math.max(...steps)] : [low, high];
-      return { notes, slots: ex.tracks[voice], clef, low, high, room, ...(from >= 0 && { from }) };
+      return { notes, slots: tracks[voice], clef, low, high, room, ...(from >= 0 && { from }) };
     }),
-    rows: hidden ? [] : three.rowsOf(ex.tracks, ex.moving, (bar, at) => three.chordAt(ex, l, bar, at),
+    rows: hidden ? [] : three.rowsOf(tracks, ex.moving, (bar, at) => three.chordAt(shown(), l, bar, at),
       (voice, bar) => marks.some((m) => /Parallel|Hidden/.test(m.id) && here(m, bar, voice) && m.voices.includes(2)),
-      (voice, bar, at) => marks.some((m) => /Fourth|[dD]issonance|Clash|Pass|Resolve|[hH]eld4|prepared4|resolution4|Seventh/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
+      (voice, bar, at) => marks.some((m) => /Fourth|[dD]issonance|Clash|Pass|Resolve|[hH]eld4|prepared4|resolution[45]|Seventh/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
   };
 }
 
@@ -608,9 +620,9 @@ function barParts(i) {
 
   if (!n) {
     const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
-    const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && slots[i].bar === ex.cantus.length - 2)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
+    const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && slots[i].bar === ex.cantus.length - 2) || (mixed && slots[i - 1].at % 0.5 === 0)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), mixed && i < LAST() ? el('p', '', t('chooseLength')) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
+    return [heading(''), isFree(i) ? el('p', '', t('chooseLength')) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (trio) return trioParts(i, heading, back);
@@ -705,14 +717,14 @@ function trioParts(i, heading, back) {
   const why = whyBlocked(i);
   if (why) return [...parts, ...why];
 
-  const marks = check(ex, l);
+  const marks = check(shown(), l);
   const here = (m) => m.places?.includes(i) && barOf(m.bar) === bar + 1;
   const mistakes = guided() || state.result || state.view !== 'mine' ? marks.mistakes.filter(here) : [];
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
   if (!marks.mistakes.some(here)) {
     const notes = [...new Set([...chord].reverse().filter(Boolean).map(pretty))].join(', ');
     const place = bar === 0 ? 'trioFirst' : bar === ex.cantus.length - 1 ? 'trioLast' : bar === ex.cantus.length - 2 ? 'trioClose' : null;
-    const special = ex.moving < 0 || !full ? null : ex.trio === 4 && voice === ex.moving ? heldPlace(l, i, chord) : bar === ex.cantus.length - 2 && tied(l, three.placeOf(ex, ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from?.step - n.step === 1 ? 'trio3Cambiata' : 'trio3Passing') : null;
+    const special = ex.moving < 0 || !full ? null : trio === 5 && voice === ex.moving ? mixedPlace(l, i, chord, from) : ex.trio === 4 && voice === ex.moving ? heldPlace(l, i, chord) : bar === ex.cantus.length - 2 && tied(l, three.placeOf(ex, ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from?.step - n.step === 1 ? 'trio3Cambiata' : 'trio3Passing') : null;
     parts.push(el('p', '', special ? words.place[special] : full ? fill(words.chord[three.chordKind(chord)], { notes }) : words.chord.open, full && !special && place ? ' ' + words.place[place] : ''));
     if (from && !tied(l, i)) parts.push(el('p', '', moveText(from, n)));
   }
@@ -727,6 +739,14 @@ function heldPlace(l, i, chord) {
   const { bar, at } = places()[i];
   if (!at) return !tied(l, i) ? null : three4.isSuspended(ex, bar, chord) ? 'trioSuspension' : 'heldConsonance';
   return !three4.isPassing(ex, bar, chord, at) ? null : three4.isFourth(ex, bar, chord, at) ? 'trio4Fourth' : 'trioPassing';
+}
+
+// The same in fifth species, where all kinds of notes come together.
+function mixedPlace(l, i, chord, from) {
+  const { bar, at, length } = places()[i], last = ex.cantus.length - 1;
+  if (tied(l, i)) return at || bar === last ? null : three5.isSuspended(ex, bar, chord) ? 'suspension5' : 'heldConsonance';
+  if (!three5.isPassing(ex, bar, chord, at)) return null;
+  return length === 0.125 ? 'trio5Eighth' : at === 0.25 && from?.step - l[i].step === 1 ? 'trio3Cambiata' : 'trio3Passing';
 }
 
 // The panel of a drill: find the bar, give the reason, repair, check.
@@ -833,8 +853,8 @@ function drawControls() {
   $('#hints-label').hidden = !guided();
   $('#lengths').hidden = !mixed || finding();
   if (mixed && !reading) {
-    press($$('[data-size]'), (b) => Number(b.dataset.size) === lengthHere());
-    $$('[data-size]').forEach((b) => (b.disabled = state.selected === LAST() || Number(b.dataset.size) > roomAt(cellHere())));
+    press($$('[data-size]'), (b) => isFree(state.selected) && Number(b.dataset.size) === lengthHere());
+    $$('[data-size]').forEach((b) => (b.disabled = !isFree(state.selected) || Number(b.dataset.size) > roomAt(cellHere())));
   } else if (mixed) $$('[data-size]').forEach((b) => (b.disabled = true));
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
   $('#tools').hidden = $('#fold').hidden = finding();

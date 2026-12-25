@@ -130,9 +130,22 @@
     "more": "More melodies, answers and mistakes."
    }
   },
+  "trio5": {
+   "title": "Three voices, fifth species",
+   "about": "One voice in a rhythm of your own, and two that carry it.",
+   "done": "You have finished fifth species in three voices, and with it Fux’s whole course for three. One voice can sing freely in your hands while the other two keep the harmony full.",
+   "steps": {
+    "ideas": "How a free voice and a full harmony help each other.",
+    "examples": "Held notes and small notes between two other voices, almost all by Fux.",
+    "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
+    "practice": "First add the free voice, and then write two voices yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies, answers and mistakes."
+   }
+  },
   "moreVoices": {
-   "title": "More in three and four voices",
-   "about": "Fifth species in three voices, and then four voices."
+   "title": "Four voices",
+   "about": "The five species once more, now with four voices."
   },
   "imitation": {
    "title": "Imitation",
@@ -6994,6 +7007,7 @@
    "intro": "“This exercise I commend to you most highly again and again,” says Fux.",
    "groups": {
     "melodies": "Two voices with any melody",
+    "masters": "With an answer by Albrechtsberger, Cherubini or Fétis",
     "fux": "More melodies by Fux",
     "one": "Add one voice",
     "mistakes": "Find the mistakes"
@@ -7544,6 +7558,7 @@
    "intro": "Whoever is well versed in this will later write “almost at play”, says Fux.",
    "groups": {
     "melodies": "Two voices with any melody",
+    "masters": "With an answer by Albrechtsberger",
     "fux": "More melodies by Fux",
     "one": "Add one voice",
     "mistakes": "Find the mistakes"
@@ -8870,6 +8885,740 @@
    "title": "Write with any melody",
    "intro": "The same melodies again. One of your voices has held notes and the other has whole notes.",
    "write": "trio4",
+   "studies": "cantus-study"
+  },
+  "trio5-ideas": {
+   "title": "The ideas",
+   "html": "trio5-ideas",
+   "questions": [
+    {
+     "ask": "What is new in this lesson, according to Fux?",
+     "answers": [
+      "Hardly anything: you know the free line and you know the two voices beside it",
+      "The rules for dissonances are different with three voices",
+      "All three voices may move freely"
+     ],
+     "right": 0,
+     "why": "He finds it superfluous to explain more, and goes to the examples “without delay”."
+    },
+    {
+     "ask": "What does Fux say makes this work much easier?",
+     "answers": [
+      "Contrary motion in every bar",
+      "Oblique motion in almost every bar",
+      "Parallel thirds"
+     ],
+     "right": 1,
+     "why": "When one voice holds its note while the others move, no parallels can arise. The German translation of 1742 says contrary motion here, but the Latin says oblique."
+    },
+    {
+     "ask": "Which dissonances may the free voice pass through?",
+     "answers": [
+      "Only those with the lowest voice",
+      "None, because there are three voices",
+      "Those with either of the other voices, as long as it moves by step"
+     ],
+     "right": 2,
+     "why": "A note has to fit both other voices, or be in passing. That is third species in three voices."
+    },
+    {
+     "ask": "The first beat of a bar has no full chord. What can you do?",
+     "answers": [
+      "Let the free voice bring the missing note later in the bar",
+      "Nothing, it is a mistake",
+      "Hold the note for the whole bar"
+     ],
+     "right": 0,
+     "why": "In Fux’s answers 23 of 51 inner bars are full on the first beat, and 46 of them at some moment."
+    },
+    {
+     "ask": "What does Schenker criticise in one of Fux’s answers?",
+     "answers": [
+      "Too many dissonances",
+      "The same rhythm in two bars after each other",
+      "The close"
+     ],
+     "right": 1,
+     "why": "The two eighth notes as an ornament are fine, he says, but not the monotony."
+    }
+   ]
+  },
+  "trio5-line": {
+   "title": "One free voice",
+   "intro": "The free voice does everything you know from two voices. Now it has to agree with two others.",
+   "rules": [
+    {
+     "rule": "A held note may take a detour",
+     "id": "trio5-release",
+     "text": "A held dissonance steps down on the third beat. Until then the line may touch another note, or take the step early and play around it.",
+     "marks": [
+      "resolution5"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux, with two eighth notes. The held C steps down to B, and the line comes back to B on the third beat.",
+       "voices": {
+        "upper": [
+         "C5",
+         "G4",
+         "C5",
+         "C5",
+         "B4",
+         "A4",
+         "B4",
+         "B4",
+         "G4",
+         "B4",
+         "C#5"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "lower": [
+         "C4",
+         "G3",
+         "E3"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqh qeeh qqqq",
+       "start": 0
+      },
+      {
+       "good": true,
+       "say": "Also Fux. The E is held, the line leaps down to A, and then D arrives where the ear expects it.",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4",
+         "E4",
+         "E4",
+         "A3",
+         "D4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "A3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "qeeh qqh hh",
+       "start": 0
+      },
+      {
+       "good": false,
+       "say": "The same place, but now D never comes.",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4",
+         "E4",
+         "E4",
+         "A3",
+         "F4",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "A3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "qeeh qqh w",
+       "start": 0,
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "middle",
+        "lower"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Two eighth notes by step",
+     "id": "trio5-eighths",
+     "text": "They fill the space between larger notes. Fux may leap down a third to the first of them, but after that the line goes by step.",
+     "marks": [
+      "trio5Eighths"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s second answer. From A the voice leaps to F, and the eighth notes lead it back up.",
+       "voices": {
+        "upper": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "A3",
+         "A3",
+         "F3",
+         "G3",
+         "A3",
+         "B3",
+         "C4",
+         "G3",
+         "C4"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "h qeeqq qqh"
+      },
+      {
+       "good": false,
+       "say": "Here the line leaps out of the eighth notes.",
+       "voices": {
+        "upper": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "A3",
+         "A3",
+         "G3",
+         "F3",
+         "A3",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "h qeeqq w",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "middle"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Change the rhythm",
+     "id": "trio5-change",
+     "text": "“Not the monotony,” Schenker writes beside one of Fux’s own answers. Two bars there have the same rhythm and the same figure.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The two bars that Schenker means, the second and third here. No single note is wrong.",
+       "voices": {
+        "upper": [
+         "C4",
+         "D4",
+         "C4",
+         "A3"
+        ],
+        "middle": [
+         "A3",
+         "G3",
+         "F3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "A3",
+         "F3",
+         "G3",
+         "A3",
+         "B3",
+         "C4",
+         "B3"
+        ],
+        "lower": [
+         "F3",
+         "D3",
+         "F3",
+         "F3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "dq qeeqq qeeqq dq",
+       "start": 0
+      },
+      {
+       "good": true,
+       "say": "Seven bars from the first answer. Only one rhythm comes twice in a row.",
+       "voices": {
+        "upper": [
+         "A4",
+         "F4",
+         "A4",
+         "B4",
+         "C5",
+         "G4",
+         "C5",
+         "C5",
+         "B4",
+         "A4",
+         "B4",
+         "B4",
+         "G4",
+         "B4",
+         "C#5",
+         "D5",
+         "F5",
+         "E5",
+         "D5",
+         "C5",
+         "F4",
+         "F5",
+         "F5",
+         "E5",
+         "D5",
+         "E5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4",
+         "G4",
+         "F4",
+         "A4",
+         "G4"
+        ],
+        "lower": [
+         "D4",
+         "C4",
+         "G3",
+         "E3",
+         "D3",
+         "F3",
+         "C4"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqqq qqh qeeh qqqq qqqq qqh qeeh",
+       "start": 0
+      }
+     ]
+    }
+   ]
+  },
+  "trio5-others": {
+   "title": "The two others",
+   "intro": "They have only whole notes, but they decide how free the third one can be.",
+   "rules": [
+    {
+     "rule": "One holds while the others move",
+     "id": "trio5-oblique",
+     "text": "Hold a note over the bar line and let the other two change. Then two voices never arrive together, and parallels have no chance. That is the oblique motion Fux recommends for almost every bar.",
+     "marks": [
+      "trioParallel"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Every bar here begins with a held note, the first one too. Fux does this four times in a row.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "D4",
+         "C4",
+         "F4",
+         "F4",
+         "E4",
+         "D4",
+         "E4",
+         "E4",
+         "A3",
+         "D4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "F3",
+         "C3",
+         "D3",
+         "A3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "qqh qeeh qqh hh",
+       "start": 0
+      },
+      {
+       "good": false,
+       "say": "Without the held notes, the voices arrive together, and here that makes two octaves.",
+       "voices": {
+        "upper": [
+         "A4",
+         "B4",
+         "C5",
+         "D5",
+         "C5",
+         "B4",
+         "A4",
+         "G4"
+        ],
+        "middle": [
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D4",
+         "C4"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqqq qqqq",
+       "start": 0,
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A full chord, sooner or later",
+     "id": "trio5-full",
+     "text": "The first beat doesn’t have to be complete, because the free voice moves on. It can bring the third or the fifth a moment later.",
+     "marks": [
+      "trioBare"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Fux’s second answer. The middle one of these bars begins with only D and F. Then the free voice leaps down to A, and the triad is there.",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "A4"
+        ],
+        "middle": [
+         "B3",
+         "G3",
+         "A3",
+         "B3",
+         "C#4",
+         "D4",
+         "A3",
+         "D4",
+         "D4",
+         "C4",
+         "F4"
+        ],
+        "lower": [
+         "E3",
+         "D3",
+         "F3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "qeeqq qqh qqh",
+       "start": 0
+      },
+      {
+       "good": false,
+       "say": "The line has movement but no harmony. In the second bar there is never a third.",
+       "voices": {
+        "upper": [
+         "A4",
+         "B4",
+         "C5",
+         "D5",
+         "E5",
+         "A4",
+         "E5",
+         "D5",
+         "C5",
+         "B4",
+         "A4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "F4"
+        ],
+        "lower": [
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqqq qqh qqqq",
+       "start": 0,
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "middle",
+        "lower"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Small notes agree with both",
+     "id": "trio5-both",
+     "text": "A quarter note that clashes with one of the others needs steps on both sides, even when it agrees with the third.",
+     "marks": [
+      "trio3Leap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux, in the lowest voice. Each quarter note either fits both others or passes by step.",
+       "voices": {
+        "upper": [
+         "A4",
+         "A4",
+         "C5"
+        ],
+        "middle": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "A3",
+         "E3",
+         "A3"
+        ]
+       },
+       "trio": 5,
+       "moving": "lower",
+       "rhythm": "h qqqq qqh"
+      },
+      {
+       "good": false,
+       "say": "G fits C in the lowest voice, but it clashes with the A in the middle, and the line leaps away from it.",
+       "voices": {
+        "upper": [
+         "E5",
+         "G5",
+         "C5",
+         "D5"
+        ],
+        "middle": [
+         "A4",
+         "A4"
+        ],
+        "lower": [
+         "C4",
+         "F4"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "hqq h",
+       "start": 0,
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper",
+        "middle"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "trio5-ends": {
+   "title": "Beginning and end",
+   "intro": "The free voice begins late and ends with a held note, as you know it.",
+   "rules": [
+    {
+     "rule": "Begin after a rest",
+     "id": "trio5-start",
+     "text": "Half a bar of rest, and then a half note that is best held over. Schenker gives the reason why you shouldn’t begin with quarter notes: the half note is the first division of the whole one, so it has to be heard first.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux begins with a held note in the lowest voice. For a moment the middle voice is the bass.",
+       "voices": {
+        "upper": [
+         "A4",
+         "A4"
+        ],
+        "middle": [
+         "D4",
+         "F4"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "E3",
+         "F3",
+         "G3"
+        ]
+       },
+       "trio": 5,
+       "moving": "lower",
+       "rhythm": "h qqqq"
+      },
+      {
+       "good": true,
+       "say": "In Phrygian he begins with the major third, G♯. Schenker adds that the G♯ couldn’t be held here.",
+       "voices": {
+        "upper": [
+         "E4",
+         "C4"
+        ],
+        "middle": [
+         "G#3",
+         "A3",
+         "G3"
+        ],
+        "lower": [
+         "E3",
+         "F3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "h dq"
+      }
+     ]
+    },
+    {
+     "rule": "End as in fourth species",
+     "id": "trio5-close",
+     "text": "Hold the note into the last bar but one, and step down. In all six answers Fux does this.",
+     "marks": [
+      "trio5Close"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of the first answer. The held D is a fourth above the lowest voice, with the fifth beside it.",
+       "voices": {
+        "upper": [
+         "E5",
+         "A4",
+         "D5",
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D4",
+         "A3",
+         "D3"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqh hh w",
+       "start": 0
+      },
+      {
+       "good": true,
+       "say": "In Phrygian, with a seventh and its third. The line walks down to G♯.",
+       "voices": {
+        "upper": [
+         "C5",
+         "G4",
+         "C5",
+         "C5",
+         "B4",
+         "A4",
+         "G#4"
+        ],
+        "middle": [
+         "E4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "C4",
+         "D4",
+         "E4"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqh hqq w",
+       "start": 0,
+       "final": "E"
+      }
+     ]
+    }
+   ]
+  },
+  "trio5-more": {
+   "title": "Further practice",
+   "intro": "Practise the other four modes in private “with equal diligence”, says Fux, and you will know this species completely.",
+   "groups": {
+    "melodies": "Two voices with any melody",
+    "answers": "With an answer by Fux or Albrechtsberger",
+    "one": "Add the free voice",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "trio5-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies again. One of your voices has a rhythm of its own and the other has whole notes.",
+   "write": "trio5",
    "studies": "cantus-study"
   },
   "imitation-ideas": {

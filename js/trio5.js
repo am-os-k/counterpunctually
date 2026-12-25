@@ -1,0 +1,352 @@
+// The rules of fifth species in three voices: one voice in a rhythm of your own against two in whole notes.
+//
+// They are the rules of the other species together. How the voices come from bar to bar is first species, the passing
+// notes and the cambiata are third, the held notes fourth, and what is said about the rhythm comes from florid.js.
+//
+// The places of your notes change with the line: see withPlaces in trio.js. ex.size is the length, in eighth notes, of the
+// note you are about to write. The rules look at whole notes, with everything that is held over: { n, start, end }, counted
+// in eighth notes. The words are in content/en/trio5.json, and many in the files of the other species.
+
+import { interval } from './music.js';
+import { motion, isRaisedLeadingNote } from './species1.js';
+import { sortMarks } from './melody.js';
+import { isSixthRaised } from './shorter.js';
+import { CELLS, cellOf, sizeOf, toGrid, fromGrid, put } from './rhythm.js';
+import { notesOf, barLineIn, rhythmMarks, balanceMarks, waysOn } from './florid.js';
+import { withPlaces, placeOf, chordAt, chordKind, bassOf, barMarks, moveMarks, leapMarks, lineMarks, inOrder, candidates, fine, isHeld, leadsHome } from './trio.js';
+
+export { candidates, isHeld };
+
+const HALF = 4, QUARTER = 2, EIGHTH = 1;
+const CLASH = ['trioFourth', 'trioDissonance', 'trioClash'];
+const lastBar = (ex) => ex.cantus.length - 1;
+const endOf = (ex) => lastBar(ex) * CELLS; // where the last bar begins
+const barAt = (cell) => Math.floor(cell / CELLS);
+const place = (r) => r.start % CELLS;
+const size = (r) => r.end - r.start;
+const inClosingBar = (ex, cell) => !ex.part && barAt(cell) === lastBar(ex) - 1;
+
+// The dissonances that the moving voice makes with the other two.
+// The same chords come back many times, so the outcome is remembered.
+const heardBefore = new WeakMap(); // for each cantus
+function clashes(ex, chord, bar, at) {
+  if (!heardBefore.has(ex.cantus)) heardBefore.set(ex.cantus, new Map());
+  const known = heardBefore.get(ex.cantus), key = `${ex.moving} ${bar} ${at} ${chord.map((n) => n?.name).join()}`;
+  if (!known.has(key)) known.set(key, findClashes(ex, chord, bar, at));
+  return known.get(key);
+}
+function findClashes(ex, chord, bar, at) {
+  // At the close the leading note may be the lowest: then a diminished fifth stands above it.
+  const closeFifth = bar === lastBar(ex) - 1 && at >= 0.5 && ex.moving === 2 && chord[2] && leadsHome(ex, chord[2]);
+  return barMarks(ex, bar, chord, at).filter((m) => CLASH.includes(m.id) && m.voices.includes(ex.moving) && !(closeFifth && m.interval.simple === 5 && m.interval.quality === 'd'));
+}
+export const isPassing = (ex, bar, chord, at) => at > 0 && bar < lastBar(ex) && clashes(ex, chord, bar, at).length > 0;
+export const isSuspended = (ex, bar, chord) => clashes(ex, chord, bar, 0).length > 0;
+const onlyFourth = (found) => found.length > 0 && found.every((m) => m.id === 'trioFourth');
+
+// "piece" is what is written: { notes, whole }. whole[voice] are the notes of a voice in whole notes, given or your own.
+const chordWith = (ex, whole, cell, n) => whole.map((notes, v) => (v === ex.moving ? n : notes[barAt(cell)]));
+const clashAt = (ex, whole, cell, n) => clashes(ex, chordWith(ex, whole, cell, n), barAt(cell), (cell % CELLS) / CELLS);
+
+// ------------------------------------------------------- the rules, note by note
+
+// What is wrong with a bar as a whole: its first chord, and how the voices came there.
+// before and now are the notes of the moving voice on both sides of the bar line, or null.
+function barLevel(ex, whole, bar, before, now) {
+  const start = bar === 0 && !now ? null : now?.start ?? bar * CELLS;
+  const cell = bar === 0 && start ? start : bar * CELLS; // the voice may come in after a rest
+  const chord = chordWith(ex, whole, cell, now?.n ?? null);
+  const marks = barMarks(ex, bar, chord, (cell % CELLS) / CELLS).filter((m) => {
+    if (['trioBare', 'trioClose'].includes(m.id)) return false; // see closeLevel and wholeMarks
+    // Whether a dissonance of the moving voice is right depends on the notes around it. In the first and last chord it never is.
+    if (CLASH.includes(m.id) && m.voices.includes(ex.moving)) return (!ex.part && [0, lastBar(ex)].includes(bar)) || !now;
+    return true;
+  });
+  if (!bar) return marks;
+  const from = chordWith(ex, whole, bar * CELLS - 1, before?.n ?? null);
+  return [...marks, ...moveMarks(ex, bar, from, chord).map((m) => {
+    // The raised note may turn back before the close.
+    const early = m.id === 'leadingNoteUp' && m.voices[0] === ex.moving && bar !== lastBar(ex);
+    return early ? { ...m, level: 'weak' } : m;
+  })];
+}
+
+// The last chord before the end: one voice steps up to the home note and one down.
+const closeLevel = (ex, whole, r) => barMarks(ex, lastBar(ex) - 1, chordWith(ex, whole, r.end - 1, r.n), (r.end - 1) % CELLS / CELLS)
+  .filter((m) => m.id === 'trioClose' || (CLASH.includes(m.id) && clashAt(ex, whole, r.end - 1, r.n).some((c) => c.id === m.id)));
+
+// Everything that can be said about note k once it is there, looking back at no more than three notes.
+// "bar", "from" and "places" are times here: check() turns them into places.
+function noteLevel(ex, { notes, whole }, k) {
+  const marks = [], v = ex.moving;
+  const r = notes[k];
+  const joined = (i) => (notes[i] && notes[i].end === notes[i + 1].start ? notes[i] : null);
+  const p = k > 0 ? joined(k - 1) : null, q = p && k > 1 ? joined(k - 2) : null, o = q && k > 2 ? joined(k - 3) : null;
+  const add = (id, level, times, more = {}) => marks.push({ id, level, bar: times[0], ...(times.length > 1 && { from: times.at(-1) }), places: times, voices: [v], ...more });
+  const about = (m) => ({ interval: m.interval, voices: m.voices });
+  const isLast = !ex.part && r.start === endOf(ex);
+  const clash = (x, cell = x.start) => clashAt(ex, whole, cell, x.n);
+
+  // The note by itself, inside a bar. The first note of a bar has its marks in barLevel.
+  if (place(r) && !(k === 0 && r.start < CELLS)) {
+    const chord = chordWith(ex, whole, r.start, r.n);
+    marks.push(...barMarks(ex, barAt(r.start), chord, place(r) / CELLS).filter((m) => m.voices.includes(v)
+      && ![...CLASH, 'trioUnison', 'trioCrossing', 'trioApart', 'trioStart', 'trioBare', 'trioClose'].includes(m.id)
+      // On the way up to the leading note of Aeolian the note before it is raised as well.
+      && !(m.id.startsWith('foreignNote') && inClosingBar(ex, r.start) && isSixthRaised(ex, chord[m.voices[0]]))).map((m) => ({ ...m, bar: r.start, places: [r.start] })));
+  }
+  if (!isLast) rhythmMarks({ r, p, q }, (id, level, { bars = [r.start], from } = {}) => add(id, level, from === undefined ? bars : [r.start, ...bars.filter((b) => b !== r.start && b !== from), from]));
+  // Fux leaps to the first of two eighth notes, a third down, but goes on from them by step.
+  if (p && Math.abs(r.n.step - p.n.step) > 1 && size(p) === EIGHTH) add('trio5Eighths', 'weak', [r.start, p.end - 1]);
+
+  // A dissonance on the first beat has to be held over.
+  if (place(r) === 0 && !isLast && (r.start || ex.part) && clash(r).length && p) add('notHeld4', 'mistake', [r.start, p.end - 1], about(clash(r)[0]));
+
+  // ---------------- held over the bar line
+  const line = barLineIn(r);
+  if (line !== null) {
+    const now = clash(r, line), early = clash(r, line - 1);
+    if (early.length) {
+      // The fourth that prepares itself: it comes by step while the lowest voice stays (Fux, p. 106; Bellermann, p. 220).
+      const [low, next] = [line - 1, line].map((cell) => bassOf(chordWith(ex, whole, cell, r.n)));
+      if (!(onlyFourth(early) && p && Math.abs(r.n.step - p.n.step) === 1 && low !== r.n && low?.midi === next?.midi)) add('unprepared4', 'mistake', [line - 1, line], { ...about(early[0]), from: line - 1 });
+    }
+    const seventh = seventhBelow(ex, whole, line, r.n);
+    if (seventh) add('trio4Seventh', 'mistake', [line, line - 1], about(seventh));
+    if (now.length && r.end > line + HALF) add('resolution5', 'mistake', [line, line - 1], about(now[0]));
+  }
+
+  // The dissonance steps down to a consonance: at once, or after one other note or two eighths, in the middle of the bar.
+  const held = [p, q].find((x) => x && barLineIn(x) !== null && barAt(x.end - 1) === barAt(r.start) && clash(x, x.end - 1).length);
+  if (held && !seventhBelow(ex, whole, held.end - 1, held.n)) {
+    const resolves = (x) => held.n.step - x.n.step === 1 && (!clash(x).length || onlyFourth(clash(x)));
+    const more = about(clash(held, held.end - 1)[0]);
+    const wrong = held === p ? !resolves(r) && !(place(r) === QUARTER && size(r) <= QUARTER) // it can still come
+      : !resolves(p) && (size(p) === EIGHTH || !resolves(r));
+    if (wrong) add('resolution5', 'mistake', [r.start, held.end - 1, held.start], more);
+    // Without the holding over, two octaves would follow each other.
+    if (held === p && resolves(r)) {
+      const at = (cell, n) => whole.map((notes, voice) => (voice === v || !notes[barAt(cell)] ? null : interval(notes[barAt(cell)], n)));
+      const [before, now, after] = [at(held.start, held.n), at(held.end - 1, held.n), at(r.start, r.n)];
+      now.forEach((iv, voice) => {
+        if (iv?.kind === 'dissonant' && before[voice]?.simple === 1 && after[voice].simple === 1) add('heldParallel4', 'mistake', [r.start, held.end - 1, held.start], { interval: after[voice], voices: [voice, v].sort() });
+      });
+    }
+  }
+  if (!p) return marks;
+
+  // ---------------- from the note before to this one
+  const move = { places: [r.start, p.end - 1], bar: r.start, from: p.end - 1 };
+  if (r.n.midi === p.n.midi) {
+    // Played again: only the resolution of a held dissonance, when it came early (Bellermann, p. 185).
+    const early = place(r) === HALF && size(p) === QUARTER && q && barLineIn(q) !== null && clash(q, q.end - 1).length && q.n.step - p.n.step === 1;
+    if (!early) add('repeated2', 'mistake', [r.start, p.end - 1]);
+  } else if (place(r)) {
+    marks.push(...leapMarks(ex, v, p.n, r.n).map((m) => ({ ...m, ...move }))
+      .filter((m) => !(m.id === 'leadingNoteUp' && inClosingBar(ex, r.start))).map((m) => (m.id === 'leadingNoteUp' ? { ...m, level: 'weak' } : m)));
+  }
+  if (isSixthRaised(ex, p.n) && r.n.midi !== p.n.midi && !isRaisedLeadingNote(ex, r.n)) add('leadingNoteUp', 'mistake', [r.start, p.end - 1]);
+  if (!q) return marks;
+
+  // ---------------- a dissonance away from the first beat
+  const into = p.n.step - q.n.step, out = r.n.step - p.n.step;
+  const cambiata = (a, b, c) => size(b) === QUARTER && b.n.step - a.n.step === -1 && c.n.step - b.n.step === -2 && clash(b).length && !clash(c).length;
+  const from = [p.start, q.end - 1, r.start];
+  if (o && place(q) === QUARTER && cambiata(o, q, p) && out !== 1) add('cambiataTurn', 'mistake', [r.start, p.start, q.start]);
+  const found = place(p) && !(inClosingBar(ex, p.start) && p.end === endOf(ex)) ? clash(p) : [];
+  // The second of two eighth notes may touch the note beside it and come back. Both of them may be in passing.
+  const light = size(p) === EIGHTH && p.start % 2 === 1 && Math.abs(into) === 1 && Math.abs(out) === 1;
+  if (found.length && !light && !(barLineIn(p) !== null && onlyFourth(found))) {
+    const more = { ...about(found[0]), from: q.end - 1 };
+    if (cambiata(q, p, r)) {
+      if (place(p) === 6) add('trio3Late', 'weak', from, more);
+    } else if (barLineIn(p) === null) {
+      if (Math.abs(into) !== 1 || Math.abs(out) !== 1) add('trio3Leap', 'mistake', from, more);
+      else if (place(r) && size(p) > EIGHTH && clash(r).length) add('trio3Row', 'mistake', from, more);
+      else if (into !== out) size(p) === HALF ? add('trioPassBack', 'mistake', from, more) : add('trio3Back', 'weak', from, more);
+    }
+  }
+
+  // ---------------- fifths and octaves with only one note between them
+  if (place(r) === 0 && barAt(q.start) === barAt(p.start) && Math.abs(into) < 3 && place(q) % HALF === 0) {
+    whole.forEach((notes, voice) => {
+      const [low, next] = [notes?.[barAt(q.start)], notes?.[barAt(r.start)]];
+      if (voice === v || !low || !next) return;
+      const before = interval(low, q.n), after = interval(next, r.n);
+      if (after.kind !== 'perfect' || before.kind !== 'perfect' || before.simple !== after.simple || !['similar', 'parallel'].includes(motion(low, next, q.n, r.n))) return;
+      const more = { interval: after, voices: [voice, v].sort() }, all = [r.start, p.start, q.start];
+      if (place(q) === 0 && size(p) === HALF) {
+        const saved = after.simple === 5 && Math.abs(into) === 2;
+        add(saved ? 'trioThirdLeap' : 'trioBeats', saved ? 'weak' : 'mistake', all, more);
+      } else if (place(q) === HALF && Math.abs(out) < 3) add('trio3Near', 'weak', all, more);
+    });
+  }
+  return marks;
+}
+
+// A held seventh under another voice would step down into an octave.
+const seventhBelow = (ex, whole, cell, n) => clashAt(ex, whole, cell, n).find((m) => {
+  const other = whole[m.voices.find((x) => x !== ex.moving)][barAt(cell)];
+  return m.interval.simple === 7 && n.midi < other.midi;
+});
+
+// ------------------------------------------------------- the line as a whole
+
+function wholeMarks(ex, line, notes) {
+  const marks = [], v = ex.moving;
+  for (let bar = 1; bar < lastBar(ex) - (ex.part ? 0 : 1); bar++) {
+    const chords = [0, 0.25, 0.5].map((at) => chordAt(ex, line, bar, at));
+    if (!chords.every((chord) => chord.every(Boolean))) continue;
+    const at = placeOf(ex, v, bar), places = ex.own.map((o) => placeOf(ex, o, bar)), first = chords[0];
+    if (chords.every((chord) => chordKind(chord) === 'bare')) marks.push({ id: 'trioBare', level: 'weak', bar: at, places, voices: ex.own });
+    if (!isHeld(ex, line, at) || !isSuspended(ex, bar, first)) continue;
+    const bass = bassOf(first), third = [0, 1, 2].find((x) => x !== v && first[x] !== bass);
+    // The note that the dissonance steps to should not be there already, except in the lowest voice (Schenker, p. 98).
+    if (third !== undefined && bass !== first[v]) {
+      if (first[third].step % 7 === (first[v].step + 6) % 7) marks.push({ id: 'trio4Double', level: 'weak', bar: at, places, voices: [third, v].sort() });
+      // The held ninth sounds empty with a fifth beside it (Bellermann, p. 216).
+      if (interval(bass, first[v]).simple === 2 && interval(bass, first[third]).simple === 5) marks.push({ id: 'trio4Ninth', level: 'weak', bar: at, places, voices: ex.own });
+    }
+  }
+  return marks;
+}
+
+// ------------------------------------------------------------ public parts
+
+const wholeOf = (ex, line) => ex.voices.map((given, v) => (v === ex.moving ? null : ex.own.includes(v) ? line.slice(ex.starts[v], ex.starts[v] + ex.tracks[v].length) : given));
+const inLine = (ex, line) => line.slice(ex.starts[ex.moving], ex.starts[ex.moving] + ex.tracks[ex.moving].length);
+const pieceOf = (ex, line) => ({ notes: notesOf(ex.tracks[ex.moving], inLine(ex, line)), whole: wholeOf(ex, line) });
+const placeAt = (ex, cell) => ex.starts[ex.moving] + ex.tracks[ex.moving].findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
+
+export function check(ex, line) {
+  const piece = pieceOf(ex, line), { notes, whole } = piece;
+  const at = (cell) => notes.find((r) => r.start <= cell && cell < r.end) ?? null;
+  const marks = ex.cantus.flatMap((_, bar) => barLevel(ex, whole, bar, bar ? at(bar * CELLS - 1) : null, bar ? at(bar * CELLS) : notes[0]?.start < CELLS ? notes[0] : null));
+  const last = at(endOf(ex) - 1);
+  if (last && !ex.part) marks.push(...closeLevel(ex, whole, last));
+  notes.forEach((_, k) => marks.push(...noteLevel(ex, piece, k).map((m) => ({ ...m, bar: placeAt(ex, m.bar), places: m.places.map((c) => placeAt(ex, c)), ...(m.from !== undefined && { from: placeAt(ex, m.from) }) }))));
+  const full = line.every(Boolean);
+  marks.push(...wholeMarks(ex, line, notes));
+  if (full && !ex.part) {
+    marks.push(...lineMarks(ex, line));
+    if (!notes.some((r) => barLineIn(r) !== null && r.end <= endOf(ex) - CELLS)) marks.push({ id: 'noTies', level: 'weak', bar: null });
+    marks.push(...balanceMarks(notes).map((m) => ({ ...m, bar: placeAt(ex, m.bar), places: [placeAt(ex, m.bar)], voices: [ex.moving] })));
+    if (!closeIsHeld(ex, notes)) marks.push({ id: 'trio5Close', level: 'weak', bar: null });
+  }
+  return inOrder(ex, sortMarks(once(marks), full));
+}
+const closeIsHeld = (ex, notes) => notes.some((r) => barLineIn(r) === endOf(ex) - CELLS);
+// The same thing can come up from two sides.
+const once = (marks) => marks.filter((m, i) => marks.findIndex((x) => x.id === m.id && x.bar === m.bar && String(x.voices) === String(m.voices)) === i);
+
+// Can the lines still be finished after these notes? It looks for one way, with plain rhythms.
+const memory = new WeakMap(); // what was worked out before, for each cantus
+function canFinish(ex, notes, whole) {
+  if (!memory.has(ex.cantus)) memory.set(ex.cantus, new Map());
+  const known = memory.get(ex.cantus);
+  const end = endOf(ex), other = ex.own.find((v) => v !== ex.moving);
+  const mine = candidates(ex, placeOf(ex, ex.moving, 1)), theirs = other === undefined ? [] : candidates(ex, placeOf(ex, other, 1));
+  const closing = (v) => candidates(ex, placeOf(ex, v, lastBar(ex)));
+  const ahead = (cell) => (other === undefined ? '' : whole[other].slice(barAt(cell)).map((n) => n?.name ?? '').join()); // what is already written there
+
+  // Everything about the last note of the list, and about the bars that begin with it or while it lasts.
+  const good = (list, whole) => {
+    const r = list.at(-1), before = list.at(-2) ?? null;
+    if (!fine(noteLevel(ex, { notes: list, whole }, list.length - 1))) return false;
+    const line = place(r) === 0 ? r.start : barLineIn(r);
+    if (list.length === 1 && r.start < CELLS && !fine(barLevel(ex, whole, 0, null, r))) return false;
+    if (line && !fine(barLevel(ex, whole, barAt(line), line === r.start ? before : r, r))) return false;
+    return ex.part || r.end !== end || fine(closeLevel(ex, whole, r));
+  };
+  // The bar that begins at this time needs a note in the other voice. If there is none yet, it tries them all.
+  const wholes = (whole, cell) => {
+    const bar = barAt(cell);
+    if (other === undefined || cell % CELLS || whole[other][bar]) return [whole];
+    const near = whole[other][bar - 1];
+    const list = bar === lastBar(ex) ? closing(other) : theirs;
+    const sorted = near ? [...list].sort((a, b) => Math.abs(a.midi - near.midi) - Math.abs(b.midi - near.midi)) : list;
+    return sorted.map((n) => whole.map((notes, v) => (v === other ? notes.map((old, i) => (i === bar ? n : old)) : notes)))
+      .filter((next) => fine(barLevel(ex, next, bar, null, null)));
+  };
+  // Only a few lines lead into the close, and with quarter notes there are thousands that don't. So they are tried only
+  // when the close is all that is left.
+  const nearEnd = notes.length > 0 && notes.at(-1).end >= end - CELLS;
+  const ways = (list, last) => waysOn(ex, list).filter(({ length }) => length !== QUARTER || last.end % HALF || nearEnd || last.end < end - CELLS || ex.part);
+  const goOn = (list, whole) => {
+    const last = list.at(-1);
+    if (last.end > end) return last.start === end; // the last note is a new one, not one that is held
+    const key = [nearEnd, list.slice(-3).map((r) => r.n.name + r.start).join(), last.end, whole[other]?.[barAt(last.end - 1)]?.name, ahead(last.end)].join('|');
+    if (!known.has(key)) known.set(key, search(list, last, whole));
+    return known.get(key);
+  };
+  const search = (list, last, whole) => {
+    const near = [...(last.end === end ? closing(ex.moving) : mine)].sort((a, b) => Math.abs(a.midi - last.n.midi) - Math.abs(b.midi - last.n.midi));
+    return wholes(whole, last.end).some((now) => ways(list, last).some(({ held, length }) => {
+      if (held) return good(held, now) && goOn(held, now);
+      return near.some((n) => {
+        if (n.midi === last.n.midi && last.start % HALF !== QUARTER) return false; // that would only be a longer note
+        const next = [...list, { n, start: last.end, end: last.end + length }];
+        return good(next, now) && goOn(next, now);
+      });
+    }));
+  };
+  if (notes.length) return goOn(notes, whole);
+  // Nothing is written in the moving voice yet: it comes in after a half rest.
+  return wholes(whole, 0).some((now) => mine.some((n) => {
+    const first = [{ n, start: HALF, end: CELLS }];
+    return good(first, now) && goOn(first, now);
+  }));
+}
+
+// May this note stand here, and if not, why? A new note gets the length ex.size, a note that is there keeps its own.
+export function judge(ex, line, i, n) {
+  const { ex: now, line: written, place: here } = putIn(ex, line, i, n);
+  const { mistakes, weak } = check(now, written);
+  const near = (m) => m.places?.includes(here) || (m.level === 'mistake' && m.from === here);
+  const reasons = mistakes.filter(near);
+  const { notes, whole } = pieceOf(now, written);
+  // The way ahead only counts while the moving voice goes from the beginning up to here, without a gap.
+  const own = ex.slots[i].voice === ex.moving, cell = cellOf(ex.slots[i]);
+  const joined = notes.every((r, k) => (k ? r.start === notes[k - 1].end : r.start <= HALF));
+  const atEnd = !notes.length || (own ? notes.at(-1).start <= cell && cell < notes.at(-1).end : notes.at(-1).end <= cell + CELLS);
+  if (!reasons.length && joined && atEnd && notes.at(-1)?.start !== endOf(ex) && !canFinish(now, notes, whole)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
+  return { allowed: !reasons.length, reasons, weak: weak.filter(near) };
+}
+
+// The notes that may stand in this place.
+export const openAt = (ex, line, i) => candidates(ex, i).filter((n) => judge(ex, line, i, n).allowed);
+
+// ------------------------------------- the line as it is stored, and writing in it
+
+// The voice in whole notes as it is, and the other one as a row of eighth notes: see rhythm.js.
+export const cellsOf = (ex) => ex.own.reduce((sum, v) => sum + (v === ex.moving ? endOf(ex) + 1 : ex.cantus.length), 0);
+export const toRow = (ex, line) => ex.own.flatMap((v) => (v === ex.moving ? toGrid(ex.tracks[v], inLine(ex, line), ex.cantus.length) : line.slice(ex.starts[v], ex.starts[v] + ex.tracks[v].length)));
+export function fromRow(ex, row) {
+  const slots = [], line = [];
+  let from = 0;
+  for (const v of ex.own) {
+    const long = v === ex.moving ? endOf(ex) + 1 : ex.cantus.length, part = row.slice(from, from += long);
+    const written = v === ex.moving ? fromGrid(part, Math.min(HALF, ex.tracks[v][0].at * CELLS)) : { slots: ex.tracks[v], line: part };
+    slots.push(...written.slots.map((s) => ({ ...s, voice: v })));
+    line.push(...written.line);
+  }
+  return { slots, line };
+}
+
+// Puts a note, or null, in place i of the line, and works out the places again.
+export function putIn(ex, line, i, n, length) {
+  const { voice } = ex.slots[i];
+  if (voice !== ex.moving) return { ex, line: line.map((old, k) => (k === i ? n : old)), place: i };
+  const cell = cellOf(ex.slots[i]), old = line[i] ? sizeOf(ex.slots[i]) : 0;
+  const row = toRow(ex, line);
+  let from = 0;
+  for (const v of ex.own) if (v < voice) from += ex.cantus.length;
+  const grid = row.slice(from, from + endOf(ex) + 1);
+  const written = put(put(grid, cell, old, null), cell, length ?? (old || ex.size || HALF), n);
+  const next = fromRow(ex, [...row.slice(0, from), ...written, ...row.slice(from + grid.length)]);
+  const now = withPlaces(ex, next.slots);
+  return { ex: now, line: next.line, place: placeAt(now, cell) };
+}
+
+// For tools/find-trio-florid.mjs, which builds a line note by note.
+export const rules = { noteLevel, barLevel, closeLevel };

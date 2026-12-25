@@ -443,8 +443,8 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 }
 /* Small phones, held sideways */
 @media (min-width: 501px) and (max-width: 700px) and (max-height: 500px) {
-  .exercise .transport { gap: 4px; }
-  .exercise .transport button, .exercise #options summary { padding-inline: 6px; }
+  .exercise .transport { gap: 3px; }
+  .exercise .transport button, .exercise #options summary { padding-inline: 5px; }
   .exercise #tools { gap: 3px; }
 }
 @media (min-width: 501px) and (max-width: 600px) and (max-height: 500px) { .exercise .transport { flex-wrap: wrap; } }

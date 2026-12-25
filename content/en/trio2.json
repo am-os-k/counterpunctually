@@ -40,5 +40,10 @@
   "trioPassing": "This note is a dissonance, and in the weak half that is fine as a passing note. Go on by step in the same direction.",
   "trioSuspension": "You held the note, and the other voices moved on. That turned it into a dissonance. Now it steps down to a consonance."
  },
- "teacher": {}
+ "teacher": {
+  "trio2-beethoven": {
+   "trioHidden": "Beethoven wrote this as a pupil of Haydn, who put a cross at the octave in bar 3 and another at this one.",
+   "trioBeats": "These are the octaves that Haydn marked with crosses. A single passing note doesn’t break them."
+  }
+ }
 }

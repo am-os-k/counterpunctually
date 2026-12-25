@@ -904,6 +904,16 @@
       "trio-bellermann-c2-middle",
       "trio-bellermann-c2-lower"
      ],
+     "masters": [
+      "trio-albrechtsberger-c-lower",
+      "trio-albrechtsberger-c-middle",
+      "trio-albrechtsberger-c-upper",
+      "trio-albrechtsberger-e-middle",
+      "trio-cherubini-c-lower",
+      "trio-cherubini-c-upper",
+      "trio-cherubini-c-middle",
+      "trio-fetis-c-middle"
+     ],
      "fux": [
       "trio-e-upper",
       "trio-e-middle",
@@ -932,7 +942,8 @@
       "trio-9",
       "trio-10",
       "trio-11",
-      "trio-mixed-4"
+      "trio-mixed-4",
+      "trio-beethoven"
      ]
     }
    }
@@ -1073,6 +1084,11 @@
       "trio2-bellermann-c2-middle",
       "trio2-bellermann-c2-lower"
      ],
+     "masters": [
+      "trio2-albrechtsberger-c-lower",
+      "trio2-albrechtsberger-c-middle",
+      "trio2-albrechtsberger-c-upper"
+     ],
      "fux": [
       "trio2-e-upper",
       "trio2-e-middle",
@@ -1093,7 +1109,8 @@
       "trio2-10",
       "trio2-11",
       "trio2-12",
-      "trio2-mixed-4"
+      "trio2-mixed-4",
+      "trio2-beethoven"
      ]
     }
    }
@@ -1424,6 +1441,166 @@
       "trio4-11",
       "trio4-12",
       "trio4-mixed-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "trio5",
+  "address": "three-voices-fifth-species",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "trio5-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "trio5-line",
+     "trio5-others",
+     "trio5-ends"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "trio5-1",
+     "trio5-2",
+     "trio5-3",
+     "trio5-4",
+     "trio5-5",
+     "trio5-6",
+     "trio5-7",
+     "trio5-8",
+     "trio5-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "trio5-one-d-middle",
+     "trio5-one-d-lower",
+     "trio5-one-e-upper",
+     "trio5-d-upper",
+     "trio5-e-upper",
+     "trio5-albrechtsberger-c-middle"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "trio5-mixed-2",
+     "trio5-mixed-3",
+     "trio5-d-lower",
+     "trio5-e-lower"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "trio5-more",
+    "groups": {
+     "melodies": [
+      "trio5-melodies",
+      "trio5-fux-d-lower",
+      "trio5-fux-e-lower",
+      "trio5-fux-f-upper",
+      "trio5-fux-f-middle",
+      "trio5-fux-f-lower",
+      "trio5-fux-g-upper",
+      "trio5-fux-g-middle",
+      "trio5-fux-g-lower",
+      "trio5-fux-a-upper",
+      "trio5-fux-a-middle",
+      "trio5-fux-a-lower",
+      "trio5-fux-c-upper",
+      "trio5-fux-c-middle",
+      "trio5-fux-c-lower",
+      "trio5-schenker-c-upper",
+      "trio5-schenker-c-middle",
+      "trio5-schenker-c-lower",
+      "trio5-salzer-c-upper",
+      "trio5-salzer-c-middle",
+      "trio5-salzer-c-lower",
+      "trio5-salzer-d-upper",
+      "trio5-salzer-d-middle",
+      "trio5-salzer-d-lower",
+      "trio5-salzer-a-upper",
+      "trio5-salzer-a-middle",
+      "trio5-salzer-a-lower",
+      "trio5-salzer-bb-upper",
+      "trio5-salzer-bb-middle",
+      "trio5-salzer-bb-lower",
+      "trio5-salzer-cm-upper",
+      "trio5-salzer-cm-middle",
+      "trio5-salzer-cm-lower",
+      "trio5-salzer-gm-upper",
+      "trio5-salzer-gm-middle",
+      "trio5-salzer-gm-lower",
+      "trio5-salzer-am-upper",
+      "trio5-salzer-am-middle",
+      "trio5-salzer-am-lower",
+      "trio5-salzer-bm-upper",
+      "trio5-salzer-bm-middle",
+      "trio5-salzer-bm-lower",
+      "trio5-jeppesen-d-upper",
+      "trio5-jeppesen-d-middle",
+      "trio5-jeppesen-d-lower",
+      "trio5-bellermann-d1-upper",
+      "trio5-bellermann-d1-middle",
+      "trio5-bellermann-d1-lower",
+      "trio5-bellermann-d2-upper",
+      "trio5-bellermann-d2-middle",
+      "trio5-bellermann-d2-lower",
+      "trio5-bellermann-e1-upper",
+      "trio5-bellermann-e1-middle",
+      "trio5-bellermann-e1-lower",
+      "trio5-bellermann-e2-upper",
+      "trio5-bellermann-e2-middle",
+      "trio5-bellermann-e2-lower",
+      "trio5-bellermann-f1-upper",
+      "trio5-bellermann-f1-middle",
+      "trio5-bellermann-f1-lower",
+      "trio5-bellermann-f2-upper",
+      "trio5-bellermann-f2-middle",
+      "trio5-bellermann-f2-lower",
+      "trio5-bellermann-g1-upper",
+      "trio5-bellermann-g1-middle",
+      "trio5-bellermann-g1-lower",
+      "trio5-bellermann-g2-upper",
+      "trio5-bellermann-g2-middle",
+      "trio5-bellermann-g2-lower",
+      "trio5-bellermann-a1-upper",
+      "trio5-bellermann-a1-middle",
+      "trio5-bellermann-a1-lower",
+      "trio5-bellermann-a2-upper",
+      "trio5-bellermann-a2-middle",
+      "trio5-bellermann-a2-lower",
+      "trio5-bellermann-c1-upper",
+      "trio5-bellermann-c1-middle",
+      "trio5-bellermann-c1-lower",
+      "trio5-bellermann-c2-upper",
+      "trio5-bellermann-c2-middle",
+      "trio5-bellermann-c2-lower"
+     ],
+     "answers": [
+      "trio5-d-middle",
+      "trio5-e-middle",
+      "trio5-albrechtsberger-e-middle"
+     ],
+     "one": [
+      "trio5-one-d-upper",
+      "trio5-one-e-middle",
+      "trio5-one-e-lower"
+     ],
+     "mistakes": [
+      "trio5-9",
+      "trio5-10",
+      "trio5-11",
+      "trio5-12",
+      "trio5-mixed-4"
      ]
     }
    }

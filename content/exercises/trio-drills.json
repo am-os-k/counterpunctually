@@ -16,5 +16,6 @@
   {"id": "trio-9", "group": "single", "from": "trio-a-lower", "changes": {"upper 1": "F4"}, "choices": ["trioStart", "trioFourth", "trioClash", "trioParallel"]},
   {"id": "trio-10", "group": "single", "from": "trio-f-lower", "changes": {"upper 7": "D5"}, "choices": ["trioClash", "trioDissonance", "trioFourth", "majorSixthLeap"]},
   {"id": "trio-11", "group": "single", "from": "trio-d-upper", "changes": {"middle 2": "D4"}, "choices": ["majorSixthLeap", "trioClash", "trioParallel", "trioDissonance"]},
-  {"id": "trio-mixed-4", "group": "mixed", "from": "trio-e-lower", "changes": {"middle 5": "F3", "middle 7": "E4", "upper 10": "G4"}, "choices": ["trioClash", "trioHidden", "trioMinorEnd", "trioFourth", "trioClose"]}
+  {"id": "trio-mixed-4", "group": "mixed", "from": "trio-e-lower", "changes": {"middle 5": "F3", "middle 7": "E4", "upper 10": "G4"}, "choices": ["trioClash", "trioHidden", "trioMinorEnd", "trioFourth", "trioClose"]},
+  {"id": "trio-beethoven", "group": "single", "lineBy": "Beethoven", "book": "G. Nottebohm, Beethovens Studien (1873)", "page": 50, "changes": {"lower 1": "D3"}, "choices": ["trioHidden", "trioParallel", "trioFourth", "trioClash"], "right": {"signature": -1, "final": "D", "firmus": "middle", "write": ["upper", "lower"], "voices": {"upper": ["F4", "F4", "A4", "C5", "D5", "D5", "C5", "F4", "A4", "C#5", "D5"], "middle": ["D4", "A4", "E4", "F4", "D4", "Bb4", "G4", "A4", "F4", "E4", "D4"], "lower": ["D4", "D4", "C4", "A3", "Bb3", "G3", "E3", "F3", "D3", "A3", "D3"]}}}
 ]
