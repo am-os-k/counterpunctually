@@ -9,9 +9,9 @@
 import { interval, accidental } from './music.js';
 import { leapMark, sortMarks } from './melody.js';
 import { motion, raises, isRaisedLeadingNote } from './species1.js';
-import { placeOf, chordAt, chordKind, bassOf, lastBar, isHome, isRaisedThird, mayRaise, voiceMarks, inOrder, candidates, fine, judgeWith } from './trio.js';
+import { placeOf, chordAt, chordKind, bassOf, lastBar, isHome, isRaisedThird, mayRaise, voiceMarks, inOrder, candidates, fine, judgeWith, main } from './trio.js';
 
-export { candidates };
+export { candidates, voiceMarks as lineMarks };
 
 const BASS = 3;
 const PAIRS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
@@ -20,11 +20,11 @@ const isRaised = (ex, n) => isRaisedLeadingNote(ex, n) || isRaisedThird(ex, n);
 
 // ---------------------------------------------------------------- one bar
 
-export function barMarks(ex, bar, chord) {
+export function barMarks(ex, bar, chord, at = 0) {
   const marks = [];
   const add = (id, level, voices, more = {}) => {
-    const places = voices.map((v) => placeOf(ex, v, bar)).filter((p) => p >= 0);
-    if (places.length) marks.push({ id, level, bar: places[0], places, voices, ...more });
+    const places = voices.map((v) => placeOf(ex, v, bar, at)).filter((p) => p >= 0);
+    if (places.length) marks.push({ id, level, bar: main(ex, places), places, voices, ...more });
   };
   const last = lastBar(ex), inside = bar > 0 && bar < last;
   const bass = bassOf(chord), low = chord.lastIndexOf(bass);
@@ -105,7 +105,7 @@ export function moveMarks(ex, bar, from, to) {
   const marks = [];
   const add = (id, level, voices, more = {}) => {
     const places = voices.map((v) => placeOf(ex, v, bar)).filter((p) => p >= 0);
-    if (places.length) marks.push({ id, level, bar: places[0], from: places[0] - 1, places: places.flatMap((p) => [p, p - 1]), voices, ...more });
+    if (places.length) marks.push({ id, level, bar: main(ex, places), from: main(ex, places) - 1, places: places.flatMap((p) => [p, p - 1]), voices, ...more });
   };
   const there = (v) => from[v] && to[v];
   for (const [a, b] of PAIRS) {
@@ -113,7 +113,8 @@ export function moveMarks(ex, bar, from, to) {
     if (!move) continue;
     const more = { interval: move.after };
     if (move.how === 'parallel') add('quartetParallel', 'mistake', [a, b], more);
-    else if (move.how === 'hidden') add('quartetHidden', 'mistake', [a, b], more);
+    // Against shorter notes Fux writes it seven times in sixteen answers, for want of a better way (pp. 125-128, 131).
+    else if (move.how === 'hidden') ex.trio > 1 ? add('quartetHiddenNeed', 'weak', [a, b], more) : add('quartetHidden', 'mistake', [a, b], more);
     else if (move.how === 'twice') add('quartetTwice', 'weak', [a, b], more);
     // The outer voices are heard best. In the others it only stands out when neither voice moves by step.
     else if (bar === lastBar(ex)) continue;

@@ -22,6 +22,10 @@ const KINDS = {
   trio4: { start: 'trio4-', names: VOICES, trio: 4, rest: true },
   trio5: { start: 'trio5-', names: VOICES, trio: 5 },
   quartet: { start: 'quartet-', names: FOUR },
+  quartet2: { start: 'quartet2-', names: FOUR, trio: 2, rest: true },
+  quartet3: { start: 'quartet3-', names: FOUR, trio: 3, rest: true },
+  quartet4: { start: 'quartet4-', names: FOUR, trio: 4, rest: true },
+  quartet5: { start: 'quartet5-', names: FOUR, trio: 5 },
 };
 
 // Where a voice feels at home, as a key number.
@@ -56,6 +60,6 @@ export function practice(kind, melodies, known) {
     if (!names) return [{ ...made, position: place, cantus: forLine(notes, place) }];
     const write = names.filter((name) => name !== place);
     return [{ ...made, firmus: place, write, voices: { [place]: forVoice(notes, place) },
-      ...(more.trio && { moving: moving[`${kind}-${place}`] ?? write[(number + i) % 2] }) }];
+      ...(more.trio && { moving: moving[`${kind}-${place}`] ?? write[(number + i) % write.length] }) }];
   }));
 }

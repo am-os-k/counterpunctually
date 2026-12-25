@@ -6,12 +6,12 @@
 
 import { interval, inKey } from './music.js';
 import { motion } from './species1.js';
-import { placeOf, chordAt, chordKind, bassOf, barMarks, moveMarks, leapMarks, isHeld, leadsHome } from './trio.js';
+import { placeOf, chordAt, chordKind, bassOf, leapMarks, isHeld, leadsHome, FOUR } from './trio.js';
+import { barMarks, moveMarks, isAbout, isClash, onlyFourth as allFourths, LOWEST, others } from './chords.js';
 import { rulesOf } from './trio-line.js';
 
 export { isHeld };
 
-const CLASH = ['trioFourth', 'trioDissonance', 'trioClash'];
 const lastBar = (ex) => ex.cantus.length - 1;
 const slotOf = (ex, k) => ex.tracks[ex.moving][k];
 const placeAt = (ex, k) => ex.starts[ex.moving] + k;
@@ -23,8 +23,8 @@ const endsHere = (ex, k) => !ex.part && isClose(ex, k); // with ex.part it is on
 // The dissonances that the moving voice makes with the other two.
 function clashes(ex, chord, bar, at) {
   // At the close the leading note may be the lowest: then a diminished fifth stands above it.
-  const closeFifth = bar === lastBar(ex) - 1 && at === 0.5 && ex.moving === 2 && leadsHome(ex, chord[2]);
-  return barMarks(ex, bar, chord, at).filter((m) => CLASH.includes(m.id) && m.voices.includes(ex.moving) && !(closeFifth && m.interval.simple === 5 && m.interval.quality === 'd'));
+  const closeFifth = bar === lastBar(ex) - 1 && at === 0.5 && ex.moving === LOWEST(ex) && leadsHome(ex, chord[ex.moving]);
+  return barMarks(ex, bar, chord, at).filter((m) => isClash(m) && m.voices.includes(ex.moving) && !(closeFifth && m.interval.simple === 5 && m.interval.quality === 'd'));
 }
 const seen = new WeakMap(); // the same chords come back many times
 function clashesAt(ex, k, chord) {
@@ -33,24 +33,24 @@ function clashesAt(ex, k, chord) {
 }
 const clashAt = (ex, k, chord) => clashesAt(ex, k, chord)[0] ?? null;
 // A fourth above the lowest voice, and nothing worse.
-const onlyFourth = (ex, k, chord) => clashesAt(ex, k, chord).length > 0 && clashesAt(ex, k, chord).every((m) => m.id === 'trioFourth');
+const onlyFourth = (ex, k, chord) => allFourths(clashesAt(ex, k, chord));
 
 export const isPassing = (ex, bar, chord, at) => at > 0 && bar < lastBar(ex) && clashes(ex, chord, bar, at).length > 0;
 // Is the note in the first half of this bar a dissonance? Then it can only be held.
 export const isSuspended = (ex, bar, chord) => clashes(ex, chord, bar, 0).length > 0;
-export const isFourth = (ex, bar, chord, at) => { const all = clashes(ex, chord, bar, at); return all.length > 0 && all.every((m) => m.id === 'trioFourth'); };
+export const isFourth = (ex, bar, chord, at) => allFourths(clashes(ex, chord, bar, at));
 
 // ------------------------------------------------------------- one note
 
 function noteMarks(ex, k, chord) {
   const { bar, at } = slotOf(ex, k);
   return barMarks(ex, bar, chord, at).filter((m) => {
-    if (m.id === 'trioBare') return false; // see wholeMarks
-    if (m.id === 'trioClose') return isClose(ex, k);
+    if (isAbout(m, 'Bare', 'NoThird', 'Thin')) return false; // see wholeMarks
+    if (isAbout(m, 'Close')) return isClose(ex, k);
     // Whether a dissonance of the moving voice is right depends on the notes around it: see stepMarks and turnMarks.
-    if (CLASH.includes(m.id) && m.voices.includes(ex.moving)) return (k === 0 || endsHere(ex, k) || isLast(ex, k)) && clashes(ex, chord, bar, at).some((c) => c.id === m.id);
+    if (isClash(m) && m.voices.includes(ex.moving)) return (k === 0 || endsHere(ex, k) || isLast(ex, k)) && clashes(ex, chord, bar, at).some((c) => c.id === m.id);
     if (k === 0 || at === 0) return true;
-    return m.voices.includes(ex.moving) && !['trioUnison', 'trioCrossing', 'trioApart', 'trioStart'].includes(m.id);
+    return m.voices.includes(ex.moving) && !isAbout(m, 'Unison', 'Crossing', 'Apart', 'Start');
   });
 }
 
@@ -112,8 +112,8 @@ function turnMarks(ex, k, A, B, C) {
     }
     // From one first half to the next, unless a fourth or more lies between.
     if (b.midi !== c.midi && Math.abs(into) < 3) {
-      for (const other of [0, 1, 2]) {
-        if (other === v || !A[other] || !C[other]) continue;
+      for (const other of others(ex)) {
+        if (!A[other] || !C[other]) continue;
         const before = interval(A[other], a), after = interval(C[other], c);
         const how = motion(A[other], C[other], a, c);
         if (after.kind !== 'perfect' || before.kind !== 'perfect' || before.simple !== after.simple || !['similar', 'parallel'].includes(how)) continue;
@@ -130,8 +130,8 @@ function turnMarks(ex, k, A, B, C) {
   if (seventh) add('trio4Seventh', 'mistake', [here - 1, here - 2, here], { interval: seventh.interval, voices: seventh.voices });
   else if (out !== -1 || (clashAt(ex, k, C) && !onlyFourth(ex, k, C))) add('resolution4', 'mistake', [here, here - 1, here - 2], more);
   // Without the holding over, two octaves would follow each other.
-  for (const other of [0, 1, 2]) {
-    if (other === v || !A[other] || !C[other]) continue;
+  for (const other of others(ex)) {
+    if (!A[other] || !C[other]) continue;
     const before = interval(A[other], a), now = interval(B[other], b), after = interval(C[other], c);
     if (now.kind === 'dissonant' && before.simple === 1 && after.simple === 1) add('heldParallel4', 'mistake', [here, here - 1, here - 2], { interval: after, voices: [other, v].sort() });
   }
@@ -144,14 +144,14 @@ function wholeMarks(ex, line) {
     const [strong, weak] = [0, 0.5].map((at) => chordAt(ex, line, bar, at));
     if (![strong, weak].every((chord) => chord.every(Boolean))) continue;
     const places = ex.own.map((o) => placeOf(ex, o, bar)), at = placeOf(ex, v, bar);
-    if ([strong, weak].every((chord) => chordKind(chord) === 'bare')) marks.push({ id: 'trioBare', level: 'weak', bar: at, places, voices: ex.own });
+    if ([strong, weak].every((chord) => chordKind(chord) === 'bare')) marks.push({ id: ex.names === FOUR ? 'quartetBare' : 'trioBare', level: 'weak', bar: at, places, voices: ex.own });
     // The note that the dissonance steps to should not be there already, except in the lowest voice (Schenker, p. 98).
-    const bass = bassOf(strong), third = [0, 1, 2].find((x) => x !== v && strong[x] !== bass);
+    const bass = bassOf(strong), above = others(ex).filter((x) => strong[x] !== bass);
     if (!isHeld(ex, line, at)) continue;
-    const doubled = [0, 1, 2].find((x) => x !== v && strong[x] !== bass && strong[x].step % 7 === weak[v].step % 7);
+    const doubled = above.find((x) => strong[x].step % 7 === weak[v].step % 7);
     if (doubled !== undefined && clashes(ex, strong, bar, 0).length) marks.push({ id: 'trio4Double', level: 'weak', bar: at, places, voices: [doubled, v].sort() });
     // The held ninth sounds empty with a fifth beside it (Bellermann, p. 216).
-    if (bass !== strong[v] && interval(bass, strong[v]).simple === 2 && interval(bass, strong[third]).simple === 5) marks.push({ id: 'trio4Ninth', level: 'weak', bar: at, places, voices: ex.own });
+    if (bass !== strong[v] && interval(bass, strong[v]).simple === 2 && above.every((x) => [1, 5].includes(interval(bass, strong[x]).simple))) marks.push({ id: 'trio4Ninth', level: 'weak', bar: at, places, voices: ex.own });
   }
   return marks;
 }
