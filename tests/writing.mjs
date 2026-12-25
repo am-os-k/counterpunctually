@@ -286,15 +286,19 @@ try {
     await page.waitForSelector('.playing-bar');
     await heard();
     await page.locator('.example button').first().click(); // stop
-    // A click on a bar chooses it, and then it plays from there. The speed stands beside it.
+    // The play button starts at the beginning, the triangle above a chosen bar plays from there. The speed stands beside it.
     await go('cantus-firmus/study');
     const score = page.locator('.example-score').first();
     const box = await score.boundingBox();
     await score.click({ position: { x: box.width / 2, y: box.height / 2 } });
     const chosen = Number(await score.locator('.selected-bar').getAttribute('x'));
     assert.ok(chosen > 100);
+    const playing = async () => Number(await score.locator('.playing-bar').getAttribute('x'));
     await page.locator('.example button').first().click();
-    assert.equal(Number(await score.locator('.playing-bar').getAttribute('x')), chosen);
+    assert.ok(await playing() < chosen);
+    await page.locator('.example button').first().click(); // stop
+    await score.locator('.play-here').click();
+    assert.equal(await playing(), chosen);
     const slider = page.locator('.example .tempo input').first();
     await slider.focus();
     await key('End');
