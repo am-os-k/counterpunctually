@@ -25,10 +25,10 @@ const over = (ex, cell, n) => interval(ex.cantus[barAt(cell)], n);
 const endOf = (ex) => (ex.cantus.length - 1) * CELLS; // where the last bar begins
 const isLast = (ex, r) => !ex.part && r.start === endOf(ex);
 const closingBar = (ex) => endOf(ex) - CELLS;
-const barLineIn = (r) => { const line = (barAt(r.start) + 1) * CELLS; return line < r.end ? line : null; };
+export const barLineIn = (r) => { const line = (barAt(r.start) + 1) * CELLS; return line < r.end ? line : null; };
 
 // Whole notes instead of written pieces. A gap in the line gives a new beginning: see "joined".
-function notesOf(slots, line) {
+export function notesOf(slots, line) {
   const notes = [];
   const ties = tiesOf(slots, line);
   slots.forEach((slot, i) => {
@@ -83,7 +83,7 @@ function closeMarks(ex, r, add) {
   } else if (isRaisedLeadingNote(ex, r.n)) add('earlyLeadingNote', 'weak');
 }
 
-function rhythmMarks({ r, p, q }, add) {
+export function rhythmMarks({ r, p, q }, add) {
   // Two eighth notes, on the second or fourth quarter (Fux, p. 76).
   // They always come in twos: after one of them there is only room for another.
   if (size(r) === EIGHTH && place(r) % 2 === 0 && place(r) % HALF < QUARTER) add('eighthsPlace', 'mistake');
@@ -169,6 +169,11 @@ const isCambiata = (ex, a, b, c) => size(b) === QUARTER && place(c) === HALF && 
 function wholeMarks(ex, notes) {
   const marks = shapeMarks(notes.map((r) => r.n)).map((m) => ({ ...m, bar: m.bar === null ? null : notes[m.bar].start, ...(m.bars && { bars: m.bars.map((i) => notes[i].start) }) }));
   if (!ex.part && !notes.some((r) => barLineIn(r) !== null && r.end <= closingBar(ex))) marks.push({ id: 'noTies', level: 'weak', bar: null });
+  return [...marks, ...balanceMarks(notes)];
+}
+
+export function balanceMarks(notes) {
+  const marks = [];
   // No species should take over: at most three free half notes, and three bars of quarters (Albrechtsberger, Schenker).
   let halves = 0, quarters = 0;
   for (const r of notes) {

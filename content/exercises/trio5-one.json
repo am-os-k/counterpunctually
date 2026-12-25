@@ -1,0 +1,26 @@
+[
+  {"id": "trio5-one-d-upper", "of": "fux-d", "figure": 154, "page": 112, "final": "D", "firmus": "middle", "trio": 5, "moving": "upper", "rhythm": "h qqqq qqh qeeh qqqq qqqq qqh qeeh qqh hh w", "write": ["upper"], "voices": {
+    "upper": ["A4", "A4", "F4", "A4", "B4", "C5", "G4", "C5", "C5", "B4", "A4", "B4", "B4", "G4", "B4", "C#5", "D5", "F5", "E5", "D5", "C5", "F4", "F5", "F5", "E5", "D5", "E5", "E5", "A4", "D5", "D5", "C#5", "D5"],
+    "middle": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "lower": ["D3", "D4", "C4", "G3", "E3", "D3", "F3", "C4", "D4", "A3", "D3"]}},
+  {"id": "trio5-one-d-middle", "of": "fux-d", "figure": 155, "page": 112, "final": "D", "firmus": "upper", "trio": 5, "moving": "middle", "rhythm": "h qeeqq qqh hh qeeqq qqh qqh qeeh qqh hh w", "write": ["middle"], "voices": {
+    "upper": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "middle": ["A3", "A3", "F3", "G3", "A3", "B3", "C4", "G3", "C4", "C4", "B3", "B3", "G3", "A3", "B3", "C#4", "D4", "A3", "D4", "D4", "C4", "F4", "F4", "E4", "D4", "E4", "E4", "A3", "D4", "D4", "C#4", "D4"],
+    "lower": ["D3", "D3", "C3", "G3", "E3", "D3", "F3", "C3", "D3", "A3", "D3"]}},
+  {"id": "trio5-one-d-lower", "of": "fux-d", "figure": 156, "page": 113, "final": "D", "firmus": "middle", "trio": 5, "moving": "lower", "rhythm": "h qqqq qqh hqq qqqq qqh qqh hh qqh hh w", "write": ["lower"], "voices": {
+    "upper": ["A4", "A4", "C5", "B4", "B4", "D5", "C5", "C5", "A4", "G4", "F#4"],
+    "middle": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "lower": ["D3", "D3", "E3", "F3", "G3", "A3", "E3", "A3", "A3", "G3", "F3", "E3", "G3", "F3", "E3", "D3", "E3", "F3", "F3", "C3", "F3", "F3", "E3", "E3", "A2", "D3", "D3", "C#3", "D3"]}},
+  {"id": "trio5-one-e-upper", "of": "fux-e", "figure": 157, "page": 113, "final": "E", "firmus": "middle", "trio": 5, "moving": "upper", "rhythm": "h qqqq hqq hh qqh hh qeeqq qqh hqq w", "write": ["upper"], "voices": {
+    "upper": ["E5", "E5", "D5", "C5", "B4", "A4", "G4", "F4", "E4", "A4", "A4", "B4", "C5", "C5", "F5", "F5", "E5", "D5", "E5", "D5", "C5", "G4", "C5", "C5", "B4", "A4", "G#4"],
+    "middle": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+    "lower": ["E3", "A3", "F3", "A3", "F3", "F3", "C4", "C4", "D4", "E4"]}},
+  {"id": "trio5-one-e-middle", "of": "fux-e", "figure": 158, "page": 113, "final": "E", "firmus": "upper", "trio": 5, "moving": "middle", "rhythm": "h dq qeeqq qeeqq dq qqqq hqq hh hqq w", "write": ["middle"], "voices": {
+    "upper": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+    "middle": ["G#3", "A3", "G3", "F3", "D3", "E3", "F3", "G3", "A3", "F3", "G3", "A3", "B3", "C4", "B3", "A3", "B3", "C4", "D4", "E4", "E3", "F3", "G3", "C4", "C4", "B3", "A3", "G#3"],
+    "lower": ["E3", "F3", "D3", "F3", "F3", "F3", "C3", "C3", "D3", "E3"]}},
+  {"id": "trio5-one-e-lower", "of": "fux-e", "figure": 159, "page": 114, "final": "E", "firmus": "middle", "trio": 5, "moving": "lower", "rhythm": "h dq qqqq qqh qqh qqqq hh qqh hh w", "write": ["lower"], "voices": {
+    "upper": ["G#4", "A4", "F4", "E4", "C5", "C5", "E5", "C5", "A4", "G#4"],
+    "middle": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+    "lower": ["E3", "F3", "E3", "D3", "E3", "F3", "G3", "A3", "E3", "A3", "A3", "G3", "F3", "F3", "G3", "A3", "B3", "C4", "C3", "C3", "D3", "E3", "E3", "D3", "E3"]}}
+]

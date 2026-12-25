@@ -9,6 +9,7 @@
  "trioHalvesTitle": "{mode}, half notes in the {voice} voice",
  "trioQuartersTitle": "{mode}, quarter notes in the {voice} voice",
  "trioHeldTitle": "{mode}, held notes in the {voice} voice",
+ "trioFloridTitle": "{mode}, free rhythm in the {voice} voice",
  "trioOneTitle": "{mode}, add the {voice} voice",
  "modeNames": {
   "D": "Dorian",
@@ -83,6 +84,8 @@
  "barVoiceFirst": "Bar {bar}, {voice} voice, first note",
  "barVoiceSecond": "Bar {bar}, {voice} voice, second note",
  "barVoiceNote": "Bar {bar}, {voice} voice, note {note}",
+ "barVoiceBeat": "Bar {bar}, {voice} voice, beat {beat}",
+ "barVoiceBeatHalf": "Bar {bar}, {voice} voice, after beat {beat}",
  "voiceNames": [
   "upper",
   "middle",

@@ -1,0 +1,54 @@
+[
+  {"id": "trio-albrechtsberger-c-lower", "answerBy": "Albrechtsberger", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 61, "final": "C", "name": "C major", "firmus": "lower", "write": ["upper", "middle"], "voices": {
+    "upper": ["G4", "C5", "A4", "G4", "G4", "C5", "D5", "B4", "C5", "G4", "G4", "C5", "B4", "C5"],
+    "middle": ["E4", "E4", "F4", "D4", "E4", "G4", "A4", "G4", "E4", "D4", "E4", "G4", "F4", "E4"],
+    "lower": ["C4", "A3", "D4", "B3", "C4", "E3", "F3", "G3", "A3", "B3", "C4", "E4", "D4", "C4"]}},
+  {"id": "trio-albrechtsberger-c-middle", "answerBy": "Albrechtsberger", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 61, "final": "C", "name": "C major", "firmus": "middle", "write": ["upper", "lower"], "voices": {
+    "upper": ["E4", "C4", "F4", "D4", "G4", "G4", "B4", "C5", "C5", "D5", "E5", "C5", "B4", "C5"],
+    "middle": ["C4", "A3", "D4", "B3", "C4", "E3", "F3", "G3", "A3", "B3", "C4", "E4", "D4", "C4"],
+    "lower": ["C3", "F3", "D3", "G3", "E3", "C3", "D3", "E3", "A2", "G2", "C3", "C3", "G2", "C3"]}},
+  {"id": "trio-albrechtsberger-c-upper", "answerBy": "Albrechtsberger", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 61, "final": "C", "name": "C major", "firmus": "upper", "write": ["middle", "lower"], "voices": {
+    "upper": ["C5", "A4", "D5", "B4", "C5", "E4", "F4", "G4", "A4", "B4", "C5", "E5", "D5", "C5"],
+    "middle": ["E4", "F4", "F4", "D4", "C4", "C4", "D4", "E4", "F4", "D4", "G4", "G4", "B3", "C4"],
+    "lower": ["C4", "D4", "D3", "G3", "A3", "A3", "F3", "E3", "D3", "G3", "E3", "C3", "G3", "C3"]}},
+  {"id": "trio-albrechtsberger-e-middle", "answerBy": "Albrechtsberger", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 62, "final": "A", "name": "E minor", "signature": 1, "firmus": "middle", "write": ["upper", "lower"], "voices": {
+    "upper": ["B4", "C5", "E5", "D5", "D5", "C5", "A4", "B4", "B4", "E5", "D#5", "E5", "E5", "D#5", "E5"],
+    "middle": ["E4", "A4", "G4", "F#4", "B4", "A4", "F#4", "G4", "E4", "B4", "A4", "G4", "E4", "F#4", "E4"],
+    "lower": ["E4", "C4", "C4", "D4", "G3", "A3", "D4", "G3", "G3", "G4", "F#4", "E4", "C4", "B3", "E3"]}},
+  {"id": "trio-cherubini-c-lower", "answerBy": "Cherubini", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 63, "final": "C", "name": "C major", "firmus": "lower", "write": ["upper", "middle"], "voices": {
+    "upper": ["E4", "C4", "F4", "D4", "C4", "C4", "E4", "F4", "C4", "C4", "D4", "B3", "C4"],
+    "middle": ["G3", "G3", "A3", "B3", "G3", "F3", "Bb3", "A3", "G3", "F3", "D3", "F3", "E3"],
+    "lower": ["C3", "E3", "D3", "G3", "E3", "A3", "G3", "F3", "E3", "A3", "F3", "D3", "C3"]}},
+  {"id": "trio-cherubini-c-upper", "answerBy": "Cherubini", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 63, "final": "C", "name": "C major", "firmus": "upper", "write": ["middle", "lower"], "voices": {
+    "upper": ["C4", "E4", "D4", "G4", "E4", "A4", "G4", "F4", "E4", "A4", "F4", "D4", "C4"],
+    "middle": ["C4", "C4", "B3", "E4", "C4", "F4", "E4", "C4", "C4", "C4", "C3", "G3", "G3"],
+    "lower": ["C4", "C3", "G3", "E3", "A3", "F3", "C4", "A3", "A3", "F3", "A2", "B2", "C3"]}},
+  {"id": "trio-cherubini-c-middle", "answerBy": "Cherubini", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 64, "final": "C", "name": "C major", "firmus": "middle", "write": ["upper", "lower"], "voices": {
+    "upper": ["G4", "G4", "A4", "C5", "C5", "C5", "E5", "B4", "C5", "C5", "A4", "G4", "G4"],
+    "middle": ["C4", "E4", "D4", "G4", "E4", "A4", "G4", "F4", "E4", "A4", "F4", "D4", "C4"],
+    "lower": ["C4", "C3", "F3", "E3", "A3", "F3", "C4", "D4", "C4", "F3", "A3", "B3", "C4"]}},
+  {"id": "trio-fetis-c-middle", "answerBy": "Fétis", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 64, "final": "C", "name": "C major", "firmus": "middle", "write": ["upper", "lower"], "voices": {
+    "upper": ["C5", "G4", "C5", "A4", "C5", "D5", "G5", "D5", "E5", "E5", "B4", "C5", "G4", "B4", "C5"],
+    "middle": ["C4", "D4", "E4", "C4", "G4", "F4", "E4", "A4", "G4", "C4", "D4", "F4", "E4", "D4", "C4"],
+    "lower": ["C3", "B2", "A2", "A3", "E3", "D3", "C3", "F3", "E3", "A3", "G3", "A3", "C4", "G3", "C3"]}},
+  {"id": "trio2-albrechtsberger-c-lower", "answerBy": "Albrechtsberger", "book": "J. G. Albrechtsberger, Gründliche Anweisung zur Composition (1790)", "page": 89, "final": "C", "name": "C major", "firmus": "lower", "trio": 2, "moving": "upper", "write": ["upper", "middle"], "voices": {
+    "upper": ["E5", "C5", "E5", "F5", "D5", "G5", "F5", "E5", "D5", "C5", "Bb4", "A4", "D5", "B4", "G4", "C5", "A4", "G4", "F4", "E4", "G4", "C4", "C5", "C5", "B4", "C5"],
+    "middle": ["G4", "A4", "A4", "D4", "E4", "G4", "F4", "D4", "C4", "D4", "E4", "G4", "F4", "E4"],
+    "lower": ["C4", "A3", "D4", "B3", "C4", "E3", "F3", "G3", "A3", "B3", "C4", "E4", "D4", "C4"]}},
+  {"id": "trio2-albrechtsberger-c-middle", "answerBy": "Albrechtsberger", "book": "J. G. Albrechtsberger, Gründliche Anweisung zur Composition (1790)", "page": 90, "final": "C", "name": "C major", "firmus": "middle", "trio": 2, "moving": "lower", "write": ["upper", "lower"], "voices": {
+    "upper": ["E4", "C4", "F4", "D4", "E4", "G4", "A4", "D4", "C4", "D4", "E4", "G4", "F4", "E4"],
+    "middle": ["C4", "A3", "D4", "B3", "C4", "E3", "F3", "G3", "A3", "B3", "C4", "E4", "D4", "C4"],
+    "lower": ["C3", "F3", "E3", "D3", "F3", "G3", "F3", "E3", "D3", "C3", "B2", "A2", "D3", "B2", "G2", "C3", "A2", "G2", "G3", "E3", "D3", "C3", "C4", "C4", "B3", "C4"]}},
+  {"id": "trio2-albrechtsberger-c-upper", "answerBy": "Albrechtsberger", "book": "J. G. Albrechtsberger, Gründliche Anweisung zur Composition (1790)", "page": 90, "final": "C", "name": "C major", "firmus": "upper", "trio": 2, "moving": "middle", "write": ["middle", "lower"], "voices": {
+    "upper": ["C5", "A4", "D5", "B4", "C5", "E4", "F4", "G4", "A4", "B4", "C5", "E5", "D5", "C5"],
+    "middle": ["E4", "F4", "E4", "D4", "A4", "G4", "F4", "E4", "D4", "C4", "B3", "A3", "D4", "C4", "E4", "F4", "E4", "D4", "G4", "E4", "A4", "G4", "C5", "C5", "B4", "C5"],
+    "lower": ["C4", "F3", "F3", "G3", "A3", "A3", "F3", "E3", "D3", "G3", "A3", "C4", "G3", "C3"]}},
+  {"id": "trio5-albrechtsberger-c-middle", "answerBy": "Albrechtsberger", "book": "J. G. Albrechtsberger, Gründliche Anweisung zur Composition (1790)", "page": 110, "final": "C", "name": "C major", "firmus": "middle", "trio": 5, "moving": "lower", "rhythm": "h qqqq qqqee qqqq qqh qqh qeeqq qqh qeeh qeeqq qqqq qqh hh w", "write": ["upper", "lower"], "voices": {
+    "upper": ["G4", "C5", "A4", "G4", "G4", "A4", "A4", "D4", "D4", "G4", "A4", "G4", "F4", "E4"],
+    "middle": ["C4", "A3", "D4", "B3", "C4", "E3", "F3", "G3", "A3", "B3", "C4", "E4", "D4", "C4"],
+    "lower": ["C3", "C3", "B2", "A2", "A3", "F3", "E3", "D3", "E3", "F3", "G3", "A3", "G3", "F3", "E3", "D3", "C3", "C3", "B2", "A2", "A2", "B2", "C3", "D3", "C3", "B2", "G2", "G3", "G3", "F3", "E3", "F3", "F3", "E3", "D3", "E3", "D3", "C3", "B2", "A2", "B2", "C3", "G2", "C3", "C3", "B2", "C3"]}},
+  {"id": "trio5-albrechtsberger-e-middle", "answerBy": "Albrechtsberger", "book": "J. G. Albrechtsberger, Gründliche Anweisung zur Composition (1790)", "page": 112, "final": "A", "name": "E minor", "signature": 1, "firmus": "middle", "trio": 5, "moving": "upper", "rhythm": "qqq qqqq qqh qqqq qqqq hh qeeqq qqqq qqqee qqh qeeh qqh qeeh hh w", "start": 2, "write": ["upper", "lower"], "voices": {
+    "upper": ["G4", "A4", "B4", "C5", "D5", "E5", "F#5", "G5", "G4", "D5", "D5", "C5", "B4", "A4", "G4", "D4", "G4", "F#4", "E4", "E5", "E5", "D5", "C5", "D5", "C5", "B4", "G4", "A4", "B4", "C5", "D5", "E5", "D5", "C5", "D5", "G4", "G5", "G5", "F#5", "E5", "F#5", "F#5", "B4", "E5", "E5", "G5", "F#5", "E5", "E5", "D#5", "E5"],
+    "middle": ["E4", "A4", "G4", "F#4", "B4", "A4", "F#4", "G4", "E4", "B4", "A4", "G4", "E4", "F#4", "E4"],
+    "lower": ["E3", "C3", "B2", "D3", "B2", "C3", "D3", "E3", "C3", "G2", "D3", "E3", "C3", "B2", "E2"]}}
+]

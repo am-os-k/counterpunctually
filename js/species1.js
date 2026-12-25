@@ -23,7 +23,7 @@ export const raises = (ex) => ['D', 'G', 'A'].includes(ex.final);
 
 // The note just below the home note, raised so that it pulls upwards (C# in Dorian).
 export function isRaisedLeadingNote(ex, n) {
-  const home = ex.cantus[last(ex)];
+  const home = ex.home ?? ex.cantus[last(ex)];
   return raises(ex) && accidental(ex.signature, n) === 1 && n.step % 7 === (home.step + 6) % 7 && (home.midi - n.midi + 120) % 12 === 1;
 }
 

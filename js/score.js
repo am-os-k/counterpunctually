@@ -45,8 +45,9 @@ export class Score {
     this.clefWidth = CLEF_WIDTH + 11 * Math.abs(signature);
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
     let minBar = picture.mixed ? 148 : perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
-    if (picture.fit && this.box.clientWidth >= 500) { // an example is small enough to be seen whole, unless a long line would get too small to read
-      minBar = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
+    const small = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
+    if (picture.fit && (this.box.clientWidth >= 500 || this.box.clientWidth >= this.clefWidth + small * bars + 2)) { // an example is small enough to be seen whole, unless a long line would get too small to read
+      minBar = small;
       this.scale = Math.min(this.scale, Math.max(0.9, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
     }
     if (picture.fitHeight) { // on a phone held sideways the staves have to fit in the height that is left

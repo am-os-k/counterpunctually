@@ -12,6 +12,7 @@ import { note, fromStep, interval, inKey, accidental } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround } from './melody.js';
 import { motion, raises, isRaisedLeadingNote } from './species1.js';
 import { slotsOf } from './shorter.js';
+import { slotsFrom, tiesOf } from './rhythm.js';
 
 export const VOICES = ['upper', 'middle', 'lower'];
 const PAIRS = [[0, 1], [0, 2], [1, 2]];
@@ -31,17 +32,31 @@ export function makeExercise(data) {
 const countOf = (trio) => (trio === 3 ? 4 : 2);
 
 // Where the notes of each voice stand: { bar, at, length }. The voice that moves may come in after a rest.
-export function tracksOf({ voices, trio, moving: name }) {
+// In fifth species its notes have the lengths that "rhythm" says, and "start" when it comes in: see rhythm.js.
+export function tracksOf({ voices, trio, moving: name, rhythm, start }) {
   const moving = VOICES.indexOf(name), count = countOf(trio); // -1 when there is none
   const bars = voices[VOICES[moving === 0 ? 1 : 0]].length;
-  const tracks = VOICES.map((each, voice) => (voice === moving ? slotsOf(bars, voices[each].length === count * (bars - 1), count) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
+  const inMotion = (each) => (trio === 5 ? slotsFrom(rhythm, start) : slotsOf(bars, voices[each].length === count * (bars - 1), count));
+  const tracks = VOICES.map((each, voice) => (voice === moving ? inMotion(each) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
   return { tracks, moving };
+}
+
+// The same exercise with other places for your notes. In fifth species they change while you write.
+const placed = new WeakMap();
+export function withPlaces(ex, slots) {
+  if (slots === ex.slots) return ex;
+  if (!placed.has(slots)) {
+    const tracks = ex.tracks.map((track, voice) => (ex.own.includes(voice) ? slots.filter((s) => s.voice === voice) : track));
+    placed.set(slots, { ...ex, slots, tracks, starts: Object.fromEntries(ex.own.map((voice) => [voice, slots.findIndex((s) => s.voice === voice)])) });
+  }
+  return placed.get(slots);
 }
 
 const lastBar = (ex) => ex.cantus.length - 1;
 // Which note of its voice sounds at this moment, or -1 where there is a rest.
 function indexOf(ex, voice, bar, at) {
   if (voice !== ex.moving) return bar;
+  if (ex.trio === 5) return ex.tracks[voice].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at));
   const count = countOf(ex.trio);
   return count * bar + (bar < lastBar(ex) ? Math.floor(at * count) : 0) - (ex.tracks[voice][0].at ? 1 : 0);
 }
@@ -50,8 +65,10 @@ export function placeOf(ex, voice, bar, at = 0) {
   const index = indexOf(ex, voice, bar, at);
   return ex.own.includes(voice) && index >= 0 ? ex.starts[voice] + index : -1;
 }
-// Is this place the second half of a note that is held over the bar line?
+// Is this place the second half of a note that is held over the bar line? In fifth species it can also be a part of a
+// longer note inside the bar.
 export function isHeld(ex, line, i) {
+  if (ex.trio === 5) return ex.slots[i].voice === ex.moving && tiesOf(ex.slots, line)[i];
   const slot = ex.slots[i];
   return slot.voice === ex.moving && slot.at === 0 && slot.bar > 0 && Boolean(line[i]) && line[i - 1]?.midi === line[i].midi && slot.length < 1;
 }
@@ -95,6 +112,8 @@ export const leadsHome = (ex, n) => (ex.home.midi - n.midi + 120) % 12 === 1;
 const isHome = (ex, n) => n.step % 7 === ex.home.step % 7 && !accidental(ex.signature, n);
 // The major third above the home note, where the mode has a minor one.
 const isRaisedThird = (ex, n) => accidental(ex.signature, n) === 1 && (n.midi - ex.home.midi + 120) % 12 === 4;
+// It belongs in the last chord. In fifth species Fux also begins with it in Phrygian (pp. 113-114).
+const mayRaise = (ex, bar) => bar === lastBar(ex) || (ex.trio === 5 && ex.final === 'E' && bar === 0);
 
 // ---------------------------------------------------------------- one bar
 
@@ -113,7 +132,7 @@ export function barMarks(ex, bar, chord, at = 0) {
   chord.forEach((n, v) => {
     if (!n) return;
     const flatB = !ex.signature && n.alter === -1 && n.step % 7 === 6;
-    if (accidental(ex.signature, n) && !isRaisedLeadingNote(ex, n) && !flatB && !(bar === last && isRaisedThird(ex, n))) add(raises(ex) ? 'foreignNote' : 'foreignNoteNoSharp', 'mistake', [v]);
+    if (accidental(ex.signature, n) && !isRaisedLeadingNote(ex, n) && !flatB && !(mayRaise(ex, bar) && isRaisedThird(ex, n))) add(raises(ex) ? 'foreignNote' : 'foreignNoteNoSharp', 'mistake', [v]);
   });
 
   chord.forEach((n, v) => n && bar !== last - 1 && isRaisedLeadingNote(ex, n) && add('earlyLeadingNote', 'weak', [v]));
@@ -216,7 +235,7 @@ export function lineMarks(ex, line) {
   const marks = [], bars = ex.cantus.length;
   ex.own.forEach((v) => {
     // For the shape of the line a note that is held over counts once.
-    const places = ex.tracks[v].map((_, k) => ex.starts[v] + k).filter((i) => ex.trio !== 4 || !isHeld(ex, line, i));
+    const places = ex.tracks[v].map((_, k) => ex.starts[v] + k).filter((i) => ex.trio < 4 || !isHeld(ex, line, i));
     for (const m of shapeMarks(places.map((i) => line[i]))) {
       // A bass has to leap, and it may stay where it is: Fux repeats a low note up to four times.
       if (v === 2 && ['manyLeaps', 'twoLeaps', 'sameNote', 'twoPeaks', 'leapNotTurned'].includes(m.id)) continue;
@@ -250,14 +269,13 @@ export function inOrder(ex, result) {
 // Every note that may be offered in this voice: the notes of the key, B flat and the raised notes of the close.
 export function candidates(ex, i = 0) {
   const [low, high] = ex.ranges[ex.slots[i].voice].map((name) => note(name).step);
-  const last = ex.slots[i].bar === lastBar(ex);
   const list = [];
   for (let step = low; step <= high; step++) {
     const plain = inKey(ex.signature, step);
     list.push(plain);
     if (!ex.signature && step % 7 === 6) list.push(fromStep(step, -1));
     const raised = plain.alter < 1 && fromStep(step, plain.alter + 1);
-    if (raised && (isRaisedLeadingNote(ex, raised) || (last && isRaisedThird(ex, raised)))) list.push(raised);
+    if (raised && (isRaisedLeadingNote(ex, raised) || (mayRaise(ex, ex.slots[i].bar) && isRaisedThird(ex, raised)))) list.push(raised);
   }
   return list;
 }

@@ -9,6 +9,7 @@ import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
 const fux = read('content/exercises/trio-fux.json');
+const masters = read('content/exercises/trio-masters.json').filter((e) => !e.trio);
 const one = read('content/exercises/trio-one.json');
 const melodies = read('content/exercises/trio-melodies.json');
 const drills = read('content/exercises/trio-drills.json');
@@ -16,8 +17,8 @@ const words = read('content/en/trio.json');
 const all = { ...read('content/en/species1.json').reasons, ...words.reasons };
 const twoVoices = read('content/exercises/melodies.json');
 
-for (const data of [...fux, ...one]) {
-  test(`${data.id}: Fux's answer has no mistakes, and guided mode allows it note by note`, () => {
+for (const data of [...fux, ...masters, ...one]) {
+  test(`${data.id}: the answer has no mistakes, and guided mode allows it note by note`, () => {
     const ex = makeExercise(data), line = ex.answer.map(() => null);
     assert.deepEqual(check(ex, ex.answer).mistakes, []);
     for (let bar = 0; bar < ex.cantus.length; bar++) {
@@ -95,6 +96,7 @@ const expected = {
   'trio-10': 'trioClash 7',
   'trio-11': 'majorSixthLeap 1-2',
   'trio-mixed-4': 'trioClash 5, trioHidden 7-8, trioMinorEnd 10',
+  'trio-beethoven': 'trioHidden 1-2',
 };
 test('no drill is missing from this list', () => assert.deepEqual(drills.map((d) => d.id), Object.keys(expected)));
 
