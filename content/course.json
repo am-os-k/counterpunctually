@@ -205,7 +205,9 @@
      ],
      "masters": [
       "first-by-beethoven-d-above-1",
-      "first-by-beethoven-d-above-2"
+      "first-by-beethoven-d-above-2",
+      "first-by-fetis-c-below",
+      "first-by-albrechtsberger-a-below"
      ],
      "ear": [
       "consonance-1",
@@ -345,7 +347,11 @@
       "second-by-bellermann-d-above-3",
       "second-by-bellermann-d-below",
       "second-by-beethoven-c-above",
-      "second-by-beethoven-c-below"
+      "second-by-beethoven-c-below",
+      "second-by-albrechtsberger-c-below",
+      "second-by-fetis-c-above-1",
+      "second-by-fetis-c-above-2",
+      "second-by-fetis-c-below"
      ],
      "mistakes": [
       "second-beethoven",
@@ -741,6 +747,10 @@
       "fux5-a-below",
       "fux5-c-above",
       "fux5-c-below"
+     ],
+     "masters": [
+      "fifth-by-fetis-c-below-1",
+      "fifth-by-fetis-c-below-2"
      ],
      "mistakes": [
       "fifth-6",

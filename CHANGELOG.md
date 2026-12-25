@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.0 (25 December 2026)
+
+- Eight more exercises with an answer by a historical teacher: 6 by Fétis, two of them the first in fifth species, and 2 by Albrechtsberger from his own book of 1790.
+
 ## 0.20.0 (24 December 2026)
 
 - Two new subjects, Imitation and Canon, each with one page to read and four questions. Their examples and exercises come later.
