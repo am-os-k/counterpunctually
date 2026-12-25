@@ -79,6 +79,30 @@
   "hResolveSeventh": {
    "title": "A dissonance that doesn’t go down",
    "why": "{note} is the {number} above the bass, and a dissonance in this chord. It usually goes down a step. Bach makes an exception now and then."
+  },
+  "hNoChord": {
+   "title": "No chord",
+   "why": "{notes} don’t make a chord together. Look for a chord that has both the tune and the bass, and give the middle voices the rest of it."
+  },
+  "hOutside": {
+   "title": "A note from far away",
+   "why": "{note} isn’t in the key, and it doesn’t lead to one of its chords either."
+  },
+  "hSixFour": {
+   "title": "The fifth in the bass",
+   "why": "This is a chord on {note} with its fifth in the bass. It isn’t at rest. Bach uses it in a close, over a bass that stays, or when the bass passes through by step."
+  },
+  "hDiminished": {
+   "title": "A diminished chord on its root",
+   "why": "The fifth above {note} is diminished here. Bach nearly always puts another note of such a chord in the bass. See if another chord fits."
+  },
+  "hCross": {
+   "title": "Two versions of one note",
+   "why": "One voice has just had {note}, and now another one has {asked}. They seem to contradict one another. Let the same voice make the step, or avoid one of the two."
+  },
+  "hLast": {
+   "title": "The line doesn’t come to rest",
+   "why": "The last chord has {notes}, and one of them still wants to move on. End the line on a plain triad."
   }
  },
  "reasons": {
@@ -94,7 +118,11 @@
   "hPrepare": "A fourth or ninth that wasn’t held over",
   "hResolve": "A held note that doesn’t go down a step",
   "hPrepareSeventh": "A leap to the dissonance",
-  "hResolveSeventh": "A dissonance that doesn’t go down a step"
+  "hResolveSeventh": "A dissonance that doesn’t go down a step",
+  "hNoChord": "The notes don’t make a chord",
+  "hOutside": "A note that is neither in the key nor leads to one of its chords",
+  "hCross": "One voice contradicts another with a sharp or flat",
+  "hLast": "The last chord isn’t a plain triad"
  },
  "place": {},
  "teacher": {},
@@ -107,6 +135,14 @@
   "between": "A note between two beats. It belongs to the chord, or passes by step.",
   "held": "{note} is held over from the chord before, and goes down a step.",
   "tense": "{note} is the dissonance. It goes down a step.",
-  "tenseBass": "The bass has the dissonance, and goes down a step."
+  "tenseBass": "The bass has the dissonance, and goes down a step.",
+  "both": "The tune has {tune} and the bass {bass}. These chords have both: {chords}.",
+  "neither": "The tune has {tune} and the bass {bass}. No triad has both, so think of a seventh, or of a note that is held over.",
+  "major": "{root} major",
+  "minor": "{root} minor",
+  "is": "Together the voices have {notes}: {chord}.",
+  "diminished": "a diminished chord on {root}",
+  "seventh": "a seventh chord on {root}",
+  "heldChord": "a chord with a held note"
  }
 }

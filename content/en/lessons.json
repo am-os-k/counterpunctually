@@ -248,6 +248,19 @@
     "more": "More lines with dissonances."
    }
   },
+  "middle": {
+   "title": "The middle voices",
+   "about": "Bach’s tune and bass, without figures. You find the chords and write the two voices between. You can skip this part.",
+   "done": "You have finished the middle voices. You can find the chords between a tune and a bass, and give the second and third voice a line of their own.",
+   "steps": {
+    "ideas": "How to find a chord without figures, and why the middle voices are melodies.",
+    "examples": "Finding the chord, then leading the voices.",
+    "mistakes": "Put in by us, in Bach’s chorales. Say where it goes wrong and why, then repair it.",
+    "practice": "First add one voice to a line by Bach, then two.",
+    "test": "On your own, without help: at the end a whole chorale, line by line.",
+    "more": "More lines without figures."
+   }
+  },
   "free": {
    "title": "Fugue",
    "about": "Simple fugues, and counterpoint that can be turned upside down."
@@ -14178,6 +14191,426 @@
   "figured2-more": {
    "title": "Further practice",
    "intro": "More lines from Bach’s chorales, with sevenths and held notes.",
+   "groups": {
+    "lines": "Write the two middle voices"
+   }
+  },
+  "middle-ideas": {
+   "title": "The ideas",
+   "html": "middle-ideas",
+   "questions": [
+    {
+     "ask": "The tune has C and the bass has A. Which of these triads has both?",
+     "answers": [
+      "G major",
+      "F major",
+      "E minor"
+     ],
+     "right": 1,
+     "why": "F major is F, A and C. A minor would fit as well: A, C and E."
+    },
+    {
+     "ask": "The tune and the bass both have G. What should the middle voices look for first?",
+     "answers": [
+      "The third",
+      "The fifth",
+      "Another G"
+     ],
+     "right": 0,
+     "why": "Without the third nobody hears whether the chord is major or minor."
+    },
+    {
+     "ask": "What did Bach give his pupils for this exercise?",
+     "answers": [
+      "The tune and the bass",
+      "Only the tune",
+      "The tune and the figures"
+     ],
+     "right": 0,
+     "why": "They wrote the tenor and the alto. Later they had to write the bass too."
+    },
+    {
+     "ask": "A voice is singing D, and the next chord also has a D. What is the simplest thing to do?",
+     "answers": [
+      "Leap to another note",
+      "Move up a step",
+      "Stay on the D"
+     ],
+     "right": 2,
+     "why": "Bach’s middle voices stay where they are more than a third of the time."
+    },
+    {
+     "ask": "What did Bach do with a note that had no clear origin or goal?",
+     "answers": [
+      "He added a figure",
+      "He struck it out",
+      "He gave it to another voice"
+     ],
+     "right": 1,
+     "why": "He insisted “upon a correct relation between each note and its predecessor”."
+    }
+   ]
+  },
+  "middle-chords": {
+   "title": "Finding the chord",
+   "intro": "Now there are no figures. The tune and the bass give you two notes of each chord, and you choose the rest. The examples are from chorales by Bach. Where a note is wrong, we changed it.",
+   "rules": [
+    {
+     "rule": "Find a chord that has both notes",
+     "id": "mv-read",
+     "text": "Name the tune and the bass, and look for a triad that has them both. Often there are two or three. Then the chords beside it decide, and where the line is going. In the 1,013 lines that we compared, three chords out of four are plain triads, with the root or the third in the bass.",
+     "marks": [
+      "hNoChord",
+      "hOutside"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "“Seelenbräutigam, Jesu, Gottes Lamm”, in A major. On the third beat the tune has G♯ and the bass E. E major has both, and so has C♯ minor. Bach takes E major, and the middle voices sing E and B.",
+       "voices": {
+        "first": "A4:q A4:q G#4:q A4:q | B4:h",
+        "second": "E4:q E4:q E4:q E4:e F#4:e | G#4:h",
+        "third": "C#4:q C#4:q B3:q C#4:q | E4:h",
+        "fourth": "A2:e B2:e C#3:e D3:e E3:q A2:q | E3:h"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 0
+      },
+      {
+       "good": false,
+       "say": "With an A on the third beat there is no chord any more. E, G♯ and A only rub.",
+       "voices": {
+        "first": "A4:q A4:q G#4:q A4:q | B4:h",
+        "second": "E4:q E4:q E4:q E4:e F#4:e | G#4:h",
+        "third": "C#4:q C#4:q A3:q C#4:q | E4:h",
+        "fourth": "A2:e B2:e C#3:e D3:e E3:q A2:q | E3:h"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 0,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Look for the third first",
+     "id": "mv-third",
+     "text": "When the tune and the bass have the same note, or a fifth, the third is up to you. Give it to one of the middle voices before you do anything else. In about 8,600 chords by Bach we found only 21 without a third.",
+     "marks": [
+      "hNoThird"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From “Nun preiset alle Gottes Barmherzigkeit”. At the bar line the tune and the bass both have C. The third voice sings E, the only third.",
+       "part": true,
+       "voices": {
+        "first": "B4:q | C5:h B4:q",
+        "second": "F4:q | G4:h G4:q",
+        "third": "D4:q | E4:h D4:e F4:e",
+        "fourth": "D3:q | C3:q E3:q G3:q"
+       },
+       "figures": "none",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 1
+      },
+      {
+       "good": false,
+       "say": "Now both middle voices have G. The chord could be major or minor, and nobody knows.",
+       "part": true,
+       "voices": {
+        "first": "B4:q | C5:h B4:q",
+        "second": "F4:q | G4:h G4:q",
+        "third": "D4:q | G4:h D4:e F4:e",
+        "fourth": "D3:q | C3:q E3:q G3:q"
+       },
+       "figures": "none",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 1,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "With the fifth in the bass, a chord isn’t at rest",
+     "id": "mv-fourth",
+     "text": "Such a chord has a 4 and a 6 above the bass. It has two good places. One is in a close, over a bass that stays for the next chord. The other is in passing, when the bass walks through it by step. A diminished chord is weak as well when its root is in the bass.",
+     "marks": [
+      "hSixFour",
+      "hDiminished"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "In a close, from “Herzlich tut mich verlangen”. After the bar line G, B and D stand over a D. The bass stays, and the two middle voices go down to F♯ and A.",
+       "part": true,
+       "voices": {
+        "first": "B4:q C#5:q | D5:h",
+        "second": "D4:q G4:q | G4:q F#4:e E4:e",
+        "third": "B3:e A3:e G3:e A3:e | B3:q A3:e G3:e",
+        "fourth": "G3:e F#3:e E3:q | D3:h"
+       },
+       "figures": "none",
+       "key": "D major",
+       "signature": 2,
+       "time": 4,
+       "upbeat": 2
+      },
+      {
+       "good": true,
+       "say": "In passing, from the same chorale. The bass walks down B, A, G, and the chord over A is D major.",
+       "part": true,
+       "voices": {
+        "first": "F#4:q | G4:q F#4:q E4:q",
+        "second": "D4:q | D4:e C#4:e D4:q D4:q",
+        "third": "A3:q | G3:q A3:q B3:q",
+        "fourth": "D3:e C#3:e | B2:q A2:q G2:q"
+       },
+       "figures": "none",
+       "key": "D major",
+       "signature": 2,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": false,
+       "say": "From “Nun preiset alle Gottes Barmherzigkeit”. We changed a G in the second voice to A. When the bass leaps up to E, that makes A minor with its fifth in the bass. Right after it the bass leaps away again.",
+       "part": true,
+       "voices": {
+        "first": "B4:q | C5:h B4:q",
+        "second": "F4:q | A4:h G4:q",
+        "third": "D4:q | E4:h D4:e F4:e",
+        "fourth": "D3:q | C3:q E3:q G3:q"
+       },
+       "figures": "none",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 1,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A line ends on a plain triad",
+     "id": "mv-last",
+     "text": "At the pause everybody takes a breath. A dissonance would keep the music going. In the 1,013 lines Bach ends on something else than a triad only seven times.",
+     "marks": [
+      "hLast"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of “Seelenbräutigam, Jesu, Gottes Lamm”, on E major.",
+       "voices": {
+        "first": "A4:q | B4:h",
+        "second": "E4:e F#4:e | G#4:h",
+        "third": "C#4:q | E4:h",
+        "fourth": "A2:q | E3:h"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": false,
+       "say": "The third voice ends on D. That makes a seventh, and it wants to go down to C♯.",
+       "voices": {
+        "first": "A4:q | B4:h",
+        "second": "E4:e F#4:e | G#4:h",
+        "third": "C#4:q | D4:h",
+        "fourth": "A2:q | E3:h"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A raised or lowered note stays in its voice",
+     "id": "mv-cross",
+     "text": "You may use sharps and flats that aren’t in the key, when they lead to one of its chords. A raised note usually goes up a semitone. If B♭ becomes B, or C becomes C♯, let the same voice do it. Two voices that contradict one another sound wrong. It happens in only 15 of the lines that we compared.",
+     "marks": [
+      "hCross"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From “Herzlich tut mich verlangen”. The bass goes from C up to C♯ and on to D, all in one voice.",
+       "part": true,
+       "voices": {
+        "first": "E4:q | A4:q G4:q F4:q E4:q",
+        "second": "B3:q | E4:q E4:q D4:q C#4:q",
+        "third": "G#3:q | A3:q Bb3:q A3:q G3:q",
+        "fourth": "D3:q | C3:q C#3:q D3:q E3:q"
+       },
+       "figures": "none",
+       "key": "E phrygian",
+       "signature": 0,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": false,
+       "say": "The third voice has just sung B♭, and now the second comes with a B.",
+       "part": true,
+       "voices": {
+        "first": "E4:q | A4:q G4:q F4:q E4:q",
+        "second": "B3:q | E4:q E4:q B3:q C#4:q",
+        "third": "G#3:q | A3:q Bb3:q A3:q G3:q",
+        "fourth": "D3:q | C3:q C#3:q D3:q E3:q"
+       },
+       "figures": "none",
+       "key": "E phrygian",
+       "signature": 0,
+       "time": 4,
+       "upbeat": 1,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "middle-lines": {
+   "title": "Two melodies in the middle",
+   "intro": "Forkel writes that Bach saw the voices as “so many persons engaged in conversation”. So look at the second and the third voice as two people who have something to say.",
+   "rules": [
+    {
+     "rule": "Stay, or take the nearest note",
+     "id": "mv-stay",
+     "text": "If the next chord has the note that you are singing, you can keep it. Otherwise look a step up or down. In the lines that we compared, Bach’s middle voices stay or move a step three times out of four.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The first line of “Nun danket alle Gott”. The second voice sings A from beginning to end, and the third only goes up a step and back. All the movement is in the bass.",
+       "voices": {
+        "first": "E5:q | E5:q E5:q F#5:q F#5:q | E5:h",
+        "second": "A4:q | A4:q A4:q A4:q A4:q | A4:h",
+        "third": "C#4:q | C#4:q C#4:q D4:q D4:q | C#4:h",
+        "fourth": "A2:q | A3:e B3:e C#4:e A3:e D3:e E3:e F#3:e D3:e | A3:h"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": true,
+       "say": "From “Vater unser im Himmelreich”. Here the middle voices go up and down with the tune.",
+       "part": true,
+       "voices": {
+        "first": "A4:q | C5:q D5:e E5:e F5:q E5:q",
+        "second": "D4:q | E4:q G4:q A4:q G4:q",
+        "third": "F3:q | A3:q Bb3:q C4:q Bb3:e C4:e",
+        "fourth": "D3:q | A3:q G3:q F3:q G3:e A3:e"
+       },
+       "figures": "none",
+       "key": "D minor",
+       "signature": -1,
+       "time": 4,
+       "upbeat": 1
+      }
+     ]
+    },
+    {
+     "rule": "Every note comes from somewhere and goes somewhere",
+     "id": "mv-way",
+     "text": "Forkel says of Bach’s lessons: “If he came upon one whose derivation or destination was not perfectly clear he struck it out as faulty.” That is most important for a dissonance. A held note must have been there before, and has to go down a step, as in the figured basses.",
+     "marks": [
+      "hPrepare",
+      "hResolve"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From “Wie schön leuchtet der Morgenstern”. The second voice holds its D over the A in the bass, and then goes down to C♯.",
+       "voices": {
+        "first": "F#4:q | E4:h D4:q",
+        "second": "D4:q | D4:q C#4:q A3:q",
+        "third": "A3:q | A3:q. G3:e F#3:q",
+        "fourth": "D3:q | A2:h D3:q"
+       },
+       "figures": "none",
+       "key": "D major",
+       "signature": 2,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": false,
+       "say": "The D stays too long, and then leaps down to A. Where was it going?",
+       "voices": {
+        "first": "F#4:q | E4:h D4:q",
+        "second": "D4:q | D4:q D4:q A3:q",
+        "third": "A3:q | A3:q. G3:e F#3:q",
+        "fourth": "D3:q | A2:h D3:q"
+       },
+       "figures": "none",
+       "key": "D major",
+       "signature": 2,
+       "time": 4,
+       "upbeat": 1,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Listen to the middle by itself",
+     "id": "mv-alone",
+     "text": "“Even in his four-part writing”, says Forkel, “we can, not infrequently, leave out the upper and lower parts and still find the middle parts melodious and agreeable.” Try it in the exercises: choose only the second and the third voice, and play them.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The last line of “Nun komm, der Heiden Heiland”. Follow the second voice: it climbs from E♯ to B, and comes down again at the end.",
+       "voices": {
+        "first": "B4:q B4:q A4:q D5:q | C#5:e B4:e C#5:q B4:h",
+        "second": "F#4:q E#4:q F#4:e G#4:e A4:e B4:e | F#4:e B4:q A#4:e F#4:h",
+        "third": "D4:q C#4:e B3:e C#4:q F#4:q | E4:e D4:e C#4:s D4:s E4:e D#4:h",
+        "fourth": "B3:e A3:e G#3:q F#3:e E3:e F#3:e G#3:e | A#3:e B3:e F#3:q B2:h"
+       },
+       "figures": "none",
+       "key": "B minor",
+       "signature": 2,
+       "time": 4,
+       "upbeat": 0
+      }
+     ]
+    }
+   ]
+  },
+  "middle-more": {
+   "title": "Further practice",
+   "intro": "More lines from Bach’s chorales, without figures.",
    "groups": {
     "lines": "Write the two middle voices"
    }

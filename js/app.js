@@ -736,6 +736,7 @@ const markText = (m) => {
   if (m.voices) values.voices = listed(m.voices.map((v) => voiceNames[v]));
   if (m.chord) Object.assign(values, chordWords(m.chord));
   if (m.n) values.note = pretty(m.n);
+  if (m.sounds) values.notes = listed([...new Set(m.sounds.map(pretty))]);
   if (m.asked) values.asked = pretty(m.asked);
   if (m.number) values.number = words.number[m.number];
   if (values.interval) values.anInterval = withArticle(values.interval);
@@ -909,12 +910,28 @@ const signOf = ({ number, alter, alone }) => ({ 1: '♯', 0: '♮', '-1': '♭' 
 const chordWords = ({ bass, word, notes }) => ({ bass: pretty(bass), figure: listed(harmony.figuresIn(word).map(signOf)), notes: listed(notes.map(({ n }) => pretty(n))) });
 // What the figure at this place asks for.
 function askedFor(i) {
+  if (ex.free) return chosenChord(i);
   const beat = harmony.beatOf(shown(), i), { chord } = beat, figures = harmony.figuresIn(chord.word);
   const stays = ex.beats[ex.beats.indexOf(beat) - 1]?.chord === chord;
   const key = stays ? 'stays' : !figures.length ? 'plain' : figures.length === 1 && figures[0].alone ? 'sign' : chord.sixth ? 'sixth' : 'others';
-  const tense = chord.tense.map((number) => fill(words.asked[harmony.HELD.includes(number) ? 'held' : 'tense'], { note: pretty(chord.notes.find((c) => c.number === number).n) }));
-  if (chord.notes.some(({ number }) => number === 2)) tense.push(words.asked.tenseBass);
-  return [fill(words.asked[key], chordWords(chord)), ...tense].join(' ');
+  return [fill(words.asked[key], chordWords(chord)), ...tenseWords(chord)].join(' ');
+}
+// Which note of the chord is the dissonance, and where it goes.
+const tenseWords = (chord) => [
+  ...chord.tense.map((number) => fill(words.asked[harmony.HELD.includes(number) ? 'held' : 'tense'], { note: pretty(chord.notes.find((c) => c.number === number).n) })),
+  ...(chord.notes.some(({ number }) => number === 2) ? [words.asked.tenseBass] : []),
+];
+
+// Without figures: the chord that you have chosen, or the ones that fit the tune and the bass.
+function chosenChord(i) {
+  const now = shown(), line = shownLine(), { bar, at } = now.slots[i], notes = harmony.chordAt(now, line, bar, at);
+  const chord = notes.every(Boolean) ? harmony.readChord(notes) : null, named = ({ root, kind }) => fill(words.asked[kind], { root: pretty(root) });
+  if (chord?.kind) {
+    const heard = [fill(words.asked.is, { notes: listed(chord.notes.map(({ n }) => pretty(n))), chord: chord.kind === 'held' ? words.asked.heldChord : named(chord) })];
+    return [...heard, ...tenseWords(chord)].join(' ');
+  }
+  const given = harmony.chordAt(now, line.map(() => null), bar, at), fits = harmony.possible(now, i);
+  return given[0] ? fill(words.asked[fits.length ? 'both' : 'neither'], { tune: pretty(given[0]), bass: pretty(given[3]), chords: listed(fits.map(named)) }) : '';
 }
 
 // The panel for one note in a chorale: what the figure asks for, and what the marks say.

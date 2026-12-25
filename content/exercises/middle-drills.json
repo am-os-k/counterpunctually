@@ -1,0 +1,13 @@
+[
+  {"id": "middle-1", "group": "single", "from": "middle-chorale-222-2", "changes": {"third 3": "G4"}, "choices": ["hNoChord", "hNoThird", "hParallel", "hResolve"]},
+  {"id": "middle-2", "group": "single", "from": "middle-chorale-32-1", "changes": {"second 3": "F#4"}, "choices": ["hNoThird", "hAugmented", "hNoChord", "hPrepare"]},
+  {"id": "middle-3", "group": "single", "from": "middle-chorale-40-3", "changes": {"third 4": "A3"}, "choices": ["hParallel", "hNoChord", "hWideLeap", "hNoThird"]},
+  {"id": "middle-4", "group": "single", "from": "middle-chorale-37-3", "changes": {"third 8": "E4"}, "choices": ["hNoThird", "hPrepare", "hParallel", "hResolve"]},
+  {"id": "middle-5", "group": "single", "from": "middle-chorale-14-1", "changes": {"second 3": "D#4"}, "choices": ["hNoThird", "hAugmented", "hNoChord", "hParallel"]},
+  {"id": "middle-6", "group": "single", "from": "middle-chorale-32-1", "changes": {"second 2": "B4"}, "choices": ["hPrepare", "hResolve", "hNoThird", "hWideLeap"]},
+  {"id": "middle-7", "group": "single", "from": "middle-chorale-21-1", "changes": {"second 4": "B3"}, "choices": ["hNoChord", "hParallel", "hCross", "hAugmented"], "counts": ["hCross"]},
+  {"id": "middle-8", "group": "single", "from": "middle-chorale-222-3", "changes": {"third 3": "G4"}, "choices": ["hParallel", "hWideLeap", "hNoThird", "hNoChord"]},
+  {"id": "middle-mixed-1", "group": "mixed", "from": "middle-chorale-14-6", "changes": {"second 4": "B3", "second 8": "G3"}, "choices": ["hNoChord", "hNoThird", "hResolve", "hParallel", "hAugmented"]},
+  {"id": "middle-mixed-2", "group": "mixed", "from": "middle-chorale-28-4", "changes": {"third 5": "D4", "third 11": "B3"}, "choices": ["hAugmented", "hParallel", "hNoChord", "hNoThird", "hPrepare"]},
+  {"id": "middle-mixed-3", "group": "mixed", "from": "middle-chorale-2-1", "changes": {"second 4": "A4", "second 7": "E4"}, "choices": ["hPrepare", "hResolve", "hNoThird", "hNoChord", "hWideLeap"]}
+]

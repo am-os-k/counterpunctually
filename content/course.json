@@ -1669,6 +1669,91 @@
   ]
  },
  {
+  "id": "middle",
+  "address": "middle-voices",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "middle-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "middle-chords",
+     "middle-lines"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "middle-1",
+     "middle-2",
+     "middle-3",
+     "middle-4",
+     "middle-5",
+     "middle-6",
+     "middle-7",
+     "middle-8",
+     "middle-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "middle-one-141-1",
+     "middle-one-79-3",
+     "middle-chorale-300-3",
+     "middle-chorale-292-3",
+     "middle-chorale-292-2"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "middle-mixed-2",
+     "middle-mixed-3",
+     "middle-chorale-204-1",
+     "middle-chorale-204-2",
+     "middle-chorale-204-3",
+     "middle-chorale-204-4"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "middle-more",
+    "groups": {
+     "lines": [
+      "middle-chorale-141-1",
+      "middle-chorale-79-3",
+      "middle-chorale-222-2",
+      "middle-chorale-222-3",
+      "middle-chorale-40-3",
+      "middle-chorale-14-1",
+      "middle-chorale-14-6",
+      "middle-chorale-21-1",
+      "middle-chorale-37-3",
+      "middle-chorale-32-1",
+      "middle-chorale-2-1",
+      "middle-chorale-28-4",
+      "middle-chorale-2-2",
+      "middle-chorale-19-1",
+      "middle-chorale-31-1",
+      "middle-chorale-35-1",
+      "middle-chorale-42-3",
+      "middle-chorale-45-5",
+      "middle-chorale-49-3",
+      "middle-chorale-49-4",
+      "middle-chorale-27-5",
+      "middle-chorale-183-3",
+      "middle-chorale-190-5"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "free"
  },
  {

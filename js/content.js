@@ -22,7 +22,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   quartet4Fux, quartet4One, quartet4Drills,
   quartet5Fux, quartet5One, quartet5Drills,
   imitationWords, imitations, imitationDrills,
-  harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills] = await Promise.all([
+  harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills, middleBach, middleOne, middleDrills] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills',
@@ -43,6 +43,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'en/imitation', 'exercises/imitation', 'exercises/imitation-drills',
   'en/harmony', 'exercises/figured-bach', 'exercises/figured-one', 'exercises/figured-drills',
   'exercises/figured2-bach', 'exercises/figured2-one', 'exercises/figured2-drills',
+  'exercises/middle-bach', 'exercises/middle-one', 'exercises/middle-drills',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
@@ -67,9 +68,9 @@ const onMelodies = Object.fromEntries(Object.keys(answered).map((kind) => [kind,
 const followed = imitations.map((e) => ({ ...e, write: [e.leads === 'upper' ? 'lower' : 'upper'] }));
 const imitated = [...followed, ...imitations.filter((e) => e.both).map((e) => ({ ...e, id: `${e.id}-both` }))];
 
-// Lines of Bach's chorales over a figured bass. In some you add only one voice, and the other three are his.
-const bach = [...figuredBach, ...figured2Bach];
-const chorales = [...bach, ...[...figuredOne, ...figured2One].map((e) => ({ ...bach.find((whole) => whole.id === e.of), ...e }))];
+// Lines of Bach's chorales over a figured bass, and without figures. In some you add only one voice, and the other three are his.
+const bach = [...figuredBach, ...figured2Bach, ...middleBach];
+const chorales = [...bach, ...[...figuredOne, ...figured2One, ...middleOne].map((e) => ({ ...bach.find((whole) => whole.id === e.of), ...e }))];
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
 export const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...species2Fux, ...species2Drills,
@@ -88,7 +89,7 @@ export const exercises = [...melodies, ...masters, ...intervals, ...speciesExerc
   ...quartet4Fux, ...quartet4One, ...quartet4Drills,
   ...quartet5Fux, ...quartet5One, ...quartet5Drills,
   ...imitated, ...imitationDrills,
-  ...chorales, ...figuredDrills, ...figured2Drills,
+  ...chorales, ...figuredDrills, ...figured2Drills, ...middleDrills,
   ...Object.values(onMelodies).flat()];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
@@ -135,7 +136,7 @@ export const stepOf = (e) => placed.get(e);
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
-const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?|canon)-/, '');
+const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?|middle)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?|middle|canon)-/, '');
 for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
 
 // The path you follow with "Next": everything except the exercises for further practice.

@@ -3,13 +3,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { check, chordOver, figuresIn, judge, makeExercise, openAt, sameAsAnswer, timeOf } from '../js/harmony.js';
+import { candidates, check, chordOver, figuresIn, judge, makeExercise, openAt, possible, readChord, sameAsAnswer, timeOf } from '../js/harmony.js';
 import { makeDrill, allFound, guessBar } from '../js/drills.js';
 import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
-const [bach, one, drills] = ['bach', 'one', 'drills'].map((name) => ['figured', 'figured2'].flatMap((part) => read(`content/exercises/${part}-${name}.json`)));
+const [bach, one, drills] = ['bach', 'one', 'drills'].map((name) => ['figured', 'figured2', 'middle'].flatMap((part) => read(`content/exercises/${part}-${name}.json`)));
 const words = read('content/en/harmony.json');
 const chorale = (id) => bach.find((e) => e.id === 'figured-chorale-' + id);
 const all = [...bach, ...one.map((e) => ({ ...bach.find((whole) => whole.id === e.of), ...e }))];
@@ -28,7 +28,7 @@ for (const data of all) {
   test(`${data.id}: all voices are equally long, and Bach's own notes have no mistake`, () => {
     const ex = makeExercise({ ...data, whole: true });
     assert.equal(new Set(ex.sung.map((notes) => notes.at(-1).end)).size, 1);
-    assert.equal(data.figures.split(' ').length * 4, ex.sung[0].at(-1).end - ex.sung[0][0].start);
+    if (!ex.free) assert.equal(data.figures.split(' ').length * 4, ex.sung[0].at(-1).end - ex.sung[0][0].start);
     assert.deepEqual(check(ex, ex.answer).mistakes, []);
   });
   test(`${data.id}: guided mode never leads to a dead end, whichever of its notes you take`, () => {
@@ -82,6 +82,35 @@ test('a dissonance is held over, stays with one voice and goes down a step', () 
   assert.deepEqual(chordOver(note('F3'), '64', 0).tense, []);
 });
 
+test('without figures the notes are read as a chord', () => {
+  const chord = (...names) => readChord(names.map(note)), kind = (...names) => { const c = chord(...names); return c && (c.bare ? 'bare' : `${c.root.name[0]} ${c.kind} ${c.tense}`); };
+  assert.equal(kind('G4', 'E4', 'C4', 'C3'), 'C major ');
+  assert.equal(kind('G4', 'C4', 'G3', 'E3'), 'C major ');
+  assert.equal(kind('A4', 'C4', 'A3', 'E3'), 'A minor ');
+  assert.equal(kind('F4', 'D4', 'B3', 'G3'), 'G seventh 7');
+  assert.equal(kind('F4', 'D4', 'G3', 'B2'), 'G seventh 5');
+  assert.equal(kind('G4', 'F4', 'C4', 'C3'), 'C held 4');
+  assert.equal(kind('G4', 'C4', 'G3', 'C3'), 'bare');
+  assert.equal(kind('G4', 'F#4', 'E4', 'C3'), null);
+  assert.equal(kind('G#4', 'E4', 'C4', 'C3'), null); // an augmented triad
+});
+
+test('without figures: the chords that fit the tune and the bass, and the notes to choose from', () => {
+  const ex = makeExercise(bach.find((e) => e.id === 'middle-chorale-141-1'));
+  assert.deepEqual(possible(ex, 2).map(({ root, kind }) => `${root.name[0]}${root.name[1] === '#' ? '#' : ''} ${kind}`).sort(), ['C# minor', 'E major']);
+  const names = candidates(ex, 0).map((n) => n.name);
+  assert.ok(names.includes('D#4') && names.includes('G4'));
+  assert.ok(!names.includes('Bb3') && !names.includes('F4'));
+  const { reasons } = judge(ex, ex.slots.map(() => null), 2, note('A4'));
+  assert.deepEqual(reasons.map((m) => m.id), ['hNoChord']);
+});
+
+test('without figures a line ends on a plain triad', () => {
+  const ex = makeExercise({ ...bach.find((e) => e.id === 'middle-chorale-141-1'), whole: true });
+  const line = [...ex.answer.slice(0, -1), note('D4')];
+  assert.deepEqual(check(ex, line).mistakes.map((m) => m.id), ['hLast']);
+});
+
 // What is wrong, and in which bars.
 const expected = {
   'figured-1': 'hSign 1', 'figured-2': 'hNoThird 2', 'figured-3': 'hForeign 1', 'figured-4': 'hParallel 2', 'figured-5': 'hNoFigure 1',
@@ -89,6 +118,9 @@ const expected = {
   'figured-mixed-1': 'hSign 1, hNoThird 2', 'figured-mixed-2': 'hForeign 1, hNoThird 2', 'figured-mixed-3': 'hNoThird 1, hSign 2',
   'figured2-1': 'hNoFigure 2', 'figured2-2': 'hPrepare 2', 'figured2-3': 'hResolve 2', 'figured2-4': 'hNoFigure 1', 'figured2-5': 'hResolveSeventh 1',
   'figured2-6': 'hPrepareSeventh 1', 'figured2-7': 'hResolve 2', 'figured2-8': 'hParallel 1',
+  'middle-1': 'hNoThird 2', 'middle-2': 'hNoChord 1', 'middle-3': 'hParallel 1', 'middle-4': 'hResolve 2', 'middle-5': 'hAugmented 1',
+  'middle-6': 'hPrepare 1', 'middle-7': 'hCross 1', 'middle-8': 'hWideLeap 2',
+  'middle-mixed-1': 'hNoChord 1, hNoThird 2', 'middle-mixed-2': 'hParallel 1, hNoThird 2', 'middle-mixed-3': 'hNoThird 1, hResolve 2',
   'figured2-mixed-1': 'hNoFigure 0, hPrepare 2', 'figured2-mixed-2': 'hNoFigure 1, hResolve 2', 'figured2-mixed-3': 'hNoFigure 1, hNoThird 2',
 };
 test('each exercise with mistakes has exactly the ones it is meant to have, and Bach repairs them', () => {
