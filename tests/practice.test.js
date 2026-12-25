@@ -15,13 +15,14 @@ import * as trio4 from '../js/trio4.js';
 import * as trio5 from '../js/trio5.js';
 import * as florid from '../js/florid.js';
 import * as quartet from '../js/quartet.js';
+import * as quartet2 from '../js/quartet2.js';
 import { placesFor } from '../js/practice.js';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url));
 globalThis.fetch = async (path) => new Response(read(path));
 const { exercises, linesAgainst } = await import('../js/content.js');
 const collection = JSON.parse(read('content/exercises/melodies.json'));
-const KINDS = [1, 2, 3, 4, 5, 'trio', 'trio2', 'trio3', 'trio4', 'trio5', 'quartet'];
+const KINDS = [1, 2, 3, 4, 5, 'trio', 'trio2', 'trio3', 'trio4', 'trio5', 'quartet', 'quartet2', 'quartet3', 'quartet4', 'quartet5'];
 
 test('only an old teacher gives an answer, and every melody can be used everywhere', () => {
   for (const e of exercises.filter((e) => (e.cantus && e.position) || (e.voices && e.write))) {
@@ -56,7 +57,8 @@ function goThrough(e, { makeExercise, check, judge, openAt, openNotes }, turn = 
 
 // Fifth species is all species together, so there a line in half notes from fourth species has to do.
 const rules = { 1: species1, 2: shorter, 3: shorter, 4: shorter, trio, trio2: { ...trio2, makeExercise: trio.makeExercise }, trio3: { ...trio3, makeExercise: trio.makeExercise },
-  trio4: { ...trio4, makeExercise: trio.makeExercise }, quartet: { ...quartet, makeExercise: trio.makeExercise } };
+  trio4: { ...trio4, makeExercise: trio.makeExercise }, quartet: { ...quartet, makeExercise: trio.makeExercise },
+  quartet2: { ...quartet2, makeExercise: trio.makeExercise }, quartet3: { ...trio3, makeExercise: trio.makeExercise }, quartet4: { ...trio4, makeExercise: trio.makeExercise } };
 for (const kind of KINDS.filter((kind) => rules[kind])) {
   test(`${kind}: there is always a way from the first note to the last`, () => {
     const made = collection.flatMap((melody) => linesAgainst(melody, kind)).filter(({ by }) => !by).map(({ e }) => e);

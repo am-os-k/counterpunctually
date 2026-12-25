@@ -10,6 +10,7 @@ import * as three3 from './trio3.js';
 import * as three4 from './trio4.js';
 import * as three5 from './trio5.js';
 import * as four from './quartet.js';
+import * as four2 from './quartet2.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from './drills.js';
@@ -35,7 +36,7 @@ const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
 const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
 const inFour = ex.names === three.FOUR;
 const voiceNames = inFour ? ui.fourVoiceNames : ui.voiceNames;
-const threeRules = (inFour ? [four] : [three, three2, three3, three4, three5])[ex.trio - 1];
+const threeRules = [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
 // A melody by itself and each species have their own rules.
 const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;

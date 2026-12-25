@@ -43,12 +43,12 @@ const countOf = (trio) => (trio === 3 ? 4 : 2);
 // Where the notes of each voice stand: { bar, at, length }. The voice that moves may come in after a rest.
 // In fifth species its notes have the lengths that "rhythm" says, and "start" when it comes in: see rhythm.js.
 // Fux sometimes gives a voice of whole notes two halves in a bar, or the moving voice one whole note at the close. Then
-// "divided" has the rhythm of the first, and "rhythm" that of the second.
+// "divided" has the rhythm of the first, and "rhythm" that of the second. An "h" by itself in the first bar comes after a rest.
 export function tracksOf({ voices, trio, moving: name, rhythm, start, rest, divided = {} }) {
   const names = namesOf(voices), moving = names.indexOf(name), count = countOf(trio); // -1 when there is none
   const bars = names.map((each) => each !== name && !divided[each] && voices[each]?.length).find(Boolean);
   const inMotion = (each) => (trio === 5 || rhythm ? slotsFrom(rhythm ?? plainRhythm(bars), start) : slotsOf(bars, rest ?? voices[each].length === count * (bars - 1), count));
-  const tracks = names.map((each, voice) => (voice === moving ? inMotion(each) : divided[each] ? slotsFrom(divided[each], 0) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
+  const tracks = names.map((each, voice) => (voice === moving ? inMotion(each) : divided[each] ? slotsFrom(divided[each], divided[each].startsWith('h ') ? undefined : 0) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
   return { tracks, moving };
 }
 

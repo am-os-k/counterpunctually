@@ -8,7 +8,7 @@ import { interval } from './music.js';
 import { isRaisedLeadingNote, motion } from './species1.js';
 import { isSixthRaised } from './shorter.js';
 import { placeOf, chordAt, chordKind, leapMarks, leadsHome, FOUR } from './trio.js';
-import { barMarks, moveMarks, isAbout, isClash, LOWEST, others } from './chords.js';
+import { barMarks, moveMarks, isKind, isClash, LOWEST, others } from './chords.js';
 import { rulesOf } from './trio-line.js';
 
 const lastBar = (ex) => ex.cantus.length - 1;
@@ -38,14 +38,14 @@ function noteMarks(ex, k, chord) {
   const { bar, at } = slotOf(ex, k);
   const first = k === 0 || at === 0;
   return barMarks(ex, bar, chord, at).filter((m) => {
-    if (isAbout(m, 'Bare', 'NoThird', 'Thin')) return false; // see wholeMarks
-    if (isAbout(m, 'Close')) return isClose(ex, k);
+    if (isKind(m, 'Bare', 'NoThird', 'Thin')) return false; // see wholeMarks
+    if (isKind(m, 'Close')) return isClose(ex, k);
     // On the way up to the leading note of Aeolian the note before it is raised as well.
     if (m.id.startsWith('foreignNote') && inClosingBar(ex, k) && at > 0 && isSixthRaised(ex, chord[m.voices[0]])) return false;
     if (first) return true;
     if (!m.voices.includes(ex.moving)) return false; // said at the first note
     if (isClash(m)) return endsHere(ex, k) && clashes(ex, chord, bar, at).some((c) => c.id === m.id); // see turnMarks
-    return !isAbout(m, 'Unison', 'Crossing', 'Apart', 'Start');
+    return !isKind(m, 'Unison', 'Crossing', 'Apart', 'Start');
   });
 }
 

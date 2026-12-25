@@ -156,9 +156,57 @@
     "more": "More melodies, answers and mistakes."
    }
   },
-  "moreVoices": {
-   "title": "Four voices, second to fifth species",
-   "about": "The other species once more, now with four voices."
+  "quartet2": {
+   "title": "Four voices, second species",
+   "about": "One of the four voices moves in half notes.",
+   "done": "You have finished second species in four voices. You can find two notes in a bar that agree with three others, which Joseph thought the hardest thing he had met.",
+   "steps": {
+    "ideas": "Why two notes against three are so hard to find, and what the trouble is good for.",
+    "examples": "Full chords, passing notes over three voices, and a close that may stop moving.",
+    "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
+    "practice": "First add the moving voice to two of Fux’s, and then write three voices yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies, answers and mistakes."
+   }
+  },
+  "quartet3": {
+   "title": "Four voices, third species",
+   "about": "One of the four voices runs in quarter notes.",
+   "done": "You have finished third species in four voices. You can start each bar with a full chord and let one voice run on from there.",
+   "steps": {
+    "ideas": "What a quick voice needs from the three that stand still.",
+    "examples": "A full chord on the first note, a line that passes through, and faults that must be borne.",
+    "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
+    "practice": "First add the quick voice to two of Fux’s, and then write three voices yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies, answers and mistakes."
+   }
+  },
+  "quartet4": {
+   "title": "Four voices, fourth species",
+   "about": "Held notes, with a full chord around them.",
+   "done": "You have finished fourth species in four voices. You can find the chord around a held note, and you know when a whole note has to give way.",
+   "steps": {
+    "ideas": "What the other voices do while one is late.",
+    "examples": "The chord around a held note, a whole note that is divided, and what Fux would improve.",
+    "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
+    "practice": "First add the held voice to two of Fux’s, and then write three voices yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies, answers and mistakes."
+   }
+  },
+  "quartet5": {
+   "title": "Four voices, fifth species",
+   "about": "One free voice over three that carry it, and then all species at once.",
+   "done": "You have finished fifth species in four voices, and with it the whole course that Fux gives for the species. Aloysius would now lead you to imitation and fugue.",
+   "steps": {
+    "ideas": "How the four species come together, and how long to practise them.",
+    "examples": "A free voice, three others, and Fux’s example with all species at once.",
+    "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
+    "practice": "First add the free voice to two of Fux’s, and then write three voices yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies, answers and mistakes."
+   }
   },
   "imitation": {
    "title": "Imitation",
@@ -9900,6 +9948,2484 @@
    "title": "Write with any melody",
    "intro": "The same melodies as before, now with three voices of your own. The melody can be in any of the four voices. Where a teacher’s name stands beside a button, you can compare your line with that teacher’s answer when yours is finished. The other melodies have no answer, only the checker.",
    "write": "quartet",
+   "studies": "cantus-study"
+  },
+  "quartet2-ideas": {
+   "title": "The ideas",
+   "html": "quartet2-ideas",
+   "questions": [
+    {
+     "ask": "With how many notes must each of the two halves agree?",
+     "answers": [
+      "One",
+      "Two",
+      "Three"
+     ],
+     "right": 2,
+     "why": "The two others and the melody all have whole notes. Fux says that this obligation is what makes the species so heavy."
+    },
+    {
+     "ask": "What are these exercises for, according to Aloysius?",
+     "answers": [
+      "They are pieces to perform",
+      "They teach you to make notes agree",
+      "They train the fingers"
+     ],
+     "right": 1,
+     "why": "They were invented “not for use, but for exercise”, like spelling out syllables before you can read."
+    },
+    {
+     "ask": "The moving voice can’t find two good halves in the last bar but one. What does Fux do?",
+     "answers": [
+      "He gives it a whole note",
+      "He leaves the bar empty",
+      "He writes a dissonance without preparing it"
+     ],
+     "right": 0,
+     "why": "He does it in two of his four answers."
+    },
+    {
+     "ask": "Where should the chord be complete?",
+     "answers": [
+      "Only in the last bar",
+      "In the second half of each bar",
+      "On the strong half, if you can"
+     ],
+     "right": 2,
+     "why": "In Fux’s four answers that is so in 34 of the 36 bars between the first and the last."
+    }
+   ]
+  },
+  "quartet2-chords": {
+   "title": "Two halves against three voices",
+   "intro": "The three whole notes make most of the chord. The moving voice completes it, and then finds a second note that still fits.",
+   "rules": [
+    {
+     "rule": "Complete the chord on the strong half",
+     "id": "quartet2-full",
+     "text": "With three other voices there is hardly an excuse. In Fux’s answers the chord is full on the strong half in 34 of 36 bars, and once it becomes full in the second half.",
+     "marks": [
+      "quartetBare"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s second example. Each strong half has its third and its fifth or sixth.",
+       "voices": {
+        "first": [
+         "F4",
+         "A4",
+         "B4",
+         "C5",
+         "G4",
+         "B4"
+        ],
+        "second": [
+         "D4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "F3",
+         "G3",
+         "G3"
+        ],
+        "fourth": [
+         "D3",
+         "D3",
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 2,
+       "moving": "first",
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "In the second bar there is only D and A, from beginning to end. The moving voice could have brought the third.",
+       "voices": {
+        "first": [
+         "A4",
+         "C5",
+         "A4",
+         "D5",
+         "C5",
+         "E5",
+         "D5"
+        ],
+        "second": [
+         "E4",
+         "D4",
+         "E4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "A2",
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "first",
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Pass by step",
+     "id": "quartet2-pass",
+     "text": "A dissonance in the weak half is still a bridge between two notes a third apart. Step onto it and step off it, in the same direction.",
+     "marks": [
+      "trioPassLeap",
+      "trioPassBack"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Fux’s first example. The A in the third voice clashes with G and B for a moment, on its way from B to G.",
+       "voices": {
+        "first": [
+         "D4",
+         "G4",
+         "F4"
+        ],
+        "second": [
+         "G3",
+         "B3",
+         "D4"
+        ],
+        "third": [
+         "B3",
+         "A3",
+         "G3",
+         "E3",
+         "A3"
+        ],
+        "fourth": [
+         "G3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "third"
+      },
+      {
+       "good": false,
+       "say": "The moving voice steps to an A, which clashes with the G and the B below it, and then leaps away.",
+       "voices": {
+        "first": [
+         "B4",
+         "A4",
+         "E5",
+         "B4",
+         "D5"
+        ],
+        "second": [
+         "D4",
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "G3",
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "G3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "first",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "first"
+       ]
+      },
+      {
+       "good": false,
+       "say": "Here it touches a D and turns back.",
+       "voices": {
+        "first": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "second": [
+         "C4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "E3",
+         "D3",
+         "E3",
+         "C4",
+         "A3"
+        ],
+        "fourth": [
+         "A2",
+         "C3",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "third",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "third"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The lowest voice can pass too",
+     "id": "quartet2-low",
+     "text": "Then three voices hang for a moment over a note that isn’t theirs. The first note of the bar is still in your ear, so the chord stays what it was.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From the third example, with the melody in the third voice. In the first of these bars the lowest voice passes through F on its way from G to E.",
+       "voices": {
+        "first": [
+         "D5",
+         "E5",
+         "F5"
+        ],
+        "second": [
+         "B4",
+         "B4",
+         "D5"
+        ],
+        "third": [
+         "D4",
+         "G4",
+         "F4"
+        ],
+        "fourth": [
+         "G3",
+         "F3",
+         "E3",
+         "G3",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "fourth"
+      }
+     ]
+    }
+   ]
+  },
+  "quartet2-beats": {
+   "title": "From one strong half to the next",
+   "intro": "Four voices make six pairs. The moving voice is in three of them.",
+   "rules": [
+    {
+     "rule": "A small leap doesn’t hide two octaves",
+     "id": "quartet2-beats",
+     "text": "The strong halves follow each other in the ear. Only a leap of a fourth or more between them separates two octaves or fifths.",
+     "marks": [
+      "trioBeats"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux, going from bar 5 to bar 6. ",
+       "voices": {
+        "first": [
+         "E5",
+         "B4",
+         "D5"
+        ],
+        "second": [
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "first"
+      },
+      {
+       "good": false,
+       "say": "With C in place of B the first and the lowest voice make an octave in both strong halves.",
+       "voices": {
+        "first": [
+         "E5",
+         "C5",
+         "D5"
+        ],
+        "second": [
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "first",
+       "bars": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A third can still save two fifths",
+     "id": "quartet2-third",
+     "text": "Fux allows this with three voices, for the sake of the full chord, and he goes on doing it with four. The checker lets it pass and asks you to look again.",
+     "marks": [
+      "trioThirdLeap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Between the third and the lowest voice there is a fifth in each strong half, with a leap of a third between them.",
+       "voices": {
+        "first": [
+         "C5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "B4"
+        ],
+        "third": [
+         "E4",
+         "D4"
+        ],
+        "fourth": [
+         "A3",
+         "C4",
+         "G3"
+        ]
+       },
+       "trio": 2,
+       "moving": "fourth"
+      }
+     ]
+    },
+    {
+     "rule": "A hidden fifth for want of something better",
+     "id": "quartet2-need",
+     "text": "“Without the necessity of the semibreves” such places would be faults, says Fux. With three voices in whole notes there is sometimes no other way. Try the middle voices first, where it is heard less.",
+     "marks": [
+      "quartetHiddenNeed"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The second and the lowest voice go down together into a fifth, and the lowest one only steps. Fux lets it stand.",
+       "voices": {
+        "first": [
+         "F4",
+         "E4"
+        ],
+        "second": [
+         "D4",
+         "G3"
+        ],
+        "third": [
+         "A3",
+         "B3",
+         "C4"
+        ],
+        "fourth": [
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 2,
+       "moving": "third"
+      }
+     ]
+    }
+   ]
+  },
+  "quartet2-ends": {
+   "title": "Beginning and end",
+   "intro": "The moving voice begins late, and at the close it may stop moving.",
+   "rules": [
+    {
+     "rule": "Come in after a rest",
+     "id": "quartet2-rest",
+     "text": "The three others begin with a chord that can stand alone. Then the moving voice joins in.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of the third example. While the lowest voice rests, the D of the melody is the bass.",
+       "voices": {
+        "first": [
+         "D5",
+         "D5",
+         "C5"
+        ],
+        "second": [
+         "A4",
+         "A4",
+         "A4"
+        ],
+        "third": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "fourth": [
+         "D4",
+         "D3",
+         "F3",
+         "A3"
+        ]
+       },
+       "trio": 2,
+       "moving": "fourth",
+       "final": "D"
+      }
+     ]
+    },
+    {
+     "rule": "A whole note at the close",
+     "id": "quartet2-close",
+     "text": "Joseph couldn’t write the last bar but one under the strict rule. Look for two halves first. If you don’t find them, a whole note will do.",
+     "marks": [
+      "trioHeldEarly"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s second example. The moving voice stops on C♯.",
+       "voices": {
+        "first": [
+         "A4",
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "F3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "first",
+       "rhythm": "hh w w",
+       "start": 0,
+       "final": "D"
+      },
+      {
+       "good": true,
+       "say": "When the lowest voice moves, there is a way: it leaps down an octave from A to A.",
+       "voices": {
+        "first": [
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "A4",
+         "A4"
+        ],
+        "third": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "F3",
+         "A3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "fourth",
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "In the middle of a piece the half notes keep moving. Here the C is held over the bar line.",
+       "voices": {
+        "first": [
+         "A4",
+         "C5",
+         "C5",
+         "G4",
+         "B4"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "F3",
+         "G3",
+         "G3"
+        ],
+        "fourth": [
+         "D3",
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 2,
+       "moving": "first",
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "first"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "quartet2-more": {
+   "title": "Further practice",
+   "intro": "Aloysius leaves “the remaining examples of the modes” to be studied at home.",
+   "groups": {
+    "melodies": "Three voices with any melody",
+    "answers": "More answers by Fux",
+    "one": "Add one voice",
+    "mistakes": "More mistakes"
+   }
+  },
+  "quartet2-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies as before. One of your three voices has half notes. The other voices have whole notes. Where a teacher’s name stands beside a button, you can compare your line with that teacher’s answer when yours is finished. The other melodies have no answer, only the checker.",
+   "write": "quartet2",
+   "studies": "cantus-study"
+  },
+  "quartet3-ideas": {
+   "title": "The ideas",
+   "html": "quartet3-ideas",
+   "questions": [
+    {
+     "ask": "When should the chord be complete?",
+     "answers": [
+      "On the first quarter note",
+      "On the last quarter note",
+      "It makes no difference"
+     ],
+     "right": 0,
+     "why": "Aloysius praises Joseph for exactly this. In Fux’s eight answers it is so in 67 of 68 inner bars."
+    },
+    {
+     "ask": "Why did Fux double the third rather than write a unison?",
+     "answers": [
+      "A unison is forbidden everywhere",
+      "A unison takes away fullness, and the moving voice leaves its third at once",
+      "The third is easier to sing"
+     ],
+     "right": 1,
+     "why": "The moving voice wanders about, so its third isn’t heard through the whole bar. Another voice keeps it."
+    },
+    {
+     "ask": "Two whole notes move the same way into a fifth, and nothing better can be found. Where is that easier to bear?",
+     "answers": [
+      "Between the outer voices",
+      "In the middle voices",
+      "Nowhere"
+     ],
+     "right": 1,
+     "why": "Joseph notices it, and Aloysius agrees."
+    },
+    {
+     "ask": "Why is Phrygian the hardest mode here?",
+     "answers": [
+      "It has no melody by Fux",
+      "It begins on E",
+      "Its fifth note has no perfect fifth above it"
+     ],
+     "right": 2,
+     "why": "Aloysius says that it is the most difficult “for lack of the fifth”."
+    }
+   ]
+  },
+  "quartet3-chords": {
+   "title": "The chord on the first quarter",
+   "intro": "Three whole notes carry the harmony, and one voice runs around it.",
+   "rules": [
+    {
+     "rule": "Begin each bar with a full chord",
+     "id": "quartet3-full",
+     "text": "Then the three other notes are free to wander “by a level road” into the next bar. That is what Joseph is praised for.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of the example that Aloysius calls “an excellent proof of your progress”. The second voice runs over the melody in the lowest.",
+       "voices": {
+        "first": [
+         "F4",
+         "A4",
+         "G4",
+         "A4"
+        ],
+        "second": [
+         "D4",
+         "F4",
+         "E4",
+         "D4",
+         "C4",
+         "A3",
+         "C4",
+         "D4",
+         "E4",
+         "F4",
+         "G4",
+         "E4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "C4",
+         "F3"
+        ],
+        "fourth": [
+         "D3",
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "second",
+       "final": "D"
+      }
+     ]
+    },
+    {
+     "rule": "Keep the third in a voice that stays",
+     "id": "quartet3-third",
+     "text": "The moving voice may begin with the third, but a moment later it is gone. If a voice in whole notes has the third as well, the chord stays full.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph asks about the middle one of these bars. The B is there twice, in the first and the third voice.",
+       "voices": {
+        "first": [
+         "C5",
+         "E5",
+         "D5",
+         "C5",
+         "B4",
+         "G4",
+         "B4",
+         "D5",
+         "E5"
+        ],
+        "second": [
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "G3",
+         "B3",
+         "G3"
+        ],
+        "fourth": [
+         "C3",
+         "G3",
+         "E3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first"
+      },
+      {
+       "good": true,
+       "say": "The way he expected it, with a G in the third voice. It is allowed, says Aloysius, but it takes away “not a little from the fullness”. Listen to the end of the middle bar.",
+       "voices": {
+        "first": [
+         "C5",
+         "E5",
+         "D5",
+         "C5",
+         "B4",
+         "G4",
+         "B4",
+         "D5",
+         "E5"
+        ],
+        "second": [
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "G3",
+         "G3",
+         "G3"
+        ],
+        "fourth": [
+         "C3",
+         "G3",
+         "E3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first"
+      }
+     ]
+    }
+   ]
+  },
+  "quartet3-between": {
+   "title": "Four quarter notes",
+   "intro": "The rules are the ones you know. Now each note is heard against three others.",
+   "rules": [
+    {
+     "rule": "Pass by step",
+     "id": "quartet3-pass",
+     "text": "A dissonance stands between two consonances, and the line steps to it and from it.",
+     "marks": [
+      "trio3Leap",
+      "trio3Row"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The first bar of Fux’s first example. E and G pass between the notes of the chord.",
+       "voices": {
+        "first": [
+         "D4",
+         "E4",
+         "F4",
+         "G4",
+         "A4"
+        ],
+        "second": [
+         "D4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "F3"
+        ],
+        "fourth": [
+         "D3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first",
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "Now the line leaps away from the G.",
+       "voices": {
+        "first": [
+         "D4",
+         "F4",
+         "G4",
+         "D4",
+         "A4"
+        ],
+        "second": [
+         "D4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "F3"
+        ],
+        "fourth": [
+         "D3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first",
+       "final": "D",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "first"
+       ]
+      },
+      {
+       "good": false,
+       "say": "Two dissonances in a row. B clashes with the A below it, and C with the D.",
+       "voices": {
+        "first": [
+         "A4",
+         "B4",
+         "C5",
+         "D5",
+         "C5"
+        ],
+        "second": [
+         "F4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "F3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "first"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The cambiata",
+     "id": "quartet3-cambiata",
+     "text": "Step down to a dissonance, leap a third down to a consonance and step up again.",
+     "marks": [
+      "cambiataTurn"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. The D is a seventh above the E in the lowest voice. The line leaps down to B, and C♯ leads it on.",
+       "voices": {
+        "first": [
+         "E5",
+         "D5",
+         "B4",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first"
+      },
+      {
+       "good": false,
+       "say": "After the leap the line goes on down, and nobody comes back for the D.",
+       "voices": {
+        "first": [
+         "E5",
+         "D5",
+         "B4",
+         "G4",
+         "D5"
+        ],
+        "second": [
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "first"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A run in the lowest voice",
+     "id": "quartet3-run",
+     "text": "When the lowest voice runs down a scale, two dissonances can follow each other. Fux does it in one of his examples in E. The checker lets it pass there and nowhere else.",
+     "marks": [
+      "quartet3Run"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of that example. The three others stand still, so the ear hears one long scale.",
+       "voices": {
+        "first": [
+         "B4",
+         "E5",
+         "F5"
+        ],
+        "second": [
+         "G#4",
+         "A4",
+         "A4"
+        ],
+        "third": [
+         "E4",
+         "C4",
+         "D4"
+        ],
+        "fourth": [
+         "E4",
+         "D4",
+         "C4",
+         "B3",
+         "A3",
+         "G3",
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "fourth",
+       "final": "E"
+      }
+     ]
+    }
+   ]
+  },
+  "quartet3-ends": {
+   "title": "What must be borne, and the close",
+   "intro": "Fux marks the doubtful places in his own examples with letters, and lets Joseph ask about them.",
+   "rules": [
+    {
+     "rule": "Necessity excuses, but not everywhere alike",
+     "id": "quartet3-need",
+     "text": "A fifth or octave reached in the same direction is sometimes the only way with three whole notes. Fux accepts it, and he prefers it in the middle. The checker shows you each one, so that you can look for a better way.",
+     "marks": [
+      "quartetHiddenNeed"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph marked this place with an A. The third and the lowest voice both go up into a fifth. It is “the harder to perceive because it is in a middle part”.",
+       "voices": {
+        "first": [
+         "E5",
+         "D5"
+        ],
+        "second": [
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "E3",
+         "A3"
+        ],
+        "fourth": [
+         "C4",
+         "C3",
+         "E3",
+         "C3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "fourth"
+      }
+     ]
+    },
+    {
+     "rule": "The close",
+     "id": "quartet3-close",
+     "text": "One voice steps up to the home note and another steps down to it. If quarter notes don’t fit, the moving voice may have a whole note.",
+     "marks": [
+      "quartetClose"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of the first example. C♯ comes at the beginning of the bar and again at its end.",
+       "voices": {
+        "first": [
+         "A4",
+         "B4",
+         "C5",
+         "D5",
+         "C#5",
+         "A4",
+         "B4",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "F3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first",
+       "final": "D"
+      },
+      {
+       "good": true,
+       "say": "In the third example the third voice stops on A, and the first voice has the leading note.",
+       "voices": {
+        "first": [
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "D3",
+         "F3",
+         "G3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "third",
+       "rhythm": "qqqq w w",
+       "start": 0,
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "The C isn’t raised, so nothing pulls towards D.",
+       "voices": {
+        "first": [
+         "A4",
+         "B4",
+         "C5",
+         "D5",
+         "C5",
+         "A4",
+         "B4",
+         "C5",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "F3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "first",
+       "final": "D",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "quartet3-more": {
+   "title": "Further practice",
+   "intro": "Joseph finishes the remaining modes at home. Here are more of Fux’s examples, and more melodies.",
+   "groups": {
+    "melodies": "Three voices with any melody",
+    "answers": "More answers by Fux",
+    "one": "Add one voice",
+    "mistakes": "More mistakes"
+   }
+  },
+  "quartet3-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies as before. One of your three voices has quarter notes. The other voices have whole notes. Where a teacher’s name stands beside a button, you can compare your line with that teacher’s answer when yours is finished. The other melodies have no answer, only the checker.",
+   "write": "quartet3",
+   "studies": "cantus-study"
+  },
+  "quartet4-ideas": {
+   "title": "The ideas",
+   "html": "quartet4-ideas",
+   "questions": [
+    {
+     "ask": "Which chord belongs around a held note?",
+     "answers": [
+      "A chord with as many dissonances as possible",
+      "The chord you would write if nothing were held",
+      "Only fifths and octaves"
+     ],
+     "right": 1,
+     "why": "A held note is a late note, and “changes nothing as far as the consonances are concerned”."
+    },
+    {
+     "ask": "What goes wrong when a held seventh has a fifth beside it?",
+     "answers": [
+      "The seventh steps down to a note that clashes with the fifth",
+      "The seventh can’t be prepared",
+      "There is no third"
+     ],
+     "right": 0,
+     "why": "The seventh becomes a sixth, and a sixth and a fifth can’t stand together here."
+    },
+    {
+     "ask": "What does Fux do then?",
+     "answers": [
+      "He leaves out the held note",
+      "He lets the clash stand",
+      "He divides the whole note with the fifth into two halves"
+     ],
+     "right": 2,
+     "why": "Joseph objects that this species doesn’t allow it. “So it is, where it can be done,” says Aloysius."
+    },
+    {
+     "ask": "Two middle voices go from a fifth into a fourth in the same direction. Is that a fault?",
+     "answers": [
+      "Yes, a fourth is perfect",
+      "No, between middle voices a fourth counts for nothing, or as an imperfect consonance",
+      "Only in the last bar"
+     ],
+     "right": 1,
+     "why": "So it is as if you went from a perfect consonance to an imperfect one."
+    }
+   ]
+  },
+  "quartet4-chords": {
+   "title": "The chord around a held note",
+   "intro": "You hold one voice back. The three others go on as if nothing had happened.",
+   "rules": [
+    {
+     "rule": "Take the delay away",
+     "id": "quartet4-delay",
+     "text": "Write the chord first, and hold one of its notes back. Fux shows three such places twice, once with the held note and once without.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Four bars of his first example. D and C are held over in turn. D becomes a fourth, and C a ninth.",
+       "voices": {
+        "first": [
+         "A4",
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "D3",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "B2",
+         "G2"
+        ]
+       },
+       "trio": 4,
+       "moving": "first"
+      },
+      {
+       "good": true,
+       "say": "The same bars without the delay. The three other voices haven’t changed.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "D3",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "B2",
+         "G2"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "A seventh and a fifth",
+     "id": "quartet4-seventh",
+     "text": "The seventh steps down to the sixth, and there it meets the fifth. Give the other voice the octave, or divide its whole note so that it gets out of the way.",
+     "marks": [
+      "resolution4"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "E is held over F, with C beside it. When E steps down to D, D and C clash.",
+       "voices": {
+        "first": [
+         "C5",
+         "E5",
+         "E5",
+         "D5",
+         "C5"
+        ],
+        "second": [
+         "G4",
+         "A4",
+         "G4"
+        ],
+        "third": [
+         "C4",
+         "C4",
+         "C4"
+        ],
+        "fourth": [
+         "C3",
+         "F3",
+         "C3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first",
+        "third"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux’s remedy. The third voice has two halves, and leaves the C before D arrives.",
+       "voices": {
+        "first": [
+         "C5",
+         "E5",
+         "E5",
+         "D5",
+         "C5"
+        ],
+        "second": [
+         "G4",
+         "A4",
+         "G4"
+        ],
+        "third": [
+         "C4",
+         "C4",
+         "A3",
+         "C4"
+        ],
+        "fourth": [
+         "C3",
+         "F3",
+         "C3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "divided": {
+        "third": "w hh w"
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Divide only when you must",
+     "id": "quartet4-divide",
+     "text": "Whole notes should stay whole as long as they can. In two of his four examples Fux divides one of them now and then. In the exercises the divided voice is given.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From the example with the melody at the bottom. The second voice moves in halves twice here.",
+       "voices": {
+        "first": [
+         "F5",
+         "C5",
+         "Bb4",
+         "A4",
+         "G4",
+         "F#4"
+        ],
+        "second": [
+         "A4",
+         "E4",
+         "C4",
+         "G4",
+         "C4",
+         "D4",
+         "E4",
+         "A3"
+        ],
+        "third": [
+         "D4",
+         "C4",
+         "C4",
+         "F4",
+         "F4",
+         "E4",
+         "E4",
+         "D4",
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "fourth": [
+         "F3",
+         "A3",
+         "G3",
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "third",
+       "divided": {
+        "second": "w hh w hh w w"
+       },
+       "final": "D"
+      }
+     ]
+    }
+   ]
+  },
+  "quartet4-holding": {
+   "title": "Hold and let go",
+   "intro": "Prepare, hold, step down. That doesn’t change, however many voices there are.",
+   "rules": [
+    {
+     "rule": "A dissonance is always held",
+     "id": "quartet4-prepare",
+     "text": "In the first half of the bar a dissonance is only right when you hold it over from the bar before, where it was a consonance.",
+     "marks": [
+      "notHeld4"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. The held F becomes a fourth above C, the E a ninth above D, and the D a fourth above A. Each steps down.",
+       "voices": {
+        "first": [
+         "A4",
+         "F5",
+         "F5",
+         "E5",
+         "E5",
+         "D5",
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "C4",
+         "C4",
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "C3",
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "In the last bar but one B is struck in the place of the held D. It comes as a surprise.",
+       "voices": {
+        "first": [
+         "A4",
+         "F5",
+         "F5",
+         "E5",
+         "E5",
+         "D5",
+         "B4",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "C4",
+         "C4",
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "C3",
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "final": "D",
+       "bars": [
+        3,
+        4
+       ],
+       "wrong": [
+        "first"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A held note can’t hide octaves",
+     "id": "quartet4-hide",
+     "text": "Take the delay away and listen. If two octaves follow each other then, they are still there behind the held note.",
+     "marks": [
+      "heldParallel4"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "D over D, a ninth, and then C over C.",
+       "voices": {
+        "first": [
+         "A4",
+         "D5",
+         "D5",
+         "C5",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "F3",
+         "G3",
+         "B3"
+        ],
+        "fourth": [
+         "D3",
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "first",
+        "fourth"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A fourth in the middle is harmless",
+     "id": "quartet4-fourth",
+     "text": "Joseph sees two middle voices go up together from a fifth into a fourth, and has his doubts. Between middle voices a fourth “is held to be of no moment”, says Aloysius, or it does the work of an imperfect consonance.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Listen to the last two of these bars. The second voice goes from D to G, and the third from the low D to the one above.",
+       "voices": {
+        "first": [
+         "A4",
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "D3",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "B2",
+         "G2"
+        ]
+       },
+       "trio": 4,
+       "moving": "first"
+      }
+     ]
+    }
+   ]
+  },
+  "quartet4-ends": {
+   "title": "Beginning, end, and small faults",
+   "intro": "This is the strictest species with four voices, and Fux finds something to improve in his own examples.",
+   "rules": [
+    {
+     "rule": "Begin late, end with a held note",
+     "id": "quartet4-close",
+     "text": "The held voice comes in after half a bar of rest. At the close it holds the home note, and steps down to the leading note.",
+     "marks": [
+      "trio4Close"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of the first example.",
+       "voices": {
+        "first": [
+         "A4",
+         "A4",
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "D4",
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "A3",
+         "D3",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "D3",
+         "A2",
+         "B2",
+         "G2"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "final": "D"
+      },
+      {
+       "good": true,
+       "say": "The close of the last one, with the held note in the lowest voice. The last chord has an F♯.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "A4",
+         "A4",
+         "A4"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "F3",
+         "C3",
+         "F3",
+         "A3",
+         "F#3"
+        ],
+        "fourth": [
+         "D3",
+         "F3",
+         "F3",
+         "E3",
+         "E3",
+         "D3",
+         "D3",
+         "C#3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "fourth",
+       "final": "D"
+      }
+     ]
+    },
+    {
+     "rule": "What is missing in the chord",
+     "id": "quartet4-missing",
+     "text": "A complete chord has a third, a fifth and an octave. Fux points out where his own examples lack one of them, and what he would rather have doubled. Such faults “of no great moment” may be conceded to a species this strict.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The middle one of these bars is the sixth of the example. On the downbeat its fifth is missing.",
+       "voices": {
+        "first": [
+         "B4",
+         "D5",
+         "D5",
+         "A4",
+         "A4"
+        ],
+        "second": [
+         "G4",
+         "F4",
+         "A4"
+        ],
+        "third": [
+         "D4",
+         "D4",
+         "C4"
+        ],
+        "fourth": [
+         "G2",
+         "D3",
+         "F3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first"
+      },
+      {
+       "good": true,
+       "say": "The fourth of these bars is the fifth of his last example. The held F stands below two G’s. Fux goes over this bar and asks what else those voices could have had.",
+       "voices": {
+        "first": [
+         "A4",
+         "C5",
+         "B4",
+         "D5",
+         "B4",
+         "C5",
+         "A4",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4",
+         "G4",
+         "F4",
+         "A4"
+        ],
+        "third": [
+         "D3",
+         "E3",
+         "A3",
+         "G3",
+         "A3",
+         "F3"
+        ],
+        "fourth": [
+         "D3",
+         "A3",
+         "A3",
+         "G3",
+         "G3",
+         "F3",
+         "F3",
+         "E3",
+         "E3",
+         "D3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "fourth",
+       "divided": {
+        "first": "w hh w hh w w"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "quartet4-more": {
+   "title": "Further practice",
+   "intro": "“I have set a pattern before your eyes,” says Aloysius, and leaves the rest to you.",
+   "groups": {
+    "melodies": "Three voices with any melody",
+    "answers": "More answers by Fux",
+    "one": "Add one voice",
+    "mistakes": "More mistakes"
+   }
+  },
+  "quartet4-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies as before. One of your three voices holds its notes over the bar line. The other voices have whole notes. Where a teacher’s name stands beside a button, you can compare your line with that teacher’s answer when yours is finished. The other melodies have no answer, only the checker.",
+   "write": "quartet4",
+   "studies": "cantus-study"
+  },
+  "quartet5-ideas": {
+   "title": "The ideas",
+   "html": "quartet5-ideas",
+   "questions": [
+    {
+     "ask": "What is new in this species, compared with three voices?",
+     "answers": [
+      "Dissonances may be left without a resolution",
+      "Only the fourth voice, in whole notes",
+      "A new kind of rhythm"
+     ],
+     "right": 1,
+     "why": "Fux says that nothing need be added “except the fourth part”."
+    },
+    {
+     "ask": "What does “the whole notes ought to remain whole” mean?",
+     "answers": [
+      "They may never be divided",
+      "It doesn’t matter",
+      "They stay whole as far as possible"
+     ],
+     "right": 2,
+     "why": "Where there was a chance, says Aloysius, he has observed it exactly."
+    },
+    {
+     "ask": "How does Fux end the course in four voices?",
+     "answers": [
+      "Each voice gets its own species, over the same melody",
+      "All voices have quarter notes",
+      "The melody is left out"
+     ],
+     "right": 0,
+     "why": "Half notes, quarter notes, held notes and whole notes sound together, and that gives “a wonderful variety”."
+    },
+    {
+     "ask": "How long should you practise the five species, according to Aloysius?",
+     "answers": [
+      "A week or two",
+      "At least a year or two",
+      "Until you know the rules by heart"
+     ],
+     "right": 1,
+     "why": "And always with new melodies. Joseph fears that he will grow tired of it."
+    }
+   ]
+  },
+  "quartet5-line": {
+   "title": "A free voice over three others",
+   "intro": "The free voice does what you know. It has three voices to agree with, and they hardly move.",
+   "rules": [
+    {
+     "rule": "Mix the movements",
+     "id": "quartet5-mix",
+     "text": "Half notes, quarter notes and held notes follow each other, and no rhythm lasts long.",
+     "marks": [
+      "trio3Leap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s first example. Each bar has a rhythm of its own.",
+       "voices": {
+        "first": [
+         "A4",
+         "A4",
+         "F4",
+         "A4",
+         "B4",
+         "C5",
+         "G4",
+         "C5",
+         "C5",
+         "B4"
+        ],
+        "second": [
+         "D4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "F3",
+         "G3",
+         "G3"
+        ],
+        "fourth": [
+         "D3",
+         "D3",
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 5,
+       "moving": "first",
+       "rhythm": "h qqqq qqh hh",
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "Here the line leaps away from an E that clashes with the D and the F below it.",
+       "voices": {
+        "first": [
+         "A4",
+         "A4",
+         "E4",
+         "A4",
+         "B4",
+         "C5",
+         "G4",
+         "C5",
+         "C5",
+         "B4"
+        ],
+        "second": [
+         "D4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "F3",
+         "G3",
+         "G3"
+        ],
+        "fourth": [
+         "D3",
+         "D3",
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 5,
+       "moving": "first",
+       "rhythm": "h qqqq qqh hh",
+       "final": "D",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Release a held dissonance",
+     "id": "quartet5-release",
+     "text": "It steps down to a consonance on the third beat at the latest. Before that, the line may touch one other note.",
+     "marks": [
+      "resolution5"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. In the third of these bars E is held over D. The line leaps down to A, and D comes on the third beat. That D is held in its turn.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "F5",
+         "F5",
+         "E5",
+         "E5",
+         "A4",
+         "D5",
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "C4",
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "C3",
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 5,
+       "moving": "first",
+       "rhythm": "qqh hh qqh hh w",
+       "start": 0,
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "E is held over F and becomes a seventh. The line leaps down to C, and D never comes.",
+       "voices": {
+        "first": [
+         "C5",
+         "D5",
+         "E5",
+         "E5",
+         "C5",
+         "E5"
+        ],
+        "second": [
+         "G4",
+         "A4",
+         "G4"
+        ],
+        "third": [
+         "C4",
+         "A3",
+         "C4"
+        ],
+        "fourth": [
+         "C3",
+         "F3",
+         "C3"
+        ]
+       },
+       "trio": 5,
+       "moving": "first",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first"
+       ],
+       "rhythm": "qqh hh w",
+       "start": 0
+      }
+     ]
+    }
+   ]
+  },
+  "quartet5-others": {
+   "title": "The three others",
+   "intro": "They have whole notes wherever that is possible.",
+   "rules": [
+    {
+     "rule": "Keep the whole notes whole",
+     "id": "quartet5-whole",
+     "text": "Two of Fux’s four examples have a divided note in one voice or another. In the exercises that voice is given.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The free voice is the lowest. In the middle one of these bars the first voice moves in halves.",
+       "voices": {
+        "first": [
+         "B4",
+         "B4",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "D4",
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "B3",
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "A3",
+         "G3",
+         "G3",
+         "F3",
+         "E3",
+         "D3",
+         "E3",
+         "F3"
+        ]
+       },
+       "trio": 5,
+       "moving": "fourth",
+       "rhythm": "hh qqh qqh",
+       "start": 0,
+       "divided": {
+        "first": "w hh w"
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Watch all six pairs",
+     "id": "quartet5-pairs",
+     "text": "A free line makes it easy to forget the others. Look from one bar line to the next.",
+     "marks": [
+      "quartetParallel"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. The third voice goes up, from A to C, and the lowest one goes down.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "F5",
+         "F5",
+         "E5",
+         "E5",
+         "A4",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "C4",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "C3",
+         "D3"
+        ]
+       },
+       "trio": 5,
+       "moving": "first",
+       "rhythm": "qqh hh qqh",
+       "start": 0
+      },
+      {
+       "good": false,
+       "say": "With A in the lowest voice, both go up together from one octave to the next.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "F5",
+         "F5",
+         "E5",
+         "E5",
+         "A4",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "C4",
+         "A3"
+        ],
+        "fourth": [
+         "A2",
+         "C3",
+         "D3"
+        ]
+       },
+       "trio": 5,
+       "moving": "first",
+       "rhythm": "qqh hh qqh",
+       "start": 0,
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "third",
+        "fourth"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "quartet5-ends": {
+   "title": "The close, and all species at once",
+   "intro": "The end is the one you know from fourth species. After it comes the example that Fux has been working towards.",
+   "rules": [
+    {
+     "rule": "The close",
+     "id": "quartet5-close",
+     "text": "Hold the home note into the last bar but one, and step down to the leading note.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of the first example once more. The last held D steps down to C♯.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "F5",
+         "F5",
+         "E5",
+         "E5",
+         "A4",
+         "D5",
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "C4",
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "C3",
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 5,
+       "moving": "first",
+       "rhythm": "qqh hh qqh hh w",
+       "start": 0,
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "Without the raised C nothing pulls towards the end.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "F5",
+         "F5",
+         "E5",
+         "E5",
+         "A4",
+         "D5",
+         "D5",
+         "C5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "C4",
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "C3",
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 5,
+       "moving": "first",
+       "rhythm": "qqh hh qqh hh w",
+       "start": 0,
+       "final": "D",
+       "bars": [
+        4
+       ],
+       "wrong": [
+        "first"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Every voice its own species",
+     "id": "quartet5-all",
+     "text": "“Join together minims, semiminims and ligatures,” says Aloysius, over the same melody. The first voice has half notes, the second quarter notes, the third holds its notes, and the melody lies in the lowest. You don’t have to write this. Listen to one voice at a time, and then to all of them.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s last example in this part of the book, complete.",
+       "voices": {
+        "first": [
+         "A4",
+         "D5",
+         "C5",
+         "A4",
+         "B4",
+         "C5",
+         "D5",
+         "D4",
+         "Bb4",
+         "G4",
+         "A4",
+         "F4",
+         "C5",
+         "A4",
+         "Bb4",
+         "G4",
+         "A4",
+         "F4",
+         "G4",
+         "E4",
+         "F#4"
+        ],
+        "second": [
+         "D4",
+         "E4",
+         "F4",
+         "G4",
+         "A4",
+         "G4",
+         "F4",
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "G4",
+         "F4",
+         "D4",
+         "F4",
+         "E4",
+         "D4",
+         "C4",
+         "Bb3",
+         "D4",
+         "F4",
+         "G4",
+         "A4",
+         "F4",
+         "E4",
+         "D4",
+         "C4",
+         "A3",
+         "D4",
+         "C4",
+         "Bb3",
+         "G3",
+         "C4",
+         "Bb3",
+         "A3",
+         "D4",
+         "E4",
+         "E3",
+         "F3",
+         "G3",
+         "A3"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "D4",
+         "D4",
+         "C4",
+         "C4",
+         "Bb3",
+         "Bb3",
+         "D4",
+         "D4",
+         "C4",
+         "C4",
+         "F4",
+         "F4",
+         "E4",
+         "E4",
+         "D4",
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "F3",
+         "E3",
+         "D3",
+         "G3",
+         "F3",
+         "A3",
+         "G3",
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 5,
+       "moving": "second",
+       "rhythm": "qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq w",
+       "start": 0,
+       "divided": {
+        "first": "hh hh hh hh hh hh hh hh hh hh w",
+        "third": "h hh hh hh hh hh hh hh hh hh w"
+       },
+       "held": [
+        "third"
+       ],
+       "final": "D"
+      }
+     ]
+    }
+   ]
+  },
+  "quartet5-more": {
+   "title": "Further practice",
+   "intro": "Aloysius asks for “at least one year or two” of this, always with new melodies. Here are some.",
+   "groups": {
+    "melodies": "Three voices with any melody",
+    "answers": "More answers by Fux",
+    "one": "Add one voice",
+    "mistakes": "More mistakes"
+   }
+  },
+  "quartet5-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies as before. One of your three voices has a rhythm of its own. The other voices have whole notes. Where a teacher’s name stands beside a button, you can compare your line with that teacher’s answer when yours is finished. The other melodies have no answer, only the checker.",
+   "write": "quartet5",
    "studies": "cantus-study"
   },
   "imitation-ideas": {

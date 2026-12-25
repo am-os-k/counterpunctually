@@ -87,6 +87,18 @@
   "quartetChromatic": {
    "title": "Chromatic step",
    "why": "This voice moves between two versions of the same letter. Fux does it in two of these exercises, but it is hard to sing in tune."
+  },
+  "quartetHiddenNeed": {
+   "title": "Hidden perfect interval",
+   "why": "The {voices} voices move in the same direction into {anInterval}, and the lowest voice doesn’t leap to excuse it. Fux writes this now and then when three voices have whole notes and he finds nothing better. Look for another way first. In the middle voices it is easier to bear."
+  },
+  "quartetBare": {
+   "title": "An empty bar",
+   "why": "There is no third and no sixth above the lowest note in this whole bar. With four voices you can almost always find one, if not on the first beat then a little later."
+  },
+  "quartet3Run": {
+   "title": "Two dissonances in a run",
+   "why": "The {voices} voices make {anInterval} here, and the next note is a dissonance too. The lowest voice runs down a scale under notes that stand still. Fux writes this in one example in E, and the checker lets it pass."
   }
  },
  "reasons": {

@@ -14,7 +14,7 @@ import { isSixthRaised } from './shorter.js';
 import { CELLS, cellOf, sizeOf, toGrid, fromGrid, put } from './rhythm.js';
 import { notesOf, barLineIn, rhythmMarks, balanceMarks, waysOn } from './florid.js';
 import { withPlaces, placeOf, chordAt, chordKind, bassOf, leapMarks, inOrder, candidates, fine, isHeld, leadsHome, FOUR } from './trio.js';
-import { barMarks, moveMarks, lineMarks, isAbout, isClash, onlyFourth, LOWEST, others } from './chords.js';
+import { barMarks, moveMarks, lineMarks, isKind, isClash, onlyFourth, LOWEST, others } from './chords.js';
 
 export { candidates, isHeld };
 
@@ -58,7 +58,7 @@ function barLevel(ex, whole, bar, before, now) {
   const cell = bar === 0 && start ? start : bar * CELLS; // the voice may come in after a rest
   const chord = chordWith(ex, whole, cell, now?.n ?? null);
   const marks = barMarks(ex, bar, chord, (cell % CELLS) / CELLS).filter((m) => {
-    if (isAbout(m, 'Bare', 'NoThird', 'Thin', 'Close')) return false; // see closeLevel and wholeMarks
+    if (isKind(m, 'Bare', 'NoThird', 'Thin', 'Close')) return false; // see closeLevel and wholeMarks
     // Whether a dissonance of the moving voice is right depends on the notes around it. In the first and last chord it never is.
     if (isClash(m) && m.voices.includes(ex.moving)) return (!ex.part && [0, lastBar(ex)].includes(bar)) || !now;
     return true;
@@ -74,7 +74,7 @@ function barLevel(ex, whole, bar, before, now) {
 
 // The last chord before the end: one voice steps up to the home note and one down.
 const closeLevel = (ex, whole, r) => barMarks(ex, lastBar(ex) - 1, chordWith(ex, whole, r.end - 1, r.n), (r.end - 1) % CELLS / CELLS)
-  .filter((m) => isAbout(m, 'Close') || (isClash(m) && clashAt(ex, whole, r.end - 1, r.n).some((c) => c.id === m.id)));
+  .filter((m) => isKind(m, 'Close') || (isClash(m) && clashAt(ex, whole, r.end - 1, r.n).some((c) => c.id === m.id)));
 
 // Everything that can be said about note k once it is there, looking back at no more than three notes.
 // "bar", "from" and "places" are times here: check() turns them into places.
@@ -92,7 +92,7 @@ function noteLevel(ex, { notes, whole }, k) {
   if (place(r) && !(k === 0 && r.start < CELLS)) {
     const chord = chordWith(ex, whole, r.start, r.n);
     marks.push(...barMarks(ex, barAt(r.start), chord, place(r) / CELLS).filter((m) => m.voices.includes(v)
-      && !isClash(m) && !isAbout(m, 'Unison', 'Crossing', 'Apart', 'Start', 'Bare', 'NoThird', 'Thin', 'Close')
+      && !isClash(m) && !isKind(m, 'Unison', 'Crossing', 'Apart', 'Start', 'Bare', 'NoThird', 'Thin', 'Close')
       // On the way up to the leading note of Aeolian the note before it is raised as well.
       && !(m.id.startsWith('foreignNote') && inClosingBar(ex, r.start) && isSixthRaised(ex, chord[m.voices[0]]))).map((m) => ({ ...m, bar: r.start, places: [r.start] })));
   }
@@ -243,8 +243,8 @@ const once = (marks) => marks.filter((m, i) => marks.findIndex((x) => x.id === m
 // Can the lines still be finished after these notes? It looks for one way, with plain rhythms.
 const memory = new WeakMap(); // what was worked out before, for each cantus
 function canFinish(ex, notes, whole) {
-  if (!memory.has(ex.cantus)) memory.set(ex.cantus, new Map());
-  const known = memory.get(ex.cantus);
+  if (!memory.has(ex.cantus)) memory.set(ex.cantus, { known: new Map(), bars: new Map() });
+  const { known, bars } = memory.get(ex.cantus);
   const end = endOf(ex), slow = ex.own.filter((v) => v !== ex.moving);
   const mine = candidates(ex, placeOf(ex, ex.moving, 1)), theirs = Object.fromEntries(slow.map((v) => [v, candidates(ex, placeOf(ex, v, 1))]));
   const closing = (v) => candidates(ex, placeOf(ex, v, lastBar(ex)));
@@ -255,8 +255,8 @@ function canFinish(ex, notes, whole) {
     const r = list.at(-1), before = list.at(-2) ?? null;
     if (!fine(noteLevel(ex, { notes: list, whole }, list.length - 1))) return false;
     const line = place(r) === 0 ? r.start : barLineIn(r);
-    if (list.length === 1 && r.start < CELLS && !fine(barLevel(ex, whole, 0, null, r))) return false;
-    if (line && !fine(barLevel(ex, whole, barAt(line), line === r.start ? before : r, r))) return false;
+    if (list.length === 1 && r.start < CELLS && !goodBar(whole, 0, null, r)) return false;
+    if (line && !goodBar(whole, barAt(line), line === r.start ? before : r, r)) return false;
     return ex.part || r.end !== end || fine(closeLevel(ex, whole, r));
   };
   // The bar that begins at this time needs a note in the other voices. Where there is none yet, it tries them all.
@@ -267,8 +267,14 @@ function canFinish(ex, notes, whole) {
     const list = bar === lastBar(ex) ? closing(empty) : theirs[empty];
     for (const n of near ? [...list].sort((a, b) => Math.abs(a.midi - near.midi) - Math.abs(b.midi - near.midi)) : list) {
       const next = whole.map((notes, v) => (v === empty ? notes.map((old, i) => (i === bar ? n : old)) : notes));
-      if (fine(barLevel(ex, next, bar, null, null))) yield* wholes(next, cell);
+      if (goodBar(next, bar, null, null)) yield* wholes(next, cell);
     }
+  }
+  // The same bars come back many times, so the outcome is remembered.
+  function goodBar(whole, bar, before, now) {
+    const key = [bar, now?.start, before?.n.name, now?.n.name, ...whole.map((_, v) => (v === ex.moving ? '' : `${bar && sounding(ex, whole, v, bar * CELLS - 1)?.name} ${sounding(ex, whole, v, bar * CELLS)?.name}`))].join();
+    if (!bars.has(key)) bars.set(key, fine(barLevel(ex, whole, bar, before, now)));
+    return bars.get(key);
   }
   const some = (list, test) => { for (const x of list) if (test(x)) return true; return false; };
   // Only a few lines lead into the close, and with quarter notes there are thousands that don't. So they are tried only
@@ -305,7 +311,11 @@ function canFinish(ex, notes, whole) {
 export function judge(ex, line, i, n) {
   const { ex: now, line: written, place: here } = putIn(ex, line, i, n);
   const { mistakes, weak } = check(now, written);
-  const near = (m) => m.places?.includes(here) || (m.level === 'mistake' && m.from === here);
+  // A low note can also come below the others and change what they make together.
+  const without = putIn(ex, line, i, null);
+  const nameOf = (slots) => (m) => [m.id, m.voices, slots[m.bar]?.bar].join(' ');
+  const known = new Set(check(without.ex, without.line).mistakes.map(nameOf(without.ex.slots)));
+  const near = (m) => m.places?.includes(here) || (m.level === 'mistake' && (m.from === here || !known.has(nameOf(now.slots)(m))));
   const reasons = mistakes.filter(near);
   const { notes, whole } = pieceOf(now, written);
   // The way ahead only counts while the moving voice goes from the beginning up to here, without a gap.

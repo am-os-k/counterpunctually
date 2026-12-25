@@ -1,0 +1,42 @@
+[
+  {"id": "quartet3-one-d-second-first", "of": "fux-d", "figure": 177, "page": 124, "final": "D", "firmus": "second", "trio": 3, "moving": "first", "write": ["first"], "voices": {
+    "first": ["D4", "E4", "F4", "G4", "A4", "F4", "A4", "B4", "C5", "E5", "D5", "C5", "B4", "G4", "B4", "D5", "E5", "D5", "B4", "C#5", "D5", "F5", "E5", "D5", "C5", "A4", "C5", "D5", "E5", "D5", "C5", "B4", "A4", "B4", "C5", "D5", "C#5", "A4", "B4", "C#5", "D5"],
+    "second": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "third": ["A3", "F3", "G3", "B3", "G3", "A3", "A3", "C4", "F3", "A3", "A3"],
+    "fourth": ["D3", "D3", "C3", "G3", "E3", "D3", "F3", "C3", "D3", "A2", "D3"]}},
+  {"id": "quartet3-one-d-fourth-second", "of": "fux-d", "figure": 180, "page": 125, "final": "D", "firmus": "fourth", "trio": 3, "moving": "second", "write": ["second"], "voices": {
+    "first": ["F4", "A4", "G4", "A4", "G4", "A4", "C5", "B4", "D5", "C#5", "D5"],
+    "second": ["D4", "F4", "E4", "D4", "C4", "A3", "C4", "D4", "E4", "F4", "G4", "E4", "F4", "G4", "A4", "F4", "D4", "Bb3", "D4", "E4", "F4", "A4", "G4", "F4", "E4", "C4", "E4", "F4", "G4", "F4", "D4", "E4", "F4", "D4", "E4", "F4", "G4", "F4", "E4", "G4", "F#4"],
+    "third": ["A3", "A3", "C4", "F3", "Bb3", "C4", "C4", "D4", "A3", "G3", "A3"],
+    "fourth": ["D3", "F3", "E3", "D3", "G3", "F3", "A3", "G3", "F3", "E3", "D3"]}},
+  {"id": "quartet3-one-d-second-third", "of": "fux-d", "figure": 181, "page": 126, "final": "D", "firmus": "second", "trio": 3, "moving": "third", "rhythm": "qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq w w", "start": 0, "write": ["third"], "voices": {
+    "first": ["A4", "D5", "G4", "B4", "B4", "D5", "C5", "E5", "D5", "C#5", "D5"],
+    "second": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "third": ["D3", "E3", "F3", "G3", "A3", "F3", "A3", "B3", "C4", "E4", "D4", "C4", "B3", "G3", "B3", "D4", "E4", "E3", "F3", "G3", "A3", "D4", "C4", "Bb3", "A3", "F3", "A3", "B3", "C4", "G3", "C4", "Bb3", "A3", "D3", "F3", "G3", "A3", "A3"],
+    "fourth": ["D3", "D3", "C3", "G3", "E3", "D3", "F3", "C3", "D3", "A2", "D3"]}},
+  {"id": "quartet3-one-d-second-fourth", "of": "fux-d", "figure": 182, "page": 127, "final": "D", "firmus": "second", "trio": 3, "moving": "fourth", "write": ["fourth"], "voices": {
+    "first": ["A4", "A4", "C5", "B4", "B4", "D5", "C5", "E5", "D5", "C#5", "D5"],
+    "second": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "third": ["F3", "F3", "G3", "B3", "E4", "A3", "A3", "E3", "A3", "A3", "A3"],
+    "fourth": ["D3", "E3", "F3", "E3", "D3", "F3", "E3", "D3", "C3", "D3", "E3", "F3", "G3", "G2", "G3", "F3", "E3", "G3", "F3", "E3", "D3", "F3", "D3", "E3", "F3", "G3", "A3", "F3", "C4", "C3", "E3", "C3", "D3", "E3", "F3", "G3", "A3", "G3", "A3", "A2", "D3"]}},
+  {"id": "quartet3-one-e-second-first", "of": "fux-e", "figure": 183, "page": 128, "final": "E", "firmus": "second", "trio": 3, "moving": "first", "write": ["first"], "voices": {
+    "first": ["B4", "E4", "B4", "C5", "A4", "C5", "A4", "G4", "F4", "D4", "E4", "F4", "G4", "E4", "F4", "G4", "A4", "F4", "A4", "B4", "C5", "A4", "C5", "D5", "E5", "B4", "E5", "D5", "C5", "E5", "C5", "B4", "A4", "D5", "A4", "B4", "G#4"],
+    "second": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+    "third": ["G#3", "A3", "A3", "G3", "C4", "A3", "B3", "C4", "D4", "B3"],
+    "fourth": ["E3", "F3", "D3", "E3", "F3", "F3", "E3", "A3", "D3", "E3"]}},
+  {"id": "quartet3-one-e-first-second", "of": "fux-e", "figure": 184, "page": 129, "final": "E", "firmus": "first", "trio": 3, "moving": "second", "write": ["second"], "voices": {
+    "first": ["E5", "C5", "D5", "C5", "A4", "A5", "G5", "E5", "F5", "E5"],
+    "second": ["G#4", "B4", "E4", "G#4", "A4", "C5", "A4", "G4", "F4", "D4", "E4", "F4", "G4", "F4", "E4", "D4", "C4", "C5", "A4", "G4", "F4", "G4", "A4", "B4", "C5", "B4", "E5", "B4", "C5", "A4", "B4", "C5", "A4", "D5", "A4", "B4", "G#4"],
+    "third": ["B3", "A3", "A3", "G3", "A3", "C4", "E4", "C4", "D4", "B3"],
+    "fourth": ["E3", "F3", "D3", "E3", "F3", "F3", "E3", "A3", "D3", "E3"]}},
+  {"id": "quartet3-one-e-second-third", "of": "fux-e", "figure": 185, "page": 130, "final": "E", "firmus": "second", "trio": 3, "moving": "third", "write": ["third"], "voices": {
+    "first": ["B4", "A4", "A4", "C5", "C5", "C5", "E5", "A4", "A4", "G#4"],
+    "second": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+    "third": ["G#3", "B3", "E3", "G#3", "A3", "C4", "A3", "G3", "F3", "A3", "G3", "F3", "G3", "E3", "E4", "D4", "C4", "B3", "A3", "G3", "F3", "G3", "A3", "B3", "C4", "D4", "E4", "D4", "C4", "A3", "C4", "B3", "A3", "D3", "D4", "C4", "B3"],
+    "fourth": ["E3", "F3", "D3", "E3", "F3", "F3", "C3", "C3", "D3", "E3"]}},
+  {"id": "quartet3-one-e-third-fourth", "of": "fux-e", "figure": 186, "page": 130, "final": "E", "firmus": "third", "trio": 3, "moving": "fourth", "write": ["fourth"], "voices": {
+    "first": ["B4", "E5", "F5", "E5", "F5", "F5", "E5", "E5", "A4", "G#4"],
+    "second": ["G#4", "A4", "A4", "C5", "C5", "C5", "C5", "C5", "D5", "B4"],
+    "third": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+    "fourth": ["E4", "D4", "C4", "B3", "A3", "G3", "F3", "E3", "D3", "E3", "F3", "D3", "A3", "C4", "A3", "G3", "F3", "G3", "A3", "G3", "F3", "G3", "A3", "B3", "C4", "E3", "F3", "G3", "A3", "G3", "F3", "E3", "D3", "F3", "E3", "D3", "E3"]}}
+]

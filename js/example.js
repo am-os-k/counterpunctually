@@ -38,12 +38,13 @@ function speedControl() {
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // voices: three or four lines in place of notes and cantus, as in js/trio.js. wrong: the ones that are red in those bars.
 // trio, moving: the species, and the voice with more than one note in a bar.
+// divided: the rhythm of other voices that don't only have whole notes. held: the ones of them that hold notes over the bar line.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // Returns { node, draw, play, speed }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a bar chooses it, and the triangle above it plays from there. The speed appears once you use the example.
-export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving }) {
+export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [] }) {
   const names = voices && namesOf(voices), three = names?.map((name) => voices[name].map(note));
-  const { tracks, moving: h } = three ? tracksOf({ voices, trio: species, moving, rhythm, start }) : {};
+  const { tracks, moving: h } = three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
   const line = three ? three.flat() : notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
@@ -53,7 +54,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
   const places = rhythm && !three ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : three ? tracks.flatMap((slots, voice) => slots.map((slot) => ({ ...slot, voice }))) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
   const under = (i) => given[places[i].bar];
-  const ties = rhythm ? tiesOf(places, line).map((tie, i) => tie && !struck.includes(i + 1) && (!three || places[i].voice === h)) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i));
+  const ties = rhythm ? tiesOf(places, line).map((tie, i) => tie && !struck.includes(i + 1) && (!three || places[i].voice === h || held.includes(names[places[i].voice]))) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i));
   const labelOf = (i, n) => {
     const iv = interval(under(i), n);
     return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;

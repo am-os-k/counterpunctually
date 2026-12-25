@@ -2,7 +2,7 @@
  "marks": {
   "resolution5": {
    "title": "Where the dissonance goes",
-   "why": "The held note makes {anInterval} between the {voices} voices. It has to step down to a note that agrees with both other voices, on the third beat at the latest. Before that you may touch one other note, or make the step early in eighth notes."
+   "why": "The held note makes {anInterval} between the {voices} voices. It has to step down to a note that agrees with all the other voices, on the third beat at the latest. Before that you may touch one other note, or make the step early in eighth notes."
   },
   "trio5Eighths": {
    "title": "Leap after an eighth note",
@@ -10,7 +10,7 @@
   },
   "trio5Close": {
    "title": "No held note at the close",
-   "why": "In all six of his answers Fux holds a note over into the last bar but one. The dissonance there makes the ear long for the end."
+   "why": "In all of his answers Fux holds a note over into the last bar but one. The dissonance there makes the ear long for the end."
   }
  },
  "reasons": {

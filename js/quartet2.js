@@ -7,7 +7,7 @@
 import { interval } from './music.js';
 import { motion } from './species1.js';
 import { placeOf, chordAt, chordKind, leapMarks, leadsHome, lastBar } from './trio.js';
-import { barMarks, moveMarks, isAbout, isClash, LOWEST, others } from './chords.js';
+import { barMarks, moveMarks, isKind, isClash, LOWEST, others } from './chords.js';
 import { rulesOf } from './trio-line.js';
 
 const slotOf = (ex, k) => ex.tracks[ex.moving][k];
@@ -31,12 +31,12 @@ export const isPassing = (ex, bar, chord, at) => at > 0 && bar < lastBar(ex) && 
 function noteMarks(ex, k, chord) {
   const { bar, at } = slotOf(ex, k);
   return barMarks(ex, bar, chord, at).filter((m) => {
-    if (isAbout(m, 'NoThird', 'Thin')) return false; // see wholeMarks
-    if (isAbout(m, 'Close')) return isEnd(ex, k);
+    if (isKind(m, 'NoThird', 'Thin')) return false; // see wholeMarks
+    if (isKind(m, 'Close')) return isEnd(ex, k);
     // Whether a dissonance is right depends on the notes around it: see stepMarks and turnMarks.
     if (isClash(m) && m.voices.includes(ex.moving)) return (at === 0 ? !inClosingBar(ex, k) || isEnd(ex, k) : k === 0 || isEnd(ex, k)) && clashes(ex, chord, bar, at).some((c) => c.id === m.id);
     if (k === 0 || at === 0) return true;
-    return m.voices.includes(ex.moving) && !isAbout(m, 'Unison', 'Crossing', 'Apart', 'Start');
+    return m.voices.includes(ex.moving) && !isKind(m, 'Unison', 'Crossing', 'Apart', 'Start');
   });
 }
 

@@ -139,10 +139,13 @@ export function rulesOf({ noteMarks, stepMarks, turnMarks, wholeMarks = () => []
   function allChords(ex) {
     const other = otherVoice(ex);
     const bases = ex.cantus.map((_, bar) => (other === undefined ? [null] : candidates(ex, placeOf(ex, other, bar))));
-    return track(ex).map(({ bar, at }, k) => bases[bar].flatMap((base) => candidates(ex, placeOf(ex, ex.moving, bar, at)).map((n) => {
-      const chord = ex.voices.map((notes, v) => (v === ex.moving ? n : v === other ? base : notes[bar]));
-      return { chord, base, names: ex.own.map((v) => chord[v].name), to: new Map() };
-    })).filter(({ chord }) => fine(noteMarks(ex, k, chord))));
+    return track(ex).map(({ bar, at }, k) => {
+      const given = chordAt(ex, [], bar, at);
+      return bases[bar].flatMap((base) => candidates(ex, placeOf(ex, ex.moving, bar, at)).map((n) => {
+        const chord = given.map((old, v) => (v === ex.moving ? n : v === other ? base : old));
+        return { chord, base, names: ex.own.map((v) => chord[v].name), to: new Map() };
+      })).filter(({ chord }) => fine(noteMarks(ex, k, chord)));
+    });
   }
 
   const judge = (ex, line, i, n) => judgeWith({ check, openAt }, ex, line, i, n);

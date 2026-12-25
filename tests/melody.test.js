@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { makeMelody, check, openNotes, judge, candidates } from '../js/melody.js';
+import { makeMelody, bestClef, check, openNotes, judge, candidates } from '../js/melody.js';
 import { makeDrill } from '../js/drills.js';
 import { note } from '../js/music.js';
 
@@ -124,4 +124,11 @@ test('an allowed note says what the notes after it make of it', () => {
   assert.deepEqual(about({ ...run, 7: null }, 4, 'G3'), []);
   assert.deepEqual(about({ ...run, 2: null }, 4, 'G3'), []);
   assert.deepEqual(about({ ...run, 7: 'C4' }, 4, 'G3'), []);
+});
+
+test('whatever a violin can play is in the treble clef', () => {
+  const clef = (names) => bestClef(names.split(' ').map(note));
+  assert.equal(clef('G3 A3 B3 A3 G3'), 'treble');
+  assert.equal(clef('F3 A3 B3 A3 G3'), 'bass');
+  assert.equal(clef('F3 A4 D5 C5 B4'), 'treble', 'one low note doesn’t put a high voice in the bass clef');
 });

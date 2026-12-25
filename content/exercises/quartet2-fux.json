@@ -1,0 +1,22 @@
+[
+  {"id": "quartet2-d-first-third", "of": "fux-d", "figure": 173, "page": 122, "final": "D", "firmus": "first", "trio": 2, "moving": "third", "rhythm": "h hh hh hh hh hh hh hh hh w w", "start": 4, "write": ["second", "third", "fourth"], "voices": {
+    "first": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "second": ["A3", "D4", "G3", "G3", "B3", "D4", "C4", "E4", "D4", "C#4", "D4"],
+    "third": ["F3", "A3", "B3", "C4", "G3", "B3", "A3", "G3", "E3", "A3", "F3", "E3", "F3", "E3", "C4", "A3", "F3", "A3", "A3"],
+    "fourth": ["D3", "D3", "C3", "G3", "E3", "D3", "A2", "C3", "D3", "A2", "D3"]}},
+  {"id": "quartet2-d-second-first", "of": "fux-d", "figure": 174, "page": 122, "final": "D", "firmus": "second", "trio": 2, "moving": "first", "rhythm": "h hh hh hh hh hh hh hh hh w w", "start": 4, "write": ["first", "third", "fourth"], "voices": {
+    "first": ["F4", "A4", "B4", "C5", "G4", "B4", "D5", "E5", "B4", "D5", "F5", "E5", "C5", "E5", "C5", "A4", "D5", "C#5", "D5"],
+    "second": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "third": ["A3", "F3", "G3", "G3", "G3", "A3", "C4", "C4", "F3", "A3", "A3"],
+    "fourth": ["D3", "D3", "C3", "G3", "E3", "D3", "A2", "C3", "D3", "A2", "D3"]}},
+  {"id": "quartet2-d-third-fourth", "of": "fux-d", "figure": 175, "page": 122, "final": "D", "firmus": "third", "trio": 2, "moving": "fourth", "rest": true, "write": ["first", "second", "fourth"], "voices": {
+    "first": ["D5", "D5", "C5", "D5", "E5", "F5", "F5", "E5", "D5", "C#5", "D5"],
+    "second": ["A4", "A4", "A4", "B4", "B4", "D5", "C5", "C5", "A4", "A4", "A4"],
+    "third": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "fourth": ["D4", "D3", "F3", "A3", "C4", "G3", "F3", "E3", "G3", "D3", "E3", "F3", "A3", "C4", "C3", "D3", "F3", "A3", "A2", "D3"]}},
+  {"id": "quartet2-d-fourth-second", "of": "fux-d", "figure": 176, "page": 123, "final": "D", "firmus": "fourth", "trio": 2, "moving": "second", "rest": true, "write": ["first", "second", "third"], "voices": {
+    "first": ["F4", "A4", "C5", "D5", "Bb4", "A4", "A4", "B4", "D5", "C#5", "D5"],
+    "second": ["D4", "C4", "D4", "E4", "G4", "F4", "E4", "D4", "E4", "F4", "A4", "E4", "F4", "G4", "D4", "F4", "A4", "G4", "E4", "F#4"],
+    "third": ["A3", "A3", "G3", "A3", "Bb3", "C4", "C4", "D4", "A3", "E4", "A3"],
+    "fourth": ["D3", "F3", "E3", "D3", "G3", "F3", "A3", "G3", "F3", "E3", "D3"]}}
+]
