@@ -102,3 +102,15 @@ test('files of every format still open, and the newest format is written as in i
   const written = new Set(['page', 'content', 'app', 'lesson', 'quizpage'].flatMap((name) => [...kinds(readFileSync(new URL(`../js/${name}.js`, import.meta.url), 'utf8'))]));
   assert.deepEqual([...written].sort(), [...new Set(Object.keys(newest).map((key) => key.split('.')[0]))].sort(), 'the example has every kind of piece the app writes');
 });
+
+test('a line with rests stays whole in a progress file', () => {
+  const entries = { 'lines.own-1': { value: { guided: ['r', null, 'D4', 'Bb3'], draft: ['r', 'x'] }, changed: 100 } };
+  const back = readBackup(JSON.stringify(makeBackup(entries, '1')));
+  assert.deepEqual(back['lines.own-1'].value, { guided: ['r', null, 'D4', 'Bb3'] });
+});
+
+test('an older version that leaves out a line with rests does not remove it here', () => {
+  const [whole, less] = [{ guided: ['r', 'D4'], draft: [null, null] }, { draft: [null, null] }].map((value) => ({ 'lines.own-1': { value, changed: 100 } }));
+  assert.deepEqual(combine(whole, less), whole);
+  assert.deepEqual(combine(less, whole), whole);
+});

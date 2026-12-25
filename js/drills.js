@@ -11,6 +11,7 @@ import * as trio3 from './trio3.js';
 import * as trio4 from './trio4.js';
 import * as trio5 from './trio5.js';
 import * as quartet from './quartet.js';
+import * as imitation from './imitation.js';
 import * as melody from './melody.js';
 import { rangeAround } from './melody.js';
 import { slotsFrom } from './rhythm.js';
@@ -21,6 +22,7 @@ import { slotsFrom } from './rhythm.js';
 // With three or four voices the changes say which one: { "middle 3": "C4" }, and "middle 3b", "middle 3c" for the notes after the first one in that bar.
 // In fifth species "middle 3b" is the second note of that bar, and where the rhythm changes too, "florid" has that whole voice:
 // { rhythm, notes }.
+// In imitation "voices" has a voice as it is with the mistakes, in place of the one in the piece "from".
 // "right" is a whole short exercise of its own.
 // "counts" lists remarks that count as mistakes in this drill.
 // "list" has the mistakes that an old teacher counts himself in his faulty "line", where "right" has his better one:
@@ -28,6 +30,7 @@ import { slotsFrom } from './rhythm.js';
 // played again where they would be held. His rules aren't quite ours, so what he does in his better line is never a mistake here.
 export function makeDrill(data, exercises) {
   const source = data.right ?? exercises.find((e) => e.id === data.from);
+  if (source?.imitation) return imitationDrill(data, source);
   const rules = source?.voices ? ('fourth' in source.voices ? [quartet] : [trio, trio2, trio3, trio4, trio5])[(source.trio ?? 1) - 1] : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
   const { check, make } = data.notes
     ? { check: melody.check, make: melody.makeMelody }
@@ -51,6 +54,19 @@ export function makeDrill(data, exercises) {
 }
 
 const atStart = () => ({ found: [], asking: null, wrong: [], fine: null, missed: false, shown: false });
+
+// Both voices can be repaired, whichever of them has the mistake.
+function imitationDrill(data, source) {
+  const piece = { ...source, id: data.id, write: undefined, whole: true };
+  const right = imitation.makeExercise(piece);
+  const { answer: draft, slots, ranges } = imitation.makeExercise({ ...piece, voices: { ...source.voices, ...data.voices } });
+  const ex = { ...right, ranges: Object.fromEntries(right.own.map((v) => [v, rangeAround([...right.ranges[v], ...ranges[v]].map(note))])) };
+  const mistakesIn = (line, now = slots) => {
+    const { mistakes, weak } = imitation.check(trio.withPlaces(ex, now), line);
+    return [...mistakes, ...weak.filter((m) => data.counts?.includes(m.id))];
+  };
+  return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft), ...atStart() };
+}
 
 function listedDrill(data, right, draft, slots, check) {
   // You write in the places of the faulty line. The better one can have other places.

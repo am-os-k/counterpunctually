@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.31.0 (25 December 2026)
+
+- Imitation is now a full subject, with examples, mistakes to find, practice, a test and further practice. You write the voice that copies the other one, and the app tells you which phrase it recognises, at what interval and after how long.
+- All its exercises come from the 28 two-voice imitations by Fux and Bellermann.
+- The introduction now also explains how imitation, canon, fugue and invention differ.
+- Lines with rests are kept in sync and in a progress file.
+
 ## 0.30.0 (25 December 2026)
 
 - In Guided, an allowed note now also takes the notes after it into account. Yellow notes are allowed but worth another look, for example when a leap isn't turned back or a run makes a tritone a few notes later. Point to one, or choose it, to see why.

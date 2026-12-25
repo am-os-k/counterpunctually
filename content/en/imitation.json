@@ -1,0 +1,86 @@
+{
+ "marks": {
+  "imStep": {
+   "title": "The melody is different here",
+   "why": "The second voice has to follow the first note for note, at least as far as the first one sang alone, and for no fewer than four notes. At this note it takes another step or leap."
+  },
+  "imRhythm": {
+   "title": "The rhythm is different here",
+   "why": "The second voice has to keep the length of each note, at least as far as the first one sang alone, and for no fewer than four notes. Here a note comes too early or too late."
+  },
+  "imClash": {
+   "title": "Dissonance without preparation",
+   "why": "The voices make {anInterval} here, a dissonance. It has to pass by step between two consonances, away from the first beat, or be held over from a consonance and then step down."
+  },
+  "imResolve": {
+   "title": "The held note doesn’t step down",
+   "why": "The held note makes {anInterval}, a dissonance. It has to step down, at once or after one quarter note or two eighth notes."
+  },
+  "imUnprepared": {
+   "title": "Held over from a dissonance",
+   "why": "The held note makes {anInterval} here, and it was already a dissonance before. A held dissonance has to be a consonance first."
+  },
+  "imParallel": {
+   "title": "Parallel fifths, octaves or unisons",
+   "why": "Both voices move in the same direction from one {interval} to the next. For a moment you hear one voice in place of two."
+  },
+  "imHidden": {
+   "title": "The same direction into a perfect interval",
+   "why": "Both voices move in the same direction into {anInterval}. A perfect interval needs contrary or oblique motion."
+  },
+  "imClose": {
+   "title": "The close",
+   "why": "Before the last note the voices make {anInterval}. They should make a major sixth that opens into the octave, or a minor third that closes into the unison, and both voices should go there by step."
+  },
+  "imEnd": {
+   "title": "The last interval",
+   "why": "The piece ends on {anInterval}. It should end on a unison or an octave, where the ear finds rest."
+  },
+  "imForeign": {
+   "title": "A note from another scale",
+   "why": "This sharp or flat doesn’t belong to the scale. In imitation a whole tone may become a semitone, so you can stay in the scale."
+  },
+  "imTurn": {
+   "title": "Dissonance that turns back",
+   "why": "The voices make {anInterval}, a dissonance, and the line steps back from it. It is safest when a dissonance goes on in the same direction."
+  },
+  "imBeats": {
+   "title": "The same perfect interval on two first beats",
+   "why": "Both bars begin with the same perfect interval, and both voices move there in the same direction. The small notes in between hardly hide it."
+  },
+  "imApart": {
+   "title": "Far apart",
+   "why": "The voices are {anInterval} apart. Within two octaves they are easier to hear as belonging together."
+  },
+  "imSharp": {
+   "title": "A sharp that doesn’t go up",
+   "why": "The raised note leads into the note above it. Keep it for the close, or for a copy that needs it."
+  },
+  "imRepeat": {
+   "title": "The same note again",
+   "why": "The note is struck again and the line stops for a moment. Hold it, or go to another note."
+  },
+  "imIdle": {
+   "title": "Back from a rest with nothing to say",
+   "why": "Everyone notices a voice that returns from a rest. Let it bring something that is heard elsewhere in the piece too."
+  },
+  "imStill": {
+   "title": "Both voices stand still",
+   "why": "For more than a whole bar nothing new sounds. Let one voice move while the other holds."
+  }
+ },
+ "reasons": {
+  "imStep": "The second voice leaves the melody it should copy",
+  "imRhythm": "The second voice changes the rhythm it should copy",
+  "imClash": "A dissonance that doesn’t pass by step",
+  "imResolve": "A held dissonance that doesn’t step down",
+  "imUnprepared": "A held note that was already a dissonance",
+  "imParallel": "Parallel fifths, octaves or unisons",
+  "imHidden": "Both voices go the same way into a perfect interval",
+  "imClose": "A close without the major sixth or minor third",
+  "imEnd": "The last interval is not a unison or octave",
+  "imTurn": "A dissonance that turns back"
+ },
+ "place": {},
+ "teacher": {}
+}

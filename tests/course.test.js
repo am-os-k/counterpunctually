@@ -14,6 +14,7 @@ import { slotsFrom } from '../js/rhythm.js';
 import { check as checkTrio4 } from '../js/trio4.js';
 import { check as checkTrio5 } from '../js/trio5.js';
 import { check as checkQuartet } from '../js/quartet.js';
+import * as imitation from '../js/imitation.js';
 import { note } from '../js/music.js';
 
 const url = (path) => new URL('../' + path, import.meta.url);
@@ -21,7 +22,7 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks);
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks);
 globalThis.fetch = async (path) => new Response(readFileSync(url(path))); // reads the course the way a page does
 const { inOrder, exercises, linesAgainst } = await import('../js/content.js');
 
@@ -67,12 +68,16 @@ const COMES_ALONG = {
   'trio-pairs': ['trioAllSame'], 'trio-leaps': ['trioAllSame', 'trioHiddenBass'], 'trio-unison': ['trioAllSame'], 'trio4-with9': ['trioBare'], 'trio4-low': ['trio4Double'],
   'trio4-prepare': ['trioApart'], 'trio5-oblique': ['trioAllSame'], 'trio5-full': ['trioHiddenBass'], 'quartet-double': ['earlyLeadingNote'], 'quartet-end': ['quartetApart', 'quartetCrossing'],
 };
-const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside']; // these say nothing about a few bars
+const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside', 'imIdle']; // these say nothing about a few bars
 const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',
-  'trioStart', 'trioEnd', 'trioMinorEnd', 'trioRaisedEnd', 'trioClose', 'quartetStart', 'quartetEnd', 'quartetMinorEnd', 'quartetClose', 'quartetUnison', 'quartetNoThird', 'quartetThin'];
-function findings({ notes, cantus, below, slots, rhythm, start, voices, trio, moving, final }, rule) {
+  'trioStart', 'trioEnd', 'trioMinorEnd', 'trioRaisedEnd', 'trioClose', 'quartetStart', 'quartetEnd', 'quartetMinorEnd', 'quartetClose', 'quartetUnison', 'quartetNoThird', 'quartetThin', 'imEnd', 'imClose'];
+const isImitation = (example) => typeof example.voices?.upper === 'string';
+function findings({ notes, cantus, below, slots, rhythm, start, voices, trio, moving, final, leads, part, signature }, rule) {
   let result;
-  if (voices?.fourth) {
+  if (typeof voices?.upper === 'string') {
+    const ex = imitation.makeExercise({ voices, leads, part, signature, whole: true });
+    result = imitation.check(ex, ex.answer);
+  } else if (voices?.fourth) {
     const ex = makeTrio({ voices, firmus: 'first', write: FOUR, final: final ?? 'D', part: true });
     ex.home = note(ex.final + '4');
     result = checkQuartet(ex, ex.answer);
@@ -110,10 +115,11 @@ for (const [name, page] of Object.entries(pages)) {
       for (const id of rule.marks) assert.ok(marks[id] ?? species.marks[id], id + ' has a text');
       for (const example of rule.examples) {
         const { mistakes, weak } = findings(example, rule);
-        const notes = example.notes ?? example.voices[example.moving === 'lower' ? 'middle' : 'lower'] ?? example.voices.fourth;
+        const notes = isImitation(example) ? example.voices.upper.split(' | ') : example.notes ?? example.voices[example.moving === 'lower' ? 'middle' : 'lower'] ?? example.voices.fourth;
         const shown = `${notes.join(' ')}: ${[...mistakes, ...weak]}`;
         for (const bar of example.bars ?? []) assert.ok(bar <= notes.length);
-        if (example.trio === 5) {
+        if (isImitation(example)) assert.equal(example.voices.lower.split(' | ').length, notes.length);
+        else if (example.trio === 5) {
           const places = slotsFrom(example.rhythm, example.start);
           assert.deepEqual([places.length, places.at(-1).bar], [example.voices[example.moving].length, notes.length - 1], shown);
         } else if (example.moving) {
