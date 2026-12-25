@@ -221,6 +221,17 @@ try {
     await shot('drill');
   });
 
+  await step('only the mistake of the chosen bar is marked in the list', async () => {
+    await go('first-species/mixed-2');
+    for (let i = 0; i < 40 && !(await page.locator('#piano').isVisible()); i++) {
+      if (await page.locator('.reasons button').count()) await page.locator('.reasons button:not(:disabled)').first().click();
+      else if (await page.locator('#panel button:has-text("Show me")').count()) await page.click('#panel button:has-text("Show me")');
+      else await page.click('#check');
+    }
+    assert.equal(await page.locator('#panel .mark').count(), 3);
+    assert.equal(await page.locator('#panel .mark.here').count(), 1);
+  });
+
   await step('a faulty line by Albrechtsberger: find one, see the list, choose a bar, correct it', async () => {
     await go('first-species/albrechtsberger');
     await page.locator('.example a.button').first().click();
