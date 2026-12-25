@@ -12,6 +12,7 @@ import * as three5 from './trio5.js';
 import * as four from './quartet.js';
 import * as four2 from './quartet2.js';
 import * as imitation from './imitation.js';
+import * as harmony from './harmony.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from './drills.js';
@@ -34,12 +35,14 @@ const here = inOrder.filter(isExercise);
 const chosen = await openItem(isExercise, here.find((e) => e.id === store.get('last', '')) ?? here[0]);
 
 const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
-const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
+const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.figures ? harmony : chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
 const inFour = ex.names === three.FOUR;
 // Two voices that both have a rhythm of their own. For the screen that is a third kind of exercise in more voices.
 const inTwo = Boolean(ex.imitation);
+// A line of a chorale over a figured bass. The voices have a note on each beat, and a bar has three or four of them.
+const inChorale = Boolean(ex.harmony);
 const voiceNames = inFour ? ui.fourVoiceNames : inTwo ? [ui.voiceNames[0], ui.voiceNames[2]] : ui.voiceNames;
-const threeRules = inTwo ? imitation : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
+const threeRules = inTwo ? imitation : inChorale ? harmony : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
 // A melody by itself and each species have their own rules.
 const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;
@@ -67,8 +70,8 @@ const myPlaces = () => (mixed ? rhythms[mode] : fixedPlaces);
 const varied = mixed || Boolean(ex.answerSlots); // the lines you can look at don't all have the same places
 const places = () => (varied && state.view === 'fux' ? ex.answerSlots ?? ex.slots : mixed && state.view === 'draft' ? drill.slots : myPlaces());
 const LAST = () => places().length - 1;
-const barOf = (i) => places()[i].bar + 1; // the number printed above the score
-const under = (i) => (inTwo ? chordOf(shownLine(), i)[1 - places()[i].voice] : ex.cantus[places()[i].bar]);
+const barOf = (i) => places()[i].bar + (ex.begin ? 0 : 1); // the number printed above the score. An upbeat is bar 0
+const under = (i) => (inChorale ? chordOf(shownLine(), i)[3] : inTwo ? chordOf(shownLine(), i)[1 - places()[i].voice] : ex.cantus[places()[i].bar]);
 // The place of the note before this one in the same voice. The first note of a voice has none.
 const before = (i) => (trio && Object.values(shown().starts).includes(i) ? -1 : i - 1);
 // The exercise as the rules want it: with the places as they are now, and the length of the note you will write.
@@ -81,9 +84,10 @@ const isFree = (i) => mixed && (trio ? (inTwo ? !isGiven(i) : places()[i].voice 
 const tied = (l, i) => (trio ? Boolean(threeRules.isHeld?.(shown(), l, i)) : mixed ? tiesOf(places(), l)[i] : ex.species === 4 && shorter.isTie(places(), l, i));
 // The three notes that sound at this place. While one voice still rests, the moment it comes in counts.
 const atOf = (i) => places()[i].at || (places()[i].bar === 0 && ex.moving >= 0 ? shown().tracks[ex.moving][0].at : 0);
-const chordOf = (l, i) => (inTwo ? imitation : three).chordAt(shown(), l, places()[i].bar, atOf(i));
+const chordOf = (l, i) => (inTwo || inChorale ? threeRules : three).chordAt(shown(), l, places()[i].bar, atOf(i));
 function placeName(i) {
   const { at, length, voice } = places()[i];
+  if (inChorale) return t(!barOf(i) ? 'upbeatVoice' : (at * 4) % 1 ? 'barVoiceBeatHalf' : 'barVoiceBeat', { bar: barOf(i), voice: voiceNames[voice], beat: Math.floor(at * 4) + 1 });
   if (trio && isFree(i)) return t((at * 8) % 2 ? 'barVoiceBeatHalf' : 'barVoiceBeat', { bar: barOf(i), voice: voiceNames[voice], beat: Math.floor(at * 4) + 1 });
   if (trio) return t(length === 1 ? 'barVoice' : length < 0.5 ? 'barVoiceNote' : at ? 'barVoiceSecond' : 'barVoiceFirst', { bar: barOf(i), voice: voiceNames[voice], note: at / length + 1 });
   if (mixed && i < LAST()) return t((at * 8) % 2 ? 'barBeatHalf' : 'barBeat', { bar: barOf(i), beat: Math.floor(at * 4) + 1 });
@@ -269,7 +273,8 @@ function write(n, { bar = state.selected } = {}) {
   stopPlaying();
   sound([bar]);
   // Guided mode waits for Next, so that you can read the explanation first.
-  if (!guided() && !drill && (bar < LAST() || (trio && emptyPlaces().length))) {
+  if (inChorale && !guided() && !drill) state.selected = emptyPlaces().find((i) => startOf(i) >= startOf(bar)) ?? emptyPlaces()[0] ?? bar; // chord by chord
+  else if (!guided() && !drill && (bar < LAST() || (trio && emptyPlaces().length))) {
     const empty = line().findIndex((note, i) => i > bar && !note);
     const after = free ? myPlaces().findIndex((slot) => slot.voice === voice && cellOf(slot) >= end) : Math.min(LAST(), bar + 1);
     // At the end of one voice it goes on with the other.
@@ -379,7 +384,7 @@ function writeLetter(letter) {
 }
 
 function writeMidi(midi, fromDevice) {
-  const n = fromMidi(midi, ex.signature);
+  const n = inChorale ? harmony.spelled(ex, state.selected, fromMidi(midi, ex.signature)) : fromMidi(midi, ex.signature);
   // On a MIDI keyboard, playing the same note again means "yes, next".
   if (fromDevice && guided() && line()[state.selected]?.midi === midi && !blocked()) return next();
   write(n);
@@ -402,9 +407,9 @@ function emptyPlaces() {
 
 // From one of your voices to the next one, in the same bar.
 function selectVoice() {
-  const { bar, voice } = places()[state.selected];
+  const { bar, at, voice } = places()[state.selected];
   const next = ex.own[(ex.own.indexOf(voice) + 1) % ex.own.length];
-  select(places().findIndex((s) => s.bar === bar && s.voice === next));
+  select(inChorale ? places().findLastIndex((s) => s.voice === next && (s.bar < bar || (s.bar === bar && s.at <= at))) : places().findIndex((s) => s.bar === bar && s.voice === next));
 }
 
 function next() {
@@ -505,11 +510,11 @@ function soundFrom(first, length) {
       if (!heard.has(ex.names[voice])) return [];
       const from = starts[voice], line = from === undefined ? given : tracks[voice].map((_, i) => l[from + i]);
       // Whatever is still sounding at the start is played from there on.
-      const cut = tracks[voice].map(({ bar, at, length }, i) => {
-        const begin = Math.max(bar + at, start), end = bar + at + length;
+      const cut = tracks[voice].map((slot, i) => {
+        const begin = Math.max(timeOf(slot), start), end = timeOf(slot) + slot.length;
         return line[i] && end > begin ? { midi: line[i].midi, at: begin - start, length: end - begin } : null;
       });
-      const held = inTwo && from === undefined ? imitation.givenTies(ex, voice) : line.map((_, i) => from !== undefined && tied(l, from + i));
+      const held = (inTwo || inChorale) && from === undefined ? threeRules.givenTies(ex, voice) : line.map((_, i) => from !== undefined && tied(l, from + i));
       return joinTies(cut, held.map((tie, i) => tie && Boolean(cut[i - 1])));
     });
     return playNotes(settings.sound, notes.map((n) => ({ midi: n.midi, at: n.at * length, length: n.length * length }))).catch(() => notify(t('soundFailed')));
@@ -523,13 +528,15 @@ function soundFrom(first, length) {
   const notes = [...(playVoice === given ? [] : ownLine), ...(playVoice === own ? [] : cantus)].filter((n) => n && n.at >= start && n.length > 0);
   return playNotes(settings.sound, notes.map((n) => ({ midi: n.midi, at: (n.at - start) * length, length: n.length * length }))).catch(() => notify(t('soundFailed')));
 }
+// When a place comes, in whole notes from the beginning of the first bar.
+const timeOf = (slot) => (inChorale ? harmony.timeOf(ex, slot) : slot.bar + slot.at);
 // A line that comes in after a rest still starts with the whole first bar.
-const startOf = (i) => (places()[i].bar ? places()[i].bar + places()[i].at : i && !trio ? places()[i].at : 0);
+const startOf = (i) => (inChorale ? timeOf(places()[i]) : places()[i].bar ? places()[i].bar + places()[i].at : i && !trio ? places()[i].at : 0);
 
 let playVoice = 'both';
 
-// One bar is a whole note, counted as two beats.
-const barLength = () => 120 / settings.bpm;
+// How long a whole note lasts. It is counted as two beats, and in a chorale as four.
+const barLength = () => (inChorale ? 240 : 120) / settings.bpm;
 
 // from: the bar to begin with. loopFrom: where a loop goes back to.
 async function startPlaying(from = 0, loopFrom = from) {
@@ -537,7 +544,7 @@ async function startPlaying(from = 0, loopFrom = from) {
   const length = barLength();
   // The mark that moves along follows the line. In three voices that is the one with the most notes.
   // In imitation it goes to every new note of yours, in whichever voice.
-  const track = inTwo ? [...places().keys()].sort((a, b) => startOf(a) - startOf(b)).filter((i, k, all) => !k || startOf(i) > startOf(all[k - 1])) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving));
+  const track = inTwo || inChorale ? [...places().keys()].sort((a, b) => startOf(a) - startOf(b)).filter((i, k, all) => !k || startOf(i) > startOf(all[k - 1])) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving));
   const first = trio ? track.find((i) => startOf(i) >= startOf(from)) : from;
   const bars = track.filter((i) => i >= first);
   state.playing = first;
@@ -552,9 +559,9 @@ async function startPlaying(from = 0, loopFrom = from) {
     state.playing = bar;
     drawScore();
     score.center(bar);
-  }, (places()[bar].bar + places()[bar].at - startOf(first)) * length * 1000)));
+  }, (timeOf(places()[bar]) - startOf(first)) * length * 1000)));
   state.loopFrom = loopFrom;
-  timers.push(setTimeout(() => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()), (places().at(-1).bar + 1 - startOf(first)) * length * 1000));
+  timers.push(setTimeout(() => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()), ((ex.end ?? places().at(-1).bar + 1) - startOf(first)) * length * 1000));
 }
 
 function stopPlaying() {
@@ -597,7 +604,7 @@ function drawScore() {
   const badMoves = new Set((bad ?? []).filter((m) => m.from !== undefined).map((m) => m.bar));
   // While you repair a line nothing turns red. That comes with Check answer.
   const wrong = state.view === 'draft' || finding() ? drill.found : state.view === 'mine' ? state.result?.mistakes ?? [] : [];
-  const wrongBars = new Set(wrong.flatMap((m) => (m.inBars ? m.places : /^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
+  const wrongBars = new Set(wrong.flatMap((m) => (m.inBars || inChorale ? m.places : /^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && ((!l[state.selected] && !isRest(state.selected)) || bad);
   const copy = inTwo && !hidden ? imitation.copied(shown(), l) : null; // the melody that both voices have
@@ -611,7 +618,7 @@ function drawScore() {
     ties: l.map((_, i) => tied(l, i)),
     cantus: ex.cantus,
     line: l,
-    ...(trio ? (inTwo ? pairPicture : trioPicture)(l, hidden, bad ?? wrong, copy) : { range: rangeAt(0) }),
+    ...(trio ? (inTwo ? pairPicture : inChorale ? choralePicture : trioPicture)(l, hidden, bad ?? wrong, copy) : { range: rangeAt(0) }),
     above: ex.above,
     clefs: ex.clefs,
     selected: state.playing === null ? state.selected : null,
@@ -619,7 +626,7 @@ function drawScore() {
     playing: state.playing,
     noteClass: l.map((_, i) => (wrongBars.has(i) || (bad && i === state.selected) ? 'wrong' : copy?.own.includes(i) ? 'copy' : isGiven(i) ? 'given' : '')),
     hints,
-    playLabel: t('playHere', { bar: barOf(state.selected) }),
+    playLabel: t(barOf(state.selected) ? 'playHere' : 'playUpbeat', { bar: barOf(state.selected) }),
     labels: l.map((n, i) => (ex.cantus && !trio && n && !hidden ? labelOf(i, n) : null)),
     // One voice: name the leaps between the notes.
     moves: ex.cantus || hidden ? [] : l.map((n, i) => {
@@ -670,6 +677,21 @@ function trioPicture(l, hidden, marks) {
   };
 }
 
+// The four staves of a chorale, with Bach's figures under the bass.
+function choralePicture(l) {
+  const { starts, tracks } = shown();
+  return {
+    clock: ex, figures: ex.figured, pause: true, rows: [],
+    staves: ex.voices.map((bach, voice) => {
+      const from = starts[voice], own = from !== undefined;
+      const notes = own ? l.slice(from, from + tracks[voice].length) : bach;
+      const steps = [...bach, ...notes.filter(Boolean)].map((n) => n.step), offered = own ? rangeAt(from).map((n) => n.step) : steps;
+      return { notes, slots: tracks[voice], clef: melody.bestClef(bach), low: Math.min(...offered), high: Math.max(...offered), room: [Math.min(...steps), Math.max(...steps)],
+        ...(own ? { from } : { ties: harmony.givenTies(ex, voice) }) };
+    }),
+  };
+}
+
 // The two staves of an imitation, with the intervals between them.
 function pairPicture(l, hidden, marks, copy) {
   const now = shown();
@@ -711,6 +733,10 @@ const listed = (names) => [names.slice(0, -1).join(', '), names.at(-1)].filter(B
 const markText = (m) => {
   const values = m.home ? { home: pretty(m.home) } : m.interval ? { interval: m.id === 'sameInterval' ? words.number[m.interval.number] : intervalName(m.interval) } : {};
   if (m.voices) values.voices = listed(m.voices.map((v) => voiceNames[v]));
+  if (m.chord) Object.assign(values, chordWords(m.chord));
+  if (m.n) values.note = pretty(m.n);
+  if (m.asked) values.asked = pretty(m.asked);
+  if (m.number) values.number = words.number[m.number];
   if (values.interval) values.anInterval = withArticle(values.interval);
   const { title, why } = words.marks[ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : m.id];
   const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
@@ -754,10 +780,11 @@ function barParts(i) {
     const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && slots[i].bar === ex.cantus.length - 2) || (mixed && slots[i - 1].at % 0.5 === 0)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
+    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (inTwo) return pairParts(i, heading, back);
+  if (inChorale) return choraleParts(i, heading, back);
   if (trio) return trioParts(i, heading, back);
   const onTop = Math.sign(n.midi - under(i).midi);
   const pair = t(onTop > 0 ? 'above' : onTop < 0 ? 'below' : 'same', { note: pretty(n), cantus: pretty(under(i)) });
@@ -874,6 +901,41 @@ function trioParts(i, heading, back) {
   return parts;
 }
 
+// ------------------------------------------------------------ harmony
+
+// "♯6", "6 and 5"
+const signOf = ({ number, alter, alone }) => ({ 1: '♯', 0: '♮', '-1': '♭' }[alter] ?? '') + (alone ? '' : number);
+const chordWords = ({ bass, word, notes }) => ({ bass: pretty(bass), figure: listed(harmony.figuresIn(word).map(signOf)), notes: listed(notes.map(({ n }) => pretty(n))) });
+// What the figure at this place asks for.
+function askedFor(i) {
+  const beat = harmony.beatOf(shown(), i), { chord } = beat, figures = harmony.figuresIn(chord.word);
+  const stays = ex.beats[ex.beats.indexOf(beat) - 1]?.chord === chord;
+  const key = stays ? 'stays' : !figures.length ? 'plain' : figures.length === 1 && figures[0].alone ? 'sign' : chord.sixth ? 'sixth' : 'others';
+  return fill(words.chord[key], chordWords(chord));
+}
+
+// The panel for one note in a chorale: what the figure asks for, and what the marks say.
+function choraleParts(i, heading, back) {
+  const l = shownLine(), n = l[i], from = l[before(i)];
+  if (openTest()) return [heading(pretty(n)), el('p', '', t('hiddenTest'))];
+  const bass = under(i), iv = interval(bass, n), now = shown();
+  const onBeat = harmony.beatOf(now, i).start === harmony.cellAt(now, i);
+  const parts = [el('div', 'chips', heading(t('above', { note: pretty(n), cantus: pretty(bass) })), el('span', '', intervalName(iv)), from && el('span', '', moveName(from, n)))];
+  const why = whyBlocked(i);
+  if (why) return [...parts, ...(guided() ? [el('p', '', askedFor(i))] : []), ...why];
+
+  const marks = check(now, l);
+  const here = (m) => (m.into ?? m.places).includes(i);
+  const mistakes = guided() || state.result || state.view !== 'mine' ? marks.mistakes.filter(here) : [];
+  if (guided() || state.view !== 'mine' || state.result) parts.push(el('p', '', onBeat ? askedFor(i) : words.chord.between));
+  parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
+  if (from && !tied(l, i) && !marks.mistakes.some(here)) parts.push(el('p', '', moveText(from, n)));
+  const weak = remarksHere(marks, i, here);
+  if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
+  if (back) parts.push(back);
+  return parts;
+}
+
 // ------------------------------------------------------------ imitation
 
 // What the exercise asks, with what the old teacher did.
@@ -939,7 +1001,7 @@ function drillParts() {
   const { mistakes, found, asking, said, wrong, near, fine } = drill;
   const count = mistakes.length;
   const now = places()[state.selected].bar;
-  const isHere = (m) => !m.inBars ? barOf(m.bar) === now + 1 || (m.from !== undefined && barOf(m.from) === now + 1) || m.bars?.some((i) => places()[i].bar === now) : m.inBars.includes(now + 1);
+  const isHere = (m) => !m.inBars ? places()[m.bar].bar === now || (m.from !== undefined && places()[m.from].bar === now) || m.bars?.some((i) => places()[i].bar === now) : m.inBars.includes(now + 1);
   const explain = (m) => {
     if (m.inBars) return listedBox(m, isHere(m));
     const said = words.teacher[drill.id]?.[m.id];
@@ -976,11 +1038,11 @@ function drillParts() {
 
   if (state.view === 'draft') return [el('h2', '', t('drillWas')), ...found.map(explain)];
   if (passed()) {
-    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy || inTwo ? 'drillCompareBy' : 'drillCompare')), ...farewell()];
+    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy || inTwo || inChorale ? 'drillCompareBy' : 'drillCompare')), ...farewell()];
   }
   if (state.result) {
     const left = state.result.mistakes;
-    return [el('h2', 'bad', left.length === 1 ? t('resultFailOne') : t('resultFail', { count: left.length })), el('p', '', t(drill.lineBy || inTwo ? 'drillAgainBy' : 'drillAgain')), ...left.map(explain)];
+    return [el('h2', 'bad', left.length === 1 ? t('resultFailOne') : t('resultFail', { count: left.length })), el('p', '', t(drill.lineBy || inTwo || inChorale ? 'drillAgainBy' : 'drillAgain')), ...left.map(explain)];
   }
   return [el('h2', '', t('drillRepair')), el('p', '', t('drillRepairHelp')), el('h3', '', t('drillWas')), alsoTrue, ...(drill.list ? mistakes : found).map(explain)];
 }
@@ -1034,6 +1096,7 @@ function resultParts() {
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
     parts.push(el('p', 'soft', t(!ex.answer ? 'noAnswer' : chosen.answerBy ? 'answerCompare' : 'resultCompare', chosen)));
+    if (inChorale) parts.push(el('p', 'soft', t('sameAsBach', { same: harmony.sameAsAnswer(ex, line()), all: line().length })));
     parts.push(...farewell());
   }
   return parts;
@@ -1360,6 +1423,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.popup
 function sourceOf(e) {
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
   if (drill?.list) return t('listedSource', drill);
+  if (inChorale) return t(drill ? 'choraleDrillSource' : 'choraleSource', ex);
   if (inTwo) return t(drill ? 'imitationDrillSource' : 'answerBy', { answerBy: ex.answerBy, page: ex.page });
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);

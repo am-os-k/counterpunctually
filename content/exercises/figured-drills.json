@@ -1,0 +1,13 @@
+[
+  {"id": "figured-1", "group": "single", "from": "figured-chorale-321-3", "changes": {"second 7": "F4"}, "choices": ["hSign", "hNoThird", "hParallel", "hWideLeap"]},
+  {"id": "figured-2", "group": "single", "from": "figured-chorale-281-1", "changes": {"second 6": "A4"}, "choices": ["hNoThird", "hForeign", "hParallel", "hAugmented"]},
+  {"id": "figured-3", "group": "single", "from": "figured-chorale-304-1", "changes": {"second 5": "A4"}, "choices": ["hForeign", "hSign", "hNoThird", "hParallel"]},
+  {"id": "figured-4", "group": "single", "from": "figured-chorale-341-5", "changes": {"third 9": "A3"}, "choices": ["hParallel", "hNoThird", "hForeign", "hAugmented"]},
+  {"id": "figured-5", "group": "single", "from": "figured-chorale-81-5", "changes": {"second 1": "A4"}, "choices": ["hNoFigure", "hForeign", "hSign", "hParallel"]},
+  {"id": "figured-6", "group": "single", "from": "figured-chorale-281-1", "changes": {"second 6": "A4", "third 7": "F#4"}, "choices": ["hAugmented", "hParallel", "hNoThird", "hSign"]},
+  {"id": "figured-7", "group": "single", "from": "figured-chorale-83-5", "changes": {"second 3": "G#4"}, "choices": ["hParallel", "hNoFigure", "hForeign", "hAugmented"]},
+  {"id": "figured-8", "group": "single", "from": "figured-chorale-304-1", "changes": {"third 5": "G4"}, "choices": ["hWideLeap", "hNoThird", "hParallel", "hForeign"]},
+  {"id": "figured-mixed-1", "group": "mixed", "from": "figured-chorale-341-6", "changes": {"second 3": "A4", "third 8": "B3"}, "choices": ["hSign", "hNoThird", "hParallel", "hForeign", "hAugmented"]},
+  {"id": "figured-mixed-2", "group": "mixed", "from": "figured-chorale-83-5", "changes": {"second 2": "G#4", "second 8": "B4"}, "choices": ["hForeign", "hNoThird", "hSign", "hParallel", "hNoFigure"]},
+  {"id": "figured-mixed-3", "group": "mixed", "from": "figured-chorale-81-5", "changes": {"second 3": "A4", "second 8": "F4"}, "choices": ["hNoThird", "hSign", "hForeign", "hParallel", "hWideLeap"]}
+]
