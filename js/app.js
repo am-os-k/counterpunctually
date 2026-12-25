@@ -14,7 +14,7 @@ import * as four2 from './quartet2.js';
 import * as imitation from './imitation.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
-import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from './drills.js';
+import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksIn } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
@@ -940,11 +940,15 @@ function drillParts() {
   const count = mistakes.length;
   const now = places()[state.selected].bar;
   const isHere = (m) => !m.inBars ? barOf(m.bar) === now + 1 || (m.from !== undefined && barOf(m.from) === now + 1) || m.bars?.some((i) => places()[i].bar === now) : m.inBars.includes(now + 1);
+  const boxOf = (m, level) => {
+    const said = words.teacher[drill.id]?.[m.id];
+    const box = markBox(m, level);
+    if (said) box.append(el('p', 'soft', said));
+    return box;
+  };
   const explain = (m) => {
     if (m.inBars) return listedBox(m, isHere(m));
-    const said = words.teacher[drill.id]?.[m.id];
-    const box = markBox(m, 'mistake');
-    if (said) box.append(el('p', 'soft', said));
+    const box = boxOf(m, 'mistake');
     if (count > 1 && !state.result) box.classList.toggle('here', Boolean(isHere(m)));
     return box;
   };
@@ -965,8 +969,10 @@ function drillParts() {
       return [el('h2', '', el('span', 'soft', t('bar', { bar: barOf(state.selected) }) + ' '), t(said.length ? 'drillWhyMore' : 'drillWhy')),
         el('div', 'reasons', ...choices), near ? el('p', 'bad', nearText(near)) : '', drill.missed ? show : '', all || ''];
     }
+    const remarks = typeof fine === 'number' ? remarksIn(drill, fine) : [];
     return [el('h2', '', count === 1 ? t('drillFindOne') : t(drill.list ? 'listedFind' : 'drillFindMore', { count, found: found.length, by: drill.lineBy })),
-      fine === null ? '' : el('p', 'bad', fine === 'already' ? t('drillAlready') : t('drillFine', { bar: barOf(fine) })),
+      fine === null ? '' : el('p', 'bad', fine === 'already' ? t('drillAlready') : t(remarks.length ? 'drillOnlyWeak' : 'drillFine', { bar: barOf(fine) })),
+      ...remarks.map((m) => boxOf(m, 'weak')),
       el('p', '', t('drillFind')), drill.missed ? show : '', all || '', alsoTrue, ...found.map(explain)];
   }
   if (looking()) {

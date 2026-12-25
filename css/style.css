@@ -350,9 +350,16 @@ th, td { text-align: left; vertical-align: top; padding: 7px 12px 7px 0; border-
 :root[data-theme='dark'] #source-text img { filter: invert(0.88); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) #source-text img { filter: invert(0.88); } }
 
+/* First species has seven steps, so they need the short form sooner. */
+@media (max-width: 940px) { .steps:has(a:nth-child(7)) a:not([aria-current]) .name { display: none; } }
+
 @media (max-width: 700px) {
   .steps { justify-content: space-between; }
   .steps a { padding: 4px 4px 7px; }
+  .steps:has(a:nth-child(7)) { gap: 0; }
+  .steps:has(a:nth-child(7)) a { padding-inline: 2px; gap: 5px; }
+  .steps:has(a:nth-child(7)) a[aria-current] { min-width: 0; font-size: 0.9rem; }
+  .steps:has(a:nth-child(7)) a[aria-current] .name { overflow: hidden; text-overflow: ellipsis; }
   .steps a:not([aria-current]) .name { display: none; }
   #path { margin-bottom: 8px; }
   .example .say { padding: 0 12px 10px; }
