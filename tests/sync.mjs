@@ -27,6 +27,11 @@ const home = `http://127.0.0.1:${site.address().port}`;
 fakes = await startFakes(home);
 
 const browser = await openBrowser();
+// When new work has just come in, the app may be reloading itself. Firefox then breaks off the reload of the test, and the page is loaded again all the same.
+const reload = (page) => page.reload().catch((error) => {
+  if (!error.message.includes('NS_BINDING_ABORTED')) throw error;
+  return page.waitForLoadState();
+});
 const problems = [];
 async function device() {
   const context = await browser.newContext();
@@ -88,7 +93,7 @@ try {
   await until(mac, 'lines.own-1', line('D4'));
   await arrived(phone, 'lines.own-1');
   await later(mac);
-  await mac.reload();
+  await reload(mac);
   await until(mac, 'lines.own-1', line('E4'));
   say('changes travel by themselves, after a pause and when a page opens');
 
@@ -96,13 +101,13 @@ try {
   await put(phone, { 'compositions.1': { from: 'a newer version' }, 'done.own-2': null });
   await arrived(phone, 'compositions.1');
   await later(mac);
-  await mac.reload();
+  await reload(mac);
   await until(mac, 'compositions.1', { from: 'a newer version' });
   await until(mac, 'done.own-2', null);
   await put(phone, { 'done.own-2': true });
   await arrived(phone, 'done.own-2');
   await later(mac);
-  await mac.reload();
+  await reload(mac);
   await until(mac, 'done.own-2', true);
   say('pieces from a newer version pass through, and something removed stays away');
 
@@ -110,7 +115,7 @@ try {
   const boxOf = () => JSON.parse([...fakes.files.entries()].find(([name]) => name.startsWith('progress/'))[1]);
   assert.ok(boxOf().packages.length > 3);
   await later(mac);
-  await mac.reload();
+  await reload(mac);
   for (let i = 0; i < 100 && boxOf().packages.length; i++) await mac.waitForTimeout(50);
   assert.ok(boxOf().base && !boxOf().packages.length);
   const third = await device();
@@ -124,7 +129,7 @@ try {
 
   fakes.files.clear();
   await later(mac);
-  await mac.reload();
+  await reload(mac);
   for (let i = 0; i < 100 && !fakes.files.size; i++) await mac.waitForTimeout(50);
   assert.equal(boxOf().seq, 1);
   delete process.env.COMPACT_COUNT;
@@ -178,7 +183,7 @@ try {
   await ready(visitor);
   await put(visitor, { 'done.cantus-ideas': true });
   for (let i = 0; i < 100 && !counted(); i++) await visitor.waitForTimeout(100);
-  await visitor.reload();
+  await reload(visitor);
   await ready(visitor);
   await visitor.goto(home + '/exercise.html?exercise=own-1');
   await ready(visitor);
