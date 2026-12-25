@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.0 (25 December 2026)
+
+- The sound can be chosen beside the speed: in the exercises, under the examples in the lessons, and in the questions by ear. In an exercise on a phone it stays in Options.
+- Another sound takes over at once while something plays, at the same place, without starting the bar again.
+- The explanations of parallel and similar motion now go by the number of the interval. From a minor to a major third is parallel, because both are thirds. The example of parallel motion shows exactly that, and the ideas page of first species says it too. The checker hasn't changed.
+
 ## 0.33.0 (25 December 2026)
 
 - Four voices, second to fifth species: ideas, examples, 64 mistakes to find, practice, test and further practice, with Fux's own answers, and his four lessons in English with pictures from the 1725 print.
