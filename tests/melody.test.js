@@ -93,7 +93,7 @@ test('B flat belongs to Dorian and Lydian only', () => {
 });
 
 test('every mark of a melody has an explanation', () => {
-  for (const id of ['melodyStart', 'melodyEnd', 'melodyClose', 'sharpInMelody', 'repeated', 'wideRange', 'noLeaps', 'chord', 'octaveDownMelody']) assert.ok(lessons.marks[id], id);
+  for (const id of ['melodyStart', 'fourthNotTurned', 'melodyEnd', 'melodyClose', 'sharpInMelody', 'repeated', 'wideRange', 'noLeaps', 'chord', 'octaveDownMelody']) assert.ok(lessons.marks[id], id);
   for (const id of ['tritoneLeap', 'chromaticStep', 'awkwardLeap', 'tooWideLeap', 'seventhLeap', 'majorSixthLeap', 'sixthDown', 'octaveDown', 'flatDown', 'twoLeaps', 'leapNotTurned', 'twoPeaks', 'tritoneOutline', 'manyLeaps', 'deadEnd']) assert.ok(species.marks[id], id);
 });
 
@@ -103,4 +103,25 @@ test('files named in the pages exist', () => {
     for (const [, path] of text.matchAll(/(?:src|href)="([^"]+\.(?:js|css|svg))"/g)) assert.ok(existsSync(new URL('../' + path, import.meta.url)), path);
   }
   assert.ok(candidates(makeMelody({ notes: tunes.d, blank: 'all' })).length);
+});
+
+test('an allowed note says what the notes after it make of it', () => {
+  const ex = makeMelody({ id: 'g', notes: tunes.g, blank: 'all' });
+  const line = (names) => ex.answer.map((_, i) => (names[i] ? note(names[i]) : null));
+  const about = (names, i, name) => {
+    const verdict = judge(ex, line(names), i, note(name));
+    assert.ok(verdict.allowed);
+    return ids(verdict.weak);
+  };
+  // The leap goes on in the next bar, after a fourth and after a fifth. With a turn, or with nothing after it, all is well.
+  assert.deepEqual(about({ 8: 'G3', 10: 'D4' }, 9, 'C4'), ['fourthNotTurned']);
+  assert.deepEqual(about({ 8: 'G3', 10: 'E4' }, 9, 'D4'), ['leapNotTurned']);
+  assert.deepEqual(about({ 8: 'G3', 10: 'B3' }, 9, 'C4'), []);
+  assert.deepEqual(about({ 8: 'G3' }, 9, 'C4'), []);
+  // A run from F to B, three bars later. While its beginning or its end is still open, nothing is said.
+  const run = { 2: 'G3', 3: 'F3', 5: 'A3', 6: 'B3', 7: 'A3' };
+  assert.deepEqual(about(run, 4, 'G3'), ['tritoneOutline']);
+  assert.deepEqual(about({ ...run, 7: null }, 4, 'G3'), []);
+  assert.deepEqual(about({ ...run, 2: null }, 4, 'G3'), []);
+  assert.deepEqual(about({ ...run, 7: 'C4' }, 4, 'G3'), []);
 });

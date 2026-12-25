@@ -12,7 +12,7 @@
 // except the rules themselves (barMarks, moveMarks, lineMarks and openAt). Those are in quartet.js.
 
 import { note, fromStep, interval, inKey, accidental } from './music.js';
-import { leapMark, shapeMarks, sortMarks, rangeAround } from './melody.js';
+import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.js';
 import { motion, raises, isRaisedLeadingNote } from './species1.js';
 import { slotsOf } from './shorter.js';
 import { slotsFrom, plainRhythm, tiesOf } from './rhythm.js';
@@ -258,6 +258,7 @@ export function voiceMarks(ex, line) {
 
 export function lineMarks(ex, line) {
   const marks = voiceMarks(ex, line), bars = ex.cantus.length;
+  if (!line.every(Boolean)) return marks;
   const isFull = (bar) => [0, 0.25, 0.5].map((at) => chordAt(ex, line, bar, at)).some((chord) => chord.every(Boolean) && ['triad', 'sixth'].includes(chordKind(chord)));
   if (ex.cantus.filter((_, bar) => isFull(bar)).length < bars / 3) marks.push({ id: 'trioThin', level: 'weak', bar: null });
   return marks;
@@ -270,7 +271,7 @@ export function check(ex, line) {
   const chords = ex.cantus.map((_, bar) => chordAt(ex, line, bar));
   const marks = chords.flatMap((chord, bar) => [...barMarks(ex, bar, chord), ...(bar ? moveMarks(ex, bar, chords[bar - 1], chord) : [])]);
   const full = line.every(Boolean);
-  if (full && !ex.part) marks.push(...lineMarks(ex, line));
+  if (!ex.part) marks.push(...lineMarks(ex, line));
   return inOrder(ex, sortMarks(marks, full));
 }
 
@@ -326,5 +327,5 @@ export function judgeWith({ check, openAt }, ex, line, i, n) {
   const possible = openAt(ex, line.map((old, k) => (k === i ? null : old)), i).some((o) => o.name === n.name);
   const reasons = possible ? [] : mistakes.filter(near);
   if (!possible && !reasons.length) reasons.push({ id: 'deadEnd', level: 'mistake', bar: i, places: [i] });
-  return { allowed: !reasons.length, reasons, weak: weak.filter(near) };
+  return { allowed: !reasons.length, reasons, weak: weak.filter((m) => isAbout(m, i)) };
 }

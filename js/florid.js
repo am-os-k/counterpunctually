@@ -6,7 +6,7 @@
 // the line, as everywhere. The words are in content/en/species2.json to species5.json.
 
 import { note, interval, accidental } from './music.js';
-import { leapMark, shapeMarks, sortMarks, ok, rangeFor } from './melody.js';
+import { leapMark, shapeMarks, sortMarks, ok, rangeFor, isAbout } from './melody.js';
 import { motion, isRaisedLeadingNote } from './species1.js';
 import { candidates, foreignMarks, heldClose, closeCanBeHeld } from './shorter.js';
 import { CELLS, cellOf, sizeOf, slotsFrom, plainRhythm, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
@@ -166,8 +166,15 @@ const isCambiata = (ex, a, b, c) => size(b) === QUARTER && place(c) === HALF && 
 
 // ------------------------------------------------------- the line as a whole
 
+// The shape of the line. A gap in it counts as a note that is missing.
+function lineMarks(notes, full) {
+  const row = notes.flatMap((r, i) => (i && notes[i - 1].end < r.start ? [null, r] : [r]));
+  if (!full) row.unshift(null), row.push(null);
+  return shapeMarks(row.map((r) => r?.n ?? null)).map((m) => ({ ...m, bar: m.bar === null ? null : row[m.bar].start, ...(m.bars && { bars: m.bars.map((i) => row[i].start) }) }));
+}
+
 function wholeMarks(ex, notes) {
-  const marks = shapeMarks(notes.map((r) => r.n)).map((m) => ({ ...m, bar: m.bar === null ? null : notes[m.bar].start, ...(m.bars && { bars: m.bars.map((i) => notes[i].start) }) }));
+  const marks = [];
   if (!ex.part && !notes.some((r) => barLineIn(r) !== null && r.end <= closingBar(ex))) marks.push({ id: 'noTies', level: 'weak', bar: null });
   return [...marks, ...balanceMarks(notes)];
 }
@@ -197,6 +204,7 @@ export function check(ex, line) {
     for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === id && times.has(before(marks[k].bar))) marks.splice(k, 1);
   }
   const full = line.every(Boolean);
+  marks.push(...lineMarks(notes, full));
   if (full) marks.push(...wholeMarks(ex, notes));
   const find = (cell) => slots.findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
   return sortMarks(marks.map((m) => ({ ...m, ...(m.bar !== null && { bar: find(m.bar) }), ...(m.from !== undefined && { from: find(m.from) }), ...(m.bars && { bars: m.bars.map(find) }) })), full);
@@ -249,7 +257,7 @@ export function judge(ex, line, i, n) {
   const now = { ...ex, slots: written.slots };
   const here = written.slots.findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
   const { mistakes, weak } = check(now, written.line);
-  const near = (m) => m.bar === here || m.from === here || (m.level === 'mistake' && m.bars?.includes(here));
+  const near = (m) => isAbout(m, here);
   const reasons = mistakes.filter(near);
   const notes = notesOf(written.slots, written.line);
   const own = notes.findIndex((r) => r.start <= cell && cell < r.end);

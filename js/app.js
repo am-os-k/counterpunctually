@@ -575,7 +575,7 @@ function drawScore() {
   const wrongBars = new Set(wrong.flatMap((m) => (m.inBars ? m.places : /^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && (!l[state.selected] || bad);
-  const hints = showHints ? allowedNow() : [];
+  const hints = showHints ? allowedNow().map((n) => ({ ...n, look: remarksOn(state.selected, n).length > 0 })) : [];
 
   score.draw({
     fitHeight: sideways.matches,
@@ -612,6 +612,7 @@ function drawScore() {
 
   paintPiano($('#piano'), {
     allowed: hints.map((n) => n.midi),
+    look: hints.filter((n) => n.look).map((n) => n.midi),
     chosen: l[state.explain]?.midi,
     cantus: ex.cantus && under(state.selected).midi,
   });
@@ -654,6 +655,12 @@ function allowedNow() {
   return mixed || trio ? openAt(mine(), without, state.selected) : openNotes(ex, without)[state.selected];
 }
 
+// What is worth another look when this allowed note stands in place i of the line, also because of the notes after it.
+function remarksOn(i, n, l = line()) {
+  if (mixed) return judge(mine(), l, i, n).weak; // there the places change with the note
+  return check(ex, l.map((old, k) => (k === i ? n : old))).weak.filter((m) => melody.isAbout(m, i));
+}
+
 // "an augmented fourth", "an octave", but "a unison"
 const withArticle = (text) => (/^(aug|oct|ele)/.test(text) ? 'an ' : 'a ') + text;
 const intervalName = (iv) => `${words.quality[iv.quality]} ${words.number[iv.number]}`;
@@ -671,9 +678,17 @@ const markText = (m) => {
 // Where a mistake between two notes or two bars is.
 const whereTo = (m) => (barOf(m.from) === barOf(m.bar) ? t('moveInside', { bar: barOf(m.bar) }) : t('moveInto', { from: barOf(m.from), to: barOf(m.bar) }));
 
+// The bars that a remark on the shape of the line is about: "Bars 9 to 11: "
+function inBars(m) {
+  const bars = [...new Set((m.bars ?? []).map(barOf))].sort((a, b) => a - b);
+  if (bars.length < 2) return '';
+  const inRow = bars.length > 2 && bars.at(-1) - bars[0] === bars.length - 1;
+  return inRow ? t('barsTo', { from: bars[0], to: bars.at(-1) }) : t('barsAnd', { bars: listed(bars) });
+}
+
 function markBox(m, level) {
   const { title, why } = markText(m);
-  const where = m.from === undefined ? '' : whereTo(m);
+  const where = m.from !== undefined ? whereTo(m) : level === 'weak' && guided() ? inBars(m) : '';
   const rule = ruleLink(m.id, chosen);
   return el('div', 'mark ' + level, el('strong', '', where + title), el('p', '', why, rule && ' ', rule ?? ''));
 }
@@ -730,10 +745,17 @@ function barParts(i) {
     parts.push(el('p', '', sentences.join(' ')));
     if (from && !tied(l, i)) parts.push(el('p', '', how ? how.text + ' ' : '', fits ? moveText(from, n) : ''));
   }
-  const weak = mode === 'practice' && !state.result && state.view === 'mine' ? [] : marks.weak.filter(here);
+  const weak = remarksHere(marks, i, here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
   if (back) parts.push(back);
   return parts;
+}
+
+// Guided mode names a remark with every note it is about, also when it comes from the notes after it. Elsewhere it stands
+// in one bar, and in practice it waits for Check.
+function remarksHere({ weak }, i, here) {
+  if (state.view !== 'mine' || state.result) return weak.filter(here);
+  return guided() ? weak.filter((m) => melody.isAbout(m, i)) : mode === 'practice' ? [] : weak.filter(here);
 }
 
 // What a note can do inside the line, when its length is up to you.
@@ -773,7 +795,7 @@ function melodyParts(i, heading, back) {
     const place = { 0: 'first', [LAST() - 1]: 'beforeLast', [LAST()]: 'last' }[i];
     parts.push(el('p', '', [isGiven(i) && t('givenNote'), place && lessons.place[place], from && moveText(from, n)].filter(Boolean).join(' ')));
   }
-  const weak = mode === 'practice' && !state.result && state.view === 'mine' ? [] : marks.weak.filter(here);
+  const weak = remarksHere(marks, i, here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
   if (back) parts.push(back);
   return parts;
@@ -802,7 +824,7 @@ function trioParts(i, heading, back) {
     parts.push(el('p', '', special ? words.place[special] : full ? fill(words.chord[three.chordKind(chord)], { notes }) : words.chord.open, full && !special && place ? ' ' + words.place[place] : ''));
     if (from && !tied(l, i)) parts.push(el('p', '', moveText(from, n)));
   }
-  const weak = mode === 'practice' && !state.result && state.view === 'mine' ? [] : marks.weak.filter(here);
+  const weak = remarksHere(marks, i, here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
   if (back) parts.push(back);
   return parts;
@@ -1021,15 +1043,15 @@ function showTip(event, where) {
   const from = base[before(where.bar)];
   const lowest = trio ? three.bassOf(chordOf(base.map((old, i) => (i === where.bar ? n : old)), where.bar)) : ex.cantus && under(where.bar);
   const fits = lowest && lowest !== n ? intervalName(interval(lowest, n)) : from ? moveName(from, n) : '';
-  score.hover(where.bar, n, verdict.allowed ? 'good' : 'bad');
+  score.hover(where.bar, n, !verdict.allowed ? 'bad' : verdict.weak.length ? 'look' : 'good');
   tip.textContent = verdict.allowed
-    ? pretty(n) + (fits && ': ' + fits)
+    ? [pretty(n) + (fits && ': ' + fits), ...verdict.weak.map((m) => (m.from !== undefined ? whereTo(m) : inBars(m)) + markText(m).title)].join('\n')
     : `${pretty(n)}: ${markText(verdict.reasons[0]).title}${verdict.reasons[0].bar > where.bar && !trio ? ` (${placeName(where.bar + 1).toLowerCase()})` : ''}`;
-  tip.className = verdict.allowed ? '' : 'bad';
+  tip.className = !verdict.allowed ? 'bad' : verdict.weak.length ? 'look' : '';
   tip.hidden = false;
   const card = box.parentElement.getBoundingClientRect();
   tip.style.left = Math.min(event.clientX - card.left + 14, card.width - tip.offsetWidth - 8) + 'px';
-  tip.style.top = event.clientY - card.top - 34 + 'px';
+  tip.style.top = event.clientY - card.top - 6 - tip.offsetHeight + 'px';
 }
 
 box.addEventListener('pointermove', (event) => {

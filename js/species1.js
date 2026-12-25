@@ -105,9 +105,10 @@ function lineMarks(ex, line) {
   // More than three thirds (or sixths) in a row that move together.
   let run = 1;
   for (let i = 1; i < line.length; i++) {
+    if (!line[i] || !line[i - 1]) { run = 1; continue; }
     const now = interval(ex.cantus[i], line[i]), was = interval(ex.cantus[i - 1], line[i - 1]);
     run = now.kind === 'imperfect' && now.number === was.number ? run + 1 : 1;
-    if (run === 4) marks.push({ id: 'sameInterval', level: 'weak', bar: i, interval: now });
+    if (run === 4) marks.push({ id: 'sameInterval', level: 'weak', bar: i, bars: [i - 3, i - 2, i - 1, i], interval: now });
   }
   return marks;
 }
@@ -122,9 +123,8 @@ export function check(ex, line) {
     marks.push(...barMarks(ex, i, n));
     if (i > 0 && line[i - 1]) marks.push(...moveMarks(ex, i, line[i - 1], n));
   });
-  const full = line.every(Boolean);
-  if (full) marks.push(...lineMarks(ex, line));
-  return sortMarks(marks, full);
+  marks.push(...lineMarks(ex, line));
+  return sortMarks(marks, line.every(Boolean));
 }
 
 // Every note that may be offered: the notes of the key (the white keys and B flat, when it has no signature) and the raised leading note.

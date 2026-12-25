@@ -110,7 +110,7 @@ export class Score {
     (picture.ties || []).forEach((tie, i) => tie && front.append(this.tie(i, picture.line[i].step)));
     for (let i = 0; i < bars; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + 1));
     if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
-    (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, 'hint')));
+    (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, n.look ? 'hint look' : 'hint')));
     (picture.moves || []).forEach((m, i) => m && front.append(make('text', { x: this.slotLeft(i), y: this.labelY, class: 'label move ' + m.kind }, m.label)));
     (picture.rows ?? [picture]).forEach(({ labels, motions, slots = this.slots }, k) => {
       const y = this.labelYs[k];

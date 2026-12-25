@@ -173,12 +173,15 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 .ghost { pointer-events: none; fill: none; stroke-width: 1.8; }
 .ghost.hint, .ghost.good { stroke: var(--good); }
 .ghost.hint { opacity: 0.75; }
-.ghost.ledger { stroke: var(--soft); stroke-width: 1; }
+.ghost.look { stroke: var(--warn); stroke-dasharray: 3.2 2; }
+.ghost.ledger { stroke-dasharray: none; stroke: var(--soft); stroke-width: 1; }
 .ghost.bad { stroke: var(--bad); }
 .ghost.plain { stroke: var(--soft); }
 .ghost-sign { font-size: 13px; text-anchor: middle; pointer-events: none; fill: var(--soft); }
 .ghost-sign.hint, .ghost-sign.good { fill: var(--good); }
-#tip { position: absolute; z-index: 2; pointer-events: none; white-space: nowrap; background: var(--card); border: 1px solid var(--edge); border-radius: 6px; padding: 2px 9px; font-size: 0.875rem; }
+.ghost-sign.look { fill: var(--warn); }
+#tip.look { color: var(--warn); }
+#tip { position: absolute; z-index: 2; pointer-events: none; white-space: pre; background: var(--card); border: 1px solid var(--edge); border-radius: 6px; padding: 2px 9px; font-size: 0.875rem; }
 
 /* Note input, always in reach at the bottom */
 .input-bar { position: sticky; bottom: 0; margin-top: auto; background: var(--page); border-top: 1px solid var(--edge); padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); }
@@ -196,6 +199,8 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 .key.black span { font-size: 0.7rem; }
 .key.white.allowed { background: #bfe3cc; color: #14512c; }
 .key.black.allowed { background: #2c7a4b; color: #fff; }
+.key.white.allowed.look { background: #f3e0ae; color: #5f440a; }
+.key.black.allowed.look { background: #8a6414; }
 .key.cantus::before { content: ''; position: absolute; bottom: 28px; width: 8px; height: 8px; border-radius: 50%; background: #7d8089; }
 .key.chosen { box-shadow: inset 0 0 0 3px #2f5f9e; }
 

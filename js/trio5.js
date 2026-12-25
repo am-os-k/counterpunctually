@@ -9,7 +9,7 @@
 
 import { interval } from './music.js';
 import { motion, isRaisedLeadingNote } from './species1.js';
-import { sortMarks } from './melody.js';
+import { sortMarks, isAbout } from './melody.js';
 import { isSixthRaised } from './shorter.js';
 import { CELLS, cellOf, sizeOf, toGrid, fromGrid, put } from './rhythm.js';
 import { notesOf, barLineIn, rhythmMarks, balanceMarks, waysOn } from './florid.js';
@@ -227,8 +227,8 @@ export function check(ex, line) {
   notes.forEach((_, k) => marks.push(...noteLevel(ex, piece, k).map((m) => ({ ...m, bar: placeAt(ex, m.bar), places: m.places.map((c) => placeAt(ex, c)), ...(m.from !== undefined && { from: placeAt(ex, m.from) }) }))));
   const full = line.every(Boolean);
   marks.push(...wholeMarks(ex, line, notes));
+  if (!ex.part) marks.push(...lineMarks(ex, line));
   if (full && !ex.part) {
-    marks.push(...lineMarks(ex, line));
     if (!notes.some((r) => barLineIn(r) !== null && r.end <= endOf(ex) - CELLS)) marks.push({ id: 'noTies', level: 'weak', bar: null });
     marks.push(...balanceMarks(notes).map((m) => ({ ...m, bar: placeAt(ex, m.bar), places: [placeAt(ex, m.bar)], voices: [ex.moving] })));
     if (!closeIsHeld(ex, notes)) marks.push({ id: 'trio5Close', level: 'weak', bar: null });
@@ -310,7 +310,7 @@ export function judge(ex, line, i, n) {
   const joined = notes.every((r, k) => (k ? r.start === notes[k - 1].end : r.start <= HALF));
   const atEnd = !notes.length || (own ? notes.at(-1).start <= cell && cell < notes.at(-1).end : notes.at(-1).end <= cell + CELLS);
   if (!reasons.length && joined && atEnd && notes.at(-1)?.start !== endOf(ex) && !canFinish(now, notes, whole)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
-  return { allowed: !reasons.length, reasons, weak: weak.filter(near) };
+  return { allowed: !reasons.length, reasons, weak: weak.filter((m) => isAbout(m, here)) };
 }
 
 // The notes that may stand in this place.

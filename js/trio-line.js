@@ -24,7 +24,7 @@ export function rulesOf({ noteMarks, stepMarks, turnMarks, wholeMarks = () => []
     ]);
     const full = line.every(Boolean);
     marks.push(...wholeMarks(ex, line));
-    if (full && !ex.part) marks.push(...lineMarks(ex, line));
+    if (!ex.part) marks.push(...lineMarks(ex, line));
     return inOrder(ex, sortMarks(marks, full));
   }
 

@@ -145,7 +145,7 @@ export function check(ex, line) {
   const marks = chords.flatMap((chord, bar) => [...barMarks(ex, bar, chord), ...(bar ? moveMarks(ex, bar, chords[bar - 1], chord) : [])]);
   const full = line.every(Boolean);
   if (full) marks.push(...darkMarks(ex, chords));
-  if (full && !ex.part) marks.push(...voiceMarks(ex, line));
+  if (!ex.part) marks.push(...voiceMarks(ex, line));
   return inOrder(ex, sortMarks(marks, full));
 }
 
