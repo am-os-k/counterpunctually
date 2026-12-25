@@ -10,6 +10,7 @@ import * as trio2 from './trio2.js';
 import * as trio3 from './trio3.js';
 import * as trio4 from './trio4.js';
 import * as trio5 from './trio5.js';
+import * as quartet from './quartet.js';
 import * as melody from './melody.js';
 import { rangeAround } from './melody.js';
 import { slotsFrom } from './rhythm.js';
@@ -17,7 +18,7 @@ import { slotsFrom } from './rhythm.js';
 // data: { id, changes, choices } and the correct line it starts from, either
 // "from" (an exercise by Fux) or "notes" (one of his melodies).
 // In fifth species a changed "rhythm" comes with the whole "line". "better" is a correct line where Fux's own has the fault.
-// In three voices the changes say which voice: { "middle 3": "C4" }, and "middle 3b", "middle 3c" for the notes after the first one in that bar.
+// With three or four voices the changes say which one: { "middle 3": "C4" }, and "middle 3b", "middle 3c" for the notes after the first one in that bar.
 // In fifth species "middle 3b" is the second note of that bar, and where the rhythm changes too, "florid" has that whole voice:
 // { rhythm, notes }.
 // "right" is a whole short exercise of its own.
@@ -27,13 +28,13 @@ import { slotsFrom } from './rhythm.js';
 // played again where they would be held. His rules aren't quite ours, so what he does in his better line is never a mistake here.
 export function makeDrill(data, exercises) {
   const source = data.right ?? exercises.find((e) => e.id === data.from);
-  const rules = source?.voices ? [trio, trio2, trio3, trio4, trio5][(source.trio ?? 1) - 1] : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
+  const rules = source?.voices ? ('fourth' in source.voices ? [quartet] : [trio, trio2, trio3, trio4, trio5])[(source.trio ?? 1) - 1] : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
   const { check, make } = data.notes
     ? { check: melody.check, make: melody.makeMelody }
     : { check: rules.check, make: source?.voices ? trio.makeExercise : rules.makeExercise };
   const ex = make(data.notes ? { id: data.id, notes: data.notes } : { ...source, ...data.better, id: data.id });
   const placeIn = ({ voice, bar, at, length }, i) => (ex.trio === 5 ? i - ex.slots.findIndex((s) => s.voice === voice && s.bar === bar) : at / length);
-  const nameOf = (i) => (ex.trio ? `${trio.VOICES[ex.slots[i].voice]} ${ex.slots[i].bar + 1}${['', 'b', 'c', 'd', 'e', 'f'][placeIn(ex.slots[i], i)]}` : i + 1);
+  const nameOf = (i) => (ex.trio ? `${ex.names[ex.slots[i].voice]} ${ex.slots[i].bar + 1}${['', 'b', 'c', 'd', 'e', 'f'][placeIn(ex.slots[i], i)]}` : i + 1);
   let draft = data.line?.map(note) ?? ex.answer.map((n, i) => (data.changes[nameOf(i)] ? note(data.changes[nameOf(i)]) : n));
   let slots = data.rhythm ? slotsFrom(data.rhythm, data.start) : ex.slots;
   if (data.florid) {

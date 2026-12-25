@@ -224,10 +224,10 @@ a { color: var(--accent); }
   .tempo { flex: 1; min-width: 0; flex-direction: column; gap: 0; font-size: 0.8rem; }
   .tempo input, .transport:has(#lengths:not([hidden])) .tempo input { width: 100%; margin: 0; }
   .tempo output { min-width: 0; white-space: nowrap; font-size: 0.75rem; line-height: 1.2; }
-  /* With three voices the speed stands in Options, and there it is a row again. */
+  /* With three or more voices the speed stands in Options, and there it is a row again. */
   .transport .menu .tempo { flex-direction: row; }
   .transport .menu .tempo input { flex: 1; width: auto; min-width: 0; }
-  #voices:has([data-voice='middle']:not([hidden])) button { padding-inline: 5px; }
+  #voices:has(button:nth-child(4)) button { padding-inline: 5px; }
   #options summary { padding: 5px 9px; font-size: 0.9rem; }
   #panel { padding: 10px 14px; min-height: 0; font-size: 0.95rem; scroll-margin-bottom: 185px; }
   .chips { margin-bottom: 4px; }
@@ -386,6 +386,24 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 .top-strip { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: calc(12px + env(safe-area-inset-top)); background-color: var(--page); }
 .ios-app header { padding-top: calc(12px + env(safe-area-inset-top)); }
 
+/* Four staves are high, so on a computer the explanation stands beside them, where you can see it while you write. */
+@media (min-width: 1000px) and (min-height: 501px) {
+  .four :is(header, main) { max-width: 1240px; }
+  .four .edit { max-width: 1200px; }
+  .four main { display: grid; grid-template-columns: minmax(0, 1fr) 310px; column-gap: 14px; align-items: start; }
+  .four main > * { grid-column: 1 / -1; }
+  .four .score-card { grid-area: 3 / 1; }
+  .four #panel { grid-area: 3 / 2; height: 0; min-height: calc(100% - 24px); overflow-y: auto; padding: 12px 16px; }
+  .four button.row { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 500px) {
+  .four .transport { gap: 5px; }
+  .four #voices button { padding-inline: 4px; font-size: 0.85rem; }
+}
+@media (max-width: 380px) {
+  .four #voices button { padding-inline: 3px; font-size: 0.8rem; }
+  .four #options summary { padding-inline: 6px; font-size: 0.85rem; }
+}
 /* Phone, held sideways: there is little height, so things stand side by side. The conditions are in js/app.js too. */
 #show-top { display: none; }
 @media (min-width: 501px) and (max-height: 500px) {

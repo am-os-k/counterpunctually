@@ -1614,6 +1614,197 @@
   ]
  },
  {
+  "id": "quartet1",
+  "address": "four-voices-first-species",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "quartet-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "quartet-chords",
+     "quartet-motion",
+     "quartet-voices",
+     "quartet-ends"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "quartet-1",
+     "quartet-2",
+     "quartet-3",
+     "quartet-4",
+     "quartet-5",
+     "quartet-beethoven",
+     "quartet-6",
+     "quartet-7",
+     "quartet-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "quartet-one-d-second",
+     "quartet-one-f-fourth",
+     "quartet-two-d-first",
+     "quartet-two-e-first",
+     "quartet-d-third",
+     "quartet-f-first"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "quartet-mixed-2",
+     "quartet-mixed-3",
+     "quartet-e-second",
+     "quartet-d-fourth"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "quartet-more",
+    "groups": {
+     "melodies": [
+      "quartet-melodies",
+      "quartet-fux-e-fourth",
+      "quartet-fux-g-first",
+      "quartet-fux-g-second",
+      "quartet-fux-g-third",
+      "quartet-fux-g-fourth",
+      "quartet-fux-a-first",
+      "quartet-fux-a-second",
+      "quartet-fux-a-third",
+      "quartet-fux-a-fourth",
+      "quartet-fux-c-first",
+      "quartet-fux-c-second",
+      "quartet-fux-c-third",
+      "quartet-fux-c-fourth",
+      "quartet-schenker-c-first",
+      "quartet-schenker-c-second",
+      "quartet-schenker-c-third",
+      "quartet-schenker-c-fourth",
+      "quartet-salzer-c-first",
+      "quartet-salzer-c-second",
+      "quartet-salzer-c-third",
+      "quartet-salzer-c-fourth",
+      "quartet-salzer-d-first",
+      "quartet-salzer-d-second",
+      "quartet-salzer-d-third",
+      "quartet-salzer-d-fourth",
+      "quartet-salzer-a-first",
+      "quartet-salzer-a-second",
+      "quartet-salzer-a-third",
+      "quartet-salzer-a-fourth",
+      "quartet-salzer-bb-first",
+      "quartet-salzer-bb-second",
+      "quartet-salzer-bb-third",
+      "quartet-salzer-bb-fourth",
+      "quartet-salzer-cm-first",
+      "quartet-salzer-cm-second",
+      "quartet-salzer-cm-third",
+      "quartet-salzer-cm-fourth",
+      "quartet-salzer-gm-first",
+      "quartet-salzer-gm-second",
+      "quartet-salzer-gm-third",
+      "quartet-salzer-gm-fourth",
+      "quartet-salzer-am-first",
+      "quartet-salzer-am-second",
+      "quartet-salzer-am-third",
+      "quartet-salzer-am-fourth",
+      "quartet-salzer-bm-first",
+      "quartet-salzer-bm-second",
+      "quartet-salzer-bm-third",
+      "quartet-salzer-bm-fourth",
+      "quartet-jeppesen-d-first",
+      "quartet-jeppesen-d-second",
+      "quartet-jeppesen-d-third",
+      "quartet-jeppesen-d-fourth",
+      "quartet-bellermann-d1-first",
+      "quartet-bellermann-d1-second",
+      "quartet-bellermann-d1-third",
+      "quartet-bellermann-d1-fourth",
+      "quartet-bellermann-d2-first",
+      "quartet-bellermann-d2-second",
+      "quartet-bellermann-d2-third",
+      "quartet-bellermann-d2-fourth",
+      "quartet-bellermann-e1-first",
+      "quartet-bellermann-e1-second",
+      "quartet-bellermann-e1-third",
+      "quartet-bellermann-e1-fourth",
+      "quartet-bellermann-e2-first",
+      "quartet-bellermann-e2-second",
+      "quartet-bellermann-e2-third",
+      "quartet-bellermann-e2-fourth",
+      "quartet-bellermann-f1-first",
+      "quartet-bellermann-f1-second",
+      "quartet-bellermann-f1-third",
+      "quartet-bellermann-f1-fourth",
+      "quartet-bellermann-f2-first",
+      "quartet-bellermann-f2-second",
+      "quartet-bellermann-f2-third",
+      "quartet-bellermann-f2-fourth",
+      "quartet-bellermann-g1-first",
+      "quartet-bellermann-g1-second",
+      "quartet-bellermann-g1-third",
+      "quartet-bellermann-g1-fourth",
+      "quartet-bellermann-g2-first",
+      "quartet-bellermann-g2-second",
+      "quartet-bellermann-g2-third",
+      "quartet-bellermann-g2-fourth",
+      "quartet-bellermann-a1-first",
+      "quartet-bellermann-a1-second",
+      "quartet-bellermann-a1-third",
+      "quartet-bellermann-a1-fourth",
+      "quartet-bellermann-a2-first",
+      "quartet-bellermann-a2-second",
+      "quartet-bellermann-a2-third",
+      "quartet-bellermann-a2-fourth",
+      "quartet-bellermann-c1-first",
+      "quartet-bellermann-c1-second",
+      "quartet-bellermann-c1-third",
+      "quartet-bellermann-c1-fourth",
+      "quartet-bellermann-c2-first",
+      "quartet-bellermann-c2-second",
+      "quartet-bellermann-c2-third",
+      "quartet-bellermann-c2-fourth"
+     ],
+     "answers": [
+      "quartet-d-first",
+      "quartet-d-second",
+      "quartet-e-first",
+      "quartet-e-third",
+      "quartet-f-second",
+      "quartet-f-third",
+      "quartet-f-fourth",
+      "quartet-beethoven-c-first"
+     ],
+     "one": [
+      "quartet-one-d-fourth",
+      "quartet-one-e-second",
+      "quartet-one-e-third",
+      "quartet-one-f-first",
+      "quartet-two-d-third",
+      "quartet-two-f-second",
+      "quartet-two-f-third"
+     ],
+     "mistakes": [
+      "quartet-8",
+      "quartet-9",
+      "quartet-10",
+      "quartet-11",
+      "quartet-mixed-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "moreVoices"
  },
  {

@@ -143,9 +143,22 @@
     "more": "More melodies, answers and mistakes."
    }
   },
+  "quartet1": {
+   "title": "Four voices, first species",
+   "about": "Three more voices with a melody, one note against each note.",
+   "done": "You have finished first species in four voices. You can keep every chord complete, choose which note to double, and lead four voices without getting two of them stuck together.",
+   "steps": {
+    "ideas": "What a fourth voice is for, and where each note of a chord belongs.",
+    "examples": "Hear each rule in a good and a bad example. Most of them are by Fux.",
+    "mistakes": "One is Beethoven’s own, found by his teacher Haydn. The others were put in by us, in Fux’s answers. Say where it goes wrong and why, then repair it.",
+    "practice": "First add one voice to three of Fux’s, then two, and then write three yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies, answers and mistakes."
+   }
+  },
   "moreVoices": {
-   "title": "Four voices",
-   "about": "The five species once more, now with four voices."
+   "title": "Four voices, second to fifth species",
+   "about": "The other species once more, now with four voices."
   },
   "imitation": {
    "title": "Imitation",
@@ -8587,6 +8600,1041 @@
    "title": "Write with any melody",
    "intro": "The same melodies again. One of your voices has a rhythm of its own and the other has whole notes.",
    "write": "trio5",
+   "studies": "cantus-study"
+  },
+  "quartet-ideas": {
+   "title": "The ideas",
+   "html": "quartet-ideas",
+   "questions": [
+    {
+     "ask": "What does the fourth voice add to the chord?",
+     "answers": [
+      "A fourth different note",
+      "A second time one of the notes that are there",
+      "A dissonance"
+     ],
+     "right": 1,
+     "why": "Three voices already have the complete triad. So the fourth voice “has no other place” than to double one of its notes."
+    },
+    {
+     "ask": "Which note does Fux double first?",
+     "answers": [
+      "The third",
+      "The sixth",
+      "The lowest note, at the octave"
+     ],
+     "right": 2,
+     "why": "If that leads to a faulty progression, he doubles the third, and more rarely the sixth."
+    },
+    {
+     "ask": "Where does the third belong, if you are free to choose?",
+     "answers": [
+      "High, above the fifth",
+      "Right above the lowest note",
+      "It makes no difference"
+     ],
+     "right": 0,
+     "why": "Low down beside the lowest note a third sounds “confused and dim”."
+    },
+    {
+     "ask": "Two middle voices are a fourth apart. Is that allowed?",
+     "answers": [
+      "No, a fourth is a dissonance",
+      "Yes, as long as both fit the lowest note",
+      "Only in the last bar"
+     ],
+     "right": 1,
+     "why": "Consonance is measured from the lowest voice. Between the others anything may happen, except absurdities such as two fifths or octaves in a row."
+    },
+    {
+     "ask": "What does “as far as possible” mean in Fux’s rule about motion?",
+     "answers": [
+      "With four voices all rules are off",
+      "Parallel fifths are allowed now and then",
+      "A hidden fifth or octave must sometimes be tolerated"
+     ],
+     "right": 2,
+     "why": "But “the less one has to depart from the common rules, the more perfect the composition will turn out”. He never writes open parallels."
+    }
+   ]
+  },
+  "quartet-chords": {
+   "title": "Complete chords",
+   "intro": "The numbers give the interval of each voice with the lowest one, as Fux prints them.",
+   "rules": [
+    {
+     "rule": "A complete chord in every bar",
+     "id": "quartet-full",
+     "text": "With four voices there is no excuse for a missing third, except in the first or last bar. In Fux’s answers 99 of the 100 bars in between have three different notes.",
+     "marks": [
+      "quartetNoThird",
+      "quartetThin"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s first example. Each bar has its third and its fifth, and one note twice.",
+       "voices": {
+        "first": [
+         "F4",
+         "A4",
+         "C5"
+        ],
+        "second": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "third": [
+         "A3",
+         "F3",
+         "G3"
+        ],
+        "fourth": [
+         "D3",
+         "D3",
+         "C3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "Three bars from another answer, with one note changed. In the second bar the third is gone. Four voices sing, and still it sounds empty.",
+       "voices": {
+        "first": [
+         "C5",
+         "C5",
+         "C5"
+        ],
+        "second": [
+         "G4",
+         "F4",
+         "G4"
+        ],
+        "third": [
+         "C4",
+         "C4",
+         "E4"
+        ],
+        "fourth": [
+         "E3",
+         "F3",
+         "C4"
+        ]
+       },
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Here the lowest voice has the third of the chord. It sounds just as full, with a third and a sixth above it.",
+       "voices": {
+        "first": [
+         "B4",
+         "D5",
+         "C5"
+        ],
+        "second": [
+         "G4",
+         "F4",
+         "A4"
+        ],
+        "third": [
+         "G3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "E3",
+         "D3",
+         "F3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Double the lowest note, or else the third",
+     "id": "quartet-double",
+     "text": "Fux first doubles the lowest note at the octave. When that leads to parallels he takes the third, and more rarely the sixth. In his answers the lowest note is there twice in 64 of 100 bars, and the third in 33. Never double a raised note: both would have to go up to the same place.",
+     "marks": [
+      "quartetRaisedTwice"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The lowest note comes twice in the first bar, the third in the second.",
+       "voices": {
+        "first": [
+         "F4",
+         "A4"
+        ],
+        "second": [
+         "D4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "F3"
+        ],
+        "fourth": [
+         "D3",
+         "D3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "The raised C is in two voices.",
+       "voices": {
+        "first": [
+         "D5",
+         "C#5"
+        ],
+        "second": [
+         "F4",
+         "E4"
+        ],
+        "third": [
+         "A3",
+         "C#4"
+        ],
+        "fourth": [
+         "D3",
+         "A2"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first",
+        "third"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Count from the lowest note",
+     "id": "quartet-lowest",
+     "text": "Every note makes a consonance with the lowest one. The voices above it may be a fourth apart, but not a second or a seventh.",
+     "marks": [
+      "quartetFourth",
+      "quartetDissonance",
+      "quartetClash"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph asked about this one. The second and third voices are a fourth apart in the first bar, and both fit the D below.",
+       "voices": {
+        "first": [
+         "F4",
+         "A4"
+        ],
+        "second": [
+         "D4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "F3"
+        ],
+        "fourth": [
+         "D3",
+         "D3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "Now the second voice makes a fourth with the lowest one.",
+       "voices": {
+        "first": [
+         "D4",
+         "E4",
+         "F4"
+        ],
+        "second": [
+         "Bb3",
+         "C4",
+         "A3"
+        ],
+        "third": [
+         "F3",
+         "G3",
+         "F3"
+        ],
+        "fourth": [
+         "Bb2",
+         "G2",
+         "D3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "second",
+        "fourth"
+       ]
+      },
+      {
+       "good": false,
+       "say": "A and B fit the lowest note, but not each other.",
+       "voices": {
+        "first": [
+         "G4",
+         "F4"
+        ],
+        "second": [
+         "E4",
+         "B3"
+        ],
+        "third": [
+         "C4",
+         "A3"
+        ],
+        "fourth": [
+         "C3",
+         "D3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "second",
+        "third"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The fifth low, the third high",
+     "id": "quartet-order",
+     "text": "This is the natural order of a chord: first the fifth, then the octave, and the third on top. Low down a third sounds dim. A single one can hardly be avoided, but the checker points at three in a row.",
+     "marks": [
+      "quartetDark"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s own illustration of the natural order.",
+       "voices": {
+        "first": [
+         "E4"
+        ],
+        "second": [
+         "C4"
+        ],
+        "third": [
+         "G3"
+        ],
+        "fourth": [
+         "C3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "The order that Joseph expected from the keys of a keyboard. As one chord it isn’t wrong, but listen how dark the third sounds down there.",
+       "voices": {
+        "first": [
+         "C4"
+        ],
+        "second": [
+         "G3"
+        ],
+        "third": [
+         "E3"
+        ],
+        "fourth": [
+         "C3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "Three low thirds in a row.",
+       "voices": {
+        "first": [
+         "E4",
+         "D4",
+         "E4"
+        ],
+        "second": [
+         "G3",
+         "B3",
+         "C4"
+        ],
+        "third": [
+         "E3",
+         "F3",
+         "E3"
+        ],
+        "fourth": [
+         "C3",
+         "D3",
+         "C3"
+        ]
+       },
+       "bars": [
+        1,
+        2,
+        3
+       ],
+       "wrong": [
+        "third",
+        "fourth"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "quartet-motion": {
+   "title": "Six pairs of voices",
+   "intro": "Three voices made three duets. Four voices make six, and you have to look at all of them in every bar.",
+   "rules": [
+    {
+     "rule": "No parallels in any pair",
+     "id": "quartet-pairs",
+     "text": "This rule doesn’t bend. In Fux’s eleven answers no pair of voices ever has parallel fifths or octaves.",
+     "marks": [
+      "quartetParallel",
+      "quartetTwice"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux goes from bar 4 to bar 5 of his first example.",
+       "voices": {
+        "first": [
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "G3",
+         "G3"
+        ],
+        "fourth": [
+         "G3",
+         "E3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "The third voice goes down along with the lowest one, from one fifth to the next.",
+       "voices": {
+        "first": [
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "D4",
+         "B3"
+        ],
+        "fourth": [
+         "G3",
+         "E3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "third",
+        "fourth"
+       ]
+      },
+      {
+       "good": false,
+       "say": "The middle voices move from one octave to the next.",
+       "voices": {
+        "first": [
+         "E4",
+         "D4"
+        ],
+        "second": [
+         "C4",
+         "B3"
+        ],
+        "third": [
+         "C3",
+         "B2"
+        ],
+        "fourth": [
+         "A2",
+         "G2"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "second",
+        "third"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Hidden fifths and octaves, as far as possible",
+     "id": "quartet-hidden",
+     "text": "Moving the same way into a fifth or octave is sometimes necessary now. Fux does it 30 times in his eleven answers. When the lowest voice takes part, it is the one that leaps, and the other voice moves a third at most. The checker accepts that. It asks you to look again when the outer voices do it, because they are heard best, and when both voices leap.",
+     "marks": [
+      "quartetHidden",
+      "quartetHiddenExcused",
+      "quartetHiddenUpper"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The first voice leaps up into an octave while the lowest one steps up.",
+       "voices": {
+        "first": [
+         "A4",
+         "E5"
+        ],
+        "second": [
+         "F4",
+         "G4"
+        ],
+        "third": [
+         "D4",
+         "C4"
+        ],
+        "fourth": [
+         "D3",
+         "E3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first",
+        "fourth"
+       ]
+      },
+      {
+       "good": true,
+       "say": "What Fux wrote there. The first voice goes to the sixth.",
+       "voices": {
+        "first": [
+         "A4",
+         "C5"
+        ],
+        "second": [
+         "F4",
+         "G4"
+        ],
+        "third": [
+         "D4",
+         "C4"
+        ],
+        "fourth": [
+         "D3",
+         "E3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Not all four the same way",
+     "id": "quartet-together",
+     "text": "It never happens in Fux’s answers. One voice that stays or goes the other way is enough to keep them apart.",
+     "marks": [
+      "quartetAllSame"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "All four voices go up.",
+       "voices": {
+        "first": [
+         "E4",
+         "F4"
+        ],
+        "second": [
+         "C4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "B3"
+        ],
+        "fourth": [
+         "A2",
+         "D3"
+        ]
+       },
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux. The lowest voice climbs. One voice comes down to meet it, and the two others wait.",
+       "voices": {
+        "first": [
+         "E4",
+         "E4"
+        ],
+        "second": [
+         "C4",
+         "C4"
+        ],
+        "third": [
+         "A3",
+         "G3"
+        ],
+        "fourth": [
+         "A2",
+         "C3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "quartet-voices": {
+   "title": "Four singers",
+   "intro": "The top voice is heard most, and its line has to be the best. But each of the four should still have something to sing.",
+   "rules": [
+    {
+     "rule": "No forbidden leaps, also in the middle",
+     "id": "quartet-leaps",
+     "text": "The middle voices move little. In the lowest one you may leap more often, but only by intervals that can be sung.",
+     "marks": [
+      "quartetSixthDown",
+      "quartetChromatic"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Three bars by Fux. Look at the third voice: it hardly has to move at all.",
+       "voices": {
+        "first": [
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "G3",
+         "G3",
+         "G3"
+        ],
+        "fourth": [
+         "C3",
+         "G3",
+         "E3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "The second voice falls a minor sixth. It can be sung, but Fux doesn’t write it in these answers.",
+       "voices": {
+        "first": [
+         "E4",
+         "C4"
+        ],
+        "second": [
+         "C4",
+         "E3"
+        ],
+        "third": [
+         "A3",
+         "E3"
+        ],
+        "fourth": [
+         "A2",
+         "A2"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "second"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Draw the voices together",
+     "id": "quartet-near",
+     "text": "“A united force is stronger,” says Fux, and he keeps the voices close. Mizler, his translator, added a note that he isn’t so sure, and that the middle way is always the safest. Leave more than an octave only between the two lowest voices.",
+     "marks": [
+      "quartetApart"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux, with all four voices close together.",
+       "voices": {
+        "first": [
+         "C5",
+         "B4",
+         "C5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "E4"
+        ],
+        "third": [
+         "F4",
+         "D4",
+         "C4"
+        ],
+        "fourth": [
+         "F3",
+         "G3",
+         "A3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "There is a hole between the second voice and the third.",
+       "voices": {
+        "first": [
+         "E5",
+         "D5"
+        ],
+        "second": [
+         "C5",
+         "B4"
+        ],
+        "third": [
+         "G3",
+         "G3"
+        ],
+        "fourth": [
+         "C3",
+         "G2"
+        ]
+       },
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "second",
+        "third"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Unisons and crossings, if they help the line",
+     "id": "quartet-cross",
+     "text": "In four voices Fux lets two of them meet on one note, or trade places for a bar. It is worth it if both lines become better. The checker only reminds you.",
+     "marks": [
+      "quartetUnison",
+      "quartetCrossing"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Fux himself, with the melody in the second voice. In the third bar here the second voice goes above the first. He accepts it, and the checker only asks if you meant it.",
+       "voices": {
+        "first": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "second": [
+         "F4",
+         "G4",
+         "A4"
+        ],
+        "third": [
+         "C4",
+         "C4",
+         "C4"
+        ],
+        "fourth": [
+         "F3",
+         "E3",
+         "F3"
+        ]
+       },
+       "bars": [
+        3
+       ],
+       "wrong": [
+        "first",
+        "second"
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same bars with the melody on top. No voice crosses another.",
+       "voices": {
+        "first": [
+         "F4",
+         "G4"
+        ],
+        "second": [
+         "C4",
+         "C4"
+        ],
+        "third": [
+         "A3",
+         "G3"
+        ],
+        "fourth": [
+         "F3",
+         "E3"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "quartet-ends": {
+   "title": "Beginning and ending",
+   "intro": "Only the first and the last bar may do without a complete chord.",
+   "rules": [
+    {
+     "rule": "The home note is the lowest",
+     "id": "quartet-begin",
+     "text": "Above it you can use the third, fifth and octave. In Phrygian Fux even begins with the raised third.",
+     "marks": [
+      "quartetStart"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux begins in Phrygian with a G♯.",
+       "voices": {
+        "first": [
+         "G#4",
+         "A4"
+        ],
+        "second": [
+         "E4",
+         "C4"
+        ],
+        "third": [
+         "B3",
+         "A3"
+        ],
+        "fourth": [
+         "E3",
+         "F3"
+        ]
+       },
+       "final": "E"
+      },
+      {
+       "good": false,
+       "say": "A sixth above the home note. This is really a chord on another note.",
+       "voices": {
+        "first": [
+         "G#4",
+         "A4"
+        ],
+        "second": [
+         "E4",
+         "C4"
+        ],
+        "third": [
+         "C4",
+         "A3"
+        ],
+        "fourth": [
+         "E3",
+         "F3"
+        ]
+       },
+       "final": "E",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "third",
+        "fourth"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The close",
+     "id": "quartet-close",
+     "text": "As before, one voice steps up to the home note and another steps down to it. The two others fill the chord.",
+     "marks": [
+      "quartetClose"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s first example. The first voice steps up from C♯, and the melody steps down.",
+       "voices": {
+        "first": [
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "The C is not raised, so nothing pulls towards D.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "D3"
+        ]
+       },
+       "final": "D",
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No minor third in the last chord",
+     "id": "quartet-end",
+     "text": "Leave the third out, or use a major third. Fux does the first in Dorian three times and the second once. In Phrygian he always ends with G♯.",
+     "marks": [
+      "quartetMinorEnd",
+      "quartetEnd"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Dorian, with the melody in the lowest voice. The last chord has an F♯.",
+       "voices": {
+        "first": [
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F#4"
+        ],
+        "third": [
+         "D3",
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "final": "D"
+      },
+      {
+       "good": false,
+       "say": "With F natural the chord is minor, and it doesn’t come to rest.",
+       "voices": {
+        "first": [
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "D3",
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "final": "D",
+       "bars": [
+        3
+       ],
+       "wrong": [
+        "second"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "quartet-more": {
+   "title": "Further practice",
+   "intro": "Joseph had to finish “the three remaining modes” by himself, with the melody in all four places. Here they are, with more melodies.",
+   "groups": {
+    "melodies": "The other melodies",
+    "answers": "More answers by Fux, and one by Beethoven",
+    "one": "Add one voice, or two",
+    "mistakes": "More mistakes"
+   }
+  },
+  "quartet-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies as before, now with three voices of your own. The melody can be in any of the four voices.",
+   "write": "quartet",
    "studies": "cantus-study"
   },
   "imitation-ideas": {

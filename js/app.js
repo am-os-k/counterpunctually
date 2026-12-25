@@ -9,6 +9,7 @@ import * as three2 from './trio2.js';
 import * as three3 from './trio3.js';
 import * as three4 from './trio4.js';
 import * as three5 from './trio5.js';
+import * as four from './quartet.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from './drills.js';
@@ -32,13 +33,25 @@ const chosen = await openItem(isExercise, here.find((e) => e.id === store.get('l
 
 const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
 const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
-const threeRules = [three, three2, three3, three4, three5][ex.trio - 1];
+const inFour = ex.names === three.FOUR;
+const voiceNames = inFour ? ui.fourVoiceNames : ui.voiceNames;
+const threeRules = (inFour ? [four] : [three, three2, three3, three4, three5])[ex.trio - 1];
 // A melody by itself and each species have their own rules.
 const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;
 // The note on this line or space, as the key signature has it.
 const onStaff = (step) => inKey(ex.signature, step);
-const { trio } = ex; // three voices, of which one or two are yours. Then the line has one of them after the other: see trio.js
+const { trio } = ex; // the species in three or four voices, where several can be yours. Then the line has one of them after the other: see trio.js
+document.body.classList.toggle('four', inFour);
+if (trio) {
+  // One button for each voice, after the one for all of them.
+  const [all] = $$('#voices button');
+  $('#voices').replaceChildren(all, ...ex.names.map((name) => {
+    const button = el('button', '', t(name));
+    button.dataset.voice = name;
+    return button;
+  }));
+}
 ex.clefs = { line: melody.bestClef(ex.answer), cantus: ex.cantus && melody.bestClef(ex.cantus) };
 // The places for notes. In first species that is one for each bar, so there "bar" can mean both.
 // With more notes in a bar, a "bar" in the state, in a mark and in these functions is a place in the line.
@@ -67,8 +80,8 @@ const atOf = (i) => places()[i].at || (places()[i].bar === 0 && ex.moving >= 0 ?
 const chordOf = (l, i) => three.chordAt(shown(), l, places()[i].bar, atOf(i));
 function placeName(i) {
   const { at, length, voice } = places()[i];
-  if (trio && isFree(i)) return t((at * 8) % 2 ? 'barVoiceBeatHalf' : 'barVoiceBeat', { bar: barOf(i), voice: ui.voiceNames[voice], beat: Math.floor(at * 4) + 1 });
-  if (trio) return t(length === 1 ? 'barVoice' : length < 0.5 ? 'barVoiceNote' : at ? 'barVoiceSecond' : 'barVoiceFirst', { bar: barOf(i), voice: ui.voiceNames[voice], note: at / length + 1 });
+  if (trio && isFree(i)) return t((at * 8) % 2 ? 'barVoiceBeatHalf' : 'barVoiceBeat', { bar: barOf(i), voice: voiceNames[voice], beat: Math.floor(at * 4) + 1 });
+  if (trio) return t(length === 1 ? 'barVoice' : length < 0.5 ? 'barVoiceNote' : at ? 'barVoiceSecond' : 'barVoiceFirst', { bar: barOf(i), voice: voiceNames[voice], note: at / length + 1 });
   if (mixed && i < LAST()) return t((at * 8) % 2 ? 'barBeatHalf' : 'barBeat', { bar: barOf(i), beat: Math.floor(at * 4) + 1 });
   return t(length === 1 ? 'bar' : length < 0.5 ? 'barNote' : at ? 'barSecond' : 'barFirst', { bar: barOf(i), note: at / length + 1 });
 }
@@ -349,6 +362,13 @@ function emptyPlaces() {
   return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || (places()[b].length === 1) - (places()[a].length === 1) || places()[a].at - places()[b].at) : empty; // the whole note first
 }
 
+// From one of your voices to the next one, in the same bar.
+function selectVoice() {
+  const { bar, voice } = places()[state.selected];
+  const next = ex.own[(ex.own.indexOf(voice) + 1) % ex.own.length];
+  select(places().findIndex((s) => s.bar === bar && s.voice === next));
+}
+
 function next() {
   if (blocked()) return;
   const empty = emptyPlaces();
@@ -417,8 +437,8 @@ function drawAndShowPanel() {
 
 let timers = [];
 
-// The voices you hear in three voices. Each one can be switched on and off.
-const heard = new Set(three.VOICES);
+// The voices you hear, with three or more. Each one can be switched on and off.
+const heard = new Set(ex.names);
 
 // voice: 'both', 'upper' or 'lower'
 function sound(bars, voice = 'both', length = 1.3) {
@@ -441,7 +461,7 @@ function soundFrom(first, length) {
   if (trio) {
     const start = startOf(first), l = shownLine(), { starts, tracks } = shown();
     const notes = ex.voices.flatMap((given, voice) => {
-      if (!heard.has(three.VOICES[voice])) return [];
+      if (!heard.has(ex.names[voice])) return [];
       const from = starts[voice], line = from === undefined ? given : tracks[voice].map((_, i) => l[from + i]);
       // Whatever is still sounding at the start is played from there on.
       const cut = tracks[voice].map(({ bar, at, length }, i) => {
@@ -580,7 +600,7 @@ function drawScore() {
   revealKey($('#piano'), (l[state.explain] ?? (trio ? nearby(state.selected) : l[state.explain - 1] ?? ex.answer[0])).midi);
 }
 
-// The three staves. Under each upper voice stands its interval with the lowest voice, as Fux prints it.
+// The staves for three or four voices. Under each voice but the last stands its interval with the lowest voice, as Fux prints it.
 function trioPicture(l, hidden, marks) {
   const { starts, tracks } = shown();
   const here = (m, bar, voice) => barOf(m.bar) === bar + 1 && m.voices?.includes(voice);
@@ -591,12 +611,13 @@ function trioPicture(l, hidden, marks) {
       const steps = given.map((n) => n.step);
       const clef = melody.bestClef(given);
       const [low, high] = from < 0 ? [Math.min(...steps), Math.max(...steps)] : rangeAt(from).map((n) => n.step);
-      // Sideways on a phone the staves stand closer together, with room for Fux's own notes.
-      const room = sideways.matches ? [Math.min(...steps), Math.max(...steps)] : [low, high];
+      // Four staves, or three sideways on a phone, stand closer together, with room for Fux's own notes.
+      const room = inFour || sideways.matches ? [Math.min(...steps), Math.max(...steps)] : [low, high];
       return { notes, slots: tracks[voice], clef, low, high, room, ...(from >= 0 && { from }) };
     }),
-    rows: hidden ? [] : three.rowsOf(tracks, ex.moving, (bar, at) => three.chordAt(shown(), l, bar, at),
-      (voice, bar) => marks.some((m) => /Parallel|Hidden/.test(m.id) && here(m, bar, voice) && m.voices.includes(2)),
+    // Sideways four staves would get too small to read with the intervals between them. The panel names them too.
+    rows: hidden || (inFour && sideways.matches) ? [] : three.rowsOf(tracks, ex.moving, (bar, at) => three.chordAt(shown(), l, bar, at),
+      (voice, bar) => marks.some((m) => /Parallel|Hidden/.test(m.id) && here(m, bar, voice) && m.voices.includes(ex.names.length - 1)),
       (voice, bar, at) => marks.some((m) => /Fourth|[dD]issonance|Clash|Pass|Resolve|[hH]eld4|prepared4|resolution[45]|Seventh/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
   };
 }
@@ -615,9 +636,11 @@ function allowedNow() {
 // "an augmented fourth", "an octave", but "a unison"
 const withArticle = (text) => (/^(aug|oct|ele)/.test(text) ? 'an ' : 'a ') + text;
 const intervalName = (iv) => `${words.quality[iv.quality]} ${words.number[iv.number]}`;
+// "first, second and fourth"
+const listed = (names) => [names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(ui.and);
 const markText = (m) => {
   const values = m.home ? { home: pretty(m.home) } : m.interval ? { interval: m.id === 'sameInterval' ? words.number[m.interval.number] : intervalName(m.interval) } : {};
-  if (m.voices) values.voices = m.voices.map((v) => ui.voiceNames[v]).join(ui.and);
+  if (m.voices) values.voices = listed(m.voices.map((v) => voiceNames[v]));
   if (values.interval) values.anInterval = withArticle(values.interval);
   const { title, why } = words.marks[ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : m.id];
   const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
@@ -735,7 +758,7 @@ function melodyParts(i, heading, back) {
   return parts;
 }
 
-// The panel for one note in three voices: the chord it helps to make, and what the marks say.
+// The panel for one note in three or four voices: the chord it helps to make, and what the marks say.
 function trioParts(i, heading, back) {
   const l = shownLine(), n = l[i], from = l[before(i)], { bar, at, voice } = places()[i];
   if (openTest()) return [heading(pretty(n)), el('p', '', t('hiddenTest'))];
@@ -892,7 +915,7 @@ function drawControls() {
   const n = line()[activeBar()];
   press($$('#modes button'), (b) => b.dataset.mode === mode);
   press($$('#views button'), (b) => b.dataset.view === state.view);
-  press($$('#voices button'), (b) => (trio ? (b.dataset.voice === 'both' ? heard.size === 3 : heard.has(b.dataset.voice)) : b.dataset.voice === playVoice));
+  press($$('#voices button'), (b) => (trio ? (b.dataset.voice === 'both' ? heard.size === ex.names.length : heard.has(b.dataset.voice)) : b.dataset.voice === playVoice));
   press($$('[data-alter]'), (b) => Boolean(n) && Number(b.dataset.alter) === n.alter);
   $('#modes').hidden = Boolean(drill) || MODES.length < 2;
   $$('#modes button').forEach((b) => (b.hidden = !MODES.includes(b.dataset.mode)));
@@ -1070,9 +1093,9 @@ $$('#views button').forEach((b) => (b.onclick = () => {
 }));
 $$('#voices button').forEach((b) => (b.onclick = () => {
   playVoice = b.dataset.voice;
-  if (trio && playVoice === 'both') three.VOICES.forEach((voice) => heard.add(voice));
+  if (trio && playVoice === 'both') ex.names.forEach((voice) => heard.add(voice));
   else if (trio && !heard.delete(playVoice)) heard.add(playVoice);
-  if (!heard.size) three.VOICES.forEach((voice) => heard.add(voice)); // silence is no choice
+  if (!heard.size) ex.names?.forEach((voice) => heard.add(voice)); // silence is no choice
   drawControls();
   replay();
 }));
@@ -1112,7 +1135,7 @@ document.addEventListener('keydown', (e) => {
     Backspace: erase, Delete: erase,
     '+': () => alter(1, true), '=': () => alter(1, true), '#': () => alter(1, true),
     '-': () => alter(-1, true),
-    ...(trio && { v: () => select(places().findIndex((s) => s.bar === places()[state.selected].bar && (s.voice !== places()[state.selected].voice || ex.own.length < 2))) }), // the same bar in your other voice
+    ...(trio && { v: () => selectVoice() }), // the same bar in your next voice
     ...(mixed && { 2: () => setLength(4), 4: () => setLength(2), 8: () => setLength(1) }),
   };
   if (!onButton) {
@@ -1225,17 +1248,14 @@ $('#title').textContent = titleOf(chosen);
 document.title = titleOfPage(chosen);
 drawPath(chosen);
 $('#source').textContent = sourceOf(chosen);
-if (trio) {
-  $('[data-voice=middle]').hidden = false;
-  $('[data-voice=both]').textContent = t('all');
-}
+if (trio) $('[data-voice=both]').textContent = t('all');
 if (drill?.list) $('[data-view=draft]').textContent = t('mistakes');
 drawPlay();
 openFirstEmpty();
 // On a small screen the bar with the piano would cover the lower staff.
 function showStaves() {
   if (sideways.matches) return; // there it always fits
-  const hidden = $('.score-card').getBoundingClientRect().bottom + 8 - $('.input-bar').getBoundingClientRect().top;
+  const hidden = $(inFour ? '.transport' : '.score-card').getBoundingClientRect().bottom + 8 - $('.input-bar').getBoundingClientRect().top;
   if (hidden > 0) scrollBy(0, Math.min(hidden, $('.score-card').getBoundingClientRect().top));
 }
 showStaves();
