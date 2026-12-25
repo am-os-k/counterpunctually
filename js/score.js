@@ -25,7 +25,7 @@ export class Score {
   }
 
   // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
-  // For three voices there are "staves", from the top down: { notes, slots, clef, low, high, room, from }. "from" is where the
+  // For three or four voices there are "staves", from the top down: { notes, slots, clef, low, high, room, from }. "from" is where the
   // notes of that staff begin in the line, when they are yours. Then "rows" has the labels and motions between the staves,
   // one row for each space: a label for each of its "slots", and a motion for each bar.
   // "room" is how low and high the notes will usually go.
@@ -50,6 +50,10 @@ export class Score {
       minBar = small;
       this.scale = Math.min(this.scale, Math.max(0.85, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
     }
+    if (this.staves.length > 3 && !picture.fit && this.box.clientWidth >= 700) { // four staves have the explanation beside them, so there is less room
+      minBar = 46;
+      this.scale = Math.min(1.2, Math.max(0.9, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
+    } else if (this.staves.length > 3 && !picture.fit) this.scale = 1; // on a phone all four should be in view
     if (picture.fitHeight) { // on a phone held sideways the staves have to fit in the height that is left
       minBar = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 40;
       const whole = this.box.clientWidth / (this.clefWidth + minBar * bars + 2); // all bars in view, if they needn't get small for it
@@ -164,13 +168,15 @@ export class Score {
       const given = cantus && { notes: cantus, clef: clefs.cantus, low: Math.min(...steps), high: Math.max(...steps) };
       staves = !cantus ? [own] : above ? [own, given] : [given, own];
     }
-    let top = Math.max(40, 28 + over(staves[0]));
+    // Four staves stand close together, and closer still where no intervals are written between them.
+    const four = staves.length > 3, bare = four && !this.picture.rows?.length;
+    let top = Math.max(four ? 32 : 40, 28 + over(staves[0]));
     this.labelYs = [];
     this.staves = staves.map((staff, k) => {
       if (k) {
-        const y = top + 40 + Math.max(36, 26 + under(staves[k - 1]));
+        const y = top + 40 + (bare ? Math.max(12, 7 + under(staves[k - 1])) : Math.max(four ? 29 : 36, (four ? 23 : 26) + under(staves[k - 1])));
         this.labelYs.push(y);
-        top = y + Math.max(32, 16 + over(staff));
+        top = y + (bare ? Math.max(12, 7 + over(staff)) : Math.max(four ? 23 : 32, (four ? 14 : 16) + over(staff)));
       }
       return { ...staff, top };
     });

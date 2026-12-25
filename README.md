@@ -31,6 +31,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/trio3.js` | the rules of third species in three voices |
 | `js/trio4.js` | the rules of fourth species in three voices |
 | `js/trio5.js` | the rules of fifth species in three voices |
+| `js/quartet.js` | the rules of first species in four voices; what it shares with three voices is in `js/trio.js` |
 | `js/florid.js`, `js/rhythm.js` | the rules of fifth species, and its note lengths |
 | `js/drills.js` | spot the mistake |
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |

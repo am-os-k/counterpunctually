@@ -7,7 +7,7 @@ import { bestClef, leapMark } from './melody.js';
 import { motion } from './species1.js';
 import { slotsOf, isTie } from './shorter.js';
 import { slotsFrom, tiesOf } from './rhythm.js';
-import { VOICES, rowsOf, tracksOf } from './trio.js';
+import { namesOf, rowsOf, tracksOf } from './trio.js';
 import { Score } from './score.js';
 import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
 
@@ -36,13 +36,13 @@ function speedControl() {
 
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
-// voices: three lines in place of notes and cantus, as in js/trio.js. wrong: the ones that are red in those bars.
+// voices: three or four lines in place of notes and cantus, as in js/trio.js. wrong: the ones that are red in those bars.
 // trio, moving: the species, and the voice with more than one note in a bar.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // Returns { node, draw, play, speed }. Call draw() once the node is on the page.
 // A click on a bar chooses it, and then it plays from there. The speed appears once you use the example.
-export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong = VOICES, trio: species, moving }) {
-  const three = voices && VOICES.map((name) => voices[name].map(note));
+export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving }) {
+  const names = voices && namesOf(voices), three = names?.map((name) => voices[name].map(note));
   const { tracks, moving: h } = three ? tracksOf({ voices, trio: species, moving, rhythm, start }) : {};
   const line = three ? three.flat() : notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
@@ -59,7 +59,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
   };
   const steps = line.map((n) => n.step);
-  const bad = (i) => bars.includes(places[i].bar + 1) && wrong.includes(VOICES[places[i].voice]);
+  const bad = (i) => bars.includes(places[i].bar + 1) && (wrong ?? names).includes(names[places[i].voice]);
   // The notes that sound together at this moment.
   const chordAt = (bar, at) => three.map((each, v) => each[tracks[v].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at))] ?? null);
   const trio = three && {
@@ -67,9 +67,9 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       const heights = each.map((n) => n.step);
       return { notes: each, slots: tracks[k], clef: bestClef(each), low: Math.min(...heights), high: Math.max(...heights), from: places.findIndex((s) => s.voice === k) };
     }),
-    rows: labels ? rowsOf(tracks, h, chordAt, (voice, bar) => bars.includes(bar + 1) && wrong.includes('lower') && wrong.includes(VOICES[voice]), (voice, bar) => bars.includes(bar + 1)) : [],
+    rows: labels ? rowsOf(tracks, h, chordAt, (voice, bar) => bars.includes(bar + 1) && [names.at(-1), names[voice]].every((name) => (wrong ?? names).includes(name)), (voice, bar) => bars.includes(bar + 1)) : [],
     noteClass: line.map((_, i) => (bad(i) ? 'wrong' : '')),
-    cantus: three[2], moves: [], // three staves have no names of leaps
+    cantus: three.at(-1), moves: [], // these staves have no names of leaps
   };
   const score = new Score(box);
   let playing = null, chosen = null; // places in the line

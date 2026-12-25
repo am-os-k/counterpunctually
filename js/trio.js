@@ -7,6 +7,9 @@
 // "trio" is the species. From the second on, "moving" names the voice with more than one note in a bar. "at" is a moment in
 // a bar, as a part of it: 0 is the first beat, 0.5 the middle.
 // The words that explain each id are in content/en/trio.json.
+//
+// Four voices are called "first", "second", "third" and "fourth", from the top down. Everything here works for them too,
+// except the rules themselves (barMarks, moveMarks, lineMarks and openAt). Those are in quartet.js.
 
 import { note, fromStep, interval, inKey, accidental } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround } from './melody.js';
@@ -15,17 +18,20 @@ import { slotsOf } from './shorter.js';
 import { slotsFrom, tiesOf } from './rhythm.js';
 
 export const VOICES = ['upper', 'middle', 'lower'];
+export const FOUR = ['first', 'second', 'third', 'fourth'];
+export const namesOf = (voices) => ('fourth' in voices ? FOUR : VOICES);
 const PAIRS = [[0, 1], [0, 2], [1, 2]];
 
 export function makeExercise(data) {
-  const voices = VOICES.map((name) => data.voices[name].map(note));
-  const own = data.write.map((name) => VOICES.indexOf(name));
-  const cantus = voices[VOICES.indexOf(data.firmus)];
+  const names = namesOf(data.voices);
+  const voices = names.map((name) => data.voices[name].map(note));
+  const own = data.write.map((name) => names.indexOf(name));
+  const cantus = voices[names.indexOf(data.firmus)];
   const { tracks, moving } = tracksOf(data);
   const slots = own.flatMap((voice) => tracks[voice].map((slot) => ({ ...slot, voice })));
   const starts = Object.fromEntries(own.map((voice) => [voice, slots.findIndex((s) => s.voice === voice)]));
   const ranges = Object.fromEntries(own.map((voice) => [voice, rangeAround(voices[voice])]));
-  return { signature: 0, final: null, ...data, trio: data.trio ?? 1, voices, own, cantus, tracks, moving, home: cantus.at(-1), slots, starts, ranges, answer: own.flatMap((voice) => voices[voice]) };
+  return { signature: 0, final: null, ...data, trio: data.trio ?? 1, names, voices, own, cantus, tracks, moving, home: cantus.at(-1), slots, starts, ranges, answer: own.flatMap((voice) => voices[voice]) };
 }
 
 // Notes in a bar for the voice that moves, in each species.
@@ -34,10 +40,10 @@ const countOf = (trio) => (trio === 3 ? 4 : 2);
 // Where the notes of each voice stand: { bar, at, length }. The voice that moves may come in after a rest.
 // In fifth species its notes have the lengths that "rhythm" says, and "start" when it comes in: see rhythm.js.
 export function tracksOf({ voices, trio, moving: name, rhythm, start }) {
-  const moving = VOICES.indexOf(name), count = countOf(trio); // -1 when there is none
-  const bars = voices[VOICES[moving === 0 ? 1 : 0]].length;
+  const names = namesOf(voices), moving = names.indexOf(name), count = countOf(trio); // -1 when there is none
+  const bars = voices[names[moving === 0 ? 1 : 0]].length;
   const inMotion = (each) => (trio === 5 ? slotsFrom(rhythm, start) : slotsOf(bars, voices[each].length === count * (bars - 1), count));
-  const tracks = VOICES.map((each, voice) => (voice === moving ? inMotion(each) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
+  const tracks = names.map((each, voice) => (voice === moving ? inMotion(each) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
   return { tracks, moving };
 }
 
@@ -52,7 +58,7 @@ export function withPlaces(ex, slots) {
   return placed.get(slots);
 }
 
-const lastBar = (ex) => ex.cantus.length - 1;
+export const lastBar = (ex) => ex.cantus.length - 1;
 // Which note of its voice sounds at this moment, or -1 where there is a rest.
 function indexOf(ex, voice, bar, at) {
   if (voice !== ex.moving) return bar;
@@ -72,12 +78,12 @@ export function isHeld(ex, line, i) {
   const slot = ex.slots[i];
   return slot.voice === ex.moving && slot.at === 0 && slot.bar > 0 && Boolean(line[i]) && line[i - 1]?.midi === line[i].midi && slot.length < 1;
 }
-// The three notes that sound together, from the top down. What you haven't written is null.
-export const chordAt = (ex, line, bar, at = 0) => VOICES.map((_, voice) => (ex.own.includes(voice) ? line[placeOf(ex, voice, bar, at)] : ex.voices[voice][indexOf(ex, voice, bar, at)]) ?? null);
-// The lowest note of a full bar. While notes are missing, the lower voice counts, if it is there.
-export const bassOf = (chord) => (chord.every(Boolean) ? chord.reduce((a, b) => (b.midi <= a.midi ? b : a)) : chord[2]);
+// The notes that sound together, from the top down. What you haven't written is null.
+export const chordAt = (ex, line, bar, at = 0) => ex.names.map((_, voice) => (ex.own.includes(voice) ? line[placeOf(ex, voice, bar, at)] : ex.voices[voice][indexOf(ex, voice, bar, at)]) ?? null);
+// The lowest note of a full bar. While notes are missing, the last one counts, if it is there.
+export const bassOf = (chord) => (chord.every(Boolean) ? chord.reduce((a, b) => (b.midi <= a.midi ? b : a)) : chord.at(-1));
 
-// What the three notes make together: "triad" (third and fifth), "sixth" (third and sixth), or what is missing.
+// What the notes make together: "triad" (third and fifth), "sixth" (third and sixth), or what is missing.
 export function chordKind(chord) {
   const bass = bassOf(chord);
   const has = new Set(chord.map((n) => interval(bass, n).simple));
@@ -88,32 +94,32 @@ export function chordKind(chord) {
 
 const LATE = 0.99; // the end of a bar
 
-// For the score: under each upper voice its interval with the lowest note, and how it moves against the lower voice.
+// For the score: under each voice but the last its interval with the lowest note, and how it moves against the last voice.
 // chords(bar, at) gives the notes. isWrong(voice, bar) says which arrows turn red, isBad(voice, bar, at) which intervals
 // are more than a dissonance in passing. "slots" says where the intervals stand.
-export const rowsOf = (tracks, moving, chords, isWrong, isBad = () => false) => [0, 1].map((voice) => ({
-  slots: tracks[[voice, 2].includes(moving) ? moving : voice],
-  labels: tracks[[voice, 2].includes(moving) ? moving : voice].map(({ bar, at }) => {
+export const rowsOf = (tracks, moving, chords, isWrong, isBad = () => false, low = tracks.length - 1) => tracks.slice(0, -1).map((_, voice) => ({
+  slots: tracks[[voice, low].includes(moving) ? moving : voice],
+  labels: tracks[[voice, low].includes(moving) ? moving : voice].map(({ bar, at }) => {
     const chord = chords(bar, at), bass = bassOf(chord);
     if (!bass || !chord[voice] || bass === chord[voice]) return null;
     const iv = interval(bass, chord[voice]);
     return moving >= 0 && iv.kind === 'dissonant' && !isBad(voice, bar, at) ? { ...iv, kind: 'passing' } : iv;
   }),
-  motions: tracks[voice === moving ? 2 : voice].map((_, bar) => {
+  motions: tracks[voice === moving ? low : voice].map((_, bar) => {
     const from = bar && chords(bar - 1, LATE), chord = chords(bar, 0);
-    if (!from || ![from, chord].every((c) => c[voice] && c[2])) return null;
+    if (!from || ![from, chord].every((c) => c[voice] && c[low])) return null;
     const way = (v) => Math.sign(chord[v].midi - from[v].midi);
-    return { upper: way(voice), lower: way(2), wrong: isWrong(voice, bar) };
+    return { upper: way(voice), lower: way(low), wrong: isWrong(voice, bar) };
   }),
 }));
 
 // The half step below the home note, whether it is raised or in the key.
 export const leadsHome = (ex, n) => (ex.home.midi - n.midi + 120) % 12 === 1;
-const isHome = (ex, n) => n.step % 7 === ex.home.step % 7 && !accidental(ex.signature, n);
+export const isHome = (ex, n) => n.step % 7 === ex.home.step % 7 && !accidental(ex.signature, n);
 // The major third above the home note, where the mode has a minor one.
-const isRaisedThird = (ex, n) => accidental(ex.signature, n) === 1 && (n.midi - ex.home.midi + 120) % 12 === 4;
-// It belongs in the last chord. In fifth species Fux also begins with it in Phrygian (pp. 113-114).
-const mayRaise = (ex, bar) => bar === lastBar(ex) || (ex.trio === 5 && ex.final === 'E' && bar === 0);
+export const isRaisedThird = (ex, n) => accidental(ex.signature, n) === 1 && (n.midi - ex.home.midi + 120) % 12 === 4;
+// It belongs in the last chord. In fifth species and in four voices Fux also begins with it in Phrygian (pp. 113-114, 119).
+export const mayRaise = (ex, bar) => bar === lastBar(ex) || ((ex.trio === 5 || ex.names === FOUR) && ex.final === 'E' && bar === 0);
 
 // ---------------------------------------------------------------- one bar
 
@@ -231,18 +237,24 @@ export function leapMarks(ex, voice, from, to) {
 
 // --------------------------------------------------- the lines as a whole
 
-export function lineMarks(ex, line) {
-  const marks = [], bars = ex.cantus.length;
+// What is about the shape of each of your lines.
+export function voiceMarks(ex, line) {
+  const marks = [];
   ex.own.forEach((v) => {
     // For the shape of the line a note that is held over counts once.
     const places = ex.tracks[v].map((_, k) => ex.starts[v] + k).filter((i) => ex.trio < 4 || !isHeld(ex, line, i));
     for (const m of shapeMarks(places.map((i) => line[i]))) {
       // A bass has to leap, and it may stay where it is: Fux repeats a low note up to four times.
-      if (v === 2 && ['manyLeaps', 'twoLeaps', 'sameNote', 'twoPeaks', 'leapNotTurned'].includes(m.id)) continue;
+      if (v === ex.names.length - 1 && ['manyLeaps', 'twoLeaps', 'sameNote', 'twoPeaks', 'leapNotTurned'].includes(m.id)) continue;
       if (m.id === 'sameNote') continue;
       marks.push({ ...m, bar: m.bar === null ? null : places[m.bar], bars: m.bars?.map((b) => places[b]), voices: [v] });
     }
   });
+  return marks;
+}
+
+export function lineMarks(ex, line) {
+  const marks = voiceMarks(ex, line), bars = ex.cantus.length;
   const isFull = (bar) => [0, 0.25, 0.5].map((at) => chordAt(ex, line, bar, at)).some((chord) => chord.every(Boolean) && ['triad', 'sixth'].includes(chordKind(chord)));
   if (ex.cantus.filter((_, bar) => isFull(bar)).length < bars / 3) marks.push({ id: 'trioThin', level: 'weak', bar: null });
   return marks;

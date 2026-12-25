@@ -1,0 +1,110 @@
+{
+ "marks": {
+  "quartetFourth": {
+   "title": "A fourth with the lowest voice",
+   "why": "The {voices} voices make {anInterval}. Over the lowest note a fourth counts as a dissonance. Between the voices above it, a fourth is fine."
+  },
+  "quartetDissonance": {
+   "title": "Dissonance with the lowest voice",
+   "why": "The {voices} voices make {anInterval}. Every note must be a consonance with the lowest one."
+  },
+  "quartetClash": {
+   "title": "Two upper voices clash",
+   "why": "Each of these notes fits the lowest voice, but together the {voices} voices make {anInterval}. A fifth and a sixth cannot stand in one chord here."
+  },
+  "quartetStart": {
+   "title": "Opening",
+   "why": "The first bar needs the home note in the lowest voice, with only the third, fifth or octave above it."
+  },
+  "quartetEnd": {
+   "title": "Ending",
+   "why": "The last bar needs the home note in the lowest voice, with only the third, fifth or octave above it."
+  },
+  "quartetMinorEnd": {
+   "title": "Minor third at the end",
+   "why": "A minor third doesn’t come to rest in the last chord. Leave the third out, or use a major third."
+  },
+  "quartetRaisedTwice": {
+   "title": "A raised note doubled",
+   "why": "The {voices} voices both have the raised note. Its pull would sound twice as strong, and going on correctly would give parallel octaves."
+  },
+  "quartetClose": {
+   "title": "The close",
+   "why": "In the bar before the last, one voice must step up to the home note and another must step down to it. One of those two notes is missing here."
+  },
+  "quartetNoThird": {
+   "title": "No third",
+   "why": "This bar has no third and no sixth above the lowest note, so it sounds empty. With four voices the chord can be complete, and in all of Fux’s answers it has a third."
+  },
+  "quartetThin": {
+   "title": "Not a complete chord",
+   "why": "There are only two different notes in this bar. Fux writes that once in a hundred bars. Could one of the doubled notes go to the missing one?"
+  },
+  "quartetCrossing": {
+   "title": "Voices cross",
+   "why": "The {voices} voices trade places here. Fux does it for the sake of the lines, but it makes them harder to follow."
+  },
+  "quartetUnison": {
+   "title": "Two voices on one note",
+   "why": "The {voices} voices sing the same note, so for a moment you hear only three. Fux does this now and then. An octave sounds fuller."
+  },
+  "quartetApart": {
+   "title": "A hole between the voices",
+   "why": "The {voices} voices are {anInterval} apart. Leave more than an octave only between the two lowest voices."
+  },
+  "quartetDark": {
+   "title": "Three low thirds in a row",
+   "why": "The two lowest voices stay a third apart for three bars. Low down a third sounds dim. A fifth or an octave there makes the chord clearer."
+  },
+  "quartetParallel": {
+   "title": "Parallel perfect intervals",
+   "why": "The {voices} voices move the same way from one {interval} into another. The rule holds for all six pairs of voices."
+  },
+  "quartetHidden": {
+   "title": "Hidden perfect interval",
+   "why": "The {voices} voices move in the same direction into {anInterval}. That is only excused when the lowest voice leaps a fourth or more and the other moves a third at most."
+  },
+  "quartetHiddenExcused": {
+   "title": "Hidden, but excused",
+   "why": "The {voices} voices move in the same direction into {anInterval}. With four voices it must sometimes be tolerated, says Fux. Is there really no better way here?"
+  },
+  "quartetHiddenUpper": {
+   "title": "Hidden between two upper voices",
+   "why": "The {voices} voices both leap in the same direction into {anInterval}. It is less obvious when at least one of them moves by step."
+  },
+  "quartetTwice": {
+   "title": "Same perfect interval twice",
+   "why": "The {voices} voices have two of the same perfect interval in a row by contrary motion. It isn’t forbidden here, but it doesn’t occur in Fux’s answers."
+  },
+  "quartetAllSame": {
+   "title": "All four the same way",
+   "why": "All four voices move in the same direction. Fux never does that in these exercises. Let one of them stay, or go against the others."
+  },
+  "quartetSixthDown": {
+   "title": "Minor sixth downwards",
+   "why": "A minor sixth is easier to sing upwards. Fux doesn’t write it downwards in these exercises."
+  },
+  "quartetChromatic": {
+   "title": "Chromatic step",
+   "why": "This voice moves between two versions of the same letter. Fux does it in two of these exercises, but it is hard to sing in tune."
+  }
+ },
+ "reasons": {
+  "quartetFourth": "A fourth with the lowest voice",
+  "quartetDissonance": "A dissonance with the lowest voice",
+  "quartetClash": "Two upper voices clash",
+  "quartetStart": "The opening chord isn’t settled",
+  "quartetEnd": "The last chord isn’t settled",
+  "quartetMinorEnd": "A minor third in the last chord",
+  "quartetClose": "The close misses one of its two steps",
+  "quartetNoThird": "The chord has no third",
+  "quartetParallel": "Parallel fifths or octaves between two of the voices",
+  "quartetHidden": "A hidden fifth or octave with the lowest voice",
+  "quartetHiddenUpper": "A hidden fifth or octave between two upper voices"
+ },
+ "teacher": {
+  "quartet-beethoven": {
+   "quartetHiddenUpper": "Beethoven wrote this as a pupil of Haydn, who marked hidden fifths and octaves between the two upper voices, from bar 5 to bar 7. One other note repairs both places."
+  }
+ }
+}
