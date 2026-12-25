@@ -14816,7 +14816,7 @@
     {
      "rule": "Leaps belong to the bass",
      "id": "bs-leaps",
-     "text": "A bass may leap more often than the other voices. From beat to beat, Bach’s goes a fourth or more about one time in four. But somebody still has to sing it. An octave is good, a seventh is too wide, and an augmented second is hard to sing. Stewart Macpherson’s book of 1907 advises no more than a fifth as a rule, and calls the octave always strong.",
+     "text": "A bass may leap more often than the other voices. From beat to beat, Bach’s goes a fourth or more about one time in four. But somebody still has to sing it. An octave is good, a seventh is too wide, and an augmented second is hard to sing. Stewart Macpherson’s book of 1907 advises no more than a fifth as a rule, and calls the octave strong, if the notes before and after it lie inside it.",
      "marks": [
       "hWideLeap",
       "hAugmented",
@@ -14892,20 +14892,19 @@
     {
      "rule": "Change the bass over the bar line",
      "id": "bs-bar",
-     "text": "A new bar wants a new bass note. If the bass has the same note before and after the bar line, the beginning of the bar is weak. This rule is from Macpherson: a chord or a bass note for a strong beat shouldn’t be there already on the weak beat before. Bach does it at one bar line in seventeen.",
+     "text": "A new bar wants a new bass note. If the bass has the same note before and after the bar line, the beginning of the bar is weak. This rule is from Macpherson: a chord or a bass note for a strong beat shouldn’t be there already on the weak beat before. Only at the beginning of a phrase does he sometimes allow it. Bach holds or repeats the bass note at about one bar line in 29, and more often at the first one after an upbeat.",
      "marks": [
       "hBassStays"
      ],
      "examples": [
       {
        "good": true,
-       "say": "The same tune, from another chorale. The bass goes from F♯ to C♯, and the bar begins with something new.",
-       "part": true,
+       "say": "The same tune, from another chorale. The bass goes from D♯ to E, and the second bar begins with something new.",
        "voices": {
-        "first": "A4:q | A4:q A4:q A4:q B4:q",
-        "second": "C#4:e D4:e | E4:q E4:q F#4:q F#4:q",
-        "third": "A3:q | A3:e B3:e C#4:q D4:e C#4:e B3:q",
-        "fourth": "F#3:q | C#3:q A2:q D3:q D#3:q"
+        "first": "A4:q | A4:q A4:q A4:q B4:q | G4:q F#4:q E4:q",
+        "second": "C#4:e D4:e | E4:q E4:q F#4:q F#4:q | E4:q D#4:q B3:q",
+        "third": "A3:q | A3:e B3:e C#4:q D4:e C#4:e B3:q | B3:q A3:s G#3:s A3:e G#3:q",
+        "fourth": "F#3:q | C#3:q A2:q D3:q D#3:q | E3:q B2:q E3:q"
        },
        "figures": "none",
        "key": "A major",
@@ -14919,13 +14918,12 @@
       },
       {
        "good": false,
-       "say": "C♯ is already there before the bar line. Nobody hears where the bar begins.",
-       "part": true,
+       "say": "E is already there before the bar line. Nobody hears where the second bar begins.",
        "voices": {
-        "first": "A4:q | A4:q A4:q A4:q B4:q",
-        "second": "C#4:e D4:e | E4:q E4:q F#4:q F#4:q",
-        "third": "A3:q | A3:e B3:e C#4:q D4:e C#4:e B3:q",
-        "fourth": "C#3:q | C#3:q A2:q D3:q D#3:q"
+        "first": "A4:q | A4:q A4:q A4:q B4:q | G4:q F#4:q E4:q",
+        "second": "C#4:e D4:e | E4:q E4:q F#4:q F#4:q | E4:q D#4:q B3:q",
+        "third": "A3:q | A3:e B3:e C#4:q D4:e C#4:e B3:q | B3:q A3:s G#3:s A3:e G#3:q",
+        "fourth": "F#3:q | C#3:q A2:q C#3:q E3:q | E3:q B2:q E3:q"
        },
        "figures": "none",
        "key": "A major",
@@ -14937,7 +14935,7 @@
         "fourth"
        ],
        "bars": [
-        1
+        2
        ]
       }
      ]

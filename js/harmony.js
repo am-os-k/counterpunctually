@@ -374,7 +374,7 @@ function rubMarks(ex, sung, start, open = false) {
   if (goes && !open) return [];
   return [{ id: goes ? 'hTension' : 'hRub', level: goes ? 'weak' : 'mistake', bar: bass.place, places: [bass.place], voices: [0, BASS], interval: iv }];
 }
-// The same bass note before and after a bar line: Bach does it at 1 bar line in 17.
+// The same bass note before and after a bar line: Bach does it at 1 bar line in 29 (68 of 1,942).
 function stayMarks(ex, at) {
   return ex.beats.slice(1).flatMap(({ start }) => {
     if (start % (ex.span * CELLS)) return [];

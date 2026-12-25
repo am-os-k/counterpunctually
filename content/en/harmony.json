@@ -114,7 +114,7 @@
   },
   "hBassStays": {
    "title": "The bass stays over the bar line",
-   "why": "The bass had {note} already before the bar line. A new bar is clearer with a new bass note. Bach keeps the old one at one bar line in seventeen."
+   "why": "The bass had {note} already before the bar line. A new bar is clearer with a new bass note. Bach keeps the old one at about one bar line in 29."
   },
   "hEnd": {
    "title": "The line doesn’t close",
