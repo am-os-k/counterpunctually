@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.0 (25 December 2026)
+
+- New subject: three voices, fourth species, with ideas, examples, mistakes, practice, test and further practice, with eight answers by Fux and eight by Bellermann, among them three in C, a mode that Fux leaves open here.
+- Fux's lesson on it in full in English, with all his examples.
+
 ## 0.23.0 (25 December 2026)
 
 - Further practice in first, second, third and fifth species: seven faulty lines from Albrechtsberger's book of 1790, each with his own list of the mistakes and his better line.
