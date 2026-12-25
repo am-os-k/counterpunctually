@@ -63,7 +63,7 @@ const expected = {
   'quartet2-8': 'quartetClose 10',
   'quartet2-mixed-1': 'quartetDissonance 2, quartetParallel 4-5, trioHeldEarly 6-7',
   'quartet2-mixed-2': 'trioHeldEarly 3-4, quartetParallel 6-7, trioPassLeap 8-8',
-  'quartet2-mixed-3': 'trioPassLeap 2-2, trioHeldEarly 4-5, tritoneLeap 5-6',
+  'quartet2-mixed-3': 'trioPassLeap 2-2, trioHeldEarly 4-5, tritoneLeap 6-6',
   'quartet2-9': 'trioBeats 5-6',
   'quartet2-10': 'quartetMinorEnd 11',
   'quartet2-11': 'quartetParallel 4-5',

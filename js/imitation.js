@@ -12,7 +12,7 @@
 // says so: { rest: true }. The bars in which a voice waits for its first note are rests too, and they are given. The rules look at whole notes, with everything that is held: { n, start, end }, counted in eighth
 // notes. A rest is one of them, without n. The words are in content/en/imitation.json.
 
-import { note, fromStep, interval, inKey, accidental } from './music.js';
+import { note, fromStep, interval, inKey, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.js';
 import { motion } from './species1.js';
 import { CELLS, cellOf, sizeOf, cellsIn, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
@@ -213,6 +213,9 @@ function pairMarks(ex, sung, from = 0) {
 
     const was = sung.map((notes) => heardAt(notes, t - 1));
     if (!was[0] || !was[1]) continue;
+    // A cross relation: neither Fux nor Bellermann writes one in these pieces.
+    const cross = isNew[0] && isNew[1] && [0, 1].find((v) => contradicts(was[v].n, now[1 - v].n));
+    if (typeof cross === 'number') add('crossRelation', 'mistake', t, { back: t - 1, first: was[cross].n, then: now[1 - cross].n });
     const old = interval(was[0].n, was[1].n);
     if (iv.kind === 'perfect' && isNew[0] && isNew[1]) {
       const same = old.kind === 'perfect' && old.simple === iv.simple;

@@ -63,6 +63,9 @@ export function respell(n) {
 
 const PERFECT = { '-1': 'd', 0: 'P', 1: 'A' }, IMPERFECT = { '-2': 'd', '-1': 'm', 0: 'M', 1: 'A' };
 
+// B and B flat, or C and C sharp, in any octave. Right after each other in two voices they make a cross relation.
+export const contradicts = (a, b) => Boolean(a && b) && a.step % 7 === b.step % 7 && a.alter !== b.alter;
+
 // The interval between two notes, whichever is higher.
 export function interval(a, b) {
   const [low, high] = a.step < b.step || (a.step === b.step && a.midi <= b.midi) ? [a, b] : [b, a];

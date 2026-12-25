@@ -3,7 +3,7 @@
   {"id": "trio-pupil-2", "group": "pupil", "from": "trio-d-upper", "changes": {"lower 8": "C4", "lower 9": "D4"}, "choices": ["trioUnison", "trioClose", "trioFourth", "trioAllSame"], "page": 87, "counts": ["trioUnison"]},
   {"id": "trio-pupil-3", "group": "pupil", "from": "trio-d-upper", "changes": {"lower 8": "C4"}, "choices": ["seventhLeap", "trioHidden", "trioDissonance", "trioParallel"], "page": 88},
   {"id": "trio-1", "group": "single", "from": "trio-f-middle", "changes": {"upper 8": "A4"}, "choices": ["trioFourth", "trioClash", "trioParallel", "seventhLeap"]},
-  {"id": "trio-2", "group": "single", "from": "trio-d-lower", "changes": {"middle 9": "C4"}, "choices": ["trioClash", "trioFourth", "trioParallel", "trioHidden"]},
+  {"id": "trio-2", "group": "single", "from": "trio-d-lower", "changes": {"middle 5": "D4"}, "choices": ["trioClash", "trioFourth", "trioParallel", "trioHidden"]},
   {"id": "trio-3", "group": "single", "from": "trio-c-middle", "changes": {"upper 2": "C5"}, "choices": ["trioParallel", "trioDissonance", "trioClash", "trioHidden"]},
   {"id": "trio-4", "group": "single", "from": "trio-d-lower", "changes": {"upper 3": "E4"}, "choices": ["trioHidden", "trioParallel", "trioFourth", "tritoneLeap"]},
   {"id": "trio-5", "group": "single", "from": "trio-a-upper", "changes": {"middle 11": "G4"}, "choices": ["trioClose", "trioEnd", "trioFourth", "trioParallel"]},

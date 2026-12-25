@@ -52,10 +52,10 @@
   }
  },
  "line": {
-  "same": "Your line stays on the same note.",
-  "step": "Your line moves by step, which is what a singer does most easily.",
-  "smallLeap": "Your line leaps {aLeap}. Small leaps give a line life.",
-  "bigLeap": "Your line leaps {aLeap}. After a big leap, try to turn back by step."
+  "same": "{Line} stays on the same note.",
+  "step": "{Line} moves by step, which is what a singer does most easily.",
+  "smallLeap": "{Line} leaps {aLeap}. Small leaps give a line life.",
+  "bigLeap": "{Line} leaps {aLeap}. After a big leap, try to turn back by step."
  },
  "place": {
   "first": "The first bar must sound settled, so it opens on a perfect consonance.",
@@ -83,7 +83,8 @@
   "seventhLeap": "The line leaps a seventh",
   "foreignNote": "A note outside the mode",
   "foreignNoteNoSharp": "A note outside the mode",
-  "leapIntoOctave": "A leap into an octave or unison"
+  "leapIntoOctave": "A leap into an octave or unison",
+  "crossRelation": "Cross relation: two versions of one note"
  },
  "teacher": {
   "pupil-1": {
@@ -142,27 +143,27 @@
   },
   "tritoneLeap": {
    "title": "Tritone in the line",
-   "why": "Your line leaps {anInterval}, the tritone. It is hard to sing, and the old rule bans it."
+   "why": "{Line} leaps {anInterval}, the tritone. It is hard to sing, and the old rule bans it."
   },
   "chromaticStep": {
    "title": "Chromatic step",
-   "why": "Your line moves between two versions of the same letter. This style only uses notes of the mode, so that step isn't available."
+   "why": "{Line} moves between two versions of the same letter. This style only uses notes of the mode, so that step isn't available."
   },
   "awkwardLeap": {
    "title": "Awkward leap",
-   "why": "Your line moves by {anInterval}. Augmented and diminished steps and leaps are not sung in this style."
+   "why": "{Line} moves by {anInterval}. Augmented and diminished steps and leaps are not sung in this style."
   },
   "tooWideLeap": {
    "title": "Leap wider than an octave",
-   "why": "Your line leaps {anInterval}. The octave is the widest leap allowed."
+   "why": "{Line} leaps {anInterval}. The octave is the widest leap allowed."
   },
   "seventhLeap": {
    "title": "Leap of a seventh",
-   "why": "Your line leaps {anInterval}. A seventh is a dissonance inside the line and hard to sing."
+   "why": "{Line} leaps {anInterval}. A seventh is a dissonance inside the line and hard to sing."
   },
   "majorSixthLeap": {
    "title": "Leap of a major sixth",
-   "why": "Your line leaps {anInterval}. Fux corrects this one in his pupil's work: only the minor sixth may be leapt, and only upwards."
+   "why": "{Line} leaps {anInterval}. Fux corrects this one in his pupil's work: only the minor sixth may be leapt, and only upwards."
   },
   "sixthDown": {
    "title": "Minor sixth downwards",
@@ -194,7 +195,7 @@
   },
   "crossing": {
    "title": "Voices cross",
-   "why": "Your line passes to the other side of the cantus here. Fux does this now and then, but it makes the lines harder to follow."
+   "why": "{Line} passes to the other side of the cantus here. That is allowed. Fux does it in 9 of his 46 answers in two voices, and Bellermann finds it quite all right now and then, though never at the close. The voices do get harder to follow, so don’t let it last."
   },
   "earlyLeadingNote": {
    "title": "Early raised note",
@@ -240,9 +241,13 @@
    "title": "Many leaps",
    "why": "More than half of the moves are leaps. More steps will make the line easier to sing."
   },
+  "crossRelation": {
+   "title": "Cross relation",
+   "why": "One voice has just had {first}, and now the other has {then}. You still hear the first note, and the second contradicts it. Schenker forbids this between two voices, and it isn’t in any of the old answers that we have in two or three voices."
+  },
   "leapIntoOctave": {
    "title": "Leap into an octave or unison",
-   "why": "The voices close in on {anInterval}, and yours gets there by a leap. Fux accepts this by step only."
+   "why": "The voices close in on {anInterval}, and {line} gets there by a leap. Fux accepts this by step only."
   }
  }
 }

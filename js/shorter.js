@@ -9,7 +9,7 @@
 
 import { note, inKey, fromStep, interval, accidental, keyAlter } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, judgeWith, rangeFor } from './melody.js';
-import { motion, isRaisedLeadingNote, raises, candidates as firstCandidates } from './species1.js';
+import { motion, isRaisedLeadingNote, raises, crossMarks, candidates as firstCandidates } from './species1.js';
 
 // Two notes in every bar (or four) and one in the last. With "rest" the line leaves out the first one.
 export function slotsOf(bars, rest, count = 2) {
@@ -96,7 +96,7 @@ function noteMarks(ex, i, n) {
   if (iv.number > 10) add('farApart', 'weak');
   if (ex.above ? n.midi < under(ex, i).midi : n.midi > under(ex, i).midi) add('crossing', 'weak');
   if (isRaisedLeadingNote(ex, n) && !(four(ex) ? inClosingBar(ex, i) : isClose(ex, i))) add('earlyLeadingNote', 'weak');
-  return marks;
+  return [...marks, ...crossMarks(ex, ex.slots[i].bar, i, n, strong, ex.slots[i].at + ex.slots[i].length === 1)];
 }
 
 // ------------------------------------------------- from one note to the next

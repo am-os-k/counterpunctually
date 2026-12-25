@@ -42,7 +42,11 @@
   },
   "quartetCrossing": {
    "title": "Voices cross",
-   "why": "The {voices} voices trade places here. Fux does it for the sake of the lines, but it makes them harder to follow."
+   "why": "The {voices} voices trade places here. That is allowed. Fux does it for the sake of the lines, but it makes them harder to follow."
+  },
+  "quartetCrossRelation": {
+   "title": "Cross relation",
+   "why": "One voice has just had {first}, and now another has {then}. You still hear the first note, and the second contradicts it. With four voices Fux does it in 3 of his 31 answers. Avoid it when you can."
   },
   "quartetUnison": {
    "title": "Two voices on one note",

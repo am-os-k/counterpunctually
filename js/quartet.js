@@ -9,7 +9,7 @@
 import { interval, accidental } from './music.js';
 import { leapMark, sortMarks } from './melody.js';
 import { motion, raises, isRaisedLeadingNote } from './species1.js';
-import { placeOf, chordAt, chordKind, bassOf, lastBar, isHome, isRaisedThird, mayRaise, voiceMarks, inOrder, candidates, fine, judgeWith, main } from './trio.js';
+import { placeOf, chordAt, chordKind, bassOf, lastBar, isHome, isRaisedThird, mayRaise, voiceMarks, inOrder, candidates, fine, judgeWith, main, crossMarks } from './trio.js';
 
 export { candidates, voiceMarks as lineMarks };
 
@@ -124,7 +124,7 @@ export function moveMarks(ex, bar, from, to) {
   const ways = to.map((_, v) => (there(v) ? Math.sign(to[v].midi - from[v].midi) : 0));
   if (ways[0] && ways.every((w) => w === ways[0])) add('quartetAllSame', 'weak', ex.own);
   for (const v of ex.own) if (there(v)) voiceMoves(ex, from[v], to[v]).forEach(({ id, level, ...more }) => add(id, level, [v], more));
-  return marks;
+  return [...marks, ...crossMarks(ex, bar, from, to, 'quartetCrossRelation', 'weak')];
 }
 
 // --------------------------------------------------- the lines as a whole

@@ -18,7 +18,7 @@
   },
   "neighbour": {
    "title": "Dissonance that turns back",
-   "why": "This note makes {anInterval}, a dissonance, and your line steps back from it. Fux’s rule is that a dissonance goes on in the same direction. He does write this once himself, on the fourth beat, and Bellermann allows it."
+   "why": "This note makes {anInterval}, a dissonance, and {line} steps back from it. Fux’s rule is that a dissonance goes on in the same direction. He does write this once himself, on the fourth beat, and Bellermann allows it."
   },
   "noTies": {
    "title": "No held notes",

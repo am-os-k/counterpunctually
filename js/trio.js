@@ -11,7 +11,7 @@
 // Four voices are called "first", "second", "third" and "fourth", from the top down. Everything here works for them too,
 // except the rules themselves (barMarks, moveMarks, lineMarks and openAt). Those are in quartet.js.
 
-import { note, fromStep, interval, inKey, accidental } from './music.js';
+import { note, fromStep, interval, inKey, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.js';
 import { motion, raises, isRaisedLeadingNote } from './species1.js';
 import { slotsOf } from './shorter.js';
@@ -185,6 +185,19 @@ export function barMarks(ex, bar, chord, at = 0) {
 
 // ------------------------------------------- from one bar to the next
 
+// A cross relation: one voice has just had B, and now another one has B flat. In two or three voices none of the old answers has one.
+// In four voices Fux writes it three times (Figs. 169, 170 and 203).
+export function crossMarks(ex, bar, from, to, id = 'crossRelation', level = 'mistake') {
+  for (let a = 0; a < from.length; a++) for (let b = 0; b < to.length; b++) {
+    if (a === b || !contradicts(from[a], to[b])) continue;
+    const own = [placeOf(ex, a, bar) - 1, placeOf(ex, b, bar)].filter((_, k) => ex.own.includes([a, b][k]));
+    if (!own.length) continue;
+    const there = placeOf(ex, ex.own.includes(b) ? b : a, bar);
+    return [{ id, level, bar: there, from: there - 1, places: own, own, voices: [a, b].sort(), first: from[a], then: to[b] }]; // once is enough
+  }
+  return [];
+}
+
 // The marks belong to the bar you arrive in.
 export function moveMarks(ex, bar, from, to) {
   const marks = [];
@@ -226,7 +239,7 @@ export function moveMarks(ex, bar, from, to) {
     if (isRaisedLeadingNote(ex, from[v]) && to[v].midi !== from[v].midi + 1) add('leadingNoteUp', 'mistake', [v]);
     if (accidental(ex.signature, from[v]) === -1 && to[v].midi > from[v].midi) add('flatDown', 'weak', [v]);
   }
-  return marks;
+  return [...marks, ...crossMarks(ex, bar, from, to)];
 }
 
 // The leaps and the raised notes of one voice, inside a bar. moveMarks does this from bar to bar.

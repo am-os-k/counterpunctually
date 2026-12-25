@@ -619,7 +619,7 @@ function drawScore() {
   const badMoves = new Set((bad ?? []).filter((m) => m.from !== undefined).map((m) => m.bar));
   // While you repair a line nothing turns red. That comes with Check answer.
   const wrong = state.view === 'draft' || finding() ? drill.found : state.view === 'mine' ? state.result?.mistakes ?? [] : [];
-  const wrongBars = new Set(wrong.flatMap((m) => (m.inBars || inChorale ? m.places : /^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
+  const wrongBars = new Set(wrong.flatMap((m) => (m.own ?? (m.inBars || inChorale ? m.places : /^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar))));
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && ((!l[state.selected] && !isRest(state.selected)) || bad);
   const copy = inTwo && !hidden ? imitation.copied(shown(), l) : null; // the melody that both voices have
@@ -748,6 +748,9 @@ const withArticle = (text) => (/^(aug|oct|ele)/.test(text) ? 'an ' : 'a ') + tex
 const intervalName = (iv) => `${words.quality[iv.quality]} ${words.number[iv.number] ?? words.number[iv.simple === 1 ? 8 : iv.simple]}`;
 // "first, second and fourth"
 const listed = (names) => [names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(ui.and);
+// A line by an old teacher, or one with mistakes, isn't yours: then it is called by its place.
+const lineName = (i, voice = places()[i]?.voice) => state.view === 'mine' && (i === null || !isGiven(i)) ? t('lineYours') : !ex.cantus ? t('lineAlone') : t('lineOf', { voice: trio ? voiceNames[voice] : ex.above ? ui.voiceNames[0] : ui.voiceNames[2] });
+const lineWords = (line) => ({ line, Line: line[0].toUpperCase() + line.slice(1) });
 const markText = (m) => {
   const values = m.home ? { home: pretty(m.home) } : m.interval ? { interval: m.id === 'sameInterval' ? words.number[m.interval.number] : intervalName(m.interval) } : {};
   if (m.voices) values.voices = listed(m.voices.map((v) => voiceNames[v]));
@@ -757,6 +760,8 @@ const markText = (m) => {
   if (m.asked) values.asked = pretty(m.asked);
   if (m.number) values.number = words.number[m.number];
   if (values.interval) values.anInterval = withArticle(values.interval);
+  if (m.first) Object.assign(values, { first: pretty(m.first), then: pretty(m.then) });
+  Object.assign(values, lineWords(lineName(m.bar, m.voices?.[0])));
   const { title, why } = words.marks[ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : m.id];
   const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
   return { title: fill(title, values), why: fill(why, values) + hint };
@@ -812,8 +817,9 @@ function barParts(i) {
   const iv = interval(under(i), n);
   const from = l[i - 1];
   const how = from && !slots[i].at ? words.motion[motion(under(i - 1), under(i), from, n)] : null;
+  const crossed = onTop && onTop > 0 !== ex.above;
   const parts = [];
-  parts.push(el('div', 'chips', heading(pair), el('span', labelOf(i, n).kind, intervalName(iv)), how && el('span', '', t('motionFrom', { motion: how.name.toLowerCase(), from: barOf(i - 1) }))));
+  parts.push(el('div', 'chips', heading(pair), el('span', labelOf(i, n).kind, intervalName(iv)), crossed ? el('span', '', t('voicesCross')) : null, how && el('span', '', t('motionFrom', { motion: how.name.toLowerCase(), from: barOf(i - 1) }))));
 
   const why = whyBlocked(i);
   if (why) return [...parts, ...why];
@@ -833,7 +839,7 @@ function barParts(i) {
     if (fits && words.place[place]) sentences.push(words.place[place]);
     if (fits && i === LAST() - 1 && isRaisedLeadingNote(ex, n)) sentences.push(words.place.raised);
     parts.push(el('p', '', sentences.join(' ')));
-    if (from && !tied(l, i)) parts.push(el('p', '', how ? how.text + ' ' : '', fits ? moveText(from, n) : ''));
+    if (from && !tied(l, i)) parts.push(el('p', '', how ? how.text + ' ' : '', fits ? moveText(from, n, i) : ''));
   }
   const weak = remarksHere(marks, i, here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
@@ -862,7 +868,8 @@ function whyBlocked(i) {
   const why = state.view === 'mine' && i === state.selected ? blocked() : null;
   if (!why) return null;
   const when = (k) => places()[k].bar + places()[k].at;
-  const onlyNext = why.every((m) => (trio && several ? when(m.bar) > when(i) + (places()[i].length < 1 ? 0 : 0.5) : barOf(m.bar) === barOf(i) + (several ? 0 : 1) && m.bar !== i));
+  // A cross relation with a note of the cantus is about this note alone, so there is nothing to delete in the next bar.
+  const onlyNext = why.every((m) => !(m.own?.every((k) => k === i)) && (trio && several ? when(m.bar) > when(i) + (places()[i].length < 1 ? 0 : 0.5) : barOf(m.bar) === barOf(i) + (several ? 0 : 1) && m.bar !== i));
   return [el('p', 'bad', onlyNext ? t(several ? 'clashNextNote' : 'clashNext', { next: barOf(i) + 1 }) : t('blocked')), ...why.map((m) => markBox(m, 'mistake'))];
 }
 
@@ -883,7 +890,7 @@ function melodyParts(i, heading, back) {
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
   if (!marks.mistakes.some(here)) {
     const place = { 0: 'first', [LAST() - 1]: 'beforeLast', [LAST()]: 'last' }[i];
-    parts.push(el('p', '', [isGiven(i) && t('givenNote'), place && lessons.place[place], from && moveText(from, n)].filter(Boolean).join(' ')));
+    parts.push(el('p', '', [isGiven(i) && t('givenNote'), place && lessons.place[place], from && moveText(from, n, i)].filter(Boolean).join(' ')));
   }
   const weak = remarksHere(marks, i, here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
@@ -912,7 +919,7 @@ function trioParts(i, heading, back) {
     const place = bar === 0 ? 'trioFirst' : bar === ex.cantus.length - 1 ? 'trioLast' : bar === ex.cantus.length - 2 ? 'trioClose' : null;
     const special = ex.moving < 0 || !full ? null : trio === 5 && voice === ex.moving ? mixedPlace(l, i, chord, from) : ex.trio === 4 && voice === ex.moving ? heldPlace(l, i, chord) : bar === ex.cantus.length - 2 && tied(l, three.placeOf(ex, ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from?.step - n.step === 1 ? 'trio3Cambiata' : 'trio3Passing') : null;
     parts.push(el('p', '', special ? words.place[special] : full ? fill(words.chord[three.chordKind(chord)], { notes }) : words.chord.open, full && !special && place ? ' ' + words.place[place] : ''));
-    if (from && !tied(l, i)) parts.push(el('p', '', moveText(from, n)));
+    if (from && !tied(l, i)) parts.push(el('p', '', moveText(from, n, i)));
   }
   const weak = remarksHere(marks, i, here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
@@ -968,7 +975,7 @@ function choraleParts(i, heading, back) {
   const mistakes = guided() || state.result || state.view !== 'mine' ? marks.mistakes.filter(here) : [];
   if (guided() || state.view !== 'mine' || state.result) parts.push(el('p', '', onBeat ? askedFor(i) : words.asked.between));
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
-  if (from && !tied(l, i) && !marks.mistakes.some(here)) parts.push(el('p', '', moveText(from, n)));
+  if (from && !tied(l, i) && !marks.mistakes.some(here)) parts.push(el('p', '', moveText(from, n, i)));
   const weak = remarksHere(marks, i, here);
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
   if (back) parts.push(back);
@@ -1010,7 +1017,7 @@ function pairParts(i, heading, back) {
   if (!marks.mistakes.some(here)) {
     const inCopy = voice !== ex.lead && imitation.copied(shown(), l).own.includes(i);
     parts.push(el('p', '', !other ? t('singsAlone') : iv.kind !== 'dissonant' ? t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] }) : t(tied(l, i) || !places()[i].at ? 'heldPair' : 'passingPair', { anInterval: withArticle(intervalName(iv)) }),
-      from && !tied(l, i) ? ' ' + moveText(from, n) : ''), inCopy ? el('p', 'copy', t('inCopy')) : '');
+      from && !tied(l, i) ? ' ' + moveText(from, n, i) : ''), inCopy ? el('p', 'copy', t('inCopy')) : '');
   }
   const about = recognised(l);
   if (about) parts.push(el('p', 'soft', about));
@@ -1104,10 +1111,10 @@ function listedBox(m, here) {
   return button;
 }
 
-function moveText(from, to) {
+function moveText(from, to, i) {
   const leap = interval(from, to);
   const key = from.midi === to.midi ? 'same' : leap.number <= 2 ? 'step' : leap.number <= 4 ? 'smallLeap' : 'bigLeap';
-  return fill(words.line[key], { aLeap: withArticle(words.number[leap.number]) });
+  return fill(words.line[key], { aLeap: withArticle(words.number[leap.number]), ...lineWords(lineName(i)) });
 }
 
 function backToResult() {

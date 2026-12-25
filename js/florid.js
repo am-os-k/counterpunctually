@@ -5,7 +5,7 @@
 // { n, start, end }, counted in eighth notes from the beginning. In a mark, "bar" and "from" are places in
 // the line, as everywhere. The words are in content/en/species2.json to species5.json.
 
-import { note, interval, accidental } from './music.js';
+import { note, interval, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, rangeFor, isAbout } from './melody.js';
 import { motion, isRaisedLeadingNote } from './species1.js';
 import { candidates, foreignMarks, heldClose, closeCanBeHeld } from './shorter.js';
@@ -67,6 +67,10 @@ export function marksAt(ex, notes, k) {
   if (!ex.part) closeMarks(ex, r, add);
   if (!isLast(ex, r)) rhythmMarks({ r, p, q }, add);
   heldMarks(ex, { r, p, q }, add);
+  // A cross relation with the cantus: see crossMarks in species1.js.
+  const cantusBefore = ex.cantus[barAt(r.start) - 1], cantusAfter = ex.cantus[barAt(r.end)];
+  if (place(r) === 0 && contradicts(cantusBefore, r.n)) add('crossRelation', 'mistake', { from: r.start - 1, own: [r.start], first: cantusBefore, then: r.n });
+  if (r.end % CELLS === 0 && contradicts(r.n, cantusAfter)) add('crossRelation', 'mistake', { bar: r.end, from: r.end - 1, own: [r.end - 1], first: r.n, then: cantusAfter });
   if (p) moveMarks(ex, { r, p, q }, add, marks);
   if (p) dissonanceMarks(ex, { r, p, q, o }, add);
   return marks;
@@ -207,7 +211,7 @@ export function check(ex, line) {
   marks.push(...lineMarks(notes, full));
   if (full) marks.push(...wholeMarks(ex, notes));
   const find = (cell) => slots.findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
-  return sortMarks(marks.map((m) => ({ ...m, ...(m.bar !== null && { bar: find(m.bar) }), ...(m.from !== undefined && { from: find(m.from) }), ...(m.bars && { bars: m.bars.map(find) }) })), full);
+  return sortMarks(marks.map((m) => ({ ...m, ...(m.bar !== null && { bar: find(m.bar) }), ...(m.from !== undefined && { from: find(m.from) }), ...(m.bars && { bars: m.bars.map(find) }), ...(m.own && { own: m.own.map(find) }) })), full);
 }
 
 // Can the line still be finished after these notes? It looks for one way, with plain rhythms.

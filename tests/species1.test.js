@@ -103,3 +103,15 @@ test('every blocked note comes with a reason, and every reason has words', () =>
     assert.ok(j.allowed || j.reasons.length);
   }
 });
+
+test('a cross relation is a mistake, whichever voice has the first note, and guided mode doesn’t offer it', () => {
+  const cantus = ['D4', 'A4', 'E4', 'F4', 'D4', 'Bb4', 'G4', 'A4', 'F4', 'E4', 'D4'];
+  const ex = makeExercise({ final: 'D', position: 'above', cantus });
+  const line = ['D5', 'C5', 'G4', 'A4', 'B4', 'D5', 'E5', 'C5', 'D5', 'C#5', 'D5'].map(note);
+  assert.deepEqual(check(ex, line).mistakes.map((m) => [m.id, m.from, m.bar, m.first.name, m.then.name]), [['crossRelation', 4, 5, 'B4', 'Bb4']]);
+  const upTo = line.map((n, i) => (i < 4 ? n : null));
+  assert.equal(judge(ex, upTo, 4, note('B4')).reasons[0].id, 'crossRelation');
+  assert.ok(!openNotes(ex, upTo)[4].some((n) => n.name === 'B4'));
+  const after = line.map((n, i) => (i === 6 ? note('B4') : n));
+  assert.ok(check(ex, after).mistakes.some((m) => m.id === 'crossRelation' && m.from === 5 && m.bar === 6 && m.first.name === 'Bb4'));
+});

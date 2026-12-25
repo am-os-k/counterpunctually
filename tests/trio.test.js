@@ -81,7 +81,7 @@ const expected = {
   'trio-pupil-2': 'trioUnison 9',
   'trio-pupil-3': 'seventhLeap 8-9',
   'trio-1': 'trioFourth 8',
-  'trio-2': 'trioClash 9',
+  'trio-2': 'trioClash 5',
   'trio-3': 'trioParallel 2-3',
   'trio-4': 'trioHidden 2-3',
   'trio-5': 'trioClose 11',

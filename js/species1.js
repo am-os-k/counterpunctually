@@ -5,7 +5,7 @@
 //   level "weak"     is allowed, but worth another look
 // The words that explain each id are in content/en/species1.json.
 
-import { note, fromStep, interval, inKey, accidental } from './music.js';
+import { note, fromStep, interval, inKey, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, openPaths, judgeWith, rangeFor } from './melody.js';
 
 export function makeExercise(data) {
@@ -25,6 +25,17 @@ export const raises = (ex) => ['D', 'G', 'A'].includes(ex.final);
 export function isRaisedLeadingNote(ex, n) {
   const home = ex.home ?? ex.cantus[last(ex)];
   return raises(ex) && accidental(ex.signature, n) === 1 && n.step % 7 === (home.step + 6) % 7 && (home.midi - n.midi + 120) % 12 === 1;
+}
+
+// A cross relation: B in one voice and B flat in the other, right after it. Schenker forbids it (1910, p. 226), and none of the old
+// answers in two or three voices has one. The cantus is known, so this can be said about one note of yours: it is in place i and
+// lasts from the beginning of its bar ("starts") or up to the end ("ends"). "own" is where it stands, for the score.
+export function crossMarks(ex, bar, i, n, starts = true, ends = true) {
+  const marks = [], before = ex.cantus[bar - 1], after = ex.cantus[bar + 1];
+  const add = (from, to, first, then) => marks.push({ id: 'crossRelation', level: 'mistake', bar: to, from, own: [i], first, then });
+  if (starts && contradicts(before, n)) add(i - 1, i, before, n);
+  if (ends && contradicts(n, after)) add(i, i + 1, n, after);
+  return marks;
 }
 
 // ---------------------------------------------------------------- one bar
@@ -58,7 +69,7 @@ function barMarks(ex, i, n) {
   if (iv.number > 10) add('farApart', 'weak', { interval: iv });
   if (ex.above ? n.midi < ex.cantus[i].midi : n.midi > ex.cantus[i].midi) add('crossing', 'weak');
   if (isRaisedLeadingNote(ex, n) && i !== last(ex) - 1) add('earlyLeadingNote', 'weak');
-  return marks;
+  return [...marks, ...crossMarks(ex, i, i, n)];
 }
 
 // ------------------------------------------- from one bar to the next

@@ -14,7 +14,7 @@
   },
   "dissonanceBack": {
    "title": "Dissonance that turns back",
-   "why": "This note makes {anInterval}, a dissonance, and your line steps back from it. A passing note goes on in the same direction, so that it fills the space of a third."
+   "why": "This note makes {anInterval}, a dissonance, and {line} steps back from it. A passing note goes on in the same direction, so that it fills the space of a third."
   },
   "parallelBeats": {
    "title": "Parallel perfect intervals in the strong halves",
@@ -26,7 +26,7 @@
   },
   "repeated2": {
    "title": "Repeated note",
-   "why": "Your line stays on the same note. Here it keeps moving."
+   "why": "{Line} stays on the same note. Here it keeps moving."
   },
   "closeAbove2": {
    "title": "The close",
