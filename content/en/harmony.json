@@ -1,0 +1,84 @@
+{
+ "marks": {
+  "hForeign": {
+   "title": "A note outside the chord",
+   "why": "{note} doesn’t belong here. The bass and its figure ask for {notes}."
+  },
+  "hSign": {
+   "title": "The wrong sharp or flat",
+   "why": "This chord has {asked}, not {note}. Look at the sign under the bass, or at the key."
+  },
+  "hNoThird": {
+   "title": "No third",
+   "why": "Nobody sings {note}, the third above the bass. Without it the chord sounds empty."
+  },
+  "hNoFigure": {
+   "title": "The figure isn’t there",
+   "why": "The chord needs {note}, the {number} above the bass, and no voice has it."
+  },
+  "hParallel": {
+   "title": "Parallel fifths or octaves",
+   "why": "The {voices} voices move the same way from one {interval} to the next. For a moment they sound like one voice."
+  },
+  "hAugmented": {
+   "title": "An augmented second",
+   "why": "This step is three semitones wide. It is hard to sing, and Bach avoids it. Go the other way, or let another voice take the note."
+  },
+  "hWideLeap": {
+   "title": "Too wide a leap",
+   "why": "This voice leaps {anInterval}. A seventh, or more than an octave, tears the line apart. Look for a note of the chord that is nearer."
+  },
+  "hLoose": {
+   "title": "A loose note between the beats",
+   "why": "This note isn’t in the chord, and it has no step on either side. A note between the beats belongs to the chord, or is reached or left by step."
+  },
+  "hNoFifth": {
+   "title": "No fifth",
+   "why": "Nobody sings {note}, the fifth of the chord. That is allowed, and Bach does it too. With the fifth the chord would be fuller."
+  },
+  "hCrossing": {
+   "title": "Voices cross",
+   "why": "The {voices} voices trade places here. Bach does it now and then for the sake of a better line."
+  },
+  "hApart": {
+   "title": "A hole between the voices",
+   "why": "The {voices} voices are {anInterval} apart. Leave more than an octave only above the bass."
+  },
+  "hLeadingTwice": {
+   "title": "The leading note twice",
+   "why": "The {voices} voices both have the leading note. It wants to go up to the home note, and two of them would go there in octaves. Bach nearly always has it only once."
+  },
+  "hTwice": {
+   "title": "The same perfect interval twice",
+   "why": "The {voices} voices have two of the same perfect interval in a row, by contrary motion. It is hidden better than parallels, but look if there is another way."
+  },
+  "hHardLeap": {
+   "title": "A leap that is hard to sing",
+   "why": "This voice leaps {anInterval}. Bach does it now and then, but a smaller leap or a step is easier to sing."
+  },
+  "hBigLeap": {
+   "title": "A large leap",
+   "why": "This voice leaps {anInterval}. The middle voices usually stay or move by step. Is there a nearer note?"
+  }
+ },
+ "reasons": {
+  "hForeign": "A note that isn’t in the chord",
+  "hSign": "The right letter with the wrong sharp or flat",
+  "hNoThird": "The chord has no third",
+  "hNoFigure": "The note that the figure asks for is missing",
+  "hParallel": "Parallel fifths or octaves",
+  "hAugmented": "An augmented second in one voice",
+  "hWideLeap": "A leap that is too wide",
+  "hLoose": "A loose note between the beats"
+ },
+ "place": {},
+ "teacher": {},
+ "asked": {
+  "stays": "The chord stays the same: {notes}.",
+  "plain": "{bass} has no figure, so it takes its third, fifth and octave: {notes}.",
+  "sign": "The {figure} belongs to the third above {bass}: {notes}.",
+  "sixth": "The {figure} asks for the sixth and the third above {bass}: {notes}.",
+  "others": "The {figure} and {bass} make this chord: {notes}.",
+  "between": "A note between two beats. It belongs to the chord, or passes by step."
+ }
+}

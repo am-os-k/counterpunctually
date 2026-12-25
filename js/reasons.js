@@ -79,7 +79,7 @@ export function trueReasons(drill) {
   const { asking, choices, marks } = drill;
   const touching = marks.filter((m) => touches(drill, m));
   const ids = new Set([asking.id, ...touching.map((m) => m.id)]);
-  if (drill.ex.cantus) {
+  if (drill.ex.cantus && !drill.ex.harmony) {
     const scene = lookAt(drill);
     scene.marks = touching;
     // A dissonance on the beat, unless it is held over: then it may be there, and the question is where it goes.
@@ -115,6 +115,7 @@ const NEAR = [
 
 // Returns [the name of the text, what to fill in], or null when the reason is simply not true.
 export function nearMiss(drill, id) {
+  if (drill.ex.harmony) return null;
   const chosen = familyOf(id), scene = lookAt(drill);
   if (chosen === 'leapSize') return nearLeap(scene, id);
   if (chosen === 'leap' && drill.asking.id === 'cambiataTurn') return ['nearCambiata', {}];

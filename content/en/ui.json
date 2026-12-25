@@ -295,5 +295,13 @@
  "restHere": "A rest in the {voice} voice.",
  "wholeNote": "Whole note",
  "rest": "Rest",
- "imitationDrillSource": "After {answerBy}, p. {page}"
+ "imitationDrillSource": "After {answerBy}, p. {page}",
+ "upbeat": "Upbeat",
+ "upbeatVoice": "Upbeat, {voice} voice",
+ "playUpbeat": "Play from the upbeat",
+ "choraleTitle": "{title}, line {line}",
+ "choraleOneTitle": "{title}, line {line}: add the {voice} voice",
+ "choraleSource": "Bach, BWV {bwv}, line {line}. Number {chorale} in the collection of 371 chorales.",
+ "choraleDrillSource": "After Bach, BWV {bwv}, line {line}",
+ "sameAsBach": "Bach has the same note in {same} of your {all} places."
 }

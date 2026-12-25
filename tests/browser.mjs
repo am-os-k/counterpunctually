@@ -49,7 +49,7 @@ async function step(name, run) {
 }
 
 const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/leaps', 'first-species/more', 'first-species/consonance-2',
-  'first-species/fux-d-above', 'cantus-firmus/own-1', 'first-species/pupil-1', 'imitation/ideas', 'imitation/together', 'imitation/fux-fifth', 'imitation/mistake-1', 'canon/ideas', 'sources/bellermann-melody', 'install'];
+  'first-species/fux-d-above', 'cantus-firmus/own-1', 'first-species/pupil-1', 'imitation/ideas', 'imitation/together', 'imitation/fux-fifth', 'imitation/mistake-1', 'figured-bass/ideas', 'figured-bass/chords', 'figured-bass/chorale-248-5', 'four-voices-first-species/d-first', 'figured-bass/mistake-1', 'canon/ideas', 'sources/bellermann-melody', 'install'];
 // Older links, and what they lead to now.
 const MOVED = { 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas', 'lesson.html?lesson=cantus-leaps#sixths': 'cantus-firmus/leaps#sixths', 'quiz.html?quiz=consonance-2': 'first-species/consonance-2',
   'exercise.html?exercise=fux2-d-above': 'second-species/fux2-d-above', 'exercise.html?drill=second-1': 'second-species/mistake-1', 'source.html?text=fux-first-species': 'sources/fux-first-species',
@@ -63,7 +63,7 @@ try {
       for (const path of PAGES) {
         await page.goto(home + path);
         await ready(page);
-        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth) - page.viewportSize().width; // on a phone innerWidth grows along
         assert.ok(wide <= 0, `${path || 'index.html'} is ${wide} pixels too wide`);
       }
       await context.close();
@@ -118,7 +118,7 @@ try {
         }
         assert.equal(wrong, '');
       };
-      for (const exercise of ['trio-d-lower', 'trio2-d-middle', 'trio3-d-lower', 'trio4-d-upper', 'trio5-d-upper', 'quartet-d-third', 'quartet3-d-fourth-second', 'quartet5-d-first-second', 'imitation-fux-octave', 'fux-d-above', 'fux5-d-above', 'own-1']) {
+      for (const exercise of ['trio-d-lower', 'trio2-d-middle', 'trio3-d-lower', 'trio4-d-upper', 'trio5-d-upper', 'quartet-d-third', 'quartet3-d-fourth-second', 'quartet5-d-first-second', 'imitation-fux-octave', 'figured-chorale-248-5', 'figured-one-330-1', 'fux-d-above', 'fux5-d-above', 'own-1']) {
         await page.goto(home + 'exercise.html?exercise=' + exercise);
         await ready(page);
         await page.waitForSelector('#score svg');

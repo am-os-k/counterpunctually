@@ -1510,6 +1510,81 @@
   ]
  },
  {
+  "id": "figured1",
+  "address": "figured-bass",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "figured-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "figured-figures",
+     "figured-chords",
+     "figured-moving",
+     "figured-two"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "figured-1",
+     "figured-2",
+     "figured-3",
+     "figured-4",
+     "figured-5",
+     "figured-6",
+     "figured-7",
+     "figured-8",
+     "figured-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "figured-one-103-3",
+     "figured-one-330-1",
+     "figured-chorale-81-3",
+     "figured-chorale-248-5",
+     "figured-chorale-324-2"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "figured-mixed-2",
+     "figured-mixed-3",
+     "figured-chorale-102-2",
+     "figured-chorale-102-3",
+     "figured-chorale-102-4",
+     "figured-chorale-102-5"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "figured-more",
+    "groups": {
+     "lines": [
+      "figured-chorale-103-3",
+      "figured-chorale-330-1",
+      "figured-chorale-281-1",
+      "figured-chorale-304-1",
+      "figured-chorale-83-5",
+      "figured-chorale-81-5",
+      "figured-chorale-321-3",
+      "figured-chorale-341-5",
+      "figured-chorale-341-6",
+      "figured-chorale-347-4",
+      "figured-chorale-118-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "free"
  },
  {

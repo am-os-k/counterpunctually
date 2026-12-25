@@ -165,6 +165,8 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 .label.bar-number { font-size: 9px; fill: var(--soft); text-anchor: middle; }
 .label.interval { font-size: 11px; font-weight: 600; text-anchor: middle; }
 .interval.perfect { fill: var(--accent); } .interval.imperfect { fill: var(--good); } .interval.dissonant { fill: var(--bad); } .interval.passing { fill: var(--ink); }
+.label.figure { font-size: 12px; font-weight: 600; text-anchor: middle; }
+.fermata { fill: var(--ink); stroke: none; }
 .label.move { font-size: 10px; fill: var(--soft); text-anchor: middle; }
 .label.move.wrong { fill: var(--bad); font-weight: 600; }
 .ring { fill: none; stroke: var(--accent); stroke-width: 1; }
@@ -434,9 +436,14 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .four #play { flex-shrink: 0; padding-inline: 10px; }
   .four #voices button { padding-inline: 4px; font-size: 0.85rem; }
 }
-@media (max-width: 380px) {
+@media (max-width: 430px) {
   .four #voices button { padding-inline: 3px; font-size: 0.8rem; }
   .four #options summary { padding-inline: 6px; font-size: 0.85rem; }
+}
+@media (max-width: 380px) {
+  .four #play { padding-inline: 7px; }
+  .four #voices button { padding-inline: 1px; font-size: 0.75rem; }
+  .four #options summary { padding-inline: 4px; font-size: 0.8rem; }
 }
 /* Phone, held sideways: there is little height, so things stand side by side. The conditions are in js/app.js too. */
 #show-top { display: none; }

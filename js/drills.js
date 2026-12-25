@@ -13,6 +13,7 @@ import * as trio5 from './trio5.js';
 import * as quartet from './quartet.js';
 import * as quartet2 from './quartet2.js';
 import * as imitation from './imitation.js';
+import * as harmony from './harmony.js';
 import * as melody from './melody.js';
 import { rangeAround } from './melody.js';
 import { slotsFrom } from './rhythm.js';
@@ -25,6 +26,7 @@ import { touches, trueReasons, nearMiss } from './reasons.js';
 // In fifth species "middle 3b" is the second note of that bar, and where the rhythm changes too, "florid" has that whole voice:
 // { rhythm, notes }.
 // In imitation "voices" has a voice as it is with the mistakes, in place of the one in the piece "from".
+// In a chorale the names say which note of the voice: "third 5" is the fifth note of that voice.
 // "right" is a whole short exercise of its own.
 // "counts" lists remarks that count as mistakes in this drill.
 // "list" has the mistakes that an old teacher counts himself in his faulty "line", where "right" has his better one:
@@ -33,6 +35,7 @@ import { touches, trueReasons, nearMiss } from './reasons.js';
 export function makeDrill(data, exercises) {
   const source = data.right ?? exercises.find((e) => e.id === data.from);
   if (source?.imitation) return imitationDrill(data, source);
+  if (source?.figures) return choraleDrill(data, source);
   const rules = source?.voices ? [...('fourth' in source.voices ? [quartet, quartet2] : [trio, trio2]), trio3, trio4, trio5][(source.trio ?? 1) - 1] : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
   const { check, make } = data.notes
     ? { check: melody.check, make: melody.makeMelody }
@@ -72,6 +75,21 @@ function imitationDrill(data, source) {
   };
   const { mistakes, weak } = allMarks(draft, slots);
   return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft), marks: [...mistakes, ...weak], ...atStart() };
+}
+
+// Bach's own version, in his rhythm, with other notes in the two middle voices.
+function choraleDrill(data, source) {
+  const ex = harmony.makeExercise({ ...source, id: data.id, write: ['second', 'third'], whole: true });
+  const draft = ex.answer.map((n, i) => {
+    const { voice } = ex.slots[i], changed = data.changes[`${ex.names[voice]} ${i - ex.starts[voice] + 1}`];
+    return changed ? note(changed) : n;
+  });
+  const mistakesIn = (line) => {
+    const { mistakes, weak } = harmony.check(ex, line);
+    return [...mistakes, ...weak.filter((m) => data.counts?.includes(m.id))];
+  };
+  const { mistakes, weak } = harmony.check(ex, draft, true); // everything that is true
+  return { ...data, ex, draft, slots: ex.slots, mistakesIn, mistakes: mistakesIn(draft), marks: [...mistakes, ...weak], ...atStart() };
 }
 
 function listedDrill(data, right, draft, slots, check) {

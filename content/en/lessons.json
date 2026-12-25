@@ -222,6 +222,19 @@
     "more": "More second voices, both voices, inverted imitation and mistakes."
    }
   },
+  "figured1": {
+   "title": "Figured bass, simple chords",
+   "about": "Harmony as Bach taught it: the two middle voices of his chorales. You can skip this part.",
+   "done": "You have finished the first part of figured bass. You can read a bass with figures, fill in its chords, and give the middle voices something to sing.",
+   "steps": {
+    "ideas": "What the figures mean, and why Bach’s pupils began with them.",
+    "examples": "Hear each rule in a good and a bad example, all from Bach’s chorales.",
+    "mistakes": "Put in by us, in Bach’s chorales. Say where it goes wrong and why, then repair it.",
+    "practice": "First add one voice to a line by Bach, then two.",
+    "test": "On your own, without help.",
+    "more": "More lines, and one tune with two different basses."
+   }
+  },
   "free": {
    "title": "Fugue",
    "about": "Simple fugues, and counterpoint that can be turned upside down."
@@ -13052,6 +13065,640 @@
     "both": "Write both voices after the opening",
     "inverted": "Turn the melody upside down",
     "mistakes": "Find the mistakes"
+   }
+  },
+  "figured-ideas": {
+   "title": "The ideas",
+   "html": "figured-ideas",
+   "questions": [
+    {
+     "ask": "There is no figure over a bass note. What do you play?",
+     "answers": [
+      "Only the bass",
+      "The third, the fifth and the octave",
+      "Any consonance"
+     ],
+     "right": 1,
+     "why": "The plain chord was so common that nobody wrote it down."
+    },
+    {
+     "ask": "A bass note has a 6. Which other note belongs to the chord?",
+     "answers": [
+      "The fifth",
+      "The fourth",
+      "The third"
+     ],
+     "right": 2,
+     "why": "The third is always there, so the figure doesn’t mention it. The sixth takes the place of the fifth."
+    },
+    {
+     "ask": "There is only a sharp under the bass. What does it change?",
+     "answers": [
+      "The third above the bass",
+      "The bass note itself",
+      "The fifth above the bass"
+     ],
+     "right": 0,
+     "why": "A sign by itself belongs to the third. The sharp makes it major."
+    },
+    {
+     "ask": "Why is a leading note not doubled?",
+     "answers": [
+      "It is too high for the middle voices",
+      "Both would want to go up to the home note, in octaves",
+      "It is a dissonance"
+     ],
+     "right": 1,
+     "why": "Its pull would also sound twice as strong. Bach had it twice in only a few places."
+    },
+    {
+     "ask": "How did Bach’s pupils write their exercises, according to Forkel?",
+     "answers": [
+      "Each voice on its own staff",
+      "All voices on one staff",
+      "Straight at the keyboard, without writing"
+     ],
+     "right": 0,
+     "why": "So they could see where each voice went. He wanted “a real melodic line” in all of them."
+    }
+   ]
+  },
+  "figured-figures": {
+   "title": "What the figures say",
+   "intro": "All examples are from chorales by Bach, with the figures that he put under the bass. Where a note is wrong, we changed it.",
+   "rules": [
+    {
+     "rule": "No figure: third, fifth and octave",
+     "id": "fb-plain",
+     "text": "A bass note without a figure carries its own chord. Count up from the bass: 3, 5 and 8. The sharps and flats of the key hold for these notes as well.",
+     "marks": [
+      "hForeign"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From “Ermuntre dich, mein schwacher Geist”. There is no figure at all, so every bass note has its own chord. Over C these are E, G and C.",
+       "voices": {
+        "first": "C5:h B4:q | A4:q A4:q",
+        "second": "G4:h G4:q | F#4:q F#4:q",
+        "third": "E4:h D4:q | D4:q D4:q",
+        "fourth": "C3:h G2:q | D3:q D3:q"
+       },
+       "figures": ". . . . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 0
+      },
+      {
+       "good": false,
+       "say": "The F in the second voice doesn’t belong over C.",
+       "voices": {
+        "first": "C5:h B4:q | A4:q A4:q",
+        "second": "F4:h G4:q | F#4:q F#4:q",
+        "third": "E4:h D4:q | D4:q D4:q",
+        "fourth": "C3:h G2:q | D3:q D3:q"
+       },
+       "figures": ". . . . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 0,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A 6: the sixth and the third",
+     "id": "fb-six",
+     "text": "With a 6 the bass has the third of the chord, not its root. The sixth takes the place of the fifth, and the third stays. Bach’s rules of 1725 give three ways to add the last voice: double the bass, the third or the sixth.",
+     "marks": [
+      "hNoFigure"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From “O Welt, ich muss dich lassen”. The D in the bass has a 6, and the third voice brings the sixth, B♭. The 5 before it means the same as no figure.",
+       "voices": {
+        "first": "Bb4:q C5:q D5:q",
+        "second": "D4:q F4:q F4:q",
+        "third": "Bb3:q A3:q Bb3:q",
+        "fourth": "G3:q F3:e Eb3:e D3:e C3:e"
+       },
+       "figures": "5 5 6",
+       "key": "Bb major",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 0,
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "Now nobody sings the B♭. You hear a D chord without its fifth, and not the chord that the 6 asks for.",
+       "voices": {
+        "first": "Bb4:q C5:q D5:q",
+        "second": "D4:q F4:q F4:q",
+        "third": "Bb3:q A3:q D4:q",
+        "fourth": "G3:q F3:e Eb3:e D3:e C3:e"
+       },
+       "figures": "5 5 6",
+       "key": "Bb major",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 0,
+       "part": true,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A sign alone belongs to the third",
+     "id": "fb-sign",
+     "text": "A sharp by itself raises the third above the bass, and a flat lowers it. The fifth and the octave stay as they are. A sign beside a figure belongs to that figure: ♯6 is a raised sixth.",
+     "marks": [
+      "hSign"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of a line from “Jesu, meine Freude”. The sharp under B asks for D♯ in place of the D in the key.",
+       "voices": {
+        "first": "E5:h D#5:h",
+        "second": "G4:q A4:q B4:h",
+        "third": "B3:q E4:q F#4:h",
+        "fourth": "E3:e G3:e C4:q B3:h"
+       },
+       "figures": ". 6 # .",
+       "key": "E minor",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 0
+      },
+      {
+       "good": false,
+       "say": "The third voice sings D while the first has D♯.",
+       "voices": {
+        "first": "E5:h D#5:h",
+        "second": "G4:q A4:q B4:h",
+        "third": "B3:q E4:q D4:h",
+        "fourth": "E3:e G3:e C4:q B3:h"
+       },
+       "figures": ". 6 # .",
+       "key": "E minor",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 0,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "figured-chords": {
+   "title": "Filling the chord",
+   "intro": "The figures give you three notes, and you have four voices. So which note comes twice, and which may stay away?",
+   "rules": [
+    {
+     "rule": "Never without the third",
+     "id": "fb-third",
+     "text": "The third tells you whether a chord is major or minor. Without it the chord sounds empty, however many voices sing. The figure doesn’t mention the third, because everybody knew that it belongs there.",
+     "marks": [
+      "hNoThird"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of the same line from “O Welt, ich muss dich lassen”. The A in the third voice is the only third.",
+       "voices": {
+        "first": "C5:h.",
+        "second": "F4:h.",
+        "third": "A3:h.",
+        "fourth": "F3:h."
+       },
+       "figures": ". . .",
+       "key": "Bb major",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 0
+      },
+      {
+       "good": false,
+       "say": "With a C in its place there is nothing left but F and C.",
+       "voices": {
+        "first": "C5:h.",
+        "second": "F4:h.",
+        "third": "C4:h.",
+        "fourth": "F3:h."
+       },
+       "figures": ". . .",
+       "key": "Bb major",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 0,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The fifth may stay away",
+     "id": "fb-fifth",
+     "text": "You hardly miss the fifth. If a voice sings better without it, double the bass or the third. The checker only reminds you, because a full chord is usually nicer.",
+     "marks": [
+      "hNoFifth"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bach, from “Ermuntre dich, mein schwacher Geist”. The last chord has the note A three times and one C. There is no E.",
+       "voices": {
+        "first": "B4:q. A4:e B4:q | A4:h.",
+        "second": "E4:h E4:q | C4:h.",
+        "third": "G#3:q. A3:e G#3:q | A3:h.",
+        "fourth": "E3:h E3:q | A2:h."
+       },
+       "figures": "# . . . . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 0
+      }
+     ]
+    },
+    {
+     "rule": "One leading note is enough",
+     "id": "fb-leading",
+     "text": "The leading note pulls up to the home note, a semitone above it. Two of them pull twice as hard, and if both give in, you have parallel octaves. Kirnberger, Bach’s pupil, reports how strict his teacher was here.",
+     "marks": [
+      "hLeadingTwice"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From “Ermuntre dich, mein schwacher Geist”, in G major. The third voice has the F♯, and the second doubles the bass.",
+       "voices": {
+        "first": "C5:h B4:q | A4:h.",
+        "second": "E4:h D4:q | D4:h.",
+        "third": "G3:h G3:q | F#3:h.",
+        "fourth": "C3:h G2:q | D3:h."
+       },
+       "figures": ". . . . . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 0,
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "Now two voices have the F♯.",
+       "voices": {
+        "first": "C5:h B4:q | A4:h.",
+        "second": "E4:h D4:q | F#4:h.",
+        "third": "G3:h G3:q | F#3:h.",
+        "fourth": "C3:h G2:q | D3:h."
+       },
+       "figures": ". . . . . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 0,
+       "part": true,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Each voice in its place",
+     "id": "fb-place",
+     "text": "The three upper voices stay within an octave of their neighbour. Only between the two lowest voices there may be more room. The voices usually keep their order from high to low. Bach lets two of them cross now and then, when both lines gain by it.",
+     "marks": [
+      "hApart",
+      "hCrossing"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From “Nun danket alle Gott”. The three upper voices stay close together.",
+       "voices": {
+        "first": "D5:q D5:q E5:q",
+        "second": "A4:q G4:q G4:q",
+        "third": "A3:e D4:e B3:q C4:q",
+        "fourth": "F#3:q G3:q C3:e D3:e"
+       },
+       "figures": "6 . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 0,
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The third voice drops away from the others and leaves a hole.",
+       "voices": {
+        "first": "D5:q D5:q E5:q",
+        "second": "A4:q G4:q G4:q",
+        "third": "A3:e D4:e B3:q E3:q",
+        "fourth": "F#3:q G3:q C3:e D3:e"
+       },
+       "figures": "6 . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 0,
+       "part": true,
+       "bars": [
+        1
+       ]
+      },
+      {
+       "good": false,
+       "say": "Bach himself, from “Jesu Kreuz, Leiden und Pein”. The third voice begins above the second. That lets it come down by step all the way. The checker only asks if you mean it.",
+       "voices": {
+        "first": "C#5:e D5:e E5:q D5:q | C#5:q",
+        "second": "F#4:q C#4:e G#4:e A4:e B4:e | A4:q",
+        "third": "A4:q G#4:q F#4:q | E4:q",
+        "fourth": "A3:e B3:e C#4:q F#3:e G#3:e | A3:q"
+       },
+       "figures": "6 . 6 .",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 3,
+       "part": true,
+       "bars": [
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "figured-moving": {
+   "title": "From chord to chord",
+   "intro": "A row of correct chords isn’t music yet. Now listen to one voice at a time.",
+   "rules": [
+    {
+     "rule": "No parallel fifths or octaves",
+     "id": "fb-parallel",
+     "text": "“Two fifths or two octaves must not occur next one another.” That holds for every pair of voices, also in the middle. The easiest way out is to go against the bass, or to stay where you are.",
+     "marks": [
+      "hParallel",
+      "hTwice"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of the line from “O Welt, ich muss dich lassen”. While the bass goes down a step, the second voice goes up.",
+       "voices": {
+        "first": "F4:q | Bb4:q C5:q",
+        "second": "D4:q | D4:q F4:q",
+        "third": "A3:q | Bb3:q A3:q",
+        "fourth": "D3:q | G3:q F3:e Eb3:e"
+       },
+       "figures": "5 5 5",
+       "key": "Bb major",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1,
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "Here the second voice goes down with the bass, from one fifth to the next.",
+       "voices": {
+        "first": "F4:q | Bb4:q C5:q",
+        "second": "D4:q | D4:q C4:q",
+        "third": "A3:q | Bb3:q A3:q",
+        "fourth": "D3:q | G3:q F3:e Eb3:e"
+       },
+       "figures": "5 5 5",
+       "key": "Bb major",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1,
+       "part": true,
+       "bars": [
+        1
+       ]
+      },
+      {
+       "good": false,
+       "say": "We let the second voice begin on B, an octave above the third. Both go down a step together, and one of the two voices is lost.",
+       "voices": {
+        "first": "D5:q | D5:q D5:q",
+        "second": "B4:q | A4:q G4:q",
+        "third": "B3:q | A3:e D4:e B3:q",
+        "fourth": "G3:q | F#3:q G3:q"
+       },
+       "figures": ". 6 .",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 1,
+       "part": true,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Go to the nearest note",
+     "id": "fb-near",
+     "text": "The middle voices mostly stay or move a step. A third or a fourth is fine. The checker reminds you when a leap is larger than a fifth, or hard to sing. A seventh, or more than an octave, is a mistake.",
+     "marks": [
+      "hWideLeap",
+      "hBigLeap",
+      "hHardLeap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of the line from “Nun danket alle Gott”. Both middle voices walk to their last note.",
+       "voices": {
+        "first": "E5:q | D5:h.",
+        "second": "G4:e A4:e | B4:h.",
+        "third": "C4:q | D4:h.",
+        "fourth": "E3:e C3:e | G3:h."
+       },
+       "figures": "6/6 . . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": false,
+       "say": "The second voice has to leap up a seventh.",
+       "voices": {
+        "first": "E5:q | D5:h.",
+        "second": "G4:e C4:e | B4:h.",
+        "third": "C4:q | D4:h.",
+        "fourth": "E3:e C3:e | G3:h."
+       },
+       "figures": "6/6 . . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 1,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No augmented second",
+     "id": "fb-augmented",
+     "text": "In minor the raised leading note stands far from the note below it. That step of three semitones is hard to sing. In the 270 chorale lines with figures that we compared, Bach’s voices never take it.",
+     "marks": [
+      "hAugmented"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From “Ermuntre dich, mein schwacher Geist”. The second voice goes down to F♯, and the third stays below it.",
+       "voices": {
+        "first": "C5:q. D5:e E5:q | E5:q D#5:q",
+        "second": "A4:h. | A4:q F#4:q",
+        "third": "E4:q. D4:e C4:q | C4:q B3:q",
+        "fourth": "A3:q. B3:e C4:q | A3:q B3:q"
+       },
+       "figures": ". . 6 . #",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 0,
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The third voice goes from C straight up to D♯.",
+       "voices": {
+        "first": "C5:q. D5:e E5:q | E5:q D#5:q",
+        "second": "A4:h. | A4:q F#4:q",
+        "third": "E4:q. D4:e C4:q | C4:q D#4:q",
+        "fourth": "A3:q. B3:e C4:q | A3:q B3:q"
+       },
+       "figures": ". . 6 . #",
+       "key": "G major",
+       "signature": 1,
+       "time": 3,
+       "upbeat": 0,
+       "part": true,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Between the beats, by step",
+     "id": "fb-between",
+     "text": "You write one note for each beat. Bach’s voices also have eighth notes in between. Such a note belongs to the chord, or it is reached or left by step.",
+     "marks": [
+      "hLoose"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "“Nun danket alle Gott” again. The D in the third voice belongs to the chord.",
+       "voices": {
+        "first": "D5:q D5:q E5:q",
+        "second": "A4:q G4:q G4:q",
+        "third": "A3:e D4:e B3:q C4:q",
+        "fourth": "F#3:q G3:q C3:e D3:e"
+       },
+       "figures": "6 . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 0,
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "An E doesn’t belong to it, and the voice leaps to it and away from it.",
+       "voices": {
+        "first": "D5:q D5:q E5:q",
+        "second": "A4:q G4:q G4:q",
+        "third": "A3:e E4:e B3:q C4:q",
+        "fourth": "F#3:q G3:q C3:e D3:e"
+       },
+       "figures": "6 . .",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 0,
+       "part": true,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "figured-two": {
+   "title": "One tune, two basses",
+   "intro": "A tune doesn’t decide its own chords. Bach set many hymn tunes more than once, each time over another bass.",
+   "rules": [
+    {
+     "rule": "The bass chooses the chords",
+     "id": "fb-two",
+     "text": "These are the first lines of two chorales on “Auf meinen lieben Gott”. The tune is the same, note for note. Listen to the bass first, then to the middle voices.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From cantata 89. The bass moves quietly around G, and the second voice hardly leaves its D.",
+       "voices": {
+        "first": "G4:q | G4:q A4:q Bb4:q C5:q | D5:h.",
+        "second": "D4:q | D4:q D4:q D4:q G4:q | F#4:h.",
+        "third": "Bb3:q | Bb3:q A3:q G3:e Bb3:e Eb4:q | A3:h.",
+        "fourth": "G2:q | G3:q F#3:q G3:q Eb3:q | D3:h."
+       },
+       "figures": ". . 6 . 6 # . .",
+       "key": "G minor",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": true,
+       "say": "From cantata 5. The bass runs down from C to D, nearly an octave. The second voice climbs from D up to G, because the figures raise the E and the F. Both lines end on D, with an F♯ in the middle.",
+       "voices": {
+        "first": "G4:q | G4:q A4:q Bb4:q C5:q | D5:h.",
+        "second": "D4:q | Eb4:q E4:e F#4:e G4:q G4:q | F#4:h.",
+        "third": "Bb3:q | C4:q C4:q D4:q Eb4:q | A3:h.",
+        "fourth": "G3:q | C4:e Bb3:e A3:q G3:e F3:e Eb3:q | D3:h."
+       },
+       "figures": ". . n5/#6 . 6 # . .",
+       "key": "G minor",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1
+      }
+     ]
+    }
+   ]
+  },
+  "figured-more": {
+   "title": "Further practice",
+   "intro": "More lines from Bach’s chorales, with his own figures. One tune comes twice, each time over a different bass.",
+   "groups": {
+    "lines": "Write the two middle voices"
    }
   },
   "canon-ideas": {

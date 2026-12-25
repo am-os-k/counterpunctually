@@ -21,7 +21,8 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   quartet3Fux, quartet3One, quartet3Drills,
   quartet4Fux, quartet4One, quartet4Drills,
   quartet5Fux, quartet5One, quartet5Drills,
-  imitationWords, imitations, imitationDrills] = await Promise.all([
+  imitationWords, imitations, imitationDrills,
+  harmonyWords, figuredBach, figuredOne, figuredDrills] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills',
@@ -40,12 +41,14 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'exercises/quartet4-fux', 'exercises/quartet4-one', 'exercises/quartet4-drills',
   'exercises/quartet5-fux', 'exercises/quartet5-one', 'exercises/quartet5-drills',
   'en/imitation', 'exercises/imitation', 'exercises/imitation-drills',
+  'en/harmony', 'exercises/figured-bach', 'exercises/figured-one', 'exercises/figured-drills',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
 Object.assign(words.reasons, lessons.reasons);
-for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part], trio4Words[part], trio5Words[part], quartetWords[part], imitationWords[part]);
+for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part], trio4Words[part], trio5Words[part], quartetWords[part], imitationWords[part], harmonyWords[part]);
 words.chord = trioWords.chord;
+words.asked = harmonyWords.asked;
 
 // The exercises with a whole answer by an old teacher, for each kind of exercise (see practice.js).
 const against = (kind, list) => list.filter((e) => (e.species ?? e.trio ?? 1) === kind);
@@ -62,6 +65,9 @@ const onMelodies = Object.fromEntries(Object.keys(answered).map((kind) => [kind,
 // In imitation you write the second voice against the first, and in some pieces both voices after the opening.
 const followed = imitations.map((e) => ({ ...e, write: [e.leads === 'upper' ? 'lower' : 'upper'] }));
 const imitated = [...followed, ...imitations.filter((e) => e.both).map((e) => ({ ...e, id: `${e.id}-both` }))];
+
+// Lines of Bach's chorales over a figured bass. In some you add only one voice, and the other three are his.
+const chorales = [...figuredBach, ...figuredOne.map((e) => ({ ...figuredBach.find((whole) => whole.id === e.of), ...e }))];
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
 export const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...species2Fux, ...species2Drills,
@@ -80,6 +86,7 @@ export const exercises = [...melodies, ...masters, ...intervals, ...speciesExerc
   ...quartet4Fux, ...quartet4One, ...quartet4Drills,
   ...quartet5Fux, ...quartet5One, ...quartet5Drills,
   ...imitated, ...imitationDrills,
+  ...chorales, ...figuredDrills,
   ...Object.values(onMelodies).flat()];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
@@ -98,7 +105,7 @@ export const linesAgainst = (melody, kind) => placesFor(kind).flatMap((place) =>
   return old.length ? old.map((e) => ({ e, by: e.answerBy ?? (/bellermann/.test(e.id) ? 'Bellermann' : 'Fux') })) : [...onMelodies[kind], ...(kind === 1 ? bellermann : [])].filter(here).map((e) => ({ e }));
 });
 
-export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed]; // what the lines with mistakes are made from
+export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed, ...figuredBach]; // what the lines with mistakes are made from
 
 export const byId = (id) => everything.find((e) => e.id === id);
 
@@ -126,7 +133,7 @@ export const stepOf = (e) => placed.get(e);
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
-const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|canon)-/, '');
+const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?|canon)-/, '');
 for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
 
 // The path you follow with "Next": everything except the exercises for further practice.
@@ -185,6 +192,7 @@ export function titleOf(e) {
     const at = e.interval === 'inversion' ? t('followInverted') : a.midi === b.midi ? t('followUnison') : t(b.midi > a.midi ? 'followAbove' : 'followBelow', { number: words.number[interval(a, b).number] });
     return t('answerTitle', { title: e.write ? at[0].toUpperCase() + at.slice(1) : t('followBothTitle', { at }), by: [e.answerBy, e.number].filter(Boolean).join(' ') });
   }
+  if (e.figures) return t(e.write.length === 1 ? 'choraleOneTitle' : 'choraleTitle', { ...e, voice: ui.fourVoiceNames[FOUR.indexOf(e.write[0])] });
   const mode = e.name ?? ui.modeNames[e.final];
   const byWhom = (title) => (e.answerBy ? t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') }) : title);
   const voice = (name) => [...ui.voiceNames, ...ui.fourVoiceNames][[...VOICES, ...FOUR].indexOf(name)];
