@@ -27,9 +27,9 @@ const home = `http://127.0.0.1:${site.address().port}`;
 fakes = await startFakes(home);
 
 const browser = await openBrowser();
-// When new work has just come in, the app may be reloading itself. Firefox then breaks off the reload of the test, and the page is loaded again all the same.
+// When new work has just come in, the app may be reloading itself. Firefox and WebKit then break off the reload of the test, and the page is loaded again all the same.
 const reload = (page) => page.reload().catch((error) => {
-  if (!error.message.includes('NS_BINDING_ABORTED')) throw error;
+  if (!/NS_BINDING_ABORTED|Navigation canceled by policy check/.test(error.message)) throw error;
   return page.waitForLoadState();
 });
 const problems = [];

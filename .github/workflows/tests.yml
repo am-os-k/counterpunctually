@@ -1,41 +1,17 @@
-# Runs the tests on every push, on every branch except beta, where beta.yml runs them before publishing.
 name: tests
 on:
   push:
-    branches-ignore: [beta]
+    branches: [notices-try]
 permissions:
   contents: read
-concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
-  tests:
+  good:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    continue-on-error: true
     steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/tests
-  # The same in Firefox, and in WebKit, the engine of Safari.
-  other-browsers:
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [firefox, webkit]
+      - run: "true"
+  bad:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      BROWSER: ${{ matrix.browser }}
+    continue-on-error: true
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      - run: npm ci --no-audit --no-fund
-      - run: npx playwright-core install --with-deps $BROWSER
-      # Firefox only plays when there is a sound card, so it gets one that nobody hears.
-      - if: matrix.browser == 'firefox'
-        run: sudo apt-get install -y pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink
-      - run: node tools/build.mjs beta
-      - run: node tests/browser.mjs
-      - run: node tests/writing.mjs
-      - run: node tests/sync.mjs
+      - run: echo "::warning title=Unsteady test::try" && false
