@@ -14691,7 +14691,7 @@
     {
      "rule": "On the beat, the bass agrees with the tune",
      "id": "bs-agree",
-     "text": "Choose a third, a fifth, a sixth or an octave below the tune. A dissonance is good as well, when one of the two comes to it by step, or has the note already, and leaves it by step. Only 13 of the 1,013 lines that we compared have one that is different.",
+     "text": "Choose a third, a fifth, a sixth or an octave below the tune. A dissonance is good as well, when one of the two comes to it by step, or has the note already, and leaves it by step. Only 13 of the 1,013 lines that we compared have one that is different. Kirnberger, Bach’s pupil, likes thirds and sixths best here, now and then a fifth, and an octave more rarely.",
      "marks": [
       "hRub",
       "hTension",
@@ -14744,7 +14744,7 @@
     {
      "rule": "Go your own way",
      "id": "bs-way",
-     "text": "When tune and bass both move, Bach’s bass goes the other way three times out of five. It may also walk along in thirds or sixths for a while. But never in fifths or octaves. And don’t go the same way as the tune into a fifth or an octave when the tune leaps.",
+     "text": "When tune and bass both move, Bach’s bass goes the other way three times out of five. It may also walk along in thirds or sixths for a while. But never in fifths or octaves. Kirnberger doesn’t want the two to go the same way into any fifth or octave. Bach often does it when the tune takes a step, so take care when the tune leaps.",
      "marks": [
       "hParallel",
       "hDirect"
@@ -14816,7 +14816,7 @@
     {
      "rule": "Leaps belong to the bass",
      "id": "bs-leaps",
-     "text": "A bass may leap more often than the other voices. From beat to beat, Bach’s goes a fourth or more about one time in four. But somebody still has to sing it. An octave is good, a seventh is too wide, and an augmented second is hard to sing.",
+     "text": "A bass may leap more often than the other voices. From beat to beat, Bach’s goes a fourth or more about one time in four. But somebody still has to sing it. An octave is good, a seventh is too wide, and an augmented second is hard to sing. Stewart Macpherson’s book of 1907 advises no more than a fifth as a rule, and calls the octave always strong.",
      "marks": [
       "hWideLeap",
       "hAugmented",
@@ -14892,7 +14892,7 @@
     {
      "rule": "Change the bass over the bar line",
      "id": "bs-bar",
-     "text": "A new bar wants a new bass note. If the bass has the same note before and after the bar line, the beginning of the bar is weak. Bach does it at one bar line in seventeen.",
+     "text": "A new bar wants a new bass note. If the bass has the same note before and after the bar line, the beginning of the bar is weak. This rule is from Macpherson: a chord or a bass note for a strong beat shouldn’t be there already on the weak beat before. Bach does it at one bar line in seventeen.",
      "marks": [
       "hBassStays"
      ],
@@ -14945,7 +14945,7 @@
     {
      "rule": "Close on the root",
      "id": "bs-close",
-     "text": "A line ends on a triad with its root in the bass. So under the last note of the tune the bass has an octave, a fifth or a third. More than half of Bach’s lines end with a leap in the bass: a fourth up or a fifth down.",
+     "text": "A line ends on a triad with its root in the bass. Kirnberger says why: as long as the ear misses something, it waits for more. So under the last note of the tune the bass has an octave, a fifth or a third. More than half of Bach’s lines end with a leap in the bass: a fourth up or a fifth down.",
      "marks": [
       "hEnd"
      ],
