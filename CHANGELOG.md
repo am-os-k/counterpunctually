@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.30.0 (25 December 2026)
+
+- In Guided, an allowed note now also takes the notes after it into account. Yellow notes are allowed but worth another look, for example when a leap isn't turned back or a run makes a tritone a few notes later. Point to one, or choose it, to see why.
+- In a cantus firmus, a leap of a fourth that isn't turned back gets a remark.
+
 ## 0.29.1 (25 December 2026)
 
 - In the app that Safari installs on a Mac, the sound takes another route, because the app was silent there. If Safari's audio clock stands still, the sound starts again by itself.
