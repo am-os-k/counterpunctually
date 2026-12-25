@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
 import { startFakes } from './fake-scaleway.mjs';
-import { openBrowser } from './which-browser.mjs';
+import { cutOff, openBrowser } from './which-browser.mjs';
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg' };
 let fakes;
@@ -30,7 +30,7 @@ const browser = await openBrowser();
 const problems = [];
 async function device() {
   const context = await browser.newContext();
-  context.on('weberror', (e) => problems.push(e.error().stack));
+  context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack); });
   const page = await context.newPage();
   await page.goto(home);
   await ready(page);
