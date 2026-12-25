@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.37.0 (25 December 2026)
+
+- Harmony, second part: figured bass with sevenths and suspensions. Ideas, three pages of examples, 11 exercises with mistakes, and 30 exercises on lines from Bach's chorales with his own figures.
+- The harmony checker knows dissonances: a 4 or a 9 has to be held over from the chord before and go down a step, and no dissonance may be doubled. At a seventh that Bach would usually lead differently it only asks you to look again.
+- Guided mode in harmony says which note is the dissonance and where it goes.
+
 ## 0.36.0 (25 December 2026)
 
 - Harmony, first part: figured bass with simple chords, after imitation. Ideas, four pages of examples, 11 exercises with mistakes, and 20 exercises on lines from Bach's chorales with his own figures. You write one or both middle voices and compare them with Bach's.
