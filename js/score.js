@@ -136,7 +136,12 @@ export class Score {
     if (picture.pause) front.append(this.fermata());
     (picture.figures ?? []).forEach((f) => f.figures.forEach((figure, k) => front.append(this.figure(figure, this.at({ ...f, length: 0.25 }), this.figureY + 14 * k))));
     if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
-    (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, n.look ? 'hint look' : 'hint')));
+    // In a chorale so many notes can be on offer that they would run into one another. Then neighbours stand side by side, and
+    // the ones with a sharp or flat of their own are only on the piano.
+    const offered = picture.hints || [], many = picture.clock && offered.length > 8;
+    const drawn = offered.filter((n) => !many || n.alter === keyAlter(picture.signature, n.step));
+    const close = picture.clock && drawn.some((n) => drawn.some((other) => other.step === n.step + 1));
+    drawn.forEach((n) => front.append(...this.ghost(picture.selected, n, n.look ? 'hint look' : 'hint', close ? (n.step % 2 ? 7.5 : -7.5) : 0)));
     (picture.moves || []).forEach((m, i) => m && front.append(make('text', { x: this.slotLeft(i), y: this.labelY, class: 'label move ' + m.kind }, m.label)));
     (picture.rows ?? [picture]).forEach(({ labels, motions, slots = this.slots }, k) => {
       const y = this.labelYs[k];
@@ -263,8 +268,8 @@ export class Score {
     return hints.length > 0 && Math.abs(this.at(slot) - this.middle(selected)) < 20 && hints.some((n) => Math.abs(this.yOf(n.step, this.staffOf(selected)) - (y - 4)) < 15);
   }
 
-  ghost(i, n, kind) {
-    const staff = this.staffOf(i), x = this.middle(i), y = this.yOf(n.step, staff);
+  ghost(i, n, kind, aside = 0) {
+    const staff = this.staffOf(i), x = this.middle(i) + aside, y = this.yOf(n.step, staff);
     const parts = [make('ellipse', { cx: x, cy: y, rx: 7, ry: 4.4, class: 'ghost ' + kind })];
     if (n.alter !== keyAlter(this.picture.signature, n.step)) parts.push(make('text', { x: x - 14, y: y + 4, class: 'label ghost-sign ' + kind }, { 1: '♯', 0: '♮', '-1': '♭' }[n.alter]));
     // Short ledger lines for notes outside the staff.

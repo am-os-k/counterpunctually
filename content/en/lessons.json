@@ -14694,6 +14694,7 @@
      "text": "Choose a third, a fifth, a sixth or an octave below the tune. A dissonance is good as well, when one of the two comes to it by step, or has the note already, and leaves it by step. Only 13 of the 1,013 lines that we compared have one that is different.",
      "marks": [
       "hRub",
+      "hTension",
       "hOutside"
      ],
      "examples": [
@@ -14996,7 +14997,7 @@
   },
   "bass-versions": {
    "title": "One tune, five basses",
-   "intro": "The first line of “O Welt, ich muss dich lassen”, as Bach harmonised it five times. In our collection the same line comes 16 times, in nine chorales, with nine different basses. The five are in different keys, and here all of them are moved to A major. Listen to the tune with the bass alone, then to all four voices.",
+   "intro": "The first line of “O Welt, ich muss dich lassen”, as Bach harmonised it five times. In our collection the same line comes 16 times, in nine chorales, with nine different basses. The five are in different keys, and here all of them are moved to A major. While you listen, follow the lowest voice.",
    "rules": [
     {
      "rule": "Bass and tune in balance",

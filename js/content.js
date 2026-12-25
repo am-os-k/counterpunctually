@@ -137,7 +137,7 @@ export const stepOf = (e) => placed.get(e);
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
-const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?|middle)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?|middle|canon)-/, '');
+const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?|middle|bass)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|figured\d?|middle|bass|canon)-/, '');
 for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
 
 // The path you follow with "Next": everything except the exercises for further practice.

@@ -744,7 +744,8 @@ function remarksOn(i, n, l = line()) {
 
 // "an augmented fourth", "an octave", but "a unison"
 const withArticle = (text) => (/^(aug|oct|ele)/.test(text) ? 'an ' : 'a ') + text;
-const intervalName = (iv) => `${words.quality[iv.quality]} ${words.number[iv.number]}`;
+// Between tune and bass it can be more than a twelfth. Then only what is left without the octaves counts.
+const intervalName = (iv) => `${words.quality[iv.quality]} ${words.number[iv.number] ?? words.number[iv.simple === 1 ? 8 : iv.simple]}`;
 // "first, second and fourth"
 const listed = (names) => [names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(ui.and);
 const markText = (m) => {

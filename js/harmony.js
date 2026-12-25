@@ -364,13 +364,15 @@ function fourthMarks(ex, beats, at) {
 // Tune and bass by themselves. A dissonance between them is good on a beat when one of the two comes to it by step, or had
 // the note already, and leaves it by step: 13 of the 1,013 lines by Bach have one that isn't. What isn't written yet may still do so.
 const near = (notes, r, by) => { const other = notes[notes.indexOf(r) + by]; return !other || (by < 0 ? other.end !== r.start : r.end !== other.start) || Math.abs(other.n.step - r.n.step) <= 1; };
-function rubMarks(ex, sung, start) {
+// With "open", in a bass that isn't finished, even a good one is worth another look: the notes beside it have to fit.
+function rubMarks(ex, sung, start, open = false) {
   const [tune, bass] = [sung[0], sung[BASS]].map((notes) => heardAt(notes, start));
   if (!tune || !bass) return [];
   const iv = interval(bass.n, tune.n);
   if (iv.kind !== 'dissonant' && iv.simple !== 4 || iv.simple === 5 && iv.quality === 'd') return [];
-  if ([[sung[0], tune], [sung[BASS], bass]].some(([notes, r]) => near(notes, r, -1) && near(notes, r, 1))) return [];
-  return [{ id: 'hRub', level: 'mistake', bar: bass.place, places: [bass.place], voices: [0, BASS], interval: iv }];
+  const goes = [[sung[0], tune], [sung[BASS], bass]].some(([notes, r]) => near(notes, r, -1) && near(notes, r, 1));
+  if (goes && !open) return [];
+  return [{ id: goes ? 'hTension' : 'hRub', level: goes ? 'weak' : 'mistake', bar: bass.place, places: [bass.place], voices: [0, BASS], interval: iv }];
 }
 // The same bass note before and after a bar line: Bach does it at 1 bar line in 17.
 function stayMarks(ex, at) {
@@ -416,7 +418,9 @@ export function check(ex, line, every = false) {
   moments.slice(1).forEach((cell) => marks.push(...moveMarks(ex, at(cell - 1), at(cell), beatAt(cell - 1), beatAt(cell))));
   marks.push(...betweenMarks(ex, sung, beats));
   if (ex.free) marks.push(...fourthMarks(ex, beats, at), ...(ex.part ? [] : lastMarks(ex, beats.at(-1), at))); // "part": these bars are not the end of the line
-  if (ex.outer) marks.push(...beats.flatMap(({ start }) => rubMarks(ex, sung, start)));
+  if (ex.outer) marks.push(...beats.flatMap(({ start }) => rubMarks(ex, sung, start, !line.every(Boolean))));
+  // When you write the middle voices too, they decide what a dissonance is. Until they are there it is only worth another look.
+  else if (ex.free && ex.own.includes(BASS)) marks.push(...beats.filter(({ start }) => !at(start).every(Boolean)).flatMap(({ start }) => rubMarks(ex, sung, start, true).map((m) => ({ ...m, id: 'hTension', level: 'weak' }))));
   if (ex.own.includes(BASS)) marks.push(...stayMarks(ex, at));
   return inOrder(ex, sortMarks(marks, line.every(Boolean)));
 }

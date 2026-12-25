@@ -104,6 +104,10 @@
    "title": "Tune and bass rub",
    "why": "They are {anInterval} apart here. A dissonance on the beat is good when one of the two comes to it by step, or has the note already, and leaves it by step. Here neither does."
   },
+  "hTension": {
+   "title": "A dissonance with the tune",
+   "why": "They are {anInterval} apart. That is good in passing: one of the two has to come to it by step, or have the note already, and leave it by step."
+  },
   "hDirect": {
    "title": "The same way into {anInterval}",
    "why": "Tune and bass go the same way, and the tune leaps. Then {anInterval} stands out and sounds empty. Let the bass come from the other side."
