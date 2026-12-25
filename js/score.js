@@ -89,7 +89,7 @@ export class Score {
     }
 
     const whole = Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }));
-    for (const { top, notes, clef, from, slots = from === undefined ? whole : this.slots } of this.staves) {
+    for (const { top, notes, clef, from, slots = from === undefined ? whole : this.slots, ties, classes } of this.staves) {
       const own = from !== undefined;
       for (let i = 0; i < bars; i++) {
         const x = i === 0 ? 1 : this.left(i);
@@ -99,7 +99,10 @@ export class Score {
         if (i === 0 && signature) stave.addKeySignature(KEYS[signature]);
         if (i === bars - 1) stave.setEndBarType(3);
         stave.setContext(context).draw();
-        for (const [k, slot] of slots.entries()) if (slot.bar === i) this.drawNote(notes[k], { slot, k: from + k, own, stave, clef, signature, context, colours, ink });
+        for (const [k, slot] of slots.entries()) if (slot.bar === i) {
+          if (slot.rest) this.drawRest({ stave, clef, context, ink, length: slot.length, slot });
+          else this.drawNote(notes[k], { slot, kind: own ? picture.noteClass[from + k] : classes?.[k], held: own ? picture.ties?.[from + k] : ties?.[k], stave, clef, signature, context, colours, ink });
+        }
         if (i === 0 && slots[0].at) this.drawRest({ stave, clef, context, ink, length: slots[0].at });
       }
     }
@@ -107,7 +110,8 @@ export class Score {
     const front = make('g', {});
     svg.append(front);
     this.front = front;
-    (picture.ties || []).forEach((tie, i) => tie && front.append(this.tie(i, picture.line[i].step)));
+    (picture.ties || []).forEach((tie, i) => tie && front.append(this.tie(this.slots[i - 1], this.slots[i], picture.line[i].step, this.staffOf(i))));
+    for (const staff of this.staves) staff.ties?.forEach((tie, k) => tie && front.append(this.tie(staff.slots[k - 1], staff.slots[k], staff.notes[k].step, staff)));
     for (let i = 0; i < bars; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + 1));
     if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
     (picture.hints || []).forEach((n) => front.append(...this.ghost(picture.selected, n, n.look ? 'hint look' : 'hint')));
@@ -124,26 +128,27 @@ export class Score {
     this.box.scrollLeft = scroll;
   }
 
-  drawNote(n, { slot, k, own, stave, clef, signature, context, colours, ink }) {
+  // kind: "wrong", "given", or "copy" for a note of the melody that both voices share. held: it is the note before it, held on.
+  drawNote(n, { slot, kind, held, stave, clef, signature, context, colours, ink }) {
     if (!n) return;
     const { StaveNote, Accidental, Dot } = window.VexFlow;
-    const group = context.openGroup('note ' + ((own && this.picture.noteClass[k]) || ''));
+    const group = context.openGroup('note ' + (kind || ''));
     const vexNote = new StaveNote({ keys: [vexKey(n)], duration: DURATION[slot.length], clef, autoStem: true });
-    const variable = own && { wrong: '--bad', given: '--soft' }[this.picture.noteClass[k]];
+    const variable = { wrong: '--bad', given: '--soft', copy: '--accent' }[kind];
     const own_colour = variable ? colours.getPropertyValue(variable).trim() : ink;
     vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
     vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
-    if (n.alter !== keyAlter(signature, n.step) && !(own && this.picture.ties?.[k])) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
+    if (n.alter !== keyAlter(signature, n.step) && !held) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
     if (slot.length === 0.75) Dot.buildAndAttach([vexNote]);
     this.place(vexNote, stave, this.at(slot) - (slot.length === 1 ? 8.5 : 6), context);
     context.closeGroup();
   }
 
-  // The line may come in after a half rest, or a quarter rest.
-  drawRest({ stave, clef, context, ink, length }) {
-    const rest = new window.VexFlow.StaveNote({ keys: [clef === 'bass' ? 'd/3' : 'b/4'], duration: length < 0.5 ? 'qr' : 'hr', clef });
+  // The line may come in after a half rest, or a quarter rest. In imitation a rest can stand anywhere, and then it has a slot.
+  drawRest({ stave, clef, context, ink, length, slot = { bar: 0, at: 0, length } }) {
+    const rest = new window.VexFlow.StaveNote({ keys: [clef === 'bass' ? 'd/3' : 'b/4'], duration: DURATION[length] + 'r', clef });
     rest.setStyle({ fillStyle: ink, strokeStyle: ink });
-    this.place(rest, stave, this.at({ bar: 0, at: 0, length }) - 6, context);
+    this.place(rest, stave, (length === 1 ? this.left(slot.bar) + this.bar / 2 : this.at(slot)) - 6, context);
   }
 
   // VexFlow would space the notes itself. Here each one gets its own place.
@@ -240,10 +245,9 @@ export class Score {
   }
 
   // The bow from a note to its second half after the bar line, on the side without the stem.
-  tie(i, step) {
-    const staff = this.staffOf(i);
+  tie(before, slot, step, staff) {
     const up = step >= TOP_LINE_STEP[staff.clef] - 4 ? -1 : 1; // the stem goes down from the middle line on
-    const [from, to, y] = [this.middle(i - 1) + 3, this.middle(i) - 3, this.yOf(step, staff) + 7 * up];
+    const [from, to, y] = [this.at(before) + 3, this.at(slot) - 3, this.yOf(step, staff) + 7 * up];
     const bend = (depth) => `${(from + to) / 2} ${y + depth * up}`;
     return make('path', { d: `M${from} ${y} Q${bend(11)} ${to} ${y} Q${bend(8)} ${from} ${y} Z`, class: 'tie' });
   }

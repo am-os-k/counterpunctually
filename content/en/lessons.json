@@ -210,9 +210,15 @@
   },
   "imitation": {
    "title": "Imitation",
-   "about": "Both voices are yours, and the second follows the first.",
+   "about": "Without a given melody: the second voice follows the first.",
+   "done": "You have finished imitation. You can let one voice follow another at any interval, and still keep two independent melodies. This is where fugue and canon begin.",
    "steps": {
-    "ideas": "How one voice follows another, and how both stay independent."
+    "ideas": "How one voice follows another, and how both stay independent.",
+    "examples": "How to follow, at which interval, and how the two voices fit. Almost all by Fux and Bellermann.",
+    "mistakes": "Put in by us, in pieces by Fux and Bellermann. Say where it goes wrong and why, then repair it.",
+    "practice": "The first voice is given. You write the one that follows.",
+    "test": "On your own, without help.",
+    "more": "More second voices, both voices, inverted imitation and mistakes."
    }
   },
   "free": {
@@ -12473,6 +12479,557 @@
      "why": "All the rules of counterpoint still hold. The listener hears two melodies."
     }
    ]
+  },
+  "imitation-entering": {
+   "title": "Following",
+   "intro": "One voice begins. The other follows, and you can hear that it sings the same thing. The notes that both voices share are coloured.",
+   "rules": [
+    {
+     "rule": "One voice begins alone",
+     "id": "im-alone",
+     "text": "The second voice waits in a rest until the melody has begun. It may wait one bar or several.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The opening of Fux’s last example. The upper voice sings two bars alone. When the lower voice comes in, an octave below, you already know what it will sing.",
+       "voices": {
+        "upper": "C5:w | D5:w | E5:q D5:q C5:q B4:q | A4:h D5:h | C5:h E5:h | F5:w",
+        "lower": "r:w | r:w | C4:w | D4:w | E4:q D4:q C4:q B3:q | A3:w"
+       },
+       "leads": "upper"
+      },
+      {
+       "good": true,
+       "say": "Bellermann. Here one bar is enough. The upper voice enters a fifth above.",
+       "voices": {
+        "upper": "r:w | A4:w | C5:w~ | C5:h B4:h | A4:w",
+        "lower": "D4:w | F4:w~ | F4:h E4:h | D4:w~ | D4:w"
+       },
+       "leads": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "Keep the steps and leaps",
+     "id": "im-steps",
+     "text": "Where the first voice goes up a step, the second goes up a step. Where the first leaps a fourth, so does the second.",
+     "marks": [
+      "imStep"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bellermann. The lower voice follows a fourth below, step for step.",
+       "voices": {
+        "upper": "F4:w | G4:h A4:h | Bb4:w | A4:q Bb4:q C5:h~ | C5:w",
+        "lower": "r:w | C4:w | D4:h E4:h | F4:h. E4:q | D4:w"
+       },
+       "leads": "upper",
+       "signature": -1
+      },
+      {
+       "good": false,
+       "say": "We changed one note in an example by Fux. The upper voice goes up a step to its third note, but the lower one goes down a third. The ear loses the melody there.",
+       "voices": {
+        "upper": "G4:h A4:q B4:q | C5:h B4:h | A4:h B4:q C5:q | D5:w",
+        "lower": "r:w | A3:h B3:q G3:q | D4:h C4:h | B3:w"
+       },
+       "leads": "upper",
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Keep the rhythm",
+     "id": "im-rhythm",
+     "text": "Long notes stay long and short notes stay short. Only the first note may be shorter or longer, and Fux does that himself. The last note of the copy may be longer too. A whole melody may also return in notes twice as long or half as long.",
+     "marks": [
+      "imRhythm"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bellermann. The dotted note and the quarter notes come back just as they were.",
+       "voices": {
+        "upper": "C5:w | B4:h. A4:q | G4:h E4:q F4:q | G4:q D4:q G4:q F4:q | E4:q D4:q C4:q B3:q | C4:w",
+        "lower": "r:w | r:w | C4:w | B3:h. A3:q | G3:h E3:h | A3:w"
+       },
+       "leads": "upper"
+      },
+      {
+       "good": false,
+       "say": "The same notes, but the dotted note has lost its dot. The rhythm that you remembered is gone.",
+       "voices": {
+        "upper": "C5:w | B4:h. A4:q | G4:h E4:q F4:q | G4:q D4:q G4:q F4:q | E4:q D4:q C4:q B3:q | C4:w",
+        "lower": "r:w | r:w | C4:w | B3:h A3:h | G3:h E3:h | A3:w"
+       },
+       "leads": "upper",
+       "bars": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Then go free",
+     "id": "im-enough",
+     "text": "Copy at least what the first voice sang alone. After that both voices may go their own way. The shortest copy in these pieces has four notes, so the checker asks for four at least.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. The lower voice copies the opening and then goes its own way. This is the example that made Joseph ask whether everything had to be repeated.",
+       "voices": {
+        "upper": "D4:w | E4:w | F#4:h A4:h | G4:h C5:q B4:q | A4:q B4:q C5:q A4:q | B4:w",
+        "lower": "r:w | r:w | D4:w | E4:w | F#4:h A4:h | G4:w"
+       },
+       "leads": "upper"
+      },
+      {
+       "good": true,
+       "say": "Bellermann goes much further here. Nearly the whole melody comes back.",
+       "voices": {
+        "upper": "G4:w | A4:w | B4:h D5:h | C5:h F5:q E5:q | D5:q C5:q B4:q A4:e G4:e | A4:h. G4:q | F4:h G4:h~ | G4:w",
+        "lower": "r:w | r:w | G4:w | A4:w | B4:h D5:h | C5:h F5:q E5:q | D5:q C5:q B4:q A4:e G4:e | A4:w"
+       },
+       "leads": "upper"
+      }
+     ]
+    }
+   ]
+  },
+  "imitation-intervals": {
+   "title": "At any interval",
+   "intro": "Fux wrote an example for every interval from the unison to the octave, and Bellermann wrote one or more for each.",
+   "rules": [
+    {
+     "rule": "Begin on any note",
+     "id": "im-any",
+     "text": "The second voice may enter above or below the first, at any interval up to the octave. The steps and leaps stay the same.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux, at the third above.",
+       "voices": {
+        "upper": "r:w | r:w | B4:w | C5:h A4:h | B4:w",
+        "lower": "G4:w | A4:h F4:h | G4:h F4:h | E4:h F4:h | D4:w"
+       },
+       "leads": "lower"
+      },
+      {
+       "good": true,
+       "say": "Fux, at the fourth above.",
+       "voices": {
+        "upper": "r:w | C5:w | D5:h C5:h | B4:w | C5:w",
+        "lower": "G4:w | A4:h G4:h | F4:w | G4:h F4:h | E4:w"
+       },
+       "leads": "lower"
+      },
+      {
+       "good": true,
+       "say": "Fux, at the sixth above.",
+       "voices": {
+        "upper": "r:w | r:w | A4:h C5:h | E5:h B4:q C5:q | D5:w",
+        "lower": "C4:h E4:h | G4:h D4:q E4:q | F4:w | E4:h G4:h | F4:w"
+       },
+       "leads": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "Stay in the scale",
+     "id": "im-tones",
+     "text": "When the melody moves to another place in the scale, whole tones and semitones change places. That is no mistake. Sharps and flats that would keep every interval exact lead you out of the mode.",
+     "marks": [
+      "imForeign"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux, at the second above. The first voice begins with a major third, G to B. In the copy it is a minor third, A to C.",
+       "voices": {
+        "upper": "r:w | r:w | A4:h C5:q D5:q | E5:h C5:h | D5:w",
+        "lower": "G4:h B4:q C5:q | D5:h B4:h | C5:h A4:h | r:h A4:h~ | A4:w"
+       },
+       "leads": "lower"
+      },
+      {
+       "good": false,
+       "say": "The A flat keeps the whole tone of the first voice exactly. But it belongs to another scale, and you hear that at once.",
+       "voices": {
+        "upper": "r:w | G4:w~ | G4:h F4:h | Bb4:h. Ab4:e G4:e | A4:w",
+        "lower": "F4:w~ | F4:h E4:h | A4:h. G4:e F4:e | G4:q F4:q D4:q E4:q | F4:w"
+       },
+       "leads": "lower",
+       "signature": -1,
+       "bars": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Or turn it upside down",
+     "id": "im-mirror",
+     "text": "In inverted imitation the second voice goes down where the first went up. The size of each step and leap stays the same, and so does the rhythm.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bellermann. The upper voice begins with a fourth down. The lower voice answers with a fourth up, and so on.",
+       "voices": {
+        "upper": "C5:h G4:h | A4:h. B4:q | C5:q B4:q C5:q D5:q | E5:h D5:h~ | D5:q C5:q C5:h~ | C5:q B4:q A4:q G4:q | F4:w",
+        "lower": "r:w | r:w | r:w | C4:h F4:h | E4:h. D4:q | C4:q D4:q C4:q B3:q | A3:w"
+       },
+       "leads": "upper"
+      },
+      {
+       "good": true,
+       "say": "Also Bellermann. The upper voice begins with a third up, the lower one with a third down.",
+       "voices": {
+        "upper": "D4:h F4:h | E4:h F4:q G4:q | A4:h G4:q F4:q | E4:h G4:h~ | G4:w",
+        "lower": "r:w | r:w | D4:h B3:h | C4:h B3:q A3:q | G3:w"
+       },
+       "leads": "upper"
+      }
+     ]
+    }
+   ]
+  },
+  "imitation-together": {
+   "title": "Both voices together",
+   "intro": "While the second voice copies, the first one sings on. From here on it is counterpoint as you know it, with a free rhythm in both voices.",
+   "rules": [
+    {
+     "rule": "Dissonances in passing",
+     "id": "im-passing",
+     "text": "A dissonance may pass by step between two consonances, away from the first beat. Don’t leap to it, and leave it by step too, except in the cambiata. It is safest when it goes on in the same direction.",
+     "marks": [
+      "imClash",
+      "imTurn"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. The quarter notes touch a dissonance and go on by step.",
+       "voices": {
+        "upper": "A4:h D5:h | C5:h E5:h | F5:w",
+        "lower": "D4:w | E4:q D4:q C4:q B3:q | A3:w"
+       },
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "We put in the A. It makes a fourth with the lower voice, and the upper voice leaps to it and away from it.",
+       "voices": {
+        "upper": "F4:q G4:q A4:q B4:q | C5:q A4:q C5:h~ | C5:h B4:h | C5:w",
+        "lower": "F4:q E4:q C4:q D4:q | E4:h. D4:e C4:e | D4:w | C4:w"
+       },
+       "part": true,
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": false,
+       "say": "Fux wrote B in place of the A. The A comes by step, but then the line turns back up. The checker gives a remark here and doesn’t count it as a mistake, but none of the 28 pieces does this.",
+       "voices": {
+        "upper": "D5:w | C5:h E5:h | D5:h A4:h | C5:q G4:q C5:h~ | C5:h B4:h | C5:w",
+        "lower": "F4:h D4:h | E4:h D4:q C4:q | F4:h G4:q F4:q | E4:w | D4:w | C4:w"
+       },
+       "part": true,
+       "bars": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Held dissonances step down",
+     "id": "im-held",
+     "text": "A note that is held from a consonance may become a dissonance on a strong beat. Then it steps down. Either voice can do this, and it keeps the rhythm of the two apart.",
+     "marks": [
+      "imResolve",
+      "imUnprepared"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bellermann. In the last bars a held note becomes a dissonance several times, now above and now below, and each time it steps down.",
+       "voices": {
+        "upper": "r:w | F4:w | G4:h Bb4:h~ | Bb4:q A4:q D5:h~ | D5:h C5:h~ | C5:q Bb4:q Bb4:h | A4:w | G4:w",
+        "lower": "C4:w | D4:h F4:h~ | F4:q E4:q D4:q E4:q | F4:h. G4:q | A4:h E4:q F4:q | G4:q D4:q G4:h~ | G4:h F#4:h | G4:w"
+       },
+       "leads": "lower",
+       "signature": -1
+      },
+      {
+       "good": false,
+       "say": "The held E becomes a fourth, and then it goes up. The dissonance is left hanging.",
+       "voices": {
+        "upper": "r:w | F4:w | G4:h Bb4:h~ | Bb4:q A4:q D5:h~ | D5:h C5:h~ | C5:q Bb4:q Bb4:h | A4:w | G4:w",
+        "lower": "C4:w | D4:h F4:h~ | F4:q E4:q D4:q E4:q | F4:h. G4:q | A4:h E4:q F4:q | G4:q D4:q E4:h~ | E4:h F#4:h | G4:w"
+       },
+       "leads": "lower",
+       "signature": -1,
+       "bars": [
+        7
+       ]
+      },
+      {
+       "good": false,
+       "say": "The held D was a dissonance before the bar line already. It has to begin as a consonance.",
+       "voices": {
+        "upper": "F5:q E5:q D5:h~ | D5:h C5:h~ | C5:h B4:h | C5:w",
+        "lower": "A3:h E4:h | C4:q D4:q E4:q C4:q | D4:w | C4:w"
+       },
+       "part": true,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No fifths or octaves in the same direction",
+     "id": "im-perfect",
+     "text": "Two voices that share a melody are easily drawn into the same movement. Two fifths or octaves in a row, or both voices going the same way into one, make one voice of the two.",
+     "marks": [
+      "imParallel",
+      "imHidden",
+      "imBeats"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. The voices never reach a perfect interval in the same direction.",
+       "voices": {
+        "upper": "A4:h B4:q C5:q | D5:h C5:h | B4:h C5:h~ | C5:h B4:h | C5:w",
+        "lower": "D4:h C4:h | B3:h C4:q D4:q | E4:h D4:q C4:q | D4:w | C4:w"
+       },
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "Two fifths in a row.",
+       "voices": {
+        "upper": "A4:h B4:q C5:q | D5:h A4:h | B4:h C5:h~ | C5:w",
+        "lower": "D4:h C4:h | B3:h C4:q D4:q | E4:h D4:q C4:q | D4:w"
+       },
+       "part": true,
+       "bars": [
+        3
+       ]
+      },
+      {
+       "good": false,
+       "say": "Both voices go up into a fifth.",
+       "voices": {
+        "upper": "A4:h G4:h | A4:h D5:h | C5:q G4:q C5:h~ | C5:w",
+        "lower": "D4:h E4:h | F4:h G4:q F4:q | E4:h. D4:e C4:e | D4:w"
+       },
+       "part": true,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "When one waits, the other moves",
+     "id": "im-moving",
+     "text": "Bellermann wants every voice to be “an independent being”. You hear that best when one voice moves while the other holds. Keep them within two octaves, or they stop belonging together.",
+     "marks": [
+      "imStill",
+      "imApart"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bellermann. One voice holds while the other moves, and then they change roles.",
+       "voices": {
+        "upper": "A4:h. G4:q | F4:q E4:q D4:q E4:q | F4:q C4:q F4:h~ | F4:h E4:h | F4:w",
+        "lower": "F3:q D3:q F3:q G3:q | A3:h Bb3:h~ | Bb3:q A3:q A3:q G3:e F3:e | G3:w | F3:w"
+       },
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The high G lies two octaves above the lower voice.",
+       "voices": {
+        "upper": "G4:h. A4:q | B4:q G5:q D5:h~ | D5:q C5:q B4:h~ | B4:w",
+        "lower": "C4:h B3:h | G3:h. A3:q | B3:h. C4:q | D4:w"
+       },
+       "part": true,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "imitation-lines": {
+   "title": "Each voice by itself",
+   "intro": "The rules for a single melody still hold in both voices. These are the ones that imitation adds.",
+   "rules": [
+    {
+     "rule": "Come back with something to say",
+     "id": "im-back",
+     "text": "A voice may rest in the middle of a piece. When it returns, everyone notices. So it should bring something that is heard elsewhere too. Speaking of fugues, Fux compares a voice that returns without a subject to a wedding guest without a wedding garment.",
+     "marks": [
+      "imIdle"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. Both voices rest once in the middle. The lower voice comes back with a third up and two steps down, and one bar later the upper voice comes back with the same.",
+       "voices": {
+        "upper": "r:w | r:w | B4:w | C5:h A4:h | B4:h A4:h | G4:w | r:h G4:h | B4:h A4:q G4:q | A4:w | G4:w",
+        "lower": "G4:w | A4:h F4:h | G4:h F4:h | E4:h F4:h | D4:w | r:h E4:h | G4:h F4:q E4:q | D4:h G4:h~ | G4:h F#4:h | G4:w"
+       },
+       "leads": "lower"
+      },
+      {
+       "good": false,
+       "say": "Now the upper voice returns with notes that neither voice sings anywhere else.",
+       "voices": {
+        "upper": "r:w | r:w | B4:w | C5:h A4:h | B4:h A4:h | G4:w | r:h C5:h | B4:h A4:q G4:q | A4:w | G4:w",
+        "lower": "G4:w | A4:h F4:h | G4:h F4:h | E4:h F4:h | D4:w | r:h E4:h | G4:h F4:q E4:q | D4:h G4:h~ | G4:h F#4:h | G4:w"
+       },
+       "leads": "lower",
+       "bars": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Keep the line moving",
+     "id": "im-repeat",
+     "text": "A note that is simply struck again stops the line. Hold it instead, or go to another note.",
+     "marks": [
+      "imRepeat"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. The C is held over the bar line, and the line keeps its tension.",
+       "voices": {
+        "upper": "A4:h B4:q C5:q | D5:h C5:h | B4:h C5:h~ | C5:h B4:h | C5:w",
+        "lower": "D4:h C4:h | B3:h C4:q D4:q | E4:h D4:q C4:q | D4:w | C4:w"
+       },
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "Here the B is struck twice, and the line stops for a moment.",
+       "voices": {
+        "upper": "A4:h B4:q C5:q | D5:h C5:h | B4:q B4:q C5:h~ | C5:h B4:h | C5:w",
+        "lower": "D4:h C4:h | B3:h C4:q D4:q | E4:h D4:q C4:q | D4:w | C4:w"
+       },
+       "part": true,
+       "bars": [
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "imitation-ends": {
+   "title": "The end",
+   "intro": "Imitation has no cantus firmus to tell you where the end is. You prepare it yourself.",
+   "rules": [
+    {
+     "rule": "Close by step in both voices",
+     "id": "im-close",
+     "text": "In the bar before the last the voices make a major sixth, and open into the octave. Or they make a minor third, and close into the unison. All 28 pieces by Fux and Bellermann end in one of these two ways, almost always with a held note before it.",
+     "marks": [
+      "imClose",
+      "imEnd"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. A major sixth opens into the octave.",
+       "voices": {
+        "upper": "F5:q E5:q D5:h~ | D5:h C5:h~ | C5:h B4:h | C5:w",
+        "lower": "A3:h B3:h | C4:q D4:q E4:q C4:q | D4:w | C4:w"
+       },
+       "part": "end"
+      },
+      {
+       "good": true,
+       "say": "Bellermann. A minor third closes into the unison.",
+       "voices": {
+        "upper": "A4:q Bb4:q C5:h~ | C5:q Bb4:q Bb4:h | A4:w | G4:w",
+        "lower": "F4:h. E4:q | D4:h G4:h~ | G4:h F#4:h | G4:w"
+       },
+       "signature": -1,
+       "part": "end"
+      },
+      {
+       "good": false,
+       "say": "Without the sharp the third is major, and nothing pulls it into the last note.",
+       "voices": {
+        "upper": "A4:q Bb4:q C5:h~ | C5:q Bb4:q Bb4:h | A4:w | G4:w",
+        "lower": "F4:h. E4:q | D4:h G4:h~ | G4:h F4:h | G4:w"
+       },
+       "signature": -1,
+       "part": "end",
+       "bars": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A sharp goes up",
+     "id": "im-sharp",
+     "text": "The raised note leads into the note above it. Fux uses it almost only near the end. When it goes anywhere else, it sounds like a slip.",
+     "marks": [
+      "imSharp"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux. F sharp goes up to G, twice.",
+       "voices": {
+        "upper": "A4:h G4:h | F#4:h G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "C4:h B3:q C4:q | D4:h C4:q B3:q | A3:w | G3:w"
+       },
+       "part": "end"
+      },
+      {
+       "good": false,
+       "say": "The first F sharp falls to D.",
+       "voices": {
+        "upper": "A4:h G4:h | F#4:q D4:q G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "C4:h B3:q C4:q | D4:h C4:q B3:q | A3:w | G3:w"
+       },
+       "part": "end",
+       "bars": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "imitation-more": {
+   "title": "Further practice",
+   "intro": "Every exercise here has an answer by Fux or Bellermann. Yours doesn’t have to look like theirs.",
+   "groups": {
+    "second": "Write the second voice",
+    "both": "Write both voices after the opening",
+    "inverted": "Turn the melody upside down",
+    "mistakes": "Find the mistakes"
+   }
   },
   "canon-ideas": {
    "title": "The ideas",

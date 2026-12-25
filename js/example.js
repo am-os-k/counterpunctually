@@ -8,6 +8,7 @@ import { motion } from './species1.js';
 import { slotsOf, isTie } from './shorter.js';
 import { slotsFrom, tiesOf } from './rhythm.js';
 import { namesOf, rowsOf, tracksOf } from './trio.js';
+import * as imitation from './imitation.js';
 import { Score } from './score.js';
 import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
 
@@ -39,13 +40,15 @@ function speedControl() {
 // voices: three or four lines in place of notes and cantus, as in js/trio.js. wrong: the ones that are red in those bars.
 // trio, moving: the species, and the voice with more than one note in a bar.
 // divided: the rhythm of other voices that don't only have whole notes. held: the ones of them that hold notes over the bar line.
+// In imitation the voices are written as in js/imitation.js. part: a few bars from the middle or the end, without the copy.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // Returns { node, draw, play, speed }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a bar chooses it, and the triangle above it plays from there. The speed appears once you use the example.
-export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [] }) {
-  const names = voices && namesOf(voices), three = names?.map((name) => voices[name].map(note));
-  const { tracks, moving: h } = three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
-  const line = three ? three.flat() : notes.map(note), given = cantus && cantus.map(note);
+export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part }) {
+  const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true });
+  const names = voices && namesOf(voices), three = pair ? pair.voices : names?.map((name) => voices[name].map(note));
+  const { tracks, moving: h } = pair ? pair : three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
+  const line = pair ? pair.answer : three ? three.flat() : notes.map(note), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
   button.setAttribute('aria-label', ui.play);
@@ -54,16 +57,27 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
   const places = rhythm && !three ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : three ? tracks.flatMap((slots, voice) => slots.map((slot) => ({ ...slot, voice }))) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
   const under = (i) => given[places[i].bar];
-  const ties = rhythm ? tiesOf(places, line).map((tie, i) => tie && !struck.includes(i + 1) && (!three || places[i].voice === h || held.includes(names[places[i].voice]))) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i));
+  const ties = pair ? line.map((_, i) => imitation.isHeld(pair, line, i)) : rhythm ? tiesOf(places, line).map((tie, i) => tie && !struck.includes(i + 1) && (!three || places[i].voice === h || held.includes(names[places[i].voice]))) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i));
   const labelOf = (i, n) => {
     const iv = interval(under(i), n);
     return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
   };
-  const steps = line.map((n) => n.step);
-  const bad = (i) => bars.includes(places[i].bar + 1) && (wrong ?? names).includes(names[places[i].voice]);
+  const all = line.filter(Boolean), steps = all.map((n) => n.step);
+  // In imitation only the notes of the mistake are red, not the whole bar.
+  const faults = pair && ['mistakes', 'weak'].flatMap((level) => imitation.check(pair, line)[level]).filter((m) => bars.includes(places[m.bar].bar + 1));
+  const bad = (i) => pair ? faults.some((m) => m.places.includes(i)) : bars.includes(places[i].bar + 1) && (wrong ?? names).includes(names[places[i].voice]);
   // The notes that sound together at this moment.
   const chordAt = (bar, at) => three.map((each, v) => each[tracks[v].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at))] ?? null);
-  const trio = three && {
+  const copy = pair && !part ? imitation.copied(pair, line).own : []; // the melody that both voices have
+  const trio = pair ? {
+    staves: three.map((each, k) => {
+      const notes = each.filter(Boolean), heights = notes.map((n) => n.step);
+      return { notes: each, slots: tracks[k], clef: bestClef(notes), low: Math.min(...heights), high: Math.max(...heights), from: pair.starts[k] };
+    }),
+    rows: labels ? imitation.rowsOf(pair, line, (cell) => faults.some((m) => m.interval && cell === places[m.bar].bar * 8 + places[m.bar].at * 8)) : [],
+    noteClass: line.map((_, i) => (bad(i) ? 'wrong' : copy.includes(i) ? 'copy' : '')),
+    cantus: pair.cantus, moves: [],
+  } : three && {
     staves: three.map((each, k) => {
       const heights = each.map((n) => n.step);
       return { notes: each, slots: tracks[k], clef: bestClef(each), low: Math.min(...heights), high: Math.max(...heights), from: places.findIndex((s) => s.voice === k) };
@@ -77,14 +91,15 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   const speed = speedControl();
   speed.hidden = true;
   // The mark that moves along follows the voice with the most notes.
-  const lead = places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
+  const startOf = (i) => places[i].bar + places[i].at;
+  const lead = pair ? [...places.keys()].sort((a, b) => startOf(a) - startOf(b)).filter((i, k, all) => !k || startOf(i) > startOf(all[k - 1])) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
   const firstOf = (bar) => lead.find((i) => places[i].bar === bar);
 
   const draw = () => score.draw({
-    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm),
-    range: [line[steps.indexOf(Math.min(...steps))], line[steps.indexOf(Math.max(...steps))]],
+    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm || pair),
+    range: [all[steps.indexOf(Math.min(...steps))], all[steps.indexOf(Math.max(...steps))]],
     above: !below,
-    clefs: { line: bestClef(line), cantus: given && bestClef(given) },
+    clefs: { line: bestClef(all), cantus: given && bestClef(given) },
     playing, fit: true, selected: playing === null ? chosen : null, wholeBar: true,
     playLabel: chosen === null ? '' : t('playHere', { bar: places[chosen].bar + 1 }),
     noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
@@ -94,7 +109,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       [below ? 'upper' : 'lower']: Math.sign(under(i).midi - under(i - 1).midi),
       wrong: bars.includes(i + 1) && ['similar', 'parallel'].includes(motion(under(i - 1), under(i), line[i - 1], n)) && interval(under(i), n).kind === 'perfect',
     } : null)),
-    moves: line.map((n, i) => (!given && labels && i && Math.abs(n.step - line[i - 1].step) > 1
+    moves: line.map((n, i) => (!given && !three && labels && i && Math.abs(n.step - line[i - 1].step) > 1
       ? { label: interval(line[i - 1], n).label, kind: leapMark(line[i - 1], n)?.level === 'mistake' ? 'wrong' : '' } : null)),
     ...trio,
   });
@@ -125,7 +140,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     const length = 120 / settings.bpm;
     const sounds = [
       // A note that is held into the first bar begins there.
-      ...joinTies(line.map((n, i) => (places[i].bar < from ? null : { midi: n.midi, at: (places[i].bar + places[i].at - from) * length, length: places[i].length * length })), ties.map((tie, i) => tie && places[i - 1].bar >= from)),
+      ...joinTies(line.map((n, i) => (!n || places[i].bar < from ? null : { midi: n.midi, at: (places[i].bar + places[i].at - from) * length, length: places[i].length * length })), ties.map((tie, i) => tie && places[i - 1].bar >= from)),
       ...(given ?? []).map((n, bar) => ({ midi: n.midi, at: (bar - from) * length, length })).slice(from),
     ];
     playNotes(settings.sound, sounds).catch(mine);

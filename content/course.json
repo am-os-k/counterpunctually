@@ -1407,6 +1407,100 @@
     "items": [
      "imitation-ideas"
     ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "imitation-entering",
+     "imitation-intervals",
+     "imitation-together",
+     "imitation-lines",
+     "imitation-ends"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "imitation-1",
+     "imitation-2",
+     "imitation-3",
+     "imitation-4",
+     "imitation-5",
+     "imitation-6",
+     "imitation-7",
+     "imitation-8",
+     "imitation-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "imitation-fux-octave",
+     "imitation-bellermann-fifth-2",
+     "imitation-bellermann-fourth-2",
+     "imitation-fux-seventh",
+     "imitation-fux-fifth"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "imitation-mixed-2",
+     "imitation-mixed-3",
+     "imitation-bellermann-second-2",
+     "imitation-fux-fourth-both"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "imitation-more",
+    "groups": {
+     "second": [
+      "imitation-bellermann-unison-1",
+      "imitation-bellermann-unison-2",
+      "imitation-bellermann-second-1",
+      "imitation-bellermann-third-1",
+      "imitation-bellermann-third-2",
+      "imitation-bellermann-third-3",
+      "imitation-bellermann-fourth-1",
+      "imitation-bellermann-fifth-1",
+      "imitation-bellermann-sixth-1",
+      "imitation-bellermann-sixth-2",
+      "imitation-bellermann-seventh-1",
+      "imitation-bellermann-seventh-2",
+      "imitation-bellermann-octave-1",
+      "imitation-bellermann-octave-2",
+      "imitation-fux-unison",
+      "imitation-fux-second",
+      "imitation-fux-third",
+      "imitation-fux-fourth",
+      "imitation-fux-sixth"
+     ],
+     "both": [
+      "imitation-fux-unison-both",
+      "imitation-fux-second-both",
+      "imitation-fux-third-both",
+      "imitation-fux-fifth-both",
+      "imitation-fux-sixth-both",
+      "imitation-fux-seventh-both",
+      "imitation-fux-octave-both"
+     ],
+     "inverted": [
+      "imitation-bellermann-inverted-1",
+      "imitation-bellermann-inverted-2",
+      "imitation-bellermann-inverted-3",
+      "imitation-bellermann-inverted-1-both",
+      "imitation-bellermann-inverted-2-both",
+      "imitation-bellermann-inverted-3-both"
+     ],
+     "mistakes": [
+      "imitation-9",
+      "imitation-10",
+      "imitation-11",
+      "imitation-12",
+      "imitation-mixed-4"
+     ]
+    }
    }
   ]
  },

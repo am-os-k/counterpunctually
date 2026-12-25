@@ -264,6 +264,10 @@ a { color: var(--accent); }
   .edit:has(#lengths:not([hidden])):has(#fold[aria-expanded='false']) #tools { flex-wrap: wrap; }
   .edit #lengths { padding: 2px; }
   .edit #lengths button { min-width: 34px; min-height: 38px; padding: 3px; display: grid; place-items: center; }
+  /* Imitation has two buttons more there. */
+  .edit:has(#rest:not([hidden])) #lengths button { min-width: 28px; }
+  .edit:has(#rest:not([hidden])) #fold[aria-expanded='true'] { font-size: 0; }
+  .edit:has(#rest:not([hidden])) #fold[aria-expanded='true']::after { margin: 0 4px; vertical-align: middle; }
   .edit .spacer { min-width: 0; margin-left: -3px; }
   #play { min-width: 0; }
   #play .word { display: none; }
