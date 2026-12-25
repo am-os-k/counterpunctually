@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.35.0 (25 December 2026)
+
+- First species: Examples now only has good and bad examples. The four sets of questions are a step of their own, "Intervals & motions", between Examples and Mistakes. So first species has seven steps; the other subjects keep six. Addresses and saved progress stay the same.
+- Find the mistakes: a bar that breaks no rule, but is worth another look, now says why instead of only "is fine".
+- Second species, ideas: a clearer sentence about the weak and strong halves.
+
 ## 0.34.0 (25 December 2026)
 
 - The sound can be chosen beside the speed: in the exercises, under the examples in the lessons, and in the questions by ear. In an exercise on a phone it stays in Options.
