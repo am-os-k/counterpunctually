@@ -1,16 +1,17 @@
-// Third species in three voices. Run with: node --test
+// Third and fourth species in three voices. Run with: node --test
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { VOICES, makeExercise, placeOf } from '../js/trio.js';
 import * as trio3 from '../js/trio3.js';
+import * as trio4 from '../js/trio4.js';
 import { makeDrill, allFound, guessBar, guessReason } from '../js/drills.js';
 import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
 const twoVoices = read('content/exercises/melodies.json');
-const reasons = Object.assign({}, ...['species1', 'species2', 'species3', 'trio', 'trio2', 'trio3'].map((name) => read(`content/en/${name}.json`).reasons));
+const reasons = Object.assign({}, ...['species1', 'species2', 'species3', 'trio', 'trio2', 'trio3', 'trio4'].map((name) => read(`content/en/${name}.json`).reasons));
 const lessonReasons = read('content/en/lessons.json').reasons;
 
 // For each species: its rules, how many notes a bar has, how many melodies have a worked-out answer, and the mistakes
@@ -34,6 +35,27 @@ const species = {
       'trio3-mixed-2': 'trioDissonance 4, trio3Row 7, trioParallel 11-12',
       'trio3-mixed-3': 'trioDissonance 3, trioFourth 6, cambiataTurn 10',
       'trio3-mixed-4': 'trioParallel 2-3, trioFourth 8, trioClose 10',
+    },
+  },
+  4: {
+    rules: trio4, count: 2, melodies: 75,
+    expected: {
+      'trio4-1': 'notHeld4 4-5',
+      'trio4-2': 'trioFourth 8',
+      'trio4-3': 'resolution4 7-8',
+      'trio4-4': 'unprepared4 6',
+      'trio4-5': 'trio4Close 9-10',
+      'trio4-6': 'heldParallel4 2-3',
+      'trio4-7': 'trioClose 10',
+      'trio4-8': 'trio4Seventh 3',
+      'trio4-9': 'trioParallel 7-8',
+      'trio4-10': 'trioDissonance 8',
+      'trio4-11': 'trioMinorEnd 10',
+      'trio4-12': 'trioPassLeap 4',
+      'trio4-mixed-1': 'heldParallel4 2-3, notHeld4 7-8, trioClose 10',
+      'trio4-mixed-2': 'trioDissonance 3, resolution4 7-8, trioMinorEnd 10',
+      'trio4-mixed-3': 'trio4Seventh 3, notHeld4 7-8, trioClose 10',
+      'trio4-mixed-4': 'trioDissonance 3, trioPassLeap 4, unprepared4 9',
     },
   },
 };

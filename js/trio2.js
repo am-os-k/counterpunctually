@@ -6,8 +6,10 @@
 
 import { interval } from './music.js';
 import { sortMarks } from './melody.js';
-import { isRaisedLeadingNote, motion } from './species1.js';
-import { placeOf, chordAt, chordKind, barMarks, moveMarks, lineMarks, inOrder, candidates, fine, judgeWith, leapMarks } from './trio.js';
+import { motion } from './species1.js';
+import { placeOf, chordAt, chordKind, barMarks, moveMarks, lineMarks, inOrder, candidates, fine, judgeWith, leapMarks, isHeld, leadsHome } from './trio.js';
+
+export { isHeld };
 
 const lastBar = (ex) => ex.cantus.length - 1;
 const CLASH = ['trioFourth', 'trioDissonance', 'trioClash'];
@@ -15,13 +17,8 @@ const CLASH = ['trioFourth', 'trioDissonance', 'trioClash'];
 const clashes = (ex, bar, chord, at) => barMarks(ex, bar, chord, at).filter((m) => CLASH.includes(m.id) && m.voices.includes(ex.moving) && !isCloseFifth(ex, bar, at, chord));
 // At the close the leading note may be the lowest: then a diminished fifth stands above it (Fux, p. 96; Bellermann, p. 203).
 const isCloseFifth = (ex, bar, at, chord) => at === 0.5 && bar === lastBar(ex) - 1 && ex.moving === 2 && chord.every(Boolean)
-  && isRaisedLeadingNote(ex, chord[2]) && ['d5', 'm3'].every((label) => [0, 1].some((v) => interval(chord[2], chord[v]).label === label));
+  && leadsHome(ex, chord[2]) && ['d5', 'm3'].every((label) => [0, 1].some((v) => interval(chord[2], chord[v]).label === label));
 
-// Is this place the second half of a note that is held over the bar line?
-export function isHeld(ex, line, i) {
-  const slot = ex.slots[i];
-  return slot.voice === ex.moving && slot.at === 0 && slot.bar > 0 && Boolean(line[i]) && line[i - 1]?.midi === line[i].midi && slot.length < 1;
-}
 // Is the note in the weak half of this bar a dissonance?
 export const isPassing = (ex, bar, chord) => bar < lastBar(ex) && clashes(ex, bar, chord, 0.5).length > 0;
 

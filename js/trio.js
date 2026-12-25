@@ -50,6 +50,11 @@ export function placeOf(ex, voice, bar, at = 0) {
   const index = indexOf(ex, voice, bar, at);
   return ex.own.includes(voice) && index >= 0 ? ex.starts[voice] + index : -1;
 }
+// Is this place the second half of a note that is held over the bar line?
+export function isHeld(ex, line, i) {
+  const slot = ex.slots[i];
+  return slot.voice === ex.moving && slot.at === 0 && slot.bar > 0 && Boolean(line[i]) && line[i - 1]?.midi === line[i].midi && slot.length < 1;
+}
 // The three notes that sound together, from the top down. What you haven't written is null.
 export const chordAt = (ex, line, bar, at = 0) => VOICES.map((_, voice) => (ex.own.includes(voice) ? line[placeOf(ex, voice, bar, at)] : ex.voices[voice][indexOf(ex, voice, bar, at)]) ?? null);
 // The lowest note of a full bar. While notes are missing, the lower voice counts, if it is there.
@@ -85,6 +90,8 @@ export const rowsOf = (tracks, moving, chords, isWrong, isBad = () => false) => 
   }),
 }));
 
+// The half step below the home note, whether it is raised or in the key.
+export const leadsHome = (ex, n) => (ex.home.midi - n.midi + 120) % 12 === 1;
 const isHome = (ex, n) => n.step % 7 === ex.home.step % 7 && !accidental(ex.signature, n);
 // The major third above the home note, where the mode has a minor one.
 const isRaisedThird = (ex, n) => accidental(ex.signature, n) === 1 && (n.midi - ex.home.midi + 120) % 12 === 4;
@@ -208,12 +215,13 @@ export function leapMarks(ex, voice, from, to) {
 export function lineMarks(ex, line) {
   const marks = [], bars = ex.cantus.length;
   ex.own.forEach((v) => {
-    const shift = ex.starts[v];
-    for (const m of shapeMarks(line.slice(shift, shift + ex.tracks[v].length))) {
+    // For the shape of the line a note that is held over counts once.
+    const places = ex.tracks[v].map((_, k) => ex.starts[v] + k).filter((i) => ex.trio !== 4 || !isHeld(ex, line, i));
+    for (const m of shapeMarks(places.map((i) => line[i]))) {
       // A bass has to leap, and it may stay where it is: Fux repeats a low note up to four times.
       if (v === 2 && ['manyLeaps', 'twoLeaps', 'sameNote', 'twoPeaks', 'leapNotTurned'].includes(m.id)) continue;
       if (m.id === 'sameNote') continue;
-      marks.push({ ...m, bar: m.bar === null ? null : m.bar + shift, bars: m.bars?.map((b) => b + shift), voices: [v] });
+      marks.push({ ...m, bar: m.bar === null ? null : places[m.bar], bars: m.bars?.map((b) => places[b]), voices: [v] });
     }
   });
   const isFull = (bar) => [0, 0.25, 0.5].map((at) => chordAt(ex, line, bar, at)).some((chord) => chord.every(Boolean) && ['triad', 'sixth'].includes(chordKind(chord)));

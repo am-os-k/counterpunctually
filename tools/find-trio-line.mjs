@@ -1,5 +1,5 @@
 // Looks for a good answer in three voices to every melody of the collection, with the melody above, in the
-// middle and below, where neither Fux nor Bellermann has one. It writes content/exercises/trio3-melodies.json:
+// middle and below, where neither Fux nor Bellermann has one. For third species it writes trio3-melodies.json:
 //
 //     node tools/find-trio-line.mjs 3
 //
@@ -10,14 +10,16 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { accidental, interval } from '../js/music.js';
 import { VOICES, makeExercise, chordKind } from '../js/trio.js';
 import * as trio3 from '../js/trio3.js';
+import * as trio4 from '../js/trio4.js';
 import { RANGES, moved } from './find-trio.mjs';
 
 const species = Number(process.argv[2]);
-const { rules, search, check } = { 3: trio3 }[species];
+const { rules, search, check } = { 3: trio3, 4: trio4 }[species];
 const file = (name) => new URL(`../content/exercises/${name}.json`, import.meta.url);
 const read = (name) => JSON.parse(readFileSync(file(name)));
-const count = { 3: 4 }[species];
+const count = { 3: 4, 4: 2 }[species];
 const KEEP = 500;
+const counts = { 3: 0, 4: 0.5 }[species]; // when the chord of a bar has to be complete: a held note only makes room for it
 
 const weight = (marks) => marks.reduce((sum, m) => sum + (m.level === 'mistake' ? 100 : { trio3Back: 0.6, trioCrossing: 6, trioAllSame: 1, earlyLeadingNote: 2 }[m.id] ?? 2), 0);
 const size = (from, to) => Math.min(7, Math.abs(to.step - from.step));
@@ -27,7 +29,7 @@ function chordCost(ex, k, chord) {
   const { bar, at } = ex.tracks[ex.moving][k];
   let points = 3 * weight(rules.noteMarks(ex, k, chord));
   if (!chord.every((n, v, all) => !v || n.midi < all[v - 1].midi || (bar === ex.cantus.length - 1 && n.midi === all[v - 1].midi))) points += 60;
-  if (at > 0) return points;
+  if (at !== counts && bar < ex.cantus.length - 1) return points;
   if (bar && bar < ex.cantus.length - 1) points += { triad: 0, sixth: 0.5, thin: 1.6, bare: 5 }[chordKind(chord)];
   if (interval(chord[1], chord[0]).number > 8) points += 2;
   if (interval(chord[2], chord[1]).number > 12) points += 2;
@@ -36,7 +38,9 @@ function chordCost(ex, k, chord) {
 
 function stepCost(ex, k, from, to) {
   const v = ex.moving, { at } = ex.tracks[v][k];
-  let points = 3 * weight(rules.stepMarks(ex, k, from, to)) + [9, 0, 1, 2.2, 3.2, 4, 7, 4][size(from[v], to[v])];
+  // In fourth species as many notes as possible are held over.
+  const line = species === 4 && at === 0 ? (from[v].midi === to[v].midi ? 0 : 7) : [9, 0, 1, 2.2, 3.2, 4, 7, 4][size(from[v], to[v])];
+  let points = 3 * weight(rules.stepMarks(ex, k, from, to)) + line;
   if (at === 0) for (const o of ex.own) if (o !== v) points += (o === 2 ? [2, 0, 0.6, 0.6, 0.8, 3, 5, 2] : [1.6, 0, 0.8, 1.6, 2.5, 4, 5, 5])[size(from[o], to[o])];
   return points;
 }
@@ -46,6 +50,8 @@ function turnCost(ex, k, notes) {
   const v = ex.moving, [a, b, c] = notes.slice(-3).map((chord) => chord[v]);
   let points = 3 * weight(rules.turnMarks(ex, k, ...notes.slice(-3)));
   if (size(a, b) > 1 && size(b, c) > 1) points += 2.5;
+  // Held dissonances are what fourth species is for.
+  if (species === 4) return points - (a.midi === b.midi && c.step - b.step === -1 && notes.at(-2).some((n) => interval(n, b).kind === 'dissonant') ? 2 : 0) + (k % 2 && notes.length > 6 && notes.slice(-5, -1).some((chord) => chord[v].midi === c.midi) ? 1.5 : 0);
   const before = notes.slice(-7, -1).map((chord) => chord[v].step);
   points += 0.7 * before.filter((step) => step === c.step).length;
   // The same figure as in the bar before

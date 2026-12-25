@@ -7,7 +7,7 @@
 import { interval } from './music.js';
 import { isRaisedLeadingNote, motion } from './species1.js';
 import { isSixthRaised } from './shorter.js';
-import { placeOf, chordAt, chordKind, barMarks, moveMarks, leapMarks } from './trio.js';
+import { placeOf, chordAt, chordKind, barMarks, moveMarks, leapMarks, leadsHome } from './trio.js';
 import { rulesOf } from './trio-line.js';
 
 const CLASH = ['trioFourth', 'trioDissonance', 'trioClash'];
@@ -21,7 +21,7 @@ const endsHere = (ex, k) => !ex.part && isClose(ex, k); // with ex.part it is on
 // The dissonances that the moving voice makes with the other two.
 function clashes(ex, chord, bar, at) {
   // At the close the leading note may be the lowest: then a diminished fifth stands above it.
-  const closeFifth = bar === lastBar(ex) - 1 && at === 0.75 && ex.moving === 2 && isRaisedLeadingNote(ex, chord[2]);
+  const closeFifth = bar === lastBar(ex) - 1 && at === 0.75 && ex.moving === 2 && leadsHome(ex, chord[2]);
   return barMarks(ex, bar, chord, at).filter((m) => CLASH.includes(m.id) && m.voices.includes(ex.moving) && !(closeFifth && m.interval.label === 'd5'));
 }
 export const isPassing = (ex, bar, chord, at) => at > 0 && bar < lastBar(ex) && clashes(ex, chord, bar, at).length > 0;

@@ -1,0 +1,48 @@
+{
+ "marks": {
+  "notHeld4": {
+   "title": "Dissonance that is not held over",
+   "why": "The {voices} voices make {anInterval} in the first half of the bar. A dissonance may only stand there when you hold it over from the bar before."
+  },
+  "unprepared4": {
+   "title": "Held from a dissonance",
+   "why": "You hold a note that already makes {anInterval} between the {voices} voices. It has to be a consonance first. Only a fourth above the lowest voice may be held, when you come to it by step and the lowest voice stays where it is."
+  },
+  "resolution4": {
+   "title": "Where the dissonance goes",
+   "why": "The held note makes {anInterval} between the {voices} voices. From here the line steps down to a note that agrees with both other voices, and nowhere else."
+  },
+  "trio4Seventh": {
+   "title": "Held seventh below",
+   "why": "The held note is a seventh below, between the {voices} voices. It would step down into an octave. Fux leaves this out, and Bellermann calls it forbidden in every kind of music."
+  },
+  "heldParallel4": {
+   "title": "Octaves behind the held note",
+   "why": "The {voices} voices go from one octave or unison to another, with a dissonance held in between. Holding a note only delays it. Take the delay away, and the two follow each other."
+  },
+  "trio4Close": {
+   "title": "The close",
+   "why": "Hold a note over into the last bar but one. The dissonance there steps down and leads home. Fux and Bellermann do this in all their answers."
+  },
+  "trio4Double": {
+   "title": "The note is already there",
+   "why": "The held note is about to step down to a note that another voice has already. Then nobody waits for it. Schenker asks you to give the third voice something else."
+  },
+  "trio4Ninth": {
+   "title": "Ninth with a fifth",
+   "why": "A held ninth with only a fifth beside it sounds empty. Bellermann asks you to avoid it. Give the other voice the third, or else the sixth."
+  }
+ },
+ "reasons": {
+  "notHeld4": "A dissonance that is not held over",
+  "unprepared4": "A note held over from a dissonance",
+  "resolution4": "A held dissonance that doesn’t step down to a consonance",
+  "trio4Seventh": "A held seventh below another voice",
+  "heldParallel4": "Octaves or unisons behind a held note",
+  "trio4Close": "No held note at the close"
+ },
+ "place": {
+  "trio4Fourth": "This note is a fourth above the lowest voice. If the lowest voice stays where it is, you can hold it over. Then it prepares itself, and steps down in the next bar."
+ },
+ "teacher": {}
+}
