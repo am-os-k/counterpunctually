@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.0 (25 December 2026)
+
+- Find the mistakes: when two reasons are true for a bar, both count, and the app asks for the other one. A reason that comes close gets a line on why it isn't the one. A last note that is reached by a leap has its own reason.
+- Four bad examples no longer repeat themselves, and where the app can't check a piece of advice, it now says so clearly.
+
 ## 0.31.0 (25 December 2026)
 
 - Imitation is now a full subject, with examples, mistakes to find, practice, a test and further practice. You write the voice that copies the other one, and the app tells you which phrase it recognises, at what interval and after how long.
