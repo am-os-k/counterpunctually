@@ -48,7 +48,7 @@ export const store = {
 
 const isObject = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
 const isId = (x) => typeof x === 'string' && /^[a-z0-9-]{1,60}$/.test(x);
-const isNote = (x) => x === null || (typeof x === 'string' && /^[A-G][#b]?-?\d$/.test(x));
+const isNote = (x) => x === null || (typeof x === 'string' && /^([A-G][#b]?-?\d|r)$/.test(x)); // r is a rest
 const isLine = (x) => Array.isArray(x) && x.length < 1000 && x.every(isNote);
 
 // Of the pieces that this version uses, only what it could have written itself gets in: the value, or
@@ -86,7 +86,9 @@ export function combine(mine, other) {
 
 export function isNewer(a, b) {
   if (a.changed !== b.changed) return a.changed > b.changed;
-  return JSON.stringify(a.value) > JSON.stringify(b.value); // no newest: just pick the same one everywhere
+  // No newest: pick the same one everywhere. The fuller one, because an older version of the app leaves out what it doesn't know.
+  const [one, two] = [a, b].map((entry) => JSON.stringify(entry.value));
+  return one.length !== two.length ? one.length > two.length : one > two;
 }
 
 export function makeBackup(entries, version, date = new Date()) {

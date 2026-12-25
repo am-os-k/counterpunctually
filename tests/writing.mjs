@@ -232,6 +232,41 @@ try {
     await shot('three-voices');
   });
 
+  await step('imitation: the voice that follows, with a rest, and Check', async () => {
+    await go('imitation/fux-fifth');
+    await shot('imitation-guided');
+    await page.click('[data-mode=practice]');
+    // The rest at the beginning is given.
+    for (const [length, ...names] of [[2, 'D4', 'A4'], [4, 'G4', 'F#4'], [1, 'G4'], [0], [2, 'B4', 'E4', 'A4', 'D4', 'G4', 'G4', 'F#4', 'G4']]) {
+      if (!length) { await key('2'); await key('0'); continue; } // a rest is as long as the note would be
+      await key(String(length));
+      for (const name of names) await piano(name);
+    }
+    await shot('imitation');
+    await page.click('#check');
+    await page.waitForSelector('#panel h2.good');
+    assert.match(await text('#panel'), /a fifth above/);
+    await shot('imitation-checked');
+    await page.click('#voices [data-voice=lower]');
+    await page.click('#play');
+    await page.waitForSelector('.playing-bar');
+    await heard();
+    await key(' ');
+  });
+
+  await step('imitation: find the mistake, and put it back', async () => {
+    await go('imitation/mistake-1');
+    await shot('imitation-drill');
+    for (let i = 0; i < 12 && !(await page.isVisible('.reasons button')); i++) { await key('Enter'); if (!(await page.isVisible('.reasons button'))) await key('ArrowRight'); }
+    await page.click('.reasons button:has-text("leaves the melody")');
+    await page.waitForSelector('#piano');
+    await key('d'); // as in Fux
+    await page.click('#revert');
+    await page.click('#check');
+    await page.waitForSelector('#panel .bad');
+    await shot('imitation-repair');
+  });
+
   await step('spot the mistake', async () => {
     await go('first-species/pupil-2'); // the mistake is in bar 7
     for (let i = 0; i < 6; i++) await key('ArrowRight');
@@ -368,7 +403,7 @@ try {
 
   await open(PHONE);
   await step('phone: everything has its place', async () => {
-    for (const path of ['first-species/fux-d-above', 'fifth-species/fux5-d-above', 'three-voices-first-species/d-upper', 'cantus-firmus/own-1']) {
+    for (const path of ['first-species/fux-d-above', 'fifth-species/fux5-d-above', 'three-voices-first-species/d-upper', 'imitation/fux-fifth', 'cantus-firmus/own-1']) {
       await go(path);
       await shot('phone-' + path.split('/')[1]);
       const { over, header, bar } = await page.evaluate(() => ({
