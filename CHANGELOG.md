@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.0 (25 December 2026)
+
+- New subject: three voices, fifth species, with ideas, examples, mistakes, practice, test and further practice, with Fux's six answers and two by Albrechtsberger. One voice has note lengths of your own.
+- Fux's lesson on it in full in English, with all his examples.
+- Further practice in first and second species for three voices has eleven more answers by Albrechtsberger, Cherubini and Fétis, and two exercises by Beethoven with the mistakes that Albrechtsberger and Haydn marked.
+- Short examples in fifth species now fit on a phone without scrolling.
+
 ## 0.24.0 (25 December 2026)
 
 - New subject: three voices, fourth species, with ideas, examples, mistakes, practice, test and further practice, with eight answers by Fux and eight by Bellermann, among them three in C, a mode that Fux leaves open here.
