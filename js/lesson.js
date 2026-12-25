@@ -21,7 +21,7 @@ function exampleCard(data) {
 
 function ruleSection(rule) {
   const section = el('section', 'rule', el('h2', '', rule.rule), el('p', '', rule.text), ...rule.examples.map(exampleCard),
-    rule.ear ? el('p', 'soft', ui.byEarOnly) : null);
+    rule.ear ? el('p', 'soft', rule.ear) : null);
   section.id = rule.id;
   return section;
 }

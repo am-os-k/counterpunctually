@@ -295,7 +295,7 @@
      "id": "groups",
      "text": "If a pattern comes back, you start counting, and the first note of each group stands out.",
      "marks": [],
-     "ear": true,
+     "ear": "This is advice, not a strict rule. The app doesn’t mark it in your exercises, so let your ear decide.",
      "examples": [
       {
        "good": false,
@@ -935,20 +935,20 @@
        "notes": [
         "C4",
         "E4",
-        "A4",
+        "F4",
         "G4",
         "E4",
         "A4",
         "G4",
-        "E4",
+        "A4",
         "F4",
         "E4",
         "D4",
         "C4"
        ],
        "bars": [
-        3,
-        6
+        6,
+        8
        ]
       },
       {
@@ -1188,20 +1188,22 @@
      "marks": [
       "perfectTwice"
      ],
-     "ear": true,
+     "ear": "This is advice, not a strict rule. The app doesn’t count your fifths and octaves, so let your ear decide.",
      "examples": [
       {
        "good": false,
        "say": "Only fifths and octaves. Every move is allowed, and still it sounds bare.",
        "notes": [
         "A4",
-        "C5",
+        "G4",
+        "B4",
         "A4",
         "C5"
        ],
        "cantus": [
-        "D4",
+        "A3",
         "C4",
+        "B3",
         "D4",
         "C4"
        ],
@@ -1209,21 +1211,24 @@
         1,
         2,
         3,
-        4
+        4,
+        5
        ]
       },
       {
        "good": true,
-       "say": "The same lower voice, now with a sixth and thirds.",
+       "say": "Fux’s own beginning over the same melody: after the octave only thirds and a sixth.",
        "notes": [
         "A4",
-        "A4",
+        "E4",
+        "G4",
         "F4",
         "E4"
        ],
        "cantus": [
-        "D4",
+        "A3",
         "C4",
+        "B3",
         "D4",
         "C4"
        ]
@@ -5032,8 +5037,8 @@
         "C5",
         "B4",
         "A4",
-        "C5",
-        "B4",
+        "F4",
+        "G4",
         "A4"
        ],
        "cantus": [
@@ -5989,7 +5994,7 @@
      "id": "trio-variety",
      "text": "Two versions of the same six bars. Both are correct, but the second middle voice moves more by step and touches A only once. Can you hear why Fux prefers it?",
      "marks": [],
-     "ear": true,
+     "ear": "Both versions follow the rules, so the app would mark neither. Let your ear decide.",
      "examples": [
       {
        "good": true,
@@ -8632,9 +8637,9 @@
        "say": "The line has movement but no harmony. In the second bar there is never a third.",
        "voices": {
         "upper": [
-         "A4",
-         "B4",
-         "C5",
+         "E5",
+         "F5",
+         "E5",
          "D5",
          "E5",
          "A4",
