@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.36.0 (25 December 2026)
+
+- Harmony, first part: figured bass with simple chords, after imitation. Ideas, four pages of examples, 11 exercises with mistakes, and 20 exercises on lines from Bach's chorales with his own figures. You write one or both middle voices and compare them with Bach's.
+- The score shows key signatures, upbeats, beams, pauses and figures under the bass.
+- Four voices: the row of buttons fits on a phone held upright, also with wide letters.
+
 ## 0.35.0 (25 December 2026)
 
 - First species: Examples now only has good and bad examples. The four sets of questions are a step of their own, "Intervals & motions", between Examples and Mistakes. So first species has seven steps; the other subjects keep six. Addresses and saved progress stay the same.
