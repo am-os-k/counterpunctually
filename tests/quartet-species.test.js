@@ -133,6 +133,7 @@ for (const data of drills) {
     assert.deepEqual(remarks(drill.draft).filter((m) => !known.includes(m)), []);
     assert.deepEqual(drill.mistakesIn(ex.answer), []);
     for (const m of [...drill.mistakes]) {
+      if (drill.found.includes(m)) continue; // named along with the one before, in a bar that both touch
       guessBar(drill, m.bar);
       assert.equal(drill.asking, m);
       nameAll(drill);
