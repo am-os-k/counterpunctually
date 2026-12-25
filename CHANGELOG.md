@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.39.2 (25 December 2026)
+
+- Your own bass: the sources now give page numbers, checked against scans of the books. Corrected: what Kirnberger says about dissonances, what Macpherson says about the bar line and leaps of an octave, and how often Bach keeps a bass note over the bar line. New example for the bar line rule.
+
 ## 0.39.1 (25 December 2026)
 
 - Your own bass: the rules now name their sources. Most are from Kirnberger, Bach's pupil, who wrote on this very task in 1776. The rule about the bar line is from Macpherson, 1907. The text also says where Bach is freer than Kirnberger's book.
