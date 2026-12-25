@@ -397,7 +397,8 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .four button.row { grid-template-columns: 1fr; gap: 0; }
 }
 @media (max-width: 500px) {
-  .four .transport { gap: 5px; }
+  .four .transport { gap: 5px; flex-wrap: wrap; }
+  .four #play { flex-shrink: 0; padding-inline: 10px; }
   .four #voices button { padding-inline: 4px; font-size: 0.85rem; }
 }
 @media (max-width: 380px) {
