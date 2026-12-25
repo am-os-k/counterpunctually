@@ -8,6 +8,7 @@ import * as florid from './florid.js';
 import * as trio from './trio.js';
 import * as trio2 from './trio2.js';
 import * as trio3 from './trio3.js';
+import * as trio4 from './trio4.js';
 import * as melody from './melody.js';
 import { slotsFrom } from './rhythm.js';
 
@@ -19,7 +20,7 @@ import { slotsFrom } from './rhythm.js';
 // "counts" lists remarks that count as mistakes in this drill.
 export function makeDrill(data, exercises) {
   const source = data.right ?? exercises.find((e) => e.id === data.from);
-  const rules = source?.voices ? [trio, trio2, trio3][(source.trio ?? 1) - 1] : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
+  const rules = source?.voices ? [trio, trio2, trio3, trio4][(source.trio ?? 1) - 1] : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
   const { check, make } = data.notes
     ? { check: melody.check, make: melody.makeMelody }
     : { check: rules.check, make: source?.voices ? trio.makeExercise : rules.makeExercise };

@@ -7,6 +7,7 @@ import * as florid from './florid.js';
 import * as three from './trio.js';
 import * as three2 from './trio2.js';
 import * as three3 from './trio3.js';
+import * as three4 from './trio4.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.js';
@@ -30,7 +31,7 @@ const chosen = await openItem(isExercise, here.find((e) => e.id === store.get('l
 
 const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
 const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
-const threeRules = [three, three2, three3][ex.trio - 1];
+const threeRules = [three, three2, three3, three4][ex.trio - 1];
 // A melody by itself and each species have their own rules.
 const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;
@@ -555,7 +556,7 @@ function trioPicture(l, hidden, marks) {
     }),
     rows: hidden ? [] : three.rowsOf(ex.tracks, ex.moving, (bar, at) => three.chordAt(ex, l, bar, at),
       (voice, bar) => marks.some((m) => /Parallel|Hidden/.test(m.id) && here(m, bar, voice) && m.voices.includes(2)),
-      (voice, bar, at) => marks.some((m) => /Fourth|[dD]issonance|Clash|Pass|Resolve/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
+      (voice, bar, at) => marks.some((m) => /Fourth|[dD]issonance|Clash|Pass|Resolve|[hH]eld4|prepared4|resolution4|Seventh/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
   };
 }
 
@@ -607,7 +608,7 @@ function barParts(i) {
 
   if (!n) {
     const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
-    const holding = trio ? ex.trio === 2 && ex.moving === slots[i].voice && slots[i].bar === ex.cantus.length - 2 && !slots[i].at && l[i - 1] : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
+    const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && slots[i].bar === ex.cantus.length - 2)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
     const none = mixed && guided() && settings.hints && !allowedNow().length;
     return [heading(''), mixed && i < LAST() ? el('p', '', t('chooseLength')) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
@@ -711,7 +712,7 @@ function trioParts(i, heading, back) {
   if (!marks.mistakes.some(here)) {
     const notes = [...new Set([...chord].reverse().filter(Boolean).map(pretty))].join(', ');
     const place = bar === 0 ? 'trioFirst' : bar === ex.cantus.length - 1 ? 'trioLast' : bar === ex.cantus.length - 2 ? 'trioClose' : null;
-    const special = ex.moving < 0 || !full ? null : bar === ex.cantus.length - 2 && tied(l, three.placeOf(ex, ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from?.step - n.step === 1 ? 'trio3Cambiata' : 'trio3Passing') : null;
+    const special = ex.moving < 0 || !full ? null : ex.trio === 4 && voice === ex.moving ? heldPlace(l, i, chord) : bar === ex.cantus.length - 2 && tied(l, three.placeOf(ex, ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from?.step - n.step === 1 ? 'trio3Cambiata' : 'trio3Passing') : null;
     parts.push(el('p', '', special ? words.place[special] : full ? fill(words.chord[three.chordKind(chord)], { notes }) : words.chord.open, full && !special && place ? ' ' + words.place[place] : ''));
     if (from) parts.push(el('p', '', moveText(from, n)));
   }
@@ -719,6 +720,13 @@ function trioParts(i, heading, back) {
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
   if (back) parts.push(back);
   return parts;
+}
+
+// The note that is held, or could be, in fourth species.
+function heldPlace(l, i, chord) {
+  const { bar, at } = places()[i];
+  if (!at) return !tied(l, i) ? null : three4.isSuspended(ex, bar, chord) ? 'trioSuspension' : 'heldConsonance';
+  return !three4.isPassing(ex, bar, chord, at) ? null : three4.isFourth(ex, bar, chord, at) ? 'trio4Fourth' : 'trioPassing';
 }
 
 // The panel of a drill: find the bar, give the reason, repair, check.

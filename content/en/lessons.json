@@ -117,9 +117,22 @@
     "more": "More melodies, answers and mistakes."
    }
   },
+  "trio4": {
+   "title": "Three voices, fourth species",
+   "about": "Held notes, now with a third voice that completes the chord.",
+   "done": "You have finished fourth species in three voices. You can hold a note until it becomes a dissonance, and you know which third note belongs beside it.",
+   "steps": {
+    "ideas": "Why a held note is only a late one.",
+    "examples": "Which note goes with each dissonance, how to hold and let go, and the close.",
+    "mistakes": "Listen to the first half of each bar.",
+    "practice": "First add the held voice, and then write two voices yourself.",
+    "test": "On your own, without help.",
+    "more": "More melodies, answers and mistakes."
+   }
+  },
   "moreVoices": {
    "title": "More in three and four voices",
-   "about": "The other species in three voices, and then four."
+   "about": "Fifth species in three voices, and then four voices."
   },
   "imitation": {
    "title": "Imitation",
@@ -8132,6 +8145,731 @@
    "title": "Write with any melody",
    "intro": "The same melodies again. One of your voices has quarter notes and the other has whole notes.",
    "write": "trio3",
+   "studies": "cantus-study"
+  },
+  "trio4-ideas": {
+   "title": "The ideas",
+   "html": "trio4-ideas",
+   "questions": [
+    {
+     "ask": "What is a held note, in Fux’s words?",
+     "answers": [
+      "A delay of the note that follows",
+      "A note that is louder than the others",
+      "A note that belongs to two chords"
+     ],
+     "right": 0,
+     "why": "“A ligature is nothing else than a delaying of the following note.” Everything else in the lesson grows from that."
+    },
+    {
+     "ask": "You hold a note over. Which note do you give to the third voice?",
+     "answers": [
+      "One that agrees with the held note",
+      "The one you would choose if nothing were held",
+      "Always the octave of the lowest note"
+     ],
+     "right": 1,
+     "why": "The chord is the same with and without the delay. That is why the third voice doesn’t care about it."
+    },
+    {
+     "ask": "Which note goes best with a held seventh?",
+     "answers": [
+      "The fifth",
+      "The third",
+      "The sixth"
+     ],
+     "right": 1,
+     "why": "With the third, the chord is complete as soon as the seventh steps down to the sixth. In the examples here, 23 of 24 sevenths have it."
+    },
+    {
+     "ask": "Which note should the third voice avoid?",
+     "answers": [
+      "The note that the dissonance is about to step to",
+      "The note a third above the lowest voice",
+      "The home note"
+     ],
+     "right": 0,
+     "why": "Then the note would already be there, and nobody has to wait for it any more. The octave of the lowest voice is the exception."
+    },
+    {
+     "ask": "Can a fourth prepare a held note?",
+     "answers": [
+      "Never",
+      "Yes, if it comes by step and the lowest voice stays where it is",
+      "Yes, always"
+     ],
+     "right": 1,
+     "why": "Joseph does it and marks it as doubtful, and Aloysius defends it. Bellermann explains how it works."
+    }
+   ]
+  },
+  "trio4-chords": {
+   "title": "Which notes belong together",
+   "intro": "Beside each held dissonance there is a third voice. Bellermann goes through them one by one, and the names of the intervals count from the lowest voice.",
+   "rules": [
+    {
+     "rule": "A seventh with a third",
+     "id": "trio4-with7",
+     "text": "The seventh steps down to the sixth. Give the other voice the third, or the octave if there is no way to the third.",
+     "marks": [
+      "trio4Double"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Fux’s second example. Two sevenths in a row, each with a third above.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "Bb4"
+        ],
+        "middle": [
+         "D4",
+         "D4",
+         "C4",
+         "C4",
+         "Bb3",
+         "Bb3"
+        ],
+        "lower": [
+         "F3",
+         "E3",
+         "D3",
+         "G3"
+        ]
+       },
+       "trio": 4,
+       "moving": "middle"
+      },
+      {
+       "good": true,
+       "say": "The octave in place of the third. Fux put a mark of doubt here, but the melody left no choice.",
+       "voices": {
+        "upper": [
+         "E5",
+         "E5",
+         "D5",
+         "D5"
+        ],
+        "middle": [
+         "G4",
+         "F4",
+         "A4"
+        ],
+        "lower": [
+         "E3",
+         "F3",
+         "F3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
+      }
+     ]
+    },
+    {
+     "rule": "A fourth with a fifth",
+     "id": "trio4-with4",
+     "text": "The fourth steps down to the third, and with the fifth that makes a full triad. The octave or the sixth is also possible.",
+     "marks": [
+      "trio4Double"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s first example.",
+       "voices": {
+        "upper": [
+         "D5",
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "A3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "C is in the middle voice already, before the D arrives there.",
+       "voices": {
+        "upper": [
+         "D5",
+         "D5",
+         "C5",
+         "B4"
+        ],
+        "middle": [
+         "F4",
+         "C4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "A3",
+         "G3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "middle"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A ninth with a third",
+     "id": "trio4-with9",
+     "text": "The ninth steps down to the octave. With a third beside it that sounds full. With the fifth it stays empty, and Bellermann asks you to avoid that altogether.",
+     "marks": [
+      "trio4Ninth"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bellermann, with C held over B♭.",
+       "voices": {
+        "upper": [
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "middle": [
+         "C4",
+         "C4",
+         "Bb3",
+         "Bb3"
+        ],
+        "lower": [
+         "A3",
+         "Bb3",
+         "G3"
+        ]
+       },
+       "trio": 4,
+       "moving": "middle"
+      },
+      {
+       "good": false,
+       "say": "The same ninth with a fifth. No third is heard in the whole bar.",
+       "voices": {
+        "upper": [
+         "F4",
+         "F4",
+         "F4"
+        ],
+        "middle": [
+         "C4",
+         "C4",
+         "Bb3",
+         "Bb3"
+        ],
+        "lower": [
+         "A3",
+         "Bb3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "middle",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "middle",
+        "lower"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "When the lowest voice is held",
+     "id": "trio4-low",
+     "text": "Now the lowest voice makes the dissonance, a second or a fourth below the others, and steps down out of it. Above the second, the fourth or the fifth sounds best.",
+     "marks": [
+      "trio4Seventh"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Fux’s third example, two seconds one after the other. D has a fourth above it as well, and C a fifth.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "middle": [
+         "D4",
+         "G3",
+         "G3",
+         "B3"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "C3",
+         "C3",
+         "B2",
+         "B2"
+        ]
+       },
+       "trio": 4,
+       "moving": "lower"
+      },
+      {
+       "good": false,
+       "say": "A seventh under the upper voice. It steps down into an octave, and that is forbidden in every kind of music, says Bellermann.",
+       "voices": {
+        "upper": [
+         "E4",
+         "F4",
+         "A4"
+        ],
+        "middle": [
+         "B3",
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "G3",
+         "G3",
+         "F3",
+         "F3"
+        ]
+       },
+       "trio": 4,
+       "moving": "lower",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "trio4-holding": {
+   "title": "Hold and let go",
+   "intro": "Prepare, hold, step down. A third voice changes nothing in that order, but it gives you one new freedom.",
+   "rules": [
+    {
+     "rule": "A dissonance is always held",
+     "id": "trio4-prepare",
+     "text": "In the first half of the bar a dissonance is only right when you hold it over from the bar before.",
+     "marks": [
+      "notHeld4"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s answer in Phrygian. The held E comes down by a leap, because it is a consonance. The C becomes a fourth and steps down.",
+       "voices": {
+        "upper": [
+         "E5",
+         "E5",
+         "C5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "middle": [
+         "E4",
+         "C4",
+         "D4",
+         "G4"
+        ],
+        "lower": [
+         "E3",
+         "A3",
+         "G3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "The C is struck and not held. It takes the listener by surprise.",
+       "voices": {
+        "upper": [
+         "E5",
+         "E5",
+         "D5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "middle": [
+         "E4",
+         "B3",
+         "D4",
+         "G4"
+        ],
+        "lower": [
+         "E3",
+         "G3",
+         "G3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper",
+       "bars": [
+        3
+       ],
+       "wrong": [
+        "upper"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Step down to a consonance",
+     "id": "trio4-resolve",
+     "text": "From the dissonance the line steps down, and the note it reaches agrees with both other voices.",
+     "marks": [
+      "resolution4"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Bellermann’s answer in C. The C becomes a seventh, and steps down to B.",
+       "voices": {
+        "upper": [
+         "E4",
+         "F4",
+         "G4"
+        ],
+        "middle": [
+         "C4",
+         "C4",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "middle"
+      },
+      {
+       "good": false,
+       "say": "The line steps up from the seventh.",
+       "voices": {
+        "upper": [
+         "E4",
+         "F4",
+         "G4"
+        ],
+        "middle": [
+         "C4",
+         "C4",
+         "D4",
+         "D4"
+        ],
+        "lower": [
+         "A2",
+         "D3",
+         "B2"
+        ]
+       },
+       "trio": 4,
+       "moving": "middle",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "middle"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The fourth that prepares itself",
+     "id": "trio4-fourth",
+     "text": "The note you are going to hold has to be a consonance. There is one exception: it may be a fourth above the lowest voice, if you come to it by step and the lowest voice stays on its note.",
+     "marks": [
+      "unprepared4"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bars 2 to 5 of Fux’s first example, the place that Joseph marked. The C is a fourth twice, because the G in the lowest voice stays.",
+       "voices": {
+        "upper": [
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "lower": [
+         "D3",
+         "G3",
+         "G3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "Now the lowest voice moves on. The fourth prepares a seventh, and the ear has nothing to hold on to.",
+       "voices": {
+        "upper": [
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "F4",
+         "G4"
+        ],
+        "lower": [
+         "D3",
+         "G3",
+         "D3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper",
+       "bars": [
+        2,
+        3
+       ],
+       "wrong": [
+        "upper"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "What a held note can’t hide",
+     "id": "trio4-hide",
+     "text": "Take the delay away, and octaves behind it are still octaves. With fifths Fux is milder: the held note saves them.",
+     "marks": [
+      "heldParallel4"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "D over D, a ninth, and then C over C. The two octaves are still there.",
+       "voices": {
+        "upper": [
+         "D5",
+         "D5",
+         "C5",
+         "B4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper",
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "A over D, a sixth, and then G over C. Good authors accept these fifths, says Aloysius.",
+       "voices": {
+        "upper": [
+         "A4",
+         "A4",
+         "G4",
+         "G4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "C3",
+         "B2"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
+      }
+     ]
+    }
+   ]
+  },
+  "trio4-ends": {
+   "title": "Beginning and end",
+   "intro": "The held line comes in late, and it ends with the most famous dissonance of all.",
+   "rules": [
+    {
+     "rule": "Begin after a rest",
+     "id": "trio4-start",
+     "text": "The held voice begins with half a bar of rest. If it is the lowest, one of the others is the bass until it comes in.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning that Fux gives in Joseph’s third example. The low D in the middle voice is the bass for a moment.",
+       "voices": {
+        "upper": [
+         "D4",
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "middle": [
+         "D3",
+         "D4",
+         "G3",
+         "G3",
+         "B3"
+        ],
+        "lower": [
+         "F3",
+         "F3",
+         "D3",
+         "D3",
+         "C3",
+         "C3",
+         "B2",
+         "B2"
+        ]
+       },
+       "trio": 4,
+       "moving": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "Hold the home note into the close",
+     "id": "trio4-close",
+     "text": "Hold the note into the last bar but one and step down to the leading note. All sixteen answers by Fux and Bellermann in this part keep the tie to the very end.",
+     "marks": [
+      "trio4Close"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s second example, with a seventh.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F#4"
+        ],
+        "middle": [
+         "D4",
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "lower": [
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "middle"
+      },
+      {
+       "good": true,
+       "say": "The close of the third, in the lowest voice. A fourth stands above the held D.",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "A3",
+         "G3",
+         "F#3"
+        ],
+        "lower": [
+         "D3",
+         "D3",
+         "C#3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "lower"
+      }
+     ]
+    }
+   ]
+  },
+  "trio4-more": {
+   "title": "Further practice",
+   "intro": "“This exercise, the chief ornament of composition, I commend to you above all,” says Fux.",
+   "groups": {
+    "melodies": "Two voices with any melody",
+    "answers": "With an answer by Fux or Bellermann",
+    "one": "Add one voice",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "trio4-melodies": {
+   "title": "Write with any melody",
+   "intro": "The same melodies again. One of your voices has held notes and the other has whole notes.",
+   "write": "trio4",
    "studies": "cantus-study"
   },
   "imitation-ideas": {

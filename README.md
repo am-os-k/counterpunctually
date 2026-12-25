@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, and first, second and third species for three voices. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. Imitation and canon have only their ideas so far.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, and first to fourth species for three voices. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. Imitation and canon have only their ideas so far.
 
 ## Start it
 
@@ -29,6 +29,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/trio2.js` | the rules of second species in three voices |
 | `js/trio-line.js` | the engine for one moving voice against two whole notes: checks a line note by note and searches for allowed notes |
 | `js/trio3.js` | the rules of third species in three voices |
+| `js/trio4.js` | the rules of fourth species in three voices |
 | `js/florid.js`, `js/rhythm.js` | the rules of fifth species, and its note lengths |
 | `js/drills.js` | spot the mistake |
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |

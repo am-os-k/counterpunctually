@@ -8,6 +8,7 @@
  "trioTitle": "{mode}, melody in the {voice} voice",
  "trioHalvesTitle": "{mode}, half notes in the {voice} voice",
  "trioQuartersTitle": "{mode}, quarter notes in the {voice} voice",
+ "trioHeldTitle": "{mode}, held notes in the {voice} voice",
  "trioOneTitle": "{mode}, add the {voice} voice",
  "modeNames": {
   "D": "Dorian",
