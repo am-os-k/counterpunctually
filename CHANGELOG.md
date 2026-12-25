@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.1 (25 December 2026)
+
+- Further practice in first species for four voices has two more historical answers, by Albrechtsberger and Cherubini.
+
 ## 0.27.0 (25 December 2026)
 
 - New subject: four voices, first species, with ideas, examples, mistakes, practice, test and further practice, with Fux's eleven answers.
