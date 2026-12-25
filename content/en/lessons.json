@@ -818,36 +818,44 @@
      "examples": [
       {
        "good": false,
-       "say": "From D up to a high G: an eleventh.",
+       "say": "A melody by Bellermann with its high point moved up a fourth. From A up to a high D: an eleventh.",
        "notes": [
         "D4",
-        "A4",
-        "G4",
-        "C5",
+        "C4",
+        "A3",
+        "B3",
+        "C4",
+        "E4",
+        "D4",
         "D5",
-        "G5",
-        "F5",
-        "E5"
+        "C5",
+        "A4",
+        "F4",
+        "E4",
+        "D4"
        ],
        "bars": [
-        1,
-        6
+        3,
+        8
        ]
       },
       {
        "good": true,
-       "say": "Fux’s Phrygian melody covers exactly an octave.",
+       "say": "As Bellermann wrote it, from A to A: exactly an octave.",
        "notes": [
-        "E4",
-        "C4",
         "D4",
         "C4",
         "A3",
+        "B3",
+        "C4",
+        "E4",
+        "D4",
         "A4",
         "G4",
         "E4",
         "F4",
-        "E4"
+        "E4",
+        "D4"
        ]
       }
      ]
@@ -1477,12 +1485,12 @@
        "good": false,
        "say": "From a third into a fifth, both upwards.",
        "notes": [
-        "F4",
-        "B4"
+        "E4",
+        "A4"
        ],
        "cantus": [
-        "D4",
-        "E4"
+        "C4",
+        "D4"
        ],
        "bars": [
         1,
@@ -1493,16 +1501,16 @@
        "good": false,
        "say": "Why it matters: fill in the leap, as a singer might with quicker notes, and two fifths come out in a row.",
        "notes": [
+        "E4",
         "F4",
         "G4",
-        "A4",
-        "B4"
+        "A4"
        ],
        "cantus": [
-        "D4",
-        "D4",
-        "D4",
-        "E4"
+        "C4",
+        "C4",
+        "C4",
+        "D4"
        ],
        "bars": [
         3,
@@ -1513,12 +1521,12 @@
        "good": true,
        "say": "The same fifth, reached by contrary motion.",
        "notes": [
-        "A4",
-        "B4"
+        "G4",
+        "A4"
        ],
        "cantus": [
-        "F4",
-        "E4"
+        "E4",
+        "D4"
        ]
       }
      ]
@@ -1711,16 +1719,16 @@
        "good": false,
        "say": "Four thirds in a row.",
        "notes": [
-        "F4",
-        "G4",
-        "A4",
-        "B4"
-       ],
-       "cantus": [
-        "D4",
         "E4",
         "F4",
-        "G4"
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "E4",
+        "F4"
        ],
        "bars": [
         1,
@@ -1733,16 +1741,16 @@
        "good": true,
        "say": "The same lower voice, with more variety.",
        "notes": [
-        "F4",
-        "G4",
-        "D5",
-        "B4"
-       ],
-       "cantus": [
-        "D4",
         "E4",
         "F4",
-        "G4"
+        "C5",
+        "A4"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "E4",
+        "F4"
        ]
       }
      ]
@@ -3267,11 +3275,11 @@
         "B4",
         "A4",
         "G4",
-        "F4"
+        "A4"
        ],
        "cantus": [
         "C4",
-        "D4"
+        "F4"
        ],
        "slots": 4,
        "bars": [
@@ -3428,15 +3436,15 @@
        "good": false,
        "say": "A fifth on the fourth note, and another right after it.",
        "notes": [
-        "A4",
+        "G4",
+        "E4",
         "F4",
         "G4",
-        "A4",
-        "B4"
+        "A4"
        ],
        "cantus": [
-        "D4",
-        "E4"
+        "C4",
+        "D4"
        ],
        "slots": 4,
        "bars": [
@@ -3448,15 +3456,15 @@
        "good": true,
        "say": "The same bar, now leading down to a third.",
        "notes": [
-        "A4",
+        "G4",
+        "E4",
         "F4",
         "G4",
-        "A4",
-        "G4"
+        "F4"
        ],
        "cantus": [
-        "D4",
-        "E4"
+        "C4",
+        "D4"
        ],
        "slots": 4
       },
@@ -3465,8 +3473,8 @@
        "say": "Both voices go up into the fifth.",
        "notes": [
         "F4",
-        "G4",
         "A4",
+        "D5",
         "B4",
         "C5"
        ],
@@ -3767,25 +3775,25 @@
        "good": false,
        "say": "The same figure three times. Bellermann calls this dull.",
        "notes": [
-        "G4",
-        "A4",
+        "D5",
+        "E5",
+        "F5",
+        "D5",
+        "C5",
+        "D5",
+        "E5",
+        "C5",
         "B4",
-        "G4",
-        "F4",
-        "G4",
-        "A4",
-        "F4",
-        "E4",
-        "F4",
-        "G4",
-        "E4",
-        "F4"
+        "C5",
+        "D5",
+        "B4",
+        "C5"
        ],
        "cantus": [
+        "F4",
         "E4",
         "D4",
-        "C4",
-        "D4"
+        "E4"
        ],
        "slots": 4,
        "bars": [
@@ -3876,7 +3884,7 @@
        "say": "The second bar begins with a unison.",
        "notes": [
         "A4",
-        "B4",
+        "Bb4",
         "A4",
         "G4",
         "F4"
@@ -4981,7 +4989,7 @@
        ],
        "cantus": [
         "A3",
-        "F3"
+        "E4"
        ],
        "start": 0,
        "bars": [
@@ -5008,8 +5016,8 @@
         "B4",
         "A4",
         "C5",
-        "D5",
-        "E5"
+        "B4",
+        "A4"
        ],
        "cantus": [
         "A3",
@@ -6398,7 +6406,7 @@
          "G4",
          "F4",
          "G4",
-         "C4"
+         "E4"
         ],
         "middle": [
          "C4",
@@ -6408,7 +6416,7 @@
         "lower": [
          "F3",
          "D3",
-         "F3"
+         "A3"
         ]
        },
        "trio": 2,
@@ -6971,8 +6979,8 @@
         ],
         "middle": [
          "D4",
-         "C4",
          "B3",
+         "G3",
          "A3",
          "B3"
         ],
@@ -7040,7 +7048,7 @@
          "E4",
          "A4",
          "G4",
-         "A4"
+         "F4"
         ],
         "middle": [
          "A3",
@@ -7628,7 +7636,7 @@
         "upper": [
          "F4",
          "F4",
-         "F4"
+         "G4"
         ],
         "middle": [
          "C4",
@@ -7639,7 +7647,7 @@
         "lower": [
          "A3",
          "Bb3",
-         "D3"
+         "G3"
         ]
        },
        "trio": 4,
@@ -8613,26 +8621,23 @@
          "D5",
          "E5",
          "A4",
-         "E5",
-         "D5",
-         "C5",
          "B4",
-         "A4"
+         "C5"
         ],
         "middle": [
          "F4",
          "E4",
-         "F4"
+         "A4"
         ],
         "lower": [
          "D3",
          "A2",
-         "D3"
+         "F2"
         ]
        },
        "trio": 5,
        "moving": "upper",
-       "rhythm": "qqqq qqh qqqq",
+       "rhythm": "qqqq hqq h",
        "start": 0,
        "bars": [
         2
@@ -9116,7 +9121,7 @@
          "F4"
         ],
         "second": [
-         "Bb3",
+         "A3",
          "C4",
          "A3"
         ],
@@ -9126,7 +9131,7 @@
          "F3"
         ],
         "fourth": [
-         "Bb2",
+         "D3",
          "G2",
          "D3"
         ]
@@ -9323,7 +9328,7 @@
        "voices": {
         "first": [
          "E4",
-         "D4"
+         "E4"
         ],
         "second": [
          "C4",

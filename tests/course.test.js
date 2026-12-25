@@ -60,6 +60,14 @@ test('the ideas have a text, and each question has a right answer and a reason',
 
 // What the checker says about a few bars taken by themselves. The rules for beginning and ending
 // only count when the example is about them.
+// Remarks that belong to the mistake itself, or that a historical example brings along. Any other remark in a bad example
+// is a second fault, and you would hear it without being told.
+const COMES_ALONG = {
+  leaps: ['leapNotTurned', 'wideRange'], closein: ['farApart'], 'trio2-close': ['trioTwice'], 'trio3-close': ['leadingNoteUp', 'trio3Back', 'trioTwice'],
+  'trio-pairs': ['trioAllSame'], 'trio-leaps': ['trioAllSame', 'trioHiddenBass'], 'trio-unison': ['trioAllSame'], 'trio4-with9': ['trioBare'], 'trio4-low': ['trio4Double'],
+  'trio4-prepare': ['trioApart'], 'trio5-oblique': ['trioAllSame'], 'trio5-full': ['trioHiddenBass'], 'quartet-double': ['earlyLeadingNote'], 'quartet-end': ['quartetApart', 'quartetCrossing'],
+};
+const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside']; // these say nothing about a few bars
 const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',
   'trioStart', 'trioEnd', 'trioMinorEnd', 'trioRaisedEnd', 'trioClose', 'quartetStart', 'quartetEnd', 'quartetMinorEnd', 'quartetClose', 'quartetUnison', 'quartetNoThird', 'quartetThin'];
 function findings({ notes, cantus, below, slots, rhythm, start, voices, trio, moving, final }, rule) {
@@ -122,6 +130,7 @@ for (const [name, page] of Object.entries(pages)) {
           if (rule.marks.length && !rule.ear) assert.ok(hits.length, 'found: ' + shown);
           assert.ok(example.bars?.length, 'a bad example shows where it goes wrong');
           if (!rule.id.match(/hidden/) && !(rule.id === 'beats' && !example.slots)) assert.deepEqual(mistakes.filter((id) => !rule.marks.includes(id)), [], 'and nothing else is wrong: ' + shown);
+          if (!rule.ear) assert.deepEqual(weak.filter((id) => ![...rule.marks, ...WHOLE, ...(COMES_ALONG[rule.id] ?? [])].includes(id)), [], 'and nothing else is worth a remark: ' + shown);
         }
       }
     });

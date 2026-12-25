@@ -215,10 +215,20 @@ try {
     await page.waitForSelector('.reasons button');
     for (let i = 0; i < 4 && await page.locator('.reasons button:not(:disabled)').count(); i++) await page.locator('.reasons button:not(:disabled)').first().click();
     await page.waitForSelector('#tools:not([hidden])');
+    assert.ok(!(await page.isVisible('#revert')));
     await key('c');
+    await page.click('#revert'); // back to the line with the mistake
+    assert.ok(!(await page.isVisible('#revert')));
+    await page.click('#undo');
+    assert.ok(await page.isVisible('#revert'));
     await page.click('#check');
-    await page.waitForSelector('#panel h2');
+    await page.waitForSelector('#panel h2.good');
     await shot('drill');
+    // Next stays where it is while you look at the other versions.
+    for (const view of ['draft', 'fux', 'mine']) {
+      await page.click(`[data-view=${view}]`);
+      assert.ok(await page.isVisible('.transport #ahead a.main'), 'Next is there in the view ' + view);
+    }
   });
 
   await step('only the mistake of the chosen bar is marked in the list', async () => {
@@ -251,7 +261,7 @@ try {
     await page.locator('#panel .row').last().click();
     assert.equal(await selected(), 13);
     await shot('list');
-    await page.click('#panel button.main');
+    await page.click('.transport #check'); // Correct the line
     await page.waitForSelector('#piano');
     await key('b');
     await page.click('#check');
@@ -260,7 +270,7 @@ try {
     // The better line of third species has a note less, and begins after a rest.
     await go('third-species/albrechtsberger-below');
     await page.click('#panel button:has-text("Show all mistakes")');
-    await page.click('#panel button.main');
+    await page.click('.transport #check'); // Correct the line
     await page.click('#check');
     await page.click('[data-view=fux]');
     await page.waitForSelector('#panel h2:has-text("Bar 1")');

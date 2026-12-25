@@ -174,7 +174,11 @@ export function onward(e, className = 'button main') {
   const step = stepOf(e);
   const here = path.indexOf(e);
   const list = step.groups.find((g) => g.page && g.page !== e && g.items.includes(e))?.page;
-  if (list) return [link(addressOf(list), className, t(list.faulty ? 'backToLines' : 'backToMelodies'))];
+  if (list) {
+    const back = link(addressOf(list), className, t(list.faulty ? 'backToLines' : 'backToMelodies'));
+    back.dataset.short = t('backShort');
+    return [back];
+  }
   if (here < 0) return [link(addressOf(byId(step.page)), className, t('backToMore'))]; // further practice
   const next = path[here + 1];
   const after = next && stepOf(next);
