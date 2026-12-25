@@ -231,6 +231,24 @@ try {
     }
   });
 
+  await step('a reason that comes close is explained, and a second one that is true is asked for', async () => {
+    await go('exercise.html?exercise=find-three');
+    for (let i = 0; i < 6; i++) await key('ArrowRight');
+    await key('Enter');
+    await page.click('.reasons button:has-text("leaps a tritone")');
+    assert.match(await page.locator('#panel p.bad').innerText(), /C to F♯ is a tritone.*E comes in between/);
+    await go('exercise.html?exercise=trio-pupil-2');
+    const unison = page.locator('.reasons button', { hasText: 'Two voices sing the same note' }), choosing = page.locator('#panel h2:has-text("Bar 9")');
+    for (let i = 0; i < 8; i++) await key('ArrowRight');
+    await key('Enter');
+    await choosing.waitFor();
+    await unison.click();
+    await page.waitForSelector('.reasons button.right:disabled');
+    await page.locator('.reasons button:not(:disabled)', { hasText: /clash|fourth|chord/ }).first().click(); // a wrong one
+    await page.click('#panel button:has-text("Show me")');
+    await page.waitForSelector('#panel:has-text("Also true in bar 9")');
+  });
+
   await step('only the mistake of the chosen bar is marked in the list', async () => {
     await go('first-species/mixed-2');
     for (let i = 0; i < 40 && !(await page.locator('#piano').isVisible()); i++) {

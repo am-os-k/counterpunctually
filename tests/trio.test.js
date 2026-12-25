@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { VOICES, makeExercise, check, judge, openAt, placeOf, chordAt, chordKind } from '../js/trio.js';
-import { makeDrill, allFound, guessBar, guessReason } from '../js/drills.js';
+import { makeDrill, allFound, guessBar } from '../js/drills.js';
+import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
@@ -110,7 +111,7 @@ for (const data of drills) {
       // Any of the voices will do, when you point at the bar.
       guessBar(drill, bar(m.bar));
       assert.equal(drill.asking, m);
-      assert.ok(guessReason(drill, m.id));
+      nameAll(drill);
     }
     assert.ok(allFound(drill));
   });

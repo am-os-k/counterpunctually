@@ -157,7 +157,9 @@ function noteMarks(ex, i, n) {
   if (outside && !isFlatB) add('sharpInMelody');
   if (i === 0 && n.midi !== ex.home.midi) add('melodyStart');
   if (i === last && n.midi !== ex.home.midi) add('melodyEnd');
-  if (i === last - 1 && (n.step !== ex.home.step + 1 || outside)) add('melodyClose');
+  // "to" says that the mistake goes on into the last bar.
+  if (i === last - 1 && Math.abs(n.step - ex.home.step) > 1) marks.push({ id: 'melodyCloseLeap', level: 'mistake', bar: i, to: last, home: ex.home });
+  else if (i === last - 1 && (n.step !== ex.home.step + 1 || outside)) marks.push({ id: 'melodyClose', level: 'mistake', bar: i, to: last, home: ex.home });
   return marks;
 }
 

@@ -14,6 +14,7 @@ import * as quartet from './quartet.js';
 import * as melody from './melody.js';
 import { rangeAround } from './melody.js';
 import { slotsFrom } from './rhythm.js';
+import { touches, trueReasons, nearMiss } from './reasons.js';
 
 // data: { id, changes, choices } and the correct line it starts from, either
 // "from" (an exercise by Fux) or "notes" (one of his melodies).
@@ -43,14 +44,16 @@ export function makeDrill(data, exercises) {
     slots = [...slots.slice(0, before), ...slotsFrom(data.florid.rhythm).map((s) => ({ ...s, voice: ex.moving })), ...slots.slice(after)];
   }
   if (data.list) return listedDrill(data, ex, draft.map((n, i) => (data.struck?.includes(i + 1) ? { ...n, again: true } : n)), slots, check);
+  const allMarks = (line, slots) => check(ex.trio ? trio.withPlaces(ex, slots) : { ...ex, slots }, line);
   const mistakesIn = (line, slots = ex.slots) => {
-    const { mistakes, weak } = check(ex.trio ? trio.withPlaces(ex, slots) : { ...ex, slots }, line);
+    const { mistakes, weak } = allMarks(line, slots);
     return [...mistakes, ...weak.filter((m) => data.counts?.includes(m.id))];
   };
-  return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft, slots), ...atStart() };
+  const { mistakes, weak } = allMarks(draft, slots);
+  return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft, slots), marks: [...mistakes, ...weak], ...atStart() };
 }
 
-const atStart = () => ({ found: [], asking: null, wrong: [], fine: null, missed: false, shown: false });
+const atStart = () => ({ found: [], asking: null, said: [], wrong: [], near: null, also: [], fine: null, missed: false, shown: false });
 
 function listedDrill(data, right, draft, slots, check) {
   // You write in the places of the faulty line. The better one can have other places.
@@ -75,34 +78,50 @@ function listedDrill(data, right, draft, slots, check) {
   return { ...data, ex, draft, slots, mistakesIn, mistakes, ...atStart() };
 }
 
-export const allFound = (drill) => drill.found.length === drill.mistakes.length;
+export const allFound = (drill) => !drill.asking && drill.found.length === drill.mistakes.length;
 
 // "The mistake is in this bar." A mistake between bars counts in each of them.
 export function guessBar(drill, bar) {
   const { slots } = drill; // with several notes in a bar, any of them will do
   const same = (i) => (slots && i != null ? slots[i].bar === slots[bar].bar : i === bar);
-  const here = (list) => list.find((m) => same(m.bar)) ?? list.find((m) => same(m.from) || m.bars?.some(same));
+  const here = (list) => list.find((m) => same(m.bar)) ?? list.find((m) => same(m.from) || same(m.to) || m.bars?.some(same));
   const open = here(drill.mistakes.filter((m) => !drill.found.includes(m)));
   drill.wrong = [];
+  drill.said = [];
+  drill.near = null;
+  drill.also = [];
   drill.askedAt = bar;
   drill.asking = open ?? null;
+  // What you found here before still holds, so you don't have to name it again.
+  const stillOpen = openHere(drill).map((m) => m.id);
+  if (open) drill.said = [...new Set(drill.found.filter((m) => touches(drill, m)).map((m) => m.id))].filter((id) => !stillOpen.includes(id));
   drill.fine = open ? null : here(drill.found) ? 'already' : bar;
   if (typeof drill.fine === 'number') drill.missed = true;
 }
 
+// The reasons that are true in the bar you chose. In a line with a teacher's own list, those are his mistakes there.
+function reasonsHere(drill) {
+  if (!drill.list) return trueReasons(drill);
+  return [...new Set(openHere(drill).map((m) => m.id))];
+}
+// The mistakes in this bar that you haven't found yet.
+const openHere = (drill) => drill.mistakes.filter((m) => !drill.found.includes(m) && (m === drill.asking || touches(drill, m)));
+
 // "This is what is wrong with it." Returns whether that was right.
+// More than one reason can be true. Then "said" has the ones you named, and "asking" stays until you have them all.
 export function guessReason(drill, id) {
-  // With two mistakes in one bar, either answer is right.
-  const { slots, askedAt } = drill;
-  const there = (m) => m.bars?.some((i) => (slots ? slots[i].bar === slots[askedAt]?.bar : i === askedAt));
-  if (drill.list) drill.asking = drill.mistakes.find((m) => m.id === id && !drill.found.includes(m) && there(m)) ?? drill.asking;
-  if (id !== drill.asking.id) {
+  const reasons = reasonsHere(drill);
+  drill.near = null;
+  if (!reasons.includes(id)) {
     drill.wrong.push(id);
+    drill.near = (!drill.list && nearMiss(drill, id)) || ['drillNotThat', {}];
     drill.missed = true;
     return false;
   }
-  drill.found.push(drill.asking);
-  drill.asking = null;
+  drill.said.push(id);
+  const named = openHere(drill).filter((m) => m.id === id);
+  if (named.length) drill.found.push(named.includes(drill.asking) ? drill.asking : named[0]);
+  if (reasons.every((reason) => drill.said.includes(reason))) drill.asking = null;
   return true;
 }
 
@@ -116,9 +135,11 @@ export function showAll(drill) {
 // "Show me": gives away the next mistake.
 export function showNext(drill) {
   drill.shown = true;
-  drill.asking = drill.asking ?? drill.mistakes.find((m) => !drill.found.includes(m));
-  const mistake = drill.asking;
-  drill.found.push(mistake);
+  // The other reasons that are true in this bar are given away too.
+  if (drill.asking && !drill.list) drill.also = trueReasons(drill).filter((id) => id !== drill.asking.id && !drill.said.includes(id));
+  const here = drill.asking && openHere(drill)[0]; // none left if you only miss a second reason for the same mistake
+  const mistake = here || drill.asking || drill.mistakes.find((m) => !drill.found.includes(m));
+  if (!drill.found.includes(mistake)) drill.found.push(mistake);
   drill.asking = null;
   drill.fine = null;
   return mistake;

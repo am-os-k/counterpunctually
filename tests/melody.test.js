@@ -34,6 +34,7 @@ test('every kind of mistake is found', () => {
   assert.deepEqual(found({ 1: 'E4' }), ['melodyStart']);
   assert.deepEqual(found({ 11: 'F4' }), ['melodyEnd']);
   assert.deepEqual(found({ 10: 'C4' }), ['melodyClose']);
+  assert.deepEqual(found({ 10: 'G4' }), ['melodyCloseLeap']);
   assert.deepEqual(found({ 4: 'E4' }), ['repeated']);
   assert.deepEqual(found({ 4: 'F#4' }), ['sharpInMelody']);
   assert.deepEqual(found({ 6: 'C4' }), ['majorSixthLeap']);
@@ -47,7 +48,7 @@ const drillMistakes = {
   'leaps-1': 'tritoneLeap 8-9', 'leaps-2': 'majorSixthLeap 7-8', 'leaps-3': 'leapNotTurned 7',
   'shape-1': 'twoPeaks 7', 'shape-2': 'twoLeaps 3', 'ending-1': 'melodyClose 10',
   'find-repeat': 'repeated 9-10', 'find-outline': 'tritoneOutline 12', 'find-chord': 'chord 7', 'find-down': 'sixthDown 4-5',
-  'find-two': 'repeated 9-10, leapNotTurned 4', 'find-three': 'repeated 3-4, sharpInMelody 7, melodyClose 13',
+  'find-two': 'repeated 9-10, leapNotTurned 4', 'find-three': 'repeated 3-4, sharpInMelody 7, melodyCloseLeap 13',
 };
 for (const data of all.filter((e) => e.changes)) {
   test(`${data.id} has exactly the intended mistakes`, () => {
@@ -93,7 +94,7 @@ test('B flat belongs to Dorian and Lydian only', () => {
 });
 
 test('every mark of a melody has an explanation', () => {
-  for (const id of ['melodyStart', 'melodyEnd', 'melodyClose', 'sharpInMelody', 'repeated', 'wideRange', 'noLeaps', 'chord', 'octaveDownMelody']) assert.ok(lessons.marks[id], id);
+  for (const id of ['melodyStart', 'melodyEnd', 'melodyClose', 'melodyCloseLeap', 'sharpInMelody', 'repeated', 'wideRange', 'noLeaps', 'chord', 'octaveDownMelody']) assert.ok(lessons.marks[id], id);
   for (const id of ['tritoneLeap', 'chromaticStep', 'awkwardLeap', 'tooWideLeap', 'seventhLeap', 'majorSixthLeap', 'sixthDown', 'octaveDown', 'flatDown', 'twoLeaps', 'leapNotTurned', 'twoPeaks', 'tritoneOutline', 'manyLeaps', 'deadEnd']) assert.ok(species.marks[id], id);
 });
 
