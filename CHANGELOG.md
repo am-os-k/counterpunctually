@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.26.0 (25 December 2026)
+
+- Albrechtsberger's seven faulty lines are now exercises. Find his fictive mistakes yourself or let them all be shown, choose a bar to see what is wrong there, and then correct the line.
+- Choose a bar in any example and it plays from there. A speed control appears beside it.
+- In a list of mistakes, the one that belongs to the chosen bar is marked.
+- Mistakes that Fux made up for the pupil in his book are no longer called real.
+
 ## 0.25.0 (25 December 2026)
 
 - New subject: three voices, fifth species, with ideas, examples, mistakes, practice, test and further practice, with Fux's six answers and two by Albrechtsberger. One voice has note lengths of your own.
