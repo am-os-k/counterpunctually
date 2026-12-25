@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.0 (25 December 2026)
+
+- Four voices, second to fifth species: ideas, examples, 64 mistakes to find, practice, test and further practice, with Fux's own answers, and his four lessons in English with pictures from the 1725 print.
+- Treble clef for every voice that doesn't go below G3, the violin's lowest note, in all lessons, examples and exercises. Notes still to be written count too.
+- At the beginning of three voices, an optional link to Open Music Theory's page on triads.
+
 ## 0.32.0 (25 December 2026)
 
 - Find the mistakes: when two reasons are true for a bar, both count, and the app asks for the other one. A reason that comes close gets a line on why it isn't the one. A last note that is reached by a leap has its own reason.
