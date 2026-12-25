@@ -17,7 +17,7 @@ import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from '
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
-import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
+import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
 import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
 import { ui, words, lessons, faulty, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, onward, t } from './content.js';
 import { drawPath } from './path.js';
@@ -544,7 +544,7 @@ async function startPlaying(from = 0, loopFrom = from) {
   drawPlay();
   const token = (startPlaying.token = {});
   notify(t('loading'));
-  try { await loadInstrument(settings.sound); } catch { stopPlaying(); return notify(t('soundFailed')); }
+  try { await loadChosen(settings); } catch { stopPlaying(); return notify(t('soundFailed')); }
   notify('');
   if (startPlaying.token !== token) return; // stopped while loading
   soundFrom(first, length);
@@ -570,7 +570,7 @@ function stopPlaying() {
 
 const playFrom = () => (wholeBar() ? barStart(state.selected) : state.selected);
 
-// After a change of sound, speed or voice: carry on from the bar that is playing.
+// After a change of speed or voice: carry on from the bar that is playing.
 const replay = () => state.playing !== null && startPlaying(state.playing, state.loopFrom);
 
 const togglePlaying = () => (state.playing === null ? startPlaying() : stopPlaying());
@@ -1268,7 +1268,13 @@ $('#bpm').onchange = () => { saveSettings(); replay(); };
 $('#bpm').setAttribute('aria-label', t('tempo'));
 showBpm();
 $('#sound').value = settings.sound;
-$('#sound').onchange = (e) => { settings.sound = e.target.value; saveSettings(); if (state.playing !== null) replay(); else sound([state.explain]); };
+$('#sound').onchange = async (e) => {
+  const worked = await chooseSound(settings, e.target.value);
+  $('#sound').value = settings.sound;
+  if (!worked) return notify(t('soundFailed'));
+  saveSettings();
+  if (state.playing === null) sound([state.explain]);
+};
 $('#hints').checked = settings.hints;
 $('#hints').onchange = (e) => { settings.hints = e.target.checked; saveSettings(); draw(); };
 $('#fold').onclick = () => { settings.piano = !settings.piano; saveSettings(); drawControls(); };
@@ -1329,6 +1335,9 @@ function placeTools() {
   // Three voices have more buttons, so upright the speed goes there too.
   if (sideways.matches || (narrow.matches && trio)) $('#options .menu').prepend($('.tempo'));
   else $('#voices').after($('.tempo'));
+  // The sound stands beside the speed. On a phone there is no room for it, so there it is in Options.
+  if (sideways.matches || narrow.matches) $('#options .menu').prepend(...$$('#options .tempo'), $('#sound-label'));
+  else $('.tempo').after($('#sound-label'));
   if (sideways.matches) $('#options .menu').append($('#clear'));
   else $('#tools').append($('#clear'));
   showTop(false);

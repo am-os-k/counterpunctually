@@ -7,7 +7,7 @@ let master;
 let speaker; // only in a Safari app on a Mac: a hidden player that the sound goes through
 const instruments = {}; // name -> promise of [{ midi, buffer, start }]
 let index; // the list of files, from sounds/sounds.json
-let ringing = new Set();
+let ringing = new Set(); // the notes that sound or are still to come
 
 const safariApp = () => standalone() && deviceKind().system === 'mac' && navigator.vendor.startsWith('Apple');
 
@@ -86,31 +86,68 @@ export function loadInstrument(name) {
 export async function playNotes(name, notes) {
   const samples = await loadInstrument(name);
   const now = audio.currentTime + 0.05;
-  for (const { midi, at, length } of notes) {
-    const best = samples.reduce((a, b) => (Math.abs(b.midi - midi) < Math.abs(a.midi - midi) ? b : a));
-    const source = audio.createBufferSource();
-    source.buffer = best.buffer;
-    source.playbackRate.value = 2 ** ((midi - best.midi) / 12); // play it faster or slower to tune it
-    const volume = audio.createGain();
-    const begin = now + at;
-    volume.gain.setValueAtTime(0.5, begin);
-    volume.gain.setValueAtTime(0.5, begin + length);
-    volume.gain.linearRampToValueAtTime(0, begin + length + 0.15);
-    source.connect(volume).connect(master);
-    source.start(begin, best.start);
-    source.stop(begin + length + 0.2);
-    ringing.add({ source, volume });
-    source.onended = () => ringing.forEach((r) => r.source === source && ringing.delete(r));
-  }
+  for (const { midi, at, length } of notes) playOne(name, samples, midi, now + at, now + at + length);
+}
+
+// begin and end: on the clock of the audio engine.
+function playOne(name, samples, midi, begin, end) {
+  const best = samples.reduce((a, b) => (Math.abs(b.midi - midi) < Math.abs(a.midi - midi) ? b : a));
+  const source = audio.createBufferSource();
+  source.buffer = best.buffer;
+  source.playbackRate.value = 2 ** ((midi - best.midi) / 12); // play it faster or slower to tune it
+  const volume = audio.createGain();
+  volume.gain.setValueAtTime(0.5, begin);
+  volume.gain.setValueAtTime(0.5, end);
+  volume.gain.linearRampToValueAtTime(0, end + 0.15);
+  source.connect(volume).connect(master);
+  source.start(begin, best.start);
+  source.stop(end + 0.2);
+  const one = { name, midi, begin, end, source, volume };
+  ringing.add(one);
+  source.onended = () => ringing.delete(one);
+}
+
+function fadeOut({ source, volume }) {
+  volume.gain.cancelScheduledValues(0);
+  volume.gain.setTargetAtTime(0, audio.currentTime, 0.03);
+  source.stop(audio.currentTime + 0.2);
 }
 
 export function silence() {
-  for (const { source, volume } of ringing) {
-    volume.gain.cancelScheduledValues(0);
-    volume.gain.setTargetAtTime(0, audio.currentTime, 0.03);
-    source.stop(audio.currentTime + 0.2);
-  }
+  ringing.forEach(fadeOut);
   ringing = new Set();
+}
+
+// Whatever is playing goes on with another instrument, at the same place. Until that is loaded you hear the old one.
+let wanted;
+export async function changeInstrument(name) {
+  wanted = name;
+  const samples = await loadInstrument(name);
+  if (wanted !== name) return; // another one was chosen in the meantime
+  const now = audio.currentTime + 0.02;
+  for (const one of [...ringing]) {
+    if (one.name === name || one.end < now + 0.15) continue; // a note that is nearly over may finish
+    fadeOut(one);
+    ringing.delete(one);
+    playOne(name, samples, one.midi, Math.max(one.begin, now), one.end);
+  }
+}
+
+// Loads the instrument that is chosen, also when that changes while it loads.
+export async function loadChosen(settings) {
+  let name;
+  do await loadInstrument(name = settings.sound); while (name !== settings.sound);
+}
+
+// After a choice in a list of sounds. If the new one can't be loaded, the old one stays. Returns whether it worked.
+export async function chooseSound(settings, name) {
+  const before = settings.sound;
+  settings.sound = name;
+  try { await changeInstrument(name); } catch {
+    if (settings.sound === name) settings.sound = before;
+    return false;
+  }
+  return true;
 }
 
 // Notes that are held over the bar line sound as one. ties[i]: note i is the note before it, held.

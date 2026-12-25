@@ -10,13 +10,13 @@ import { slotsFrom, tiesOf } from './rhythm.js';
 import { namesOf, rowsOf, tracksOf } from './trio.js';
 import * as imitation from './imitation.js';
 import { Score } from './score.js';
-import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
+import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
 
 const settings = { sound: 'piano', bpm: 86, ...store.get('settings', {}) };
 let stop = () => {};
 export const stopExample = () => stop();
 
-// The speed is the same everywhere, also in the exercises.
+// The speed and the sound are the same everywhere, also in the exercises.
 let replay = () => {};
 function speedControl() {
   const slider = Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2, value: settings.bpm });
@@ -34,6 +34,17 @@ function speedControl() {
   };
   return el('label', 'tempo', slider, el('output', '', t('bpm', settings)));
 }
+function soundControl() {
+  const list = el('select', 'sound', ...['piano', 'organ', 'harpsichord', 'recorder'].map((name) => new Option(ui[name], name)));
+  list.setAttribute('aria-label', ui.sound);
+  list.value = settings.sound;
+  list.onchange = async () => {
+    const worked = await chooseSound(settings, list.value);
+    $$('select.sound').forEach((other) => (other.value = settings.sound));
+    if (worked) store.set('settings', { ...store.get('settings', {}), sound: settings.sound });
+  };
+  return list;
+}
 
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
@@ -42,8 +53,8 @@ function speedControl() {
 // divided: the rhythm of other voices that don't only have whole notes. held: the ones of them that hold notes over the bar line.
 // In imitation the voices are written as in js/imitation.js. part: a few bars from the middle or the end, without the copy.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
-// Returns { node, draw, play, speed }. Call draw() once the node is on the page.
-// The play button starts at the beginning. A click on a bar chooses it, and the triangle above it plays from there. The speed appears once you use the example.
+// Returns { node, draw, play, controls }. Call draw() once the node is on the page.
+// The play button starts at the beginning. A click on a bar chooses it, and the triangle above it plays from there. The speed and the sound appear once you use the example.
 export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part }) {
   const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true });
   const names = voices && namesOf(voices), three = pair ? pair.voices : names?.map((name) => voices[name].map(note));
@@ -88,8 +99,8 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   };
   const score = new Score(box);
   let playing = null, chosen = null; // places in the line
-  const speed = speedControl();
-  speed.hidden = true;
+  const controls = el('div', 'controls', speedControl(), soundControl());
+  controls.hidden = true;
   // The mark that moves along follows the voice with the most notes.
   const startOf = (i) => places[i].bar + places[i].at;
   const lead = pair ? [...places.keys()].sort((a, b) => startOf(a) - startOf(b)).filter((i, k, all) => !k || startOf(i) > startOf(all[k - 1])) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
@@ -117,7 +128,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   // from: the bar to begin with, counted from 0.
   async function play(from = 0) {
     stop();
-    speed.hidden = false;
+    controls.hidden = false;
     const timers = [];
     let stopped = false;
     const mine = stop = () => {
@@ -135,7 +146,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     button.textContent = '■';
     button.setAttribute('aria-label', ui.stop);
     draw();
-    try { await loadInstrument(settings.sound); } catch { return mine(); }
+    try { await loadChosen(settings); } catch { return mine(); }
     if (stopped) return;
     const length = 120 / settings.bpm;
     const sounds = [
@@ -152,7 +163,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   function choose(bar) {
     stop();
     chosen = firstOf(bar);
-    speed.hidden = false;
+    controls.hidden = false;
     draw();
   }
   const playHere = () => play(places[chosen].bar);
@@ -170,5 +181,5 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', button, side), box, speed), draw, play, speed };
+  return { node: el('div', 'card example', el('div', 'example-side', button, side), box, controls), draw, play, controls };
 }
