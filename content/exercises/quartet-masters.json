@@ -3,5 +3,15 @@
     "first": ["C5", "E5", "G5", "F5", "E5", "C5", "A5", "F5", "G5", "E5", "D5", "C5"],
     "second": ["G4", "C5", "B4", "A4", "G4", "A4", "A4", "C5", "B4", "G4", "G4", "G4"],
     "third": ["E4", "C4", "D4", "D4", "B3", "A3", "C4", "C4", "D4", "C4", "B3", "C4"],
-    "fourth": ["C4", "A3", "G3", "D3", "E3", "F3", "F3", "A3", "G3", "C4", "G3", "C3"]}}
+    "fourth": ["C4", "A3", "G3", "D3", "E3", "F3", "F3", "A3", "G3", "C4", "G3", "C3"]}},
+  {"id": "quartet-albrechtsberger-c-first", "answerBy": "Albrechtsberger", "book": "J. G. Albrechtsberger, Gründliche Anweisung zur Composition (1790)", "page": 124, "name": "C major", "final": "C", "firmus": "first", "write": ["second", "third", "fourth"], "voices": {
+    "first": ["C5", "A4", "D5", "B4", "C5", "E4", "F4", "G4", "A4", "B4", "C5", "E5", "D5", "C5"],
+    "second": ["E4", "F4", "D4", "D4", "C4", "C4", "A3", "E4", "F4", "F4", "E4", "G4", "G4", "E4"],
+    "third": ["G3", "F3", "G3", "G3", "E3", "A3", "F3", "C4", "C4", "F3", "G3", "C4", "B3", "C4"],
+    "fourth": ["C3", "D3", "B2", "G2", "A2", "C3", "D3", "C3", "F3", "D3", "E3", "C3", "G2", "C3"]}},
+  {"id": "quartet-cherubini-c-third", "answerBy": "Cherubini", "book": "G. Saunders, Examples in Strict Counterpoint (1890)", "page": 144, "name": "C major", "final": "C", "firmus": "third", "write": ["first", "second", "fourth"], "voices": {
+    "first": ["G4", "C5", "B4", "D5", "E5", "E5", "E5", "D5", "E5", "F5", "C5", "D5", "E5"],
+    "second": ["G4", "A4", "G4", "B4", "G4", "C5", "C5", "B4", "C5", "C5", "A4", "G4", "G4"],
+    "third": ["C4", "E4", "D4", "G4", "E4", "A4", "G4", "F4", "E4", "A4", "F4", "D4", "C4"],
+    "fourth": ["C4", "A3", "B3", "G3", "C4", "A3", "C4", "D4", "C4", "F3", "A3", "B3", "C4"]}}
 ]
