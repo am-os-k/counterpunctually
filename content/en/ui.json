@@ -143,6 +143,7 @@
  "drillFind": "Listen, choose the bar where it goes wrong, then press “It's here”.",
  "drillHere": "It's here",
  "drillFine": "Bar {bar} is fine. Try another one.",
+ "drillOnlyWeak": "Bar {bar} breaks no rule, so it isn’t what we are looking for. But you may have noticed this:",
  "drillAlready": "You already found that one. Look for the next.",
  "drillWhy": "Yes, something is wrong here. What is it?",
  "drillWhyMore": "Yes, and something else is true here as well. What is it?",

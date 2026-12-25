@@ -1,4 +1,4 @@
-// The strip at the top of every page of a subject: its six steps, and the items of the step you are in.
+// The strip at the top of every page of a subject: its steps, and the items of the step you are in.
 
 import { $, el, link, addressOf } from './page.js';
 import { ui, byId, stepOf, isDone, isStepDone, titleOf, t } from './content.js';

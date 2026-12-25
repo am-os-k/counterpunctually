@@ -19,7 +19,8 @@
    "done": "You have finished first species. You know why the voices move as they do, you can hear when they stop being two, and you have written lines above and below a melody.",
    "steps": {
     "ideas": "What makes two voices sound well together, and why.",
-    "examples": "Hear each rule in a good and a bad example, and learn to recognise the intervals and motions.",
+    "examples": "Hear each rule in a good and a bad example.",
+    "questions": "Short questions, to check that you recognise the intervals and motions.",
     "mistakes": "Fux made up the first three himself: in his book the pupil Joseph makes these mistakes. Say where it goes wrong and why, then repair it.",
     "practice": "Write a second voice above and below Fux’s melodies.",
     "test": "On your own, without help.",
@@ -266,6 +267,7 @@
  "steps": {
   "ideas": "Ideas",
   "examples": "Examples",
+  "questions": "Intervals & motions",
   "mistakes": "Mistakes",
   "practice": "Practice",
   "test": "Test",

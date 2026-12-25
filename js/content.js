@@ -111,7 +111,7 @@ export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...sp
 
 export const byId = (id) => everything.find((e) => e.id === id);
 
-// The course: subjects, each with six steps. A step is a row of items: pages to read, and exercises.
+// The course: subjects, each with six steps. First species has one more, with questions. A step is a row of items: pages to read, and exercises.
 // The last step, further practice, is one page that lists its exercises in groups.
 export const subjects = course.map((subject) => {
   const text = lessons.subjects[subject.id];

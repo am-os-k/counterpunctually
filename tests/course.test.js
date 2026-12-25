@@ -37,14 +37,14 @@ test('every exercise and every page has exactly one place on the path', () => {
   assert.deepEqual([...placed].sort(), [...Object.keys(pages), ...exercises.map((e) => e.id)].sort());
 });
 
-test('every subject goes through the same six steps, or only has the ideas so far, and everything has a name', () => {
+test('every subject goes through the same six steps, first species with questions in between, or only has the ideas so far, and everything has a name', () => {
   for (const subject of course) {
     const text = subjects[subject.id];
     assert.ok(text.title && text.about);
     if (!subject.steps) continue;
     const ids = subject.steps.map((s) => s.id);
     if (ids.length > 1) {
-      assert.deepEqual(ids, Object.keys(stepNames));
+      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => id !== 'questions' || subject.id === 'species1'));
       assert.ok(text.done);
     } else assert.deepEqual(ids, ['ideas']);
     for (const step of subject.steps) {
@@ -52,6 +52,12 @@ test('every subject goes through the same six steps, or only has the ideas so fa
       for (const group in step.groups) assert.ok(pages[step.page].groups[group]);
     }
   }
+});
+
+test('examples only show, they never ask', () => {
+  const quizzes = new Set(exercises.filter((e) => e.quiz).map((e) => e.id));
+  for (const step of stepsOf.filter((s) => s.id === 'examples')) for (const id of step.items) assert.ok(!quizzes.has(id), id);
+  for (const step of stepsOf.filter((s) => s.id === 'questions')) for (const id of step.items) assert.ok(quizzes.has(id), id);
 });
 
 test('the ideas have a text, and each question has a right answer and a reason', () => {
