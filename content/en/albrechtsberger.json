@@ -1,0 +1,128 @@
+{
+ "reasons": {
+  "start": "It begins on the wrong note",
+  "close": "The last note but one is wrong",
+  "last": "The last note is wrong",
+  "ending": "It sounds like an ending too early",
+  "unison": "A unison in the wrong place",
+  "dissonance": "A dissonance",
+  "strongDissonance": "A dissonance on the first beat",
+  "dissonanceLeap": "A leap to or from a dissonance",
+  "dissonanceBack": "A dissonance that turns back",
+  "crossRelation": "A clash with the note before it in the other voice",
+  "hidden": "Hidden fifths, octaves or unisons",
+  "open": "Fifths or octaves one after the other",
+  "leap": "A leap that is hard to sing",
+  "leapOn": "A leap after steps in the same direction",
+  "halfSteps": "Half steps that don’t belong here",
+  "repeated": "The same note twice",
+  "repeats": "The bar repeats the one before",
+  "sameInterval": "The same interval too many times",
+  "rhythm": "The rhythm stands still",
+  "eighths": "Eighth notes in the wrong place"
+ },
+ "lines": {
+  "first-albrechtsberger-below": {
+   "mistakes": [
+    "The line does not begin in the key it ends in. In C major, F can’t be the lowest note of the first bar.",
+    "A unison. It is allowed only on the first and last note.",
+    "An octave after a major sixth sounds like an ending, and this is the middle.",
+    "B♭ below E is an augmented fourth, and this species has no dissonances.",
+    "Too many sixths in a row. Like a long row of thirds or tenths, he calls it “too childish and insipid”.",
+    "G to C is an ending for a bass, and it makes hidden octaves. Below the melody, the last note but one is always a minor third away."
+   ],
+   "better": "It begins on C and closes with B to C. The leap of a major sixth into bar 7 is allowed for him. Fux avoids it, and so does the checker."
+  },
+  "first-albrechtsberger-above": {
+   "mistakes": [
+    "C to F♯ is the leap of an augmented fourth.",
+    "Hidden octaves, G to C. He calls them as great a mistake as two open octaves.",
+    "B♭ above E is a diminished fifth, a dissonance.",
+    "F above B is a diminished fifth too.",
+    "The line creeps down by half steps, from G to E. In this species that is not allowed, up or down.",
+    "A minor third. Above the melody, the last note but one is always a major sixth away.",
+    "A fifth. The last note is always an octave or a unison."
+   ],
+   "better": "The F♯ in bar 3 is there on purpose, he says, because you may often visit related keys. In bars 12 and 13 the voices cross. He allows that where they are already close together."
+  },
+  "second-albrechtsberger-above": {
+   "mistakes": [
+    "E is a third, an imperfect consonance, and a line can’t begin on that.",
+    "D is a dissonance on the first beat.",
+    "G to F is the leap of a seventh. That is allowed only in free composition.",
+    "G is a dissonance, reached by leap.",
+    "B to F is the leap of an augmented fourth.",
+    "The same F is also a dissonance reached by leap.",
+    "C is a unison on the first beat.",
+    "A is a fifth, reached with both voices moving the same way."
+   ],
+   "better": "It begins on a fifth, after a rest. The leap of a major sixth into bar 13 is allowed for him. Fux avoids it, and so does the checker.",
+   "also": "Besides these eight, he says that the leap of a tenth in bar 7 is forbidden for every voice, and that the high C and B are too high for a soprano."
+  },
+  "second-albrechtsberger-below": {
+   "mistakes": [
+    "E is a sixth, an imperfect consonance.",
+    "C to F♯ is the leap of an augmented fourth.",
+    "The octave on C sounds like an ending, because of the major sixth before it.",
+    "A comes from a dissonance into a perfect consonance, with both voices moving the same way.",
+    "B is a diminished fifth, reached by leap.",
+    "C is a perfect fifth after that diminished fifth, with both voices moving the same way.",
+    "A fifth again. Contrary motion after the leap of a third doesn’t make it good.",
+    "The same mistake on E.",
+    "The same mistake on F.",
+    "This F also clashes with the B in the melody just before it. That is called a cross relation.",
+    "Hidden fifths.",
+    "G is a fifth after a third, with both voices moving the same way."
+   ],
+   "better": "It begins on an octave, after a rest. In bars 6 and 7 it crosses above the melody."
+  },
+  "third-albrechtsberger-above": {
+   "mistakes": [
+    "D is a dissonance, and the line leaps away from it.",
+    "The last note, D, is a dissonance reached by leap.",
+    "F♯ is a dissonance reached by leap. It also rubs against the melody on its way into the unison, and the leaps down to it add up to a ninth, which makes a hard melody.",
+    "C is a diminished fifth reached by leap, and it doesn’t resolve down to B.",
+    "D is a dissonance on the first beat.",
+    "Every note fits the melody, but the bar only repeats the one before.",
+    "G is a unison on the first beat. On the second note it would be allowed.",
+    "The line leaps away from C, a fourth.",
+    "After four notes rising by step, the line leaps up once more, to E.",
+    "Hidden unisons, from G to A.",
+    "B is a fourth, reached by leap."
+   ],
+   "better": "Every leap now goes from one consonance to another."
+  },
+  "third-albrechtsberger-below": {
+   "mistakes": [
+    "B is a fourth, reached by leap.",
+    "Hidden octaves, from a sixth into an octave with both voices moving the same way.",
+    "Two open octaves, A to G.",
+    "C to C♯ is a needless half step. Such steps belong to free composition.",
+    "D to G♯ is a needless leap of a diminished fifth, and it leads to something like an ending.",
+    "The same note twice, B and B.",
+    "G, after the D before it, sounds like the ending of a bass.",
+    "G♯ clashes with the G in the melody just before it, a cross relation, and makes another half step in the line.",
+    "B is a fourth shut in between two equal notes. It should go on up to C.",
+    "G♯ to F is an augmented second, hard to sing even in free composition.",
+    "The leap of a major seventh, C to B.",
+    "Hidden fifths, from a sixth into a fifth with both voices moving the same way.",
+    "Two unisons with only the leap of a third between them."
+   ],
+   "better": "It begins on an octave, after a rest. Every leap now goes from one consonance to another."
+  },
+  "fifth-albrechtsberger-above": {
+   "mistakes": [
+    "G is a fourth on the first beat, and it isn’t held over from the bar before.",
+    "Half notes for three bars. The melody becomes dull.",
+    "Two eighth notes at the beginning of a bar.",
+    "The same note twice in one bar, A and A. When singing, it is allowed for the sake of the words.",
+    "A to B is the leap of a seventh. After a held ninth it is elegant, but only in free composition.",
+    "The half note C stops the line in the middle of the bar. He would hold it into the next bar, or write more quarter notes.",
+    "F is a diminished fifth on the first beat.",
+    "A is a seventh, reached by leap.",
+    "Four eighth notes, which don’t belong here."
+   ],
+   "better": "No rhythm stays for more than two bars. The eighth notes come in pairs, always on the second quarter, and held notes carry the line over many of the bar lines."
+  }
+ }
+}

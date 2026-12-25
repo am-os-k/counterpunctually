@@ -228,7 +228,9 @@
       "mixed-3"
      ],
      "albrechtsberger": [
-      "species1-albrechtsberger"
+      "species1-albrechtsberger",
+      "first-albrechtsberger-below",
+      "first-albrechtsberger-above"
      ]
     }
    }
@@ -367,7 +369,9 @@
       "second-mixed-4"
      ],
      "albrechtsberger": [
-      "species2-albrechtsberger"
+      "species2-albrechtsberger",
+      "second-albrechtsberger-above",
+      "second-albrechtsberger-below"
      ]
     }
    }
@@ -504,7 +508,9 @@
       "third-mixed-4"
      ],
      "albrechtsberger": [
-      "species3-albrechtsberger"
+      "species3-albrechtsberger",
+      "third-albrechtsberger-above",
+      "third-albrechtsberger-below"
      ]
     }
    }
@@ -770,7 +776,8 @@
       "fifth-mixed-4"
      ],
      "albrechtsberger": [
-      "species5-albrechtsberger"
+      "species5-albrechtsberger",
+      "fifth-albrechtsberger-above"
      ]
     }
    }

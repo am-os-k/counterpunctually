@@ -11,12 +11,12 @@ import * as three4 from './trio4.js';
 import * as three5 from './trio5.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
-import { makeDrill, allFound, guessBar, guessReason, showNext } from './drills.js';
+import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadInstrument, joinTies } from './sound.js';
 import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, onward, t } from './content.js';
+import { ui, words, lessons, faulty, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, onward, t } from './content.js';
 import { drawPath } from './path.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
 
@@ -47,7 +47,8 @@ const fixedPlaces = ex.slots ?? ex.answer.map((_, bar) => ({ bar, at: 0, length:
 const several = fixedPlaces.some((s) => s.length < 1);
 const rhythms = {}; // for each mode the places of its line, when they can change
 const myPlaces = () => (mixed ? rhythms[mode] : fixedPlaces);
-const places = () => (mixed && state.view === 'fux' ? ex.slots : mixed && state.view === 'draft' ? drill.slots : myPlaces());
+const varied = mixed || Boolean(ex.answerSlots); // the lines you can look at don't all have the same places
+const places = () => (varied && state.view === 'fux' ? ex.answerSlots ?? ex.slots : mixed && state.view === 'draft' ? drill.slots : myPlaces());
 const LAST = () => places().length - 1;
 const barOf = (i) => places()[i].bar + 1; // the number printed above the score
 const under = (i) => ex.cantus[places()[i].bar];
@@ -56,7 +57,7 @@ const before = (i) => (trio && Object.values(shown().starts).includes(i) ? -1 : 
 // The exercise as the rules want it: with the places as they are now, and the length of the note you will write.
 const laid = (slots) => (trio ? three.withPlaces(ex, slots) : { ...ex, slots });
 const mine = () => (mixed ? { ...laid(myPlaces()), size: state.size } : ex);
-const shown = () => (mixed ? laid(places()) : ex);
+const shown = () => (varied ? laid(places()) : ex);
 // Can you choose how long the note in this place is? Not in the last bar, and in three voices only in the voice that moves.
 const isFree = (i) => mixed && (trio ? places()[i].voice === ex.moving && barOf(i) < ex.cantus.length : i < LAST());
 // In fourth and fifth species the same note again after the bar line is a note held over.
@@ -131,6 +132,8 @@ const line = () => lines[mode];
 const shownLine = () => ({ fux: ex.answer, draft: drill?.draft })[state.view] ?? line();
 const guided = () => mode === 'guided';
 const finding = () => Boolean(drill) && !allFound(drill); // still looking for the mistakes
+const looking = () => Boolean(drill?.list) && state.view === 'draft'; // reading the list of mistakes that comes with a faulty line
+const wholeBar = () => finding() || looking(); // there you choose a bar, not a note
 const openTest = () => mode === 'test' && !state.result && state.view === 'mine';
 
 // In guided mode: the reasons why the note in the selected bar can't stay, or null.
@@ -159,6 +162,14 @@ function lineFor(bar) {
   return line().map((n, i) => (drop && i === state.selected ? null : n));
 }
 
+// The first note of the bar that a note is in, and of the bar after it or before it.
+const barStart = (i) => places().findIndex((s) => s.bar === places()[i].bar);
+function nextTo(i, direction) {
+  if (!wholeBar()) return i + direction;
+  const { bar } = places()[i];
+  return trio ? i + direction : Math.max(0, places().findIndex((s) => s.bar === Math.min(places().at(-1).bar, bar + direction)));
+}
+
 function select(bar) {
   if (drill) drill.asking = drill.fine = null;
   if (bar !== state.selected) dropBlocked();
@@ -167,6 +178,7 @@ function select(bar) {
   draw();
   score.center(state.selected);
   $('.score-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // on a phone it may have scrolled away
+  if (looking()) $('#panel .here')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // there the score stays in view
 }
 
 // ------------------------------- the length of the notes, when you choose it
@@ -372,13 +384,28 @@ function sayHere() {
 
 function sayReason(id) {
   guessReason(drill, id);
-  drawAndShowPanel();
+  if (openList()) select(state.selected);
+  else drawAndShowPanel();
+}
+
+// When all mistakes of a listed line are known, you see its list beside the score before you correct it.
+function openList() {
+  if (!drill.list || finding()) return false;
+  state.view = 'draft';
+  return true;
+}
+
+function giveUp() {
+  showAll(drill);
+  openList();
+  select(drill.mistakes[0].bar);
 }
 
 function showMistake() {
   const { bar } = showNext(drill);
+  const open = openList();
   select(bar);
-  drawAndShowPanel();
+  if (!open) drawAndShowPanel();
 }
 
 function drawAndShowPanel() {
@@ -478,6 +505,8 @@ function stopPlaying() {
   drawPlay();
 }
 
+const playFrom = () => (wholeBar() ? barStart(state.selected) : state.selected);
+
 // After a change of sound, speed or voice: carry on from the bar that is playing.
 const replay = () => state.playing !== null && startPlaying(state.playing, state.loopFrom);
 
@@ -505,7 +534,7 @@ function drawScore() {
   const badMoves = new Set((bad ?? []).filter((m) => m.from !== undefined).map((m) => m.bar));
   // While you repair a line nothing turns red. That comes with Check answer.
   const wrong = state.view === 'draft' || finding() ? drill.found : state.view === 'mine' ? state.result?.mistakes ?? [] : [];
-  const wrongBars = new Set(wrong.flatMap((m) => (/^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
+  const wrongBars = new Set(wrong.flatMap((m) => (m.inBars ? m.places : /^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar)));
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && (!l[state.selected] || bad);
   const hints = showHints ? allowedNow() : [];
@@ -513,7 +542,7 @@ function drawScore() {
   score.draw({
     fitHeight: sideways.matches,
     signature: ex.signature,
-    slots: mixed ? slots : ex.slots,
+    slots: varied ? slots : ex.slots,
     mixed,
     ties: l.map((_, i) => tied(l, i)),
     cantus: ex.cantus,
@@ -522,7 +551,7 @@ function drawScore() {
     above: ex.above,
     clefs: ex.clefs,
     selected: state.playing === null ? state.selected : null,
-    wholeBar: Boolean(finding()), // there you choose a bar, not a note
+    wholeBar: wholeBar(),
     playing: state.playing,
     noteClass: l.map((_, i) => (wrongBars.has(i) || (bad && i === state.selected) ? 'wrong' : isGiven(i) ? 'given' : '')),
     hints,
@@ -609,6 +638,7 @@ function drawPanel() {
   const panel = $('#panel');
   panel.scrollTop = 0; // sideways on a phone the panel scrolls by itself
   if (drill && state.view !== 'fux') return panel.replaceChildren(...drillParts());
+  if (drill?.list) return panel.replaceChildren(el('p', '', faulty.lines[drill.id].better), ...barParts(state.explain));
   panel.replaceChildren(...(state.result && state.showResult && state.view === 'mine' ? resultParts() : barParts(state.explain)));
 }
 
@@ -645,7 +675,7 @@ function barParts(i) {
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
 
   if (!mistakes.length) {
-    const mayLeap = slots[i].at === 0.25 && from.step - n.step === 1; // a cambiata can begin here
+    const mayLeap = slots[i].at === 0.25 && from?.step - n.step === 1; // a cambiata can begin here
     const inside = mixed ? insideMixed(i, iv, from, n) : ex.species === 4 && (slots[i].at === 0 ? tied(l, i) : iv.kind !== 'dissonant')
       ? (slots[i].at ? 'canBeHeld' : iv.kind === 'dissonant' ? 'suspension' : 'heldConsonance') : ex.species === 3 && slots[i].at ? (iv.kind !== 'dissonant' ? 'free' : mayLeap ? 'cambiata' : 'passing3') : slots[i].at ? (iv.kind === 'dissonant' ? 'passing' : 'second') : ex.species === 2 && i === LAST() - 2 && iv.simple === 5 ? 'closeFifth' : iv.kind + 'Inside';
     const place = i === 0 ? 'first' : i === LAST() ? 'last' : i === LAST() - 1 ? (onTop >= 0 ? 'beforeLastAbove' : 'beforeLastBelow') : inside;
@@ -753,29 +783,41 @@ function mixedPlace(l, i, chord, from) {
 function drillParts() {
   const { mistakes, found, asking, wrong, fine } = drill;
   const count = mistakes.length;
+  const now = places()[state.selected].bar;
+  const isHere = (m) => !m.inBars ? barOf(m.bar) === now + 1 || (m.from !== undefined && barOf(m.from) === now + 1) || m.bars?.some((i) => places()[i].bar === now) : m.inBars.includes(now + 1);
   const explain = (m) => {
+    if (m.inBars) return listedBox(m, isHere(m));
     const said = words.teacher[drill.id]?.[m.id];
     const box = markBox(m, 'mistake');
     if (said) box.append(el('p', 'soft', said));
+    if (count > 1 && !state.result) box.classList.toggle('here', isHere(m));
     return box;
   };
 
   if (finding()) {
     const show = el('button', 'quiet back', t('drillShow'));
     show.onclick = showMistake;
+    const all = drill.list && el('button', 'quiet back', t('drillShowAll'));
+    if (all) all.onclick = giveUp;
     if (asking) {
-      const choices = drill.choices.map((id) => {
-        const button = el('button', '', words.reasons[id]);
+      const choices = (drill.choices ?? Object.keys(faulty.reasons).filter((id) => mistakes.some((m) => m.id === id))).map((id) => {
+        const button = el('button', '', (drill.list ? faulty : words).reasons[id]);
         button.disabled = wrong.includes(id);
         button.onclick = () => sayReason(id);
         return button;
       });
       return [el('h2', '', el('span', 'soft', t('bar', { bar: barOf(state.selected) }) + ' '), t('drillWhy')),
-        el('div', 'reasons', ...choices), wrong.length ? el('p', 'bad', t('drillNotThat')) : '', drill.missed ? show : ''];
+        el('div', 'reasons', ...choices), wrong.length ? el('p', 'bad', t('drillNotThat')) : '', drill.missed ? show : '', all || ''];
     }
-    return [el('h2', '', count === 1 ? t('drillFindOne') : t('drillFindMore', { count, found: found.length })),
+    return [el('h2', '', count === 1 ? t('drillFindOne') : t(drill.list ? 'listedFind' : 'drillFindMore', { count, found: found.length, by: drill.lineBy })),
       fine === null ? '' : el('p', 'bad', fine === 'already' ? t('drillAlready') : t('drillFine', { bar: barOf(fine) })),
-      el('p', '', t('drillFind')), drill.missed ? show : '', ...found.map(explain)];
+      el('p', '', t('drillFind')), drill.missed ? show : '', all || '', ...found.map(explain)];
+  }
+  if (looking()) {
+    const correct = el('button', 'main', t('listedCorrect'));
+    correct.onclick = () => $('[data-view=mine]').click();
+    const { also } = faulty.lines[drill.id];
+    return [el('div', 'list-head', el('h2', '', t('listedMistakes', { by: drill.lineBy })), correct), el('p', 'soft', t('listedHelp')), ...mistakes.map(explain), also ? el('p', '', also) : ''];
   }
 
   if (state.view === 'draft') return [el('h2', '', t('drillWas')), ...found.map(explain)];
@@ -787,7 +829,16 @@ function drillParts() {
     const left = state.result.mistakes;
     return [el('h2', 'bad', left.length === 1 ? t('resultFailOne') : t('resultFail', { count: left.length })), el('p', '', t(drill.lineBy ? 'drillAgainBy' : 'drillAgain')), ...left.map(explain)];
   }
-  return [el('h2', '', t('drillRepair')), el('p', '', t('drillRepairHelp')), el('h3', '', t('drillWas')), ...found.map(explain)];
+  return [el('h2', '', t('drillRepair')), el('p', '', t('drillRepairHelp')), el('h3', '', t('drillWas')), ...(drill.list ? mistakes : found).map(explain)];
+}
+
+// A mistake in the words of the teacher who put it there. Pressing it goes to its bar.
+function listedBox(m, here) {
+  const [first, last] = [m.inBars[0], m.inBars.at(-1)];
+  const button = el('button', 'row' + (here ? ' here' : ''), el('span', 'where', t('bar', { bar: first === last ? first : `${first}–${last}` })), el('span', '', faulty.lines[drill.id].mistakes[m.number]));
+  if (here) button.setAttribute('aria-current', 'true');
+  button.onclick = () => { stopPlaying(); select(Math.max(0, places().findIndex((s) => s.bar === first - 1))); };
+  return button;
 }
 
 function moveText(from, to) {
@@ -857,13 +908,15 @@ function drawControls() {
     $$('[data-size]').forEach((b) => (b.disabled = !isFree(state.selected) || Number(b.dataset.size) > roomAt(cellHere())));
   } else if (mixed) $$('[data-size]').forEach((b) => (b.disabled = true));
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
-  $('#tools').hidden = $('#fold').hidden = finding();
+  $('#tools').hidden = $('#fold').hidden = finding() || looking();
   $('#clear').hidden = Boolean(drill);
   $('#check').hidden = guided() || Boolean(drill?.asking);
   $('#check').textContent = t(finding() ? 'drillHere' : drill ? 'drillCheck' : 'check');
   $('#check').disabled = reading;
   $('#check').classList.toggle('main', line().every(Boolean));
-  $('.input-bar').hidden = Boolean(drill?.asking);
+  $('.input-bar').hidden = Boolean(drill?.asking) || looking();
+  document.body.classList.toggle('listing', looking());
+  if (looking()) document.body.style.setProperty('--score', $('.score-card').offsetHeight + 'px');
   $('#next').hidden = !guided();
   $('#next').textContent = t(line().every(Boolean) ? 'finish' : narrow.matches || innerWidth <= 700 ? 'nextShort' : several || ex.own?.length > 1 ? 'nextNote' : 'next');
   $('#next').disabled = reading || Boolean(blocked()) || !line()[state.selected];
@@ -972,8 +1025,9 @@ box.addEventListener('pointercancel', () => {
 
 box.addEventListener('click', (event) => {
   if (justDragged) return;
-  if (event.target.closest('.play-here')) return startPlaying(state.selected);
-  const { bar, note: n, onOwnStaff } = score.locate(event);
+  if (event.target.closest('.play-here')) return startPlaying(playFrom());
+  const { bar: at, note: n, onOwnStaff } = score.locate(event);
+  const bar = wholeBar() && !trio ? barStart(at) : at;
   state.showResult = false;
   const place = !finger && state.view === 'mine' && !finding() && !isGiven(bar) && onOwnStaff && n && inRange(n, bar);
   if (!place || line()[bar]?.step === n.step) {
@@ -1004,8 +1058,12 @@ $$('#modes button').forEach((b) => (b.onclick = () => {
 }));
 $$('#views button').forEach((b) => (b.onclick = () => {
   stopPlaying();
+  const { bar, at } = places()[state.selected];
   state.view = b.dataset.view;
   state.showResult = state.view === 'mine';
+  // The other line can have other places. Then you stay in the same bar.
+  if (varied) state.selected = Math.max(0, places().findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= (looking() ? 0 : at))));
+  if (looking()) state.selected = barStart(state.selected);
   state.selected = Math.min(state.selected, LAST());
   state.explain = state.selected;
   draw();
@@ -1049,8 +1107,8 @@ document.addEventListener('keydown', (e) => {
   const actions = {
     ArrowUp: () => shift(e.shiftKey ? 7 : 1),
     ArrowDown: () => shift(e.shiftKey ? -7 : -1),
-    ArrowLeft: () => { state.showResult = false; select(state.selected - 1); },
-    ArrowRight: () => { state.showResult = false; select(state.selected + 1); },
+    ArrowLeft: () => { state.showResult = false; select(nextTo(state.selected, -1)); },
+    ArrowRight: () => { state.showResult = false; select(nextTo(state.selected, 1)); },
     Backspace: erase, Delete: erase,
     '+': () => alter(1, true), '=': () => alter(1, true), '#': () => alter(1, true),
     '-': () => alter(-1, true),
@@ -1058,7 +1116,7 @@ document.addEventListener('keydown', (e) => {
     ...(mixed && { 2: () => setLength(4), 4: () => setLength(2), 8: () => setLength(1) }),
   };
   if (!onButton) {
-    actions[' '] = () => (e.shiftKey && state.playing === null ? startPlaying(state.selected) : togglePlaying());
+    actions[' '] = () => (e.shiftKey && state.playing === null ? startPlaying(playFrom()) : togglePlaying());
     actions.Enter = () => (guided() ? !$('#next').disabled && next() : !finding() ? runCheck() : !drill.asking && sayHere());
   }
   const action = actions[e.key] ?? (/^[a-g]$/i.test(e.key) ? () => writeLetter(e.key.toUpperCase()) : null);
@@ -1106,6 +1164,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.popup
 
 function sourceOf(e) {
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
+  if (drill?.list) return t('listedSource', drill);
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);
   if (e.by) return t(e.from ? 'melodyByFrom' : 'melodyBy', e);
@@ -1170,6 +1229,7 @@ if (trio) {
   $('[data-voice=middle]').hidden = false;
   $('[data-voice=both]').textContent = t('all');
 }
+if (drill?.list) $('[data-view=draft]').textContent = t('mistakes');
 drawPlay();
 openFirstEmpty();
 // On a small screen the bar with the piano would cover the lower staff.

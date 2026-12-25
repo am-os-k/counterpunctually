@@ -1,7 +1,7 @@
 // A short piece of music on a card, with a play button. Used in lessons and in quizzes.
 
-import { el, store } from './page.js';
-import { ui } from './content.js';
+import { $$, el, store } from './page.js';
+import { ui, t } from './content.js';
 import { note, interval } from './music.js';
 import { bestClef, leapMark } from './melody.js';
 import { motion } from './species1.js';
@@ -15,12 +15,32 @@ const settings = { sound: 'piano', bpm: 86, ...store.get('settings', {}) };
 let stop = () => {};
 export const stopExample = () => stop();
 
+// The speed is the same everywhere, also in the exercises.
+let replay = () => {};
+function speedControl() {
+  const slider = Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2, value: settings.bpm });
+  slider.setAttribute('aria-label', t('tempo'));
+  slider.oninput = () => {
+    settings.bpm = Number(slider.value);
+    $$('.tempo').forEach((other) => {
+      other.firstChild.value = settings.bpm;
+      other.lastChild.textContent = t('bpm', settings);
+    });
+  };
+  slider.onchange = () => {
+    store.set('settings', { ...store.get('settings', {}), bpm: settings.bpm });
+    replay();
+  };
+  return el('label', 'tempo', slider, el('output', '', t('bpm', settings)));
+}
+
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // voices: three lines in place of notes and cantus, as in js/trio.js. wrong: the ones that are red in those bars.
 // trio, moving: the species, and the voice with more than one note in a bar.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
-// Returns { node, draw, play }. Call draw() once the node is on the page.
+// Returns { node, draw, play, speed }. Call draw() once the node is on the page.
+// A click on a bar chooses it, and then it plays from there. The speed appears once you use the example.
 export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong = VOICES, trio: species, moving }) {
   const three = voices && VOICES.map((name) => voices[name].map(note));
   const { tracks, moving: h } = three ? tracksOf({ voices, trio: species, moving, rhythm, start }) : {};
@@ -52,14 +72,20 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     cantus: three[2], moves: [], // three staves have no names of leaps
   };
   const score = new Score(box);
-  let playing = null;
+  let playing = null, chosen = null; // places in the line
+  const speed = speedControl();
+  speed.hidden = true;
+  // The mark that moves along follows the voice with the most notes.
+  const lead = places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
+  const firstOf = (bar) => lead.find((i) => places[i].bar === bar);
 
   const draw = () => score.draw({
     line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm),
     range: [line[steps.indexOf(Math.min(...steps))], line[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(line), cantus: given && bestClef(given) },
-    playing, fit: true,
+    playing, fit: true, selected: playing === null ? chosen : null, wholeBar: true,
+    playLabel: chosen === null ? '' : t('playHere', { bar: places[chosen].bar + 1 }),
     noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
     labels: line.map((n, i) => (given && labels ? labelOf(i, n) : null)),
     motions: line.map((n, i) => (given && labels && i && !places[i].at ? {
@@ -72,8 +98,10 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     ...trio,
   });
 
-  async function play() {
+  // from: the bar to begin with, counted from 0.
+  async function play(from = chosen === null ? 0 : places[chosen].bar) {
     stop();
+    speed.hidden = false;
     const timers = [];
     let stopped = false;
     const mine = stop = () => {
@@ -84,9 +112,10 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       button.textContent = '▶';
       button.setAttribute('aria-label', ui.play);
       if (box.isConnected) draw();
-      stop = () => {};
+      stop = replay = () => {};
     };
-    playing = 0;
+    replay = () => play(places[playing].bar);
+    playing = firstOf(from);
     button.textContent = '■';
     button.setAttribute('aria-label', ui.stop);
     draw();
@@ -94,15 +123,37 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     if (stopped) return;
     const length = 120 / settings.bpm;
     const sounds = [
-      ...joinTies(line.map((n, i) => ({ midi: n.midi, at: (places[i].bar + places[i].at) * length, length: places[i].length * length })), ties),
-      ...(given ?? []).map((n, bar) => ({ midi: n.midi, at: bar * length, length })),
+      // A note that is held into the first bar begins there.
+      ...joinTies(line.map((n, i) => (places[i].bar < from ? null : { midi: n.midi, at: (places[i].bar + places[i].at - from) * length, length: places[i].length * length })), ties.map((tie, i) => tie && places[i - 1].bar >= from)),
+      ...(given ?? []).map((n, bar) => ({ midi: n.midi, at: (bar - from) * length, length })).slice(from),
     ];
     playNotes(settings.sound, sounds).catch(mine);
-    // The mark that moves along follows the voice with the most notes.
-    const lead = places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
-    lead.forEach((i) => timers.push(setTimeout(() => { playing = i; draw(); score.center(i); }, (places[i].bar + places[i].at) * length * 1000)));
-    timers.push(setTimeout(mine, (places.at(-1).bar + 1) * length * 1000));
+    lead.filter((i) => places[i].bar >= from).forEach((i) => timers.push(setTimeout(() => { playing = i; draw(); score.center(i); }, (places[i].bar + places[i].at - from) * length * 1000)));
+    timers.push(setTimeout(mine, (places.at(-1).bar + 1 - from) * length * 1000));
   }
   button.onclick = () => (playing === null ? play() : stop());
-  return { node: el('div', 'card example', el('div', 'example-side', button, side), box), draw, play };
+
+  // Another click on the same bar lets it go. While it plays, a click goes on from that bar.
+  function choose(bar) {
+    const same = chosen === firstOf(bar);
+    chosen = same && playing === null ? null : firstOf(bar);
+    speed.hidden = false;
+    if (playing !== null) play(bar);
+    else draw();
+  }
+  box.onclick = (event) => (event.target.closest('.play-here') ? play() : choose(score.barAt(event)));
+  box.tabIndex = 0;
+  box.onkeydown = (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (step) {
+      const bar = chosen === null ? 0 : places[chosen].bar + step;
+      if (firstOf(bar) === undefined) return;
+      choose(bar);
+      score.center(chosen);
+    } else if (event.key === ' ') button.click();
+    else return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  return { node: el('div', 'card example', el('div', 'example-side', button, side), box, speed), draw, play, speed };
 }

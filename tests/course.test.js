@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { makeMelody, check as checkMelody } from '../js/melody.js';
 import { makeExercise, check as checkSpecies } from '../js/species1.js';
-import { makeExercise as makeSecond, check as checkSecond, slotsOf } from '../js/shorter.js';
+import { makeExercise as makeSecond, check as checkSecond } from '../js/shorter.js';
 import { makeExercise as makeFlorid, check as checkFlorid } from '../js/florid.js';
 import { VOICES, makeExercise as makeTrio, check as checkTrio } from '../js/trio.js';
 import { check as checkTrio2 } from '../js/trio2.js';
@@ -21,7 +21,7 @@ const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
 Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks);
-const exercises = ['masters', 'melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies', 'trio-fux', 'trio-masters', 'trio-one', 'trio-drills', 'trio-melodies', 'trio2-fux', 'trio2-one', 'trio2-drills', 'trio2-melodies',
+const exercises = ['masters', 'albrechtsberger', 'melody', 'intervals', 'species1-fux', 'species1-drills', 'species1-bellermann', 'species1-melodies', 'species2-fux', 'species2-drills', 'species2-melodies', 'species3-fux', 'species3-drills', 'species3-melodies', 'species4-fux', 'species4-drills', 'species4-melodies', 'species5-fux', 'species5-drills', 'species5-melodies', 'trio-fux', 'trio-masters', 'trio-one', 'trio-drills', 'trio-melodies', 'trio2-fux', 'trio2-one', 'trio2-drills', 'trio2-melodies',
   'trio3-fux', 'trio3-bellermann', 'trio3-one', 'trio3-drills', 'trio3-melodies',
   'trio4-fux', 'trio4-bellermann', 'trio4-one', 'trio4-drills', 'trio4-melodies',
   'trio5-fux', 'trio5-one', 'trio5-drills', 'trio5-melodies']
@@ -164,23 +164,12 @@ test('the melodies to study break no rule, and each has lines to write in every 
   }
 });
 
-test('the faulty lines by Albrechtsberger have all their mistakes, and red notes that exist', () => {
-  const counts = [];
-  for (const [id, page] of Object.entries(pages).filter(([id]) => id.endsWith('-albrechtsberger'))) {
-    for (const { items: [faulty, better], text } of page.studies) {
-      const numbers = ['six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
-      assert.equal(numbers[faulty.mistakes.length - 6], text.match(/He counts (\w+) mistakes/)[1], id);
-      counts.push(faulty.mistakes.length);
-      assert.ok(faulty.bars.every((i) => i >= 1 && i <= faulty.notes.length));
-      assert.deepEqual(faulty.cantus, better.cantus);
-      for (const { notes, cantus, slots, rhythm, start } of [faulty, better]) {
-        const places = rhythm ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest', slots === 4 ? 4 : 2) : cantus;
-        assert.equal(places.length, notes.length, id);
-        if (rhythm) assert.deepEqual([places.at(-1).bar, places.at(-1).at], [cantus.length - 1, 0]);
-      }
-    }
+test('each page with faulty lines leads to its exercises, and the text says that the mistakes are fictive', () => {
+  for (const step of stepsOf.filter((s) => s.groups?.albrechtsberger)) {
+    const [page, ...lines] = step.groups.albrechtsberger;
+    assert.deepEqual(pages[page].faulty, lines);
+    assert.match(pages[page].intro, /fictive mistakes/);
   }
-  assert.deepEqual(counts, [6, 7, 8, 12, 11, 13, 9]);
 });
 
 test('the answers that were worked out break no rule, also in keys with sharps and flats', () => {

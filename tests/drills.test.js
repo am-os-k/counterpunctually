@@ -3,9 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { makeDrill, allFound, guessBar, guessReason, showNext } from '../js/drills.js';
+import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from '../js/drills.js';
 import { makeExercise, check, candidates } from '../js/species1.js';
 import { note } from '../js/music.js';
+import { fromGrid, tiesOf, toGrid } from '../js/rhythm.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
 const exercises = read('content/exercises/species1-fux.json');
@@ -75,4 +76,65 @@ test('every exercise goes down to a low G', () => {
     assert.ok(names.includes('G3'), data.id);
     if (['fux-d-below', 'fux-f-below'].includes(data.id)) assert.ok(names.includes('G2'), data.id);
   }
+});
+
+// ------------------------------------------- the faulty lines by Albrechtsberger
+
+const listed = read('content/exercises/albrechtsberger.json');
+const said = read('content/en/albrechtsberger.json');
+
+test('the faulty lines by Albrechtsberger have his number of mistakes, each with a reason and his explanation', () => {
+  assert.deepEqual(listed.map((e) => e.list.length), [6, 7, 8, 12, 11, 13, 9]);
+  for (const data of listed) {
+    const { mistakes, better } = said.lines[data.id];
+    assert.equal(mistakes.length, data.list.length, data.id);
+    assert.ok(better && mistakes.every(Boolean));
+    for (const { reason, bars, notes } of data.list) {
+      assert.ok(said.reasons[reason], reason);
+      assert.ok(bars.length && notes.every((n) => n >= 1 && n <= data.line.length));
+    }
+  }
+});
+
+for (const data of listed) {
+  test(`${data.id}: his mistakes are there in the faulty line, and gone in his better one`, () => {
+    const drill = makeDrill(data, []);
+    const { ex } = drill;
+    if (drill.slots) assert.deepEqual([drill.slots.length, drill.slots.at(-1)], [drill.draft.length, { bar: ex.cantus.length - 1, at: 0, length: 1 }]);
+    for (const m of drill.mistakes) assert.ok(m.places.some((i) => m.bars.includes(i)) && m.bars.includes(m.bar), `${m.id} ${m.inBars}`);
+    const still = (line, slots) => drill.mistakesIn(line, slots).filter((m) => m.inBars).map((m) => m.number);
+    assert.deepEqual(still(drill.draft), data.list.map((_, i) => i));
+    assert.deepEqual(drill.mistakesIn(ex.answer, ex.answerSlots), []);
+  });
+
+  test(`${data.id}: every mistake can be found in each of its bars, or given away`, () => {
+    for (const m of makeDrill(data, []).mistakes) for (const bar of m.bars) {
+      const drill = makeDrill(data, []);
+      guessBar(drill, bar);
+      assert.ok(guessReason(drill, m.id), `${m.id} in ${m.inBars}`);
+    }
+    const drill = makeDrill(data, []);
+    while (!allFound(drill)) {
+      const open = drill.mistakes.find((m) => !drill.found.includes(m));
+      guessBar(drill, open.bar);
+      assert.ok(guessReason(drill, open.id));
+    }
+    assert.equal(new Set(drill.found).size, data.list.length);
+    const given = makeDrill(data, []);
+    showAll(given);
+    assert.ok(allFound(given) && given.shown);
+  });
+}
+
+test('changing one note of a listed mistake takes away that one and leaves the others', () => {
+  const drill = makeDrill(listed[0], []);
+  const line = drill.draft.map((n, i) => (i === 1 ? note('F4') : n));
+  assert.deepEqual(drill.mistakesIn(line).filter((m) => m.inBars).map((m) => m.inBars[0]), [1, 5, 6, 7, 13]);
+});
+
+test('a note that is played again stays apart when the line is written in eighth notes and back', () => {
+  const { draft, slots, ex } = makeDrill(listed.at(-1), []);
+  const back = fromGrid(toGrid(slots, draft, ex.cantus.length));
+  assert.deepEqual(back.slots, slots);
+  assert.equal(tiesOf(slots, draft)[16], false);
 });
