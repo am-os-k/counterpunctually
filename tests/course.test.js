@@ -69,6 +69,7 @@ const COMES_ALONG = {
   leaps: ['leapNotTurned', 'wideRange'], closein: ['farApart'], 'trio2-close': ['trioTwice'], 'trio3-close': ['leadingNoteUp', 'trio3Back', 'trioTwice'],
   'trio-pairs': ['trioAllSame'], 'trio-leaps': ['trioAllSame', 'trioHiddenBass'], 'trio-unison': ['trioAllSame'], 'trio4-with9': ['trioBare'], 'trio4-low': ['trio4Double'],
   'trio4-prepare': ['trioApart'], 'trio5-oblique': ['trioAllSame'], 'trio5-full': ['trioHiddenBass'], 'quartet-double': ['earlyLeadingNote'], 'quartet-end': ['quartetApart', 'quartetCrossing'],
+  'fb2-nine': ['hBigLeap'], // Bach's bass goes down an octave
 };
 const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside', 'imIdle']; // these say nothing about a few bars
 const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'melodyCloseLeap', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',

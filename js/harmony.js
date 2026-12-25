@@ -58,10 +58,19 @@ export function chordOver(bass, word, signature = 0) {
     const step = bass.step + number - 1, alter = figures.find((f) => f.number === number)?.alter;
     return { number, n: alter === undefined ? inKey(signature, step) : fromStep(step, alter) };
   });
-  return { bass, word, notes: [{ number: 1, n: bass }, ...notes], sixth: numbers.includes(6) && all.length === 2 };
+  return { bass, word, notes: [{ number: 1, n: bass }, ...notes], sixth: numbers.includes(6) && all.length === 2, tense: tenseIn(all) };
 }
+// The dissonances among these numbers, which have to go down a step: a suspended fourth or ninth, a seventh, and what
+// becomes of the seventh when another note of the chord is in the bass. With a 2 it is the bass itself.
+function tenseIn(all) {
+  const has = (...numbers) => numbers.every((number) => all.includes(number));
+  return [has(9) && 9, has(7) && 7, has(5, 6) && 5, has(3, 4, 6) && 3, has(4) && !has(6) && !has(2) && 4].filter(Boolean);
+}
+export const HELD = [4, 9]; // these are only there because the voice hasn't moved yet
 const letterOf = (n) => n.step % 7;
 const inChord = (chord, n) => chord.notes.find((c) => letterOf(c.n) === letterOf(n));
+// The number of this note, when it is one of the dissonances of the chord.
+const tension = (chord, n) => chord.notes.find((c) => chord.tense.includes(c.number) && c.n.alter === n.alter && letterOf(c.n) === letterOf(n))?.number;
 const fits = (chord, n) => inChord(chord, n)?.n.alter === n.alter;
 
 // ----------------------------------------------------------- the exercise
@@ -178,6 +187,10 @@ function beatMarks(ex, { start, chord }, notes, every = false) {
   }
   const leading = notes.flatMap((r, v) => (r && isLeading(ex, r.n) && inChord(chord, r.n) ? v : []));
   if (leading.length > 1) add('hLeadingTwice', 'weak', leading);
+  for (const number of chord.tense) {
+    const twice = notes.flatMap((r, v) => (r && tension(chord, r.n) === number ? v : []));
+    if (twice.length > 1) add('hTenseTwice', 'mistake', twice, { ...values, n: notes[twice[0]].n, number });
+  }
   if (!notes.every(Boolean)) return marks;
   if (!every && marks.some((m) => m.level === 'mistake')) return marks; // first the right notes, then a full chord
   const missing = chord.notes.filter(({ n }) => !notes.some((r) => letterOf(r.n) === letterOf(n)));
@@ -205,7 +218,22 @@ function moveMarks(ex, from, to) {
     const [first, last] = [from[a].place ?? from[b].place, to[a].place ?? to[b].place];
     marks.push({ id: same ? 'hParallel' : 'hTwice', level: same ? 'mistake' : 'weak', bar: last, from: first, places, into: [to[a].place, to[b].place].filter((p) => p !== undefined), voices: [a, b], interval: after });
   }
-  for (const v of ex.own) if (from[v] && to[v] && from[v] !== to[v]) marks.push(...leapMarks(v, from[v], to[v]));
+  for (const v of ex.own) if (from[v] && to[v] && from[v] !== to[v]) marks.push(...leapMarks(v, from[v], to[v]), ...tenseMarks(ex, v, from[v], to[v]));
+  return marks;
+}
+
+// A dissonance comes from the same note in the chord before, and goes down a step. That holds for the notes on the beats.
+// In between a voice may touch one in passing, and the bass has the dissonance only with a 2, where Bach leads it himself.
+function tenseMarks(ex, v, from, to) {
+  if (v === BASS || from.n.midi === to.n.midi) return [];
+  const chordOf = (cell) => ex.beats.findLast(({ start }) => start <= cell), marks = [];
+  const add = (id, level, chord, n, number, bar) => bar !== undefined && marks.push({ id, level, bar, from: from.place, places: [from.place, to.place], into: [bar], voices: [v], chord, n, number });
+  const { chord: before, start: beat } = chordOf(to.start - 1), { chord: after, start } = chordOf(to.start);
+  const leaving = from.start <= beat && tension(before, from.n), coming = start === to.start && tension(after, to.n);
+  const steps = to.n.step - from.n.step;
+  if (leaving && steps !== -1) add('hResolve' + (HELD.includes(leaving) ? '' : 'Seventh'), HELD.includes(leaving) ? 'mistake' : 'weak', before, from.n, leaving, to.place);
+  if (coming && HELD.includes(coming)) add('hPrepare', 'mistake', after, to.n, coming, to.place);
+  else if (coming && Math.abs(steps) > 1) add('hPrepareSeventh', 'weak', after, to.n, coming, to.place);
   return marks;
 }
 

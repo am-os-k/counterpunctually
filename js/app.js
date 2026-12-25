@@ -912,7 +912,9 @@ function askedFor(i) {
   const beat = harmony.beatOf(shown(), i), { chord } = beat, figures = harmony.figuresIn(chord.word);
   const stays = ex.beats[ex.beats.indexOf(beat) - 1]?.chord === chord;
   const key = stays ? 'stays' : !figures.length ? 'plain' : figures.length === 1 && figures[0].alone ? 'sign' : chord.sixth ? 'sixth' : 'others';
-  return fill(words.asked[key], chordWords(chord));
+  const tense = chord.tense.map((number) => fill(words.asked[harmony.HELD.includes(number) ? 'held' : 'tense'], { note: pretty(chord.notes.find((c) => c.number === number).n) }));
+  if (chord.notes.some(({ number }) => number === 2)) tense.push(words.asked.tenseBass);
+  return [fill(words.asked[key], chordWords(chord)), ...tense].join(' ');
 }
 
 // The panel for one note in a chorale: what the figure asks for, and what the marks say.

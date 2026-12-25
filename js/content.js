@@ -22,7 +22,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   quartet4Fux, quartet4One, quartet4Drills,
   quartet5Fux, quartet5One, quartet5Drills,
   imitationWords, imitations, imitationDrills,
-  harmonyWords, figuredBach, figuredOne, figuredDrills] = await Promise.all([
+  harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills',
@@ -42,6 +42,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'exercises/quartet5-fux', 'exercises/quartet5-one', 'exercises/quartet5-drills',
   'en/imitation', 'exercises/imitation', 'exercises/imitation-drills',
   'en/harmony', 'exercises/figured-bach', 'exercises/figured-one', 'exercises/figured-drills',
+  'exercises/figured2-bach', 'exercises/figured2-one', 'exercises/figured2-drills',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
@@ -67,7 +68,8 @@ const followed = imitations.map((e) => ({ ...e, write: [e.leads === 'upper' ? 'l
 const imitated = [...followed, ...imitations.filter((e) => e.both).map((e) => ({ ...e, id: `${e.id}-both` }))];
 
 // Lines of Bach's chorales over a figured bass. In some you add only one voice, and the other three are his.
-const chorales = [...figuredBach, ...figuredOne.map((e) => ({ ...figuredBach.find((whole) => whole.id === e.of), ...e }))];
+const bach = [...figuredBach, ...figured2Bach];
+const chorales = [...bach, ...[...figuredOne, ...figured2One].map((e) => ({ ...bach.find((whole) => whole.id === e.of), ...e }))];
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
 export const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...species2Fux, ...species2Drills,
@@ -86,7 +88,7 @@ export const exercises = [...melodies, ...masters, ...intervals, ...speciesExerc
   ...quartet4Fux, ...quartet4One, ...quartet4Drills,
   ...quartet5Fux, ...quartet5One, ...quartet5Drills,
   ...imitated, ...imitationDrills,
-  ...chorales, ...figuredDrills,
+  ...chorales, ...figuredDrills, ...figured2Drills,
   ...Object.values(onMelodies).flat()];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
@@ -105,7 +107,7 @@ export const linesAgainst = (melody, kind) => placesFor(kind).flatMap((place) =>
   return old.length ? old.map((e) => ({ e, by: e.answerBy ?? (/bellermann/.test(e.id) ? 'Bellermann' : 'Fux') })) : [...onMelodies[kind], ...(kind === 1 ? bellermann : [])].filter(here).map((e) => ({ e }));
 });
 
-export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed, ...figuredBach]; // what the lines with mistakes are made from
+export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed, ...bach]; // what the lines with mistakes are made from
 
 export const byId = (id) => everything.find((e) => e.id === id);
 

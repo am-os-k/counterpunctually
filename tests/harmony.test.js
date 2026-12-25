@@ -9,7 +9,7 @@ import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
-const [bach, one, drills] = ['bach', 'one', 'drills'].map((name) => read(`content/exercises/figured-${name}.json`));
+const [bach, one, drills] = ['bach', 'one', 'drills'].map((name) => ['figured', 'figured2'].flatMap((part) => read(`content/exercises/${part}-${name}.json`)));
 const words = read('content/en/harmony.json');
 const chorale = (id) => bach.find((e) => e.id === 'figured-chorale-' + id);
 const all = [...bach, ...one.map((e) => ({ ...bach.find((whole) => whole.id === e.of), ...e }))];
@@ -63,11 +63,33 @@ test('your notes stand on the beats, and an upbeat comes before the first bar', 
   assert.ok(ex.slots.every((slot) => (slot.at * 4) % 1 === 0));
 });
 
+test('a dissonance is held over, stays with one voice and goes down a step', () => {
+  // The last four chords of a line, with a 9 that goes to an 8: only the third voice is changed.
+  const end = { ...bach.find((e) => e.id === 'figured2-chorale-103-4'), whole: true }, ex = makeExercise(end);
+  const found = (changes) => {
+    const line = ex.answer.map((n, i) => (changes[i - ex.starts[2] + 1] && ex.slots[i].voice === 2 ? note(changes[i - ex.starts[2] + 1]) : n));
+    const { mistakes, weak } = check(ex, line, true);
+    return [...mistakes, ...weak].map((m) => m.id);
+  };
+  assert.deepEqual(found({}), []);
+  assert.deepEqual(found({ 8: 'G3' }), ['hResolve']);
+  assert.ok(found({ 6: 'G3' }).includes('hPrepare'));
+  assert.deepEqual(chordOver(note('G3'), '7', 0).tense, [7]);
+  assert.deepEqual(chordOver(note('B3'), '65', 0).tense, [5]);
+  assert.deepEqual(chordOver(note('D3'), '43', 0).tense, [3]);
+  assert.deepEqual(chordOver(note('D3'), '54', 0).tense, [4]);
+  assert.deepEqual(chordOver(note('F3'), '642', 0).tense, []); // the bass has it
+  assert.deepEqual(chordOver(note('F3'), '64', 0).tense, []);
+});
+
 // What is wrong, and in which bars.
 const expected = {
   'figured-1': 'hSign 1', 'figured-2': 'hNoThird 2', 'figured-3': 'hForeign 1', 'figured-4': 'hParallel 2', 'figured-5': 'hNoFigure 1',
   'figured-6': 'hAugmented 2', 'figured-7': 'hParallel 1', 'figured-8': 'hWideLeap 2',
   'figured-mixed-1': 'hSign 1, hNoThird 2', 'figured-mixed-2': 'hForeign 1, hNoThird 2', 'figured-mixed-3': 'hNoThird 1, hSign 2',
+  'figured2-1': 'hNoFigure 2', 'figured2-2': 'hPrepare 2', 'figured2-3': 'hResolve 2', 'figured2-4': 'hNoFigure 1', 'figured2-5': 'hResolveSeventh 1',
+  'figured2-6': 'hPrepareSeventh 1', 'figured2-7': 'hResolve 2', 'figured2-8': 'hParallel 1',
+  'figured2-mixed-1': 'hNoFigure 0, hPrepare 2', 'figured2-mixed-2': 'hNoFigure 1, hResolve 2', 'figured2-mixed-3': 'hNoFigure 1, hNoThird 2',
 };
 test('each exercise with mistakes has exactly the ones it is meant to have, and Bach repairs them', () => {
   assert.deepEqual(drills.map((d) => d.id).sort(), Object.keys(expected).sort());

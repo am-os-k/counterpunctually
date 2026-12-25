@@ -1,0 +1,13 @@
+[
+  {"id": "figured2-1", "group": "single", "from": "figured2-chorale-103-2", "changes": {"third 6": "D4"}, "choices": ["hNoFigure", "hNoThird", "hTenseTwice", "hParallel"]},
+  {"id": "figured2-2", "group": "single", "from": "figured2-chorale-102-6", "changes": {"third 5": "B3"}, "choices": ["hResolve", "hPrepare", "hParallel", "hForeign"]},
+  {"id": "figured2-3", "group": "single", "from": "figured2-chorale-103-4", "changes": {"third 8": "G3"}, "choices": ["hPrepare", "hTenseTwice", "hResolve", "hNoThird"]},
+  {"id": "figured2-4", "group": "single", "from": "figured2-chorale-303-2", "changes": {"third 3": "G3"}, "choices": ["hNoThird", "hNoFigure", "hWideLeap", "hForeign"]},
+  {"id": "figured2-5", "group": "single", "from": "figured2-chorale-304-2", "changes": {"second 4": "Eb4"}, "choices": ["hResolveSeventh", "hForeign", "hPrepare", "hParallel"], "counts": ["hResolveSeventh"]},
+  {"id": "figured2-6", "group": "single", "from": "figured2-chorale-297-8", "changes": {"third 3": "G4"}, "choices": ["hNoFigure", "hPrepareSeventh", "hSign", "hTenseTwice"], "counts": ["hPrepareSeventh"]},
+  {"id": "figured2-7", "group": "single", "from": "figured2-chorale-56-1", "changes": {"second 7": "B3"}, "choices": ["hResolve", "hNoThird", "hPrepare", "hParallel"]},
+  {"id": "figured2-8", "group": "single", "from": "figured2-chorale-42-2", "changes": {"third 1": "C#4"}, "choices": ["hNoFigure", "hParallel", "hTenseTwice", "hForeign"]},
+  {"id": "figured2-mixed-1", "group": "mixed", "from": "figured2-chorale-102-6", "changes": {"second 1": "B4", "third 5": "D4"}, "choices": ["hNoFigure", "hPrepare", "hResolve", "hParallel", "hSign"]},
+  {"id": "figured2-mixed-2", "group": "mixed", "from": "figured2-chorale-103-4", "changes": {"second 3": "C4", "third 8": "Eb4"}, "choices": ["hNoThird", "hNoFigure", "hPrepare", "hResolve", "hTenseTwice"]},
+  {"id": "figured2-mixed-3", "group": "mixed", "from": "figured2-chorale-80-2", "changes": {"third 4": "F#3", "second 7": "B3"}, "choices": ["hNoFigure", "hNoThird", "hSign", "hResolve", "hParallel"]}
+]

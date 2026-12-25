@@ -59,6 +59,26 @@
   "hBigLeap": {
    "title": "A large leap",
    "why": "This voice leaps {anInterval}. The middle voices usually stay or move by step. Is there a nearer note?"
+  },
+  "hTenseTwice": {
+   "title": "The dissonance twice",
+   "why": "The {voices} voices both have {note}, the {number} above the bass. It wants to go down a step, and two voices would do that in octaves."
+  },
+  "hPrepare": {
+   "title": "Not prepared",
+   "why": "{note} is the {number} above the bass. The same voice should have it in the chord before, and hold it."
+  },
+  "hResolve": {
+   "title": "A held note that isn’t resolved",
+   "why": "{note} is the {number} above the bass. It is only there because this voice hasn’t moved yet. Let it go down a step."
+  },
+  "hPrepareSeventh": {
+   "title": "A leap to a dissonance",
+   "why": "This voice leaps to {note}, the {number} above the bass. Bach nearly always has the note already in the chord before, or takes a step to it."
+  },
+  "hResolveSeventh": {
+   "title": "A dissonance that doesn’t go down",
+   "why": "{note} is the {number} above the bass, and a dissonance in this chord. It usually goes down a step. Bach makes an exception now and then."
   }
  },
  "reasons": {
@@ -69,7 +89,12 @@
   "hParallel": "Parallel fifths or octaves",
   "hAugmented": "An augmented second in one voice",
   "hWideLeap": "A leap that is too wide",
-  "hLoose": "A loose note between the beats"
+  "hLoose": "A loose note between the beats",
+  "hTenseTwice": "Two voices have the dissonance",
+  "hPrepare": "A fourth or ninth that wasn’t held over",
+  "hResolve": "A held note that doesn’t go down a step",
+  "hPrepareSeventh": "A leap to the dissonance",
+  "hResolveSeventh": "A dissonance that doesn’t go down a step"
  },
  "place": {},
  "teacher": {},
@@ -79,6 +104,9 @@
   "sign": "The {figure} belongs to the third above {bass}: {notes}.",
   "sixth": "The {figure} asks for the sixth and the third above {bass}: {notes}.",
   "others": "The {figure} and {bass} make this chord: {notes}.",
-  "between": "A note between two beats. It belongs to the chord, or passes by step."
+  "between": "A note between two beats. It belongs to the chord, or passes by step.",
+  "held": "{note} is held over from the chord before, and goes down a step.",
+  "tense": "{note} is the dissonance. It goes down a step.",
+  "tenseBass": "The bass has the dissonance, and goes down a step."
  }
 }
