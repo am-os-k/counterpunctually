@@ -6,12 +6,12 @@
 // The words that explain each id are in content/en/species1.json.
 
 import { note, fromStep, interval, inKey, accidental } from './music.js';
-import { leapMark, shapeMarks, sortMarks, ok, openPaths, judgeWith, rangeAround } from './melody.js';
+import { leapMark, shapeMarks, sortMarks, ok, openPaths, judgeWith, rangeFor } from './melody.js';
 
 export function makeExercise(data) {
   const cantus = data.cantus.map(note);
-  const answer = data.answer.map(note);
-  return { signature: 0, ...data, cantus, answer, above: data.position === 'above', range: data.range ?? rangeAround(answer) };
+  const answer = data.answer?.map(note) ?? null; // without one there is nothing to compare with: see practice.js
+  return { signature: 0, ...data, cantus, answer, above: data.position === 'above', range: rangeFor(data, cantus, answer) };
 }
 
 const last = (ex) => ex.cantus.length - 1;

@@ -11,14 +11,13 @@ import { note } from '../js/music.js';
 const read = (name) => JSON.parse(readFileSync(new URL(`../content/${name}.json`, import.meta.url)));
 const fux = read('exercises/species5-fux');
 const drills = read('exercises/species5-drills');
-const made = read('exercises/species5-melodies');
 const reasons = Object.assign({}, ...['species1', 'species2', 'species3', 'species4', 'species5', 'lessons'].map((name) => read('en/' + name).reasons));
 const all = (ex) => { const { mistakes, weak } = check(ex, ex.answer); return [...mistakes, ...weak].map((m) => m.id); };
 const ids = (ex) => check(ex, ex.answer).mistakes.map((m) => m.id);
 const part = (rhythm, notes, cantus, list = all, more) =>
   list(makeExercise({ species: 5, rhythm, start: 0, cantus: cantus.split(' '), answer: notes.split(' '), position: 'above', final: 'D', part: true, ...more }));
 
-for (const data of [...fux, ...made]) {
+for (const data of fux) {
   test(`${data.id}: the answer breaks no rule`, () => {
     const ex = makeExercise(data);
     assert.equal(ex.answer.length, ex.slots.length);

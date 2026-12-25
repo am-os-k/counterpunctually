@@ -28,7 +28,7 @@ for (const data of masters) {
 
 test('every exercise says whose answer it is and where it stands, and no answer comes twice', () => {
   assert.ok(masters.every((e) => e.answerBy && e.page));
-  const others = [1, 2, 3, 4, 5].flatMap((n) => [...read(`species${n}-fux`), ...read(`species${n}-melodies`)]);
+  const others = [1, 2, 3, 4, 5].flatMap((n) => read(`species${n}-fux`));
   const lines = [...masters, ...others].map((e) => [e.species ?? 1, e.position, ...e.cantus, ...e.answer].join());
   assert.equal(new Set(lines).size, lines.length);
 });

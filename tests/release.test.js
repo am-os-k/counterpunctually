@@ -14,10 +14,10 @@ test('the version is the same everywhere, and says what is new', () => {
   assert.equal(/<h3>([\d.]+)/.exec(read('content/en/whats-new.html'))[1], version);
 });
 
-test('ids that people have progress under never disappear, and new ones are listed', () => {
+test('ids that people have progress under never disappear, and new ones are listed', async () => {
   const known = JSON.parse(read('content/ids.json'));
-  const now = JSON.parse(read('content/course.json')).flatMap((subject) => subject.steps ?? [])
-    .flatMap((step) => [...(step.items ?? [step.page]), ...Object.values(step.groups ?? {}).flat()]);
+  globalThis.fetch = async (path) => new Response(read(path)); // reads the course the way a page does
+  const now = (await import('../js/content.js')).inOrder.map((e) => e.id);
   assert.deepEqual(known.filter((id) => !now.includes(id)), [], 'these ids are gone');
   assert.deepEqual(now.filter((id) => !known.includes(id)), [], 'new ids: run "node tools/ids.mjs"');
 });

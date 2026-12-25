@@ -31,8 +31,8 @@ function studySection({ title, text, items }) {
   return el('section', 'rule', el('h2', '', title), el('p', '', text), ...items.map((data) => {
     const example = makeExample(data);
     example.node.append(page.write
-      ? el('p', 'say write', el('strong', '', data.name), ...linesAgainst(data, page.write).map((e) => link(addressOf(e), 'button',
-        t(e.firmus ? e.firmus + 'Melody' : e.position === 'above' ? 'lineAbove' : 'lineBelow'), isDone(e) ? el('span', 'good', ' ✓') : null)))
+      ? el('p', 'say write', el('strong', '', data.name), ...linesAgainst(data, page.write).map(({ e, by }) => link(addressOf(e), 'button',
+        t(e.firmus ? e.firmus + 'Melody' : e.position === 'above' ? 'lineAbove' : 'lineBelow'), by ? el('span', 'soft', ' · ' + by) : null, isDone(e) ? el('span', 'good', ' ✓') : null)))
       : el('p', 'say', el('strong', '', data.name + '. '), data.say ?? ''));
     examples.push(example);
     return example.node;

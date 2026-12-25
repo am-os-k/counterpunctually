@@ -2,31 +2,32 @@
 
 import { load, link, el, fill, store, addressOf, pathHere, showsItem } from './page.js';
 import { VOICES, FOUR } from './trio.js';
+import { practice, placesFor, placeOf, isAgainst } from './practice.js';
 
-export const [ui, words, lessons, course, masters, speciesExercises, drills, tunes, intervals, bellermann, collection, onMelodies,
-  words2, species2Fux, species2Drills, species2Melodies, words3, species3Fux, species3Drills, species3Melodies,
-  words4, species4Fux, species4Drills, species4Melodies,
-  words5, species5Fux, species5Drills, species5Melodies,
-  trioWords, trioFux, trioMasters, trioOne, trioDrills, trioMelodies,
-  trio2Words, trio2Fux, trio2One, trio2Drills, trio2Melodies,
-  trio3Words, trio3Fux, trio3Bellermann, trio3One, trio3Drills, trio3Melodies,
-  trio4Words, trio4Fux, trio4Bellermann, trio4One, trio4Drills, trio4Melodies,
-  trio5Words, trio5Fux, trio5One, trio5Drills, trio5Melodies,
+export const [ui, words, lessons, course, masters, speciesExercises, drills, tunes, intervals, bellermann, collection,
+  words2, species2Fux, species2Drills, words3, species3Fux, species3Drills,
+  words4, species4Fux, species4Drills,
+  words5, species5Fux, species5Drills,
+  trioWords, trioFux, trioMasters, trioOne, trioDrills,
+  trio2Words, trio2Fux, trio2One, trio2Drills,
+  trio3Words, trio3Fux, trio3Bellermann, trio3One, trio3Drills,
+  trio4Words, trio4Fux, trio4Bellermann, trio4One, trio4Drills,
+  trio5Words, trio5Fux, trio5One, trio5Drills,
   faulty, faultyLines,
-  quartetWords, quartetFux, quartetMasters, quartetOne, quartetDrills, quartetMelodies] = await Promise.all([
+  quartetWords, quartetFux, quartetMasters, quartetOne, quartetDrills] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
-  'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies', 'exercises/species1-melodies',
-  'en/species2', 'exercises/species2-fux', 'exercises/species2-drills', 'exercises/species2-melodies',
-  'en/species3', 'exercises/species3-fux', 'exercises/species3-drills', 'exercises/species3-melodies',
-  'en/species4', 'exercises/species4-fux', 'exercises/species4-drills', 'exercises/species4-melodies',
-  'en/species5', 'exercises/species5-fux', 'exercises/species5-drills', 'exercises/species5-melodies',
-  'en/trio', 'exercises/trio-fux', 'exercises/trio-masters', 'exercises/trio-one', 'exercises/trio-drills', 'exercises/trio-melodies',
-  'en/trio2', 'exercises/trio2-fux', 'exercises/trio2-one', 'exercises/trio2-drills', 'exercises/trio2-melodies',
-  'en/trio3', 'exercises/trio3-fux', 'exercises/trio3-bellermann', 'exercises/trio3-one', 'exercises/trio3-drills', 'exercises/trio3-melodies',
-  'en/trio4', 'exercises/trio4-fux', 'exercises/trio4-bellermann', 'exercises/trio4-one', 'exercises/trio4-drills', 'exercises/trio4-melodies',
-  'en/trio5', 'exercises/trio5-fux', 'exercises/trio5-one', 'exercises/trio5-drills', 'exercises/trio5-melodies',
+  'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies',
+  'en/species2', 'exercises/species2-fux', 'exercises/species2-drills',
+  'en/species3', 'exercises/species3-fux', 'exercises/species3-drills',
+  'en/species4', 'exercises/species4-fux', 'exercises/species4-drills',
+  'en/species5', 'exercises/species5-fux', 'exercises/species5-drills',
+  'en/trio', 'exercises/trio-fux', 'exercises/trio-masters', 'exercises/trio-one', 'exercises/trio-drills',
+  'en/trio2', 'exercises/trio2-fux', 'exercises/trio2-one', 'exercises/trio2-drills',
+  'en/trio3', 'exercises/trio3-fux', 'exercises/trio3-bellermann', 'exercises/trio3-one', 'exercises/trio3-drills',
+  'en/trio4', 'exercises/trio4-fux', 'exercises/trio4-bellermann', 'exercises/trio4-one', 'exercises/trio4-drills',
+  'en/trio5', 'exercises/trio5-fux', 'exercises/trio5-one', 'exercises/trio5-drills',
   'en/albrechtsberger', 'exercises/albrechtsberger',
-  'en/quartet', 'exercises/quartet-fux', 'exercises/quartet-masters', 'exercises/quartet-one', 'exercises/quartet-drills', 'exercises/quartet-melodies',
+  'en/quartet', 'exercises/quartet-fux', 'exercises/quartet-masters', 'exercises/quartet-one', 'exercises/quartet-drills',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
@@ -34,18 +35,31 @@ Object.assign(words.reasons, lessons.reasons);
 for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part], trio4Words[part], trio5Words[part], quartetWords[part]);
 words.chord = trioWords.chord;
 
+// The exercises with a whole answer by an old teacher, for each kind of exercise (see practice.js).
+const against = (kind, list) => list.filter((e) => (e.species ?? e.trio ?? 1) === kind);
+const answered = {
+  1: [...speciesExercises, ...against(1, masters)], 2: [...species2Fux, ...against(2, masters)], 3: [...species3Fux, ...against(3, masters)],
+  4: [...species4Fux, ...against(4, masters)], 5: [...species5Fux, ...against(5, masters)],
+  trio: [...trioFux, ...against(1, trioMasters)], trio2: [...trio2Fux, ...against(2, trioMasters)], trio3: [...trio3Fux, ...trio3Bellermann, ...against(3, trioMasters)],
+  trio4: [...trio4Fux, ...trio4Bellermann, ...against(4, trioMasters)], trio5: [...trio5Fux, ...against(5, trioMasters)],
+  quartet: [...quartetFux, ...quartetMasters],
+};
+// What there is to write against each melody of the collection where they have none. Bellermann gives five of his melodies without one.
+const onMelodies = Object.fromEntries(Object.keys(answered).map((kind) => [kind, practice(kind, collection, kind === '1' ? [...answered[1], ...bellermann] : answered[kind])]));
+
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
-const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...onMelodies, ...species2Fux, ...species2Drills, ...species2Melodies,
-  ...species3Fux, ...species3Drills, ...species3Melodies,
-  ...species4Fux, ...species4Drills, ...species4Melodies,
-  ...species5Fux, ...species5Drills, ...species5Melodies,
-  ...trioFux, ...trioMasters, ...trioOne, ...trioDrills, ...trioMelodies,
-  ...trio2Fux, ...trio2One, ...trio2Drills, ...trio2Melodies,
-  ...trio3Fux, ...trio3Bellermann, ...trio3One, ...trio3Drills, ...trio3Melodies,
-  ...trio4Fux, ...trio4Bellermann, ...trio4One, ...trio4Drills, ...trio4Melodies,
-  ...trio5Fux, ...trio5One, ...trio5Drills, ...trio5Melodies,
+export const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...species2Fux, ...species2Drills,
+  ...species3Fux, ...species3Drills,
+  ...species4Fux, ...species4Drills,
+  ...species5Fux, ...species5Drills,
+  ...trioFux, ...trioMasters, ...trioOne, ...trioDrills,
+  ...trio2Fux, ...trio2One, ...trio2Drills,
+  ...trio3Fux, ...trio3Bellermann, ...trio3One, ...trio3Drills,
+  ...trio4Fux, ...trio4Bellermann, ...trio4One, ...trio4Drills,
+  ...trio5Fux, ...trio5One, ...trio5Drills,
   ...faultyLines,
-  ...quartetFux, ...quartetMasters, ...quartetOne, ...quartetDrills, ...quartetMelodies];
+  ...quartetFux, ...quartetMasters, ...quartetOne, ...quartetDrills,
+  ...Object.values(onMelodies).flat()];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
 
@@ -55,15 +69,14 @@ export const studiesOf = (page) => (lessons.pages[page.studies]?.studies ?? page
   ...study,
   items: study.items.map((item) => ({ ...item, ...collection.find((m) => m.id === item.melody), name: item.name })),
 }));
-const linesIn = { 1: [...speciesExercises, ...bellermann, ...onMelodies], 2: [...species2Fux, ...species2Melodies], 3: [...species3Fux, ...species3Melodies], 4: [...species4Fux, ...species4Melodies],
-  5: [...species5Fux, ...species5Melodies], trio: [...trioFux, ...trioMelodies], trio2: [...trio2Fux, ...trio2Melodies],
-  trio3: [...trio3Fux, ...trio3Bellermann, ...trio3Melodies], trio4: [...trio4Fux, ...trio4Bellermann, ...trio4Melodies],
-  trio5: [...trio5Fux, ...trio5Melodies], quartet: [...quartetFux, ...quartetMelodies] };
-for (const e of masters) linesIn[e.species].push(e); // exercises with an answer by Bellermann, Beethoven and others
-// With more voices the melody can also stand in the middle, and it may have moved an octave to get there.
-export const linesAgainst = ({ id, notes }, species) => (/^(trio|quartet)/.test(species)
-  ? (/^trio/.test(species) ? VOICES : FOUR).map((firmus) => linesIn[species].find((e) => e.firmus === firmus && e.of === id))
-  : ['above', 'below'].map((position) => linesIn[species].find((e) => e.position === position && e.cantus.join() === notes.join())));
+// The exercises with this melody on a page like "Write against any melody": for each place the ones with an answer, and
+// otherwise the one without.
+export const linesAgainst = (melody, kind) => placesFor(kind).flatMap((place) => {
+  const here = (e) => placeOf(e) === place && isAgainst(melody, e);
+  const old = answered[kind].filter(here);
+  return old.length ? old.map((e) => ({ e, by: e.answerBy ?? (/bellermann/.test(e.id) ? 'Bellermann' : 'Fux') })) : [...onMelodies[kind], ...(kind === 1 ? bellermann : [])].filter(here).map((e) => ({ e }));
+});
+
 export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux]; // what the lines with mistakes are made from
 
 export const byId = (id) => everything.find((e) => e.id === id);
@@ -77,7 +90,8 @@ export const subjects = course.map((subject) => {
     ...step, subject: made, title: lessons.steps[step.id], about: text.steps[step.id],
     items: (step.items ?? [step.page]).map(byId),
     groups: Object.entries(step.groups ?? {}).map(([id, items]) => {
-      const all = items.map(byId);
+      const first = byId(items[0]);
+      const all = first.reading && first.write ? [first, ...onMelodies[first.write]] : items.map(byId); // that page brings its own exercises
       // A long group has a page of its own that leads to its exercises.
       return { title: lessons.pages[step.page].groups[id], items: all, page: all[0].reading ? all[0] : null };
     }),
@@ -86,7 +100,8 @@ export const subjects = course.map((subject) => {
   return made;
 });
 export const steps = subjects.flatMap((subject) => subject.steps);
-export const stepOf = (e) => steps.find((step) => [...step.items, ...step.groups.flatMap((g) => g.items)].includes(e));
+const placed = new Map(steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)].map((e) => [e, step])));
+export const stepOf = (e) => placed.get(e);
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.

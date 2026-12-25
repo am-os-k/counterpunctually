@@ -8,7 +8,7 @@
 // are then one long note: see isTie.
 
 import { note, inKey, fromStep, interval, accidental, keyAlter } from './music.js';
-import { leapMark, shapeMarks, sortMarks, ok, judgeWith, rangeAround } from './melody.js';
+import { leapMark, shapeMarks, sortMarks, ok, judgeWith, rangeFor } from './melody.js';
 import { motion, isRaisedLeadingNote, raises, candidates as firstCandidates } from './species1.js';
 
 // Two notes in every bar (or four) and one in the last. With "rest" the line leaves out the first one.
@@ -23,8 +23,8 @@ export function slotsOf(bars, rest, count = 2) {
 
 export function makeExercise(data) {
   const cantus = data.cantus.map(note);
-  const answer = data.answer.map(note);
-  return { signature: 0, ...data, cantus, answer, slots: slotsOf(cantus.length, data.rest, data.species === 3 ? 4 : 2), above: data.position === 'above', range: data.range ?? rangeAround(answer) };
+  const answer = data.answer?.map(note) ?? null;
+  return { signature: 0, ...data, cantus, answer, slots: slotsOf(cantus.length, data.rest, data.species === 3 ? 4 : 2), above: data.position === 'above', range: rangeFor(data, cantus, answer) };
 }
 
 const under = (ex, i) => ex.cantus[ex.slots[i].bar];

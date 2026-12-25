@@ -6,16 +6,16 @@
 // the line, as everywhere. The words are in content/en/species2.json to species5.json.
 
 import { note, interval, accidental } from './music.js';
-import { leapMark, shapeMarks, sortMarks, ok, rangeAround } from './melody.js';
+import { leapMark, shapeMarks, sortMarks, ok, rangeFor } from './melody.js';
 import { motion, isRaisedLeadingNote } from './species1.js';
 import { candidates, foreignMarks, heldClose, closeCanBeHeld } from './shorter.js';
-import { CELLS, cellOf, sizeOf, slotsFrom, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
+import { CELLS, cellOf, sizeOf, slotsFrom, plainRhythm, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 
 const HALF = 4, QUARTER = 2, EIGHTH = 1;
 
 export function makeExercise(data) {
-  const cantus = data.cantus.map(note), answer = data.answer.map(note);
-  return { signature: 0, ...data, cantus, answer, slots: slotsFrom(data.rhythm, data.start), size: HALF, above: data.position === 'above', range: data.range ?? rangeAround(answer) };
+  const cantus = data.cantus.map(note), answer = data.answer?.map(note) ?? null;
+  return { signature: 0, ...data, cantus, answer, slots: slotsFrom(data.rhythm ?? plainRhythm(cantus.length), data.start), size: HALF, above: data.position === 'above', range: rangeFor(data, cantus, answer) };
 }
 
 const barAt = (cell) => Math.floor(cell / CELLS);

@@ -11,7 +11,7 @@ import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
 const file = (name) => read(`content/exercises/trio5-${name}.json`);
-const fux = file('fux'), answers = [...fux, ...read('content/exercises/trio-masters.json').filter((e) => e.trio === 5), ...file('one')], made = file('melodies'), drills = file('drills');
+const fux = file('fux'), answers = [...fux, ...read('content/exercises/trio-masters.json').filter((e) => e.trio === 5), ...file('one')], drills = file('drills');
 const twoVoices = read('content/exercises/melodies.json');
 const reasons = Object.assign({}, ...['species1', 'species2', 'species3', 'species5', 'trio', 'trio2', 'trio3', 'trio4', 'trio5'].map((name) => read(`content/en/${name}.json`).reasons), read('content/en/lessons.json').reasons);
 
@@ -33,7 +33,7 @@ for (const data of answers) {
 }
 
 test('the melodies are the ones the course uses, and their answers are right', () => {
-  for (const data of made) {
+  for (const data of fux) {
     const ex = makeExercise(data);
     const { notes } = twoVoices.find((m) => m.id === data.of);
     assert.deepEqual(ex.cantus.map((n) => n.name.slice(0, -1)), notes.map((n) => n.slice(0, -1)), data.id);

@@ -18,6 +18,9 @@ export const cellOf = (slot) => slot.bar * CELLS + slot.at * CELLS;
 export const sizeOf = (slot) => slot.length * CELLS;
 const slotAt = (cell, size) => ({ bar: Math.floor(cell / CELLS), at: (cell % CELLS) / CELLS, length: size / CELLS });
 
+// All half notes: the places of a line that isn't there yet.
+export const plainRhythm = (bars) => `h ${'hh '.repeat(bars - 2)}w`;
+
 // "h hqq w" -> slots. The line comes in after a half rest. Spaces are only there to read it more easily.
 export function slotsFrom(rhythm, start = CELLS / 2) {
   let cell = start;

@@ -128,6 +128,14 @@ export function rangeAround(answer) {
   return [fromStep(Math.min(lowG, low)).name, fromStep(high + spare).name];
 }
 
+// Without an answer, the notes on offer depend on the melody: a line above it can go a fifth or so higher than the melody,
+// and a line below it as much lower.
+export function rangeBeside(cantus, position) {
+  const steps = cantus.map((n) => n.step), low = Math.min(...steps), high = Math.max(...steps);
+  return rangeAround((position === 'above' ? [low + 2, high + 7] : [low - 7, high - 1]).map((step) => fromStep(step)));
+}
+export const rangeFor = ({ range, position }, cantus, answer) => range ?? (answer ? rangeAround(answer) : rangeBeside(cantus, position));
+
 // ------------------------------------------- writing your own cantus firmus
 
 // data: { id, notes, blank }. "notes" is a melody by Fux, "blank" lists the bars left for you, or is "all".
