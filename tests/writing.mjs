@@ -345,6 +345,7 @@ try {
       }
     }
     await page.setViewportSize(PHONE.viewport);
+    await page.waitForTimeout(300); // after a turn the app scrolls to the staves, and a tap before that would miss
   });
 
   await step('phone: you can type in the windows of an exercise', async () => {
