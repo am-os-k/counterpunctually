@@ -157,7 +157,7 @@ const isLeading = (ex, n) => (ex.tonic.midi - n.midi + 120) % 12 === 1 && letter
 // --------------------------------------------------------------- one beat
 
 // "chord" is what the figures ask for, "notes" are what sounds: { n, start, end, place }, or null.
-function beatMarks(ex, { start, chord }, notes) {
+function beatMarks(ex, { start, chord }, notes, every = false) {
   const marks = [];
   const add = (id, level, voices, more = {}) => {
     const places = voices.map((v) => notes[v]?.place).filter((p) => p !== undefined);
@@ -179,7 +179,7 @@ function beatMarks(ex, { start, chord }, notes) {
   const leading = notes.flatMap((r, v) => (r && isLeading(ex, r.n) && inChord(chord, r.n) ? v : []));
   if (leading.length > 1) add('hLeadingTwice', 'weak', leading);
   if (!notes.every(Boolean)) return marks;
-  if (marks.some((m) => m.level === 'mistake')) return marks; // first the right notes, then a full chord
+  if (!every && marks.some((m) => m.level === 'mistake')) return marks; // first the right notes, then a full chord
   const missing = chord.notes.filter(({ n }) => !notes.some((r) => letterOf(r.n) === letterOf(n)));
   for (const { number, n } of missing) {
     if (number === 3) add('hNoThird', 'mistake', mine, { ...values, n });
@@ -231,15 +231,16 @@ function betweenMarks(ex, sung) {
 
 // ------------------------------------------------------------ public parts
 
-// All marks for the notes written so far. Empty places are null.
-export function check(ex, line) {
+// All marks for the notes written so far. Empty places are null. With "every" also what follows from another mistake: a
+// wrong note can be the reason that the third is missing.
+export function check(ex, line, every = false) {
   const sung = sungIn(ex, line);
   const moments = [...new Set(sung.flatMap((notes) => notes.map((r) => r.start)))].sort((a, b) => a - b);
   const at = (cell) => sung.map((notes) => heardAt(notes, cell));
   const marks = ex.beats.flatMap((beat) => {
     const notes = at(beat.start);
     // A note that was held into this beat has been judged already.
-    return notes.some((r) => r?.start === beat.start) ? beatMarks(ex, beat, notes) : [];
+    return notes.some((r) => r?.start === beat.start) ? beatMarks(ex, beat, notes, every) : [];
   });
   moments.slice(1).forEach((cell) => marks.push(...moveMarks(ex, at(cell - 1), at(cell))));
   marks.push(...betweenMarks(ex, sung));

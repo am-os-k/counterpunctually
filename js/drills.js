@@ -88,7 +88,7 @@ function choraleDrill(data, source) {
     const { mistakes, weak } = harmony.check(ex, line);
     return [...mistakes, ...weak.filter((m) => data.counts?.includes(m.id))];
   };
-  const { mistakes, weak } = harmony.check(ex, draft);
+  const { mistakes, weak } = harmony.check(ex, draft, true); // everything that is true
   return { ...data, ex, draft, slots: ex.slots, mistakesIn, mistakes: mistakesIn(draft), marks: [...mistakes, ...weak], ...atStart() };
 }
 

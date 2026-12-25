@@ -71,6 +71,7 @@ const varied = mixed || Boolean(ex.answerSlots); // the lines you can look at do
 const places = () => (varied && state.view === 'fux' ? ex.answerSlots ?? ex.slots : mixed && state.view === 'draft' ? drill.slots : myPlaces());
 const LAST = () => places().length - 1;
 const barOf = (i) => places()[i].bar + (ex.begin ? 0 : 1); // the number printed above the score. An upbeat is bar 0
+const barName = (bar) => t(bar ? 'bar' : 'upbeat', { bar });
 const under = (i) => (inChorale ? chordOf(shownLine(), i)[3] : inTwo ? chordOf(shownLine(), i)[1 - places()[i].voice] : ex.cantus[places()[i].bar]);
 // The place of the note before this one in the same voice. The first note of a voice has none.
 const before = (i) => (trio && Object.values(shown().starts).includes(i) ? -1 : i - 1);
@@ -911,7 +912,7 @@ function askedFor(i) {
   const beat = harmony.beatOf(shown(), i), { chord } = beat, figures = harmony.figuresIn(chord.word);
   const stays = ex.beats[ex.beats.indexOf(beat) - 1]?.chord === chord;
   const key = stays ? 'stays' : !figures.length ? 'plain' : figures.length === 1 && figures[0].alone ? 'sign' : chord.sixth ? 'sixth' : 'others';
-  return fill(words.chord[key], chordWords(chord));
+  return fill(words.asked[key], chordWords(chord));
 }
 
 // The panel for one note in a chorale: what the figure asks for, and what the marks say.
@@ -927,7 +928,7 @@ function choraleParts(i, heading, back) {
   const marks = check(now, l);
   const here = (m) => (m.into ?? m.places).includes(i);
   const mistakes = guided() || state.result || state.view !== 'mine' ? marks.mistakes.filter(here) : [];
-  if (guided() || state.view !== 'mine' || state.result) parts.push(el('p', '', onBeat ? askedFor(i) : words.chord.between));
+  if (guided() || state.view !== 'mine' || state.result) parts.push(el('p', '', onBeat ? askedFor(i) : words.asked.between));
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
   if (from && !tied(l, i) && !marks.mistakes.some(here)) parts.push(el('p', '', moveText(from, n)));
   const weak = remarksHere(marks, i, here);
@@ -1024,7 +1025,7 @@ function drillParts() {
         button.onclick = () => sayReason(id);
         return button;
       });
-      return [el('h2', '', el('span', 'soft', t('bar', { bar: barOf(state.selected) }) + ' '), t(said.length ? 'drillWhyMore' : 'drillWhy')),
+      return [el('h2', '', el('span', 'soft', barName(barOf(state.selected)) + ' '), t(said.length ? 'drillWhyMore' : 'drillWhy')),
         el('div', 'reasons', ...choices), near ? el('p', 'bad', nearText(near)) : '', drill.missed ? show : '', all || ''];
     }
     return [el('h2', '', count === 1 ? t('drillFindOne') : t(drill.list ? 'listedFind' : 'drillFindMore', { count, found: found.length, by: drill.lineBy })),
@@ -1080,7 +1081,7 @@ function resultParts() {
   const title = count === 0 ? t(mode === 'test' ? 'resultPassTest' : 'resultPass') : count === 1 ? t('resultFailOne') : t('resultFail', { count });
   const row = (m) => {
     const { title: name, why } = markText(m);
-    const where = m.bar === null ? t('wholeLine') : t('bar', { bar: m.from !== undefined && barOf(m.from) !== barOf(m.bar) ? `${barOf(m.from)}–${barOf(m.bar)}` : barOf(m.bar) });
+    const where = m.bar === null ? t('wholeLine') : m.from !== undefined && barOf(m.from) !== barOf(m.bar) ? t('bar', { bar: `${barOf(m.from)}–${barOf(m.bar)}` }) : barName(barOf(m.bar));
     const button = el('button', 'row ' + m.level, el('span', 'where', where), el('span', '', el('strong', '', name), el('span', 'why', why)));
     button.onclick = () => {
       if (m.bar === null) return;
