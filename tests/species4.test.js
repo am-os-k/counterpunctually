@@ -11,7 +11,6 @@ import { joinTies } from '../js/sound.js';
 const read = (name) => JSON.parse(readFileSync(new URL(`../content/${name}.json`, import.meta.url)));
 const fux = read('exercises/species4-fux');
 const drills = read('exercises/species4-drills');
-const made = read('exercises/species4-melodies');
 const reasons = Object.assign({}, ...['species1', 'species2', 'species3', 'species4', 'lessons'].map((name) => read('en/' + name).reasons));
 const all = (ex, line) => { const { mistakes, weak } = check(ex, line); return [...mistakes, ...weak].map((m) => m.id); };
 const ids = (ex, line) => check(ex, line).mistakes.map((m) => m.id);
@@ -20,7 +19,7 @@ const part = (cantus, notes, list = ids, more) => {
   return list(ex, ex.answer);
 };
 
-for (const data of [...fux, ...made]) {
+for (const data of fux) {
   test(`${data.id}: the answer breaks no rule and stays open in guided mode`, () => {
     const ex = makeExercise(data);
     assert.equal(ex.answer.length, ex.slots.length);
@@ -34,7 +33,7 @@ for (const data of [...fux, ...made]) {
 }
 
 test('the notes that are open always lead to a complete line without mistakes', () => {
-  for (const data of [...fux, ...made.slice(0, 8)]) {
+  for (const data of fux) {
     const ex = makeExercise(data);
     for (const pick of [() => 0, (list) => list.length - 1, (list, i) => (i * 7) % list.length]) {
       const line = ex.answer.map(() => null);

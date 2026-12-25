@@ -1,12 +1,12 @@
 [
-  {"id": "bell-d-above", "page": 120, "final": "D", "position": "above", "cantus": ["D4", "E4", "F4", "D4", "D5", "C5", "G4", "A4", "G4", "F4", "G4", "F4", "E4", "D4"], "answer": ["D5", "C5", "D5", "F5", "F5", "E5", "G5", "F5", "E5", "D5", "B4", "A4", "C#5", "D5"]},
-  {"id": "bell-d-below", "page": 120, "final": "D", "position": "below", "cantus": ["D4", "E4", "F4", "D4", "D5", "C5", "G4", "A4", "G4", "F4", "G4", "F4", "E4", "D4"], "answer": ["D4", "C4", "A3", "B3", "B3", "A3", "B3", "C4", "E4", "D4", "B3", "A3", "C#4", "D4"]},
-  {"id": "bell-e-above", "page": 120, "final": "E", "position": "above", "cantus": ["E4", "G4", "A4", "C5", "B4", "A4", "G4", "E4", "F4", "E4"], "answer": ["B4", "E5", "F5", "E5", "D5", "C5", "E5", "C5", "D5", "E5"]},
-  {"id": "bell-e-below", "page": 120, "final": "E", "position": "below", "cantus": ["E4", "G4", "A4", "C5", "B4", "A4", "G4", "E4", "F4", "E4"], "answer": ["E4", "B3", "C4", "A3", "G3", "A3", "B3", "C4", "D4", "E4"]},
-  {"id": "bell-f-above", "page": 121, "final": "F", "position": "above", "cantus": ["F3", "G3", "C4", "A3", "D4", "C4", "F4", "C4", "D4", "C4", "G3", "A3", "G3", "F3"], "answer": ["F4", "E4", "A4", "C5", "B4", "C5", "D5", "E5", "B4", "A4", "Bb4", "F4", "E4", "F4"]},
-  {"id": "bell-f-below", "page": 121, "final": "F", "position": "below", "cantus": ["F3", "G3", "C4", "A3", "D4", "C4", "F4", "C4", "D4", "C4", "G3", "A3", "G3", "F3"], "answer": ["F3", "E3", "A2", "C3", "B2", "E3", "D3", "E3", "B2", "A2", "B2", "C3", "E3", "F3"]},
-  {"id": "bell-g-above", "page": 121, "final": "G", "position": "above", "cantus": ["G3", "G4", "E4", "F4", "E4", "D4", "A3", "C4", "B3", "A3", "G3"], "answer": ["G4", "B4", "C5", "A4", "C5", "D5", "C5", "A4", "G4", "F#4", "G4"]},
-  {"id": "bell-g-below", "page": 121, "final": "G", "position": "below", "cantus": ["G3", "G4", "E4", "F4", "E4", "D4", "A3", "C4", "B3", "A3", "G3"], "answer": ["G3", "B3", "C4", "A3", "G3", "F3", "F3", "E3", "D3", "F#3", "G3"]},
-  {"id": "bell-a-above", "page": 122, "final": "A", "position": "above", "cantus": ["A3", "C4", "B3", "E4", "D4", "E4", "A4", "G4", "F4", "E4", "C4", "D4", "C4", "B3", "A3"], "answer": ["A4", "E5", "D5", "C5", "F5", "G5", "F5", "E5", "D5", "G4", "A4", "F4", "E4", "G#4", "A4"]},
-  {"id": "bell-a-below", "page": 122, "final": "A", "position": "below", "cantus": ["A3", "C4", "B3", "E4", "D4", "E4", "A4", "G4", "F4", "E4", "C4", "D4", "C4", "B3", "A3"], "answer": ["A3", "E3", "D3", "C3", "F3", "G3", "F3", "Bb3", "A3", "G3", "A3", "F3", "E3", "G#3", "A3"]}
+  {"id": "bell-d-above", "page": 120, "final": "D", "position": "above", "cantus": ["D4", "E4", "F4", "D4", "D5", "C5", "G4", "A4", "G4", "F4", "G4", "F4", "E4", "D4"]},
+  {"id": "bell-d-below", "page": 120, "final": "D", "position": "below", "cantus": ["D4", "E4", "F4", "D4", "D5", "C5", "G4", "A4", "G4", "F4", "G4", "F4", "E4", "D4"]},
+  {"id": "bell-e-above", "page": 120, "final": "E", "position": "above", "cantus": ["E4", "G4", "A4", "C5", "B4", "A4", "G4", "E4", "F4", "E4"]},
+  {"id": "bell-e-below", "page": 120, "final": "E", "position": "below", "cantus": ["E4", "G4", "A4", "C5", "B4", "A4", "G4", "E4", "F4", "E4"]},
+  {"id": "bell-f-above", "page": 121, "final": "F", "position": "above", "cantus": ["F3", "G3", "C4", "A3", "D4", "C4", "F4", "C4", "D4", "C4", "G3", "A3", "G3", "F3"]},
+  {"id": "bell-f-below", "page": 121, "final": "F", "position": "below", "cantus": ["F3", "G3", "C4", "A3", "D4", "C4", "F4", "C4", "D4", "C4", "G3", "A3", "G3", "F3"]},
+  {"id": "bell-g-above", "page": 121, "final": "G", "position": "above", "cantus": ["G3", "G4", "E4", "F4", "E4", "D4", "A3", "C4", "B3", "A3", "G3"]},
+  {"id": "bell-g-below", "page": 121, "final": "G", "position": "below", "cantus": ["G3", "G4", "E4", "F4", "E4", "D4", "A3", "C4", "B3", "A3", "G3"]},
+  {"id": "bell-a-above", "page": 122, "final": "A", "position": "above", "cantus": ["A3", "C4", "B3", "E4", "D4", "E4", "A4", "G4", "F4", "E4", "C4", "D4", "C4", "B3", "A3"]},
+  {"id": "bell-a-below", "page": 122, "final": "A", "position": "below", "cantus": ["A3", "C4", "B3", "E4", "D4", "E4", "A4", "G4", "F4", "E4", "C4", "D4", "C4", "B3", "A3"]}
 ]

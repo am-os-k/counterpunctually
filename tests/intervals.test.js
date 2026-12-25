@@ -60,10 +60,7 @@ for (const data of intervals.filter((e) => e.changes)) {
 }
 
 for (const data of bellermann) {
-  test(`${data.id}: a good melody, and an answer without mistakes`, () => {
+  test(`${data.id}: a good melody`, () => {
     assert.deepEqual(checkMelody(makeMelody({ notes: data.cantus, blank: 'all' }), data.cantus.map(note)).mistakes, []);
-    const ex = makeExercise(data);
-    const { mistakes, weak } = check(ex, ex.answer);
-    assert.deepEqual([...mistakes, ...weak], []);
   });
 }

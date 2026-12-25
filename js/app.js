@@ -52,11 +52,11 @@ if (trio) {
     return button;
   }));
 }
-ex.clefs = { line: melody.bestClef(ex.answer), cantus: ex.cantus && melody.bestClef(ex.cantus) };
+ex.clefs = { line: melody.bestClef(ex.answer ?? ex.range?.map(note) ?? []), cantus: ex.cantus && melody.bestClef(ex.cantus) };
 // The places for notes. In first species that is one for each bar, so there "bar" can mean both.
 // With more notes in a bar, a "bar" in the state, in a mark and in these functions is a place in the line.
 const mixed = ex.species === 5 || trio === 5; // here you choose the length of each note, so the places change with the line
-const fixedPlaces = ex.slots ?? ex.answer.map((_, bar) => ({ bar, at: 0, length: 1 }));
+const fixedPlaces = ex.slots ?? (ex.cantus ?? ex.answer).map((_, bar) => ({ bar, at: 0, length: 1 }));
 const several = fixedPlaces.some((s) => s.length < 1);
 const rhythms = {}; // for each mode the places of its line, when they can change
 const myPlaces = () => (mixed ? rhythms[mode] : fixedPlaces);
@@ -101,7 +101,7 @@ const { id: step, about: stepAbout, items: stepItems } = stepOf(chosen);
 const MODES = { practice: ['guided', 'practice'], test: ['test'] }[step] ?? ['guided', 'practice', 'test'];
 let mode = drill ? 'drill' : step === 'practice' ? chosen.start ?? 'guided' : step === 'test' ? 'test' : settings.mode;
 
-const LENGTH = trio === 5 ? three5.cellsOf(ex) : mixed ? cellsIn(ex.cantus.length) : ex.answer.length; // of a line as it is stored
+const LENGTH = trio === 5 ? three5.cellsOf(ex) : mixed ? cellsIn(ex.cantus.length) : fixedPlaces.length; // of a line as it is stored
 const emptyLine = () => Array.from({ length: LENGTH }, (_, i) => ex.given?.[i] ?? null);
 // With mixed lengths a stored line is a row of eighth notes. Here it gets its notes and its places.
 function unpack(mode, stored) {
@@ -597,7 +597,7 @@ function drawScore() {
     chosen: l[state.explain]?.midi,
     cantus: ex.cantus && under(state.selected).midi,
   });
-  revealKey($('#piano'), (l[state.explain] ?? (trio ? nearby(state.selected) : l[state.explain - 1] ?? ex.answer[0])).midi);
+  revealKey($('#piano'), (l[state.explain] ?? (trio ? nearby(state.selected) : l[state.explain - 1] ?? ex.answer?.[0] ?? onStaff(under(0).step + (ex.above ? 4 : -4)))).midi);
 }
 
 // The staves for three or four voices. Under each voice but the last stands its interval with the lowest voice, as Fux prints it.
@@ -608,9 +608,11 @@ function trioPicture(l, hidden, marks) {
     staves: ex.voices.map((given, voice) => {
       const from = starts[voice] ?? -1;
       const notes = from < 0 ? given : l.slice(from, from + tracks[voice].length);
-      const steps = given.map((n) => n.step);
-      const clef = melody.bestClef(given);
-      const [low, high] = from < 0 ? [Math.min(...steps), Math.max(...steps)] : rangeAt(from).map((n) => n.step);
+      const offered = from < 0 ? given : rangeAt(from);
+      const usual = given ?? offered; // without an answer, what is on offer
+      const steps = usual.map((n) => n.step);
+      const clef = melody.bestClef(usual);
+      const [low, high] = [Math.min(...offered.map((n) => n.step)), Math.max(...offered.map((n) => n.step))];
       // Four staves, or three sideways on a phone, stand closer together, with room for Fux's own notes.
       const room = inFour || sideways.matches ? [Math.min(...steps), Math.max(...steps)] : [low, high];
       return { notes, slots: tracks[voice], clef, low, high, room, ...(from >= 0 && { from }) };
@@ -900,7 +902,7 @@ function resultParts() {
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
-    parts.push(el('p', 'soft', t(chosen.answerBy ? 'answerCompare' : bellermann.includes(chosen) ? 'bellermannCompare' : chosen.by ? 'workedOutCompare' : 'resultCompare', chosen)));
+    parts.push(el('p', 'soft', t(!ex.answer ? 'noAnswer' : chosen.answerBy ? 'answerCompare' : 'resultCompare', chosen)));
     parts.push(el('div', 'onward', ...onward(chosen)));
   }
   return parts;
@@ -920,9 +922,9 @@ function drawControls() {
   $('#modes').hidden = Boolean(drill) || MODES.length < 2;
   $$('#modes button').forEach((b) => (b.hidden = !MODES.includes(b.dataset.mode)));
   // Fux's answer comes after Check. The version with the mistakes stays at hand while you repair it.
-  $('#views').hidden = finding() || (!state.result && !reading && !drill);
+  $('#views').hidden = finding() || (!drill && (!ex.answer || (!state.result && !reading)));
   $('[data-view=draft]').hidden = !drill;
-  $('[data-view=fux]').hidden = !state.result;
+  $('[data-view=fux]').hidden = !state.result || !ex.answer;
   $('#mode-help').textContent = (stepItems[0] === chosen ? stepAbout + ' ' : '') + t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''));
   $('#hints-label').hidden = !guided();
   $('#lengths').hidden = !mixed || finding();
@@ -1190,7 +1192,7 @@ function sourceOf(e) {
   if (drill?.list) return t('listedSource', drill);
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);
-  if (e.by) return t(e.from ? 'melodyByFrom' : 'melodyBy', e);
+  if (e.by) return t(e.given ? 'melodyGiven' : e.from ? 'melodyByFrom' : 'melodyBy', e);
   if (bellermann.includes(e)) return t('bellermannSource', { page: e.page });
   if (drill?.page) return t('drillPupilPage', { page: drill.page });
   return t(!drill ? 'exerciseSource' : drill.group === 'pupil' ? 'drillPupilSource' : 'drillSource', { figure: drill?.figure ?? ex.figure });
@@ -1242,7 +1244,6 @@ function openFirstEmpty() {
 }
 
 await startPage(ui, () => drawScore());
-if (bellermann.includes(chosen) || chosen.by) $('[data-view=fux]').textContent = t('possibleAnswer');
 if (chosen.answerBy || drill?.lineBy) $('[data-view=fux]').textContent = chosen.answerBy ?? t('drillCorrected');
 $('#title').textContent = titleOf(chosen);
 document.title = titleOfPage(chosen);

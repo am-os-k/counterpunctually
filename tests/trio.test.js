@@ -11,7 +11,6 @@ const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta
 const fux = read('content/exercises/trio-fux.json');
 const masters = read('content/exercises/trio-masters.json').filter((e) => !e.trio);
 const one = read('content/exercises/trio-one.json');
-const melodies = read('content/exercises/trio-melodies.json');
 const drills = read('content/exercises/trio-drills.json');
 const words = read('content/en/trio.json');
 const all = { ...read('content/en/species1.json').reasons, ...words.reasons };
@@ -32,8 +31,7 @@ for (const data of [...fux, ...masters, ...one]) {
 }
 
 test('the melodies are the ones the course uses, in another octave at most, and their answers are right', () => {
-  assert.equal(fux.length + melodies.length, 3 * twoVoices.length);
-  for (const data of [...fux, ...one, ...melodies]) {
+  for (const data of [...fux, ...one]) {
     const ex = makeExercise(data);
     const { notes } = twoVoices.find((m) => m.id === data.of);
     assert.deepEqual(ex.cantus.map((n) => n.name.slice(0, -1)), notes.map((n) => n.slice(0, -1)), data.id);

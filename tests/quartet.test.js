@@ -9,7 +9,7 @@ import { makeDrill, allFound, guessBar, guessReason } from '../js/drills.js';
 import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
-const [fux, masters, one, melodies, drills] = ['fux', 'masters', 'one', 'melodies', 'drills'].map((name) => read(`content/exercises/quartet-${name}.json`));
+const [fux, masters, one, drills] = ['fux', 'masters', 'one', 'drills'].map((name) => read(`content/exercises/quartet-${name}.json`));
 const words = read('content/en/quartet.json');
 const all = { ...read('content/en/species1.json').reasons, ...words.reasons };
 const collection = read('content/exercises/melodies.json');
@@ -29,9 +29,8 @@ for (const data of [...fux, ...masters, ...one]) {
   });
 }
 
-test('every melody of the course is there in all four voices, in another octave at most, with a right answer', () => {
-  assert.equal(fux.length + melodies.length, 4 * collection.length);
-  for (const data of [...fux, ...one, ...melodies]) {
+test('the melodies are the ones the course uses, in another octave at most, and their answers are right', () => {
+  for (const data of [...fux, ...one]) {
     const ex = makeExercise(data);
     const { notes } = collection.find((m) => m.id === data.of);
     assert.deepEqual(ex.cantus.map((n) => n.name.slice(0, -1)), notes.map((n) => n.slice(0, -1)), data.id);

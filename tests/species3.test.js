@@ -10,7 +10,6 @@ import { note } from '../js/music.js';
 const read = (name) => JSON.parse(readFileSync(new URL(`../content/${name}.json`, import.meta.url)));
 const fux = read('exercises/species3-fux');
 const drills = read('exercises/species3-drills');
-const made = read('exercises/species3-melodies');
 const reasons = Object.assign({}, ...['species1', 'species2', 'species3', 'lessons'].map((name) => read('en/' + name).reasons));
 const all = (ex, line) => { const { mistakes, weak } = check(ex, line); return [...mistakes, ...weak].map((m) => m.id); };
 const ids = (ex, line) => check(ex, line).mistakes.map((m) => m.id);
@@ -24,7 +23,7 @@ test('four notes in each bar and one in the last', () => {
   assert.deepEqual(slotsOf(2, false, 4).map((s) => s.at), [0, 0.25, 0.5, 0.75, 0]);
 });
 
-for (const data of [...fux, ...made]) {
+for (const data of fux) {
   test(`${data.id}: the answer breaks no rule and stays open in guided mode`, () => {
     const ex = makeExercise(data);
     assert.equal(ex.answer.length, ex.slots.length);
@@ -38,7 +37,7 @@ for (const data of [...fux, ...made]) {
 }
 
 test('the notes that are open always lead to a complete line without mistakes', () => {
-  for (const data of [...fux, ...made.slice(0, 8)]) {
+  for (const data of fux) {
     const ex = makeExercise(data);
     for (const pick of [() => 0, (list) => list.length - 1, (list, i) => (i * 7) % list.length]) {
       const line = ex.answer.map(() => null);

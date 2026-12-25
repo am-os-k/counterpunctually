@@ -1774,7 +1774,7 @@
   },
   "cantus-study": {
    "title": "Melodies to study",
-   "intro": "Twenty-eight melodies by teachers of counterpoint, to play, sing and look at by yourself. In the next subject you can write your own lines against them. For each one, ask: where is the highest note, and how does the line get there? Where are the leaps, and what comes after them? How does it reach its last note?",
+   "intro": "Seventy-five melodies that teachers of counterpoint used, to play, sing and look at by yourself. In the next subject you can write your own lines against them. For each one, ask: where is the highest note, and how does the line get there? Where are the leaps, and what comes after them? How does it reach its last note?",
    "studies": [
     {
      "title": "Johann Joseph Fux, 1725",
@@ -1945,6 +1945,265 @@
        "say": "The highest note comes in bar 3 already. How does the rest of the line stay interesting?"
       }
      ]
+    },
+    {
+     "title": "More melodies by Bellermann",
+     "text": "The other model melodies on the same pages, and one that he uses for his own exercises.",
+     "items": [
+      {
+       "melody": "bellermann-d0",
+       "name": "Ending on D",
+       "say": "An octave leap leads to the highest note in bar 5. Everything after it is the way down."
+      },
+      {
+       "melody": "bellermann-d3",
+       "name": "Ending on D",
+       "say": "The highest note, C, comes twice. The second time the line leaves it with a leap."
+      },
+      {
+       "melody": "bellermann-d4",
+       "name": "Ending on D",
+       "say": "The B is lowered here, so that it leans down to A."
+      },
+      {
+       "melody": "bellermann-d5",
+       "name": "Ending on D",
+       "say": "A leap of a fifth up to C, and the high D soon after."
+      },
+      {
+       "melody": "bellermann-d6",
+       "name": "Ending on D",
+       "say": "The first six notes reach from the low D over A to the high D: the frame of this mode."
+      },
+      {
+       "melody": "bellermann-d7",
+       "name": "Ending on D",
+       "say": "It ends an octave below the note it began on. Does it still sound like home?"
+      },
+      {
+       "melody": "bellermann-d8",
+       "name": "Ending on D",
+       "say": "It goes down to the low A first, and later up to the high one."
+      },
+      {
+       "melody": "bellermann-d9",
+       "name": "Ending on D",
+       "say": "The highest note comes early. The low A answers it, and a leap of a fourth leads back."
+      },
+      {
+       "melody": "bellermann-d10",
+       "name": "Ending on D",
+       "say": "It begins with two leaps in a row, a fifth up and a fourth down. What makes that work?"
+      },
+      {
+       "melody": "bellermann-e0",
+       "name": "Ending on E",
+       "say": "One arch: up to C in four notes, and down again with a single skip."
+      },
+      {
+       "melody": "bellermann-e3",
+       "name": "Ending on E",
+       "say": "Two large leaps up, a sixth and a fifth. Each is followed by a step down."
+      },
+      {
+       "melody": "bellermann-e4",
+       "name": "Ending on E",
+       "say": "The first climb reaches C and falls back at once. The second one gets to D."
+      },
+      {
+       "melody": "bellermann-e5",
+       "name": "Ending on E",
+       "say": "It hovers around E, sinks to B, and saves its highest note until near the end."
+      },
+      {
+       "melody": "bellermann-e6",
+       "name": "Ending on E",
+       "say": "After the low B come two leaps up, a fifth and a sixth, with a third down between them."
+      },
+      {
+       "melody": "bellermann-f0",
+       "name": "Ending on F",
+       "say": "It climbs in waves: to C, to D, and then to the high F, an octave above home."
+      },
+      {
+       "melody": "bellermann-f3",
+       "name": "Ending on F",
+       "say": "B natural on the way up, B flat on the way down."
+      },
+      {
+       "melody": "bellermann-f4",
+       "name": "Ending on F",
+       "say": "Here too the B is natural on the way up and lowered on the way down."
+      },
+      {
+       "melody": "bellermann-f5",
+       "name": "Ending on F",
+       "say": "Down by step to the low C, and then an octave up in one leap."
+      },
+      {
+       "melody": "bellermann-f6",
+       "name": "Ending on F",
+       "say": "Only thirds and steps. The highest note comes a little after the middle."
+      },
+      {
+       "melody": "bellermann-g0",
+       "name": "Ending on G",
+       "say": "The octave comes at once. What is left for the rest of the melody to do?"
+      },
+      {
+       "melody": "bellermann-g3",
+       "name": "Ending on G",
+       "say": "A fifth and a sixth up, both near the beginning. The rest falls back in small waves."
+      },
+      {
+       "melody": "bellermann-g4",
+       "name": "Ending on G",
+       "say": "From the low D it leaps an octave to the high one. After that everything lies within a fifth."
+      },
+      {
+       "melody": "bellermann-g5",
+       "name": "Ending on G",
+       "say": "It dips below home first, and then climbs to D."
+      },
+      {
+       "melody": "bellermann-g6",
+       "name": "Ending on G",
+       "say": "A high D and a low D, an octave apart, with the home note between them."
+      },
+      {
+       "melody": "bellermann-a0",
+       "name": "Ending on A",
+       "say": "The high A comes in the middle, after a leap of a fourth. Follow how gently it goes home from there."
+      },
+      {
+       "melody": "bellermann-a3",
+       "name": "Ending on A",
+       "say": "The highest note is the octave, reached by a third and two fourths."
+      },
+      {
+       "melody": "bellermann-a4",
+       "name": "Ending on A",
+       "say": "The high points rise: B, then C, then E."
+      },
+      {
+       "melody": "bellermann-a5",
+       "name": "Ending on A",
+       "say": "After a leap down to E comes a sixth up to C."
+      },
+      {
+       "melody": "bellermann-a6",
+       "name": "Ending on A",
+       "say": "After the highest note there are only steps, all the way home."
+      },
+      {
+       "melody": "bellermann-c3",
+       "name": "Ending on C",
+       "say": "A sixth up to the octave, and then a long way down."
+      },
+      {
+       "melody": "bellermann-c4",
+       "name": "Ending on C",
+       "say": "It needs nine notes to reach the high C."
+      },
+      {
+       "melody": "bellermann-c5",
+       "name": "Ending on C",
+       "say": "It goes below the home note first, as far as the low G, and leaps an octave from there."
+      },
+      {
+       "melody": "bellermann-c6",
+       "name": "Ending on C",
+       "say": "Short and simple. Bellermann uses it for exercises in more than one species."
+      },
+      {
+       "melody": "bellermann-c7",
+       "name": "Ending on C",
+       "say": "A low G and a high G frame it. How does the line get from one to the other?"
+      }
+     ]
+    },
+    {
+     "title": "From Beethoven’s lessons",
+     "text": "Melodies that Beethoven wrote against as a pupil of Haydn and Albrechtsberger, as Gustav Nottebohm printed them in 1873.",
+     "items": [
+      {
+       "melody": "beethoven-d1",
+       "name": "Ending on D",
+       "say": "A fifth up to the highest note, and thirds and steps back."
+      },
+      {
+       "melody": "beethoven-d2",
+       "name": "Ending on D",
+       "say": "The largest leap, a sixth, leads up to B flat, the highest note."
+      },
+      {
+       "melody": "beethoven-e",
+       "name": "Ending on E",
+       "say": "From the low A an octave up, as in Fux’s melody in this mode."
+      },
+      {
+       "melody": "beethoven-f",
+       "name": "F major",
+       "say": "Two sixths up: C to A, and D to B flat. The first is a major sixth, a leap that Fux does not allow."
+      },
+      {
+       "melody": "beethoven-g",
+       "name": "Ending on G",
+       "say": "Three fourths up, each a little higher than the one before."
+      },
+      {
+       "melody": "beethoven-a",
+       "name": "Ending on A",
+       "say": "More leaps than steps. Listen to how the high points go from C to E to F."
+      },
+      {
+       "melody": "beethoven-c",
+       "name": "Ending on C",
+       "say": "The home chord opens it, note by note. The highest note comes after a leap of a major sixth, which Fux does not allow."
+      }
+     ]
+    },
+    {
+     "title": "Johann Georg Albrechtsberger, 1790",
+     "text": "Two melodies that he uses again and again for his own examples.",
+     "items": [
+      {
+       "melody": "albrechtsberger-c",
+       "name": "Ending on C",
+       "say": "A leap of a sixth down, which Fux would avoid, and then step by step back up to where it came from."
+      },
+      {
+       "melody": "albrechtsberger-e",
+       "name": "E minor",
+       "say": "The highest note, B, comes twice, each time after a leap."
+      }
+     ]
+    },
+    {
+     "title": "Luigi Cherubini and François-Joseph Fétis",
+     "text": "From Gordon Saunders’s collection of examples, printed in 1890.",
+     "items": [
+      {
+       "melody": "cherubini-c1",
+       "name": "Cherubini, ending on C",
+       "say": "The highest note, A, comes twice, each time with a leap of a fourth from E."
+      },
+      {
+       "melody": "cherubini-c2",
+       "name": "Cherubini, ending on C",
+       "say": "Eighteen notes in a narrow space. The first six come back near the end."
+      },
+      {
+       "melody": "cherubini-c3",
+       "name": "Cherubini, ending on C",
+       "say": "It climbs in fourths: C to F, D to G, E to A. The F sharps are not in Fux’s style: he keeps such notes for the close."
+      },
+      {
+       "melody": "fetis-c",
+       "name": "Fétis, ending on C",
+       "say": "Two waves, and a fall of a fifth back to where it began. Then it sets out once more."
+      }
+     ]
     }
    ],
    "further": {
@@ -1955,7 +2214,7 @@
   },
   "species1-melodies": {
    "title": "Write against any melody",
-   "intro": "All the melodies you can study in the first subject. Choose one, listen to it, and write your own line above or below it.",
+   "intro": "All the melodies you can study in the first subject. Choose one, listen to it, and write your own line above or below it. Where a teacher’s name stands beside a button, you can compare your line with that teacher’s answer when yours is finished. The other melodies have no answer, only the checker.",
    "write": 1,
    "studies": "cantus-study"
   },
@@ -2557,7 +2816,7 @@
   },
   "species2-melodies": {
    "title": "Write against any melody",
-   "intro": "The same melodies as before, now with two notes in each bar. Choose one, listen to it, and write your own line above or below it.",
+   "intro": "The same melodies as before, now with two notes in each bar. Choose one, listen to it, and write your own line above or below it. A name beside a button means that there is an answer by that teacher.",
    "write": 2,
    "studies": "cantus-study"
   },
@@ -3710,7 +3969,7 @@
   },
   "species3-melodies": {
    "title": "Write against any melody",
-   "intro": "The same melodies as before, now with four notes in each bar. Choose one, listen to it, and write your own line above or below it.",
+   "intro": "The same melodies as before, now with four notes in each bar. Choose one, listen to it, and write your own line above or below it. A name beside a button means that there is an answer by that teacher.",
    "write": 3,
    "studies": "cantus-study"
   },
@@ -4424,7 +4683,7 @@
   },
   "species4-melodies": {
    "title": "Write against any melody",
-   "intro": "The same melodies as before, now with notes held over the bar line. Choose one, listen to it, and write your own line above or below it.",
+   "intro": "The same melodies as before, now with notes held over the bar line. Choose one, listen to it, and write your own line above or below it. A name beside a button means that there is an answer by that teacher.",
    "write": 4,
    "studies": "cantus-study"
   },
@@ -5059,7 +5318,7 @@
   },
   "species5-melodies": {
    "title": "Write against any melody",
-   "intro": "The same melodies as before, now in a rhythm of your own. Choose one, listen to it, and write your own line above or below it.",
+   "intro": "The same melodies as before, now in a rhythm of your own. Choose one, listen to it, and write your own line above or below it. A name beside a button means that there is an answer by that teacher.",
    "write": 5,
    "studies": "cantus-study"
   },
@@ -5996,7 +6255,7 @@
   },
   "trio-melodies": {
    "title": "Write with any melody",
-   "intro": "The same melodies as before, now with two voices of your own. The melody can be above, in the middle or below.",
+   "intro": "The same melodies as before, now with two voices of your own. The melody can be above, in the middle or below. Where a teacher’s name stands beside a button, you can compare your line with that teacher’s answer when yours is finished. The other melodies have no answer, only the checker.",
    "write": "trio",
    "studies": "cantus-study"
   },
@@ -6547,7 +6806,7 @@
   },
   "trio2-melodies": {
    "title": "Write with any melody",
-   "intro": "The same melodies again. One of your voices has half notes and the other has whole notes.",
+   "intro": "The same melodies again. One of your voices has half notes and the other has whole notes. A name beside a button means that there is an answer by that teacher.",
    "write": "trio2",
    "studies": "cantus-study"
   },
@@ -7139,7 +7398,7 @@
   },
   "trio3-melodies": {
    "title": "Write with any melody",
-   "intro": "The same melodies again. One of your voices has quarter notes and the other has whole notes.",
+   "intro": "The same melodies again. One of your voices has quarter notes and the other has whole notes. A name beside a button means that there is an answer by that teacher.",
    "write": "trio3",
    "studies": "cantus-study"
   },
@@ -7864,7 +8123,7 @@
   },
   "trio4-melodies": {
    "title": "Write with any melody",
-   "intro": "The same melodies again. One of your voices has held notes and the other has whole notes.",
+   "intro": "The same melodies again. One of your voices has held notes and the other has whole notes. A name beside a button means that there is an answer by that teacher.",
    "write": "trio4",
    "studies": "cantus-study"
   },
@@ -8598,7 +8857,7 @@
   },
   "trio5-melodies": {
    "title": "Write with any melody",
-   "intro": "The same melodies again. One of your voices has a rhythm of its own and the other has whole notes.",
+   "intro": "The same melodies again. One of your voices has a rhythm of its own and the other has whole notes. A name beside a button means that there is an answer by that teacher.",
    "write": "trio5",
    "studies": "cantus-study"
   },
@@ -9633,7 +9892,7 @@
   },
   "quartet-melodies": {
    "title": "Write with any melody",
-   "intro": "The same melodies as before, now with three voices of your own. The melody can be in any of the four voices.",
+   "intro": "The same melodies as before, now with three voices of your own. The melody can be in any of the four voices. Where a teacher’s name stands beside a button, you can compare your line with that teacher’s answer when yours is finished. The other melodies have no answer, only the checker.",
    "write": "quartet",
    "studies": "cantus-study"
   },

@@ -14,11 +14,10 @@ const twoVoices = read('content/exercises/melodies.json');
 const reasons = Object.assign({}, ...['species1', 'species2', 'species3', 'trio', 'trio2', 'trio3', 'trio4'].map((name) => read(`content/en/${name}.json`).reasons));
 const lessonReasons = read('content/en/lessons.json').reasons;
 
-// For each species: its rules, how many notes a bar has, how many melodies have a worked-out answer, and the mistakes
-// in each drill with the bars they are in.
+// For each species: its rules, how many notes a bar has, and the mistakes in each drill with the bars they are in.
 const species = {
   3: {
-    rules: trio3, count: 4, melodies: 78,
+    rules: trio3, count: 4,
     expected: {
       'trio3-1': 'trio3Leap 9',
       'trio3-2': 'trioFourth 9',
@@ -38,7 +37,7 @@ const species = {
     },
   },
   4: {
-    rules: trio4, count: 2, melodies: 75,
+    rules: trio4, count: 2,
     expected: {
       'trio4-1': 'notHeld4 4-5',
       'trio4-2': 'trioFourth 8',
@@ -60,10 +59,10 @@ const species = {
   },
 };
 
-for (const [number, { rules, count, melodies, expected }] of Object.entries(species)) {
+for (const [number, { rules, count, expected }] of Object.entries(species)) {
   const { check, judge, openAt } = rules;
   const file = (name) => read(`content/exercises/trio${number}-${name}.json`);
-  const masters = [...file('fux'), ...file('bellermann')], one = file('one'), made = file('melodies'), drills = file('drills');
+  const masters = [...file('fux'), ...file('bellermann')], one = file('one'), drills = file('drills');
 
   for (const data of [...masters, ...one]) {
     test(`${data.id}: the answer has no mistakes, and guided mode allows it note by note`, () => {
@@ -78,8 +77,7 @@ for (const [number, { rules, count, melodies, expected }] of Object.entries(spec
   }
 
   test(`species ${number}: the melodies are the ones the course uses, and their answers are right`, () => {
-    assert.equal(made.length, melodies);
-    for (const data of [...masters, ...one, ...made]) {
+    for (const data of [...masters, ...one]) {
       const ex = makeExercise(data);
       const { notes } = twoVoices.find((m) => m.id === data.of);
       assert.deepEqual(ex.cantus.map((n) => n.name.slice(0, -1)), notes.map((n) => n.slice(0, -1)), data.id);

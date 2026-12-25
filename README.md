@@ -46,7 +46,6 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `content/course.json` | the order of subjects, steps, pages and exercises |
 | `404.html`, `js/lost.js` | for an address that doesn't exist |
 | `content/exercises/` | the melodies and answers |
-| `tools/find-answer.mjs`, `tools/find-trio.mjs`, `tools/find-trio2.mjs`, `tools/find-trio-line.mjs`, `tools/find-trio-florid.mjs` | look for a good answer to a given melody, in two and in three voices |
 | `js/store.js` | what you have done, kept in the browser, and backup files |
 | `js/menu.js`, `js/install.js` | the More menu; installing and updating the app |
 | `install.html`, `js/install-page.js` | how to install the app on each device |

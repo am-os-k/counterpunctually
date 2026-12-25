@@ -15,23 +15,26 @@ import { note, fromStep, interval, inKey, accidental } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround } from './melody.js';
 import { motion, raises, isRaisedLeadingNote } from './species1.js';
 import { slotsOf } from './shorter.js';
-import { slotsFrom, tiesOf } from './rhythm.js';
+import { slotsFrom, plainRhythm, tiesOf } from './rhythm.js';
 
 export const VOICES = ['upper', 'middle', 'lower'];
 export const FOUR = ['first', 'second', 'third', 'fourth'];
-export const namesOf = (voices) => ('fourth' in voices ? FOUR : VOICES);
+export const namesOf = (voices) => (FOUR.some((name) => name in voices) ? FOUR : VOICES);
 const PAIRS = [[0, 1], [0, 2], [1, 2]];
+
+// How far a voice of yours goes when there is no answer to show it.
+const ROOM = { upper: ['C4', 'F5'], middle: ['G3', 'C5'], lower: ['E2', 'C4'], first: ['C4', 'G5'], second: ['G3', 'C5'], third: ['C3', 'G4'], fourth: ['E2', 'C4'] };
 
 export function makeExercise(data) {
   const names = namesOf(data.voices);
-  const voices = names.map((name) => data.voices[name].map(note));
+  const voices = names.map((name) => data.voices[name]?.map(note) ?? null); // yours are missing when there is no answer: see practice.js
   const own = data.write.map((name) => names.indexOf(name));
   const cantus = voices[names.indexOf(data.firmus)];
   const { tracks, moving } = tracksOf(data);
   const slots = own.flatMap((voice) => tracks[voice].map((slot) => ({ ...slot, voice })));
   const starts = Object.fromEntries(own.map((voice) => [voice, slots.findIndex((s) => s.voice === voice)]));
-  const ranges = Object.fromEntries(own.map((voice) => [voice, rangeAround(voices[voice])]));
-  return { signature: 0, final: null, ...data, trio: data.trio ?? 1, names, voices, own, cantus, tracks, moving, home: cantus.at(-1), slots, starts, ranges, answer: own.flatMap((voice) => voices[voice]) };
+  const ranges = Object.fromEntries(own.map((voice) => [voice, voices[voice] ? rangeAround(voices[voice]) : ROOM[names[voice]]]));
+  return { signature: 0, final: null, ...data, trio: data.trio ?? 1, names, voices, own, cantus, tracks, moving, home: cantus.at(-1), slots, starts, ranges, answer: own.every((voice) => voices[voice]) ? own.flatMap((voice) => voices[voice]) : null };
 }
 
 // Notes in a bar for the voice that moves, in each species.
@@ -39,10 +42,10 @@ const countOf = (trio) => (trio === 3 ? 4 : 2);
 
 // Where the notes of each voice stand: { bar, at, length }. The voice that moves may come in after a rest.
 // In fifth species its notes have the lengths that "rhythm" says, and "start" when it comes in: see rhythm.js.
-export function tracksOf({ voices, trio, moving: name, rhythm, start }) {
+export function tracksOf({ voices, trio, moving: name, rhythm, start, rest }) {
   const names = namesOf(voices), moving = names.indexOf(name), count = countOf(trio); // -1 when there is none
-  const bars = voices[names[moving === 0 ? 1 : 0]].length;
-  const inMotion = (each) => (trio === 5 ? slotsFrom(rhythm, start) : slotsOf(bars, voices[each].length === count * (bars - 1), count));
+  const bars = names.map((each) => each !== name && voices[each]?.length).find(Boolean);
+  const inMotion = (each) => (trio === 5 ? slotsFrom(rhythm ?? plainRhythm(bars), start) : slotsOf(bars, rest ?? voices[each].length === count * (bars - 1), count));
   const tracks = names.map((each, voice) => (voice === moving ? inMotion(each) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
   return { tracks, moving };
 }

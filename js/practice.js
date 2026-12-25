@@ -1,0 +1,61 @@
+// Further practice: every melody of the collection, to write against in every species and with every number of voices.
+//
+// These exercises have no answer. An answer in this course is always one by an old teacher, and where none has come
+// down to us there is only your own line and what the checker says about it.
+//
+// Progress is saved under the ids made here, so they never change. Neither may the voice that moves: it depends on the
+// place of the melody in content/exercises/melodies.json, so new melodies come at the end of that list.
+
+import { note, fromStep } from './music.js';
+import { VOICES, FOUR } from './trio.js';
+
+// The kinds of exercise, with the name that a page of melodies uses for them ("write") and the beginning of their ids.
+const KINDS = {
+  1: { start: '' },
+  2: { start: 'second-', species: 2, rest: true },
+  3: { start: 'third-', species: 3 },
+  4: { start: 'fourth-', species: 4, rest: true },
+  5: { start: 'fifth-', species: 5 },
+  trio: { start: 'trio-', names: VOICES },
+  trio2: { start: 'trio2-', names: VOICES, trio: 2, rest: true },
+  trio3: { start: 'trio3-', names: VOICES, trio: 3, rest: true },
+  trio4: { start: 'trio4-', names: VOICES, trio: 4, rest: true },
+  trio5: { start: 'trio5-', names: VOICES, trio: 5 },
+  quartet: { start: 'quartet-', names: FOUR },
+};
+
+// Where a voice feels at home, as a key number.
+const HOME = { upper: 69, middle: 62, lower: 53, first: 71, second: 65, third: 59, fourth: 51 };
+
+const byOctaves = (notes, octaves) => (octaves ? notes.map(note).map((n) => fromStep(n.step + 7 * octaves, n.alter).name) : notes);
+
+// The melody in the octave that suits the voice.
+function forVoice(notes, voice) {
+  const all = notes.map((name) => note(name).midi);
+  return byOctaves(notes, Math.round((HOME[voice] - (Math.min(...all) + Math.max(...all)) / 2) / 12));
+}
+// A very low melody goes up an octave, so that there is room below it, and a line above it isn't deep in the bass.
+const LOWEST = { above: note('G2').step, below: note('C3').step };
+const forLine = (notes, position) => byOctaves(notes, Math.min(...notes.map((name) => note(name).step)) < LOWEST[position] ? 1 : 0);
+
+const letters = (notes) => notes.map((name) => name.replace(/\d/, '')).join();
+export const givenIn = (e) => (e.voices ? e.voices[e.firmus] : e.cantus);
+// Does this exercise have this melody, in any octave?
+export const isAgainst = ({ id, notes }, e) => (e.of ? e.of === id : letters(givenIn(e)) === letters(notes));
+// "above" and "below", or the voice that the melody is in
+export const placeOf = (e) => e.firmus ?? e.position;
+export const placesFor = (kind) => KINDS[kind].names ?? ['above', 'below'];
+
+// The exercises of one kind, for every melody in every place where no old teacher has an answer. "known" are his.
+export function practice(kind, melodies, known) {
+  const { start, names, ...more } = KINDS[kind];
+  return melodies.flatMap((melody, number) => placesFor(kind).flatMap((place, i) => {
+    if (known.some((e) => placeOf(e) === place && isAgainst(melody, e))) return [];
+    const { notes, moving = {}, id: of, ...about } = melody;
+    const made = { id: `${start}${of}-${place}`, of, ...more, ...about };
+    if (!names) return [{ ...made, position: place, cantus: forLine(notes, place) }];
+    const write = names.filter((name) => name !== place);
+    return [{ ...made, firmus: place, write, voices: { [place]: forVoice(notes, place) },
+      ...(more.trio && { moving: moving[`${kind}-${place}`] ?? write[(number + i) % 2] }) }];
+  }));
+}
