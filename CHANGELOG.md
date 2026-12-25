@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.1 (25 December 2026)
+
+- In the app that Safari installs on a Mac, the sound takes another route, because the app was silent there. If Safari's audio clock stands still, the sound starts again by itself.
+- The install page says to use a normal window, not a private one, and uses Brave's own menu wording.
+
 ## 0.29.0 (25 December 2026)
 
 - The button for the next step (It's here, Check answer, Next) stands beside Options, close to the notes, and Next stays there while you look at the other versions. On a phone it stands beside the piano.

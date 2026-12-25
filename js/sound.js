@@ -1,19 +1,54 @@
 // Plays the recorded notes in sounds/. An instrument is loaded only when it is first needed.
 
+import { deviceKind, standalone } from './install.js';
+
 let audio; // the browser's audio engine, started by the first click or key press
 let master;
+let speaker; // only in a Safari app on a Mac: a hidden player that the sound goes through
 const instruments = {}; // name -> promise of [{ midi, buffer, start }]
 let index; // the list of files, from sounds/sounds.json
 let ringing = new Set();
+
+const safariApp = () => standalone() && deviceKind().system === 'mac' && navigator.vendor.startsWith('Apple');
 
 function engine() {
   if (!audio) {
     audio = new (window.AudioContext || window.webkitAudioContext)();
     master = audio.createDynamicsCompressor();
-    master.connect(audio.destination);
+    // Installed on a Mac from Safari, the app was silent while the same page in Safari was not. Safari is known to
+    // lose what goes straight to the loudspeakers, and to play the same sound through a media element.
+    if (safariApp()) {
+      const stream = audio.createMediaStreamDestination();
+      master.connect(stream);
+      speaker = new Audio();
+      speaker.srcObject = stream.stream;
+    } else master.connect(audio.destination);
   }
   if (audio.state !== 'running') audio.resume();
+  if (speaker?.paused) { // also after the pause key on the keyboard
+    speaker.play().catch((error) => {
+      if (error.name === 'AbortError' || !speaker) return;
+      speaker = null;
+      master.disconnect();
+      master.connect(audio.destination);
+    });
+  }
+  keepGoing();
   return audio;
+}
+
+// Safari can say that it is playing while its clock stands still. Only stopping and starting again helps.
+let watching = false;
+async function keepGoing() {
+  if (watching) return;
+  watching = true;
+  const before = audio.currentTime;
+  await new Promise((done) => setTimeout(done, 500));
+  if (audio.state === 'running' && audio.currentTime === before) {
+    await audio.suspend().catch(() => {});
+    audio.resume().catch(() => {});
+  }
+  watching = false;
 }
 
 // MP3 files begin with a moment of silence. Find where the note really starts.
