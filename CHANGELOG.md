@@ -5,6 +5,7 @@
 - Imitation is now a full subject, with examples, mistakes to find, practice, a test and further practice. You write the voice that copies the other one, and the app tells you which phrase it recognises, at what interval and after how long.
 - All its exercises come from the 28 two-voice imitations by Fux and Bellermann.
 - The introduction now also explains how imitation, canon, fugue and invention differ.
+- Lines with rests are kept in sync and in a progress file.
 
 ## 0.30.0 (25 December 2026)
 
