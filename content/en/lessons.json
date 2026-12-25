@@ -742,7 +742,8 @@
      "id": "turn",
      "text": "A leap opens a gap. A step or small leap the other way starts to fill it.",
      "marks": [
-      "leapNotTurned"
+      "leapNotTurned",
+      "fourthNotTurned"
      ],
      "examples": [
       {
@@ -10042,6 +10043,10 @@
   "noLeaps": {
    "title": "No leaps",
    "why": "The melody only moves by step. A leap or two would give it more life."
+  },
+  "fourthNotTurned": {
+   "title": "Leap of a fourth not turned back",
+   "why": "After this leap the line goes on the same way. The old melodies nearly always turn back after a fourth, and after a larger leap even more so."
   },
   "octaveDownMelody": {
    "title": "Octave downwards",

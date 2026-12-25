@@ -24,13 +24,16 @@ export function leapMark(from, to) {
 }
 
 // Remarks on the line as a whole. A mark that is about several bars lists them in "bars".
-export function shapeMarks(line) {
+// While notes are missing (null), it says only what is certain already, whatever comes in the gaps.
+// alone: a cantus firmus by itself. In the old ones a line turns back after a fourth too, 97 times out of 105. In added lines it often goes on.
+export function shapeMarks(line, alone = false) {
   const marks = [];
   const add = (id, bar, more = {}) => marks.push({ id, level: 'weak', bar, ...more });
   const leapSize = (i) => line[i + 1].step - line[i].step; // steps from bar i to i+1
   const isLeap = (d) => Math.abs(d) > 1;
 
   for (let i = 0; i + 2 < line.length; i++) {
+    if (!line[i] || !line[i + 1] || !line[i + 2]) continue;
     const a = leapSize(i), b = leapSize(i + 1);
     const bars = [i, i + 1, i + 2];
     if (a === 0 && b === 0) add('sameNote', i + 2, { bars });
@@ -39,26 +42,29 @@ export function shapeMarks(line) {
       if (total.kind === 'dissonant' || total.number > 8) add('twoLeaps', i + 2, { bars, interval: total });
     }
     if (Math.abs(a) >= 4 && a * b > 0) add('leapNotTurned', i + 2, { bars });
+    if (alone && Math.abs(a) === 3 && a * b > 0) add('fourthNotTurned', i + 2, { bars });
   }
+
+  // A run in one direction whose ends form a tritone. Next to a gap nobody knows yet where the run begins or ends.
+  let start = line[0] ? 0 : null;
+  for (let i = 1; i < line.length; i++) {
+    const way = (k) => (line[k - 1] && line[k] ? Math.sign(line[k].midi - line[k - 1].midi) : null);
+    const here = way(i), next = i + 1 < line.length ? way(i + 1) : 0;
+    if (here === null || next === null) start = null;
+    else if (here !== next) {
+      const span = start !== null && interval(line[start], line[i]);
+      const bars = Array.from({ length: i - start + 1 }, (_, k) => start + k);
+      if (span && i - start > 1 && span.label === 'A4') add('tritoneOutline', i, { bars, interval: span });
+      start = i;
+    }
+  }
+  if (!line.every(Boolean)) return marks;
 
   // One highest point. Holding it for two bars counts as one, and so does
   // returning to it on the very last note, as Fux often does.
   const top = Math.max(...line.map((n) => n.midi));
   const peaks = line.map((n, i) => i).filter((i) => line[i].midi === top && (i === 0 || line[i - 1].midi !== top));
   if (peaks.length > 1 && peaks[1] !== line.length - 1) add('twoPeaks', peaks[1], { bars: peaks });
-
-  // A run in one direction whose ends form a tritone.
-  let start = 0;
-  for (let i = 1; i < line.length; i++) {
-    const here = Math.sign(line[i].midi - line[i - 1].midi);
-    const next = i + 1 < line.length ? Math.sign(line[i + 1].midi - line[i].midi) : 0;
-    if (here !== next) {
-      const span = interval(line[start], line[i]);
-      const bars = Array.from({ length: i - start + 1 }, (_, k) => start + k);
-      if (i - start > 1 && span.label === 'A4') add('tritoneOutline', i, { bars, interval: span });
-      start = i;
-    }
-  }
 
   const leaps = line.slice(1).filter((n, i) => isLeap(leapSize(i))).length;
   if (leaps > line.length / 2) add('manyLeaps', null);
@@ -71,7 +77,7 @@ function chordRun(line) {
   for (let i = 0; i < line.length; i++) {
     for (let root = 0; root < 7; root++) {
       let end = i;
-      while (end < line.length && [0, 2, 4].includes((letters(line[end]) - root + 7) % 7)) end++;
+      while (line[end] && [0, 2, 4].includes((letters(line[end]) - root + 7) % 7)) end++;
       const run = line.slice(i, end);
       if (run.length >= 4 && new Set(run.map(letters)).size === 3) return run.map((_, k) => i + k);
     }
@@ -100,16 +106,18 @@ export function openPaths(options, joins) {
   return options;
 }
 
+// Has the note in this place a part in what the mark says? It can also be about notes that come later.
+export const isAbout = (m, i) => m.bar === i || m.from === i || Boolean(m.places?.includes(i) || m.bars?.includes(i));
+
 // Guided mode: may this note stand in bar i, and if not, why?
 export function judgeWith({ check, openNotes }, ex, line, i, n) {
   const { mistakes, weak } = check(ex, line.map((old, k) => (k === i ? n : old)));
-  const near = (m) => m.bar === i || m.from === i || (m.level === 'mistake' && m.bars?.includes(i));
-  const reasons = mistakes.filter(near);
+  const reasons = mistakes.filter((m) => isAbout(m, i));
   if (!reasons.length) {
     const open = openNotes(ex, line.map((old, k) => (k === i ? null : old)))[i];
     if (!open.some((o) => o.name === n.name)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: i });
   }
-  return { allowed: reasons.length === 0, reasons, weak: weak.filter(near) };
+  return { allowed: reasons.length === 0, reasons, weak: weak.filter((m) => isAbout(m, i)) };
 }
 
 // The clef that needs the fewest ledger lines.
@@ -182,10 +190,10 @@ export function check(ex, line) {
     if (i > 0 && line[i - 1]) marks.push(...stepMarks(i, line[i - 1], n));
   });
   const full = line.every(Boolean);
+  marks.push(...shapeMarks(line, true));
+  const chord = chordRun(line);
+  if (chord) marks.push({ id: 'chord', level: 'weak', bar: chord.at(-1), bars: chord });
   if (full) {
-    marks.push(...shapeMarks(line));
-    const chord = chordRun(line);
-    if (chord) marks.push({ id: 'chord', level: 'weak', bar: chord.at(-1), bars: chord });
     const pitches = [...line].sort((a, b) => a.midi - b.midi);
     const span = interval(pitches[0], pitches.at(-1));
     if (span.number > 8) marks.push({ id: 'wideRange', level: 'weak', bar: null, interval: span });

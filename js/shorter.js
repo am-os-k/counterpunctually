@@ -241,15 +241,12 @@ export function check(ex, line) {
     const places = new Set(marks.filter((m) => m.id === id).map((m) => m.bar));
     for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === id && places.has(marks[k].bar - 1)) marks.splice(k, 1);
   }
-  const full = line.every(Boolean);
   if (four(ex)) marks.push(...nearMarks(ex, line));
   if (held(ex)) marks.push(...rowMarks(ex, line));
-  if (full) {
-    // For the shape of the line a note that is held over counts once.
-    const places = line.map((_, i) => i).filter((i) => !(held(ex) && isTie(ex.slots, line, i)));
-    marks.push(...shapeMarks(places.map((i) => line[i])).map((m) => ({ ...m, bar: m.bar === null ? null : places[m.bar], ...(m.bars && { bars: m.bars.map((i) => places[i]) }) })));
-  }
-  return sortMarks(marks, full);
+  // For the shape of the line a note that is held over counts once.
+  const places = line.map((_, i) => i).filter((i) => !(held(ex) && isTie(ex.slots, line, i)));
+  marks.push(...shapeMarks(places.map((i) => line[i])).map((m) => ({ ...m, bar: m.bar === null ? null : places[m.bar], ...(m.bars && { bars: m.bars.map((i) => places[i]) }) })));
+  return sortMarks(marks, line.every(Boolean));
 }
 
 export function candidates(ex) {

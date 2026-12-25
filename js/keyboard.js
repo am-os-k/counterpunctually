@@ -42,11 +42,12 @@ function makeKey(n, colour, position, onKey) {
   return key;
 }
 
-// allowed: key numbers to light up. chosen and cantus: one key number or undefined.
-export function paintPiano(box, { allowed = [], chosen, cantus }) {
+// allowed: key numbers to light up. look: the ones of them that are worth another look. chosen and cantus: one key number or undefined.
+export function paintPiano(box, { allowed = [], look = [], chosen, cantus }) {
   for (const key of box.querySelectorAll('.key')) {
     const midi = Number(key.dataset.midi);
     key.classList.toggle('allowed', allowed.includes(midi));
+    key.classList.toggle('look', look.includes(midi));
     key.classList.toggle('chosen', midi === chosen);
     key.classList.toggle('cantus', midi === cantus);
   }

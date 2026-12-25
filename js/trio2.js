@@ -101,7 +101,7 @@ export function check(ex, line) {
     ...(bar ? intoMarks(ex, bar, bars[bar - 1], strong) : []),
   ]);
   const full = line.every(Boolean);
-  if (full && !ex.part) marks.push(...lineMarks(ex, line));
+  if (!ex.part) marks.push(...lineMarks(ex, line));
   return inOrder(ex, sortMarks(marks, full));
 }
 

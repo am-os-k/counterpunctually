@@ -107,6 +107,30 @@ try {
     assert.equal(await selected(), 2);
   });
 
+  await step('guided: an allowed note says what the notes after it make of it', async () => {
+    const [tune] = read('melody').exercises.filter((e) => e.id === 'shape-3');
+    const row = read('melody').tunes[tune.tune].map((name, i) => (tune.blank.includes(i + 1) && i !== 8 ? null : i === 8 ? 'G3' : name));
+    await page.evaluate((line) => localStorage.setItem('cc.lines.shape-3', JSON.stringify({ guided: line })), row);
+    await go('exercise.html?id=shape-3');
+    await key('ArrowRight');
+    const strip = await page.locator('.bar-number').nth(9).boundingBox();
+    await page.mouse.click(strip.x + strip.width / 2, strip.y + 100);
+    if (await page.isEnabled('#delete')) await key('Backspace');
+    assert.equal(await selected(), 10);
+    assert.ok(await page.locator('.ghost.look').count() && await page.locator('.key.look').count(), 'some notes are yellow');
+    await page.locator('.key.look[data-midi="60"]').waitFor(); // G C D: the fourth goes on
+    await shot('later-notes-hints');
+    await piano('C4');
+    assert.match(await text('#panel .mark.weak'), /Bars 9 to 11: Leap of a fourth not turned back/);
+    let note, top; // once the page has stopped scrolling
+    do { top = note?.y; await page.waitForTimeout(300); note = await page.locator('.selected-bar').boundingBox(); } while (note.y !== top);
+    for (let y = note.y; y < note.y + note.height && !/^C:.*\nBars 9 to 11: Leap of a fourth/.test(await text('#tip')); y += 2) await page.mouse.move(note.x + note.width / 2, y);
+    assert.match(await text('#tip'), /^C: up a perfect fourth\nBars 9 to 11: Leap of a fourth/);
+    await shot('later-notes-tip');
+    await go('first-species/fux-d-above');
+    assert.equal(await selected(), 2);
+  });
+
   await step('guided: a wrong note is explained and does not stay', async () => {
     await key('b'); // against F
     await page.waitForSelector('#panel .mark.mistake');
