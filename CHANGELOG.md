@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.0 (25 December 2026)
+
+- Find the mistakes: a small label at each staff says which voice is the cantus firmus and whose line the other one is.
+
 ## 0.40.0 (25 December 2026)
 
 - The checker reports a cross relation (B in one voice, B flat right after it in another) in all species: a mistake in two and three voices and in imitation, a remark in four. Guided mode no longer offers such notes. New rule with examples on the First species page "Two good lines".
