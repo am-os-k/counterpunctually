@@ -81,9 +81,9 @@ Those run without installing anything. To test the online version in Chrome (or 
     node tests/writing.mjs
     node tests/sync.mjs
 
-GitHub runs all of them, also in Firefox and WebKit, on every push to a work branch. A run looks green there even when something in it failed, so that work in progress sends no mails. Ask for the real result with `node tools/passed.mjs <branch>`. Only what passed goes to `main` and `beta`.
-
 The first ones check that Fux's own answers contain no mistakes, that every short question has the right answer, that planted mistakes are found, and that guided mode never leads into a dead end.
+
+GitHub runs all of them, also in Firefox and WebKit, on every push to a work branch. A run looks green there even when something in it failed, so that work in progress sends no mails. Ask for the real result with `node tools/passed.mjs <branch>`. Only what passed goes to `main` and `beta`.
 
 ## Licence and credits
 
