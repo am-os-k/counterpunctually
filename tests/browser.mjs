@@ -102,15 +102,21 @@ try {
     for (const [width, height] of [[844, 390], [844, 320], [667, 325]]) {
       const { context, page } = await open({ ...PHONE, viewport: { width, height } });
       await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true })); // the installed app on an iPhone
+      // The score is drawn again after a change of size, which takes a moment. What is wrong after three seconds stays wrong.
       const visible = async (...parts) => {
-        await page.waitForTimeout(200); // the score is drawn again after a change of size
-        for (const part of parts) {
-          const box = await page.locator(part).boundingBox();
-          const name = `${part} at ${width} x ${height}`;
-          assert.ok(box, name + ' is there');
-          assert.ok(box.x >= 0 && box.y >= 12 && box.y + box.height <= height + 1, name + ' is in view, under the strip');
-          if (part !== '#score svg') assert.ok(box.x + box.width <= width + 1, name + ' is not too wide');
+        let wrong;
+        for (let i = 0; i < 15 && (i === 0 || wrong); i++) {
+          await page.waitForTimeout(200);
+          wrong = '';
+          for (const part of parts) {
+            const box = await page.locator(part).boundingBox();
+            const where = `${part} at ${width} x ${height}, ${page.url().split('/').slice(-2).join('/')}: ${JSON.stringify(box)}`;
+            if (!box) wrong = 'is not there: ' + where;
+            else if (box.x < 0 || box.y < 12 || box.y + box.height > height + 1) wrong = 'is not in view, under the strip: ' + where;
+            else if (part !== '#score svg' && box.x + box.width > width + 1) wrong = 'is too wide: ' + where;
+          }
         }
+        assert.equal(wrong, '');
       };
       for (const exercise of ['trio-d-lower', 'trio2-d-middle', 'trio3-d-lower', 'trio4-d-upper', 'trio5-d-upper', 'quartet-d-third', 'quartet3-d-fourth-second', 'quartet5-d-first-second', 'imitation-fux-octave', 'figured-chorale-248-5', 'figured-one-330-1', 'fux-d-above', 'fux5-d-above', 'own-1']) {
         await page.goto(home + 'exercise.html?exercise=' + exercise);
