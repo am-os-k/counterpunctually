@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { VOICES, makeExercise, withPlaces } from '../js/trio.js';
 import { check, judge, openAt, toRow, fromRow } from '../js/trio5.js';
 import { slotsFrom } from '../js/rhythm.js';
-import { makeDrill, allFound, guessBar, guessReason } from '../js/drills.js';
+import { makeDrill, allFound, guessBar } from '../js/drills.js';
+import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
@@ -87,7 +88,7 @@ for (const data of drills) {
     for (const m of [...drill.mistakes]) {
       guessBar(drill, drill.slots.findIndex((s) => s.bar === bar(m.bar)));
       assert.equal(drill.asking, m);
-      assert.ok(guessReason(drill, m.id));
+      nameAll(drill);
     }
     assert.ok(allFound(drill));
   });

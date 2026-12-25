@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { VOICES, makeExercise, placeOf } from '../js/trio.js';
 import { check, judge, openAt } from '../js/trio2.js';
-import { makeDrill, allFound, guessBar, guessReason } from '../js/drills.js';
+import { makeDrill, allFound, guessBar } from '../js/drills.js';
+import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
@@ -101,9 +102,10 @@ for (const data of drills) {
     for (const id of [...drill.mistakes.map((m) => m.id), ...data.choices]) assert.ok(data.choices.includes(id) && all[id], id);
     assert.deepEqual(drill.mistakesIn(drill.ex.answer), []);
     for (const m of [...drill.mistakes]) {
+      if (drill.found.includes(m)) continue; // named together with another one in its bar
       guessBar(drill, drill.ex.slots.findIndex((s) => s.bar === bar(m.bar)));
       assert.equal(drill.asking, m);
-      assert.ok(guessReason(drill, m.id));
+      nameAll(drill);
     }
     assert.ok(allFound(drill));
   });

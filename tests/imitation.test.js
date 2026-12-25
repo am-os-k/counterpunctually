@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { REST, LEAST, makeExercise, imitationIn, copied, check, judge, isGiven, toRow, fromRow, putIn } from '../js/imitation.js';
-import { makeDrill } from '../js/drills.js';
+import { makeDrill, allFound, guessBar } from '../js/drills.js';
+import { nameAll } from './naming.js';
 import { withPlaces } from '../js/trio.js';
 import { note } from '../js/music.js';
 
@@ -104,6 +105,12 @@ test('each exercise with mistakes has the ones we put in, and the old teacher re
     for (const id of data.choices) assert.ok(words.reasons[id] ?? lessons.reasons[id] ?? read('content/en/species1.json').reasons[id], id);
     assert.deepEqual(drill.mistakesIn(drill.ex.answer, drill.ex.slots), [], data.id);
     assert.notDeepEqual(drill.mistakesIn(drill.draft, drill.slots), [], data.id);
+    for (const m of drill.mistakes) {
+      if (drill.found.includes(m)) continue;
+      guessBar(drill, m.bar);
+      nameAll(drill);
+    }
+    assert.ok(allFound(drill), data.id);
   }
 });
 

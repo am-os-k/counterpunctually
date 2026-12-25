@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeExercise, check, openNotes } from '../js/shorter.js';
-import { makeDrill, guessBar, guessReason, allFound } from '../js/drills.js';
+import { makeDrill, guessBar, allFound } from '../js/drills.js';
+import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
 import { joinTies } from '../js/sound.js';
 
@@ -82,11 +83,12 @@ for (const data of drills) {
     assert.ok(texts.every(Boolean));
     assert.equal(new Set(texts).size, texts.length);
     for (const mistake of [...drill.mistakes]) {
+      if (drill.found.includes(mistake)) continue; // named together with another one in its bar
       assert.ok(data.choices.includes(mistake.id), mistake.id);
       const { slots } = drill.ex;
       guessBar(drill, slots.findIndex((s) => s.bar === slots[mistake.bar].bar)); // any note of the bar will do
       assert.ok(drill.asking, 'found');
-      assert.ok(guessReason(drill, drill.asking.id));
+      nameAll(drill);
     }
     assert.ok(allFound(drill));
   });

@@ -4,6 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from '../js/drills.js';
+import { trueReasons } from '../js/reasons.js';
+import { nameAll } from './naming.js';
 import { makeExercise, check, candidates } from '../js/species1.js';
 import { note } from '../js/music.js';
 import { fromGrid, tiesOf, toGrid } from '../js/rhythm.js';
@@ -53,9 +55,9 @@ for (const data of drills) {
     for (const m of [...drill.mistakes]) {
       guessBar(drill, m.bar);
       assert.equal(drill.asking, m);
-      const other = data.choices.find((id) => id !== m.id);
+      const other = data.choices.find((id) => !trueReasons(drill).includes(id));
       assert.equal(guessReason(drill, other), false);
-      assert.equal(guessReason(drill, m.id), true);
+      nameAll(drill);
     }
     assert.ok(allFound(drill));
   });

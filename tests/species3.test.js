@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeExercise, check, openNotes, judge, slotsOf } from '../js/shorter.js';
-import { makeDrill, guessBar, guessReason, allFound } from '../js/drills.js';
+import { makeDrill, guessBar, allFound } from '../js/drills.js';
+import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../content/${name}.json`, import.meta.url)));
@@ -88,7 +89,7 @@ for (const data of drills) {
       const { slots } = drill.ex;
       guessBar(drill, slots.findIndex((s) => s.bar === slots[mistake.bar].bar)); // any note of the bar will do
       assert.ok(drill.asking, 'found');
-      assert.ok(guessReason(drill, drill.asking.id));
+      nameAll(drill);
     }
     assert.ok(allFound(drill));
   });

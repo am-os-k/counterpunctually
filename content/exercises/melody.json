@@ -24,7 +24,7 @@
     { "id": "shape-3", "tune": "g", "blank": [4, 5, 6, 7, 8, 9, 10] },
     { "id": "shape-4", "tune": "c", "blank": [3, 4, 5, 6, 7, 8, 9] },
 
-    { "id": "ending-1", "tune": "d", "changes": { "10": "C4" }, "choices": ["melodyEnd", "melodyClose", "tritoneLeap", "repeated"] },
+    { "id": "ending-1", "tune": "d", "changes": { "10": "C4" }, "choices": ["melodyEnd", "melodyCloseLeap", "melodyClose", "tritoneLeap", "repeated"] },
     { "id": "ending-2", "tune": "f", "blank": [8, 9, 10, 11, 12] },
     { "id": "ending-3", "tune": "a", "blank": [7, 8, 9, 10, 11, 12] },
 
@@ -33,7 +33,7 @@
     { "id": "find-chord", "tune": "e", "changes": { "7": "F4" }, "counts": ["chord"], "choices": ["tritoneLeap", "repeated", "chord", "melodyEnd"] },
     { "id": "find-down", "tune": "c", "changes": { "4": "C5" }, "choices": ["sixthDown", "tritoneLeap", "seventhLeap", "repeated"] },
     { "id": "find-two", "tune": "c", "changes": { "2": "A3", "10": "F4" }, "counts": ["leapNotTurned"], "choices": ["tritoneLeap", "leapNotTurned", "melodyStart", "repeated", "twoPeaks"] },
-    { "id": "find-three", "tune": "g", "changes": { "4": "B3", "7": "F#4", "13": "D4" }, "choices": ["melodyClose", "sharpInMelody", "seventhLeap", "repeated", "tritoneLeap"] },
+    { "id": "find-three", "tune": "g", "changes": { "4": "B3", "7": "F#4", "13": "D4" }, "choices": ["melodyCloseLeap", "sharpInMelody", "seventhLeap", "repeated", "tritoneLeap"] },
 
     { "id": "own-1", "tune": "d", "blank": "all" },
     { "id": "own-2", "tune": "e", "blank": "all", "start": "practice" },

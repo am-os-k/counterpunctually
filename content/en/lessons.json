@@ -424,9 +424,25 @@
      "id": "close",
      "text": "For Bellermann this step is what makes a close. Later it also leaves room for the second voice, which will come from the other side.",
      "marks": [
-      "melodyClose"
+      "melodyClose",
+      "melodyCloseLeap"
      ],
      "examples": [
+      {
+       "good": false,
+       "say": "The last note is reached by a leap.",
+       "notes": [
+        "F4",
+        "A4",
+        "G4",
+        "F4",
+        "D4"
+       ],
+       "bars": [
+        4,
+        5
+       ]
+      },
       {
        "good": false,
        "say": "The last step comes from below.",
@@ -10565,6 +10581,10 @@
    "title": "The last step",
    "why": "The note before the last is one step above the home note, so that the melody comes to rest by step from above."
   },
+  "melodyCloseLeap": {
+   "title": "A leap to the last note",
+   "why": "The melody leaps to its last note. The note before it should be one step above the home note, here {home}, so that the melody comes to rest by step from above."
+  },
   "sharpInMelody": {
    "title": "Note outside the mode",
    "why": "These melodies use the white keys. The only other note is B♭, in Dorian and Lydian."
@@ -10597,7 +10617,8 @@
  "reasons": {
   "melodyStart": "It doesn't begin on the home note",
   "melodyEnd": "It doesn't end on the home note",
-  "melodyClose": "The last step comes from the wrong side",
+  "melodyClose": "The last step comes from below",
+  "melodyCloseLeap": "The last note is reached by a leap, not by step",
   "sharpInMelody": "A note outside the mode",
   "repeated": "The same note twice in a row",
   "leapNotTurned": "No turn back after a big leap",

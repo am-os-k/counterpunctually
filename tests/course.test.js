@@ -69,7 +69,7 @@ const COMES_ALONG = {
   'trio4-prepare': ['trioApart'], 'trio5-oblique': ['trioAllSame'], 'trio5-full': ['trioHiddenBass'], 'quartet-double': ['earlyLeadingNote'], 'quartet-end': ['quartetApart', 'quartetCrossing'],
 };
 const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside', 'imIdle']; // these say nothing about a few bars
-const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',
+const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'melodyCloseLeap', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',
   'trioStart', 'trioEnd', 'trioMinorEnd', 'trioRaisedEnd', 'trioClose', 'quartetStart', 'quartetEnd', 'quartetMinorEnd', 'quartetClose', 'quartetUnison', 'quartetNoThird', 'quartetThin', 'imEnd', 'imClose'];
 const isImitation = (example) => typeof example.voices?.upper === 'string';
 function findings({ notes, cantus, below, slots, rhythm, start, voices, trio, moving, final, leads, part, signature }, rule) {
@@ -160,7 +160,7 @@ test('the full translations are complete, with all their pictures', () => {
 
 // What our rules say about melodies that the old teachers used all the same.
 const OWN = {
-  'bellermann-d7': 'melodyClose,melodyEnd', 'beethoven-f': 'majorSixthLeap', 'beethoven-c': 'majorSixthLeap',
+  'bellermann-d7': 'melodyCloseLeap,melodyEnd', 'beethoven-f': 'majorSixthLeap', 'beethoven-c': 'majorSixthLeap',
   'albrechtsberger-c': 'sixthDown', 'cherubini-c3': 'sharpInMelody,sharpInMelody,sharpInMelody',
 };
 test('the melodies to study follow the rules, except where their teachers go their own way, and each has its words', () => {

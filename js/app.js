@@ -935,7 +935,7 @@ function mixedPlace(l, i, chord, from) {
 
 // The panel of a drill: find the bar, give the reason, repair, check.
 function drillParts() {
-  const { mistakes, found, asking, wrong, fine } = drill;
+  const { mistakes, found, asking, said, wrong, near, fine } = drill;
   const count = mistakes.length;
   const now = places()[state.selected].bar;
   const isHere = (m) => !m.inBars ? barOf(m.bar) === now + 1 || (m.from !== undefined && barOf(m.from) === now + 1) || m.bars?.some((i) => places()[i].bar === now) : m.inBars.includes(now + 1);
@@ -948,6 +948,7 @@ function drillParts() {
     return box;
   };
 
+  const alsoTrue = drill.also.length ? el('p', 'soft', t('drillAlso', { bar: barOf(drill.askedAt), reasons: listed(drill.also.map((id) => `“${words.reasons[id]}”`)) })) : '';
   if (finding()) {
     const show = el('button', 'quiet back', t('drillShow'));
     show.onclick = showMistake;
@@ -955,17 +956,17 @@ function drillParts() {
     if (all) all.onclick = giveUp;
     if (asking) {
       const choices = (drill.choices ?? Object.keys(faulty.reasons).filter((id) => mistakes.some((m) => m.id === id))).map((id) => {
-        const button = el('button', '', (drill.list ? faulty : words).reasons[id]);
-        button.disabled = wrong.includes(id);
+        const button = el('button', said.includes(id) ? 'right' : '', (drill.list ? faulty : words).reasons[id]);
+        button.disabled = wrong.includes(id) || said.includes(id);
         button.onclick = () => sayReason(id);
         return button;
       });
-      return [el('h2', '', el('span', 'soft', t('bar', { bar: barOf(state.selected) }) + ' '), t('drillWhy')),
-        el('div', 'reasons', ...choices), wrong.length ? el('p', 'bad', t('drillNotThat')) : '', drill.missed ? show : '', all || ''];
+      return [el('h2', '', el('span', 'soft', t('bar', { bar: barOf(state.selected) }) + ' '), t(said.length ? 'drillWhyMore' : 'drillWhy')),
+        el('div', 'reasons', ...choices), near ? el('p', 'bad', nearText(near)) : '', drill.missed ? show : '', all || ''];
     }
     return [el('h2', '', count === 1 ? t('drillFindOne') : t(drill.list ? 'listedFind' : 'drillFindMore', { count, found: found.length, by: drill.lineBy })),
       fine === null ? '' : el('p', 'bad', fine === 'already' ? t('drillAlready') : t('drillFine', { bar: barOf(fine) })),
-      el('p', '', t('drillFind')), drill.missed ? show : '', all || '', ...found.map(explain)];
+      el('p', '', t('drillFind')), drill.missed ? show : '', all || '', alsoTrue, ...found.map(explain)];
   }
   if (looking()) {
     const { also } = faulty.lines[drill.id];
@@ -980,8 +981,11 @@ function drillParts() {
     const left = state.result.mistakes;
     return [el('h2', 'bad', left.length === 1 ? t('resultFailOne') : t('resultFail', { count: left.length })), el('p', '', t(drill.lineBy || inTwo ? 'drillAgainBy' : 'drillAgain')), ...left.map(explain)];
   }
-  return [el('h2', '', t('drillRepair')), el('p', '', t('drillRepairHelp')), el('h3', '', t('drillWas')), ...(drill.list ? mistakes : found).map(explain)];
+  return [el('h2', '', t('drillRepair')), el('p', '', t('drillRepairHelp')), el('h3', '', t('drillWas')), alsoTrue, ...(drill.list ? mistakes : found).map(explain)];
 }
+
+// Why the reason you chose isn't it.
+const nearText = ([key, { between, ...values }]) => t(key, { ...values, between: between && listed(between) });
 
 // A mistake in the words of the teacher who put it there. Pressing it goes to its bar.
 function listedBox(m, here) {
