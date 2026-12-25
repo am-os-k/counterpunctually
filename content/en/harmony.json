@@ -58,7 +58,7 @@
   },
   "hBigLeap": {
    "title": "A large leap",
-   "why": "This voice leaps {anInterval}. The middle voices usually stay or move by step. Is there a nearer note?"
+   "why": "This voice leaps {anInterval}. A smaller leap or a step is easier to sing. Is there a nearer note?"
   },
   "hTenseTwice": {
    "title": "The dissonance twice",
@@ -100,6 +100,22 @@
    "title": "Two versions of one note",
    "why": "One voice has just had {note}, and now another one has {asked}. They seem to contradict one another. Let the same voice make the step, or avoid one of the two."
   },
+  "hRub": {
+   "title": "Tune and bass rub",
+   "why": "They are {anInterval} apart here. A dissonance on the beat is good when one of the two comes to it by step, or has the note already, and leaves it by step. Here neither does."
+  },
+  "hDirect": {
+   "title": "The same way into {anInterval}",
+   "why": "Tune and bass go the same way, and the tune leaps. Then {anInterval} stands out and sounds empty. Let the bass come from the other side."
+  },
+  "hBassStays": {
+   "title": "The bass stays over the bar line",
+   "why": "The bass had {note} already before the bar line. A new bar is clearer with a new bass note. Bach keeps the old one at one bar line in seventeen."
+  },
+  "hEnd": {
+   "title": "The line doesn’t close",
+   "why": "A line ends on a triad with its root in the bass, and {note} isn’t the root. Take a bass note that makes an octave, a fifth or a third with the tune."
+  },
   "hLast": {
    "title": "The line doesn’t come to rest",
    "why": "The last chord has {notes}, and one of them still wants to move on. End the line on a plain triad."
@@ -122,6 +138,8 @@
   "hNoChord": "The notes don’t make a chord",
   "hOutside": "A note that is neither in the key nor leads to one of its chords",
   "hCross": "One voice contradicts another with a sharp or flat",
+  "hRub": "A dissonance between tune and bass that nobody reaches and leaves by step",
+  "hEnd": "The last bass note isn’t the root of the chord",
   "hLast": "The last chord isn’t a plain triad"
  },
  "place": {},
@@ -136,6 +154,7 @@
   "held": "{note} is held over from the chord before, and goes down a step.",
   "tense": "{note} is the dissonance. It goes down a step.",
   "tenseBass": "The bass has the dissonance, and goes down a step.",
+  "alone": "The tune has {tune}. These chords have it: {chords}.",
   "both": "The tune has {tune} and the bass {bass}. These chords have both: {chords}.",
   "neither": "The tune has {tune} and the bass {bass}. No triad has both, so think of a seventh, or of a note that is held over.",
   "major": "{root} major",

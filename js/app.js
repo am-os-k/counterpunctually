@@ -59,6 +59,16 @@ if (trio && !inTwo) {
     return button;
   }));
 }
+// Bach harmonised some tunes several times. Then each of his versions has a button beside your line.
+if (ex.versions) {
+  const [first] = $$('[data-view=fux]');
+  first.replaceWith(...ex.versions.map((_, k) => {
+    const button = el('button', '', k ? String(k + 1) : t('version', { by: ex.answerBy, number: 1 }));
+    Object.assign(button.dataset, { view: 'fux', version: k });
+    button.setAttribute('aria-label', t('version', { by: ex.answerBy, number: k + 1 }));
+    return button;
+  }));
+}
 ex.clefs = { line: melody.bestClef(ex.answer?.filter(Boolean) ?? ex.range?.map(note) ?? []), cantus: ex.cantus && melody.bestClef(ex.cantus) };
 // The places for notes. In first species that is one for each bar, so there "bar" can mean both.
 // With more notes in a bar, a "bar" in the state, in a mark and in these functions is a place in the line.
@@ -68,7 +78,9 @@ const several = fixedPlaces.some((s) => s.length < 1);
 const rhythms = {}; // for each mode the places of its line, when they can change
 const myPlaces = () => (mixed ? rhythms[mode] : fixedPlaces);
 const varied = mixed || Boolean(ex.answerSlots); // the lines you can look at don't all have the same places
-const places = () => (varied && state.view === 'fux' ? ex.answerSlots ?? ex.slots : mixed && state.view === 'draft' ? drill.slots : myPlaces());
+// The version by Bach that you look at, when there are several, or your own exercise.
+const piece = () => (ex.versions && state.view === 'fux' ? ex.versions[state.version] : ex);
+const places = () => (piece() !== ex ? piece().slots : varied && state.view === 'fux' ? ex.answerSlots ?? ex.slots : mixed && state.view === 'draft' ? drill.slots : myPlaces());
 const LAST = () => places().length - 1;
 const barOf = (i) => places()[i].bar + (ex.begin ? 0 : 1); // the number printed above the score. An upbeat is bar 0
 const barName = (bar) => t(bar ? 'bar' : 'upbeat', { bar });
@@ -78,7 +90,7 @@ const before = (i) => (trio && Object.values(shown().starts).includes(i) ? -1 : 
 // The exercise as the rules want it: with the places as they are now, and the length of the note you will write.
 const laid = (slots) => (trio ? three.withPlaces(ex, slots) : { ...ex, slots });
 const mine = () => (mixed ? { ...laid(myPlaces()), size: state.size } : ex);
-const shown = () => (varied ? laid(places()) : ex);
+const shown = () => (piece() !== ex ? piece() : varied ? laid(places()) : ex);
 // Can you choose how long the note in this place is? Not in the last bar, and in three voices only in the voice that moves.
 const isFree = (i) => mixed && (trio ? (inTwo ? !isGiven(i) : places()[i].voice === ex.moving) && barOf(i) < ex.cantus.length : i < LAST());
 // In fourth and fifth species the same note again after the bar line is a note held over.
@@ -98,7 +110,7 @@ const isGiven = (bar) => (inTwo ? imitation.isGiven(ex, places()[bar]) : Boolean
 const isRest = (i) => Boolean(places()[i]?.rest); // only in imitation
 const isFull = () => line().every((n, i) => n || isRest(i));
 // The lowest and highest note on offer, in three voices for the voice you are writing.
-const rangeAt = (i) => (trio ? ex.ranges[places()[i].voice] : ex.range).map(note);
+const rangeAt = (i) => (trio ? piece().ranges[places()[i].voice] : ex.range).map(note);
 const inRange = (n, i) => rangeAt(i)[0].step <= n.step && n.step <= rangeAt(i)[1].step;
 
 
@@ -149,12 +161,13 @@ const state = {
   explain: 0, // the bar the panel talks about
   result: null, // the outcome of Check
   view: 'mine', // or 'fux', or 'draft': the line with the mistakes in it
+  version: 0, // which one by Bach, when there are several
   playing: null, // the bar being played
   undo: [],
   size: 4, // with mixed lengths: the length of the next note, in eighth notes
 };
 const line = () => lines[mode];
-const shownLine = () => ({ fux: ex.answer, draft: drill?.draft })[state.view] ?? line();
+const shownLine = () => ({ fux: piece().answer, draft: drill?.draft })[state.view] ?? line();
 const guided = () => mode === 'guided';
 const finding = () => Boolean(drill) && !allFound(drill); // still looking for the mistakes
 const looking = () => Boolean(drill?.list) && state.view === 'draft'; // reading the list of mistakes that comes with a faulty line
@@ -400,10 +413,11 @@ function forGuided(bar, n) {
   return same ?? n;
 }
 
+const bassFirst = (i) => inChorale && places()[i].voice === 3; // as Bach taught it
 // With two lines to write, you fill one bar in both before you go on.
 function emptyPlaces() {
   const empty = [...line().keys()].filter((i) => !line()[i] && !isRest(i));
-  return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || (places()[b].length === 1) - (places()[a].length === 1) || places()[a].at - places()[b].at) : empty; // the whole note first
+  return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || (places()[b].length === 1) - (places()[a].length === 1) || places()[a].at - places()[b].at || bassFirst(b) - bassFirst(a)) : empty; // the whole note first
 }
 
 // From one of your voices to the next one, in the same bar.
@@ -507,7 +521,7 @@ function sound(bars, voice = 'both', length = 1.3) {
 function soundFrom(first, length) {
   if (trio) {
     const start = startOf(first), l = shownLine(), { starts, tracks } = shown();
-    const notes = ex.voices.flatMap((given, voice) => {
+    const notes = piece().voices.flatMap((given, voice) => {
       if (!heard.has(ex.names[voice])) return [];
       const from = starts[voice], line = from === undefined ? given : tracks[voice].map((_, i) => l[from + i]);
       // Whatever is still sounding at the start is played from there on.
@@ -515,7 +529,7 @@ function soundFrom(first, length) {
         const begin = Math.max(timeOf(slot), start), end = timeOf(slot) + slot.length;
         return line[i] && end > begin ? { midi: line[i].midi, at: begin - start, length: end - begin } : null;
       });
-      const held = (inTwo || inChorale) && from === undefined ? threeRules.givenTies(ex, voice) : line.map((_, i) => from !== undefined && tied(l, from + i));
+      const held = (inTwo || inChorale) && from === undefined ? threeRules.givenTies(shown(), voice) : line.map((_, i) => from !== undefined && tied(l, from + i));
       return joinTies(cut, held.map((tie, i) => tie && Boolean(cut[i - 1])));
     });
     return playNotes(settings.sound, notes.map((n) => ({ midi: n.midi, at: n.at * length, length: n.length * length }))).catch(() => notify(t('soundFailed')));
@@ -678,17 +692,19 @@ function trioPicture(l, hidden, marks) {
   };
 }
 
-// The four staves of a chorale, with Bach's figures under the bass.
+// The four staves of a chorale, with Bach's figures under the bass. When you write only a bass, the middle voices stay away
+// until you look at Bach's.
 function choralePicture(l) {
-  const { starts, tracks } = shown();
+  const { starts, tracks, voices } = shown();
   return {
     clock: ex, figures: ex.figured, pause: true, rows: [],
-    staves: ex.voices.map((bach, voice) => {
+    staves: voices.flatMap((bach, voice) => {
+      if (!tracks[voice].length) return [];
       const from = starts[voice], own = from !== undefined;
       const notes = own ? l.slice(from, from + tracks[voice].length) : bach;
       const steps = [...bach, ...notes.filter(Boolean)].map((n) => n.step), offered = own ? rangeAt(from).map((n) => n.step) : steps;
       return { notes, slots: tracks[voice], clef: melody.bestClef(bach), low: Math.min(...offered), high: Math.max(...offered), room: [Math.min(...steps), Math.max(...steps)],
-        ...(own ? { from } : { ties: harmony.givenTies(ex, voice) }) };
+        ...(own ? { from } : { ties: harmony.givenTies(shown(), voice) }) };
     }),
   };
 }
@@ -930,17 +946,19 @@ function chosenChord(i) {
     const heard = [fill(words.asked.is, { notes: listed(chord.notes.map(({ n }) => pretty(n))), chord: chord.kind === 'held' ? words.asked.heldChord : named(chord) })];
     return [...heard, ...tenseWords(chord)].join(' ');
   }
-  const given = harmony.chordAt(now, line.map(() => null), bar, at), fits = harmony.possible(now, i);
-  return given[0] ? fill(words.asked[fits.length ? 'both' : 'neither'], { tune: pretty(given[0]), bass: pretty(given[3]), chords: listed(fits.map(named)) }) : '';
+  const [tune, , , bass] = harmony.outerAt(now, line, i), fits = harmony.possible(now, i, line);
+  if (!tune) return '';
+  return fill(words.asked[!bass ? 'alone' : fits.length ? 'both' : 'neither'], { tune: pretty(tune), ...(bass && { bass: pretty(bass) }), chords: listed(fits.map(named)) });
 }
 
 // The panel for one note in a chorale: what the figure asks for, and what the marks say.
 function choraleParts(i, heading, back) {
   const l = shownLine(), n = l[i], from = l[before(i)];
   if (openTest()) return [heading(pretty(n)), el('p', '', t('hiddenTest'))];
-  const bass = under(i), iv = interval(bass, n), now = shown();
+  // A note is named by its distance to the bass, and the bass by its distance to the tune.
+  const now = shown(), [tune, , , bass] = chordOf(l, i), low = places()[i].voice === 3, other = low ? tune : bass;
   const onBeat = harmony.beatOf(now, i).start === harmony.cellAt(now, i);
-  const parts = [el('div', 'chips', heading(t('above', { note: pretty(n), cantus: pretty(bass) })), el('span', '', intervalName(iv)), from && el('span', '', moveName(from, n)))];
+  const parts = [el('div', 'chips', heading(other ? t(low ? 'below' : 'above', { note: pretty(n), cantus: pretty(other) }) : pretty(n)), other ? el('span', '', intervalName(interval(...(low ? [n, other] : [other, n])))) : '', from && el('span', '', moveName(from, n)))];
   const why = whyBlocked(i);
   if (why) return [...parts, ...(guided() ? [el('p', '', askedFor(i))] : []), ...why];
 
@@ -1121,8 +1139,8 @@ function resultParts() {
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
-    parts.push(el('p', 'soft', t(!ex.answer ? 'noAnswer' : chosen.answerBy ? 'answerCompare' : 'resultCompare', chosen)));
-    if (inChorale) parts.push(el('p', 'soft', t('sameAsBach', { same: harmony.sameAsAnswer(ex, line()), all: line().length })));
+    parts.push(el('p', 'soft', t(!ex.answer ? 'noAnswer' : ex.versions ? 'answersCompare' : chosen.answerBy ? 'answerCompare' : 'resultCompare', { ...chosen, count: ex.versions?.length })));
+    if (inChorale && !ex.versions) parts.push(el('p', 'soft', t('sameAsBach', { same: harmony.sameAsAnswer(ex, line()), all: line().length })));
     parts.push(...farewell());
   }
   return parts;
@@ -1143,15 +1161,17 @@ function drawControls() {
   const reading = state.view !== 'mine'; // Fux's line or the one with the mistakes: nothing to write there
   const n = line()[activeBar()];
   press($$('#modes button'), (b) => b.dataset.mode === mode);
-  press($$('#views button'), (b) => b.dataset.view === state.view);
+  press($$('#views button'), (b) => b.dataset.view === state.view && Number(b.dataset.version ?? state.version) === state.version);
   press($$('#voices button'), (b) => (trio && !inTwo ? (b.dataset.voice === 'both' ? heard.size === ex.names.length : heard.has(b.dataset.voice)) : b.dataset.voice === playVoice));
   press($$('[data-alter]'), (b) => Boolean(n) && Number(b.dataset.alter) === n.alter);
+  if (ex.outer) $$('#voices button').forEach((b) => (b.hidden = b.dataset.voice !== 'both' && !shown().tracks[ex.names.indexOf(b.dataset.voice)].length));
+  if (ex.versions) $('#source').textContent = sourceOf(chosen);
   $('#modes').hidden = Boolean(drill) || MODES.length < 2;
   $$('#modes button').forEach((b) => (b.hidden = !MODES.includes(b.dataset.mode)));
   // Fux's answer comes after Check. The version with the mistakes stays at hand while you repair it.
   $('#views').hidden = finding() || (!drill && (!ex.answer || (!state.result && !reading)));
   $('[data-view=draft]').hidden = !drill;
-  $('[data-view=fux]').hidden = !state.result || !ex.answer;
+  $$('[data-view=fux]').forEach((b) => (b.hidden = !state.result || !ex.answer));
   $('#mode-help').textContent = (stepItems[0] === chosen ? stepAbout + ' ' : '') + t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''));
   $('#hints-label').hidden = !guided();
   $('#lengths').hidden = !mixed || finding();
@@ -1321,9 +1341,10 @@ $$('#views button').forEach((b) => (b.onclick = () => {
   stopPlaying();
   const { bar, at } = places()[state.selected];
   state.view = b.dataset.view;
+  if (b.dataset.version) state.version = Number(b.dataset.version);
   state.showResult = state.view === 'mine';
   // The other line can have other places. Then you stay in the same bar.
-  if (varied) state.selected = Math.max(0, places().findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= (looking() ? 0 : at))));
+  if (varied || ex.versions) state.selected = Math.max(0, places().findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= (looking() ? 0 : at))));
   if (looking()) state.selected = barStart(state.selected);
   state.selected = Math.min(state.selected, LAST());
   state.explain = state.selected;
@@ -1446,10 +1467,12 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.popup
 
 // ------------------------------------------------------- where it is from
 
+// "Bb major" -> "B♭ major"
+const nameOfKey = (key) => key.replace(/^([A-G])b/, '$1♭').replace('#', '♯');
 function sourceOf(e) {
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
   if (drill?.list) return t('listedSource', drill);
-  if (inChorale) return t(drill ? 'choraleDrillSource' : 'choraleSource', ex);
+  if (inChorale) return t(drill ? 'choraleDrillSource' : 'choraleSource', piece()) + (piece().from ? ' ' + t('movedFrom', { key: nameOfKey(piece().from) }) : '');
   if (inTwo) return t(drill ? 'imitationDrillSource' : 'answerBy', { answerBy: ex.answerBy, page: ex.page });
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);
@@ -1505,7 +1528,7 @@ function openFirstEmpty() {
 }
 
 await startPage(ui, () => drawScore());
-if (ex.answerBy || drill?.lineBy) $('[data-view=fux]').textContent = ex.answerBy ?? t('drillCorrected');
+if ((ex.answerBy || drill?.lineBy) && !ex.versions) $('[data-view=fux]').textContent = ex.answerBy ?? t('drillCorrected');
 $('#title').textContent = titleOf(chosen);
 document.title = titleOfPage(chosen);
 drawPath(chosen);

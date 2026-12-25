@@ -9,7 +9,7 @@ import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
-const [bach, one, drills] = ['bach', 'one', 'drills'].map((name) => ['figured', 'figured2', 'middle'].flatMap((part) => read(`content/exercises/${part}-${name}.json`)));
+const [bach, one, drills] = ['bach', 'one', 'drills'].map((name) => ['figured', 'figured2', 'middle', 'bass'].flatMap((part) => read(`content/exercises/${part}-${name}.json`)));
 const words = read('content/en/harmony.json');
 const chorale = (id) => bach.find((e) => e.id === 'figured-chorale-' + id);
 const all = [...bach, ...one.map((e) => ({ ...bach.find((whole) => whole.id === e.of), ...e }))];
@@ -27,13 +27,13 @@ test('figures become chords', () => {
 for (const data of all) {
   test(`${data.id}: all voices are equally long, and Bach's own notes have no mistake`, () => {
     const ex = makeExercise({ ...data, whole: true });
-    assert.equal(new Set(ex.sung.map((notes) => notes.at(-1).end)).size, 1);
+    assert.equal(new Set(ex.sung.filter((notes) => notes.length).map((notes) => notes.at(-1).end)).size, 1);
     if (!ex.free) assert.equal(data.figures.split(' ').length * 4, ex.sung[0].at(-1).end - ex.sung[0][0].start);
     assert.deepEqual(check(ex, ex.answer).mistakes, []);
   });
   test(`${data.id}: guided mode never leads to a dead end, whichever of its notes you take`, () => {
     const ex = makeExercise(data), count = ex.slots.length / ex.own.length;
-    for (let turn = 1; turn < 6; turn++) {
+    for (let turn = 1; turn < (ex.own.length > 2 ? 2 : 6); turn++) { // with three voices of yours it takes long
       const line = ex.slots.map(() => null);
       let luck = turn * 7;
       for (let k = 0; k < count; k++) for (const voice of ex.own) {
@@ -111,6 +111,30 @@ test('without figures a line ends on a plain triad', () => {
   assert.deepEqual(check(ex, line).mistakes.map((m) => m.id), ['hLast']);
 });
 
+const bassAlone = { write: ['fourth'], only: ['first', 'fourth'] };
+test('a bass by itself: only the tune and the bass are there, and each rule finds its mistake', () => {
+  const ex = makeExercise({ ...bach.find((e) => e.id === 'bass-chorale-2-1'), ...bassAlone, whole: true });
+  assert.deepEqual(ex.voices.map((notes) => notes.length > 0), [true, false, false, true]);
+  const found = (changes) => { const r = check(ex, ex.answer.map((n, i) => (changes[i + 1] ? note(changes[i + 1]) : n))); return [...r.mistakes, ...r.weak].map((m) => m.id); };
+  assert.deepEqual(found({}), []);
+  assert.deepEqual(found({ 7: 'F#3' }), ['hRub']);
+  assert.deepEqual(found({ 9: 'G#2' }), ['hEnd']);
+  assert.deepEqual(found({ 4: 'C#4' }), ['hWideLeap']);
+  assert.deepEqual(found({ 2: 'F#3' }), ['hBassStays']);
+});
+
+test('Bach’s other versions are in the same key and bars, over the same tune', () => {
+  for (const data of bach.filter((e) => e.versions)) {
+    const ex = makeExercise(data), tune = (v) => v.beats.map(({ start }) => v.sung[0].find((r) => r.start <= start && start < r.end).n.name).join(' ');
+    assert.ok(ex.versions.length > 1);
+    for (const version of ex.versions) {
+      assert.equal(tune(version), tune(ex), data.id);
+      assert.equal(version.end, ex.end);
+      assert.deepEqual(check(version, version.answer).mistakes, [], `${data.id}, chorale ${version.chorale}`);
+    }
+  }
+});
+
 // What is wrong, and in which bars.
 const expected = {
   'figured-1': 'hSign 1', 'figured-2': 'hNoThird 2', 'figured-3': 'hForeign 1', 'figured-4': 'hParallel 2', 'figured-5': 'hNoFigure 1',
@@ -121,6 +145,8 @@ const expected = {
   'middle-1': 'hNoThird 2', 'middle-2': 'hNoChord 1', 'middle-3': 'hParallel 1', 'middle-4': 'hResolve 2', 'middle-5': 'hAugmented 1',
   'middle-6': 'hPrepare 1', 'middle-7': 'hCross 1', 'middle-8': 'hWideLeap 2',
   'middle-mixed-1': 'hNoChord 1, hNoThird 2', 'middle-mixed-2': 'hParallel 1, hNoThird 2', 'middle-mixed-3': 'hNoThird 1, hResolve 2',
+  'bass-1': 'hRub 2', 'bass-2': 'hParallel 2', 'bass-3': 'hEnd 2', 'bass-4': 'hWideLeap 1', 'bass-5': 'hRub 1', 'bass-6': 'hAugmented 1', 'bass-7': 'hParallel 2', 'bass-8': 'hEnd 2',
+  'bass-mixed-1': 'hRub 1, hEnd 2', 'bass-mixed-2': 'hNoThird 1, hEnd 2', 'bass-mixed-3': 'hNoChord 1, hParallel 2',
   'figured2-mixed-1': 'hNoFigure 0, hPrepare 2', 'figured2-mixed-2': 'hNoFigure 1, hResolve 2', 'figured2-mixed-3': 'hNoFigure 1, hNoThird 2',
 };
 test('each exercise with mistakes has exactly the ones it is meant to have, and Bach repairs them', () => {

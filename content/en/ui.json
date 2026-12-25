@@ -303,5 +303,10 @@
  "choraleOneTitle": "{title}, line {line}: add the {voice} voice",
  "choraleSource": "Bach, BWV {bwv}, line {line}. Number {chorale} in the collection of 371 chorales.",
  "choraleDrillSource": "After Bach, BWV {bwv}, line {line}",
+ "choraleBassTitle": "{title}, line {line}: write the bass",
+ "choraleAllTitle": "{title}, line {line}: write all three lower voices",
+ "movedFrom": "Moved here from {key}.",
+ "version": "{by} {number}",
+ "answersCompare": "Bach harmonised this line {count} times. Choose his versions above the score, one by one, and listen. Yours is one more.",
  "sameAsBach": "Bach has the same note in {same} of your {all} places."
 }

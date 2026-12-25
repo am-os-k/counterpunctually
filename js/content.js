@@ -22,7 +22,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   quartet4Fux, quartet4One, quartet4Drills,
   quartet5Fux, quartet5One, quartet5Drills,
   imitationWords, imitations, imitationDrills,
-  harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills, middleBach, middleOne, middleDrills] = await Promise.all([
+  harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills, middleBach, middleOne, middleDrills, bassBach, bassOne, bassDrills] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills',
@@ -44,6 +44,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'en/harmony', 'exercises/figured-bach', 'exercises/figured-one', 'exercises/figured-drills',
   'exercises/figured2-bach', 'exercises/figured2-one', 'exercises/figured2-drills',
   'exercises/middle-bach', 'exercises/middle-one', 'exercises/middle-drills',
+  'exercises/bass-bach', 'exercises/bass-one', 'exercises/bass-drills',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
@@ -69,8 +70,8 @@ const followed = imitations.map((e) => ({ ...e, write: [e.leads === 'upper' ? 'l
 const imitated = [...followed, ...imitations.filter((e) => e.both).map((e) => ({ ...e, id: `${e.id}-both` }))];
 
 // Lines of Bach's chorales over a figured bass, and without figures. In some you add only one voice, and the other three are his.
-const bach = [...figuredBach, ...figured2Bach, ...middleBach];
-const chorales = [...bach, ...[...figuredOne, ...figured2One, ...middleOne].map((e) => ({ ...bach.find((whole) => whole.id === e.of), ...e }))];
+const bach = [...figuredBach, ...figured2Bach, ...middleBach, ...bassBach];
+const chorales = [...bach, ...[...figuredOne, ...figured2One, ...middleOne, ...bassOne].map((e) => ({ ...bach.find((whole) => whole.id === e.of), ...e }))];
 
 export const melodies = tunes.exercises.map((e) => ({ ...e, notes: tunes.tunes[e.tune] }));
 export const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, ...drills, ...bellermann, ...species2Fux, ...species2Drills,
@@ -89,7 +90,7 @@ export const exercises = [...melodies, ...masters, ...intervals, ...speciesExerc
   ...quartet4Fux, ...quartet4One, ...quartet4Drills,
   ...quartet5Fux, ...quartet5One, ...quartet5Drills,
   ...imitated, ...imitationDrills,
-  ...chorales, ...figuredDrills, ...figured2Drills, ...middleDrills,
+  ...chorales, ...figuredDrills, ...figured2Drills, ...middleDrills, ...bassDrills,
   ...Object.values(onMelodies).flat()];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
@@ -195,6 +196,7 @@ export function titleOf(e) {
     const at = e.interval === 'inversion' ? t('followInverted') : a.midi === b.midi ? t('followUnison') : t(b.midi > a.midi ? 'followAbove' : 'followBelow', { number: words.number[interval(a, b).number] });
     return t('answerTitle', { title: e.write ? at[0].toUpperCase() + at.slice(1) : t('followBothTitle', { at }), by: [e.answerBy, e.number].filter(Boolean).join(' ') });
   }
+  if (e.figures && e.write.includes('fourth')) return t(e.write.length === 1 ? 'choraleBassTitle' : 'choraleAllTitle', e);
   if (e.figures) return t(e.write.length === 1 ? 'choraleOneTitle' : 'choraleTitle', { ...e, voice: ui.fourVoiceNames[FOUR.indexOf(e.write[0])] });
   const mode = e.name ?? ui.modeNames[e.final];
   const byWhom = (title) => (e.answerBy ? t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') }) : title);

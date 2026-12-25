@@ -77,9 +77,10 @@ function imitationDrill(data, source) {
   return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft), marks: [...mistakes, ...weak], ...atStart() };
 }
 
-// Bach's own version, in his rhythm, with other notes in the two middle voices.
+// Bach's own version, in his rhythm, with other notes in the two middle voices, or in the ones that "write" lists.
+// "only" leaves the tune and the bass by themselves.
 function choraleDrill(data, source) {
-  const ex = harmony.makeExercise({ ...source, id: data.id, write: ['second', 'third'], whole: true });
+  const ex = harmony.makeExercise({ ...source, id: data.id, write: data.write ?? ['second', 'third'], ...(data.only && { only: data.only }), versions: undefined, whole: true });
   const draft = ex.answer.map((n, i) => {
     const { voice } = ex.slots[i], changed = data.changes[`${ex.names[voice]} ${i - ex.starts[voice] + 1}`];
     return changed ? note(changed) : n;

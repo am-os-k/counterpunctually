@@ -261,6 +261,19 @@
     "more": "More lines without figures."
    }
   },
+  "bass": {
+   "title": "Your own bass",
+   "about": "Only the tune is given. You write the bass, then all three lower voices, and compare them with several versions by Bach. You can skip this part.",
+   "done": "You have finished harmony. From a tune alone, you can write a bass and two voices in the middle.",
+   "steps": {
+    "ideas": "The bass as a second melody, and why one tune can have many.",
+    "examples": "Tune and bass together, then one tune in five versions by Bach.",
+    "mistakes": "Put in by us, in Bach’s basses. Say where it goes wrong and why, then repair it.",
+    "practice": "First only the bass, then all three lower voices. After that you see what Bach did, each time in several versions.",
+    "test": "On your own, without help: at the end four lines of one chorale.",
+    "more": "More tunes that Bach harmonised several times."
+   }
+  },
   "free": {
    "title": "Fugue",
    "about": "Simple fugues, and counterpoint that can be turned upside down."
@@ -14613,6 +14626,485 @@
    "intro": "More lines from Bach’s chorales, without figures.",
    "groups": {
     "lines": "Write the two middle voices"
+   }
+  },
+  "bass-ideas": {
+   "title": "The ideas",
+   "html": "bass-ideas",
+   "questions": [
+    {
+     "ask": "What did Bach’s pupils write last, after the figured basses and the middle voices?",
+     "answers": [
+      "The tune",
+      "The bass",
+      "The figures"
+     ],
+     "right": 1,
+     "why": "With the bass, they had three voices of their own and chose every chord."
+    },
+    {
+     "ask": "The tune has E. Which of these bass notes makes a dissonance with it?",
+     "answers": [
+      "C",
+      "D",
+      "A"
+     ],
+     "right": 1,
+     "why": "D and E make a ninth. With C in the bass, E is a third, and with A it is a fifth."
+    },
+    {
+     "ask": "The tune goes up a step. What does Bach’s bass do most often, if it moves?",
+     "answers": [
+      "It goes down",
+      "It goes up as well",
+      "It goes up in octaves with the tune"
+     ],
+     "right": 0,
+     "why": "Three times out of five it goes the other way."
+    },
+    {
+     "ask": "The last note of a line is C♯. Which bass note can close it?",
+     "answers": [
+      "E♯",
+      "B",
+      "F♯"
+     ],
+     "right": 2,
+     "why": "C♯ is the fifth of F♯. The line then ends on F♯ minor or F♯ major, with the root in the bass."
+    },
+    {
+     "ask": "Why are there several basses by Bach for one tune?",
+     "answers": [
+      "He corrected his mistakes",
+      "A tune fits many chords, and each bass tells it differently",
+      "The tunes are different"
+     ],
+     "right": 1,
+     "why": "That is why we show several, where Bach has them."
+    }
+   ]
+  },
+  "bass-under": {
+   "title": "A bass under a tune",
+   "intro": "Only the tune and the bass, without the voices in the middle. If these two sound good together, the rest is easy. The examples are from chorales by Bach. Where a note is wrong, we changed it.",
+   "rules": [
+    {
+     "rule": "On the beat, the bass agrees with the tune",
+     "id": "bs-agree",
+     "text": "Choose a third, a fifth, a sixth or an octave below the tune. A dissonance is good as well, when one of the two comes to it by step, or has the note already, and leaves it by step. Only 13 of the 1,013 lines that we compared have one that is different.",
+     "marks": [
+      "hRub",
+      "hOutside"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "“Herr Christ, der einge Gottes-Sohn”, line 2. On the beats you hear a fifth, a tenth, a fifth, an octave, a fifth and an octave.",
+       "voices": {
+        "first": "D5:q | Eb5:q C5:q D5:q C5:q | Bb4:h.",
+        "second": "G4:q | G4:q F4:q F4:q F4:q | F4:h.",
+        "third": "Bb3:q | Bb3:q A3:q Bb3:q Bb3:e A3:e | D4:h.",
+        "fourth": "G3:q | C3:q F3:e Eb3:e D3:e Eb3:e F3:q | Bb2:h."
+       },
+       "figures": "none",
+       "key": "Bb major",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ]
+      },
+      {
+       "good": false,
+       "say": "With D under E♭ the two rub, and the bass leaps to it and away again.",
+       "voices": {
+        "first": "D5:q | Eb5:q C5:q D5:q C5:q | Bb4:h.",
+        "second": "G4:q | G4:q F4:q F4:q F4:q | F4:h.",
+        "third": "Bb3:q | Bb3:q A3:q Bb3:q Bb3:e A3:e | D4:h.",
+        "fourth": "G3:q | D3:q F3:e Eb3:e D3:e Eb3:e F3:q | Bb2:h."
+       },
+       "figures": "none",
+       "key": "Bb major",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ],
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Go your own way",
+     "id": "bs-way",
+     "text": "When tune and bass both move, Bach’s bass goes the other way three times out of five. It may also walk along in thirds or sixths for a while. But never in fifths or octaves. And don’t go the same way as the tune into a fifth or an octave when the tune leaps.",
+     "marks": [
+      "hParallel",
+      "hDirect"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "“Auf meinen lieben Gott”, line 1. The tune climbs from A to D. The bass goes down to D.",
+       "voices": {
+        "first": "G4:q | G4:q A4:q Bb4:q C5:q | D5:h.",
+        "second": "D4:q | D4:q D4:q D4:q G4:q | F#4:h.",
+        "third": "Bb3:q | Bb3:q A3:q G3:e Bb3:e Eb4:q | A3:h.",
+        "fourth": "G2:q | G3:q F#3:q G3:q Eb3:q | D3:h."
+       },
+       "figures": "none",
+       "key": "G minor",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ]
+      },
+      {
+       "good": true,
+       "say": "From “Wie schön leuchtet der Morgenstern”. Here the bass goes down with the tune, in thirds and one octave lower.",
+       "part": true,
+       "voices": {
+        "first": "F#4:q | B4:q A4:q G4:q F#4:q",
+        "second": "D4:q | D4:q D4:q D4:e C#4:e D4:q",
+        "third": "A3:q | G3:q A3:q B3:e G3:e A3:q",
+        "fourth": "D3:q | G3:q F#3:q E3:q D3:q"
+       },
+       "figures": "none",
+       "key": "D major",
+       "signature": 2,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ]
+      },
+      {
+       "good": false,
+       "say": "At the end the tune goes from C to D, and now the bass does the same. That makes octaves.",
+       "voices": {
+        "first": "G4:q | G4:q A4:q Bb4:q C5:q | D5:h.",
+        "second": "D4:q | D4:q D4:q D4:q G4:q | F#4:h.",
+        "third": "Bb3:q | Bb3:q A3:q G3:e Bb3:e Eb4:q | A3:h.",
+        "fourth": "G2:q | G3:q F#3:q G3:q C3:q | D3:h."
+       },
+       "figures": "none",
+       "key": "G minor",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ],
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Leaps belong to the bass",
+     "id": "bs-leaps",
+     "text": "A bass may leap more often than the other voices. From beat to beat, Bach’s goes a fourth or more about one time in four. But somebody still has to sing it. An octave is good, a seventh is too wide, and an augmented second is hard to sing.",
+     "marks": [
+      "hWideLeap",
+      "hAugmented",
+      "hBigLeap",
+      "hHardLeap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "“Ich dank dir, lieber Herre”, line 1. The tune hardly moves at first. The bass leaps down to C♯, climbs from D to E by semitones, and leaps again at the end.",
+       "voices": {
+        "first": "A4:q | A4:q A4:q A4:q B4:q | G4:q F#4:q E4:q",
+        "second": "E4:q | F#4:q E4:q F#4:q F#4:q | E4:q D#4:q B3:q",
+        "third": "C#4:q | C#4:q C#4:e B3:e A3:e G#3:e F#3:q | B3:q. A3:e G#3:q",
+        "fourth": "A3:e G#3:e | F#3:q C#3:q D3:q D#3:q | E3:q B2:q E2:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ]
+      },
+      {
+       "good": false,
+       "say": "If C♯ is up here, the next step is a seventh down.",
+       "voices": {
+        "first": "A4:q | A4:q A4:q A4:q B4:q | G4:q F#4:q E4:q",
+        "second": "E4:q | F#4:q E4:q F#4:q F#4:q | E4:q D#4:q B3:q",
+        "third": "C#4:q | C#4:q C#4:e B3:e A3:e G#3:e F#3:q | B3:q. A3:e G#3:q",
+        "fourth": "A3:e G#3:e | F#3:q C#4:q D3:q D#3:q | E3:q B2:q E2:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ],
+       "bars": [
+        1
+       ]
+      },
+      {
+       "good": false,
+       "say": "From F♯ to E♭ is an augmented second.",
+       "voices": {
+        "first": "G4:q | G4:q A4:q Bb4:q C5:q | D5:h.",
+        "second": "D4:q | D4:q D4:q D4:q G4:q | F#4:h.",
+        "third": "Bb3:q | Bb3:q A3:q G3:e Bb3:e Eb4:q | A3:h.",
+        "fourth": "G2:q | G3:q F#3:q Eb3:q Eb3:q | D3:h."
+       },
+       "figures": "none",
+       "key": "G minor",
+       "signature": -2,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ],
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Change the bass over the bar line",
+     "id": "bs-bar",
+     "text": "A new bar wants a new bass note. If the bass has the same note before and after the bar line, the beginning of the bar is weak. Bach does it at one bar line in seventeen.",
+     "marks": [
+      "hBassStays"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The same tune, from another chorale. The bass goes from F♯ to C♯, and the bar begins with something new.",
+       "part": true,
+       "voices": {
+        "first": "A4:q | A4:q A4:q A4:q B4:q",
+        "second": "C#4:e D4:e | E4:q E4:q F#4:q F#4:q",
+        "third": "A3:q | A3:e B3:e C#4:q D4:e C#4:e B3:q",
+        "fourth": "F#3:q | C#3:q A2:q D3:q D#3:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ]
+      },
+      {
+       "good": false,
+       "say": "C♯ is already there before the bar line. Nobody hears where the bar begins.",
+       "part": true,
+       "voices": {
+        "first": "A4:q | A4:q A4:q A4:q B4:q",
+        "second": "C#4:e D4:e | E4:q E4:q F#4:q F#4:q",
+        "third": "A3:q | A3:e B3:e C#4:q D4:e C#4:e B3:q",
+        "fourth": "C#3:q | C#3:q A2:q D3:q D#3:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ],
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Close on the root",
+     "id": "bs-close",
+     "text": "A line ends on a triad with its root in the bass. So under the last note of the tune the bass has an octave, a fifth or a third. More than half of Bach’s lines end with a leap in the bass: a fourth up or a fifth down.",
+     "marks": [
+      "hEnd"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of a line from “Was Gott tut, das ist wohlgetan”. The bass goes C, D, G, and the last step is a fifth down.",
+       "voices": {
+        "first": "C5:e D5:e | A4:h G4:q",
+        "second": "G4:q | G4:q F#4:q D4:q",
+        "third": "E4:q | E4:q D4:e C4:e B3:q",
+        "fourth": "E3:e D3:e | C3:q D3:q G2:q"
+       },
+       "figures": "none",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ]
+      },
+      {
+       "good": false,
+       "say": "With B in the bass the G in the tune is a sixth. The line isn’t finished.",
+       "voices": {
+        "first": "C5:e D5:e | A4:h G4:q",
+        "second": "G4:q | G4:q F#4:q D4:q",
+        "third": "E4:q | E4:q D4:e C4:e B3:q",
+        "fourth": "E3:e D3:e | C3:q D3:q B2:q"
+       },
+       "figures": "none",
+       "key": "G major",
+       "signature": 1,
+       "time": 4,
+       "upbeat": 1,
+       "only": [
+        "first",
+        "fourth"
+       ],
+       "bars": [
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bass-versions": {
+   "title": "One tune, five basses",
+   "intro": "The first line of “O Welt, ich muss dich lassen”, as Bach harmonised it five times. In our collection the same line comes 16 times, in nine chorales, with nine different basses. The five are in different keys, and here all of them are moved to A major. Listen to the tune with the bass alone, then to all four voices.",
+   "rules": [
+    {
+     "rule": "Bass and tune in balance",
+     "id": "bs-one",
+     "text": "All three basses begin and end on A. What they do in between is different.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Chorale 50, line 1, from F major. The bass begins high, holds its A in the middle, and closes with F♯, G♯, A.",
+       "voices": {
+        "first": "C#5:q | A4:q B4:q C#5:e D5:e E5:q | D5:h C#5:q",
+        "second": "A4:q | F#4:q G#4:q A4:e B4:e C#5:q | C#5:q B4:q A4:q",
+        "third": "E4:q | F#4:q E4:e D4:e C#4:q. B3:e | A3:q E4:q E4:q",
+        "fourth": "A3:q | D4:q C#4:e B3:e A3:q. G#3:e | F#3:q G#3:q A3:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": true,
+       "say": "Chorale 103, line 1, from B♭ major. While the tune climbs to its highest note, the bass goes down step by step.",
+       "voices": {
+        "first": "C#5:q | A4:q B4:q C#5:e D5:e E5:q | D5:h C#5:q",
+        "second": "A4:q | F#4:q G#4:q A4:q E4:q | F#4:q E4:q E4:q",
+        "third": "E4:q | D4:q D4:q E4:q B3:q | A3:q B3:q A3:q",
+        "fourth": "A2:q | D3:e C#3:e B2:q A2:q G#2:q | F#2:q G#2:q A2:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1
+      },
+      {
+       "good": true,
+       "say": "Chorale 366, line 1, from A major. It begins like the first one. Then it leaps down and closes with E, A, the strongest close there is.",
+       "voices": {
+        "first": "C#5:e B4:e | A4:q B4:q C#5:e D5:e E5:q | D5:h C#5:q",
+        "second": "A4:e G#4:e | F#4:q. G#4:e A4:q. E4:e | F#4:q E4:q E4:q",
+        "third": "E4:q | F#4:e E4:e D4:q E4:q A3:q | A3:q G#3:q A3:q",
+        "fourth": "A3:q | D4:e C#4:e B3:q A3:q C#3:q | B2:q E3:q A2:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1
+      }
+     ]
+    },
+    {
+     "rule": "Another beginning",
+     "id": "bs-two",
+     "text": "The first chord need not be the one of the key. Here the bass begins with E♯. That is the leading note of F♯ minor.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Chorale 275, line 1, from A major. After the first step up the bass keeps climbing to A, and then closes in A major.",
+       "voices": {
+        "first": "C#5:q | A4:q B4:q C#5:e D5:e E5:q | D5:h C#5:q",
+        "second": "G#4:q | F#4:q E4:q E4:q E4:q | F#4:q E4:q E4:q",
+        "third": "C#4:q | C#4:q B3:q A3:q A3:q | A3:q G#3:q A3:q",
+        "fourth": "E#3:q | F#3:q G#3:q A3:q C#3:q | B2:q E3:q A2:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1
+      }
+     ]
+    },
+    {
+     "rule": "Another end",
+     "id": "bs-three",
+     "text": "The tune ends on C♯. That is the third of A major, but also the fifth of F♯. The bass decides which one we hear.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Chorale 50 again, but line 4. The tune is the same as in line 1, and the bass climbs by steps and semitones, from E♯ up to B. The line closes on F♯, with A♯ in the second voice: a major chord.",
+       "voices": {
+        "first": "C#5:q | A4:q B4:q C#5:e D5:e E5:q | D5:h C#5:q",
+        "second": "G#4:q | F#4:q E4:q E4:q F#4:q | F#4:q B4:q A#4:q",
+        "third": "C#4:q | C#4:q B3:q A3:e B3:e C#4:q | B3:e C#4:e D4:e E4:e F#4:q",
+        "fourth": "E#3:q | F#3:q G#3:q A3:q A#3:q | B3:q B2:q F#3:q"
+       },
+       "figures": "none",
+       "key": "A major",
+       "signature": 3,
+       "time": 4,
+       "upbeat": 1
+      }
+     ]
+    }
+   ]
+  },
+  "bass-more": {
+   "title": "Further practice",
+   "intro": "More tunes that Bach harmonised at least twice. His versions come after your own.",
+   "groups": {
+    "bass": "Write the bass",
+    "all": "Write all three lower voices"
    }
   },
   "canon-ideas": {

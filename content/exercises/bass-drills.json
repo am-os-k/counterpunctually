@@ -1,0 +1,13 @@
+[
+  {"id": "bass-1", "group": "single", "from": "bass-chorale-2-1", "changes": {"fourth 7": "F#3"}, "choices": ["hRub", "hParallel", "hWideLeap", "hEnd"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-2", "group": "single", "from": "bass-chorale-95-1", "changes": {"fourth 6": "Eb3"}, "choices": ["hRub", "hParallel", "hAugmented", "hWideLeap"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-3", "group": "single", "from": "bass-chorale-65-2", "changes": {"fourth 11": "B2"}, "choices": ["hEnd", "hRub", "hParallel", "hWideLeap"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-4", "group": "single", "from": "bass-chorale-2-2", "changes": {"fourth 2": "D4"}, "choices": ["hWideLeap", "hParallel", "hAugmented", "hRub"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-5", "group": "single", "from": "bass-chorale-101-2", "changes": {"fourth 3": "G3"}, "choices": ["hParallel", "hRub", "hWideLeap", "hEnd"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-6", "group": "single", "from": "bass-chorale-281-1", "changes": {"fourth 4": "Eb3"}, "choices": ["hAugmented", "hRub", "hWideLeap", "hParallel"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-7", "group": "single", "from": "bass-chorale-138-4", "changes": {"fourth 7": "D3"}, "choices": ["hEnd", "hWideLeap", "hParallel", "hRub"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-8", "group": "single", "from": "bass-chorale-2-3", "changes": {"fourth 11": "C#3"}, "choices": ["hRub", "hEnd", "hAugmented", "hParallel"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-mixed-1", "group": "mixed", "from": "bass-chorale-86-3", "changes": {"fourth 2": "A3", "fourth 7": "F#2"}, "choices": ["hRub", "hParallel", "hEnd", "hWideLeap", "hAugmented"], "write": ["fourth"], "only": ["first", "fourth"]},
+  {"id": "bass-mixed-2", "group": "mixed", "from": "bass-chorale-2-1", "changes": {"fourth 5": "B2", "fourth 9": "B2"}, "choices": ["hNoThird", "hNoChord", "hEnd", "hParallel", "hCross"], "write": ["second", "third", "fourth"]},
+  {"id": "bass-mixed-3", "group": "mixed", "from": "bass-chorale-2-3", "changes": {"fourth 2": "D#3", "fourth 10": "F#3"}, "choices": ["hNoChord", "hNoThird", "hParallel", "hWideLeap", "hEnd"], "write": ["second", "third", "fourth"]}
+]

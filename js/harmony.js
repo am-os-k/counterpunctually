@@ -9,6 +9,8 @@
 // With the figures "none" there are none, and you choose the chords yourself: see readChord.
 // "write" lists the voices that are yours. You write one note for each beat, or a longer one where the given voices rest
 // on their notes. Bach's own voices move more freely, so his line has places of its own: "answerSlots".
+// "only" lists the voices that are there at all: the tune and the bass, when you write a bass by itself.
+// "versions" has the same tune as Bach harmonised it elsewhere, moved to this key: { chorale, bwv, line, from, voices }.
 // With "whole" your voices have his places, to look at them or to repair a mistake that was put in.
 //
 // For the app this is an exercise in four voices, so it has the shape that trio.js describes. Places are { bar, at, length },
@@ -87,6 +89,7 @@ const CHORDS = [
   { numbers: [4, 5], held: 4, sizes: ['5 7'] }, { numbers: [4, 5, 7], held: 4, sizes: ['5 7 10'] },
   { numbers: [2, 3, 5], held: 9, sizes: ['2 4 7', '2 3 7', '1 3 7'] }, { numbers: [2, 3], held: 9, sizes: ['2 4', '2 3'] },
 ];
+const KNOWN = new Map(CHORDS.flatMap((c) => c.sizes.map((size) => [`${c.numbers.join(' ')}: ${size}`, c])));
 const NO_THIRD = ['', '5', '6', '7', '5 7'];
 const halfSteps = (from, to) => (((to.midi - from.midi) % 12) + 12) % 12;
 
@@ -99,7 +102,7 @@ export function readChord(notes) {
     if (!found.has(number)) found.set(number, n);
   }
   const numbers = [...found.keys()].filter((number) => number > 1).sort();
-  const known = CHORDS.find((c) => c.numbers.join() === numbers.join() && c.sizes.includes(numbers.map((number) => halfSteps(bass, found.get(number))).join(' ')));
+  const known = KNOWN.get(`${numbers.join(' ')}: ${numbers.map((number) => halfSteps(bass, found.get(number))).join(' ')}`);
   const named = numbers.map((number) => ({ number: number === 2 && known?.held === 9 ? 9 : number, n: found.get(number) }));
   if (!known) return NO_THIRD.includes(numbers.join(' ')) ? { bass, notes: [{ number: 1, n: bass }, ...named], tense: [], word: '', bare: true } : null;
   const all = named.map((c) => c.number), root = found.get(known.root ?? 1);
@@ -123,8 +126,10 @@ const inScale = (ex, n) => ex.scale.has(letterOf(n) + ' ' + n.alter);
 // ----------------------------------------------------------- the exercise
 
 export function makeExercise(data) {
+  const only = data.only?.map((name) => FOUR.indexOf(name));
   const span = data.time * QUARTER, begin = data.upbeat ? span - data.upbeat * QUARTER : 0; // where in its bar the line begins
   const sung = FOUR.map((name) => read(data.voices[name]).map((r) => ({ ...r, start: r.start + begin, end: r.end + begin })));
+  const own = data.write.map((name) => FOUR.indexOf(name)).sort();
   const end = sung[0].at(-1).end, bars = Math.ceil(end / span);
   // A note as it is written: in pieces, where it goes over a bar line or has a length that no single note has.
   const pieces = (notes) => notes.flatMap(({ n, start, end }) => {
@@ -136,8 +141,6 @@ export function makeExercise(data) {
     }
     return list;
   });
-  const written = sung.map(pieces);
-  const own = data.write.map((name) => FOUR.indexOf(name)).sort();
 
   // The chord of each beat. Where the bass stays, or plays the same note again without a new figure, the chord stays as well.
   const free = data.figures === 'none';
@@ -148,25 +151,29 @@ export function makeExercise(data) {
     beats.push({ start, chord: free ? null : word === '.' && i && beats[i - 1].chord.bass.midi === low.n.midi ? beats[i - 1].chord : chordOver(low.n, word, data.signature) });
   });
   // Your notes: one for each beat, and one for several beats where nothing else moves.
-  const attacks = new Set(sung.flatMap((notes, v) => (own.includes(v) ? [] : notes.map((r) => r.start))));
+  // Where the bass is yours, you need a place for each note of Bach's.
+  const attacks = new Set(sung.flatMap((notes, v) => (own.includes(v) && v !== BASS ? [] : notes.map((r) => r.start))));
   const places = [];
   beats.forEach(({ start }, i) => {
     const still = i && ![...attacks].some((cell) => cell >= start && cell < start + QUARTER) && words[i][0] === '.' && start % span;
     if (still) places.at(-1).end += QUARTER;
     else places.push({ start, end: start + QUARTER });
   });
+  if (only) sung.forEach((_, v) => only.includes(v) || (sung[v] = []));
+  const written = sung.map(pieces);
   const mine = pieces(places).map(({ slot }) => slot);
   const answerSlots = own.flatMap((voice) => written[voice].map(({ slot }) => ({ ...slot, voice })));
   const slots = data.whole ? answerSlots : own.flatMap((voice) => mine.map((slot) => ({ ...slot, voice })));
   const answer = own.flatMap((voice) => written[voice].map(({ n }) => n));
   const [tonic, mode] = data.key.split(' ');
   return {
-    signature: 0, ...data, free, ...(free && { scale: scaleOf(data.signature ?? 0, sung.flatMap((notes, v) => (own.includes(v) ? [] : notes.map((r) => r.n)))) }), trio: 1, harmony: true, names: FOUR, own, moving: -1, mode, tonic: note(tonic + '4'),
+    signature: 0, ...data, free, outer: Boolean(only), ...(free && { scale: scaleOf(data.signature ?? 0, sung.flatMap((notes, v) => (own.includes(v) ? [] : notes.map((r) => r.n)))) }), trio: 1, harmony: true, names: FOUR, own, moving: -1, mode, tonic: note(tonic + '4'),
     span: data.time / 4, begin: begin / CELLS, end: end / CELLS, beats, sung,
     home: note(tonic + '4'), final: tonic, cantus: Array(bars).fill(sung[BASS].at(-1).n),
     figured: words.flatMap(([word, later], i) => [[word, 0], [later, 2]].flatMap(([w, by]) => (w && w !== '.' ? { ...placeAt(begin + i * QUARTER + by, span), figures: figuresIn(w) } : []))),
     voices: written.map((list) => list.map(({ n }) => n)), slots, answer, answerSlots,
     ...layOut(written.map((list) => list.map(({ slot }) => slot)), own, slots),
+    ...(data.versions && { versions: [{}, ...data.versions].map((v) => makeExercise({ ...data, ...v, versions: undefined, only: undefined, write: FOUR.slice(1), whole: true })) }),
     ranges: Object.fromEntries(own.map((v) => [v, rangeOf([...ROOM[FOUR[v]].map(note), ...sung[v].map((r) => r.n)])])),
   };
 }
@@ -280,10 +287,11 @@ function moveMarks(ex, from, to, before, after) {
     const places = [to[a], to[b], from[a], from[b]].map((r) => r.place).filter((p) => p !== undefined);
     if (!places.length || from[a].n.midi === to[a].n.midi || from[b].n.midi === to[b].n.midi) continue;
     const before = interval(from[a].n, from[b].n), after = interval(to[a].n, to[b].n);
-    if (after.kind !== 'perfect' || before.kind !== 'perfect' || before.simple !== after.simple) continue;
     const same = Math.sign(to[a].n.midi - from[a].n.midi) === Math.sign(to[b].n.midi - from[b].n.midi);
+    const twice = before.kind === 'perfect' && before.simple === after.simple;
+    if (after.kind !== 'perfect' || (!twice && !(same && b === BASS && a === 0 && ex.own.includes(BASS) && Math.abs(to[a].n.step - from[a].n.step) > 1))) continue;
     const [first, last] = [from[a].place ?? from[b].place, to[a].place ?? to[b].place];
-    marks.push({ id: same ? 'hParallel' : 'hTwice', level: same ? 'mistake' : 'weak', bar: last, from: first, places, into: [to[a].place, to[b].place].filter((p) => p !== undefined), voices: [a, b], interval: after });
+    marks.push({ id: !twice ? 'hDirect' : same ? 'hParallel' : 'hTwice', level: twice && same ? 'mistake' : 'weak', bar: last, from: first, places, into: [to[a].place, to[b].place].filter((p) => p !== undefined), voices: [a, b], interval: after });
   }
   for (const v of ex.own) if (from[v] && to[v] && from[v] !== to[v]) marks.push(...leapMarks(v, from[v], to[v]));
   if (!before.chord || !after.chord) return marks;
@@ -328,7 +336,7 @@ function leapMarks(v, from, to) {
   if (steps === 1 && leap.quality === 'A') return mark('hAugmented', 'mistake');
   if (steps > 7 || steps === 6) return mark('hWideLeap', 'mistake');
   if (steps > 1 && leap.quality === 'A') return mark('hHardLeap', 'weak');
-  if (steps > 4) return mark('hBigLeap', 'weak');
+  if (steps > 4 && !(v === BASS && steps === 7)) return mark('hBigLeap', 'weak');
   return [];
 }
 
@@ -353,8 +361,32 @@ function fourthMarks(ex, beats, at) {
   });
 }
 
+// Tune and bass by themselves. A dissonance between them is good on a beat when one of the two comes to it by step, or had
+// the note already, and leaves it by step: 13 of the 1,013 lines by Bach have one that isn't. What isn't written yet may still do so.
+const near = (notes, r, by) => { const other = notes[notes.indexOf(r) + by]; return !other || (by < 0 ? other.end !== r.start : r.end !== other.start) || Math.abs(other.n.step - r.n.step) <= 1; };
+function rubMarks(ex, sung, start) {
+  const [tune, bass] = [sung[0], sung[BASS]].map((notes) => heardAt(notes, start));
+  if (!tune || !bass) return [];
+  const iv = interval(bass.n, tune.n);
+  if (iv.kind !== 'dissonant' && iv.simple !== 4 || iv.simple === 5 && iv.quality === 'd') return [];
+  if ([[sung[0], tune], [sung[BASS], bass]].some(([notes, r]) => near(notes, r, -1) && near(notes, r, 1))) return [];
+  return [{ id: 'hRub', level: 'mistake', bar: bass.place, places: [bass.place], voices: [0, BASS], interval: iv }];
+}
+// The same bass note before and after a bar line: Bach does it at 1 bar line in 17.
+function stayMarks(ex, at) {
+  return ex.beats.slice(1).flatMap(({ start }) => {
+    if (start % (ex.span * CELLS)) return [];
+    const [old, now] = [at(start - 1)[BASS], at(start)[BASS]];
+    return old && now && old.n.midi === now.n.midi ? [{ id: 'hBassStays', level: 'weak', bar: now.place, places: [now.place], voices: [BASS], n: now.n }] : [];
+  });
+}
+
 // A line ends on a triad, and not on a note that still has to move.
 function lastMarks(ex, { start, chord }, at) {
+  if (ex.own.includes(BASS) && at(start)[BASS]) {
+    const { n, place } = at(start)[BASS], tune = at(start)[0].n;
+    if (chord?.root ? letterOf(chord.root) !== letterOf(n) : ![1, 3, 5].includes(interval(n, tune).simple)) return [{ id: 'hEnd', level: 'mistake', bar: place, places: [place], voices: [BASS], n }];
+  }
   if (chord && ['seventh', 'diminished'].includes(chord.kind)) {
     const places = ex.own.map((v) => at(start)[v]?.place).filter((p) => p !== undefined);
     return places.length ? [{ id: 'hLast', level: 'mistake', bar: places[0], places, voices: ex.own, chord }] : [];
@@ -384,6 +416,8 @@ export function check(ex, line, every = false) {
   moments.slice(1).forEach((cell) => marks.push(...moveMarks(ex, at(cell - 1), at(cell), beatAt(cell - 1), beatAt(cell))));
   marks.push(...betweenMarks(ex, sung, beats));
   if (ex.free) marks.push(...fourthMarks(ex, beats, at), ...(ex.part ? [] : lastMarks(ex, beats.at(-1), at))); // "part": these bars are not the end of the line
+  if (ex.outer) marks.push(...beats.flatMap(({ start }) => rubMarks(ex, sung, start)));
+  if (ex.own.includes(BASS)) marks.push(...stayMarks(ex, at));
   return inOrder(ex, sortMarks(marks, line.every(Boolean)));
 }
 
@@ -404,32 +438,83 @@ export const spelled = (ex, i, n) => candidates(ex, i).find((c) => c.midi === n.
 
 const fine = (marks) => !marks.some((m) => m.level === 'mistake');
 
-// The notes that can stand in this place, so that the rest can still be completed without a mistake.
-// It tries every pair of notes on every beat, from both ends towards this place.
-export function openAt(ex, line, i) {
-  const count = ex.tracks[ex.own[0]].length, here = i - ex.starts[ex.slots[i].voice];
-  const given = ex.sung.map((notes, v) => (ex.own.includes(v) ? null : notes));
-  const options = Array.from({ length: count }, (_, k) => {
-    const slot = ex.tracks[ex.own[0]][k], start = cellOf(ex, slot), beat = ex.beats.findLast((b) => b.start <= start);
-    let chords = [given.map((notes) => notes && heardAt(notes, start))];
-    for (const v of ex.own) {
-      const place = ex.starts[v] + k;
-      const notes = line[place] ? [line[place]] : candidates(ex, place).filter((n) => ex.free || fits(beat.chord, n));
-      chords = chords.flatMap((chord) => notes.map((n) => chord.map((old, w) => (w === v ? { n, start, place } : old))));
-    }
-    // A chord with the beat that it stands on.
-    return chords.map((notes) => ({ notes, beat: withChord(ex, { ...beat, start }, notes) })).filter((c) => fine(beatMarks(ex, c.beat, c.notes)));
+// The chords that your notes and the given ones can make at place k of each voice, as { notes, beat }. The same ones are asked
+// for again and again while you write, so they are kept.
+const kept = new WeakMap();
+function optionsAt(ex, line, k) {
+  const places = ex.own.map((v) => ex.starts[v] + k), key = [k, ...places.map((place) => line[place]?.name)].join();
+  if (!kept.has(ex)) kept.set(ex, new Map());
+  const known = kept.get(ex);
+  if (known.has(key)) return known.get(key);
+  const slot = ex.tracks[ex.own[0]][k], start = cellOf(ex, slot), beat = ex.beats.findLast((b) => b.start <= start);
+  let chords = [ex.sung.map((notes, v) => (ex.own.includes(v) ? null : heardAt(notes, start)))];
+  ex.own.forEach((v, j) => {
+    const place = places[j], end = start + slot.length * CELLS;
+    const notes = line[place] ? [line[place]] : candidates(ex, place).filter((n) => ex.free || fits(beat.chord, n));
+    chords = chords.flatMap((chord) => notes.map((n) => chord.map((old, w) => (w === v ? { n, start, end, place } : old))));
   });
-  if (ex.free) {
-    const atEnd = (notes) => (cell) => notes.map((r, v) => (given[v] ? heardAt(given[v], cell) : r));
-    options[count - 1] = options[count - 1].filter((c) => !lastMarks(ex, c.beat, atEnd(c.notes)).length);
+  let list = chords.map((notes) => ({ notes, beat: withChord(ex, { ...beat, start }, notes) }))
+    .filter((c) => (!ex.free || ex.outer || (c.beat.chord && !c.beat.chord.bare)) && fine(beatMarks(ex, c.beat, c.notes)));
+  // Where a given voice moves on within the beat, that has to be right as well.
+  const inside = ex.sung.flatMap((notes, v) => (ex.own.includes(v) ? [] : notes.filter((r) => r.start > start && r.start < start + slot.length * CELLS).map((r) => r.start)));
+  if (inside.length) list = list.filter((c) => {
+    const at = (cell) => c.notes.map((r, v) => (ex.own.includes(v) ? r : heardAt(ex.sung[v], cell)));
+    return inside.every((cell) => fine(moveMarks(ex, at(cell - 1), at(cell), c.beat, c.beat)));
+  });
+  if (ex.free && k === ex.tracks[ex.own[0]].length - 1) {
+    const atEnd = (notes) => (cell) => notes.map((r, v) => (ex.own.includes(v) ? r : heardAt(ex.sung[v], cell)));
+    list = list.filter((c) => ex.part || !lastMarks(ex, c.beat, atEnd(c.notes)).length);
   }
+  known.set(key, list);
+  return list;
+}
+
+// The notes that can stand in this place, so that the rest can still be completed without a mistake.
+// From each chord it looks for a way to both ends, and remembers from where there is one. With three voices to write a
+// search can become very long. Then it stops after a while, and what isn't known to be shut counts as open.
+const PATIENCE = 1000000; // moves to look at, about half a second
+// Most moves between two chords have nothing that could be a mistake, and that is quick to see.
+function isPlain(ex, from, to) {
+  for (const v of ex.own) {
+    const steps = Math.abs(to[v].n.step - from[v].n.step);
+    if (steps > 5 || (steps === 1 && Math.abs(to[v].n.midi - from[v].n.midi) > 2)) return false;
+  }
+  return !PAIRS.some(([a, b]) => {
+    const now = Math.abs(to[a].n.midi - to[b].n.midi) % 12;
+    return (now === 0 || now === 7) && now === Math.abs(from[a].n.midi - from[b].n.midi) % 12 && to[a].n.midi !== from[a].n.midi && to[b].n.midi !== from[b].n.midi;
+  });
+}
+const holds = ({ chord }) => Boolean(chord?.tense.some((number) => HELD.includes(number)));
+export function openAt(ex, line, i) {
+  const { voice } = ex.slots[i], track = ex.tracks[ex.own[0]], last = track.length - 1, here = i - ex.starts[voice];
   // The given voices can have moved since the last beat.
-  const before = (chord, k) => chord.map((r, v) => (given[v] ? heardAt(given[v], cellOf(ex, ex.tracks[ex.own[0]][k]) - 1) : r));
-  const goes = (from, to, k) => fine(moveMarks(ex, before(from.notes, k), to.notes, from.beat, to.beat));
-  for (let k = 1; k <= here; k++) options[k] = options[k].filter((to) => options[k - 1].some((from) => goes(from, to, k)));
-  for (let k = count - 2; k >= here; k--) options[k] = options[k].filter((from) => options[k + 1].some((to) => goes(from, to, k + 1)));
-  const found = new Map(options[here].map((chord) => chord.notes[ex.slots[i].voice].n).map((n) => [n.name, n]));
+  let looked = 0;
+  const goes = (from, to, k) => {
+    if (++looked > PATIENCE) return true;
+    from.leaving ??= from.notes.map((r, v) => (ex.own.includes(v) ? r : heardAt(ex.sung[v], cellOf(ex, track[k]) - 1)));
+    from.holds ??= holds(from.beat);
+    to.holds ??= holds(to.beat);
+    return (!ex.outer && !from.holds && !to.holds && isPlain(ex, from.leaving, to.notes)) || fine(moveMarks(ex, from.leaving, to.notes, from.beat, to.beat));
+  };
+  // A bass by itself: whether it may rub against the tune depends on the notes on both sides.
+  const rubs = (k, ...three) => ex.outer && rubMarks(ex, ex.sung.map((notes, v) => (v === BASS ? three.filter(Boolean).map((c) => c.notes[v]) : notes)), cellOf(ex, track[k])).length > 0;
+  const ways = new Map();
+  // Is there a way from chord c at place k to the end, or to the beginning? "from" is the one on its other side.
+  const way = (by, k, c, from) => {
+    if (k === (by > 0 ? last : 0)) return !rubs(k, ...(by > 0 ? [from, c] : [c, from]));
+    const key = ex.outer ? from : c, side = ways.get(c) ?? ways.set(c, new Map()).get(c);
+    const seen = side.get(by) ?? side.set(by, new Map()).get(by);
+    if (!seen.has(key)) seen.set(key, optionsAt(ex, line, k + by).some((next) => (by > 0 ? goes(c, next, k + 1) : goes(next, c, k)) && !rubs(k, ...(by > 0 ? [from, c, next] : [next, c, from])) && way(by, k + by, next, c)));
+    return seen.get(key);
+  };
+  const found = new Map();
+  for (const c of optionsAt(ex, line, here)) {
+    const { n } = c.notes[voice];
+    if (found.has(n.name)) continue;
+    const sides = [-1, 1].map((by) => (k) => optionsAt(ex, line, k).filter((o) => (by > 0 ? goes(c, o, here + 1) : goes(o, c, here))));
+    if (!ex.outer ? way(-1, here, c) && way(1, here, c)
+      : (here ? sides[0](here - 1) : [null]).some((a) => (here < last ? sides[1](here + 1) : [null]).some((b) => !rubs(here, a, c, b) && (!a || way(-1, here - 1, a, c)) && (!b || way(1, here + 1, b, c))))) found.set(n.name, n);
+  }
   return [...found.values()].sort((a, b) => a.midi - b.midi);
 }
 
@@ -447,25 +532,21 @@ export function judge(ex, line, i, n) {
   return { allowed: !reasons.length, reasons, weak: weak.filter((m) => isAbout(m, i)) };
 }
 
-// Is there a chord with this note, when the other voice of yours is still open?
-function fillsUp(ex, line, i, n) {
-  const { bar, at, voice } = ex.slots[i], other = ex.slots.findIndex((s) => s.voice !== voice && s.bar === bar && s.at === at);
-  if (other < 0 || line[other]) return true;
-  return candidates(ex, other).some((more) => {
-    const chord = readChord(chordAt(ex, line.map((old, k) => (k === i ? n : k === other ? more : old)), bar, at));
-    return chord && !chord.bare;
-  });
-}
+// Is there a chord with this note, when other voices of yours are still open?
+const fillsUp = (ex, line, i, n) => optionsAt(ex, line.map((old, k) => (k === i ? n : old)), i - ex.starts[ex.slots[i].voice]).length > 0;
 
-// The plain chords that have both the tune and the bass of this place, as { root, kind }.
-export function possible(ex, i) {
-  const { bar, at } = ex.slots[i], given = chordAt(ex, ex.slots.map(() => null), bar, at).filter(Boolean);
+// The tune and the bass at this place, given or written.
+export const outerAt = (ex, line, i) => chordAt(ex, line, ex.slots[i].bar, ex.slots[i].at).map((n, v) => (v === 0 || v === BASS ? n : null));
+// The plain chords that have both of them, as { root, kind }. When the bass is yours, their fifth isn't in it.
+export function possible(ex, i, line = ex.slots.map(() => null)) {
+  const outer = outerAt(ex, line, i), given = outer.filter(Boolean), bass = ex.own.includes(BASS) ? outer[BASS] : null;
   const list = [];
   for (let step = 28; step < 35; step++) for (const alter of [-1, 0, 1]) for (const [kind, size] of [['major', 4], ['minor', 3]]) {
     const root = fromStep(step, alter);
     const [third, fifth] = [[2, size], [4, 7]].map(([by, half]) => [-1, 0, 1].map((a) => fromStep(step + by, a)).find((n) => n.midi - root.midi === half));
     if (!third || !fifth) continue;
     const chord = [root, third, fifth];
+    if (bass && letterOf(bass) === letterOf(fifth)) continue;
     if (chord.every((n) => inScale(ex, n)) && given.every((n) => chord.some((c) => letterOf(c) === letterOf(n) && c.alter === n.alter))) list.push({ root, kind });
   }
   return list;
