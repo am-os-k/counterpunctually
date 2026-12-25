@@ -1,4 +1,4 @@
-// Three voices, of which one moves in short notes. This turns the rules of one species into what the app asks for:
+// Three or four voices, of which one moves in short notes. This turns the rules of one species into what the app asks for:
 // check a line, and say which notes can still stand in a place.
 //
 // The rules look at the moving voice note by note, always with the whole chord around it, from the top down.
@@ -8,8 +8,10 @@
 //   turnMarks(ex, k, a, b, c)          three in a row, of which c is the last
 //   wholeMarks(ex, line)               everything else, which may only be remarks
 
+import { interval } from './music.js';
 import { sortMarks } from './melody.js';
-import { placeOf, chordAt, lineMarks, inOrder, candidates, fine, judgeWith } from './trio.js';
+import { placeOf, chordAt, inOrder, candidates, fine, judgeWith } from './trio.js';
+import { lineMarks } from './chords.js';
 
 export function rulesOf({ noteMarks, stepMarks, turnMarks, wholeMarks = () => [] }) {
   const track = (ex) => ex.tracks[ex.moving];
@@ -73,8 +75,57 @@ export function rulesOf({ noteMarks, stepMarks, turnMarks, wholeMarks = () => []
     return { after, until, optionsAt, canTurn, last };
   }
 
+  // With three voices to write there are far too many chords to go through all of them. Then it looks for one way to the
+  // end, and remembers from where there is none.
+  const deep = new WeakMap();
+  function canFinish(ex, line) {
+    if (!deep.has(ex)) deep.set(ex, { bars: new Map(), notes: new Map(), steps: new Map(), known: new Map() });
+    const { bars, notes, steps, known } = deep.get(ex);
+    const slots = track(ex), v = ex.moving, last = slots.length - 1;
+    const slow = ex.own.filter((o) => o !== v);
+    const remember = (map, key, make) => {
+      if (!map.has(key)) map.set(key, make());
+      return map.get(key);
+    };
+    const given = (k) => ex.own.map((o) => [o, line[placeOf(ex, o, slots[k].bar, slots[k].at)]]).filter(([, n]) => n);
+    const written = slots.map((_, k) => given(k).map(([o, n]) => o + n.name).join(' '));
+    const fits = (k) => { const all = given(k); return (chord) => all.every(([o, n]) => chord[o].name === n.name); };
+    // The chords that can begin a bar. While notes are missing, only what clashes with every bass is left out.
+    const begins = (k) => remember(bars, k, () => {
+      const { bar, at } = slots[k];
+      let chords = [ex.voices.map((_, o) => (ex.own.includes(o) ? null : chordAt(ex, line, bar, at)[o]))];
+      for (const o of [...slow, v]) {
+        chords = chords.flatMap((chord) => candidates(ex, placeOf(ex, o, bar, at)).map((n) => chord.map((old, x) => (x === o ? n : old))));
+        if (o !== v) chords = chords.filter((chord) => chord.every((n, x) => !n || x === o || x === v || ![2, 7].includes(interval(n, chord[o]).simple)));
+      }
+      return chords.filter((chord) => fine(noteMarks(ex, k, chord)));
+    });
+    // The chords inside a bar: only the moving voice goes on.
+    const goesOn = (k, from) => remember(notes, k + '|' + from.map((n, o) => (o === v ? '' : n.name)).join(), () => {
+      const now = chordAt(ex, line, slots[k].bar, slots[k].at);
+      return candidates(ex, placeOf(ex, v, slots[k].bar, slots[k].at)).map((n) => from.map((old, o) => (o === v ? n : ex.own.includes(o) ? old : now[o]))).filter((chord) => fine(noteMarks(ex, k, chord)));
+    });
+    // A mistake on the way is between two voices or in one, so each pair is tried only once.
+    const voices = ex.names.map((_, o) => o);
+    const pairs = voices.flatMap((a) => voices.slice(a + 1).filter((b) => ex.own.includes(a) || ex.own.includes(b)).map((b) => [a, b]));
+    const alone = (chord, a, b) => chord.map((n, o) => (o === a || o === b ? n : null));
+    const canStep = (k, from, to) => pairs.every(([a, b]) => remember(steps, `${k} ${a}${b}${from[a].name}${to[a].name}${from[b].name}${to[b].name}`, () => fine(stepMarks(ex, k, alone(from, a, b), alone(to, a, b)))))
+      && fine(stepMarks(ex, k, from, to));
+    const far = (from, to) => ex.own.reduce((sum, o) => sum + Math.abs(to[o].midi - from[o].midi), 0);
+    const names = (chord) => ex.own.map((o) => chord[o].name).join('');
+    const goOn = (k, before, now) => k === last || remember(known, `${k}|${before ? names(before) : ''}|${names(now)}|${written.slice(k + 1).join()}`, () => {
+      const inside = slots[k + 1].at > 0;
+      const next = (inside ? goesOn(k + 1, now) : begins(k + 1)).filter(fits(k + 1));
+      const near = next.length > 1 ? next.map((c) => [far(now, c), c]).sort((a, b) => a[0] - b[0]).map(([, c]) => c) : next;
+      return near.some((c) => canStep(k + 1, now, c) && (!before || fine(turnMarks(ex, k + 1, before, now, c))) && goOn(k + 1, now, c));
+    });
+    if (known.size > 60000) known.clear();
+    return begins(0).filter(fits(0)).some((chord) => goOn(0, null, chord));
+  }
+
   // The notes that can stand in this place, so that the rest can still be completed without a mistake.
   function openAt(ex, line, i) {
+    if (ex.own.filter((v) => v !== ex.moving).length > 1) return candidates(ex, i).filter((n) => canFinish(ex, line.map((old, k) => (k === i ? n : old))));
     const { after, until, optionsAt, canTurn, last } = search(ex, line);
     const { voice, bar } = ex.slots[i];
     const here = voice === ex.moving ? i - ex.starts[voice] : track(ex).findIndex((s) => s.bar === bar);
@@ -88,10 +139,13 @@ export function rulesOf({ noteMarks, stepMarks, turnMarks, wholeMarks = () => []
   function allChords(ex) {
     const other = otherVoice(ex);
     const bases = ex.cantus.map((_, bar) => (other === undefined ? [null] : candidates(ex, placeOf(ex, other, bar))));
-    return track(ex).map(({ bar, at }, k) => bases[bar].flatMap((base) => candidates(ex, placeOf(ex, ex.moving, bar, at)).map((n) => {
-      const chord = ex.voices.map((notes, v) => (v === ex.moving ? n : v === other ? base : notes[bar]));
-      return { chord, base, names: ex.own.map((v) => chord[v].name), to: new Map() };
-    })).filter(({ chord }) => fine(noteMarks(ex, k, chord))));
+    return track(ex).map(({ bar, at }, k) => {
+      const given = chordAt(ex, [], bar, at);
+      return bases[bar].flatMap((base) => candidates(ex, placeOf(ex, ex.moving, bar, at)).map((n) => {
+        const chord = given.map((old, v) => (v === ex.moving ? n : v === other ? base : old));
+        return { chord, base, names: ex.own.map((v) => chord[v].name), to: new Map() };
+      })).filter(({ chord }) => fine(noteMarks(ex, k, chord)));
+    });
   }
 
   const judge = (ex, line, i, n) => judgeWith({ check, openAt }, ex, line, i, n);

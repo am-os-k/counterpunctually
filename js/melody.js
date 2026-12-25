@@ -120,8 +120,10 @@ export function judgeWith({ check, openNotes }, ex, line, i, n) {
   return { allowed: reasons.length === 0, reasons, weak: weak.filter((m) => isAbout(m, i)) };
 }
 
-// The clef that needs the fewest ledger lines.
+// Most readers find the treble clef easier, so everything that a violin can play is in the treble clef: its lowest note
+// is G3. A voice that goes lower gets the clef that needs the fewest ledger lines.
 export function bestClef(notes) {
+  if (!notes.some((n) => n.midi < 55)) return 'treble';
   const outside = (bottom, top) => notes.reduce((sum, n) => sum + Math.max(0, bottom - n.step, n.step - top), 0);
   return outside(18, 26) < outside(30, 38) ? 'bass' : 'treble'; // G2 to A3, E4 to F5
 }

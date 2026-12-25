@@ -1,0 +1,12 @@
+[
+  {"id": "quartet5-one-d-second-first", "of": "fux-d", "figure": 200, "page": 136, "final": "D", "firmus": "second", "trio": 5, "moving": "first", "rhythm": "h qqqq qqh hh hh qqh qqh hh qqh hh w", "write": ["first"], "voices": {
+    "first": ["A4", "A4", "F4", "A4", "B4", "C5", "G4", "C5", "C5", "B4", "B4", "C#5", "D5", "A4", "D5", "D5", "C5", "F5", "F5", "E5", "E5", "A4", "D5", "D5", "C#5", "D5"],
+    "second": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "third": ["A3", "F3", "G3", "G3", "G3", "A3", "A3", "C4", "A3", "A3", "A3"],
+    "fourth": ["D3", "D3", "C3", "G3", "E3", "D3", "F3", "C3", "D3", "A2", "D3"]}},
+  {"id": "quartet5-one-d-first-second", "of": "fux-d", "figure": 201, "page": 137, "final": "D", "firmus": "first", "trio": 5, "moving": "second", "rhythm": "h qqqq qqh hh qqqq qqh qqh hh qqh hh w", "write": ["second"], "voices": {
+    "first": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+    "second": ["A3", "A3", "F3", "A3", "B3", "C4", "G3", "C4", "C4", "B3", "B3", "G3", "B3", "C#4", "D4", "D3", "D4", "D4", "C4", "F4", "F4", "E4", "E4", "A3", "D4", "D4", "C#4", "D4"],
+    "third": ["A3", "F3", "G3", "G3", "G3", "A3", "A3", "C4", "A3", "A3", "A3"],
+    "fourth": ["D3", "D3", "C3", "G3", "E3", "D3", "F3", "C3", "D3", "A2", "D3"]}}
+]

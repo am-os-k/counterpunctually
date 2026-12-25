@@ -11,6 +11,7 @@ import * as trio3 from './trio3.js';
 import * as trio4 from './trio4.js';
 import * as trio5 from './trio5.js';
 import * as quartet from './quartet.js';
+import * as quartet2 from './quartet2.js';
 import * as imitation from './imitation.js';
 import * as melody from './melody.js';
 import { rangeAround } from './melody.js';
@@ -32,7 +33,7 @@ import { touches, trueReasons, nearMiss } from './reasons.js';
 export function makeDrill(data, exercises) {
   const source = data.right ?? exercises.find((e) => e.id === data.from);
   if (source?.imitation) return imitationDrill(data, source);
-  const rules = source?.voices ? ('fourth' in source.voices ? [quartet] : [trio, trio2, trio3, trio4, trio5])[(source.trio ?? 1) - 1] : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
+  const rules = source?.voices ? [...('fourth' in source.voices ? [quartet, quartet2] : [trio, trio2]), trio3, trio4, trio5][(source.trio ?? 1) - 1] : data.species === 5 ? florid : data.species >= 2 ? shorter : species1;
   const { check, make } = data.notes
     ? { check: melody.check, make: melody.makeMelody }
     : { check: rules.check, make: source?.voices ? trio.makeExercise : rules.makeExercise };

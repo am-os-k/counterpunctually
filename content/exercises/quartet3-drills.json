@@ -1,0 +1,18 @@
+[
+  {"id": "quartet3-1", "group": "single", "from": "quartet3-d-second-first", "changes": {"first 8d": "D5"}, "choices": ["trio3Leap", "quartetClash", "quartetFourth", "quartetDissonance"]},
+  {"id": "quartet3-2", "group": "single", "from": "quartet3-d-fourth-second", "changes": {"second 7": "G4"}, "choices": ["trio3Row", "quartetParallel", "quartetDissonance", "quartetFourth"]},
+  {"id": "quartet3-3", "group": "single", "from": "quartet3-d-second-first", "changes": {"first 2d": "D5"}, "choices": ["trio3Row", "trio3Leap", "tritoneLeap", "quartetParallel"]},
+  {"id": "quartet3-4", "group": "single", "from": "quartet3-d-second-first", "changes": {"third 8": "A3"}, "choices": ["quartetFourth", "quartetClash", "tritoneLeap", "quartetDissonance"]},
+  {"id": "quartet3-5", "group": "single", "from": "quartet3-d-second-third", "changes": {"fourth 6": "F3"}, "choices": ["trio3Leap", "quartetParallel", "trio3Row", "quartetFourth"]},
+  {"id": "quartet3-6", "group": "single", "from": "quartet3-e-third-fourth", "changes": {"fourth 2b": "C4"}, "choices": ["quartetDissonance", "trio3Leap", "tritoneLeap", "quartetParallel"]},
+  {"id": "quartet3-7", "group": "single", "from": "quartet3-e-first-second", "changes": {"fourth 7": "G3"}, "choices": ["trio3Row", "quartetFourth", "quartetDissonance", "tritoneLeap"]},
+  {"id": "quartet3-8", "group": "single", "from": "quartet3-d-second-first", "changes": {"first 10d": "C5"}, "choices": ["trio3Row", "quartetClash", "quartetDissonance", "quartetClose"]},
+  {"id": "quartet3-mixed-1", "group": "mixed", "from": "quartet3-d-second-first", "changes": {"first 3b": "G5", "third 5": "B3", "third 10": "F3"}, "choices": ["quartetFourth", "trio3Leap", "quartetClash", "quartetDissonance", "quartetParallel"]},
+  {"id": "quartet3-mixed-2", "group": "mixed", "from": "quartet3-e-third-fourth", "changes": {"first 2": "F5", "fourth 4d": "Bb3", "second 8": "B4"}, "choices": ["trio3Row", "quartetClash", "tritoneLeap", "quartetDissonance", "trio3Leap"]},
+  {"id": "quartet3-mixed-3", "group": "mixed", "from": "quartet3-d-second-third", "changes": {"third 2c": "F4", "third 4": "Bb3", "third 9c": "D4"}, "choices": ["quartetParallel", "quartetClash", "trio3Leap", "quartetDissonance", "tritoneLeap"]},
+  {"id": "quartet3-9", "group": "single", "from": "quartet3-e-second-third", "changes": {"first 7": "A4"}, "choices": ["quartetParallel", "quartetClash", "trio3Leap", "trio3Row"]},
+  {"id": "quartet3-10", "group": "single", "from": "quartet3-d-second-third", "changes": {"third 9b": "B3"}, "choices": ["tritoneLeap", "trio3Leap", "quartetFourth", "trio3Row"]},
+  {"id": "quartet3-11", "group": "single", "from": "quartet3-e-second-first", "changes": {"first 10": "G4"}, "choices": ["quartetMinorEnd", "quartetDissonance", "quartetFourth", "quartetParallel"]},
+  {"id": "quartet3-12", "group": "single", "from": "quartet3-e-third-fourth", "changes": {"fourth 4": "C3"}, "choices": ["quartetFourth", "trio3Leap", "quartetParallel", "trio3Row"]},
+  {"id": "quartet3-mixed-4", "group": "mixed", "from": "quartet3-e-first-second", "changes": {"second 2": "E4", "second 6b": "E4", "second 9d": "D4"}, "choices": ["quartetParallel", "quartetDissonance", "tritoneLeap", "trio3Row", "trio3Leap"]}
+]

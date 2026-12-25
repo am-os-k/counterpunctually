@@ -10,6 +10,7 @@ import * as three3 from './trio3.js';
 import * as three4 from './trio4.js';
 import * as three5 from './trio5.js';
 import * as four from './quartet.js';
+import * as four2 from './quartet2.js';
 import * as imitation from './imitation.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
@@ -38,7 +39,7 @@ const inFour = ex.names === three.FOUR;
 // Two voices that both have a rhythm of their own. For the screen that is a third kind of exercise in more voices.
 const inTwo = Boolean(ex.imitation);
 const voiceNames = inFour ? ui.fourVoiceNames : inTwo ? [ui.voiceNames[0], ui.voiceNames[2]] : ui.voiceNames;
-const threeRules = inTwo ? imitation : (inFour ? [four] : [three, three2, three3, three4, three5])[ex.trio - 1];
+const threeRules = inTwo ? imitation : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
 // A melody by itself and each species have their own rules.
 const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 const { motion, raises, isRaisedLeadingNote } = species1;

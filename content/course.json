@@ -1099,7 +1099,304 @@
   ]
  },
  {
-  "id": "moreVoices"
+  "id": "quartet2",
+  "address": "four-voices-second-species",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "quartet2-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "quartet2-chords",
+     "quartet2-beats",
+     "quartet2-ends"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "quartet2-1",
+     "quartet2-2",
+     "quartet2-3",
+     "quartet2-4",
+     "quartet2-5",
+     "quartet2-6",
+     "quartet2-7",
+     "quartet2-8",
+     "quartet2-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "quartet2-one-d-first-third",
+     "quartet2-one-d-second-first",
+     "quartet2-d-third-fourth"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "quartet2-mixed-2",
+     "quartet2-mixed-3",
+     "quartet2-d-fourth-second"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "quartet2-more",
+    "groups": {
+     "melodies": [
+      "quartet2-melodies"
+     ],
+     "answers": [
+      "quartet2-d-first-third",
+      "quartet2-d-second-first"
+     ],
+     "one": [
+      "quartet2-one-d-third-fourth",
+      "quartet2-one-d-fourth-second"
+     ],
+     "mistakes": [
+      "quartet2-9",
+      "quartet2-10",
+      "quartet2-11",
+      "quartet2-12",
+      "quartet2-mixed-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "quartet3",
+  "address": "four-voices-third-species",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "quartet3-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "quartet3-chords",
+     "quartet3-between",
+     "quartet3-ends"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "quartet3-1",
+     "quartet3-2",
+     "quartet3-3",
+     "quartet3-4",
+     "quartet3-5",
+     "quartet3-6",
+     "quartet3-7",
+     "quartet3-8",
+     "quartet3-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "quartet3-one-d-second-first",
+     "quartet3-one-e-second-first",
+     "quartet3-d-fourth-second",
+     "quartet3-e-first-second"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "quartet3-mixed-2",
+     "quartet3-mixed-3",
+     "quartet3-d-second-fourth",
+     "quartet3-e-second-third"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "quartet3-more",
+    "groups": {
+     "melodies": [
+      "quartet3-melodies"
+     ],
+     "answers": [
+      "quartet3-d-second-first",
+      "quartet3-d-second-third",
+      "quartet3-e-second-first",
+      "quartet3-e-third-fourth"
+     ],
+     "one": [
+      "quartet3-one-d-fourth-second",
+      "quartet3-one-d-second-third",
+      "quartet3-one-d-second-fourth",
+      "quartet3-one-e-first-second",
+      "quartet3-one-e-second-third",
+      "quartet3-one-e-third-fourth"
+     ],
+     "mistakes": [
+      "quartet3-9",
+      "quartet3-10",
+      "quartet3-11",
+      "quartet3-12",
+      "quartet3-mixed-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "quartet4",
+  "address": "four-voices-fourth-species",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "quartet4-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "quartet4-chords",
+     "quartet4-holding",
+     "quartet4-ends"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "quartet4-1",
+     "quartet4-2",
+     "quartet4-3",
+     "quartet4-4",
+     "quartet4-5",
+     "quartet4-6",
+     "quartet4-7",
+     "quartet4-8",
+     "quartet4-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "quartet4-one-d-second-first",
+     "quartet4-d-fourth-third",
+     "quartet4-d-first-second"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "quartet4-mixed-2",
+     "quartet4-mixed-3",
+     "quartet4-d-second-fourth"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "quartet4-more",
+    "groups": {
+     "melodies": [
+      "quartet4-melodies"
+     ],
+     "answers": [
+      "quartet4-d-second-first"
+     ],
+     "one": [
+      "quartet4-one-d-first-second"
+     ],
+     "mistakes": [
+      "quartet4-9",
+      "quartet4-10",
+      "quartet4-11",
+      "quartet4-12",
+      "quartet4-mixed-4"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "quartet5",
+  "address": "four-voices-fifth-species",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "quartet5-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "quartet5-line",
+     "quartet5-others",
+     "quartet5-ends"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "quartet5-1",
+     "quartet5-2",
+     "quartet5-3",
+     "quartet5-4",
+     "quartet5-5",
+     "quartet5-6",
+     "quartet5-7",
+     "quartet5-8",
+     "quartet5-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "quartet5-one-d-second-first",
+     "quartet5-d-fourth-third",
+     "quartet5-d-first-second"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "quartet5-mixed-2",
+     "quartet5-mixed-3",
+     "quartet5-d-second-fourth"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "quartet5-more",
+    "groups": {
+     "melodies": [
+      "quartet5-melodies"
+     ],
+     "answers": [
+      "quartet5-d-second-first"
+     ],
+     "one": [
+      "quartet5-one-d-first-second"
+     ],
+     "mistakes": [
+      "quartet5-9",
+      "quartet5-10",
+      "quartet5-11",
+      "quartet5-12",
+      "quartet5-mixed-4"
+     ]
+    }
+   }
+  ]
  },
  {
   "id": "imitation",

@@ -42,11 +42,13 @@ const countOf = (trio) => (trio === 3 ? 4 : 2);
 
 // Where the notes of each voice stand: { bar, at, length }. The voice that moves may come in after a rest.
 // In fifth species its notes have the lengths that "rhythm" says, and "start" when it comes in: see rhythm.js.
-export function tracksOf({ voices, trio, moving: name, rhythm, start, rest }) {
+// Fux sometimes gives a voice of whole notes two halves in a bar, or the moving voice one whole note at the close. Then
+// "divided" has the rhythm of the first, and "rhythm" that of the second. An "h" by itself in the first bar comes after a rest.
+export function tracksOf({ voices, trio, moving: name, rhythm, start, rest, divided = {} }) {
   const names = namesOf(voices), moving = names.indexOf(name), count = countOf(trio); // -1 when there is none
-  const bars = names.map((each) => each !== name && voices[each]?.length).find(Boolean);
-  const inMotion = (each) => (trio === 5 ? slotsFrom(rhythm ?? plainRhythm(bars), start) : slotsOf(bars, rest ?? voices[each].length === count * (bars - 1), count));
-  const tracks = names.map((each, voice) => (voice === moving ? inMotion(each) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
+  const bars = names.map((each) => each !== name && !divided[each] && voices[each]?.length).find(Boolean);
+  const inMotion = (each) => (trio === 5 || rhythm ? slotsFrom(rhythm ?? plainRhythm(bars), start) : slotsOf(bars, rest ?? voices[each].length === count * (bars - 1), count));
+  const tracks = names.map((each, voice) => (voice === moving ? inMotion(each) : divided[each] ? slotsFrom(divided[each], divided[each].startsWith('h ') ? undefined : 0) : Array.from({ length: bars }, (_, bar) => ({ bar, at: 0, length: 1 }))));
   return { tracks, moving };
 }
 
@@ -64,8 +66,8 @@ export function withPlaces(ex, slots) {
 export const lastBar = (ex) => ex.cantus.length - 1;
 // Which note of its voice sounds at this moment, or -1 where there is a rest.
 function indexOf(ex, voice, bar, at) {
-  if (voice !== ex.moving) return bar;
-  if (ex.trio === 5) return ex.tracks[voice].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at));
+  if (voice !== ex.moving && !ex.divided?.[ex.names[voice]]) return bar;
+  if (voice !== ex.moving || ex.rhythm || ex.trio === 5) return ex.tracks[voice].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at));
   const count = countOf(ex.trio);
   return count * bar + (bar < lastBar(ex) ? Math.floor(at * count) : 0) - (ex.tracks[voice][0].at ? 1 : 0);
 }
@@ -108,7 +110,7 @@ export const rowsOf = (tracks, moving, chords, isWrong, isBad = () => false, low
     const iv = interval(bass, chord[voice]);
     return moving >= 0 && iv.kind === 'dissonant' && !isBad(voice, bar, at) ? { ...iv, kind: 'passing' } : iv;
   }),
-  motions: tracks[voice === moving ? low : voice].map((_, bar) => {
+  motions: Array.from({ length: tracks[low].at(-1).bar + 1 }, (_, bar) => {
     const from = bar && chords(bar - 1, LATE), chord = chords(bar, 0);
     if (!from || ![from, chord].every((c) => c[voice] && c[low])) return null;
     const way = (v) => Math.sign(chord[v].midi - from[v].midi);

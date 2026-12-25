@@ -10,7 +10,7 @@
   },
   "resolution4": {
    "title": "Where the dissonance goes",
-   "why": "The held note makes {anInterval} between the {voices} voices. From here the line steps down to a note that agrees with both other voices, and nowhere else."
+   "why": "The held note makes {anInterval} between the {voices} voices. From here the line steps down to a note that agrees with all the other voices, and nowhere else."
   },
   "trio4Seventh": {
    "title": "Held seventh below",
@@ -26,11 +26,11 @@
   },
   "trio4Double": {
    "title": "The note is already there",
-   "why": "The held note is about to step down to a note that another voice has already. Then nobody waits for it. Schenker asks you to give the third voice something else."
+   "why": "The held note is about to step down to a note that another voice has already. Then nobody waits for it. Schenker asks you to give that voice something else."
   },
   "trio4Ninth": {
    "title": "Ninth with a fifth",
-   "why": "A held ninth with only a fifth beside it sounds empty. Bellermann asks you to avoid it. Give the other voice the third, or else the sixth."
+   "why": "A held ninth with only a fifth beside it sounds empty. Bellermann asks you to avoid it. Give another voice the third, or else the sixth."
   }
  },
  "reasons": {
