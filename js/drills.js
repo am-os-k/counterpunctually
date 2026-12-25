@@ -118,6 +118,14 @@ export function guessBar(drill, bar) {
   if (typeof drill.fine === 'number') drill.missed = true;
 }
 
+// What is worth another look in a bar without a mistake. You may well have chosen the bar for that.
+export function remarksIn(drill, bar) {
+  const barOf = (i) => drill.slots?.[i]?.bar ?? i;
+  const faulty = drill.mistakes.map((m) => barOf(m.bar)); // a remark that comes from a mistake would give it away
+  return (drill.marks ?? []).filter((m) => m.level === 'weak' && m.id !== 'twoPeaks' && m.bar !== null && barOf(m.bar) === barOf(bar)
+    && ![m.bar, m.from, ...(m.bars ?? [])].some((i) => i !== undefined && faulty.includes(barOf(i))));
+}
+
 // The reasons that are true in the bar you chose. In a line with a teacher's own list, those are his mistakes there.
 function reasonsHere(drill) {
   if (!drill.list) return trueReasons(drill);

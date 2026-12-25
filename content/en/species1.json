@@ -88,7 +88,8 @@
  "teacher": {
   "pupil-1": {
    "startBelow": "The pupil thought any perfect consonance would do. The teacher explains that a line below has to open on the cantus's own note, otherwise the mode is unclear.",
-   "hiddenPerfect": "The teacher adds that bar 2 is fine by itself. The trouble is how it moves on to bar 3, so bar 2 is the note to change."
+   "hiddenPerfect": "The teacher adds that bar 2 is fine by itself. The trouble is how it moves on to bar 3, so bar 2 is the note to change.",
+   "leapNotTurned": "Fux keeps these notes in the corrected line, and the teacher says nothing about them."
   },
   "pupil-2": {
    "tritoneLeap": "The teacher quotes an old saying: this interval is \"the devil in music\". Singers find it hard to hit, so it is avoided."

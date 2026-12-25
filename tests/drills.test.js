@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { makeDrill, allFound, guessBar, guessReason, showNext, showAll } from '../js/drills.js';
+import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksIn } from '../js/drills.js';
 import { trueReasons } from '../js/reasons.js';
 import { nameAll } from './naming.js';
 import { makeExercise, check, candidates } from '../js/species1.js';
@@ -139,4 +139,13 @@ test('a note that is played again stays apart when the line is written in eighth
   const back = fromGrid(toGrid(slots, draft, ex.cantus.length));
   assert.deepEqual(back.slots, slots);
   assert.equal(tiesOf(slots, draft)[16], false);
+});
+
+test('a bar without a mistake can still be worth another look', () => {
+  // Joseph's line leaps up a fifth into bar 8 and goes on upwards. Fux leaves that as it is.
+  const drill = makeDrill(drills.find((d) => d.id === 'pupil-1'), exercises);
+  guessBar(drill, 8);
+  assert.equal(drill.fine, 8);
+  assert.deepEqual(remarksIn(drill, 8).map((m) => m.id), ['leapNotTurned']);
+  assert.deepEqual(remarksIn(drill, 4), []);
 });

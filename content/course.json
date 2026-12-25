@@ -92,13 +92,18 @@
     "id": "examples",
     "items": [
      "species1-sounds",
-     "consonance-2",
      "species1-ends",
      "species1-motion",
+     "species1-lines"
+    ]
+   },
+   {
+    "id": "questions",
+    "items": [
+     "consonance-2",
      "motion-1",
      "rules-1",
-     "rules-2",
-     "species1-lines"
+     "rules-2"
     ]
    },
    {
