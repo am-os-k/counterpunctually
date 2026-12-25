@@ -120,6 +120,7 @@ try {
         await page.tap('#fold');
         await visible('#options summary', '#score svg', '#panel', '#fold', '#next');
         assert.ok(!(await page.isVisible('#piano')));
+        assert.ok((await page.locator('#play').boundingBox()).width >= 20, `the play button of ${exercise} at ${width} x ${height} is not squeezed`);
         await page.tap('#fold');
       }
       // The top of the page comes and goes.

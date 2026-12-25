@@ -441,10 +441,12 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .ios-app .top-open .transport { top: calc(12px + env(safe-area-inset-top)); }
   .top-open header { padding: 0 0 6px 44px !important; }
 }
-/* Small phones, held sideways */
+/* Small phones, held sideways. With wide letters the row goes on below, so that nothing is squeezed or falls off. */
 @media (min-width: 501px) and (max-width: 700px) and (max-height: 500px) {
-  .exercise .transport { gap: 3px; }
+  .exercise .transport { gap: 3px; flex-wrap: wrap; }
   .exercise .transport button, .exercise #options summary { padding-inline: 5px; }
+  .exercise #voices button, .exercise #options summary { font-size: 0.9rem; }
+  .exercise #play { flex-shrink: 0; }
+  .exercise #options { margin-inline-start: auto; }
   .exercise #tools { gap: 3px; }
 }
-@media (min-width: 501px) and (max-width: 600px) and (max-height: 500px) { .exercise .transport { flex-wrap: wrap; } }
