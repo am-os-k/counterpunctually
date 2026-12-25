@@ -632,6 +632,7 @@ function drawScore() {
     mixed,
     ties: l.map((_, i) => tied(l, i)),
     cantus: ex.cantus,
+    names: staffNames(),
     line: l,
     ...(trio ? (inTwo ? pairPicture : inChorale ? choralePicture : trioPicture)(l, hidden, bad ?? wrong, copy) : { range: rangeAt(0) }),
     above: ex.above,
@@ -665,6 +666,17 @@ function drawScore() {
     cantus: ex.cantus && under(state.selected)?.midi,
   });
   revealKey($('#piano'), (l[state.explain] ?? (trio ? nearby(state.selected) : l[state.explain - 1] ?? ex.answer?.[0] ?? onStaff(under(0).step + (ex.above ? 4 : -4)))).midi);
+}
+
+// In "Find the mistakes": which staff has the cantus firmus, and whose line the others have. Imitations and chorales have none.
+function staffNames() {
+  if (!drill || !ex.cantus || inTwo || inChorale) return null;
+  const { cantus, pupil, planted, corrected, yours, inTwoLines } = ui.staffNames;
+  const master = ex.answerBy ?? 'Fux';
+  const line = state.view === 'fux' ? (drill.lineBy ? corrected : master) : state.view === 'mine' && repaired() ? yours
+    : drill.lineBy ? inTwoLines[drill.lineBy] ?? drill.lineBy : drill.group === 'pupil' ? pupil : fill(planted, { by: master });
+  const names = trio ? ex.names.map((name, voice) => (name === ex.firmus ? cantus : ex.own.includes(voice) ? line : null)) : ex.above ? [line, cantus] : [cantus, line];
+  return names.map((name) => name?.split('|'));
 }
 
 // The staves for three or four voices. Under each voice but the last stands its interval with the lowest voice, as Fux prints it.

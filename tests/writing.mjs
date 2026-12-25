@@ -309,6 +309,8 @@ try {
 
   await step('spot the mistake', async () => {
     await go('first-species/pupil-2'); // the mistake is in bar 7
+    const names = async () => (await page.locator('#score .voice-name').allTextContents()).join(' ');
+    assert.equal(await names(), 'Cantus firmus Joseph');
     for (let i = 0; i < 6; i++) await key('ArrowRight');
     await key('Enter');
     await page.waitForSelector('.reasons button');
@@ -316,6 +318,7 @@ try {
     await page.waitForSelector('#tools:not([hidden])');
     assert.ok(!(await page.isVisible('#revert')));
     await key('c');
+    assert.equal(await names(), 'Cantus firmus Your line');
     await page.click('#revert'); // back to the line with the mistake
     assert.ok(!(await page.isVisible('#revert')));
     await page.click('#undo');
@@ -324,8 +327,9 @@ try {
     await page.waitForSelector('#panel h2.good');
     await shot('drill');
     // Next stays where it is while you look at the other versions.
-    for (const view of ['draft', 'fux', 'mine']) {
+    for (const [view, whose] of [['draft', 'Joseph'], ['fux', 'Fux'], ['mine', 'Your line']]) {
       await page.click(`[data-view=${view}]`);
+      assert.equal(await names(), 'Cantus firmus ' + whose);
       assert.ok(await page.isVisible('.transport #ahead a.main'), 'Next is there in the view ' + view);
     }
   });

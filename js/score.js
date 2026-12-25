@@ -11,6 +11,8 @@ const DURATION = { 1: 'w', 0.75: 'hd', 0.5: 'h', 0.375: 'qd', 0.25: 'q', 0.1875:
 const DOTTED = [0.75, 0.375, 0.1875];
 const TOP_LINE_STEP = { treble: 38, bass: 26 }; // F5 and A3
 
+const OVER_CLEF = { treble: 19, bass: 6 }, UNDER_CLEF = { treble: 17, bass: 2 }; // how far a clef and a bit of air reach outside the staff
+
 const make = (tag, attributes, text) => {
   const el = document.createElementNS(SVG, tag);
   for (const [k, v] of Object.entries(attributes)) el.setAttribute(k, v);
@@ -36,6 +38,7 @@ export class Score {
   // clock: { span, begin, end } for bars that aren't one whole note, or a line that begins with an upbeat. "span" is the length
   // of a bar, and "begin" and "end" say when the line does, in whole notes from the beginning of the first bar.
   // figures: what stands under the lowest staff, { bar, at, figures: [{ number, alter, alone }] }[]. pause: a fermata on the last note.
+  // names: whose line each staff has, from the top down, in one or two short lines each: ["Cantus", "firmus"]. They stand over the clef.
   // mixed: the notes have different lengths, which can change while you write. Then every bar has room for four and a bit.
   draw(picture) {
     const { Renderer, Stave } = window.VexFlow;
@@ -48,7 +51,8 @@ export class Score {
     const perBar = Math.round(1 / this.shortest);
     this.arrange();
     const signature = picture.signature ?? 0;
-    this.clefWidth = CLEF_WIDTH + 11 * Math.abs(signature);
+    const longest = Math.max(0, ...(picture.names ?? []).flatMap((name) => name?.map((word) => word.length) ?? []));
+    this.clefWidth = Math.max(CLEF_WIDTH + 11 * Math.abs(signature), 5.4 * longest);
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
     let minBar = picture.clock ? 160 : picture.mixed ? 148 : perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
     const small = picture.clock ? 150 : picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
@@ -133,6 +137,7 @@ export class Score {
     for (const staff of this.staves) staff.ties?.forEach((tie, k) => tie && front.append(this.tie(staff.slots[k - 1], staff.slots[k], staff.notes[k].step, staff)));
     const upbeat = this.clock.begin > 0 ? 1 : 0; // that bar has no number
     for (let i = upbeat; i < count; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + 1 - upbeat));
+    for (const { name, top, clef } of this.staves) name?.forEach((word, k) => front.append(make('text', { x: 3, y: top - OVER_CLEF[clef] - 11 * (name.length - 1 - k), class: 'label voice-name' }, word)));
     if (picture.pause) front.append(this.fermata());
     (picture.figures ?? []).forEach((f) => f.figures.forEach((figure, k) => front.append(this.figure(figure, this.at({ ...f, length: 0.25 }), this.figureY + 14 * k))));
     if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
@@ -218,15 +223,18 @@ export class Score {
       const given = cantus && { notes: cantus, clef: clefs.cantus, low: Math.min(...steps), high: Math.max(...steps) };
       staves = !cantus ? [own] : above ? [own, given] : [given, own];
     }
+    staves = staves.map((staff, k) => ({ ...staff, name: this.picture.names?.[k] }));
+    const nameRoom = ({ name, clef }) => (name ? OVER_CLEF[clef] + 11 * name.length : 0);
     // Four staves stand close together, and closer still where no intervals are written between them.
     const four = staves.length > 3, bare = four && !this.picture.rows?.length;
-    let top = Math.max(four ? 32 : 40, 28 + over(staves[0])) + (this.picture.pause ? 10 : 0);
+    let top = Math.max(four ? 32 : 40, nameRoom(staves[0]), 28 + over(staves[0])) + (this.picture.pause ? 10 : 0);
     this.labelYs = [];
     this.staves = staves.map((staff, k) => {
       if (k) {
-        const y = top + 40 + (bare ? Math.max(12, 7 + under(staves[k - 1])) : Math.max(four ? 29 : 36, (four ? 23 : 26) + under(staves[k - 1])));
+        const before = top, y = top + 40 + (bare ? Math.max(12, 7 + under(staves[k - 1])) : Math.max(four ? 29 : 36, (four ? 23 : 26) + under(staves[k - 1])));
         this.labelYs.push(y);
         top = y + (bare ? Math.max(12, 7 + over(staff)) : Math.max(four ? 23 : 32, (four ? 14 : 16) + over(staff)));
+        if (staff.name) top = Math.max(top, before + 40 + UNDER_CLEF[staves[k - 1].clef] + nameRoom(staff));
       }
       return { ...staff, top };
     });

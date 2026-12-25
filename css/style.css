@@ -163,6 +163,7 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 .play-here rect { fill: transparent; }
 .play-here path { fill: var(--accent); }
 .label.bar-number { font-size: 9px; fill: var(--soft); text-anchor: middle; }
+.label.voice-name { font-size: 10.5px; fill: var(--soft); }
 .label.interval { font-size: 11px; font-weight: 600; text-anchor: middle; }
 .interval.perfect { fill: var(--accent); } .interval.imperfect { fill: var(--good); } .interval.dissonant { fill: var(--bad); } .interval.passing { fill: var(--ink); }
 .label.figure { font-size: 12px; font-weight: 600; text-anchor: middle; }
