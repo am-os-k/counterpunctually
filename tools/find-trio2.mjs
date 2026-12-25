@@ -31,7 +31,7 @@ function barCost(ex, bar, { strong, weak }) {
   if (interval(middle, upper).number > 8) points += 2;
   if (interval(lower, middle).number > 12) points += 2;
   points += weak.filter((n) => accidental(ex.signature, n) === -1).length * 1.5;
-  const h = ex.halves;
+  const h = ex.moving;
   if (bar < ex.cantus.length - 1 && strong[h]) {
     points += [0, 0, 0.7, 1.6, 2.5, 4, 5, 3][Math.min(7, Math.abs(weak[h].step - strong[h].step))];
     if (isPassing(ex, bar, weak)) points -= 1; // that is what this species is about
@@ -41,7 +41,7 @@ function barCost(ex, bar, { strong, weak }) {
 function moveCost(ex, from, to) {
   return ex.own.reduce((sum, v) => {
     const size = Math.min(7, Math.abs(to[v].step - from[v].step));
-    return sum + (v === ex.halves ? [1, 0, 1, 2, 3, 5, 6, 5] : v === 2 ? [2, 0, 0.6, 0.6, 0.8, 3, 5, 2] : [1.6, 0, 0.8, 1.6, 2.5, 4, 5, 5])[size];
+    return sum + (v === ex.moving ? [1, 0, 1, 2, 3, 5, 6, 5] : v === 2 ? [2, 0, 0.6, 0.6, 0.8, 3, 5, 2] : [1.6, 0, 0.8, 1.6, 2.5, 4, 5, 5])[size];
   }, 0);
 }
 
@@ -68,13 +68,13 @@ function answer(data) {
         const into = intoMarks(ex, bar, from, strong);
         if (!fine(into)) return [];
         // The line in halves should not circle around one note.
-        const again = strong[ex.halves].midi === from.strong[ex.halves]?.midi ? 1.5 : 0;
+        const again = strong[ex.moving].midi === from.strong[ex.moving]?.midi ? 1.5 : 0;
         return next.filter((c) => (held ? c.held : c.free)).map((c) => ({ list, to: c, points: points + move + again + c.cost }));
       }).sort((a, b) => a.points - b.points).slice(0, 40);
     }).sort((a, b) => a.points - b.points).slice(0, KEEP).map(({ list, to, points }) => ({ list: [...list, to], points }));
   }
   return lines.map(({ list, points }) => {
-    const line = ex.own.flatMap((v) => list.flatMap(({ strong, weak }, bar) => (v !== ex.halves || bar === bars - 1 ? [strong[v]] : bar ? [strong[v], weak[v]] : [weak[v]])));
+    const line = ex.own.flatMap((v) => list.flatMap(({ strong, weak }, bar) => (v !== ex.moving || bar === bars - 1 ? [strong[v]] : bar ? [strong[v], weak[v]] : [weak[v]])));
     const { mistakes, weak } = check(ex, line);
     return { ex, line, weak, wrong: mistakes.length, total: points + 3 * weak.length + 100 * mistakes.length };
   }).sort((a, b) => a.total - b.total)[0];
