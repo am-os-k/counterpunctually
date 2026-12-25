@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0 (25 December 2026)
+
+- The button for the next step (It's here, Check answer, Next) stands beside Options, close to the notes, and Next stays there while you look at the other versions. On a phone it stands beside the piano.
+- When you repair a line, Revert brings the faulty one back.
+- The bad examples in the lessons each show only the mistake they are about.
+
 ## 0.28.1 (25 December 2026)
 
 - Where staves stand close together (four voices, or three on a phone held sideways), green notes and notes you wrote no longer run through the interval between the staves. An interval in the way of the green notes comes back once you have chosen, and the staves move apart for a high or low note of yours.
