@@ -46,10 +46,13 @@
     </div>
 
     <section class="card score-card">
-      <div class="segments" id="views" role="group" hidden>
-        <button data-view="draft" data-t="withMistake"></button>
-        <button data-view="mine" data-t="yourLine"></button>
-        <button data-view="fux" data-t="fuxLine"></button>
+      <div class="over">
+        <div class="segments" id="views" role="group" hidden>
+          <button data-view="draft" data-t="withMistake"></button>
+          <button data-view="mine" data-t="yourLine"></button>
+          <button data-view="fux" data-t="fuxLine"></button>
+        </div>
+        <button id="revert" data-t="revert" hidden></button>
       </div>
       <div id="score" tabindex="0"></div>
       <div id="tip" role="tooltip" hidden></div>
@@ -79,23 +82,31 @@
         <button id="undo" data-label="undo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5 3.5 7.5l4 4M4 7.5h7.5a4.5 4.5 0 0 1 0 9H7"/></svg></button>
         <button id="clear" data-t="clear"></button>
       </div>
-      <details id="options" class="popup">
-        <summary data-t="options"></summary>
-        <div class="menu">
-          <label><span data-t="sound"></span>
-            <select id="sound">
-              <option value="piano" data-t="piano"></option>
-              <option value="organ" data-t="organ"></option>
-              <option value="harpsichord" data-t="harpsichord"></option>
-              <option value="recorder" data-t="recorder"></option>
-            </select></label>
-          <div class="menu-row"><span data-t="midi"></span>
-            <button id="midi-connect" data-t="midiConnect"></button>
-            <select id="midi" data-label="midi" hidden></select></div>
-          <label><span data-t="loop"></span> <input type="checkbox" id="loop"></label>
-          <label id="hints-label"><span data-t="showHints"></span> <input type="checkbox" id="hints"></label>
+      <div class="go">
+        <!-- The button for the next step. js/app.js puts it in the bar below on a phone, beside the piano. -->
+        <div id="act">
+          <button id="check" data-t="check"></button>
+          <button id="next" class="main" data-t="next"></button>
+          <span id="ahead"></span>
         </div>
-      </details>
+        <details id="options" class="popup">
+          <summary data-t="options"></summary>
+          <div class="menu">
+            <label><span data-t="sound"></span>
+              <select id="sound">
+                <option value="piano" data-t="piano"></option>
+                <option value="organ" data-t="organ"></option>
+                <option value="harpsichord" data-t="harpsichord"></option>
+                <option value="recorder" data-t="recorder"></option>
+              </select></label>
+            <div class="menu-row"><span data-t="midi"></span>
+              <button id="midi-connect" data-t="midiConnect"></button>
+              <select id="midi" data-label="midi" hidden></select></div>
+            <label><span data-t="loop"></span> <input type="checkbox" id="loop"></label>
+            <label id="hints-label"><span data-t="showHints"></span> <input type="checkbox" id="hints"></label>
+          </div>
+        </details>
+      </div>
     </section>
 
     <section class="card" id="panel" aria-live="polite"></section>
@@ -106,8 +117,6 @@
     <div class="edit">
       <span class="spacer"></span>
       <button id="fold" aria-controls="piano"></button>
-      <button id="check" data-t="check"></button>
-      <button id="next" class="main" data-t="next"></button>
     </div>
     <div id="piano"></div>
   </footer>

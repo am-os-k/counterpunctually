@@ -149,6 +149,10 @@ const looking = () => Boolean(drill?.list) && state.view === 'draft'; // reading
 const wholeBar = () => finding() || looking(); // there you choose a bar, not a note
 const openTest = () => mode === 'test' && !state.result && state.view === 'mine';
 
+const passed = () => Boolean(state.result) && !state.result.mistakes.length;
+// While you repair a line: is it still the one with the mistakes?
+const repaired = () => Boolean(drill) && !finding() && (line().some((n, i) => n?.name !== drill.draft[i]?.name) || line().length !== drill.draft.length || JSON.stringify(rhythms[mode]) !== JSON.stringify(drill.slots));
+
 // In guided mode: the reasons why the note in the selected bar can't stay, or null.
 function blocked() {
   const n = lines.guided[state.selected];
@@ -309,6 +313,18 @@ function clear() {
   score.center(state.selected);
 }
 
+// Back to the line with the mistakes. Undo brings your repairs back.
+function revert() {
+  stopPlaying();
+  remember();
+  lines[mode] = [...drill.draft];
+  rhythms[mode] = drill.slots;
+  state.selected = state.explain = Math.min(state.selected, LAST());
+  state.result = null;
+  saveLines();
+  draw();
+}
+
 // The bar that arrow keys and ♭ ♮ ♯ work on: the one you are reading about.
 const activeBar = () => (line()[state.selected] ? state.selected : state.explain);
 
@@ -430,7 +446,9 @@ function showMistake() {
 
 function drawAndShowPanel() {
   draw();
-  $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  // All found: now you need the whole score, which on a small screen doesn't fit together with a long explanation.
+  if (narrow.matches && !finding()) $('.score-card').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  else $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 // --------------------------------------------------------------- playback
@@ -840,16 +858,13 @@ function drillParts() {
       el('p', '', t('drillFind')), drill.missed ? show : '', all || '', ...found.map(explain)];
   }
   if (looking()) {
-    const correct = el('button', 'main', t('listedCorrect'));
-    correct.onclick = () => $('[data-view=mine]').click();
     const { also } = faulty.lines[drill.id];
-    return [el('div', 'list-head', el('h2', '', t('listedMistakes', { by: drill.lineBy })), correct), el('p', 'soft', t('listedHelp')), ...mistakes.map(explain), also ? el('p', '', also) : ''];
+    return [el('h2', '', t('listedMistakes', { by: drill.lineBy })), el('p', 'soft', t('listedHelp')), ...mistakes.map(explain), also ? el('p', '', also) : ''];
   }
 
   if (state.view === 'draft') return [el('h2', '', t('drillWas')), ...found.map(explain)];
-  if (state.result && !state.result.mistakes.length) {
-    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy ? 'drillCompareBy' : 'drillCompare')),
-      el('div', 'onward', ...onward(chosen))];
+  if (passed()) {
+    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy ? 'drillCompareBy' : 'drillCompare')), ...farewell()];
   }
   if (state.result) {
     const left = state.result.mistakes;
@@ -904,9 +919,16 @@ function resultParts() {
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
     parts.push(el('p', 'soft', t(!ex.answer ? 'noAnswer' : chosen.answerBy ? 'answerCompare' : 'resultCompare', chosen)));
-    parts.push(el('div', 'onward', ...onward(chosen)));
+    parts.push(...farewell());
   }
   return parts;
+}
+
+// What comes after this exercise: the button itself stands beside Options, in every view. The rest is for the panel.
+const isMain = (part) => part.matches('a.main');
+function farewell() {
+  const rest = onward(chosen).filter((part) => !isMain(part));
+  return rest.length ? [el('div', 'onward', ...rest)] : [];
 }
 
 function press(buttons, isOn) {
@@ -936,14 +958,21 @@ function drawControls() {
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
   $('#tools').hidden = $('#fold').hidden = finding() || looking();
   $('#clear').hidden = Boolean(drill);
-  $('#check').hidden = guided() || Boolean(drill?.asking);
-  $('#check').textContent = t(finding() ? 'drillHere' : drill ? 'drillCheck' : 'check');
-  $('#check').disabled = reading;
+  $('#revert').hidden = reading || !repaired();
+  const ahead = passed() && !looking() ? onward(chosen).find(isMain) : null;
+  if (ahead && (narrow.matches || sideways.matches)) {
+    ahead.setAttribute('aria-label', ahead.textContent);
+    ahead.textContent = ahead.dataset.short ?? t('nextItem');
+  }
+  $('#ahead').replaceChildren(ahead ?? '');
+  $('#check').hidden = Boolean(ahead) || guided() || Boolean(drill?.asking);
+  $('#check').textContent = t(finding() ? 'drillHere' : looking() ? 'listedCorrect' : drill ? 'drillCheck' : 'check');
+  $('#check').disabled = reading && !looking();
   $('#check').classList.toggle('main', line().every(Boolean));
-  $('.input-bar').hidden = Boolean(drill?.asking) || looking();
+  placeAct();
   document.body.classList.toggle('listing', looking());
   if (looking()) document.body.style.setProperty('--score', $('.score-card').offsetHeight + 'px');
-  $('#next').hidden = !guided();
+  $('#next').hidden = Boolean(ahead) || !guided();
   $('#next').textContent = t(line().every(Boolean) ? 'finish' : narrow.matches || innerWidth <= 700 ? 'nextShort' : several || ex.own?.length > 1 ? 'nextNote' : 'next');
   $('#next').disabled = reading || Boolean(blocked()) || !line()[state.selected];
   $('#delete').disabled = reading || !n || isGiven(activeBar());
@@ -951,7 +980,7 @@ function drawControls() {
   $('#undo').disabled = reading || !state.undo.some((u) => u.mode === mode);
   $('#clear').disabled = reading || !hasOwnNotes();
   $('#voices').hidden = !ex.cantus;
-  $('#piano').hidden = !settings.piano || finding();
+  $('#piano').hidden = !settings.piano || finding() || looking();
   $('#fold').textContent = t(settings.piano ? 'fold' : 'keyboard'); // the triangle comes from style.css
   $('#fold').setAttribute('aria-expanded', settings.piano);
 }
@@ -1108,7 +1137,8 @@ $('#delete').onclick = erase;
 $('#undo').onclick = undo;
 $('#clear').onclick = () => { clear(); $('#options').open = false; };
 $('#next').onclick = next;
-$('#check').onclick = () => (finding() ? sayHere() : runCheck());
+$('#check').onclick = () => (finding() ? sayHere() : looking() ? $('[data-view=mine]').click() : runCheck());
+$('#revert').onclick = revert;
 $('#play').onclick = togglePlaying;
 
 const showBpm = () => ($('#bpm-text').textContent = t('bpm', { bpm: settings.bpm }));
@@ -1161,11 +1191,20 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('change', (e) => { if (pressed && e.target.matches('select')) e.target.blur(); });
 
+// The button for the next step stands under the score, beside Options. On a phone it stands beside the piano, near the thumb,
+// and sideways that is also next to the score. Upright without a piano it goes up to the score again.
+function placeAct() {
+  const alone = finding() || looking(); // nothing to write, so no piano
+  const [parent, before] = sideways.matches || (narrow.matches && !alone) ? [$('.edit'), null] : [$('.go'), $('#options')];
+  if ($('#act').parentElement !== parent) parent.insertBefore($('#act'), before);
+  $('.input-bar').classList.toggle('bare', alone && !sideways.matches);
+}
+
 // ♭ ♮ ♯, delete, undo and Clear sit beside Options. On a phone they sit at the bottom, near the thumb.
 // Sideways the speed and Clear move into Options, so that all buttons fit in one row.
 function placeTools() {
   if (narrow.matches) $('.edit').prepend($('#tools'));
-  else $('#options').before($('#tools'));
+  else $('.transport .spacer').after($('#tools'));
   // Three voices have more buttons, so upright the speed goes there too.
   if (sideways.matches || (narrow.matches && trio)) $('#options .menu').prepend($('.tempo'));
   else $('#voices').after($('.tempo'));
@@ -1257,7 +1296,8 @@ openFirstEmpty();
 // On a small screen the bar with the piano would cover the lower staff.
 function showStaves() {
   if (sideways.matches) return; // there it always fits
-  const hidden = $(inFour ? '.transport' : '.score-card').getBoundingClientRect().bottom + 8 - $('.input-bar').getBoundingClientRect().top;
+  const bar = $('.input-bar');
+  const hidden = $(inFour ? '.transport' : '.score-card').getBoundingClientRect().bottom + 8 - (bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight);
   if (hidden > 0) scrollBy(0, Math.min(hidden, $('.score-card').getBoundingClientRect().top));
 }
 showStaves();

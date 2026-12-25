@@ -61,9 +61,15 @@ input[type='checkbox'] { accent-color: var(--accent); width: 17px; height: 17px;
 #mode-help { margin: 0; }
 .card { background: var(--card); border: 1px solid var(--edge); border-radius: 10px; margin: 12px 0; position: relative; }
 #panel { scroll-margin-bottom: 170px; padding: 14px 20px; min-height: 130px; }
-#views { margin: 12px 0 0 14px; }
-.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.over { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; margin: 0 14px; }
+.over > * { margin-top: 12px; }
+#revert { margin-left: auto; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 #tools { display: flex; gap: 6px; }
+.go { display: flex; align-items: center; gap: 12px; margin-left: auto; justify-content: flex-end; }
+#act { display: flex; gap: 6px; }
+#act .button { text-align: center; }
+#act:not(:has(> :not([hidden], #ahead:empty))) { display: none; }
 #play { min-width: 92px; }
 .transport:has(#lengths:not([hidden])) { column-gap: 10px; }
 .transport:has(#lengths:not([hidden])) .tempo input { width: 80px; }
@@ -129,8 +135,6 @@ button.missed:disabled { opacity: 1; border-color: var(--bad); color: var(--bad)
 .mark { border-left: 3px solid transparent; padding-left: 9px; margin-left: -12px; }
 .mark.here { border-color: var(--accent); background: var(--tint); border-radius: 0 7px 7px 0; }
 button.row.here { border-color: var(--accent); background: var(--tint); box-shadow: inset 3px 0 0 var(--accent); }
-.list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin-bottom: 6px; }
-.list-head h2 { margin: 0; }
 /* While you read the list, the score and the play button stay in view. */
 .listing .score-card { position: sticky; top: 0; z-index: 3; }
 .listing .transport { position: sticky; top: var(--score); z-index: 4; padding: 8px 0; margin-block: -8px; background: var(--page); }
@@ -178,6 +182,8 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 
 /* Note input, always in reach at the bottom */
 .input-bar { position: sticky; bottom: 0; margin-top: auto; background: var(--page); border-top: 1px solid var(--edge); padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); }
+.input-bar.bare:not(:has(#notice:not(:empty))) { display: none; }
+.input-bar.bare .edit { display: none; }
 .edit { display: flex; gap: 6px; align-items: center; }
 #next, #check { min-width: 110px; }
 #piano { height: 92px; margin-top: 10px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x; user-select: none; -webkit-user-select: none; }
@@ -220,6 +226,11 @@ a { color: var(--accent); }
   #score { padding: 2px 0; }
   .transport { gap: 8px; }
   .transport .spacer { display: none; }
+  .transport:has(#act) { flex-wrap: wrap; }
+  .go:has(#act) { flex: 1; gap: 8px; }
+  .transport:has(#voices:not([hidden])) .go:has(#act) { flex-basis: 100%; }
+  .go #act { flex: 1; }
+  #act button, #act .button { flex: 1; }
   #voices button { padding: 3px 8px; font-size: 0.9rem; }
   .tempo { flex: 1; min-width: 0; flex-direction: column; gap: 0; font-size: 0.8rem; }
   .tempo input, .transport:has(#lengths:not([hidden])) .tempo input { width: 100%; margin: 0; }
@@ -236,7 +247,7 @@ a { color: var(--accent); }
   .reasons button { width: 100%; }
   .input-bar { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
   .edit, #tools { gap: 3px; }
-  .transport { flex-wrap: nowrap; }
+  .transport:not(:has(#act)) { flex-wrap: nowrap; }
   #fold::after { margin-left: 4px; border-width: 5px; border-top-width: 8px; }
   #fold[aria-expanded='false']::after { border-bottom-width: 8px; }
   .edit button { flex-shrink: 0; }
@@ -252,6 +263,7 @@ a { color: var(--accent); }
   #play { min-width: 0; }
   #play .word { display: none; }
   .edit #next, .edit #check { min-width: 54px; }
+  .edit #check { white-space: nowrap; font-size: 0.9rem; }
   #piano { height: 104px; margin-top: 8px; }
   .key.black { width: calc(74% / var(--keys)); left: calc((var(--at) + 0.63) * 100% / var(--keys)); }
 }
@@ -449,7 +461,9 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .menu #clear { width: 100%; margin: 4px 0 8px; }
   .exercise .card, #source { margin: 0; }
   .score-card { grid-area: score; display: flex; flex-direction: column; min-height: 0; }
-  #views { margin: 4px 0 0 8px; align-self: start; }
+  .over { margin: 0 8px; }
+  .over > * { margin-top: 4px; }
+  .exercise #revert { min-height: 30px; padding: 1px 10px; font-size: 0.9rem; }
   #views button { min-height: 28px; padding: 1px 10px; font-size: 0.9rem; }
   #score { flex: 1; min-height: 0; padding: 0; display: grid; align-content: center; }
   #panel { grid-area: panel; min-height: 0; overflow-y: auto; padding: 8px 12px; font-size: 0.9rem; line-height: 1.4; }
@@ -460,7 +474,9 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .edit { grid-area: edit; width: 100%; margin: 0; }
   .edit .spacer { display: none; }
   .edit button { min-height: 38px; padding: 4px 8px; white-space: nowrap; }
-  .edit #next, .edit #check { flex: 1; min-width: 0; }
+  .edit #act { flex: 1; }
+  .edit #act :is(button, .button) { flex: 1; min-width: 0; }
+  #ahead:not(:empty) { flex: 1; display: flex; }
   #piano { grid-area: piano; width: 100%; max-width: none; height: clamp(62px, 22dvh, 88px); margin: 0; }
   /* A message lies over the foot of the explanation. */
   #notice { grid-area: panel; align-self: end; z-index: 3; margin: 6px; padding: 4px 12px; background: var(--card); border: 1px solid var(--accent); border-radius: 7px; }
@@ -481,6 +497,5 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .exercise .transport button, .exercise #options summary { padding-inline: 5px; }
   .exercise #voices button, .exercise #options summary { font-size: 0.9rem; }
   .exercise #play { flex-shrink: 0; }
-  .exercise #options { margin-inline-start: auto; }
   .exercise #tools { gap: 3px; }
 }

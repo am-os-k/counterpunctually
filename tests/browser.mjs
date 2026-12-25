@@ -123,6 +123,20 @@ try {
         assert.ok((await page.locator('#play').boundingBox()).width >= 20, `the play button of ${exercise} at ${width} x ${height} is not squeezed`);
         await page.tap('#fold');
       }
+      // Looking for a mistake, the button stands beside the score. Upright it stands beside Options.
+      await page.goto(home + 'first-species/pupil-2');
+      await ready(page);
+      await page.waitForSelector('#score svg');
+      await visible('#check', '#options summary', '#panel');
+      await page.setViewportSize({ width: 390, height: 664 });
+      await page.waitForTimeout(300);
+      const [here, options] = [await page.locator('#check').boundingBox(), await page.locator('#options summary').boundingBox()];
+      assert.ok(Math.abs(here.y + here.height / 2 - options.y - options.height / 2) < 3, 'one row with Options');
+      assert.ok(!(await page.isVisible('.input-bar')));
+      await page.setViewportSize({ width, height });
+      await page.goto(home + 'exercise.html?exercise=own-1');
+      await ready(page);
+      await page.waitForSelector('#score svg');
       // The top of the page comes and goes.
       assert.ok(!(await page.isVisible('#more')));
       await page.tap('#show-top');
