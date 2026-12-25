@@ -790,7 +790,7 @@ function drillParts() {
     const said = words.teacher[drill.id]?.[m.id];
     const box = markBox(m, 'mistake');
     if (said) box.append(el('p', 'soft', said));
-    if (count > 1 && !state.result) box.classList.toggle('here', isHere(m));
+    if (count > 1 && !state.result) box.classList.toggle('here', Boolean(isHere(m)));
     return box;
   };
 
