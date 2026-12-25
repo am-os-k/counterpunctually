@@ -321,7 +321,10 @@ export const judge = (ex, line, i, n) => judgeWith({ check, openAt }, ex, line, 
 export function judgeWith({ check, openAt }, ex, line, i, n) {
   const { mistakes, weak } = check(ex, line.map((old, k) => (k === i ? n : old)));
   const near = (m) => m.places?.includes(i);
-  const reasons = mistakes.filter(near);
-  if (!reasons.length && !openAt(ex, line.map((old, k) => (k === i ? null : old)), i).some((o) => o.name === n.name)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: i, places: [i] });
+  // A note may stand here if the exercise can still be finished with it. A fourth with the lowest voice so far is fine, for
+  // example, when a voice that is still to come can go below it.
+  const possible = openAt(ex, line.map((old, k) => (k === i ? null : old)), i).some((o) => o.name === n.name);
+  const reasons = possible ? [] : mistakes.filter(near);
+  if (!possible && !reasons.length) reasons.push({ id: 'deadEnd', level: 'mistake', bar: i, places: [i] });
   return { allowed: !reasons.length, reasons, weak: weak.filter(near) };
 }
