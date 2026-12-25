@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.27.2 (25 December 2026)
+
+- In the examples, the Play button always starts at the beginning. The small triangle above a chosen bar plays from that bar.
+- While an example plays, a click on a bar stops it and chooses that bar, as in the exercises.
+
 ## 0.27.1 (25 December 2026)
 
 - Further practice in first species for four voices has two more historical answers, by Albrechtsberger and Cherubini.
