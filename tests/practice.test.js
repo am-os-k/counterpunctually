@@ -40,13 +40,15 @@ test('the voice that moves stays the same, because progress is saved with it', (
   assert.deepEqual(['trio2-schenker-c-upper', 'trio2-bellermann-a2-upper', 'trio3-fux-e-lower', 'trio4-bellermann-c2-middle', 'trio5-fux-f-middle'].map(moving), ['middle', 'middle', 'middle', 'upper', 'upper']);
 });
 
-function goThrough(e, { makeExercise, check, openAt, openNotes }, turn = 0) {
+function goThrough(e, { makeExercise, check, judge, openAt, openNotes }, turn = 0) {
   const ex = makeExercise(e), line = (ex.slots ?? ex.cantus).map(() => null);
   const inOrder = [...line.keys()].sort((a, b) => (e.voices ? ex.slots[a].bar - ex.slots[b].bar || ex.slots[b].length - ex.slots[a].length : a - b));
   for (const i of inOrder) {
     const open = openAt ? openAt(ex, line, i) : openNotes(ex, line)[i];
     assert.ok(open.length, `${e.id}: nothing fits at ${i + 1}`);
-    line[i] = open[(i * (7 + 5 * turn) + turn) % open.length];
+    const n = open[(i * (7 + 5 * turn) + turn) % open.length];
+    if (openAt) assert.ok(judge(ex, line, i, n).allowed, `${e.id}: ${n.name} is lit at ${i + 1}, but refused`);
+    line[i] = n;
   }
   assert.deepEqual(check(ex, line).mistakes, [], e.id);
   return line;
