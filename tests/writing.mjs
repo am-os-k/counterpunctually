@@ -394,6 +394,42 @@ try {
     }, [box.x + box.width / 2, box.y + box.height / 2]);
     assert.equal((await saved('fux-d-above', 'guided'))[0], 'D5');
   });
+
+  await step('a Safari app on a Mac plays through a media element, and starts again when its clock stands still', async () => {
+    await open(COMPUTER);
+    await page.context().addInitScript(() => {
+      const pretend = (name, value) => Object.defineProperty(navigator, name, { get: () => value });
+      pretend('standalone', true);
+      pretend('vendor', 'Apple Computer, Inc.');
+      pretend('userAgent', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15');
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () { window.speaker = this; return play.call(this); };
+    });
+    await go('first-species/fux-d-above');
+    await piano('A4');
+    await heard();
+    await page.waitForFunction(() => window.speaker && !window.speaker.paused && window.speaker.currentTime > 0);
+    // What reaches the media element is the sound itself.
+    await page.evaluate(() => {
+      const ear = window.audio.ear = window.audio.createAnalyser();
+      ear.fftSize = 32768;
+      window.audio.createMediaStreamSource(window.speaker.srcObject).connect(ear);
+    });
+    await piano('F4');
+    await heard();
+    // After the pause key, the next note is heard again.
+    await page.evaluate(() => window.speaker.pause());
+    await piano('E4');
+    await page.waitForFunction(() => !window.speaker.paused);
+    await page.waitForTimeout(700);
+    await page.evaluate(() => {
+      const { audio } = window, suspend = audio.suspend.bind(audio);
+      Object.defineProperty(audio, 'currentTime', { configurable: true, get: () => 5 });
+      audio.suspend = () => { window.restarted = true; delete audio.currentTime; return suspend(); };
+    });
+    await piano('G4');
+    await page.waitForFunction(() => window.restarted && window.audio.state === 'running');
+  });
 } finally {
   await browser.close();
   site.close();
