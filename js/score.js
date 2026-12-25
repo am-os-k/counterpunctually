@@ -115,7 +115,7 @@ export class Score {
     (picture.rows ?? [picture]).forEach(({ labels, motions, slots = this.slots }, k) => {
       const y = this.labelYs[k];
       labels.forEach((label, i) => {
-        if (!label) return;
+        if (!label || this.underHints(slots[i], y)) return;
         if (label.kind === 'perfect') front.append(make('circle', { cx: this.at(slots[i]), cy: y - 4, r: 10.5, class: 'ring' }));
         front.append(make('text', { x: this.at(slots[i]), y, class: 'label interval ' + label.kind }, label.label));
       });
@@ -203,6 +203,12 @@ export class Score {
   // The staff that place i of the line is on.
   staffOf(i = 0) { return this.staves.findLast((s) => s.from <= i) ?? this.staves.find((s) => s.from !== undefined); }
   yOf(step, staff) { return staff.top + (TOP_LINE_STEP[staff.clef] - step) * 5; }
+
+  // Where staves stand close together, a green note can need the place of an interval. It comes back when you have chosen.
+  underHints(slot, y) {
+    const { hints = [], selected } = this.picture;
+    return hints.length > 0 && Math.abs(this.at(slot) - this.middle(selected)) < 20 && hints.some((n) => Math.abs(this.yOf(n.step, this.staffOf(selected)) - (y - 4)) < 15);
+  }
 
   ghost(i, n, kind) {
     const staff = this.staffOf(i), x = this.middle(i), y = this.yOf(n.step, staff);

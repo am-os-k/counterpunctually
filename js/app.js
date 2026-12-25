@@ -613,8 +613,9 @@ function trioPicture(l, hidden, marks) {
       const steps = usual.map((n) => n.step);
       const clef = melody.bestClef(usual);
       const [low, high] = [Math.min(...offered.map((n) => n.step)), Math.max(...offered.map((n) => n.step))];
-      // Four staves, or three sideways on a phone, stand closer together, with room for Fux's own notes.
-      const room = inFour || sideways.matches ? [Math.min(...steps), Math.max(...steps)] : [low, high];
+      // Four staves, or three sideways on a phone, stand closer together, with room for Fux's own notes and yours.
+      const used = [...steps, ...notes.filter(Boolean).map((n) => n.step)];
+      const room = inFour || sideways.matches ? [Math.min(...used), Math.max(...used)] : [low, high];
       return { notes, slots: tracks[voice], clef, low, high, room, ...(from >= 0 && { from }) };
     }),
     // Sideways four staves would get too small to read with the intervals between them. The panel names them too.
