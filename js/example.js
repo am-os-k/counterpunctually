@@ -40,7 +40,7 @@ function speedControl() {
 // trio, moving: the species, and the voice with more than one note in a bar.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // Returns { node, draw, play, speed }. Call draw() once the node is on the page.
-// A click on a bar chooses it, and then it plays from there. The speed appears once you use the example.
+// The play button starts at the beginning. A click on a bar chooses it, and the triangle above it plays from there. The speed appears once you use the example.
 export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving }) {
   const names = voices && namesOf(voices), three = names?.map((name) => voices[name].map(note));
   const { tracks, moving: h } = three ? tracksOf({ voices, trio: species, moving, rhythm, start }) : {};
@@ -99,7 +99,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   });
 
   // from: the bar to begin with, counted from 0.
-  async function play(from = chosen === null ? 0 : places[chosen].bar) {
+  async function play(from = 0) {
     stop();
     speed.hidden = false;
     const timers = [];
@@ -133,15 +133,14 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   }
   button.onclick = () => (playing === null ? play() : stop());
 
-  // Another click on the same bar lets it go. While it plays, a click goes on from that bar.
   function choose(bar) {
-    const same = chosen === firstOf(bar);
-    chosen = same && playing === null ? null : firstOf(bar);
+    stop();
+    chosen = firstOf(bar);
     speed.hidden = false;
-    if (playing !== null) play(bar);
-    else draw();
+    draw();
   }
-  box.onclick = (event) => (event.target.closest('.play-here') ? play() : choose(score.barAt(event)));
+  const playHere = () => play(places[chosen].bar);
+  box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.barAt(event)));
   box.tabIndex = 0;
   box.onkeydown = (event) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
@@ -150,7 +149,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       if (firstOf(bar) === undefined) return;
       choose(bar);
       score.center(chosen);
-    } else if (event.key === ' ') button.click();
+    } else if (event.key === ' ') event.shiftKey && chosen !== null && playing === null ? playHere() : button.click();
     else return;
     event.preventDefault();
     event.stopPropagation();
