@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.39.0 (25 December 2026)
+
+- Harmony, fourth part: your own bass. Only the tune is given. You write the bass alone, then all three lower voices. Ideas, two pages of examples, 11 exercises with mistakes, and 84 exercises on 44 lines that Bach harmonised at least twice.
+- After Check you can switch between two to five versions by Bach, moved to one key.
+- The checker knows rules for a bass under a tune, measured on 1,013 lines by Bach.
+- Chorales: when many notes are allowed, the green ones stand side by side, and those with an extra sharp or flat are only on the piano.
+
 ## 0.38.0 (25 December 2026)
 
 - Harmony, third part: the middle voices. You get Bach's tune and bass without figures, find the chords yourself and write the two voices between. Ideas, two pages of examples, 11 exercises with mistakes, and 32 exercises on lines from Bach's chorales.
