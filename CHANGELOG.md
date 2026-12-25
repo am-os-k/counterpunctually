@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.40.0 (25 December 2026)
+
+- The checker reports a cross relation (B in one voice, B flat right after it in another) in all species: a mistake in two and three voices and in imitation, a remark in four. Guided mode no longer offers such notes. New rule with examples on the First species page "Two good lines".
+- "Voices cross" is now shown beside the interval, and the text says that it is allowed and who allows it.
+- Explanations of an old teacher's line, or of a line with mistakes, say "the upper line" and no longer "your line".
+- Two exercises with mistakes have a different planted note, because the old one also made a cross relation.
+
 ## 0.39.2 (25 December 2026)
 
 - Your own bass: the sources now give page numbers, checked against scans of the books. Corrected: what Kirnberger says about dissonances, what Macpherson says about the bar line and leaps of an octave, and how often Bach keeps a bass note over the bar line. New example for the bar line rule.
