@@ -269,7 +269,8 @@ a { color: var(--accent); }
   .edit:has(#rest:not([hidden])) #fold[aria-expanded='true'] { font-size: 0; }
   .edit:has(#rest:not([hidden])) #fold[aria-expanded='true']::after { margin: 0 4px; vertical-align: middle; }
   .edit .spacer { min-width: 0; margin-left: -3px; }
-  #play { min-width: 0; }
+  #play { min-width: 0; flex-shrink: 0; }
+  .exercise #options { margin-inline-start: auto; }
   #play .word { display: none; }
   .edit #next, .edit #check { min-width: 54px; }
   .edit #check { white-space: nowrap; font-size: 0.9rem; }
@@ -460,11 +461,15 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .exercise:not(.top-open) :is(main, .input-bar) { display: contents; }
   .listing .transport { position: static; margin: 0; padding: 0; }
   .listing #panel .row { scroll-margin: 8px 0; }
-  .transport { grid-area: bar; flex-wrap: nowrap; gap: 6px; }
+  .transport { grid-area: bar; gap: 6px; flex-wrap: wrap; } /* with wide letters the row goes on below, so that nothing is squeezed or falls off */
+  .four .transport:has(#lengths:not([hidden])) { gap: 4px; }
+  .four .transport:has(#lengths:not([hidden])) :is(#voices button, #options summary) { padding-inline: 5px; font-size: 0.9rem; }
+  .four .transport:has(#lengths:not([hidden])) #tools { gap: 3px; }
   .transport button, #options summary { min-height: 34px; padding: 3px 9px; }
   .transport .segments { padding: 2px; }
   .transport .segments button { min-height: 30px; }
-  #play { min-width: 0; }
+  #play { min-width: 0; flex-shrink: 0; }
+  .exercise #options { margin-inline-start: auto; }
   #play .word { display: none; }
   .transport .menu .tempo input { flex: 1; min-width: 0; }
   .menu #clear { width: 100%; margin: 4px 0 8px; }
@@ -500,9 +505,9 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .ios-app .top-open .transport { top: calc(12px + env(safe-area-inset-top)); }
   .top-open header { padding: 0 0 6px 44px !important; }
 }
-/* Small phones, held sideways. With wide letters the row goes on below, so that nothing is squeezed or falls off. */
+/* Small phones, held sideways */
 @media (min-width: 501px) and (max-width: 700px) and (max-height: 500px) {
-  .exercise .transport { gap: 3px; flex-wrap: wrap; }
+  .exercise .transport { gap: 3px; }
   .exercise .transport button, .exercise #options summary { padding-inline: 5px; }
   .exercise #voices button, .exercise #options summary { font-size: 0.9rem; }
   .exercise #play { flex-shrink: 0; }
