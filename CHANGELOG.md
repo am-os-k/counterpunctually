@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.38.0 (25 December 2026)
+
+- Harmony, third part: the middle voices. You get Bach's tune and bass without figures, find the chords yourself and write the two voices between. Ideas, two pages of examples, 11 exercises with mistakes, and 32 exercises on lines from Bach's chorales.
+- A checker that reads the chords: it says which chord your notes make, and which chords fit the tune and the bass. It was tried on 1,013 lines by Bach and accepts 735 of them as they are. The others mostly have a passing note on the beat, which it doesn't know.
+
 ## 0.37.0 (25 December 2026)
 
 - Harmony, second part: figured bass with sevenths and suspensions. Ideas, three pages of examples, 11 exercises with mistakes, and 30 exercises on lines from Bach's chorales with his own figures.
