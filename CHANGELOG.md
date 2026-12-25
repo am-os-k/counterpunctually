@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.28.0 (25 December 2026)
+
+- Worked-out answers of our own are gone. A melody without an answer by an old teacher is there to write against, with the checker's feedback only.
+- 47 more historical melodies (Bellermann, Beethoven's lessons, Albrechtsberger, Cherubini, Fétis), 75 in all, for every species, also in three voices and in first species in four.
+- A teacher's name beside a button shows where there is an answer.
+- Guided mode no longer refuses a green note when a voice still to come can go below it.
+
 ## 0.27.2 (25 December 2026)
 
 - In the examples, the Play button always starts at the beginning. The small triangle above a chosen bar plays from that bar.
