@@ -40,11 +40,11 @@
   },
   "similar": {
    "name": "Similar motion",
-   "text": "Both voices move the same way, by different distances. Fine into a third or sixth, but not allowed into a fifth or octave."
+   "text": "Both voices move the same way, and the number of the interval changes, for example from a fifth to a sixth. Fine into a third or sixth, but not allowed into a fifth or octave."
   },
   "parallel": {
    "name": "Parallel motion",
-   "text": "Both voices move the same way and keep the same interval. Fine for a few thirds or sixths in a row, but not allowed for fifths and octaves: they blend so well that the two voices sound like one."
+   "text": "Both voices move the same way, and the number of the interval stays the same: from a third to another third, even when one is minor and the other major. Fine for a few thirds or sixths in a row, but not allowed for fifths and octaves: they blend so well that the two voices sound like one."
   },
   "none": {
    "name": "No motion",
