@@ -10,7 +10,8 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   trio2Words, trio2Fux, trio2One, trio2Drills, trio2Melodies,
   trio3Words, trio3Fux, trio3Bellermann, trio3One, trio3Drills, trio3Melodies,
   trio4Words, trio4Fux, trio4Bellermann, trio4One, trio4Drills, trio4Melodies,
-  trio5Words, trio5Fux, trio5One, trio5Drills, trio5Melodies] = await Promise.all([
+  trio5Words, trio5Fux, trio5One, trio5Drills, trio5Melodies,
+  faulty, faultyLines] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies', 'exercises/species1-melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills', 'exercises/species2-melodies',
@@ -22,6 +23,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'en/trio3', 'exercises/trio3-fux', 'exercises/trio3-bellermann', 'exercises/trio3-one', 'exercises/trio3-drills', 'exercises/trio3-melodies',
   'en/trio4', 'exercises/trio4-fux', 'exercises/trio4-bellermann', 'exercises/trio4-one', 'exercises/trio4-drills', 'exercises/trio4-melodies',
   'en/trio5', 'exercises/trio5-fux', 'exercises/trio5-one', 'exercises/trio5-drills', 'exercises/trio5-melodies',
+  'en/albrechtsberger', 'exercises/albrechtsberger',
 ].map((name) => load(`content/${name}.json`)));
 
 Object.assign(words.marks, lessons.marks);
@@ -38,7 +40,8 @@ const exercises = [...melodies, ...masters, ...intervals, ...speciesExercises, .
   ...trio2Fux, ...trio2One, ...trio2Drills, ...trio2Melodies,
   ...trio3Fux, ...trio3Bellermann, ...trio3One, ...trio3Drills, ...trio3Melodies,
   ...trio4Fux, ...trio4Bellermann, ...trio4One, ...trio4Drills, ...trio4Melodies,
-  ...trio5Fux, ...trio5One, ...trio5Drills, ...trio5Melodies];
+  ...trio5Fux, ...trio5One, ...trio5Drills, ...trio5Melodies,
+  ...faultyLines];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
 const everything = [...pages, ...exercises];
 
@@ -133,6 +136,7 @@ export const t = (key, values) => fill(ui[key], values);
 export function titleOf(e) {
   if (e.reading) return e.title;
   if (e.quiz) return lessons.quiz.titles[e.quiz] + (e.byEar ? ', ' + lessons.quiz.byEar : '');
+  if (e.list) return t('listedTitle', { by: e.lineBy, position: ui.positions[e.right.position] });
   if (e.changes) return t('drillTitle');
   if (e.blank === 'all') return t('ownTitle', { mode: ui.modeNames[e.notes[0][0]] });
   if (e.blank) return t('fillTitle', { mode: ui.modeNames[e.notes[0][0]] });
@@ -150,7 +154,7 @@ export function onward(e, className = 'button main') {
   const step = stepOf(e);
   const here = path.indexOf(e);
   const list = step.groups.find((g) => g.page && g.page !== e && g.items.includes(e))?.page;
-  if (list) return [link(addressOf(list), className, t('backToMelodies'))];
+  if (list) return [link(addressOf(list), className, t(list.faulty ? 'backToLines' : 'backToMelodies'))];
   if (here < 0) return [link(addressOf(byId(step.page)), className, t('backToMore'))]; // further practice
   const next = path[here + 1];
   const after = next && stepOf(next);

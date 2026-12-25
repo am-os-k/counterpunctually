@@ -30,7 +30,7 @@ export function link(href, className, ...children) {
 export const fill = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
 
 // Where an exercise or a drill can be opened.
-export const isDrill = (e) => Boolean(e.changes);
+export const isDrill = (e) => Boolean(e.changes || e.list);
 export const addressOf = (e) => (OWN_ADDRESSES ? e.address : (e.reading ? 'lesson.html?lesson=' : e.quiz ? 'quiz.html?quiz=' : isDrill(e) ? 'exercise.html?drill=' : 'exercise.html?exercise=') + e.id);
 
 // Where this page is in the app, like "cantus-firmus/ideas" or "lesson.html".

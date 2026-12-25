@@ -6,6 +6,8 @@
 // Fux does that when a held dissonance is resolved early.
 // The last bar is one whole note, so it is one cell. That row of names is also what is stored.
 //
+// When the same note is played again where it would otherwise be held or become longer, the second one is marked "again".
+//
 // For the screen the grid becomes slots, as in shorter.js: { bar, at, length } for each written or empty place.
 
 export const CELLS = 8; // eighth notes in a bar
@@ -41,7 +43,7 @@ export function fromGrid(grid, start = CELLS / 2) {
   for (let from = start; from < last;) {
     const barEnd = (Math.floor(from / CELLS) + 1) * CELLS;
     let to = from + 1;
-    while (to < barEnd && grid[to]?.midi === grid[from]?.midi) to++;
+    while (to < barEnd && grid[to]?.midi === grid[from]?.midi && !(grid[to]?.again && grid[to] !== grid[to - 1])) to++;
     while (from < to) {
       const room = to - from;
       const size = (grid[from] && [8, 6].find((s) => s === room && s <= roomAt(from))) || [4, 2, 1].find((s) => s <= Math.min(room, roomAt(from)));
@@ -61,7 +63,7 @@ export function tiesOf(slots, line) {
   let goesOn = false; // can the note we are in be held?
   return slots.map((slot, i) => {
     const before = slots[i - 1];
-    const same = Boolean(line[i]) && line[i - 1]?.midi === line[i].midi && cellOf(before) + sizeOf(before) === cellOf(slot);
+    const same = Boolean(line[i]) && !line[i].again && line[i - 1]?.midi === line[i].midi && cellOf(before) + sizeOf(before) === cellOf(slot);
     const tied = same && goesOn;
     if (!tied) goesOn = cellOf(slot) % 4 === 0;
     return tied;

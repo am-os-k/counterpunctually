@@ -221,6 +221,40 @@ try {
     await shot('drill');
   });
 
+  await step('a faulty line by Albrechtsberger: find one, see the list, choose a bar, correct it', async () => {
+    await go('first-species/albrechtsberger');
+    await page.locator('.example a.button').first().click();
+    await page.waitForSelector('#panel button:has-text("Show all mistakes")');
+    await key('ArrowRight'); // the unison in bar 2
+    await key('Enter');
+    await page.click('.reasons button:has-text("unison")');
+    await page.waitForSelector('#panel .row');
+    assert.equal(await page.locator('#panel .row').count(), 1);
+    await page.click('#panel button:has-text("Show all mistakes")');
+    await page.waitForSelector('body.listing');
+    assert.equal(await page.locator('#panel .row').count(), 6);
+    const bars = async () => (await page.locator('#panel .row.here .where').allTextContents()).join();
+    assert.equal(await bars(), 'Bar 1');
+    for (let i = 0; i < 8; i++) await key('ArrowRight');
+    assert.equal(await bars(), 'Bar 7–11');
+    await page.locator('#panel .row').last().click();
+    assert.equal(await selected(), 13);
+    await shot('list');
+    await page.click('#panel button.main');
+    await page.waitForSelector('#piano');
+    await key('b');
+    await page.click('#check');
+    await page.waitForSelector('#panel .bad');
+    assert.ok(!(await page.locator('#panel .row .where').allTextContents()).includes('Bar 13'), 'the mistake in bar 13 is gone');
+    // The better line of third species has a note less, and begins after a rest.
+    await go('third-species/albrechtsberger-below');
+    await page.click('#panel button:has-text("Show all mistakes")');
+    await page.click('#panel button.main');
+    await page.click('#check');
+    await page.click('[data-view=fux]');
+    await page.waitForSelector('#panel h2:has-text("Bar 1")');
+  });
+
   await step('a quiz by keyboard', async () => {
     await go('first-species/consonance-2');
     for (let i = 0; i < 3; i++) {
@@ -240,6 +274,21 @@ try {
     await page.locator('.example button').first().click();
     await page.waitForSelector('.playing-bar');
     await heard();
+    await page.locator('.example button').first().click(); // stop
+    // A click on a bar chooses it, and then it plays from there. The speed stands beside it.
+    await go('cantus-firmus/study');
+    const score = page.locator('.example-score').first();
+    const box = await score.boundingBox();
+    await score.click({ position: { x: box.width / 2, y: box.height / 2 } });
+    const chosen = Number(await score.locator('.selected-bar').getAttribute('x'));
+    assert.ok(chosen > 100);
+    await page.locator('.example button').first().click();
+    assert.equal(Number(await score.locator('.playing-bar').getAttribute('x')), chosen);
+    const slider = page.locator('.example .tempo input').first();
+    await slider.focus();
+    await key('End');
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cc.settings')).bpm), 160);
+    await page.waitForSelector('.playing-bar'); // it goes on
     await shot('lesson');
   });
 

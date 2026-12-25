@@ -1,7 +1,7 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, t } from './content.js';
+import { ui, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 
@@ -34,10 +34,19 @@ function studySection({ title, text, items }) {
       ? el('p', 'say write', el('strong', '', data.name), ...linesAgainst(data, page.write).map((e) => link(addressOf(e), 'button',
         t(e.firmus ? e.firmus + 'Melody' : e.position === 'above' ? 'lineAbove' : 'lineBelow'), isDone(e) ? el('span', 'good', ' ✓') : null)))
       : el('p', 'say', el('strong', '', data.name + '. '), data.say ?? ''));
-    if (data.mistakes) example.node.append(el('ol', 'say', ...data.mistakes.map((text) => el('li', '', text))));
     examples.push(example);
     return example.node;
   }));
+}
+
+// Lines full of mistakes, to listen to before you go looking for them.
+function faultySection(id) {
+  const e = byId(id);
+  const { line, right, rhythm, start, struck } = e;
+  const example = makeExample({ notes: line, cantus: right.cantus, below: right.position === 'below', signature: right.signature, rhythm, start, struck, labels: false });
+  example.node.append(el('p', 'say write', link(addressOf(e), 'button', t('findMistakes', { count: e.list.length }), isDone(e) ? el('span', 'good', ' ✓') : null)));
+  examples.push(example);
+  return el('section', 'rule', el('h2', '', t(right.position === 'below' ? 'belowMelody' : 'aboveMelody')), example.node);
 }
 
 const further = ({ text, link: label, url }) => el('p', '', text, ' ', link(url, '', label));
@@ -93,7 +102,7 @@ document.title = titleOfPage(page);
 const text = page.html ? await loadHtml(page.html) : null;
 const next = el('div', 'onward', ...onward(page));
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
-if (page.rules || page.studies) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
+if (page.rules || page.studies || page.faulty) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
   el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
   step.subject.unfinished ? el('p', 'soft', ui.firstVersion) : '',
@@ -101,6 +110,7 @@ $('#lesson').replaceChildren(
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
   ...studiesOf(page).map(studySection),
+  ...(page.faulty ?? []).map(faultySection),
   page.further ? further(page.further) : '',
   ...(page.questions ? [questions()] : []),
   ...(page.groups ? groups() : []),

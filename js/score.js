@@ -48,7 +48,7 @@ export class Score {
     const small = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
     if (picture.fit && (this.box.clientWidth >= 500 || this.box.clientWidth >= this.clefWidth + small * bars + 2)) { // an example is small enough to be seen whole, unless a long line would get too small to read
       minBar = small;
-      this.scale = Math.min(this.scale, Math.max(0.9, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
+      this.scale = Math.min(this.scale, Math.max(0.85, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
     }
     if (picture.fitHeight) { // on a phone held sideways the staves have to fit in the height that is left
       minBar = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 40;
@@ -184,6 +184,11 @@ export class Score {
   // These count the notes of the line, not the bars.
   slotLeft(i) { return this.left(this.slots[i].bar) + this.slots[i].at * this.bar; }
   slotWidth(i) { return this.slots[i].length * this.bar; }
+  // The bar under the mouse or finger, counted from 0, whichever staff that is on.
+  barAt(event) {
+    const x = (event.clientX - this.svg.getBoundingClientRect().left) / this.scale;
+    return Math.max(0, Math.min(this.slots.at(-1).bar, Math.floor((x - this.clefWidth) / this.bar)));
+  }
   marked(i, wholeBar) { return { x: wholeBar ? this.left(this.slots[i].bar) : this.slotLeft(i), width: wholeBar ? this.bar : this.slotWidth(i) }; }
   middle(i) { return this.at(this.slots[i]); }
   // Against shorter notes a whole note stands at the beginning of its bar, right under or over the first one.
@@ -217,7 +222,7 @@ export class Score {
     const x = this.middle(i) + 12;
     const g = make('g', { class: 'play-here', role: 'button', 'aria-label': label });
     g.append(make('title', {}, label));
-    g.append(make('rect', { x: this.slotLeft(i), y: -4, width: this.slotWidth(i), height: 20 }));
+    g.append(make('rect', { ...this.marked(i, this.picture.wholeBar), y: -4, height: 20 }));
     g.append(make('path', { d: `M${x} 3 L${x + 8} 7.8 L${x} 12.6 Z` }));
     return g;
   }
