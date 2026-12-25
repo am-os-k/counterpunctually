@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 (25 December 2026)
+
+- Further practice in first, second, third and fifth species: seven faulty lines from Albrechtsberger's book of 1790, each with his own list of the mistakes and his better line.
+- Long examples in quarter notes or mixed rhythm no longer shrink on a computer until they can't be read. They scroll sideways, as on a phone.
+- Fixed: a line that comes in after a quarter rest now shows a quarter rest.
+
 ## 0.22.0 (25 December 2026)
 
 - Eight more exercises with an answer by a historical teacher: 6 by Fétis, two of them the first in fifth species, and 2 by Albrechtsberger from his own book of 1790.

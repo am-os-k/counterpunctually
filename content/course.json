@@ -226,6 +226,9 @@
       "find-3",
       "find-4",
       "mixed-3"
+     ],
+     "albrechtsberger": [
+      "species1-albrechtsberger"
      ]
     }
    }
@@ -362,6 +365,9 @@
       "second-11",
       "second-12",
       "second-mixed-4"
+     ],
+     "albrechtsberger": [
+      "species2-albrechtsberger"
      ]
     }
    }
@@ -496,6 +502,9 @@
       "third-11",
       "third-12",
       "third-mixed-4"
+     ],
+     "albrechtsberger": [
+      "species3-albrechtsberger"
      ]
     }
    }
@@ -759,6 +768,9 @@
       "fifth-9",
       "fifth-10",
       "fifth-mixed-4"
+     ],
+     "albrechtsberger": [
+      "species5-albrechtsberger"
      ]
     }
    }

@@ -5,11 +5,12 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { makeMelody, check as checkMelody } from '../js/melody.js';
 import { makeExercise, check as checkSpecies } from '../js/species1.js';
-import { makeExercise as makeSecond, check as checkSecond } from '../js/shorter.js';
+import { makeExercise as makeSecond, check as checkSecond, slotsOf } from '../js/shorter.js';
 import { makeExercise as makeFlorid, check as checkFlorid } from '../js/florid.js';
 import { VOICES, makeExercise as makeTrio, check as checkTrio } from '../js/trio.js';
 import { check as checkTrio2 } from '../js/trio2.js';
 import { check as checkTrio3 } from '../js/trio3.js';
+import { slotsFrom } from '../js/rhythm.js';
 import { note } from '../js/music.js';
 
 const url = (path) => new URL('../' + path, import.meta.url);
@@ -153,6 +154,25 @@ test('the melodies to study break no rule, and each has lines to write in every 
       for (const trio of [2, 3]) assert.ok(against(voice, trio), `${melody} ${voice}, species ${trio}`);
     }
   }
+});
+
+test('the faulty lines by Albrechtsberger have all their mistakes, and red notes that exist', () => {
+  const counts = [];
+  for (const [id, page] of Object.entries(pages).filter(([id]) => id.endsWith('-albrechtsberger'))) {
+    for (const { items: [faulty, better], text } of page.studies) {
+      const numbers = ['six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
+      assert.equal(numbers[faulty.mistakes.length - 6], text.match(/He counts (\w+) mistakes/)[1], id);
+      counts.push(faulty.mistakes.length);
+      assert.ok(faulty.bars.every((i) => i >= 1 && i <= faulty.notes.length));
+      assert.deepEqual(faulty.cantus, better.cantus);
+      for (const { notes, cantus, slots, rhythm, start } of [faulty, better]) {
+        const places = rhythm ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest', slots === 4 ? 4 : 2) : cantus;
+        assert.equal(places.length, notes.length, id);
+        if (rhythm) assert.deepEqual([places.at(-1).bar, places.at(-1).at], [cantus.length - 1, 0]);
+      }
+    }
+  }
+  assert.deepEqual(counts, [6, 7, 8, 12, 11, 13, 9]);
 });
 
 test('the answers that were worked out break no rule, also in keys with sharps and flats', () => {

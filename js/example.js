@@ -19,8 +19,9 @@ export const stopExample = () => stop();
 // labels: names for the intervals and arrows, on by default. side: what stands under the play button.
 // voices: three lines in place of notes and cantus, as in js/trio.js. wrong: the ones that are red in those bars.
 // trio, moving: the species, and the voice with more than one note in a bar.
+// struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // Returns { node, draw, play }. Call draw() once the node is on the page.
-export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong = VOICES, trio: species, moving }) {
+export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong = VOICES, trio: species, moving }) {
   const three = voices && VOICES.map((name) => voices[name].map(note));
   const { tracks, moving: h } = three ? tracksOf({ voices, trio: species, moving }) : {};
   const line = three ? three.flat() : notes.map(note), given = cantus && cantus.map(note);
@@ -32,7 +33,7 @@ export function makeExample({ notes, slots, rhythm, start, signature = 0, cantus
   // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
   const places = rhythm ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : three ? tracks.flatMap((slots, voice) => slots.map((slot) => ({ ...slot, voice }))) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
   const under = (i) => given[places[i].bar];
-  const ties = rhythm ? tiesOf(places, line) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i));
+  const ties = rhythm ? tiesOf(places, line).map((tie, i) => tie && !struck.includes(i + 1)) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i));
   const labelOf = (i, n) => {
     const iv = interval(under(i), n);
     return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;

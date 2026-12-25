@@ -45,9 +45,9 @@ export class Score {
     this.clefWidth = CLEF_WIDTH + 11 * Math.abs(signature);
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
     let minBar = picture.mixed ? 148 : perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
-    if (picture.fit && this.box.clientWidth >= 500) { // an example is small enough to be seen whole
+    if (picture.fit && this.box.clientWidth >= 500) { // an example is small enough to be seen whole, unless a long line would get too small to read
       minBar = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
-      this.scale = Math.min(this.scale, this.box.clientWidth / (this.clefWidth + minBar * bars + 2));
+      this.scale = Math.min(this.scale, Math.max(0.9, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
     }
     if (picture.fitHeight) { // on a phone held sideways the staves have to fit in the height that is left
       minBar = picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 40;
@@ -95,7 +95,7 @@ export class Score {
         if (i === bars - 1) stave.setEndBarType(3);
         stave.setContext(context).draw();
         for (const [k, slot] of slots.entries()) if (slot.bar === i) this.drawNote(notes[k], { slot, k: from + k, own, stave, clef, signature, context, colours, ink });
-        if (i === 0 && slots[0].at) this.drawRest({ stave, clef, context, ink });
+        if (i === 0 && slots[0].at) this.drawRest({ stave, clef, context, ink, length: slots[0].at });
       }
     }
 
@@ -134,11 +134,11 @@ export class Score {
     context.closeGroup();
   }
 
-  // The line may come in after a half rest.
-  drawRest({ stave, clef, context, ink }) {
-    const rest = new window.VexFlow.StaveNote({ keys: [clef === 'bass' ? 'd/3' : 'b/4'], duration: 'hr', clef });
+  // The line may come in after a half rest, or a quarter rest.
+  drawRest({ stave, clef, context, ink, length }) {
+    const rest = new window.VexFlow.StaveNote({ keys: [clef === 'bass' ? 'd/3' : 'b/4'], duration: length < 0.5 ? 'qr' : 'hr', clef });
     rest.setStyle({ fillStyle: ink, strokeStyle: ink });
-    this.place(rest, stave, this.at({ bar: 0, at: 0, length: 0.5 }) - 6, context);
+    this.place(rest, stave, this.at({ bar: 0, at: 0, length }) - 6, context);
   }
 
   // VexFlow would space the notes itself. Here each one gets its own place.
