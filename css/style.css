@@ -429,9 +429,14 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .four #play { flex-shrink: 0; padding-inline: 10px; }
   .four #voices button { padding-inline: 4px; font-size: 0.85rem; }
 }
-@media (max-width: 380px) {
+@media (max-width: 430px) {
   .four #voices button { padding-inline: 3px; font-size: 0.8rem; }
   .four #options summary { padding-inline: 6px; font-size: 0.85rem; }
+}
+@media (max-width: 380px) {
+  .four #play { padding-inline: 7px; }
+  .four #voices button { padding-inline: 1px; font-size: 0.75rem; }
+  .four #options summary { padding-inline: 4px; font-size: 0.8rem; }
 }
 /* Phone, held sideways: there is little height, so things stand side by side. The conditions are in js/app.js too. */
 #show-top { display: none; }
