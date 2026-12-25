@@ -41,8 +41,14 @@ async function open(options) {
     const Real = window.AudioContext;
     window.AudioContext = class extends Real {
       constructor() { super(); window.audio = this; this.ear = this.createAnalyser(); this.ear.fftSize = 32768; }
+      createBufferSource() {
+        const node = super.createBufferSource(), start = node.start.bind(node);
+        node.start = (when, from) => { window.strikes.push({ when, sample: node.buffer.length }); start(when, from); };
+        return node;
+      }
       createDynamicsCompressor() { const node = super.createDynamicsCompressor(); node.connect(this.ear); return node; }
     };
+    window.strikes = []; // every note that is given to the audio engine
     window.loudest = () => {
       if (!window.audio) return 0;
       const wave = new Float32Array(32768);
@@ -184,13 +190,47 @@ try {
 
   await step('every instrument sounds', async () => {
     for (const name of ['organ', 'harpsichord', 'recorder', 'piano']) {
-      await page.click('#options summary');
       await page.waitForFunction(() => window.loudest() < 0.005);
       await page.selectOption('#sound', name);
       await heard();
-      await key('Escape');
-      assert.ok(!(await page.isVisible('#options .menu')));
     }
+  });
+
+  // Another sound while something plays: the rest of the notes come from other samples, and the music goes on where it was.
+  const changesSound = async (list, name) => {
+    const at = async () => Number(await page.locator('.playing-bar').getAttribute('x'));
+    await page.waitForFunction(() => window.strikes.length > 0);
+    const before = await at();
+    const count = await page.evaluate(() => window.strikes.length);
+    await list.selectOption(name);
+    await page.waitForFunction((n) => window.strikes.length > n, count);
+    const { old, now, clock } = await page.evaluate((n) => ({ old: window.strikes.slice(0, n), now: window.strikes.slice(n), clock: window.audio.currentTime }), count);
+    const left = old.filter((s) => s.when > clock);
+    assert.ok(left.length > 2, 'the music is not nearly over');
+    assert.deepEqual(now.filter((s) => s.when > clock + 0.1).map((s) => s.when.toFixed(3)), left.filter((s) => s.when > clock + 0.1).map((s) => s.when.toFixed(3)), 'each note keeps its moment');
+    assert.ok(!now.some((s) => old.some((o) => o.sample === s.sample)), 'the samples are those of the other instrument');
+    assert.ok(await at() >= before, 'the music does not go back');
+    await page.waitForFunction(() => window.loudest() > 0.01);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cc.settings')).sound), name);
+  };
+  await step('another sound while the exercise plays', async () => {
+    await page.fill('#bpm', '100');
+    await page.evaluate(() => (window.strikes = []));
+    await page.click('#play');
+    await changesSound(page.locator('#sound'), 'organ');
+    await shot('sound-beside-speed');
+    await page.click('#play');
+    // A sound that can't be loaded: the one before it stays.
+    await go('first-species/fux-d-above');
+    await page.evaluate(() => {
+      const real = window.fetch;
+      window.fetch = (path, ...rest) => (String(path).includes('sounds/recorder') ? Promise.reject(new TypeError('no connection')) : real(path, ...rest));
+    });
+    await page.selectOption('#sound', 'recorder');
+    await page.waitForFunction(() => document.querySelector('#notice').textContent);
+    assert.equal(await page.inputValue('#sound'), 'organ');
+    await page.selectOption('#sound', 'piano');
+    await heard();
   });
 
   await step('a menu opens with the keyboard and closes with a click elsewhere', async () => {
@@ -338,7 +378,14 @@ try {
     await key('End');
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cc.settings')).bpm), 160);
     await page.waitForSelector('.playing-bar'); // it goes on
+    await page.locator('.example button').first().click(); // stop
+    await page.fill('.example .tempo input >> nth=0', '80');
+    await page.evaluate(() => (window.strikes = []));
+    await page.locator('.example button').first().click();
+    await changesSound(page.locator('.example select.sound').first(), 'harpsichord');
+    assert.equal(await page.locator('select.sound').last().inputValue(), 'harpsichord', 'the other examples follow');
     await shot('lesson');
+    await page.locator('.example select.sound').first().selectOption('piano');
   });
 
   await step('the dark theme', async () => {
@@ -377,6 +424,7 @@ try {
         await go(path);
         await page.tap('#options summary');
         await keepsFocus('#sound');
+        if (path.startsWith('first')) await shot('phone-sound-' + viewport.width);
         await page.selectOption('#sound', 'organ');
         assert.equal(await page.evaluate(() => document.activeElement === document.body), true, 'afterwards the keys belong to the exercise');
         await page.selectOption('#sound', 'piano');

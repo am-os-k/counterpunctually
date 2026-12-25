@@ -90,6 +90,7 @@ input[type='checkbox'] { accent-color: var(--accent); width: 17px; height: 17px;
 .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; width: 290px; padding: 8px 16px; background: var(--card); border: 1px solid var(--edge); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
 .menu label, .menu-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; }
 .menu select { max-width: 170px; }
+.transport > #sound-label span { position: absolute; clip-path: inset(50%); }
 #fold { white-space: nowrap; }
 #fold::after { content: ''; display: inline-block; margin-left: 8px; border: 7px solid transparent; border-bottom: 0; border-top: 10px solid currentColor; }
 #fold[aria-expanded='false']::after { border-top: 0; border-bottom: 10px solid currentColor; }
@@ -112,7 +113,9 @@ a.button.main { background: var(--accent); border-color: var(--accent); color: v
 .example-side { display: grid; gap: 6px; justify-items: start; }
 .example-score { overflow-x: auto; overflow-y: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; }
 .example-score:focus-visible { outline-offset: -2px; }
-.example .tempo { grid-column: 2; padding: 4px 0 12px; }
+.controls { display: flex; align-items: center; gap: 10px 18px; }
+.controls[hidden] { display: none; }
+.example .controls { grid-column: 2; padding: 4px 0 12px; }
 .listening { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .quiz-panel { padding: 14px 20px; }
 .quiz-panel .count { float: right; font-weight: 400; font-size: 0.95rem; }
@@ -217,7 +220,8 @@ a { color: var(--accent); }
   a.app-name { gap: 7px; font-size: 0.9rem; line-height: 1.2; }
   .part { padding: 12px 14px; }
   .example { grid-template-columns: 1fr; padding: 8px 0 0; }
-  .example .tempo { grid-column: 1; flex-direction: row; gap: 10px; padding: 4px 12px 10px; font-size: 0.9rem; }
+  .example .controls { grid-column: 1; padding: 4px 12px 10px; }
+  .controls .tempo { flex-direction: row; gap: 10px; font-size: 0.9rem; }
   .example-side { grid-auto-flow: column; justify-content: start; align-items: center; padding-left: 12px; }
   header button { padding: 4px 6px; font-size: 0.85rem; white-space: nowrap; }
   main { display: flex; flex-direction: column; padding: 0 12px 16px; }

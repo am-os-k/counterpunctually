@@ -73,9 +73,9 @@ function draw() {
   const listen = el('button', 'main listen', '▶ ' + text.listen);
   listen.onclick = () => example.play();
   example.node.hidden = listening;
-  if (listening) example.speed.hidden = false;
+  if (listening) example.controls.hidden = false;
   $('#quiz').replaceChildren(
-    listening ? el('section', 'card quiz-panel listening', listen, example.speed) : '', example.node,
+    listening ? el('section', 'card quiz-panel listening', listen, example.controls) : '', example.node,
     el('section', 'card quiz-panel',
       el('h2', '', text.ask[quiz.quiz], el('span', 'soft count', fill(text.left, { count: left.length }))),
       el('div', 'reasons', ...buttons),
