@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.39.1 (25 December 2026)
+
+- Your own bass: the rules now name their sources. Most are from Kirnberger, Bach's pupil, who wrote on this very task in 1776. The rule about the bar line is from Macpherson, 1907. The text also says where Bach is freer than Kirnberger's book.
+
 ## 0.39.0 (25 December 2026)
 
 - Harmony, fourth part: your own bass. Only the tune is given. You write the bass alone, then all three lower voices. Ideas, two pages of examples, 11 exercises with mistakes, and 84 exercises on 44 lines that Bach harmonised at least twice.
