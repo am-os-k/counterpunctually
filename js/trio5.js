@@ -12,7 +12,7 @@ import { motion, isRaisedLeadingNote } from './species1.js';
 import { sortMarks, isAbout } from './melody.js';
 import { isSixthRaised } from './shorter.js';
 import { CELLS, cellOf, sizeOf, rowOf, placesOf, comesIn, put } from './rhythm.js';
-import { notesOf, barLineIn, rhythmMarks, balanceMarks, waysOn } from './florid.js';
+import { notesOf, barLineIn, rhythmMarks, balanceMarks, silences, waysOn } from './florid.js';
 import { withPlaces, placeOf, chordAt, chordKind, bassOf, leapMarks, inOrder, candidates, fine, isHeld, leadsHome, FOUR } from './trio.js';
 import { barMarks, moveMarks, lineMarks, isKind, isClash, onlyFourth, LOWEST, others } from './chords.js';
 
@@ -134,6 +134,9 @@ function noteLevel(ex, { notes, whole }, k) {
       });
     }
   }
+  // A dissonance needs a note on both sides, so it can't stand beside a rest.
+  if (r.rested && !(k === 0 && r.start < CELLS) && clash(r).length) add('restDissonance', 'mistake', [r.start, r.start - 1], about(clash(r)[0]));
+  else if (r.rests && clash(r, r.end - 1).length) add('restDissonance', 'mistake', [r.end, r.end - 1], { ...about(clash(r, r.end - 1)[0]), own: [r.end - 1] });
   if (!p) return marks;
 
   // ---------------- from the note before to this one
@@ -225,7 +228,8 @@ export function check(ex, line) {
   const marks = ex.cantus.flatMap((_, bar) => barLevel(ex, whole, bar, bar ? at(bar * CELLS - 1) : null, bar ? at(bar * CELLS) : notes[0]?.start < CELLS ? notes[0] : null));
   const last = at(endOf(ex) - 1);
   if (last && !ex.part) marks.push(...closeLevel(ex, whole, last));
-  notes.forEach((_, k) => marks.push(...noteLevel(ex, piece, k).map((m) => ({ ...m, bar: placeAt(ex, m.bar), places: m.places.map((c) => placeAt(ex, c)), ...(m.from !== undefined && { from: placeAt(ex, m.from) }) }))));
+  notes.forEach((_, k) => marks.push(...noteLevel(ex, piece, k).map((m) => ({ ...m, bar: placeAt(ex, m.bar), places: m.places.map((c) => placeAt(ex, c)), ...(m.from !== undefined && { from: placeAt(ex, m.from) }), ...(m.own && { own: m.own.map((c) => placeAt(ex, c)) }) }))));
+  marks.push(...silences({ slots: ex.tracks[ex.moving], part: ex.part }, notes, endOf(ex)).map((m) => ({ ...m, bar: placeAt(ex, m.bar), places: [placeAt(ex, m.bar)], voices: [ex.moving] })));
   const full = line.every((n, i) => n || ex.slots[i].rest);
   marks.push(...wholeMarks(ex, line, notes));
   if (!ex.part) marks.push(...lineMarks(ex, line));
@@ -322,7 +326,7 @@ export function judge(ex, line, i, n) {
   const own = ex.slots[i].voice === ex.moving, cell = cellOf(ex.slots[i]);
   const joined = notes.every((r, k) => (k ? r.start === notes[k - 1].end : r.start <= HALF));
   const atEnd = !notes.length || (own ? notes.at(-1).start <= cell && cell < notes.at(-1).end : notes.at(-1).end <= cell + CELLS);
-  if (!reasons.length && joined && atEnd && notes.at(-1)?.start !== endOf(ex) && !canFinish(now, notes, whole)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
+  if (!reasons.length && joined && atEnd && !notes.at(-1)?.rests && notes.at(-1)?.start !== endOf(ex) && !canFinish(now, notes, whole)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
   return { allowed: !reasons.length, reasons, weak: weak.filter((m) => isAbout(m, here)) };
 }
 

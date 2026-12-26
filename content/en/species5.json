@@ -22,11 +22,15 @@
   },
   "restInside": {
    "title": "A rest inside the line",
-   "why": "In Fux’s lines for two voices the melody sings on from its first note to its last. A rest breaks it off, so write one only if you mean it. In three voices Joseph rests once, where he couldn’t hold his notes any longer, and his teacher approves."
+   "why": "In Fux’s own lines in fifth species the melody sings on from its first note to its last. A rest breaks it off, so write one only if you mean it. In fourth species for three voices Joseph rests once, where he couldn’t hold his notes any longer, and his teacher approves."
   },
   "restLong": {
    "title": "A long wait",
    "why": "Fux lets a line come in after half a bar. Here it stays silent for longer, and the melody of the other voice stands alone."
+  },
+  "restEighth": {
+   "title": "An eighth note by itself",
+   "why": "Fux writes eighth notes in twos, as a small ornament. An eighth rest takes the place of one of them, and the other is left alone."
   },
   "restDissonance": {
    "title": "Dissonance beside a rest",

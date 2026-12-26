@@ -239,7 +239,7 @@ const cellHere = (i = state.selected) => cellOf(myPlaces()[i]);
 const lengthHere = () => (line()[state.selected] || isRest(state.selected) ? sizeOf(myPlaces()[state.selected]) : Math.min(state.size, roomAt(cellHere())));
 function takeLength() {
   const i = state.selected;
-  if (isFree(i) && (line()[i] || isRest(i))) state.size = Math.min(inTwo ? 8 : 4, lengthHere());
+  if (isFree(i) && (line()[i] || isRest(i))) state.size = inTwo ? lengthHere() : [8, 4, 2, 1].find((size) => size <= lengthHere()); // a dotted note comes about by itself
   // As long as you copy the other voice, the length of the next note is known.
   else if (inTwo && guided() && isFree(i)) state.size = Math.min(8, imitation.lengthToCome(mine(), line(), i) ?? Math.min(4, state.size));
 }
@@ -318,18 +318,16 @@ function write(n, { bar = state.selected } = {}) {
   if (guided()) $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
-// Where a rest can be written: in imitation, and in a free rhythm for two voices.
-const mayRest = inTwo || (mixed && !trio);
+// A rest is as long as the note would be.
 function writeRest() {
   const { selected } = state;
-  if (!mayRest || state.view !== 'mine' || finding() || !isFree(selected)) return;
+  if (!mixed || state.view !== 'mine' || finding() || !isFree(selected)) return;
   if (isRest(selected)) return erase();
-  const why = !inTwo && guided() ? judge({ ...mine(), size: Math.max(2, state.size) }, line(), selected, REST).reasons[0] : null;
+  const why = !inTwo && guided() ? judge(mine(), line(), selected, REST).reasons[0] : null;
   if (why) return notify(t('noRest', { why: markText(why).title }));
   notify('');
   remember();
-  // Eighth notes come in pairs, so an eighth rest is only there to fill what is left.
-  const place = putNote(REST, selected, line()[selected] ? undefined : Math.max(inTwo ? 1 : 2, Math.min(4, state.size))), end = cellOf(myPlaces()[place]) + sizeOf(myPlaces()[place]);
+  const place = putNote(REST, selected, line()[selected] ? undefined : state.size), end = cellOf(myPlaces()[place]) + sizeOf(myPlaces()[place]);
   state.result = null;
   saveLines();
   stopPlaying();
@@ -1435,8 +1433,6 @@ $$('#voices button').forEach((b) => (b.onclick = () => {
   drawControls();
   replay();
 }));
-$('[data-size="8"]').hidden = !inTwo; // the others are for every free rhythm
-$('#rest').hidden = !mayRest;
 $('#rest').onclick = writeRest;
 $$('[data-size]').forEach((b) => (b.onclick = () => setLength(Number(b.dataset.size))));
 $$('[data-alter]').forEach((b) => (b.onclick = () => alter(Number(b.dataset.alter))));
@@ -1482,7 +1478,7 @@ document.addEventListener('keydown', (e) => {
     '+': () => alter(1, true), '=': () => alter(1, true), '#': () => alter(1, true),
     '-': () => alter(-1, true),
     ...(trio && { v: () => selectVoice() }), // the same bar in your next voice
-    ...(inTwo && { 1: () => setLength(8) }), ...(mayRest && { 0: writeRest }),
+    ...(mixed && { 1: () => setLength(8), 0: writeRest }),
     ...(mixed && { 2: () => setLength(4), 4: () => setLength(2), 8: () => setLength(1) }),
   };
   if (!onButton) {

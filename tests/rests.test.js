@@ -80,3 +80,35 @@ test('three voices: the moving voice waits too', () => {
   const first = back.slots.findIndex((s) => s.voice === ex.moving);
   assert.deepEqual([back.slots[first].at, back.slots[first].rest, back.line[first + 1].name], [0.25, true, 'B4']);
 });
+
+test('every length of rest: eighth, quarter, half and a whole bar', () => {
+  const row = rowOf(slotsFrom('h hh hh w'), ['C5', 'C5', 'A4', 'B4', 'C5', 'D5'].map(note), 4);
+  for (const [size, letter] of [[1, 'E'], [2, 'Q'], [4, 'H'], [8, 'W']]) {
+    const back = placesOf(put(put(row, 8, 8, null), 8, size, REST), 4);
+    assert.equal(rhythmOf(back.slots)[1], letter);
+    assert.equal(back.slots[1].rest, true);
+  }
+  assert.deepEqual(found('h W h', 'A4 - G4', 'D4 F4 E4').weak.filter((id) => /^rest/.test(id)), ['restInside']);
+  assert.ok(found('h qqEeq h', 'A4 A4 G4 - A4 F4 G4', 'D4 F4 E4').weak.includes('restEighth'));
+  assert.ok(found('h w h', 'A4 A4 G4', 'D4 F4 E4').weak.includes('wholeInside') || found('h w h', 'A4 C5 G4', 'D4 F4 E4').weak.includes('wholeInside'));
+});
+
+for (const [file, id] of [['trio5-fux', 'trio5-d-upper'], ['quartet5-fux', 'quartet5-d-second-first']]) {
+  test(`${id}: the checker knows rests with more voices too`, () => {
+    const ex = trio.makeExercise(read('exercises/' + file).find((e) => e.id === id)), at = (now, bar, k) => now.slots.findIndex((s) => s.voice === ex.moving && s.bar === bar && s.at === k);
+    const rest = (bar, k, size) => {
+      const { ex: now, line } = trio5.putIn(ex, ex.answer, at(ex, bar, k), REST, size), back = trio5.fromRow(ex, trio5.toRow(now, line));
+      assert.equal(back.slots.filter((s) => s.rest).length, 1);
+      return trio5.check(now, line);
+    };
+    const bars = ex.cantus.length, last = ex.slots.filter((s) => s.voice === ex.moving && s.bar === bars - 2).at(-1).at;
+    assert.ok(rest(bars - 2, last).mistakes.some((m) => m.id === 'restClose'));
+    const inside = Array.from({ length: bars - 4 }, (_, k) => rest(k + 2, 0, 8));
+    assert.ok(inside.every(({ weak, full }) => full && weak.some((m) => m.id === 'restInside')));
+    assert.ok(trio5.judge(ex, ex.answer, at(ex, 3, 0), REST).weak.some((m) => m.id === 'restInside'));
+    // Somewhere in Fux's line a rest cuts off a dissonance.
+    const cut = ex.slots.map((s, i) => (s.voice === ex.moving && s.bar && s.bar < bars - 1 ? trio5.judge(ex, ex.answer, i, REST) : null));
+    assert.ok(cut.some((v) => v?.reasons.some((m) => m.id === 'restDissonance')));
+    assert.ok(cut.some((v) => v?.allowed));
+  });
+}

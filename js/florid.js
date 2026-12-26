@@ -194,16 +194,19 @@ function restMarks(ex, r, add) {
 
 // ------------------------------------------------------- the line as a whole
 
-// The rests themselves. Fux lets a line come in after half a bar (pp. 59-60). Inside a line for two voices he writes none.
-function silences(ex, notes) {
-  const marks = [], rests = ex.slots.filter((s) => s.rest).map((s) => ({ start: cellOf(s), end: cellOf(s) + sizeOf(s) }));
+// The rests themselves, for each number of voices. Fux lets a line come in after half a bar (pp. 59-60). Inside his lines in
+// fifth species there are none. end: where the last bar begins.
+export function silences({ slots, part }, notes, end) {
+  const marks = [], rests = slots.filter((s) => s.rest).map((s) => ({ start: cellOf(s), end: cellOf(s) + sizeOf(s) }));
   const add = (id, level, { start }) => marks.push({ id, level, bar: start });
   const opening = rests.filter((r) => !(notes[0]?.start < r.start));
   const late = opening.find((r) => r.end > HALF);
   if (late) add('restLong', 'weak', late);
   for (const r of rests.slice(opening.length)) if (!rests.some((x) => x.end === r.start)) add('restInside', 'weak', r);
+  // His eighth notes come in twos. Beside an eighth rest one of them stands alone.
+  for (const r of rests) if (r.end - r.start === EIGHTH && notes.some((x) => size(x) === EIGHTH && (x.start === r.end || x.end === r.start))) add('restEighth', 'weak', r);
   const last = rests.at(-1);
-  if (last?.end === endOf(ex) && !ex.part) add('restClose', 'mistake', last);
+  if (last?.end === end && !part) add('restClose', 'mistake', last);
   return marks;
 }
 
@@ -245,7 +248,7 @@ export function check(ex, line) {
     for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === id && times.has(before(marks[k].bar))) marks.splice(k, 1);
   }
   const full = line.every((n, i) => n || slots[i].rest);
-  marks.push(...silences(ex, notes), ...lineMarks(notes, full));
+  marks.push(...silences(ex, notes, endOf(ex)), ...lineMarks(notes, full));
   if (full) marks.push(...wholeMarks(ex, notes));
   const find = (cell) => slots.findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
   return sortMarks(marks.map((m) => ({ ...m, ...(m.bar !== null && { bar: find(m.bar) }), ...(m.from !== undefined && { from: find(m.from) }), ...(m.bars && { bars: m.bars.map(find) }), ...(m.own && { own: m.own.map(find) }) })), full);

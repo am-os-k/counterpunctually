@@ -522,6 +522,35 @@ try {
     assert.equal(await begins('guided', 8), '- - r r C5 C5 C5 C5');
   });
 
+  await step('phone: whole notes, and a rest of every length, in two to four voices', async () => {
+    for (const path of ['fifth-species/fux5-d-above', 'swapping-voices/fux-d-above', 'three-voices-fifth-species/d-upper', 'four-voices-fifth-species/one-d-second-first', 'imitation/fux-fifth']) {
+      await go(path);
+      await page.tap('[data-mode=practice]');
+      const silent = () => page.evaluate(() => JSON.parse(localStorage.getItem('cc.lines.' + JSON.parse(localStorage.getItem('cc.last'))))?.practice.filter((n) => n === 'r').length ?? 0);
+      const picture = () => page.locator('#score svg').innerHTML();
+      // To the first beat of a bar where a whole note fits. With more voices of your own, first to the one with the free rhythm.
+      if (!(await page.isEnabled('#rest'))) await key('v');
+      for (let i = 0; i < 60 && !(await page.isEnabled('[data-size="8"]')); i++) await key('ArrowRight');
+      await page.tap('#rest');
+      await page.tap('#undo'); // now the line is stored, with the rests that are given
+      for (const size of [1, 2, 4, 8]) {
+        const before = await silent(), empty = await picture();
+        await page.tap(`[data-size="${size}"]`);
+        await page.tap('#rest');
+        assert.equal(await silent() - before, size, `${path}: a rest of ${size}`);
+        assert.notEqual(await picture(), empty);
+        if (/^(fifth|four)/.test(path)) await shot(`phone-rest-${size}-${path.slice(0, 4)}`);
+        await page.tap('#undo');
+      }
+      await page.tap('[data-size="8"]');
+      await piano('A4');
+      await shot('phone-whole-' + path.split('-')[0].split('/')[0]);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(wide <= 0, `${path}: ${wide} pixels too wide`);
+      await page.evaluate(() => localStorage.clear());
+    }
+  });
+
   // On an iPhone the list of a menu closes, and so does the keyboard, when the field loses the focus.
   const keepsFocus = async (field) => {
     await page.tap(field);

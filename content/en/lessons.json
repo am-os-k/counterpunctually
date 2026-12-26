@@ -5505,12 +5505,13 @@
     {
      "rule": "After its first note the line sings on",
      "id": "rests",
-     "text": "It may come in after a rest of up to half a bar. Fux’s fifth species lines for two voices have no other rest, so the checker gives a remark for one inside the line. A rest beside a dissonance, or just before the last note, is a mistake.",
+     "text": "It may come in after a rest of up to half a bar. Fux’s fifth species lines have no other rest, so the checker gives a remark for one inside the line. A rest beside a dissonance, or just before the last note, is a mistake.",
      "marks": [
       "restInside",
       "restLong",
       "restDissonance",
-      "restClose"
+      "restClose",
+      "restEighth"
      ],
      "examples": [
       {
