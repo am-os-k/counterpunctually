@@ -210,7 +210,9 @@ export class Score {
 
   // Any other rest has a slot.
   drawRest({ stave, clef, context, ink, length, slot }) {
-    const rest = new window.VexFlow.StaveNote({ keys: [clef === 'bass' ? 'd/3' : 'b/4'], duration: DURATION[length] + 'r', clef });
+    // It stands on the middle line, but a whole rest hangs from the line above that.
+    const [middle, above] = clef === 'bass' ? ['d/3', 'f/3'] : ['b/4', 'd/5'];
+    const rest = new window.VexFlow.StaveNote({ keys: [length === 1 ? above : middle], duration: DURATION[length] + 'r', clef });
     rest.setStyle({ fillStyle: ink, strokeStyle: ink });
     this.place(rest, stave, (length === 1 ? this.left(slot.bar) + this.widthOf(slot.bar) / 2 : this.at(slot)) - 6, context);
   }
