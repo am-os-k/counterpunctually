@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.43.0 (26 December 2026)
+
+- New subject after imitation: Swapping the voices (double counterpoint at the octave), in all six steps. Examples and answers by Fux, Albrechtsberger and Beethoven, 13 exercises with planted mistakes, and further practice on the collected melodies.
+- A third staff shows your line on the other side of the cantus firmus, with its own intervals. The checker judges both versions, and "Swapped" plays the other one.
+- Coloured notes also colour their flags.
+
 ## 0.42.0 (26 December 2026)
 
 - Harmony is now an optional side branch below the main path, marked as a work in progress. The main path goes from imitation straight on to canon. Addresses and progress stay the same.
