@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.45.2 (26 December 2026)
+
+- In exercises that begin with a quarter rest, the half note key now works from beat 2: the rest becomes a half rest and the line comes in on beat 3.
+- On the second and fourth beats the panel says that a half note can only begin on the first or third beat.
+
 ## 0.45.1 (26 December 2026)
 
 - Swapping the voices: every exercise now says that you write a melody of your own that sounds good on both sides of the cantus firmus, and on which beat it comes in. On a phone this stands in the panel until the first note is written.
