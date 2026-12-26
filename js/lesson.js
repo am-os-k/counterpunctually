@@ -1,9 +1,11 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, lessons, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, t } from './content.js';
+import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, t } from './content.js';
 import { drawPath } from './path.js';
-import { makeExample } from './example.js';
+import { makeExample, stopExample } from './example.js';
+import { addMelody, noClose, removeMelody } from './mine.js';
+import { pretty } from './music.js';
 
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
@@ -26,13 +28,39 @@ function ruleSection(rule) {
   return section;
 }
 
+const lineButton = ({ e, by }) => link(addressOf(e), 'button',
+  t(e.firmus ? e.firmus + 'Melody' : e.position === 'above' ? 'lineAbove' : 'lineBelow'), by ? el('span', 'soft', ' · ' + by) : null, isDone(e) ? el('span', 'good', ' ✓') : null);
+
+// The melodies that you wrote yourself, in the first subject.
+function ownSection() {
+  const section = el('section', 'rule', el('h2', '', ui.mineHeading), ...(mine.length ? [el('p', '', ui.mineAbout), ...mine.map(ownCard)]
+    : [el('p', '', ui.mineNone, ' ', link(addressOf(byId('own-1')), '', ui.mineWrite))]));
+  section.id = 'own-melodies';
+  return section;
+}
+function ownCard(data) {
+  const example = makeExample({ notes: data.notes });
+  const lines = linesAgainst(data, page.write).map((line) => ({ ...line, closed: noClose(line.e) }));
+  const why = lines.find((line) => line.closed)?.closed;
+  const remove = el('button', 'quiet', ui.mineRemove), back = el('button', '', ui.mineBack);
+  const gone = el('p', 'soft', ui.mineRemoved, ' ', back);
+  gone.hidden = true;
+  const show = (there) => { example.node.hidden = !there; gone.hidden = there; };
+  remove.onclick = () => { stopExample(); removeMelody(data); show(false); back.focus(); };
+  back.onclick = () => { addMelody(data.notes); show(true); example.draw(); remove.focus(); };
+  example.node.append(
+    el('p', 'say write', el('strong', '', ui.modeNames[data.final]), ...lines.filter((line) => !line.closed).map(lineButton), remove),
+    why ? el('p', 'say', t(why.id, Object.fromEntries(Object.entries(why.values).map(([key, n]) => [key, pretty(n)])))) : '');
+  examples.push(example);
+  return el('div', '', example.node, gone);
+}
+
 // Melodies to study by yourself: whose they are, and something to listen for.
 function studySection({ title, text, items }) {
   return el('section', 'rule', el('h2', '', title), el('p', '', text), ...items.map((data) => {
     const example = makeExample(data);
     example.node.append(page.write
-      ? el('p', 'say write', el('strong', '', data.name), ...linesAgainst(data, page.write).map(({ e, by }) => link(addressOf(e), 'button',
-        t(e.firmus ? e.firmus + 'Melody' : e.position === 'above' ? 'lineAbove' : 'lineBelow'), by ? el('span', 'soft', ' · ' + by) : null, isDone(e) ? el('span', 'good', ' ✓') : null)))
+      ? el('p', 'say write', el('strong', '', data.name), ...linesAgainst(data, page.write).map(lineButton))
       : el('p', 'say', el('strong', '', data.name + '. '), data.say ?? ''));
     examples.push(example);
     return example.node;
@@ -110,6 +138,7 @@ $('#lesson').replaceChildren(
   ...(text ? text.childNodes : []),
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
+  page.write ? ownSection() : '',
   ...studiesOf(page).map(studySection),
   ...(page.faulty ?? []).map(faultySection),
   page.further ? further(page.further) : '',

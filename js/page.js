@@ -39,7 +39,7 @@ export const pathHere = () => decodeURIComponent(location.pathname).slice(new UR
 // The page says what it shows. Older links, like lesson.html?lesson=cantus-ideas, move on to the page's own address.
 export async function showsItem(id, address) {
   document.documentElement.dataset.item = id; // js/count.js uses it
-  if (!OWN_ADDRESSES || pathHere() === address) return;
+  if (!OWN_ADDRESSES || address.includes('?') || pathHere() === address) return; // with a "?" it is about a melody of your own
   location.replace(address + location.hash);
   await new Promise(() => {}); // nothing is drawn here anymore
 }

@@ -21,8 +21,9 @@ import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksI
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
-import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, faulty, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, ruleSource, onward, t } from './content.js';
+import { $, $$, store, el, fill, addressOf, isDrill, markPassed, startPage } from './page.js';
+import { ui, words, lessons, faulty, byFux, bellermann, inOrder, byId, openItem, stepOf, titleOf, titleOfPage, ruleLink, ruleSource, onward, t } from './content.js';
+import { addMelody, canKeep } from './mine.js';
 import { drawPath } from './path.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
 
@@ -1263,9 +1264,22 @@ function resultParts() {
   if (!count) {
     parts.push(el('p', 'soft', t(!ex.answer ? 'noAnswer' : ex.versions ? 'answersCompare' : chosen.answerBy ? 'answerCompare' : 'resultCompare', { ...chosen, count: ex.versions?.length })));
     if (inChorale && !ex.versions) parts.push(el('p', 'soft', t('sameAsBach', { same: harmony.sameAsAnswer(ex, line()), all: line().length })));
+    if (chosen.blank === 'all') parts.push(...offerMelody());
     parts.push(...farewell());
   }
   return parts;
+}
+
+// A finished melody of your own can be the cantus firmus in every species. It is kept as it is now.
+function offerMelody() {
+  const notes = line().map((n) => n.name);
+  if (!canKeep(notes)) return [];
+  const button = el('button', '', t('mineUse'));
+  button.onclick = () => {
+    addMelody(notes);
+    location.assign(addressOf(byId('species1-melodies')) + '#own-melodies');
+  };
+  return [el('p', '', t('mineOffer')), el('p', '', button)];
 }
 
 // What comes after this exercise: the button itself stands beside Options, in every view. The rest is for the panel.
@@ -1601,6 +1615,7 @@ function sourceOf(e) {
   if (drill && ex.swap) return t(ex.book ? 'imitationDrillSourceIn' : 'imitationDrillSource', { answerBy: ex.answerBy, book: ex.book, page: ex.page });
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);
+  if (e.mine) return t('mineSource');
   if (e.by) return t(e.given ? 'melodyGiven' : e.from ? 'melodyByFrom' : 'melodyBy', e);
   if (bellermann.includes(e)) return t('bellermannSource', { page: e.page });
   if (drill?.page) return t('drillPupilPage', { page: drill.page });
