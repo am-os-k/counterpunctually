@@ -861,7 +861,7 @@ function barParts(i) {
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
+    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && (narrow.matches || sideways.matches) ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (inTwo) return pairParts(i, heading, back);
@@ -903,6 +903,9 @@ function barParts(i) {
   if (back) parts.push(back);
   return parts;
 }
+
+// What you write when the voices can be swapped, and where it begins. A phone has no room for it above the score.
+const swapTask = () => t('swapTask') + ' ' + t(ex.enters === 2 ? 'swapEntersSecond' : 'swapEntersThird');
 
 // The panel for a rest: what the marks say about it, and else that the line hasn't begun yet.
 function restParts(i) {
@@ -1246,7 +1249,7 @@ function drawControls() {
   $('#views').hidden = finding() || (!drill && (!ex.answer || (!state.result && !reading)));
   $('[data-view=draft]').hidden = !drill;
   $$('[data-view=fux]').forEach((b) => (b.hidden = !state.result || !ex.answer));
-  $('#mode-help').textContent = (stepItems[0] === chosen ? stepAbout + ' ' : '') + t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''));
+  $('#mode-help').textContent = (ex.swapped && !drill ? swapTask() + ' ' : stepItems[0] === chosen ? stepAbout + ' ' : '') + t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''));
   $('#hints-label').hidden = !guided();
   $('#lengths').hidden = !mixed || finding();
   if (mixed && !reading) {

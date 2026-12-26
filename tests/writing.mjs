@@ -310,6 +310,7 @@ try {
   await step('swapping the voices: a third stave that follows, with a sound of its own', async () => {
     await go('swapping-voices/by-albrechtsberger-c-above');
     assert.equal((await page.locator('#score .voice-name').allTextContents()).join(' '), 'Your line Cantus firmus Swapped');
+    assert.match(await text('#mode-help'), /both sides.*second or third beat/);
     await page.click('[data-mode=practice]');
     const drawn = () => page.locator('#score [class~=given]').count();
     const before = await drawn();
@@ -496,10 +497,12 @@ try {
     const id = read('swap').find((e) => e.answerBy === 'Albrechtsberger').id;
     await go('swapping-voices/by-albrechtsberger-c-above');
     await page.tap('[data-mode=practice]');
+    assert.match(await text('#panel'), /both sides/); // what to do, as long as nothing is written
     await key('ArrowRight'); // to the third beat
     await piano('C5');
     const begins = async (mode = 'practice', cells = 16) => (await saved(id, mode)).slice(0, cells).map((n) => n ?? '-').join(' ');
     assert.equal(await begins(), '- - r r C5 C5 C5 C5 - - - - - - - -');
+    assert.doesNotMatch(await text('#panel'), /both sides/);
     await shot('phone-rest-opening');
     // As a line was stored before there were rests.
     await page.evaluate((i) => { const lines = JSON.parse(localStorage.getItem('cc.lines.' + i)); lines.practice[2] = lines.practice[3] = null; localStorage.setItem('cc.lines.' + i, JSON.stringify(lines)); }, id);
