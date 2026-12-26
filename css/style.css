@@ -108,6 +108,7 @@ a.button.main { background: var(--accent); border-color: var(--accent); color: v
 .part { padding: 14px 20px; }
 .part h2 { margin: 0 0 2px; }
 .part.later { padding-block: 4px; }
+.branch { margin-top: 40px; }
 #lesson ul { margin: 0 0 8px; padding-left: 24px; }
 .example { display: grid; grid-template-columns: 96px 1fr; align-items: center; padding-left: 14px; }
 .example-side { display: grid; gap: 6px; justify-items: start; }

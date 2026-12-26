@@ -115,19 +115,20 @@ export const linesAgainst = (melody, kind) => placesFor(kind).flatMap((place) =>
 
 export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed, ...swaps, ...bach]; // what the lines with mistakes are made from
 
-export const byId = (id) => everything.find((e) => e.id === id);
+const find = (id) => everything.find((e) => e.id === id);
 
-// The course: subjects, each with six steps. First species has one more, with questions. A step is a row of items: pages to read, and exercises.
+// The course: subjects, each with six steps. The ones with a "branch" are beside the main path, and tools/build.mjs leaves out
+// the ones with "betaOnly" when it makes the live version. First species has one more, with questions. A step is a row of items: pages to read, and exercises.
 // The last step, further practice, is one page that lists its exercises in groups.
 export const subjects = course.map((subject) => {
   const text = lessons.subjects[subject.id];
   const made = { ...subject, ...text };
   made.steps = (subject.steps ?? []).map((step) => ({
     ...step, subject: made, title: lessons.steps[step.id], about: text.steps[step.id],
-    items: (step.items ?? [step.page]).map(byId),
+    items: (step.items ?? [step.page]).map(find),
     groups: Object.entries(step.groups ?? {}).map(([id, items]) => {
-      const first = byId(items[0]);
-      const all = first.reading && first.write ? [first, ...onMelodies[first.write]] : items.map(byId); // that page brings its own exercises
+      const first = find(items[0]);
+      const all = first.reading && first.write ? [first, ...onMelodies[first.write]] : items.map(find); // that page brings its own exercises
       // A long group has a page of its own that leads to its exercises.
       return { title: lessons.pages[step.page].groups[id], items: all, page: all[0].reading ? all[0] : null };
     }),
@@ -138,14 +139,16 @@ export const subjects = course.map((subject) => {
 export const steps = subjects.flatMap((subject) => subject.steps);
 const placed = new Map(steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)].map((e) => [e, step])));
 export const stepOf = (e) => placed.get(e);
+export const byId = (id) => { const e = find(id); return placed.has(e) ? e : undefined; }; // not what the course leaves out
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
 const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|swap|figured\d?|middle|bass)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|swap|figured\d?|middle|bass|canon)-/, '');
 for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
 
-// The path you follow with "Next": everything except the exercises for further practice.
-export const path = steps.flatMap((step) => step.items);
+// The path you follow with "Next": everything except the exercises for further practice. Each side branch has a path of its own.
+export const pathOf = (branch) => steps.filter((step) => step.subject.branch === branch).flatMap((step) => step.items);
+export const path = pathOf(undefined);
 export const inOrder = steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)]);
 
 export const isDone = (e) => store.get('done.' + e.id, false);
@@ -177,7 +180,7 @@ export function ruleLink(mark, e) {
   const place = (item) => subjects.indexOf(stepOf(item)?.subject);
   const own = place(e);
   const far = (page) => (place(page) <= own ? own - place(page) : 100);
-  const order = [...pages].sort((a, b) => far(a) - far(b));
+  const order = pages.filter(stepOf).sort((a, b) => far(a) - far(b));
   for (const page of order) {
     const rule = page.rules?.find((r) => r.marks.includes(mark));
     if (rule) return link(`${addressOf(page)}#${rule.id}`, 'rule-link', t('seeRule'));
@@ -214,8 +217,8 @@ export function titleOf(e) {
 
 // What comes after this item, as a button. After the last step of a subject, a word about what you can do now.
 export function onward(e, className = 'button main') {
-  const step = stepOf(e);
-  const here = path.indexOf(e);
+  const step = stepOf(e), { branch } = step.subject;
+  const path = pathOf(branch), here = path.indexOf(e);
   const list = step.groups.find((g) => g.page && g.page !== e && g.items.includes(e))?.page;
   if (list) {
     const back = link(addressOf(list), className, t(list.faulty ? 'backToLines' : 'backToMelodies'));
@@ -227,15 +230,15 @@ export function onward(e, className = 'button main') {
   const after = next && stepOf(next);
   if (after === step) return [link(addressOf(next), className, t('nextItem'))];
   if (after && after.id !== 'more' && after.subject === step.subject) return [link(addressOf(next), className, t('nextStep', { step: after.title }))];
-  if (step.subject.unfinished && !next) return [link('./', className, t('toFirstPage'))];
+  if (!next && (step.subject.unfinished || branch)) return [link('./', className, t('toFirstPage'))];
   if (step.page || step.subject.unfinished) return next ? [link(addressOf(next), className, t('nextSubject', { title: after.subject.title }))] : [];
   // The test is done.
-  const subject = steps.find((s) => s.id === 'ideas' && steps.indexOf(s) > steps.indexOf(step))?.subject;
+  const subject = steps.find((s) => s.id === 'ideas' && s.subject.branch === branch && steps.indexOf(s) > steps.indexOf(step))?.subject;
   const finished = step.items.every(isDone);
   return [
     finished ? el('p', 'finished', step.subject.done) : null,
     subject ? link(addressOf(subject.steps[0].items[0]), className, t('nextSubject', { title: subject.title })) : null,
     link(addressOf(next), subject ? 'button' : className, lessons.steps.more),
-    subject ? null : el('p', 'soft', t('nextLater')),
+    !subject && branch ? link('./', 'button', t('toFirstPage')) : null,
   ].filter(Boolean);
 }

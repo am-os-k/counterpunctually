@@ -26,7 +26,7 @@ const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.js
 const species = read('content/en/species1.json');
 Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/swap.json').marks, read('content/en/harmony.json').marks);
 globalThis.fetch = async (path) => new Response(readFileSync(url(path))); // reads the course the way a page does
-const { inOrder, exercises, linesAgainst } = await import('../js/content.js');
+const { inOrder, exercises, linesAgainst, path, pathOf, stepOf } = await import('../js/content.js');
 
 const stepsOf = course.flatMap((subject) => (subject.steps ?? []).map((step) => ({ ...step, subject: subject.id })));
 const itemsOf = (step) => [...(step.items ?? [step.page]), ...Object.values(step.groups ?? {}).flat()];
@@ -224,4 +224,13 @@ test('every subject with steps has an address, and no address is used twice', as
   assert.equal(new Set(all).size, all.length);
   for (const address of all) assert.match(address, /^[a-z-]+\/[a-z0-9-]+$/);
   assert.equal(inOrder.find((e) => e.id === 'cantus-ideas').address, 'cantus-firmus/ideas');
+});
+
+test('a side branch has a path of its own, and the main path goes on without it', () => {
+  const { branches } = read('content/en/lessons.json');
+  const last = course.findLastIndex((subject) => !subject.branch);
+  assert.ok(course.every((subject, i) => (i > last ? branches[subject.branch]?.title : !subject.branch)), 'side branches come after the main path');
+  assert.ok(path.length && path.every((e) => !stepOf(e).subject.branch));
+  for (const id of Object.keys(branches)) assert.ok(pathOf(id).length && pathOf(id).every((e) => stepOf(e).subject.branch === id), id);
+  assert.equal(inOrder.find((e) => e.id === 'figured-ideas').address, 'figured-bass/ideas');
 });

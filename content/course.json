@@ -1573,8 +1573,28 @@
   ]
  },
  {
+  "id": "free"
+ },
+ {
+  "id": "canon",
+  "address": "canon",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "canon-ideas"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "modern"
+ },
+ {
   "id": "figured1",
   "address": "figured-bass",
+  "branch": "harmony",
+  "betaOnly": true,
   "steps": [
    {
     "id": "ideas",
@@ -1650,6 +1670,8 @@
  {
   "id": "figured2",
   "address": "figured-bass-sevenths",
+  "branch": "harmony",
+  "betaOnly": true,
   "steps": [
    {
     "id": "ideas",
@@ -1734,6 +1756,8 @@
  {
   "id": "middle",
   "address": "middle-voices",
+  "branch": "harmony",
+  "betaOnly": true,
   "steps": [
    {
     "id": "ideas",
@@ -1819,6 +1843,8 @@
  {
   "id": "bass",
   "address": "your-own-bass",
+  "branch": "harmony",
+  "betaOnly": true,
   "steps": [
    {
     "id": "ideas",
@@ -1954,23 +1980,5 @@
     }
    }
   ]
- },
- {
-  "id": "free"
- },
- {
-  "id": "canon",
-  "address": "canon",
-  "steps": [
-   {
-    "id": "ideas",
-    "items": [
-     "canon-ideas"
-    ]
-   }
-  ]
- },
- {
-  "id": "modern"
  }
 ]

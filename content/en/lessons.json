@@ -237,7 +237,7 @@
   },
   "figured1": {
    "title": "Figured bass, simple chords",
-   "about": "Harmony as Bach taught it: the two middle voices of his chorales. You can skip this part.",
+   "about": "Harmony as Bach taught it: the two middle voices of his chorales.",
    "done": "You have finished the first part of figured bass. You can read a bass with figures, fill in its chords, and give the middle voices something to sing.",
    "steps": {
     "ideas": "What the figures mean, and why Bach’s pupils began with them.",
@@ -250,7 +250,7 @@
   },
   "figured2": {
    "title": "Figured bass, sevenths and suspensions",
-   "about": "Dissonances in four voices: where they come from, and where they go. You can skip this part.",
+   "about": "Dissonances in four voices: where they come from, and where they go.",
    "done": "You have finished the second part of figured bass. You know what a 7, a 6 5, a 4 2, a 4 3 and a 9 8 ask for, and how to lead a dissonance in and out.",
    "steps": {
     "ideas": "Which notes rub, and how the old rules tame them.",
@@ -263,7 +263,7 @@
   },
   "middle": {
    "title": "The middle voices",
-   "about": "Bach’s tune and bass, without figures. You find the chords and write the two voices between. You can skip this part.",
+   "about": "Bach’s tune and bass, without figures. You find the chords and write the two voices between.",
    "done": "You have finished the middle voices. You can find the chords between a tune and a bass, and give the second and third voice a line of their own.",
    "steps": {
     "ideas": "How to find a chord without figures, and why the middle voices are melodies.",
@@ -276,7 +276,7 @@
   },
   "bass": {
    "title": "Your own bass",
-   "about": "Only the tune is given. You write the bass, then all three lower voices, and compare them with several versions by Bach. You can skip this part.",
+   "about": "Only the tune is given. You write the bass, then all three lower voices, and compare them with several versions by Bach.",
    "done": "You have finished harmony. From a tune alone, you can write a bass and two voices in the middle.",
    "steps": {
     "ideas": "The bass as a second melody, and why one tune can have many.",
@@ -301,6 +301,12 @@
   "modern": {
    "title": "Harmonic and modern",
    "about": "Chromatic and atonal lines."
+  }
+ },
+ "branches": {
+  "harmony": {
+   "title": "Side branch: harmony",
+   "about": "Four-voice harmony as Bach taught it, with lines from his own chorales. It is optional and still a work in progress. The main path goes on without it."
   }
  },
  "steps": {

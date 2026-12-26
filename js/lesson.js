@@ -1,7 +1,7 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, t } from './content.js';
+import { ui, lessons, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 
@@ -106,6 +106,7 @@ if (page.rules || page.studies || page.faulty) next.querySelector('a').addEventL
 $('#lesson').replaceChildren(
   el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
   step.subject.unfinished ? el('p', 'soft', ui.firstVersion) : '',
+  step.subject.branch && step.id === 'ideas' ? el('p', 'soft', lessons.branches[step.subject.branch].about) : '',
   ...(text ? text.childNodes : []),
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
