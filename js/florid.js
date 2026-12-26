@@ -10,7 +10,7 @@ import { leapMark, shapeMarks, sortMarks, ok, rangeFor, isAbout } from './melody
 import { motion, isRaisedLeadingNote } from './species1.js';
 import { bothWays, withSwap } from './swap.js';
 import { candidates, foreignMarks, heldClose, closeCanBeHeld } from './shorter.js';
-import { CELLS, cellOf, sizeOf, slotsFrom, plainRhythm, tiesOf, rowOf, placesOf, put } from './rhythm.js';
+import { CELLS, cellOf, sizeOf, cellsIn, slotsFrom, plainRhythm, tiesOf, rowOf, placesOf, comesIn, put, sizeFor } from './rhythm.js';
 
 const HALF = 4, QUARTER = 2, EIGHTH = 1;
 
@@ -106,8 +106,13 @@ function closeMarks(ex, r, add) {
 
 export function rhythmMarks({ r, p, q }, add) {
   // Two eighth notes, on the second or fourth quarter (Fux, p. 76).
-  // They always come in twos: after one of them there is only room for another.
   if (size(r) === EIGHTH && place(r) % 2 === 0 && place(r) % HALF < QUARTER) add('eighthsPlace', 'mistake');
+  // They come in twos (Bellermann, p. 185). One alone has a longer note beside it. Fux writes one after a dotted quarter (p. 176).
+  const alone = p && ((size(r) === EIGHTH && place(r) % 2 === 1 && size(p) !== EIGHTH && !(size(p) === 3 && place(p) % HALF === 0)) || (size(p) === EIGHTH && place(p) % 2 === 0 && size(r) !== EIGHTH));
+  if (alone) add('eighthAlone', 'weak', { from: p.end - 1, bars: [p.start, r.start] });
+  // A note that begins on a weak quarter, or after it, and is held into a stronger one (Bellermann, p. 184; Schenker I, p. 415).
+  const stronger = place(r) % 2 ? QUARTER : HALF;
+  if (!alone && place(r) % HALF && Math.ceil((r.start + 1) / stronger) * stronger < r.end) add('weakHeld', 'weak');
   // What follows is not in Fux's rules, but in his advice or in that of later teachers.
   if (place(r) === 0 && size(r) >= CELLS) add('wholeInside', 'weak');
   if (q && p && place(r) === HALF && size(r) === HALF && size(p) === QUARTER && place(q) === 0 && size(q) === QUARTER) add('limping', 'weak', { from: q.start, bars: [q.start, p.start, r.start] });
@@ -288,22 +293,19 @@ export function waysOn(ex, list, all = false) {
   const last = list.at(-1), now = last.end;
   if (now === endOf(ex)) return [{ length: CELLS }];
   if (now % 2) return [{ length: EIGHTH }];
-  if (now % HALF) return size(last) === EIGHTH ? [{ length: EIGHTH }] : [{ length: QUARTER }, ...(all ? [{ length: EIGHTH }] : [])];
+  if (now % HALF) return size(last) === EIGHTH ? [{ length: EIGHTH }, { length: QUARTER }] : [{ length: QUARTER }, ...(all ? [{ length: EIGHTH }] : [])];
   const holds = now % CELLS === 0 && last.start === now - HALF ? [HALF, ...(all ? [QUARTER] : [])] : [];
   return [...holds.map((more) => ({ held: [...list.slice(0, -1), { ...last, end: now + more }] })), { length: HALF }, { length: QUARTER }];
 }
 
 // May this note, or a rest, stand here, and if not, why? A new note gets the length ex.size, a note that is there keeps its own.
 export function judge(ex, line, i, n) {
-  const at = ex.slots[i], cell = cellOf(at);
-  const row = put(rowOf(ex.slots, line, ex.cantus.length), cell, line[i] || at.rest ? sizeOf(at) : ex.size, n);
-  const written = placesOf(row, cellOf(ex.slots[0]));
-  const now = { ...ex, slots: written.slots };
-  const here = written.slots.findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
-  const { mistakes, weak } = check(now, written.line);
+  const cell = cellOf(ex.slots[i]);
+  const { ex: now, line: written, place: here } = putIn(ex, line, i, n);
+  const { mistakes, weak } = check(now, written);
   const near = (m) => isAbout(m, here);
   const reasons = mistakes.filter(near);
-  const notes = notesOf(written.slots, written.line);
+  const notes = notesOf(now.slots, written);
   const own = notes.findIndex((r) => r.start <= cell && cell < r.end);
   if (!reasons.length && own >= 0 && own === notes.length - 1 && !notes[own].rests && notes[own].start < endOf(ex) && !canFinish(ex, notes)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here });
   return { allowed: !reasons.length, reasons, weak: weak.filter(near) };
@@ -311,5 +313,20 @@ export function judge(ex, line, i, n) {
 
 // The notes that may stand in this place.
 export const openAt = (ex, line, i) => candidates(ex).filter((n) => judge(ex, line, i, n).allowed);
+
+// ------------------------------------- the line as it is stored, and writing in it
+
+// trio5.js and imitation.js have the same functions, for more voices.
+export const cellsOf = (ex) => cellsIn(ex.cantus.length);
+export const toRow = (ex, line) => rowOf(ex.slots, line, ex.cantus.length);
+export const fromRow = (ex, row) => placesOf(row, cellOf(ex.slots[0]));
+export const waits = (ex, row) => comesIn(row, cellOf(ex.slots[0]));
+export const withPlaces = (ex, slots) => ({ ...ex, slots });
+
+// Puts a note, a rest or null in place i of the line, and works out the places again. "place" is where it now stands.
+export function putIn(ex, line, i, n, length = sizeFor(ex, line, i, n)) {
+  const cell = cellOf(ex.slots[i]), next = fromRow(ex, put(toRow(ex, line), cell, length, n));
+  return { ex: withPlaces(ex, next.slots), line: next.line, place: next.slots.findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s)) };
+}
 
 export { candidates };

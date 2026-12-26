@@ -281,6 +281,7 @@ a { color: var(--accent); }
   .edit:has(#rest:not([hidden])) #fold[aria-expanded='true'] { font-size: 0; }
   .edit:has(#rest:not([hidden])) #fold[aria-expanded='true']::after { margin: 0 4px; vertical-align: middle; }
   .edit .spacer { min-width: 0; margin-left: -3px; }
+  .menu #clear { width: 100%; margin: 4px 0 8px; }
   #play { min-width: 0; flex-shrink: 0; }
   .exercise #options { margin-inline-start: auto; }
   #play .word { display: none; }
@@ -488,9 +489,10 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .listing .transport { position: static; margin: 0; padding: 0; }
   .listing #panel .row { scroll-margin: 8px 0; }
   .transport { grid-area: bar; gap: 6px; flex-wrap: wrap; } /* with wide letters the row goes on below, so that nothing is squeezed or falls off */
-  .four .transport:has(#lengths:not([hidden])) { gap: 4px; }
-  .four .transport:has(#lengths:not([hidden])) :is(#voices button, #options summary) { padding-inline: 5px; font-size: 0.9rem; }
-  .four .transport:has(#lengths:not([hidden])) #tools { gap: 3px; }
+  .transport:has(#lengths:not([hidden])) { gap: 4px; }
+  .transport:has(#lengths:not([hidden])) :is(#voices button, #options summary) { padding-inline: 5px; font-size: 0.9rem; }
+  .transport:has(#lengths:not([hidden])) #tools { gap: 3px; }
+  .transport #lengths button { padding-inline: clamp(3px, (100vw - 600px) / 40, 6px); }
   .transport button, #options summary { min-height: 34px; padding: 3px 9px; }
   .transport .segments { padding: 2px; }
   .transport .segments button { min-height: 30px; }

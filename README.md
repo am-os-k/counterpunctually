@@ -35,9 +35,10 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/quartet2.js` | the rules of second species in four voices; the third, fourth and fifth are in `js/trio3.js`, `js/trio4.js` and `js/trio5.js` |
 | `js/chords.js` | the rules for a chord and from one chord to the next, for three or four voices |
 | `js/harmony.js` | figured bass: the chord that each figure asks for, and the rules for the voices above it |
-| `js/florid.js`, `js/rhythm.js` | the rules of fifth species, and its note lengths |
+| `js/florid.js`, `js/rhythm.js` | the rules of fifth species, and its note lengths. How notes and rests are entered is described in [docs/note-entry.md](docs/note-entry.md) |
 | `js/fugue.js` | simple fugues in two voices: the theme and its answer, the rounds and their closes. Imitation (`js/imitation.js`) does the rest |
 | `js/swap.js` | voices that can be swapped: the other version of a line, and the rules for both |
+| `js/practice.js`, `js/mine.js` | the exercises without an answer: any melody, and the ones you wrote yourself, in every species |
 | `js/drills.js` | spot the mistake |
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |
 | `js/music.js` | notes and intervals |
