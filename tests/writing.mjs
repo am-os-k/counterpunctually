@@ -3,7 +3,8 @@
 //
 //     node tests/writing.mjs
 //
-// It uses Chrome, or another browser: see which-browser.mjs. SHOTS=folder keeps pictures of the screens.
+// It uses Chrome, or another browser: see which-browser.mjs. SHOTS=folder keeps pictures of the screens,
+// and ONLY=phone runs just the steps with that in their name.
 
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, statSync } from 'node:fs';
@@ -90,6 +91,7 @@ const selected = () => page.evaluate(() => {
 });
 const failed = [];
 async function step(name, run) {
+  if (process.env.ONLY && !new RegExp(process.env.ONLY).test(name)) return;
   try {
     await run();
     assert.deepEqual(problems.splice(0), []);
@@ -297,6 +299,89 @@ try {
     await heard();
     await key(' ');
     await shot('three-voices');
+  });
+
+  // Every length from every place of a bar, over the notes that are there. phone: with taps in place of keys.
+  const everyLength = async (path, phone) => {
+    const press = async (button, name) => (phone ? page.tap(button) : key(name));
+    await go(path);
+    await page.evaluate(() => localStorage.clear());
+    await go(path);
+    await page.click('[data-mode=practice]');
+    if (phone) {
+      const [end, row] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll('.edit button')].map((b) => b.getBoundingClientRect().right)), new Set([...document.querySelectorAll('.edit #lengths button, .edit #undo, .edit #fold')].map((b) => Math.round(b.getBoundingClientRect().top / 20))).size]);
+      assert.ok(end <= 390 && row === 1, `${path}: the buttons end at ${end}, on ${row} rows`);
+    }
+    if (!(await page.isEnabled('#rest'))) await key('v');
+    for (let i = 0; i < 60 && !(await page.isEnabled('[data-size="8"]')); i++) await key('ArrowRight');
+    const [low, high] = await page.evaluate(() => { const keys = [...document.querySelectorAll('.key:not(.black):not(:disabled)')].map((k) => Number(k.dataset.midi)); return [keys[2], keys[4]]; });
+    const play = (number) => page.click(`.key[data-midi="${number}"]`, { position: { x: 8, y: 80 } });
+    const stored = () => page.evaluate(() => { const all = JSON.parse(localStorage.getItem('cc.lines.' + JSON.parse(localStorage.getItem('cc.last')))) ?? {}; return { names: all.practice ?? [], cuts: all.cuts?.practice ?? '' }; });
+    await press('[data-size="1"]', '8');
+    await press('#rest', '0');
+    await press('#undo', 'Control+z');
+    const before = (await stored()).names;
+    for (let k = 0; k < 8; k++) await play(low);
+    const full = await stored(), from = full.names.findIndex((n, i) => n !== before[i]), name = full.names[from];
+    assert.deepEqual(full.names.slice(from, from + 8), Array(8).fill(name), path + ': eight eighth notes');
+    await key('ArrowLeft');
+    let done = 0;
+    for (let at = 7; at >= 0; at--) {
+      if (at < 7) await key('ArrowLeft');
+      await press('#delete', 'Delete');
+      for (const [size, dot] of [[8], [4, true], [4], [2, true], [2], [1]]) {
+        const cells = dot ? size * 1.5 : size, button = `[data-size="${size}"]`;
+        if (cells > 8 - at) {
+          if (!dot) assert.ok(await page.isDisabled(button), `${path}: ${size} does not fit at ${at}`);
+          continue;
+        }
+        for (const rest of [false, true]) {
+          if (await page.getAttribute(button, 'aria-pressed') !== 'true') await press(button, String(8 / size));
+          if (dot) await press('#dot', '.');
+          if (rest) await press('#rest', '0');
+          else await play(high);
+          const { names } = await stored(), say = `${path}: ${rest ? 'a rest' : 'a note'} of ${cells} at ${at}`;
+          const wrote = names.slice(from + at, from + at + cells);
+          assert.ok(wrote.every((n) => n === (rest ? 'r' : wrote[0]) && n !== name && n), `${say}: ${names.slice(from, from + 8)}`);
+          assert.deepEqual([names.slice(0, from + at), names.slice(from + at + cells)], [full.names.slice(0, from + at), full.names.slice(from + at + cells)], say + ', and nothing else');
+          await press('#undo', 'Control+z');
+          done++;
+        }
+      }
+      await press('#undo', 'Control+z'); // the eighth note is back
+    }
+    assert.equal(done, 60);
+    assert.equal((await stored()).names.join(), full.names.join());
+    // And after opening it again there are still eight notes of one pitch, not one long one.
+    const heads = () => page.locator('#score svg g.note').count(), count = await heads();
+    await go(path);
+    await page.click('[data-mode=practice]');
+    assert.equal(await heads(), count);
+  };
+  const FREE = ['fifth-species/fux5-d-above', 'swapping-voices/fux-d-above', 'three-voices-fifth-species/d-upper', 'four-voices-fifth-species/one-d-second-first', 'imitation/fux-fifth'];
+  await step('every length of note and rest from every place, with the keys', async () => {
+    for (const path of FREE) await everyLength(path, false);
+  });
+
+  await step('the dot and the tie', async () => {
+    await go('fifth-species/fux5-d-above');
+    await page.evaluate(() => localStorage.clear());
+    await go('fifth-species/fux5-d-above');
+    await page.click('[data-mode=practice]');
+    const ties = () => page.locator('#score .tie').count();
+    for (const name of ['2', 'a', 'a', '4', '.', 'g', '8', 'f']) await key(name); // a half held over the bar line, a dotted quarter and an eighth
+    assert.equal(await ties(), 1);
+    await shot('dot-and-tie');
+    await key('ArrowLeft');
+    await key('ArrowLeft');
+    await key('ArrowLeft');
+    assert.equal(await page.getAttribute('#tie', 'aria-pressed'), 'true');
+    await key('t');
+    assert.equal(await ties(), 0);
+    await go('fifth-species/fux5-d-above');
+    await page.click('[data-mode=practice]');
+    assert.equal(await ties(), 0, 'still played again');
+    assert.deepEqual((await saved('fux5-d-above', 'practice')).slice(4, 16), ['A4', 'A4', 'A4', 'A4', 'A4', 'A4', 'A4', 'A4', 'G4', 'G4', 'G4', 'F4']);
   });
 
   await step('imitation: the voice that follows, with a rest, and Check', async () => {
@@ -558,10 +643,24 @@ try {
     await page.setViewportSize(PHONE.viewport);
     await go('swapping-voices/by-albrechtsberger-c-above');
     await tapWhenStill('[data-mode=practice]');
-    await page.tap('[data-size="4"]'); // a half note waits for the third beat
-    assert.match(await text('#panel h2'), /beat 3/);
-    await piano('C5');
     const begins = async (mode = 'practice', cells = 16) => (await saved(id, mode)).slice(0, cells).map((n) => n ?? '-').join(' ');
+    const picture = async () => (await page.locator('#score svg').innerHTML()).replace(/ id="[^"]*"/g, ''), empty = await picture();
+    await page.tap('[data-size="4"]'); // that changes nothing yet
+    assert.match(await text('#panel h2'), /beat 2/);
+    assert.equal(await picture(), empty);
+    await piano('C5'); // a half note on the second beat, straight after the quarter rest
+    assert.equal(await begins(), '- - C5 C5 C5 C5 - - - - - - - - - -');
+    await shot('phone-half-on-two');
+    await page.tap('#undo');
+    await page.tap('[data-size="4"]');
+    await page.tap('#rest'); // and a half rest becomes one rest with the quarter rest
+    assert.equal(await begins(), '- - r r r r - - - - - - - - - -');
+    await shot('phone-rest-dotted');
+    await page.tap('#undo');
+    await page.tap('[data-size="2"]');
+    await page.tap('#rest');
+    await page.tap('[data-size="4"]');
+    await piano('C5');
     assert.equal(await begins(), '- - r r C5 C5 C5 C5 - - - - - - - -');
     assert.ok(!(await page.isVisible('#mode-help')));
     await shot('phone-rest-opening');
@@ -582,9 +681,11 @@ try {
     assert.equal(await begins(), '- - r r C5 C5 C5 C5 A4 A4 A4 A4 - - - -');
     // The score may still be scrolling into view, and then a tap lands beside the button.
     await tapWhenStill('[data-mode=guided]');
-    await key('ArrowRight');
-    await piano('C5');
-    assert.equal(await begins('guided', 8), '- - r r C5 C5 C5 C5');
+    await page.tap('[data-size="4"]');
+    await piano('A4');
+    assert.equal(await begins('guided', 8), '- - A4 A4 A4 A4 - -');
+    await tapWhenStill('[data-mode=practice]');
+    assert.equal(await begins('guided', 8), '- - A4 A4 A4 A4 - -', 'a rhythm that is only worth a remark may stay');
   });
 
   await step('phone: whole notes, and a rest of every length, in two to four voices', async () => {
@@ -614,6 +715,10 @@ try {
       assert.ok(wide <= 0, `${path}: ${wide} pixels too wide`);
       await page.evaluate(() => localStorage.clear());
     }
+  });
+
+  await step('phone: every length of note and rest from every place, with taps', async () => {
+    for (const path of FREE) await everyLength(path, true);
   });
 
   // On an iPhone the list of a menu closes, and so does the keyboard, when the field loses the focus.

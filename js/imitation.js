@@ -17,7 +17,7 @@
 import { note, fromStep, interval, inKey, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.js';
 import { motion } from './species1.js';
-import { CELLS, REST, cellOf, sizeOf, cellsIn, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
+import { CELLS, REST, cellOf, sizeOf, cellsIn, tiesOf, toGrid, placesOf, put, sizeFor } from './rhythm.js';
 import { rhythmMarks, waysOn } from './florid.js';
 import { withPlaces, inOrder } from './trio.js';
 import { planOf, entryMarks, noteToCome, planMarks, themeNotes, isEntry } from './fugue.js';
@@ -43,13 +43,8 @@ export function read(score) {
   return notes;
 }
 
-// The written pieces of one voice: { slots, line }.
-function piecesOf(grid) {
-  const { slots, line } = fromGrid(grid, 0);
-  const pieces = slots.flatMap((s, i) => (line[i]?.midi !== REST.midi ? [{ s, n: line[i] }]
-    : (s.length === 0.75 ? [{ ...s, length: 0.5 }, { ...s, at: s.at + 0.5, length: 0.25 }] : [s]).map((part) => ({ s: { ...part, rest: true }, n: null }))));
-  return { slots: pieces.map((p) => p.s), line: pieces.map((p) => p.n) };
-}
+// The written pieces of one voice: { slots, line }. The rests before "begins" are given, so your own don't join them.
+const piecesOf = (grid, begins) => placesOf(grid, 0, begins);
 function gridOf(notes, bars) {
   const grid = Array(cellsIn(bars)).fill(null);
   let before = null;
@@ -67,7 +62,7 @@ export function makeExercise(data) {
   const begins = plan?.begins ?? sung.map((notes) => notes.find((r) => r.n).start); // where your part of each voice can begin
   const lead = data.leads ? NAMES.indexOf(data.leads) : begins[0] <= begins[1] ? 0 : 1, entry = begins[1 - lead];
   const grids = sung.map((notes) => gridOf(notes, bars));
-  const pieces = grids.map(piecesOf);
+  const pieces = grids.map((grid, voice) => piecesOf(grid, begins[voice]));
   const own = (data.write ?? NAMES).map((name) => NAMES.indexOf(name)).sort();
   const slots = own.flatMap((voice) => pieces[voice].slots.map((slot) => ({ ...slot, voice })));
   const after = sung[lead].filter((r) => r.n && r.start >= begins[lead]);
@@ -270,7 +265,7 @@ function noteMarks(ex, sung, v, r) {
   const p = beforeIt(notes, r), next = afterIt(notes, r), isLast = ex.part !== true && r.start === endOf(ex);
   if (accidental(ex.signature, r.n) && !isRaised(ex, r.n) && !isSoft(ex, r.n) && !(ex.plan && themeNotes(ex, sung)[v].some((o) => o.start === r.start))) add('imForeign', 'mistake');
   if (isRaised(ex, r.n) && next?.n && next.n.midi !== r.n.midi + 1) add('imSharp', 'weak');
-  if (!isLast) rhythmMarks({ r, p: p?.n ? p : null }, (id, level) => id === 'eighthsPlace' && add(id, level));
+  if (!isLast) rhythmMarks({ r, p: p?.n ? p : null }, (id, level) => ['eighthsPlace', 'eighthAlone', 'weakHeld'].includes(id) && add(id, level));
   if (!p?.n) return marks;
   if (p.n.midi === r.n.midi) {
     const q = beforeIt(notes, p); // played again after an early resolution
@@ -470,12 +465,14 @@ export function rowsOf(ex, line, isWrong) {
 
 // ------------------------------------- the line as it is stored, and writing in it
 
+export { withPlaces };
+export const waits = (ex, row) => row; // the rests before a voice comes in are given
 export const cellsOf = (ex) => ex.own.length * cellsIn(ex.cantus.length);
 export const toRow = (ex, line) => ex.own.flatMap((v) => toGrid(ex.tracks[v], lineOf(ex, line, v).map((n, i) => (ex.tracks[v][i].rest ? REST : n)), ex.cantus.length));
 export function fromRow(ex, row) {
   const slots = [], line = [], long = cellsIn(ex.cantus.length);
   ex.own.forEach((voice, k) => {
-    const written = piecesOf(row.slice(k * long, (k + 1) * long));
+    const written = piecesOf(row.slice(k * long, (k + 1) * long), ex.begins[voice]);
     slots.push(...written.slots.map((s) => ({ ...s, voice })));
     line.push(...written.line);
   });
@@ -483,10 +480,10 @@ export function fromRow(ex, row) {
 }
 
 // Puts a note, a rest or null in place i of the line, and works out the places again.
-export function putIn(ex, line, i, n, length) {
-  const { voice, rest } = ex.slots[i], cell = cellOf(ex.slots[i]), old = line[i] || rest ? sizeOf(ex.slots[i]) : 0;
+export function putIn(ex, line, i, n, length = sizeFor(ex, line, i, n)) {
+  const { voice } = ex.slots[i], cell = cellOf(ex.slots[i]);
   const row = toRow(ex, line), long = cellsIn(ex.cantus.length), from = ex.own.indexOf(voice) * long;
-  const written = put(put(row.slice(from, from + long), cell, old, null), cell, length ?? (old || ex.size || HALF), n);
+  const written = put(row.slice(from, from + long), cell, length, n);
   const next = fromRow(ex, [...row.slice(0, from), ...written, ...row.slice(from + long)]);
   const now = withPlaces(ex, next.slots);
   return { ex: now, line: next.line, place: placeAt(now, voice, cell) };

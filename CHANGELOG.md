@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.48.0 (26 December 2026)
+
+- Writing notes and rests is rebuilt as one shared piece for fifth species, swapping the voices, three voices, imitation and fugue. How it behaves, after MuseScore, is written down in docs/note-entry.md.
+- A note or rest of any length goes in where you are, from an eighth to a whole bar, also with a dot, as long as it fits in the bar. It takes the place of what it covers and changes nothing else.
+- Choosing a length never changes a rest. The half note key no longer turns a quarter rest into a half rest (0.45.2).
+- Rests that follow each other in a bar are drawn as one, together with the rest before the line comes in.
+- New buttons for a dot and a tie, also with the keys . and T. Two notes of the same pitch in one bar stay two notes, also after you come back.
+- New remarks: a single eighth note, and a note held from a weak beat. They never stop you from writing it.
+- A rest is no longer refused in guided mode.
+
 ## 0.47.0 (26 December 2026)
 
 - New subject between imitation and voice swapping: simple fugues in two voices, after Fux (1725). All six steps, with 29 themes to answer, 58 rounds to write, 10 whole fugues and 17 exercises with mistakes.

@@ -1,6 +1,7 @@
 // Draws the staves with VexFlow, and adds our own labels, arrows and coloured notes.
 
 import { inKey, keyAlter } from './music.js';
+import { CELLS, restSizes } from './rhythm.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 // All sizes are in VexFlow's units, where two staff lines are 10 apart.
@@ -111,11 +112,9 @@ export class Score {
         if (i === count - 1) stave.setEndBarType(picture.clock ? 2 : 3);
         stave.setContext(context).draw();
         const drawn = [], signs = {}; // the last sign on each line or space of this bar
-        const quiet = i ? 0 : this.opening(slots); // how many places still belong to the rest at the beginning
-        for (const [k, slot] of slots.entries()) if (slot.bar === i && k >= quiet) {
+        for (const [k, slot] of slots.entries()) if (slot.bar === i) {
           const n = notes[k], held = own ? picture.ties?.[from + k] : ties?.[k];
-          if (slot.rest) this.drawRest({ stave, clef, context, ink, length: slot.length, slot });
-          else if (n) {
+          if (n) {
             const sign = held ? false : n.alter !== (signs[n.step] ?? keyAlter(signature, n.step)) || n.alter !== keyAlter(signature, n.step);
             if (!held) signs[n.step] = n.alter;
             drawn.push({ slot, ...this.makeNote(n, { slot, kind: own ? picture.noteClass[from + k] : classes?.[k], sign, clef, colours, ink }) });
@@ -128,14 +127,7 @@ export class Score {
           context.closeGroup();
         }
         beams.forEach((beam) => beam.setContext(context).setStyle({ fillStyle: ink, strokeStyle: ink }).draw());
-        if (i === 0 && slots[0].at) {
-          let at = 0;
-          const until = quiet ? slots[quiet - 1].at + slots[quiet - 1].length : slots[0].at;
-          for (const length of [1, 0.5, 0.25, 0.125]) if (at + length <= until) {
-            this.drawRest({ stave, clef, context, ink, length, slot: { bar: 0, at, length } });
-            at += length;
-          }
-        }
+        for (const slot of this.rests(slots, i)) this.drawRest({ stave, clef, context, ink, length: slot.length, slot });
       }
     }
 
@@ -204,17 +196,31 @@ export class Score {
     return make('text', { x: x - (sign && !alone ? 3 : 0), y, class: 'label figure' }, sign + (alone ? '' : number));
   }
 
-  // The line may come in after a half rest, or a quarter rest. When it waits longer, those rests are drawn as one.
-  opening(slots) {
-    return slots[0].at ? slots.findIndex((s) => s.bar || !s.rest) : 0;
+  // The rests of a bar. The time before the line comes in has no place of its own. Rests that follow each other become one.
+  rests(slots, bar) {
+    const alone = slots.filter((s) => s.rest && s.bar === bar), before = bar === 0 ? slots[0].at : 0;
+    if (this.picture.clock) { // here a rest stays on its own beat
+      let at = 0;
+      const opening = [1, 0.5, 0.25, 0.125].flatMap((length) => (at + length <= before ? [{ bar, at: (at += length) - length, length }] : []));
+      return [...opening, ...alone];
+    }
+    const spans = [];
+    for (const { at, length } of [...(before ? [{ at: 0, length: before }] : []), ...alone]) {
+      if (spans.at(-1)?.end === at) spans.at(-1).end = at + length;
+      else spans.push({ at, end: at + length });
+    }
+    return spans.flatMap(({ at, end }) => {
+      let from = at * CELLS;
+      return restSizes(from, end * CELLS).map((size) => ({ bar, at: ((from += size) - size) / CELLS, length: size / CELLS }));
+    });
   }
 
-  // Any other rest has a slot.
   drawRest({ stave, clef, context, ink, length, slot }) {
     // It stands on the middle line, but a whole rest hangs from the line above that.
     const [middle, above] = clef === 'bass' ? ['d/3', 'f/3'] : ['b/4', 'd/5'];
     const rest = new window.VexFlow.StaveNote({ keys: [length === 1 ? above : middle], duration: DURATION[length] + 'r', clef });
     rest.setStyle({ fillStyle: ink, strokeStyle: ink });
+    if (DOTTED.includes(length)) window.VexFlow.Dot.buildAndAttach([rest]);
     this.place(rest, stave, (length === 1 ? this.left(slot.bar) + this.widthOf(slot.bar) / 2 : this.at(slot)) - 6, context);
   }
 

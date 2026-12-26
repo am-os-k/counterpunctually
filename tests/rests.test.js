@@ -33,9 +33,9 @@ test('rests are stored and come back in pieces that can be drawn', () => {
   assert.equal(rhythmOf(placesOf(rowOf(slotsFrom('h qQHw'), [note('C5'), note('C5'), null, null, note('D5')], 3), 4).slots), 'hqQHw', 'a rest is never dotted');
 });
 
-test('a rest that is written stays beside another one, and a note takes the place of a rest', () => {
+test('rests beside each other become one, and a note takes the place of a rest', () => {
   const row = rowOf(slotsFrom('h hQq w'), [note('C5'), note('C5'), null, note('E5'), note('D5')], 3);
-  assert.equal(rhythmOf(placesOf(put(row, 8, 4, REST), 4).slots), 'hHQqw');
+  assert.equal(rhythmOf(placesOf(put(row, 8, 4, REST), 4).slots), 'hDqw');
   assert.equal(rhythmOf(placesOf(put(row, 12, 2, note('D5')), 4).slots), 'hhqqw');
 });
 

@@ -16,7 +16,7 @@ import { CLOSES, entriesIn, closesIn } from './fugue.js';
 import * as harmony from './harmony.js';
 import { swapPicture } from './swap.js';
 import * as melody from './melody.js';
-import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, rowOf, placesOf, comesIn, put, REST } from './rhythm.js';
+import { cellOf, sizeOf, roomAt, fitting, dotted, tiesOf, cutsOf, withCuts, REST } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksIn } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
@@ -133,23 +133,27 @@ const { id: step, about: stepAbout, items: stepItems } = stepOf(chosen);
 const MODES = { practice: ['guided', 'practice'], test: ['test'] }[step] ?? ['guided', 'practice', 'test'];
 let mode = drill ? 'drill' : step === 'practice' ? chosen.start ?? 'guided' : step === 'test' ? 'test' : settings.mode;
 
-const florids = inTwo ? imitation : three5; // where lines with mixed lengths in more voices are stored and written
-const LENGTH = trio === 5 ? florids.cellsOf(ex) : mixed ? cellsIn(ex.cantus.length) : fixedPlaces.length; // of a line as it is stored
+const florids = inTwo ? imitation : trio ? three5 : florid; // where lines with mixed lengths are stored and written
+const LENGTH = mixed ? florids.cellsOf(ex) : fixedPlaces.length; // of a line as it is stored
 const emptyLine = () => Array.from({ length: LENGTH }, (_, i) => ex.given?.[i] ?? null);
 // With mixed lengths a stored line is a row of eighth notes. Here it gets its notes and its places.
 function unpack(mode, stored) {
   if (!mixed) return (lines[mode] = stored);
-  ({ slots: rhythms[mode], line: lines[mode] } = trio ? florids.fromRow(ex, stored) : placesOf(stored, ex.enters));
+  ({ slots: rhythms[mode], line: lines[mode] } = florids.fromRow(ex, stored));
 }
 // A line that comes in later than its first place has rests until then.
-const waits = (row) => (!mixed || inTwo ? row : trio ? florids.waits(ex, row) : comesIn(row, ex.enters));
-const pack = (mode, line) => (!mixed ? line : trio ? florids.toRow(laid(rhythms[mode]), line) : rowOf(rhythms[mode], line, ex.cantus.length));
+const waits = (row) => (mixed ? florids.waits(ex, row) : row);
+const pack = (mode, line) => (mixed ? florids.toRow(laid(rhythms[mode]), line) : line);
+// The stored names, with ex.given in their places, become notes again.
+const fromNames = (names) => names.map((n, i) => ex.given?.[i] ?? (n === REST.name ? REST : n ? note(n) : null));
+// Where the notes of a line begin and end, and which are held over.
+const shapeOf = (slots, line) => JSON.stringify([slots, tiesOf(slots, line)]);
 
 const saved = store.get('lines.' + ex.id, {});
 const lines = {}; // one separate line for each mode
 for (const mode of ['guided', 'practice', 'test']) {
   const names = saved[mode];
-  unpack(mode, Array.isArray(names) && names.length === LENGTH ? waits(names.map((n, i) => ex.given?.[i] ?? (n === REST.name ? REST : n ? note(n) : null))) : emptyLine());
+  unpack(mode, Array.isArray(names) && names.length === LENGTH ? waits(withCuts(fromNames(names), saved.cuts?.[mode])) : emptyLine());
 }
 if (drill) {
   lines.drill = [...drill.draft];
@@ -157,12 +161,17 @@ if (drill) {
 }
 function saveLines() {
   if (drill) return; // a drill starts afresh each time
-  const names = {};
+  const names = {}, cuts = {};
   const refused = blocked();
   for (const each in lines) {
-    names[each] = pack(each, lines[each].map((n, i) => (n && !(each === mode && i === state.selected && refused) ? n : null))).map((n) => n?.name ?? null);
+    const kept = lines[each].map((n, i) => (n && !(each === mode && i === state.selected && refused) ? n : null)), row = pack(each, kept);
+    names[each] = row.map((n) => n?.name ?? null);
+    if (!mixed) continue;
+    // Only when the names alone would give other notes, for instance two quarters of the same pitch in place of a half.
+    const plain = florids.fromRow(ex, waits(fromNames(names[each])));
+    if (shapeOf(plain.slots, plain.line) !== shapeOf(rhythms[each], kept)) cuts[each] = cutsOf(row);
   }
-  store.set('lines.' + ex.id, names);
+  store.set('lines.' + ex.id, Object.keys(cuts).length ? { ...names, cuts } : names);
 }
 
 // ------------------------------------------------------- what is going on
@@ -187,7 +196,7 @@ const openTest = () => mode === 'test' && !state.result && state.view === 'mine'
 
 const passed = () => Boolean(state.result) && !state.result.mistakes.length;
 // While you repair a line: is it still the one with the mistakes?
-const repaired = () => Boolean(drill) && !finding() && (line().some((n, i) => n?.name !== drill.draft[i]?.name) || line().length !== drill.draft.length || JSON.stringify(rhythms[mode]) !== JSON.stringify(drill.slots));
+const repaired = () => Boolean(drill) && !finding() && (line().some((n, i) => n?.name !== drill.draft[i]?.name) || line().length !== drill.draft.length || (mixed && shapeOf(rhythms[mode], line()) !== shapeOf(drill.slots, drill.draft)));
 
 // In guided mode: the reasons why the note in the selected bar can't stay, or null.
 function blocked() {
@@ -223,11 +232,11 @@ function nextTo(i, direction) {
   return trio ? i + direction : Math.max(0, places().findIndex((s) => s.bar === Math.min(places().at(-1).bar, bar + direction)));
 }
 
-function select(bar) {
+function select(bar, goingOn = false) {
   if (drill) drill.asking = drill.fine = null;
   if (bar !== state.selected) dropBlocked();
   state.selected = state.explain = Math.max(0, Math.min(LAST(), bar));
-  takeLength();
+  takeLength(goingOn);
   draw();
   score.center(state.selected);
   $('.score-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // on a phone it may have scrolled away
@@ -236,14 +245,21 @@ function select(bar) {
 
 // ------------------------------- the length of the notes, when you choose it
 
-// On a note that is there, the buttons show and change its length. In an empty place they set the length of the next one.
+// On a note that is there, the buttons show and change its length. In an empty place or on a rest they set the length of what you
+// write next. All of it is described in docs/note-entry.md.
 const cellHere = (i = state.selected) => cellOf(myPlaces()[i]);
-const lengthHere = () => (line()[state.selected] || isRest(state.selected) ? sizeOf(myPlaces()[state.selected]) : Math.min(state.size, roomAt(cellHere())));
-function takeLength() {
+const lengthHere = () => (line()[state.selected] ? sizeOf(myPlaces()[state.selected]) : fitting(state.size, cellHere()));
+const LENGTHS = [8, 4, 2, 1]; // without a dot
+// goingOn: you have just written something, and what you chose for it stays chosen, unless a note is there.
+function takeLength(goingOn = false) {
   const i = state.selected;
-  if (isFree(i) && (line()[i] || isRest(i))) state.size = inTwo ? lengthHere() : [8, 4, 2, 1].find((size) => size <= lengthHere()); // a dotted note comes about by itself
+  if (!isFree(i) || (goingOn && isRest(i))) return;
+  if (line()[i] || isRest(i)) state.size = sizeOf(myPlaces()[i]);
   // As long as you copy the other voice, the length of the next note is known.
-  else if (inTwo && guided() && isFree(i)) state.size = Math.min(8, imitation.lengthToCome(mine(), line(), i) ?? Math.min(4, state.size));
+  else if (inTwo && guided()) {
+    const copied = imitation.lengthToCome(mine(), line(), i);
+    if (copied) state.size = [...LENGTHS, dotted(4), dotted(2)].includes(copied) ? copied : LENGTHS.find((size) => size <= copied);
+  }
 }
 
 // Puts a note, a rest or null in the line and works out the places again. Returns the place where it now stands.
@@ -252,16 +268,12 @@ function putNote(n, bar, size) {
     line()[bar] = n;
     return bar;
   }
-  if (trio) {
-    const written = florids.putIn(mine(), line(), bar, n, size);
-    [lines[mode], rhythms[mode]] = [written.line, written.ex.slots];
-    return written.place;
-  }
-  const cell = cellHere(bar), old = line()[bar] || isRest(bar) ? sizeOf(myPlaces()[bar]) : 0;
-  unpack(mode, put(put(pack(mode, line()), cell, old, null), cell, size ?? (old || state.size), n));
-  return placeAt(cell);
+  const written = florids.putIn(mine(), line(), bar, n, size);
+  [lines[mode], rhythms[mode]] = [written.line, written.ex.slots];
+  return written.place;
 }
 const placeAt = (cell, voice) => myPlaces().findIndex((slot) => slot.voice === voice && cellOf(slot) <= cell && cell < cellOf(slot) + sizeOf(slot));
+const endAt = (place) => cellOf(myPlaces()[place]) + sizeOf(myPlaces()[place]);
 
 // The first bar gets its rests. Returns where the note in this place is now.
 function restUntil(bar) {
@@ -270,34 +282,40 @@ function restUntil(bar) {
   return placeAt(cell, voice);
 }
 
-// After a quarter rest at the beginning a half note doesn't fit yet, but the line can wait for the third beat.
-const canWait = (i = state.selected) => !inTwo && isFree(i) && before(i) === -1 && !line()[i] && cellHere(i) === 2;
-function waitForHalf() {
-  if (!isRest(state.selected)) {
-    remember();
-    state.selected = putNote(REST, state.selected, 2);
-    state.result = null;
-    saveLines();
-    stopPlaying();
-  }
-  state.size = 4;
-  select(state.selected + 1);
-  setLength(4); // when a shorter note stands there already
-}
+const canWrite = () => mixed && state.view === 'mine' && !finding() && isFree(state.selected);
 
 function setLength(size) {
-  if (!isFree(state.selected) || state.view !== 'mine' || finding()) return;
-  if (size === 4 && canWait()) return waitForHalf();
-  if (size > roomAt(cellHere())) return;
+  if (!canWrite() || size > roomAt(cellHere())) return;
+  const n = line()[state.selected], changes = n && size !== lengthHere();
   state.size = size;
-  const n = isRest(state.selected) ? REST : line()[state.selected];
-  if (n && size !== lengthHere()) {
+  if (changes) {
     remember();
     state.selected = state.explain = putNote(n, state.selected, size);
     state.result = null;
     saveLines();
     stopPlaying();
   }
+  draw();
+}
+
+const withDot = () => dotted(lengthHere()) ?? Infinity; // or without it again
+const setDot = () => canWrite() && setLength(withDot());
+
+// Which note does the tie button change? The selected one when it repeats the note before it, or else the note after it does.
+function tieHere() {
+  const l = line(), slots = myPlaces();
+  return [state.selected, state.selected + 1].find((i) => i > 0 && l[i] && !isGiven(i) && l[i - 1]?.midi === l[i].midi
+    && slots[i - 1].voice === slots[i].voice && endAt(i - 1) === cellOf(slots[i])) ?? -1;
+}
+function setTie() {
+  const i = canWrite() ? tieHere() : -1;
+  if (i < 0) return;
+  remember();
+  const { again, held, ...plain } = line()[i];
+  line()[i] = { ...plain, [tied(line(), i) ? 'again' : 'held']: true };
+  state.result = null;
+  saveLines();
+  stopPlaying();
   draw();
 }
 
@@ -315,11 +333,9 @@ function write(n, { bar = state.selected } = {}) {
   remember();
   const told = Boolean($('#mode-help.task'));
   const free = isFree(bar), { voice } = myPlaces()[bar];
-  const end = free && cellHere(bar) + (line()[bar] || isRest(bar) ? sizeOf(myPlaces()[bar]) : Math.min(state.size, roomAt(cellHere(bar))));
-  const second = free && cellHere(bar) % 2 === 1;
   bar = state.selected = state.explain = putNote(n, bar);
   if (mixed && !inTwo) bar = state.selected = state.explain = restUntil(bar);
-  if (second) state.size = 2; // after two eighth notes comes something longer
+  const end = free && endAt(bar);
   state.result = null;
   saveLines();
   stopPlaying();
@@ -331,7 +347,7 @@ function write(n, { bar = state.selected } = {}) {
     const after = free ? myPlaces().findIndex((slot) => slot.voice === voice && cellOf(slot) >= end) : Math.min(LAST(), bar + 1);
     // At the end of one voice it goes on with the other.
     state.selected = ex.melody && empty > 0 ? empty : trio && (after === bar || places()[after].voice !== places()[bar].voice) ? emptyPlaces()[0] ?? after : after;
-    takeLength();
+    takeLength(true);
   }
   draw();
   score.center(state.selected);
@@ -339,20 +355,19 @@ function write(n, { bar = state.selected } = {}) {
   if (guided()) $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
-// A rest is as long as the note would be.
+// A rest gets the length you chose, or that of the note it replaces. The same rest once more takes it away.
 function writeRest() {
   const { selected } = state;
-  if (!mixed || state.view !== 'mine' || finding() || !isFree(selected)) return;
-  if (isRest(selected)) return erase();
-  const why = !inTwo && guided() ? judge(mine(), line(), selected, REST).reasons[0] : null;
-  if (why) return notify(t('noRest', { why: markText(why).title }));
+  if (!canWrite()) return;
+  if (isRest(selected) && sizeOf(myPlaces()[selected]) === lengthHere()) return erase();
   notify('');
   remember();
-  const place = putNote(REST, selected, line()[selected] ? undefined : state.size), end = cellOf(myPlaces()[place]) + sizeOf(myPlaces()[place]);
+  const end = cellHere() + lengthHere(), { voice } = myPlaces()[selected];
+  putNote(REST, selected);
   state.result = null;
   saveLines();
   stopPlaying();
-  select(myPlaces().findIndex((slot) => slot.voice === myPlaces()[place].voice && cellOf(slot) >= end));
+  select(myPlaces().findIndex((slot) => slot.voice === voice && cellOf(slot) >= end), true);
 }
 
 function erase() {
@@ -913,7 +928,7 @@ function barParts(i) {
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength') + (canWait(i) ? ' ' + t('halfWaits') : cellHere(i) % 4 === 2 ? ' ' + t('halfOnBeat') : '')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
+    return [heading(''), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (inTwo) return pairParts(i, heading, back);
@@ -1331,8 +1346,13 @@ function drawControls() {
   $('#lengths').hidden = !mixed || finding();
   if (mixed && !reading) {
     press($$('[data-size]'), (b) => isFree(state.selected) && Number(b.dataset.size) === lengthHere());
-    $$('[data-size]').forEach((b) => (b.disabled = !isFree(state.selected) || (Number(b.dataset.size) > roomAt(cellHere()) && !(b.dataset.size === '4' && canWait()))));
-  } else if (mixed) $$('[data-size]').forEach((b) => (b.disabled = true));
+    $$('[data-size]').forEach((b) => (b.disabled = !isFree(state.selected) || Number(b.dataset.size) > roomAt(cellHere())));
+    const tie = tieHere();
+    press([$('#dot')], () => isFree(state.selected) && withDot() < lengthHere());
+    press([$('#tie')], () => tie >= 0 && tied(line(), tie));
+    $('#dot').disabled = !isFree(state.selected) || withDot() > roomAt(cellHere());
+    $('#tie').disabled = !isFree(state.selected) || tie < 0;
+  } else if (mixed) $$('#lengths button').forEach((b) => (b.disabled = true));
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
   $('#tools').hidden = $('#fold').hidden = finding() || looking();
   $('#clear').hidden = Boolean(drill);
@@ -1515,6 +1535,8 @@ $$('#voices button').forEach((b) => (b.onclick = () => {
   replay();
 }));
 $('#rest').onclick = writeRest;
+$('#dot').onclick = setDot;
+$('#tie').onclick = setTie;
 $$('[data-size]').forEach((b) => (b.onclick = () => setLength(Number(b.dataset.size))));
 $$('[data-alter]').forEach((b) => (b.onclick = () => alter(Number(b.dataset.alter))));
 $('#delete').onclick = erase;
@@ -1560,7 +1582,7 @@ document.addEventListener('keydown', (e) => {
     '+': () => alter(1, true), '=': () => alter(1, true), '#': () => alter(1, true),
     '-': () => alter(-1, true),
     ...(trio && { v: () => selectVoice() }), // the same bar in your next voice
-    ...(mixed && { 1: () => setLength(8), 0: writeRest }),
+    ...(mixed && { 1: () => setLength(8), 0: writeRest, '.': setDot, t: setTie }),
     ...(mixed && { 2: () => setLength(4), 4: () => setLength(2), 8: () => setLength(1) }),
   };
   if (!onButton) {
@@ -1603,7 +1625,7 @@ function placeTools() {
   // The sound stands beside the speed. On a phone there is no room for it, so there it is in Options.
   if (sideways.matches || narrow.matches) $('#options .menu').prepend(...$$('#options .tempo'), $('#sound-label'));
   else $('.tempo').after($('#sound-label'));
-  if (sideways.matches) $('#options .menu').append($('#clear'));
+  if (sideways.matches || (mixed && narrow.matches)) $('#options .menu').append($('#clear')); // beside the note lengths there is no room for it
   else $('#tools').append($('#clear'));
   showTop(false);
 }
