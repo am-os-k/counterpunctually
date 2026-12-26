@@ -29,7 +29,7 @@ fakes = await startFakes(home);
 const browser = await openBrowser();
 // When new work has just come in, the app may be reloading itself. Firefox and WebKit then break off the reload of the test, and the page is loaded again all the same.
 const reload = (page) => page.reload().catch((error) => {
-  if (!/NS_BINDING_ABORTED|Navigation canceled by policy check/.test(error.message)) throw error;
+  if (!/NS_BINDING_ABORTED|Navigation canceled by policy check|Frame load interrupted/.test(error.message)) throw error;
   return page.waitForLoadState();
 });
 const problems = [];
