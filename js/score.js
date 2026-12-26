@@ -367,13 +367,14 @@ export class Score {
   // What stands on the staves, from the top down, for js/export.js. "place" is where a note of your own stands in the line.
   voices() {
     const whole = Array.from({ length: this.slots.at(-1).bar + 1 }, (_, bar) => ({ bar, at: 0, length: 1 }));
-    return this.staves.map(({ notes, clef, from, ties, slots = from === undefined ? whole : this.slots }) => ({
-      clef, own: from !== undefined,
-      notes: slots.map((slot, k) => ({
-        n: notes[k], start: slot.bar * this.clock.span + slot.at, length: slot.length, rest: slot.rest,
-        tied: Boolean(from === undefined ? ties?.[k] : this.picture.ties?.[from + k]), place: from === undefined ? undefined : from + k,
-      })),
-    }));
+    const time = ({ bar, at, length }) => ({ start: bar * this.clock.span + at, length });
+    return this.staves.map(({ notes, clef, from, ties, slots = from === undefined ? whole : this.slots }) => {
+      const written = slots.map((slot, k) => ({
+        ...time(slot), n: notes[k], tied: Boolean(from === undefined ? ties?.[k] : this.picture.ties?.[from + k]), place: from === undefined ? undefined : from + k,
+      })).filter(({ n }) => n);
+      const rests = whole.flatMap(({ bar }) => this.rests(slots, bar)).map((slot) => ({ ...time(slot), rest: true }));
+      return { clef, own: from !== undefined, notes: [...written, ...rests].sort((a, b) => a.start - b.start) };
+    });
   }
 
   // On a narrow screen, bring a bar to the middle.

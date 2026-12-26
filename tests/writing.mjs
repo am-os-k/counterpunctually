@@ -282,6 +282,28 @@ try {
     assert.equal(midiName, 'fifth-species-fux5-d-above.mid');
     assert.equal(file.subarray(0, 4).toString(), 'MThd');
     assert.equal(file[11], 3, 'the tempo and two voices');
+    // The same pitch twice in a bar: two notes, or one when they are tied. With a dot and a rest.
+    await go('fifth-species/fux5-e-above');
+    await page.click('[data-mode=practice]');
+    await key('2');
+    await key('b');
+    for (const name of ['4', '.', 'c', '8', 'c', '4', '0']) await key(name);
+    const pieces = async () => {
+      const bar = String((await save('score'))[1]).split('<measure ')[2];
+      return bar.split('<note>').slice(1).map((n) => [/<step>(.)/.exec(n)?.[1] ?? 'r', /<type>(\w+)/.exec(n)?.[1], n.includes('<dot/>') && 'dot', n.includes('type="start"') && 'tie'].filter(Boolean).join(' '));
+    };
+    const strikes = async () => { // how often a note begins in the first track with notes
+      const file = (await save('midi'))[1], begin = file.indexOf('MTrk', file.indexOf('MTrk') + 4);
+      return file.subarray(begin, file.indexOf('MTrk', begin + 4)).filter((b, i, all) => b === 72 && all[i + 1] === 80).length;
+    };
+    assert.deepEqual(await pieces(), ['C quarter dot', 'C eighth', 'r quarter', 'r quarter']);
+    const apart = await strikes();
+    await key('ArrowLeft');
+    await key('ArrowLeft');
+    await page.click('#tie');
+    await shot('save-tied');
+    assert.deepEqual(await pieces(), ['C quarter dot tie', 'C eighth', 'r quarter', 'r quarter']);
+    assert.equal(await strikes(), apart - 1, 'held on, it sounds once');
     await go('first-species/fux-e-above');
     assert.ok(await page.isDisabled('[data-save=midi]'), 'nothing to save yet');
   });
