@@ -1,6 +1,6 @@
 // The More menu at the top of every page: what's new, progress, installing and feedback. A new version shows here too.
 
-import { $, el, load, loadHtml, fill, openDialog, pathHere } from './page.js';
+import { $, el, load, loadHtml, fill, openDialog, giveFile, pathHere } from './page.js';
 import { allEntries, makeBackup, readBackup, restore } from './store.js';
 import { loadUpdate, updateReady } from './install.js';
 import { CHANNEL, OWN_ADDRESSES } from './build.js';
@@ -140,16 +140,7 @@ function showProgress() {
 async function saveFile() {
   const now = new Date();
   const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-  const file = new File([JSON.stringify(makeBackup(allEntries(), version), null, 1)], `counterpunctually-progress-${day}.json`, { type: 'application/json' });
-  // On a phone the share sheet is the way to keep a file.
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); return; } catch (error) { if (error.name === 'AbortError') return; }
-  }
-  const link = el('a');
-  link.href = URL.createObjectURL(file);
-  link.download = file.name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  await giveFile(new File([JSON.stringify(makeBackup(allEntries(), version), null, 1)], `counterpunctually-progress-${day}.json`, { type: 'application/json' }));
 }
 
 function showFeedback() {

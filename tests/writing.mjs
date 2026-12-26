@@ -263,6 +263,27 @@ try {
     await shot('fifth-species');
   });
 
+  await step('a line is saved as a score and as a MIDI file', async () => {
+    const save = async (kind) => {
+      await page.click('#options summary');
+      const [download] = await Promise.all([page.waitForEvent('download'), page.click(`[data-save=${kind}]`)]);
+      return [download.suggestedFilename(), readFileSync(await download.path())];
+    };
+    await page.click('#options summary');
+    await shot('save-as');
+    await page.keyboard.press('Escape');
+    const [scoreName, score] = await save('score');
+    assert.equal(scoreName, 'fifth-species-fux5-d-above.musicxml');
+    assert.match(String(score), /<part-name>Your line<\/part-name>.*\n.*<part-name>Cantus firmus</);
+    assert.equal(String(score).match(/<measure /g).length, 2 * 11);
+    const [midiName, file] = await save('midi');
+    assert.equal(midiName, 'fifth-species-fux5-d-above.mid');
+    assert.equal(file.subarray(0, 4).toString(), 'MThd');
+    assert.equal(file[11], 3, 'the tempo and two voices');
+    await go('first-species/fux-e-above');
+    assert.ok(await page.isDisabled('[data-save=midi]'), 'nothing to save yet');
+  });
+
   await step('three voices: both lines of Fux on the piano, and Check', async () => {
     await go('three-voices-first-species/d-upper');
     await page.click('[data-mode=practice]');
@@ -609,6 +630,9 @@ try {
         await page.tap('#options summary');
         await keepsFocus('#sound');
         if (path.startsWith('first')) await shot('phone-sound-' + viewport.width);
+        await page.locator('[data-save=midi]').scrollIntoViewIfNeeded();
+        const button = await page.locator('[data-save=midi]').boundingBox();
+        assert.ok(button.x >= 0 && button.x + button.width <= viewport.width && button.y + button.height <= viewport.height, 'a line can be saved');
         await page.selectOption('#sound', 'organ');
         assert.equal(await page.evaluate(() => document.activeElement === document.body), true, 'afterwards the keys belong to the exercise');
         await page.selectOption('#sound', 'piano');

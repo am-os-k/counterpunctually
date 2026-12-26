@@ -20,8 +20,9 @@ import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, rowOf, placesOf, comesIn, put,
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksIn } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
+import { toMidi, toMusicXml } from './export.js';
 import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
-import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
+import { $, $$, store, el, fill, giveFile, isDrill, markPassed, startPage } from './page.js';
 import { ui, words, lessons, faulty, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, ruleSource, onward, t } from './content.js';
 import { drawPath } from './path.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
@@ -639,6 +640,34 @@ const playFrom = () => (wholeBar() ? barStart(state.selected) : state.selected);
 const replay = () => state.playing !== null && startPlaying(state.playing, state.loopFrom);
 
 const togglePlaying = () => (state.playing === null ? startPlaying() : stopPlaying());
+
+// ----------------------------------------------------------------- saving
+
+// The line that you look at, with the voices around it, as a file for another program. See js/export.js.
+function saveAs(kind) {
+  const refused = state.view === 'mine' && blocked(); // a note that can't stay isn't saved either
+  const other = playVoice === 'swapped'; // then the version that you hear
+  const staves = score.voices().map((voice, k) => ({ ...voice, notes: voice.notes.filter(({ place }) => !(refused && place === state.selected)), name: partName(k) }));
+  const parts = ex.swapped ? staves.filter((voice, k) => k === 1 || voice.own !== other) : staves;
+  const view = state.view === 'mine' ? '' : ` (${viewName()})`;
+  const { begin, end, span } = score.clock;
+  const piece = {
+    title: `${stepOf(chosen).subject.title}: ${titleOf(chosen)}${view}`, about: $('#source').textContent, signature: ex.signature,
+    begin, end, span, beat: inChorale ? 1 / 4 : 1 / 2, bpm: settings.bpm, sound: settings.sound, parts,
+  };
+  const name = [chosen.address.replaceAll('/', '-'), { fux: 'answer', draft: 'mistakes' }[state.view], ex.swapped && other && 'swapped'].filter(Boolean).join('-');
+  return giveFile(kind === 'midi' ? new File([toMidi(piece)], name + '.mid', { type: 'audio/midi' })
+    : new File([toMusicXml(piece)], name + '.musicxml', { type: 'application/vnd.recordare.musicxml+xml' }));
+}
+const viewName = () => { const [button] = $$('#views [aria-pressed=true]'); return button.getAttribute('aria-label') ?? button.textContent; };
+// Whose line staff k has, counted from the top.
+function partName(k) {
+  const firmus = ui.staffNames.cantus.replace('|', ' ');
+  if (ex.swapped) return k === 1 ? firmus : playVoice === 'swapped' ? t('swapped') : viewName(); // the cantus stands in the middle
+  if (!trio) return ex.cantus && (k === 0) !== ex.above ? firmus : viewName();
+  const name = ex.names.filter((_, voice) => shown().tracks[voice].length)[k]; // a chorale can have only the tune and the bass
+  return name === ex.firmus ? firmus : t(name);
+}
 
 // ---------------------------------------------------------------- drawing
 
@@ -1331,6 +1360,7 @@ function drawControls() {
   $('#undo').disabled = reading || !state.undo.some((u) => u.mode === mode);
   $('#clear').disabled = reading || !hasOwnNotes();
   $('#voices').hidden = !ex.cantus;
+  $$('[data-save]').forEach((b) => (b.disabled = finding() || (!reading && !drill && !hasOwnNotes())));
   $('#piano').hidden = !settings.piano || finding() || looking();
   $('#fold').textContent = t(settings.piano ? 'fold' : 'keyboard'); // the triangle comes from style.css
   $('#fold').setAttribute('aria-expanded', settings.piano);
@@ -1490,6 +1520,7 @@ $$('[data-alter]').forEach((b) => (b.onclick = () => alter(Number(b.dataset.alte
 $('#delete').onclick = erase;
 $('#undo').onclick = undo;
 $('#clear').onclick = () => { clear(); $('#options').open = false; };
+$$('[data-save]').forEach((b) => (b.onclick = () => { $('#options').open = false; saveAs(b.dataset.save); }));
 $('#next').onclick = next;
 $('#check').onclick = () => (finding() ? sayHere() : looking() ? $('[data-view=mine]').click() : runCheck());
 $('#revert').onclick = revert;

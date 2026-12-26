@@ -358,6 +358,18 @@ export class Score {
     return { bar, note: step > 0 ? inKey(this.picture.signature, step) : null, onOwnStaff };
   }
 
+  // What stands on the staves, from the top down, for js/export.js. "place" is where a note of your own stands in the line.
+  voices() {
+    const whole = Array.from({ length: this.slots.at(-1).bar + 1 }, (_, bar) => ({ bar, at: 0, length: 1 }));
+    return this.staves.map(({ notes, clef, from, ties, slots = from === undefined ? whole : this.slots }) => ({
+      clef, own: from !== undefined,
+      notes: slots.map((slot, k) => ({
+        n: notes[k], start: slot.bar * this.clock.span + slot.at, length: slot.length, rest: slot.rest,
+        tied: Boolean(from === undefined ? ties?.[k] : this.picture.ties?.[from + k]), place: from === undefined ? undefined : from + k,
+      })),
+    }));
+  }
+
   // On a narrow screen, bring a bar to the middle.
   center(i) {
     const target = this.middle(i) * this.scale - this.box.clientWidth / 2;

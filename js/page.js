@@ -80,3 +80,15 @@ export async function startPage(ui, onTheme = () => {}) {
   await startMenu();
   startApp();
 }
+
+// Gives someone a file. On a phone the share sheet is the way to keep one.
+export async function giveFile(file) {
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  const link = el('a');
+  link.href = URL.createObjectURL(file);
+  link.download = file.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
