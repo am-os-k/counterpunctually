@@ -41,7 +41,8 @@ export const isTie = (slots, line, i) => i > 0 && slots[i].at === 0 && Boolean(l
 const ties = (ex, i, from, to) => held(ex) && ex.slots[i].at === 0 && from.midi === to.midi;
 
 // Fux's close has the home note held over: a seventh above or a second below, which steps down to the
-// leading note. That needs a melody whose third note from the end agrees with the home note.
+// leading note. That needs a melody whose third note from the end agrees with the home note on the side of your line:
+// against a D, the G above it is a fourth, but the G below it a fifth.
 export function heldClose(ex, cantus, n) {
   const home = ex.cantus.at(-1), iv = interval(cantus, n);
   if (n.step % 7 !== home.step % 7) return false;
@@ -49,7 +50,10 @@ export function heldClose(ex, cantus, n) {
 }
 export function closeCanBeHeld(ex) {
   const [before, second, home] = ex.cantus.slice(-3);
-  return ex.cantus.length > 2 && second.step === home.step + 1 && interval(before, home).kind !== 'dissonant';
+  if (ex.cantus.length < 3 || second.step !== home.step + 1) return false;
+  const [low, high] = ex.above ? [before, home] : [home, before];
+  const octaves = Math.max(0, Math.ceil((low.midi - high.midi) / 12));
+  return interval(low, fromStep(high.step + 7 * octaves, high.alter)).kind !== 'dissonant';
 }
 
 // In Aeolian the step up to the raised note is raised as well: F sharp, G sharp, A (Fux, p. 62).

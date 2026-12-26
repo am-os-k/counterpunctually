@@ -83,10 +83,14 @@ test('of the known pieces only what the app writes itself gets in, and unknown o
     'lines.../x': { value: line('D4'), changed: 1 },
     theme: { value: 'dark', changed: 1 },
     sync: { value: { code: 'x' }, changed: 1 },
+    'melody.d4f4e4d4': { value: true, changed: 2 },
+    'melody.h4': { value: true, changed: 2 },
+    'melody.d4e4d4': { value: '<b>', changed: 2 },
     'compositions.7': { value: { from: 'the future' }, changed: 9 },
   };
   assert.deepEqual(readBackup(JSON.stringify(makeBackup(entries, '1'))), {
     'lines.own-1': { value: { practice: ['D4'] }, changed: 0 },
+    'melody.d4f4e4d4': { value: true, changed: 2 },
     'compositions.7': { value: { from: 'the future' }, changed: 9 },
   });
 });
@@ -99,8 +103,10 @@ test('files of every format still open, and the newest format is written as in i
   const newest = JSON.parse(files.find((text) => JSON.parse(text).format === FORMAT)).entries;
   for (const text of files) assert.deepEqual(readBackup(text), newest);
   const kinds = (code) => new Set([...code.matchAll(/store\.set\('([a-z]+)/g)].map((m) => m[1]));
-  const written = new Set(['page', 'content', 'app', 'lesson', 'quizpage'].flatMap((name) => [...kinds(readFileSync(new URL(`../js/${name}.js`, import.meta.url), 'utf8'))]));
-  assert.deepEqual([...written].sort(), [...new Set(Object.keys(newest).map((key) => key.split('.')[0]))].sort(), 'the example has every kind of piece the app writes');
+  const written = new Set(['page', 'content', 'app', 'lesson', 'quizpage', 'mine'].flatMap((name) => [...kinds(readFileSync(new URL(`../js/${name}.js`, import.meta.url), 'utf8'))]));
+  // A new kind of piece needs no new format, because older versions keep it as it is. Those that came after the example:
+  const later = ['melody'];
+  assert.deepEqual([...written].sort(), [...new Set(Object.keys(newest).map((key) => key.split('.')[0])), ...later].sort(), 'the example has every kind of piece the app writes');
 });
 
 test('a line with rests stays whole in a progress file', () => {

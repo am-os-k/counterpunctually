@@ -616,6 +616,30 @@ try {
     await shot('quiz');
   });
 
+  await step('questions by ear: listen, miss one, and go on until all are right', async () => {
+    for (const place of ['fourth-species/hear-suspension', 'four-voices-third-species/hear-figure']) {
+      await go(place);
+      await page.waitForSelector('.listen');
+      assert.ok(!(await page.isVisible('.example-score')), 'no notes before the answer');
+      await page.click('.listen');
+      await heard();
+      let missed = 0, asked = 0;
+      while (await page.locator('.reasons button').count()) {
+        assert.ok(asked++ < 100, 'it ends');
+        const buttons = page.locator('.reasons button');
+        await buttons.nth(Math.floor(Math.random() * await buttons.count())).click();
+        await page.waitForSelector('.example-score svg');
+        missed += await page.locator('.reasons .missed').count();
+        const said = await page.textContent('.quiz-panel p');
+        assert.match(said, /(Fig|p)\. \d+, from bar \d+/);
+        assert.ok(!said.includes('undefined'), said);
+        await page.click('.quiz-panel > button.main');
+      }
+      assert.equal(asked, 8 + missed, 'a question you miss comes back');
+      await page.waitForSelector('.quiz-panel .onward a');
+    }
+  });
+
   await step('a lesson: examples play, questions answer', async () => {
     await go('cantus-firmus/ideas');
     await page.waitForSelector('.answers button');
@@ -651,6 +675,65 @@ try {
     assert.equal(await page.locator('select.sound').last().inputValue(), 'harpsichord', 'the other examples follow');
     await shot('lesson');
     await page.locator('.example select.sound').first().selectOption('piano');
+  });
+
+  await step('a melody of your own is the cantus firmus in every species, and can be removed and put back', async () => {
+    const mine = ['D4', 'E4', 'F4', 'D4', 'G4', 'B4', 'A4', 'F4', 'G4', 'E4', 'D4'], id = 'mine-d4e4f4d4g4b4a4f4g4e4d4';
+    await go('second-species/melodies');
+    assert.match(await text('#own-melodies'), /Write one/);
+    await page.click('#own-melodies a');
+    await page.waitForURL(home + 'cantus-firmus/own-1');
+    await page.click('[data-mode=practice]');
+    for (const name of [...mine.slice(0, -2), 'G4', 'D4']) await piano(name); // a leap into the last note
+    await page.click('#check');
+    assert.equal(await page.locator('#panel button:has-text("Write against this melody")').count(), 0, 'not with a mistake in it');
+    await key('ArrowRight'); // the selection stands on the last bar
+    for (let bar = await selected(); bar > 10; bar--) await key('ArrowLeft');
+    await piano('E4');
+    await page.click('#check');
+    await shot('mine-finished');
+    await page.click('#panel button:has-text("Write against this melody")');
+    await page.waitForURL(home + 'first-species/melodies#own-melodies');
+    await page.waitForSelector('#own-melodies .example svg');
+    await shot('mine-list');
+    await page.click('#own-melodies a:has-text("Line above")');
+    await page.waitForURL(home + 'exercise.html?exercise=' + id + '-above');
+    await page.waitForSelector('#score svg');
+    assert.equal(await text('#title'), 'Your Dorian melody, line above');
+    // Guided mode, from the first note to the last, with the first green note each time.
+    await page.click('[data-mode=guided]');
+    for (let bar = 0; bar < mine.length; bar++) {
+      const green = page.locator('#piano .allowed').first(), black = (await green.getAttribute('class')).includes('black');
+      await green.click({ position: { x: 8, y: black ? 20 : 80 } });
+      await page.click('#next');
+    }
+    await page.waitForSelector('#panel h2.good');
+    await shot('mine-done');
+    assert.match(await text('#panel'), /no answer by a teacher/);
+    await page.click('#ahead a');
+    await page.waitForURL(home + 'first-species/melodies#own-melodies');
+    assert.match(await page.locator('#own-melodies a:has-text("Line above")').textContent(), /✓/);
+    for (const [path, exercise] of [['fifth-species/melodies', `fifth-${id}-above`], ['three-voices-first-species/melodies', `trio-${id}-upper`], ['four-voices-fifth-species/melodies', `quartet5-${id}-first`], ['swapping-voices/melodies', `swap-${id}-above`]]) {
+      await go(path);
+      await page.locator('#own-melodies .write a').first().click();
+      await page.waitForURL(home + 'exercise.html?exercise=' + exercise);
+      await page.waitForSelector('#score svg');
+      await shot('mine-' + exercise.split('-')[0]);
+    }
+    await go('second-species/melodies');
+    await page.click('#own-melodies button:has-text("Remove")');
+    assert.ok(!(await page.isVisible('#own-melodies .example')));
+    await page.click('#own-melodies button:has-text("Put it back")');
+    await go('second-species/melodies');
+    await page.click('#own-melodies button:has-text("Remove")');
+    await go('second-species/melodies');
+    assert.match(await text('#own-melodies'), /Write one/);
+    // A close that no line can have: C, E, D.
+    await page.evaluate(() => { localStorage.setItem('cc.melody.d4f4e4d4g4f4a4g4c4e4d4', 'true'); });
+    await go('first-species/melodies');
+    assert.match(await text('#own-melodies'), /needs C♯, and your melody has C/);
+    assert.equal(await page.locator('#own-melodies .write a').count(), 0);
+    await shot('mine-no-close');
   });
 
   await step('the dark theme', async () => {
