@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.51.1 (26 December 2026)
+
+- Guided mode: the colour of the notes on offer says only whether the note fits. With an unusual length, such as a half note on the second beat, they were all yellow. The remark on the length now stands in the panel.
+
 ## 0.51.0 (26 December 2026)
 
 - Every species in two, three and four voices has a step "By ear", before the mistakes. You hear a bar or two by Fux, Bellermann and others, and name the passing note, figure, suspension, rhythm or chord. The notes appear after your answer. 27 sets of questions.
