@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.42.0 (26 December 2026)
+
+- Harmony is now an optional side branch below the main path, marked as a work in progress. The main path goes from imitation straight on to canon. Addresses and progress stay the same.
+- The live version leaves out subjects with "betaOnly".
+
 ## 0.41.0 (25 December 2026)
 
 - Find the mistakes: a small label at each staff says which voice is the cantus firmus and whose line the other one is.
