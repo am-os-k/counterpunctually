@@ -710,7 +710,7 @@ function drawScore() {
   const editing = state.view === 'mine' && state.playing === null;
   const showHints = guided() && settings.hints && editing && ((!l[state.selected] && !(inTwo && isRest(state.selected))) || bad);
   const copy = inTwo && !hidden ? imitation.copied(shown(), l) : null; // the melody that both voices have
-  const hints = showHints ? allowedNow().map((n) => ({ ...n, look: remarksOn(state.selected, n).length > 0 })) : [];
+  const hints = showHints ? allowedNow().map((n) => ({ ...n, look: remarksOn(state.selected, n).some(aboutNote) })) : [];
 
   score.draw({
     fitHeight: sideways.matches,
@@ -856,6 +856,13 @@ function allowedNow() {
   return mixed || trio ? openAt(mine(), without, state.selected) : openNotes(ex, without)[state.selected];
 }
 
+// The colour of a note says whether the note itself fits. What is unusual about its length stands in the panel.
+const aboutNote = (m) => !florid.ABOUT_LENGTHS.includes(m.id);
+function lengthRemarks() {
+  const [first, ...others] = allowedNow().map((n) => remarksOn(state.selected, n).filter((m) => !aboutNote(m)));
+  return first?.filter((m) => others.every((marks) => marks.some((x) => x.id === m.id))) ?? [];
+}
+
 // What is worth another look when this allowed note stands in place i of the line, also because of the notes after it.
 function remarksOn(i, n, l = line()) {
   if (mixed) return judge(mine(), l, i, n).weak; // there the places change with the note
@@ -928,7 +935,8 @@ function barParts(i) {
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
+    return [heading(''), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
+      ...(mixed && guided() && settings.hints && isFree(i) ? lengthRemarks().map((m) => markBox(m, 'weak')) : [])];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (inTwo) return pairParts(i, heading, back);
@@ -1418,15 +1426,15 @@ function showTip(event, where) {
   }
   const n = forGuided(where.bar, where.note);
   const base = lineFor(where.bar);
-  const verdict = judge(mine(), base, where.bar, n);
+  const verdict = judge(mine(), base, where.bar, n), remarks = verdict.weak.filter(aboutNote);
   const from = base[before(where.bar)];
   const lowest = trio ? three.bassOf(chordOf(base.map((old, i) => (i === where.bar ? n : old)), where.bar)) : ex.cantus && under(where.bar);
   const fits = lowest && lowest !== n ? intervalName(interval(lowest, n)) : from ? moveName(from, n) : '';
-  score.hover(where.bar, n, !verdict.allowed ? 'bad' : verdict.weak.length ? 'look' : 'good');
+  score.hover(where.bar, n, !verdict.allowed ? 'bad' : remarks.length ? 'look' : 'good');
   tip.textContent = verdict.allowed
-    ? [pretty(n) + (fits && ': ' + fits), ...verdict.weak.map((m) => (m.from !== undefined ? whereTo(m) : inBars(m)) + markText(m).title)].join('\n')
+    ? [pretty(n) + (fits && ': ' + fits), ...remarks.map((m) => (m.from !== undefined ? whereTo(m) : inBars(m)) + markText(m).title)].join('\n')
     : `${pretty(n)}: ${markText(verdict.reasons[0]).title}${verdict.reasons[0].bar > where.bar && !trio ? ` (${placeName(where.bar + 1).toLowerCase()})` : ''}`;
-  tip.className = !verdict.allowed ? 'bad' : verdict.weak.length ? 'look' : '';
+  tip.className = !verdict.allowed ? 'bad' : remarks.length ? 'look' : '';
   tip.hidden = false;
   const card = box.parentElement.getBoundingClientRect();
   tip.style.left = Math.min(event.clientX - card.left + 14, card.width - tip.offsetWidth - 8) + 'px';

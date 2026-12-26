@@ -703,7 +703,15 @@ try {
     assert.equal(await begins(), '- - r r C5 C5 C5 C5 A4 A4 A4 A4 - - - -');
     // The score may still be scrolling into view, and then a tap lands beside the button.
     await tapWhenStill('[data-mode=guided]');
+    // The colours are the same for every length, and what is unusual about a half note on the second beat stands in the panel.
+    const green = () => page.locator('.key.allowed:not(.look)').evaluateAll((keys) => keys.map((k) => k.dataset.midi).join());
+    await page.tap('[data-size="2"]');
+    const quarters = await green();
+    assert.ok(quarters && !/weak beat/.test(await text('#panel')));
     await page.tap('[data-size="4"]');
+    assert.equal(await green(), quarters);
+    assert.match(await text('#panel'), /Held from a weak beat/);
+    await shot('phone-guided-half-on-two');
     await piano('A4');
     assert.equal(await begins('guided', 8), '- - A4 A4 A4 A4 - -');
     await tapWhenStill('[data-mode=practice]');

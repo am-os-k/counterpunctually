@@ -114,3 +114,23 @@ for (const [kind, rules, ex] of KINDS) test(`every length from every place in ${
   }
   assert.ok(tried > 150, String(tried));
 });
+
+test('a remark that every note would get is about the length, and leaves the colours alone', () => {
+  let held = 0;
+  for (const [kind, rules, ex] of KINDS.slice(0, 4)) for (const [i, slot] of ex.slots.entries()) {
+    if (slot.bar > 3 || slot.bar >= ex.cantus.length - 1 || (rules === trio5 && slot.voice !== ex.moving) || (rules === imitation && imitation.isGiven(ex, slot))) continue;
+    // The line of the author up to here, and then every length.
+    const upTo = rules.fromRow(ex, rules.toRow(ex, ex.answer.map((n, k) => (k < i || ex.slots[k].voice !== slot.voice ? n : null))));
+    const at = upTo.slots.findIndex((s) => s.voice === slot.voice && cellOf(s) === cellOf(slot));
+    if (at < 0) continue;
+    for (const size of SIZES.filter((s) => s <= CELLS - (cellOf(slot) % CELLS))) {
+      const now = { ...rules.withPlaces(ex, upTo.slots), size };
+      const remarks = rules.candidates(now, at).map((n) => rules.judge(now, upTo.line, at, n)).filter((v) => v.allowed).map((v) => v.weak.map((m) => m.id));
+      if (remarks.length < 4) continue; // of so few it could be chance
+      const shared = remarks[0].filter((id) => remarks.every((ids) => ids.includes(id)));
+      assert.deepEqual(shared.filter((id) => !florid.ABOUT_LENGTHS.includes(id)), [], `${kind}, ${size} in place ${i}`);
+      if (shared.includes('weakHeld')) held++;
+    }
+  }
+  assert.ok(held > 10, 'the remark on a note held from a weak beat is among them');
+});

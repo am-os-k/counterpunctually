@@ -104,6 +104,9 @@ function closeMarks(ex, r, add) {
   } else if (isRaisedLeadingNote(ex, r.n)) add('earlyLeadingNote', 'weak');
 }
 
+// Remarks on the lengths. Every note at that place would get them, so they say nothing about which note to choose.
+export const ABOUT_LENGTHS = ['eighthsPlace', 'eighthAlone', 'weakHeld', 'wholeInside', 'limping', 'restInside', 'restLong', 'restEighth', 'noTies', 'oneSpecies'];
+
 export function rhythmMarks({ r, p, q }, add) {
   // Two eighth notes, on the second or fourth quarter (Fux, p. 76).
   if (size(r) === EIGHTH && place(r) % 2 === 0 && place(r) % HALF < QUARTER) add('eighthsPlace', 'mistake');
