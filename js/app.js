@@ -13,6 +13,7 @@ import * as four from './quartet.js';
 import * as four2 from './quartet2.js';
 import * as imitation from './imitation.js';
 import * as harmony from './harmony.js';
+import { swapPicture } from './swap.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksIn } from './drills.js';
@@ -58,6 +59,12 @@ if (trio && !inTwo) {
     button.dataset.voice = name;
     return button;
   }));
+}
+// With voices that can be swapped, the last button plays the swapped version.
+if (ex.swapped) {
+  const button = el('button', '', t('swapped'));
+  button.dataset.voice = 'swapped';
+  $('#voices').append(button);
 }
 // Bach harmonised some tunes several times. Then each of his versions has a button beside your line.
 if (ex.versions) {
@@ -130,7 +137,7 @@ const emptyLine = () => Array.from({ length: LENGTH }, (_, i) => ex.given?.[i] ?
 // With mixed lengths a stored line is a row of eighth notes. Here it gets its notes and its places.
 function unpack(mode, stored) {
   if (!mixed) return (lines[mode] = stored);
-  ({ slots: rhythms[mode], line: lines[mode] } = trio ? florids.fromRow(ex, stored) : fromGrid(stored));
+  ({ slots: rhythms[mode], line: lines[mode] } = trio ? florids.fromRow(ex, stored) : fromGrid(stored, ex.enters));
 }
 const pack = (mode, line) => (!mixed ? line : trio ? florids.toRow(laid(rhythms[mode]), line) : toGrid(rhythms[mode], line, ex.cantus.length));
 
@@ -509,9 +516,10 @@ function sound(bars, voice = 'both', length = 1.3) {
   }
   const [own, given] = ex.above ? ['upper', 'lower'] : ['lower', 'upper'];
   const notes = [];
+  const pitch = voice === 'swapped' ? ex.move : (n) => n;
   bars.forEach((bar, k) => {
     const mine = shownLine()[bar];
-    if (voice !== given && mine) notes.push({ midi: mine.midi, at: k * length, length });
+    if (voice !== given && mine) notes.push({ midi: pitch(mine).midi, at: k * length, length });
     if (ex.cantus && voice !== own) notes.push({ midi: under(bar).midi, at: k * length, length });
   });
   return playNotes(settings.sound, notes).catch(() => notify(t('soundFailed')));
@@ -536,7 +544,7 @@ function soundFrom(first, length) {
   }
   const [own, given] = ex.above ? ['upper', 'lower'] : ['lower', 'upper'];
   const start = startOf(first);
-  const l = shownLine(), slots = places(), ties = l.map((_, i) => tied(l, i));
+  const l = playVoice === 'swapped' ? shownLine().map((n) => n && ex.move(n)) : shownLine(), slots = places(), ties = l.map((_, i) => tied(l, i));
   const written = l.map((n, i) => (n && slots[i].bar + slots[i].at >= start ? { midi: n.midi, at: slots[i].bar + slots[i].at, length: slots[i].length } : null));
   const ownLine = joinTies(written, ties.map((tie, i) => tie && Boolean(written[i - 1])));
   const cantus = (ex.cantus ?? []).map((n, bar) => ({ midi: n.midi, at: Math.max(bar, start), length: bar + 1 - Math.max(bar, start) }));
@@ -634,7 +642,7 @@ function drawScore() {
     cantus: ex.cantus,
     names: staffNames(),
     line: l,
-    ...(trio ? (inTwo ? pairPicture : inChorale ? choralePicture : trioPicture)(l, hidden, bad ?? wrong, copy) : { range: rangeAt(0) }),
+    ...(trio ? (inTwo ? pairPicture : inChorale ? choralePicture : trioPicture)(l, hidden, bad ?? wrong, copy) : ex.swapped ? { range: rangeAt(0), ...swapped(l, hidden, bad ?? wrong) } : { range: rangeAt(0) }),
     above: ex.above,
     clefs: ex.clefs,
     selected: state.playing === null ? state.selected : null,
@@ -670,6 +678,12 @@ function drawScore() {
 
 // In "Find the mistakes": which staff has the cantus firmus, and whose line the others have. Imitations and chorales have none.
 function staffNames() {
+  if (ex.swapped) {
+    const { cantus, planted, yours, swapped } = ui.staffNames;
+    const line = state.view === 'fux' ? ex.answerBy : drill && !(state.view === 'mine' && repaired()) ? fill(planted, { by: ex.answerBy }) : yours;
+    const names = [line, cantus, swapped].map((name) => name.split('|'));
+    return ex.above ? names : names.reverse();
+  }
   if (!drill || !ex.cantus || inTwo || inChorale) return null;
   const { cantus, pupil, planted, corrected, yours, inTwoLines } = ui.staffNames;
   const master = ex.answerBy ?? 'Fux';
@@ -703,6 +717,21 @@ function trioPicture(l, hidden, marks) {
       (voice, bar, at) => marks.some((m) => /Fourth|[dD]issonance|Clash|Pass|Resolve|[hH]eld4|prepared4|resolution[45]|Seventh/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
   };
 }
+
+// Your line, the cantus firmus in the middle, and your line again where it stands after the swap.
+function swapped(l, hidden, marks) {
+  const usual = (ex.answer ?? rangeAt(0).slice(-1).concat(ex.cantus.map((n) => fromStep(n.step + (ex.above ? 2 : -2))))).filter(Boolean);
+  const range = rangeAt(0).map((n) => n.step), used = [...usual, ...l.filter(Boolean)].map((n) => n.step);
+  const room = sideways.matches ? [Math.min(...used), Math.max(...used)] : range;
+  return swapPicture(ex, {
+    line: l, slots: places(), ties: l.map((_, i) => tied(l, i)), usual, close: sideways.matches,
+    own: { clef: ex.clefs.line, low: range[0], high: range[1], room },
+    labelOf: (i, n) => (hidden ? null : labelOf(i, n)),
+    wrong: (i) => marks.some((m) => m.level === 'mistake' && m.bar === i && isSwapMark(m)),
+    red: (i) => marks.some((m) => m.bar === i && /(Perfect|Beats)$/.test(m.id)),
+  });
+}
+const isSwapMark = (m) => m.id.startsWith('swap') || /(Perfect|Beats)$/.test(m.id);
 
 // The four staves of a chorale, with Bach's figures under the bass. When you write only a bass, the middle voices stay away
 // until you look at Bach's.
@@ -831,7 +860,7 @@ function barParts(i) {
   const how = from && !slots[i].at ? words.motion[motion(under(i - 1), under(i), from, n)] : null;
   const crossed = onTop && onTop > 0 !== ex.above;
   const parts = [];
-  parts.push(el('div', 'chips', heading(pair), el('span', labelOf(i, n).kind, intervalName(iv)), crossed ? el('span', '', t('voicesCross')) : null, how && el('span', '', t('motionFrom', { motion: how.name.toLowerCase(), from: barOf(i - 1) }))));
+  parts.push(el('div', 'chips', heading(pair), el('span', labelOf(i, n).kind, intervalName(iv)), crossed ? el('span', '', t('voicesCross')) : null, ex.swapped ? el('span', labelOf(i, ex.move(n)).kind, t('swappedInterval', { interval: intervalName(interval(under(i), ex.move(n))) })) : null, how && el('span', '', t('motionFrom', { motion: how.name.toLowerCase(), from: barOf(i - 1) }))));
 
   const why = whyBlocked(i);
   if (why) return [...parts, ...why];
@@ -1150,7 +1179,7 @@ function resultParts() {
       if (m.bar === null) return;
       state.showResult = false;
       select(m.bar);
-      sound(m.from !== undefined ? [m.from, m.bar] : [m.bar]);
+      sound(m.from !== undefined ? [m.from, m.bar] : [m.bar], m.id.startsWith('swap') ? 'swapped' : 'both');
     };
     const rule = ruleLink(m.id, chosen);
     return el('div', 'result', button, rule);
@@ -1463,7 +1492,7 @@ function placeTools() {
   if (narrow.matches) $('.edit').prepend($('#tools'));
   else $('.transport .spacer').after($('#tools'));
   // Three voices have more buttons, so upright the speed goes there too.
-  if (sideways.matches || (narrow.matches && trio)) $('#options .menu').prepend($('.tempo'));
+  if (sideways.matches || (narrow.matches && (trio || ex.swapped))) $('#options .menu').prepend($('.tempo'));
   else $('#voices').after($('.tempo'));
   // The sound stands beside the speed. On a phone there is no room for it, so there it is in Options.
   if (sideways.matches || narrow.matches) $('#options .menu').prepend(...$$('#options .tempo'), $('#sound-label'));
@@ -1494,6 +1523,7 @@ function sourceOf(e) {
   if (drill?.list) return t('listedSource', drill);
   if (inChorale) return t(drill ? 'choraleDrillSource' : 'choraleSource', piece()) + (piece().from ? ' ' + t('movedFrom', { key: nameOfKey(piece().from) }) : '');
   if (inTwo) return t(drill ? 'imitationDrillSource' : 'answerBy', { answerBy: ex.answerBy, page: ex.page });
+  if (drill && ex.swap) return t(ex.book ? 'imitationDrillSourceIn' : 'imitationDrillSource', { answerBy: ex.answerBy, book: ex.book, page: ex.page });
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);
   if (e.by) return t(e.given ? 'melodyGiven' : e.from ? 'melodyByFrom' : 'melodyBy', e);

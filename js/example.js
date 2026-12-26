@@ -10,6 +10,7 @@ import { slotsFrom, tiesOf } from './rhythm.js';
 import { namesOf, rowsOf, tracksOf } from './trio.js';
 import * as imitation from './imitation.js';
 import * as harmony from './harmony.js';
+import { withSwap, swapPicture } from './swap.js';
 import { Score } from './score.js';
 import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
 
@@ -56,9 +57,10 @@ function soundControl() {
 // With figures it is a line of a chorale, as in js/harmony.js: voices, figures, key, time and upbeat.
 // only: ["first", "fourth"] for the tune and the bass by themselves.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
+// swap: the line also stands on the other side of the cantus, an octave away, and a button plays that version. "swapBars" has the notes that are red there.
 // Returns { node, draw, play, controls }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a bar chooses it, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, figures, key, time, upbeat, only }) {
+export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, figures, key, time, upbeat, only, swap, swapBars = [] }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true });
   const names = voices && namesOf(voices), three = pair || hymn ? (pair || hymn).voices : names?.map((name) => voices[name].map(note));
@@ -110,6 +112,20 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     noteClass: line.map((_, i) => (bad(i) ? 'wrong' : '')),
     cantus: three.at(-1), moves: [], // these staves have no names of leaps
   };
+  const both = swap && withSwap({ swap, above: !below, cantus: given, range: [all.toSorted((a, b) => a.step - b.step)[0].name, all.toSorted((a, b) => b.step - a.step)[0].name] });
+  const turned = both && el('button', '', t('swapped')); // hear the swapped version
+  const picture = both && swapPicture(both, {
+    line, slots: places, ties, usual: all, close: true, own: { clef: bestClef(all), low: Math.min(...steps), high: Math.max(...steps) },
+    labelOf: (i, n) => {
+      const iv = interval(under(i), n), here = n === line[i] ? bars : swapBars;
+      return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !here.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
+    },
+    wrong: (i) => swapBars.includes(i + 1),
+  });
+  if (turned) {
+    turned.setAttribute('aria-pressed', false);
+    turned.onclick = () => { turned.setAttribute('aria-pressed', turned.getAttribute('aria-pressed') === 'false'); replay(); };
+  }
   const score = new Score(box);
   let playing = null, chosen = null; // places in the line
   const controls = el('div', 'controls', speedControl(), soundControl());
@@ -137,6 +153,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     moves: line.map((n, i) => (!given && !three && labels && i && Math.abs(n.step - line[i - 1].step) > 1
       ? { label: interval(line[i - 1], n).label, kind: leapMark(line[i - 1], n)?.level === 'mistake' ? 'wrong' : '' } : null)),
     ...trio,
+    ...picture,
   });
 
   // from: the bar to begin with, counted from 0.
@@ -163,10 +180,11 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     try { await loadChosen(settings); } catch { return mine(); }
     if (stopped) return;
     const length = (hymn ? 240 : 120) / settings.bpm; // of a whole note
+    const sung = turned?.getAttribute('aria-pressed') === 'true' ? line.map(both.move) : line;
     const begin = hymn ? Math.max(hymn.begin, from * hymn.span) : from;
     const sounds = [
       // A note that is held into the first bar begins there.
-      ...joinTies(line.map((n, i) => (!n || places[i].bar < from ? null : { midi: n.midi, at: (startOf(i) - begin) * length, length: places[i].length * length })), ties.map((tie, i) => tie && places[i - 1].bar >= from)),
+      ...joinTies(sung.map((n, i) => (!n || places[i].bar < from ? null : { midi: n.midi, at: (startOf(i) - begin) * length, length: places[i].length * length })), ties.map((tie, i) => tie && places[i - 1].bar >= from)),
       ...(given ?? []).map((n, bar) => ({ midi: n.midi, at: (bar - from) * length, length })).slice(from),
     ];
     playNotes(settings.sound, sounds).catch(mine);
@@ -196,5 +214,5 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', button, side), box, controls), draw, play, controls };
+  return { node: el('div', 'card example', el('div', 'example-side', button, turned, side), box, controls), draw, play, controls };
 }

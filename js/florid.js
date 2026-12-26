@@ -8,14 +8,17 @@
 import { note, interval, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, rangeFor, isAbout } from './melody.js';
 import { motion, isRaisedLeadingNote } from './species1.js';
+import { bothWays, withSwap } from './swap.js';
 import { candidates, foreignMarks, heldClose, closeCanBeHeld } from './shorter.js';
 import { CELLS, cellOf, sizeOf, slotsFrom, plainRhythm, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 
 const HALF = 4, QUARTER = 2, EIGHTH = 1;
 
+// "enters": when the line comes in, if not after a half rest: 2 is after a quarter rest.
 export function makeExercise(data) {
   const cantus = data.cantus.map(note), answer = data.answer?.map(note) ?? null;
-  return { signature: 0, ...data, cantus, answer, slots: slotsFrom(data.rhythm ?? plainRhythm(cantus.length), data.start), size: HALF, above: data.position === 'above', range: rangeFor(data, cantus, answer) };
+  const ex = { signature: 0, ...data, cantus, answer, slots: slotsFrom(data.rhythm ?? plainRhythm(cantus.length), data.enters ?? data.start), size: HALF, above: data.position === 'above', range: rangeFor(data, cantus, answer) };
+  return data.swap ? withSwap(ex) : ex;
 }
 
 const barAt = (cell) => Math.floor(cell / CELLS);
@@ -44,7 +47,14 @@ export function notesOf(slots, line) {
 
 // Everything that can be said about note k once it is there, looking back at no more than three notes.
 // Here "bar" and "from" still are times: check() turns them into places.
+// With voices that can be swapped, both versions have to be right: see swap.js.
 export function marksAt(ex, notes, k) {
+  const here = marksOneWay(ex, notes, k);
+  if (!ex.swapped) return here;
+  return bothWays(here, marksOneWay(ex.swapped, notes.map((r) => ({ ...r, n: ex.move(r.n) })), k), notes.slice(Math.max(0, k - 3), k).map((r) => r.n));
+}
+
+function marksOneWay(ex, notes, k) {
   const marks = [];
   const r = notes[k];
   const joined = (i) => (notes[i] && notes[i].end === notes[i + 1].start ? notes[i] : null);
@@ -202,7 +212,7 @@ export function check(ex, line) {
   const notes = notesOf(slots, line);
   const marks = notes.flatMap((_, k) => marksAt(ex, notes, k));
   // When the voices stay crossed or far apart for a while, once is enough.
-  for (const id of ['crossing', 'farApart']) {
+  for (const id of ['crossing', 'farApart', 'swapWide']) {
     const times = new Set(marks.filter((m) => m.id === id).map((m) => m.bar));
     const before = (cell) => notes[notes.findIndex((r) => r.start === cell) - 1]?.start;
     for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === id && times.has(before(marks[k].bar))) marks.splice(k, 1);

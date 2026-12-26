@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, and a part on harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. Canon has only its ideas so far.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, voices that change places (double counterpoint at the octave), and a part on harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. Canon has only its ideas so far.
 
 ## Start it
 
@@ -36,6 +36,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/chords.js` | the rules for a chord and from one chord to the next, for three or four voices |
 | `js/harmony.js` | figured bass: the chord that each figure asks for, and the rules for the voices above it |
 | `js/florid.js`, `js/rhythm.js` | the rules of fifth species, and its note lengths |
+| `js/swap.js` | voices that can be swapped: the other version of a line, and the rules for both |
 | `js/drills.js` | spot the mistake |
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |
 | `js/music.js` | notes and intervals |
@@ -93,6 +94,7 @@ GPL-3.0-or-later, see `LICENSE`.
 - Exercises: Johann Joseph Fux, *Gradus ad Parnassum* (1725), from the digital edition by Mark Gotham, github.com/MarkGotham/species (scores CC0).
 - More melodies: Heinrich Bellermann, *Der Contrapunkt*, 4th edition (1901), pp. 120-122.
 - Answers by other masters: Bellermann, pp. 157-181 of the same book; Beethoven, in Gustav Nottebohm, *Beethovens Studien* (1873); Johann Georg Albrechtsberger, in his *Gründliche Anweisung zur Composition* (1790) and, like Luigi Cherubini and François-Joseph Fétis, in Gordon Saunders, *Examples in Strict Counterpoint, Old and New* (1890). Read from the scans at archive.org.
+- Swapping the voices: Fux, *Gradus ad Parnassum* (1725), pp. 174-178; Albrechtsberger and Beethoven, in Nottebohm, pp. 125-129; the rules on the fifth and the fourth from Johann Philipp Kirnberger, *Die Kunst des reinen Satzes*, as Beethoven copied them there.
 - Bach's chorales in `content/exercises/figured-bach.json`, `figured2-bach.json`, `middle-bach.json` and `bass-bach.json`, and the excerpts from them on the pages `figured-…`, `figured2-…`, `middle-…` and `bass-…` in `content/en/lessons.json`: the notes come from the edition by Philippe Hardy (2011), gitlab.com/pub8/music/scores/bach/371-chorales. They are not under the GPL but under the Free Art License 1.3, artlibre.org/licence/lal/en/, and so are the versions here, which are cut into single lines, some moved to another key and some with a changed note.
 - Bach's figures under them: Bach Chorales Figured Bass dataset by Yaolong Ju and others, github.com/juyaolongpaul/Bach_chorale_FB (CC BY 4.0).
 - Sounds: Versilian Community Sample Library, github.com/sgossner/VCSL (CC0), shortened and converted to MP3.

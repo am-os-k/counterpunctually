@@ -1,0 +1,65 @@
+{
+ "marks": {
+  "swapStrong": {
+   "title": "A fourth on the beat after the swap",
+   "why": "Where {line} stands now this is a fifth. Swapped, it is {anInterval} in the strong half of the bar, and nobody prepared it. Fux says to keep away from the fifth here, unless it is held over."
+  },
+  "swapPass": {
+   "title": "A dissonance after the swap",
+   "why": "This fifth is a consonance now, but swapped it makes {anInterval}, a dissonance. So it may only pass by: go to it by step, and leave it by step."
+  },
+  "swapNeighbour": {
+   "title": "Turns back from a dissonance after the swap",
+   "why": "Swapped, this note makes {anInterval}, and {line} steps back from it. Albrechtsberger and Beethoven do that too, but passing on in the same direction is safer."
+  },
+  "swapPrepare": {
+   "title": "Held from a dissonance after the swap",
+   "why": "Now you hold a fifth. Swapped, it makes {anInterval} before the bar line already, and a dissonance can’t be held into the next bar."
+  },
+  "swapResolve": {
+   "title": "Where the held note goes after the swap",
+   "why": "This held note makes {anInterval} in the swapped version, so there it is a dissonance. It has to step down to a consonance."
+  },
+  "swapSeventh": {
+   "title": "A held seventh below, after the swap",
+   "why": "Now this is a second or a ninth above the melody. Swapped, it becomes {anInterval} below, and steps down into an octave. Fux leaves that out, and Kirnberger warns of it too, because the step down is into a unison on the other side."
+  },
+  "swapStart": {
+   "title": "The opening after the swap",
+   "why": "Swapped, this opens with {anInterval}. Kirnberger says that you can neither begin nor end with the fifth, because it turns into a fourth. Begin with a unison or an octave."
+  },
+  "swapBegin": {
+   "title": "Opening with a third or a sixth",
+   "why": "This opens with {anInterval}. The older teachers begin with a unison or an octave, which stay perfect after the swap. Beethoven once began with a sixth, so it counts only as a remark."
+  },
+  "swapOctave": {
+   "title": "An octave on the beat",
+   "why": "Swapped, this octave becomes a unison in the strong half of the bar. Fux advises you to avoid it there, unless it comes from a held note."
+  },
+  "swapLeap": {
+   "title": "Leap into the octave",
+   "why": "Swapped, this is a leap into a unison. Fux forbids it, because two voices that leap into the same note seem to become one."
+  },
+  "swapWide": {
+   "title": "Wider than an octave",
+   "why": "The voices are more than an octave apart here. An octave is not enough to bring {line} to the other side, so the swap changes nothing: the voices only come closer, and they cross the cantus firmus."
+  },
+  "swapSharp": {
+   "title": "F♯ beside G♯",
+   "why": "Usually F♯ belongs only to the close. Beethoven writes it earlier too, beside G♯, where F would make an awkward step."
+  }
+ },
+ "reasons": {
+  "swapStrong": "A fourth on the beat, after the swap",
+  "swapPass": "A leap at a dissonance, after the swap",
+  "swapPrepare": "A note held over from a dissonance, after the swap",
+  "swapResolve": "A held dissonance that doesn’t step down, after the swap",
+  "swapSeventh": "A held seventh below the melody, after the swap",
+  "swapStart": "Begins with a fourth, after the swap",
+  "swapOctave": "A unison on the beat, after the swap",
+  "swapLeap": "A leap into the unison, after the swap",
+  "swapWide": "The swap doesn’t bring the line to the other side"
+ },
+ "place": {},
+ "teacher": {}
+}

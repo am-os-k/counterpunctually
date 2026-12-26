@@ -307,6 +307,30 @@ try {
     await shot('imitation-repair');
   });
 
+  await step('swapping the voices: a third stave that follows, with a sound of its own', async () => {
+    await go('swapping-voices/by-albrechtsberger-c-above');
+    assert.equal((await page.locator('#score .voice-name').allTextContents()).join(' '), 'Your line Cantus firmus Swapped');
+    await page.click('[data-mode=practice]');
+    const drawn = () => page.locator('#score [class~=given]').count();
+    const before = await drawn();
+    for (const [length, ...names] of [[4, 'C5', 'B4', 'C5', 'A4'], [8, 'B4', 'C5'], [2, 'D5'], [4, 'D5', 'G4'], [2, 'C5', 'C5', 'B4', 'C5']]) {
+      await key(String(length));
+      for (const name of names) await piano(name);
+    }
+    await shot('swap');
+    assert.equal(await drawn() - before, 13);
+    await page.click('#check');
+    await page.waitForSelector('#panel h2.good');
+    await page.click('#voices [data-voice=swapped]');
+    await page.click('#play');
+    await page.waitForSelector('.playing-bar');
+    await heard();
+    await key(' ');
+    await go('swapping-voices/by-albrechtsberger-c-above'); // the line is still there, although it comes in after a quarter rest
+    await page.click('[data-mode=practice]');
+    assert.equal(await drawn() - before, 13);
+  });
+
   await step('spot the mistake', async () => {
     await go('first-species/pupil-2'); // the mistake is in bar 7
     const names = async () => (await page.locator('#score .voice-name').allTextContents()).join(' ');
@@ -454,7 +478,7 @@ try {
 
   await open(PHONE);
   await step('phone: everything has its place', async () => {
-    for (const path of ['first-species/fux-d-above', 'fifth-species/fux5-d-above', 'three-voices-first-species/d-upper', 'imitation/fux-fifth', 'cantus-firmus/own-1']) {
+    for (const path of ['first-species/fux-d-above', 'fifth-species/fux5-d-above', 'three-voices-first-species/d-upper', 'imitation/fux-fifth', 'swapping-voices/fux-d-above', 'cantus-firmus/own-1']) {
       await go(path);
       await shot('phone-' + path.split('/')[1]);
       const { over, header, bar } = await page.evaluate(() => ({

@@ -13,7 +13,7 @@ const step = stepOf(page);
 const examples = [];
 
 function exampleCard(data) {
-  const example = makeExample({ ...data, side: el('strong', data.good ? 'good' : 'bad', data.good ? ui.soundsRight : ui.soundsWrong) });
+  const example = makeExample({ ...data, side: data.good === undefined ? null : el('strong', data.good ? 'good' : 'bad', data.good ? ui.soundsRight : ui.soundsWrong) });
   example.node.append(el('p', 'say', data.say));
   examples.push(example);
   return example.node;

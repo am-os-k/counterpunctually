@@ -1,0 +1,15 @@
+[
+  {"id": "swap-1", "species": 5, "group": "single", "from": "swap-fux-d-above", "changes": {"9": "A4"}, "choices": ["swapStrong", "hiddenPerfect", "notHeld", "swapPass"]},
+  {"id": "swap-2", "species": 5, "group": "single", "from": "swap-by-beethoven-c-below", "changes": {"17": "E4"}, "choices": ["swapPass", "dissonanceLeap", "swapStrong", "parallelPerfect"]},
+  {"id": "swap-3", "species": 5, "group": "single", "from": "swap-fux-d-above", "changes": {"19": "C5", "20": "C5"}, "choices": ["swapPrepare", "notHeld", "resolution", "swapStrong"]},
+  {"id": "swap-4", "species": 5, "group": "single", "from": "swap-fux-d-above", "changes": {"11": "D5", "12": "D5"}, "choices": ["swapResolve", "unprepared", "swapPrepare", "dissonanceLeap"]},
+  {"id": "swap-5", "species": 5, "group": "single", "from": "swap-fux-d-above", "changes": {"7": "E4", "8": "G4", "9": "D5", "10": "C5"}, "choices": ["swapLeap", "parallelPerfect", "swapStrong", "seventhLeap"]},
+  {"id": "swap-6", "species": 5, "group": "single", "from": "swap-by-albrechtsberger-c-above", "changes": {"1": "G4", "2": "A4"}, "choices": ["swapStart", "dissonanceLeap", "startAbove", "swapWide"]},
+  {"id": "swap-7", "species": 5, "group": "single", "from": "swap-by-beethoven-c-below", "changes": {"5": "G3"}, "choices": ["swapWide", "swapPass", "notHeld", "seventhLeap"], "counts": ["swapWide"]},
+  {"id": "swap-mixed-1", "species": 5, "group": "mixed", "from": "swap-fux-d-above", "changes": {"9": "A4", "19": "C5", "20": "C5", "28": "B4"}, "choices": ["swapStrong", "swapPrepare", "dissonanceLeap", "swapResolve", "hiddenPerfect"]},
+  {"id": "swap-mixed-2", "species": 5, "group": "mixed", "from": "swap-by-beethoven-c-below", "changes": {"6": "F4", "7": "F4", "17": "E4", "32": "A4"}, "choices": ["unprepared", "swapPass", "swapStrong", "swapPrepare", "notHeld"]},
+  {"id": "swap-8", "species": 5, "group": "single", "from": "swap-fux-d-above", "changes": {"28": "C5"}, "choices": ["swapPass", "dissonanceLeap", "swapStrong", "swapResolve"]},
+  {"id": "swap-9", "species": 5, "group": "single", "from": "swap-fux-d-above", "changes": {"27": "F5", "28": "E5"}, "choices": ["swapOctave", "swapLeap", "hiddenPerfect", "swapStrong"], "counts": ["swapOctave"]},
+  {"id": "swap-10", "species": 5, "group": "single", "from": "swap-fux-d-above", "changes": {"22": "E5", "23": "E5"}, "choices": ["swapPrepare", "swapResolve", "unprepared", "swapLeap"]},
+  {"id": "swap-mixed-3", "species": 5, "group": "mixed", "from": "swap-by-albrechtsberger-c-above", "changes": {"1": "G4", "2": "A4", "9": "B4", "12": "C5"}, "choices": ["swapStart", "swapPass", "resolution", "swapStrong", "notHeld"]}
+]

@@ -24,7 +24,7 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/harmony.json').marks);
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/swap.json').marks, read('content/en/harmony.json').marks);
 globalThis.fetch = async (path) => new Response(readFileSync(url(path))); // reads the course the way a page does
 const { inOrder, exercises, linesAgainst } = await import('../js/content.js');
 
@@ -75,6 +75,7 @@ const COMES_ALONG = {
   leaps: ['leapNotTurned', 'wideRange'], closein: ['farApart'], 'trio2-close': ['trioTwice'], 'trio3-close': ['leadingNoteUp', 'trio3Back', 'trioTwice'],
   'trio-pairs': ['trioAllSame'], 'trio-leaps': ['trioAllSame', 'trioHiddenBass'], 'trio-unison': ['trioAllSame'], 'trio4-with9': ['trioBare'], 'trio4-low': ['trio4Double'],
   'trio4-prepare': ['trioApart'], 'trio5-oblique': ['trioAllSame'], 'trio5-full': ['trioHiddenBass'], 'quartet-double': ['earlyLeadingNote'], 'quartet-end': ['quartetApart', 'quartetCrossing'],
+  'swap-leap': ['swapOctave'], 'swap-fifth-beat': ['eighthsLeap', 'flatDown'], // as Fux wrote them
   'fb2-nine': ['hBigLeap'], // Bach's bass goes down an octave
 };
 const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside', 'imIdle']; // these say nothing about a few bars
@@ -101,7 +102,7 @@ function findings(example, rule) {
     if (trio === 5) ex.home = note(ex.final + '4'); // these bars come from the middle of a piece
     result = [checkTrio, checkTrio2, checkTrio3, checkTrio4, checkTrio5][(trio ?? 1) - 1](ex, ex.answer);
   } else if (rhythm) {
-    const ex = makeFlorid({ cantus, answer: notes, rhythm, start, position: below ? 'below' : 'above', final: 'D', part: true });
+    const ex = makeFlorid({ cantus, answer: notes, rhythm, start, position: below ? 'below' : 'above', final: final ?? 'D', swap: example.swap, part: rule.id !== 'swap-ends' });
     assert.equal(ex.slots.length, notes.length, notes.join(' '));
     assert.ok(ex.slots.at(-1).bar < cantus.length);
     result = checkFlorid(ex, ex.answer);
@@ -128,6 +129,7 @@ for (const [name, page] of Object.entries(pages)) {
     test(`${name}, "${rule.rule}": the bad examples break this rule and the good ones don't`, () => {
       for (const id of rule.marks) assert.ok(marks[id] ?? species.marks[id], id + ' has a text');
       for (const example of rule.examples) {
+        if (example.good === undefined) continue; // only to listen to
         if (rule.id === 'quartet5-all') continue; // three voices with shorter notes, and the checker knows only one
         const { mistakes, weak } = findings(example, rule);
         const notes = isImitation(example) ? example.voices.upper.split(' | ') : example.figures ? example.voices.first.split(' | ') : example.notes ?? example.voices[example.moving === 'lower' ? 'middle' : 'lower'] ?? example.voices[FOUR.find((name) => name !== example.moving && !example.divided?.[name])];
@@ -150,7 +152,7 @@ for (const [name, page] of Object.entries(pages)) {
           if (!['trio2-third', 'trio3-back', 'trio3-cambiata', 'quartet2-third', 'quartet2-need', 'quartet3-need', 'quartet3-run', 'fb-fifth'].includes(rule.id)) assert.deepEqual(hits, [], shown); // Fux or Bach allows it, but it is worth a look
         } else {
           if (rule.marks.length && !rule.ear) assert.ok(hits.length, 'found: ' + shown);
-          assert.ok(example.bars?.length, 'a bad example shows where it goes wrong');
+          assert.ok(example.bars?.length || example.swapBars?.length, 'a bad example shows where it goes wrong');
           if (!rule.id.match(/hidden/) && !(rule.id === 'beats' && !example.slots)) assert.deepEqual(mistakes.filter((id) => !rule.marks.includes(id)), [], 'and nothing else is wrong: ' + shown);
           if (!rule.ear) assert.deepEqual(weak.filter((id) => ![...rule.marks, ...WHOLE, ...(COMES_ALONG[rule.id] ?? [])].includes(id)), [], 'and nothing else is worth a remark: ' + shown);
         }

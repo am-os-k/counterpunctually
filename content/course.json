@@ -1510,6 +1510,69 @@
   ]
  },
  {
+  "id": "swap",
+  "address": "swapping-voices",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "swap-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "swap-turning",
+     "swap-fifth",
+     "swap-octave"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "swap-1",
+     "swap-2",
+     "swap-3",
+     "swap-4",
+     "swap-5",
+     "swap-6",
+     "swap-7",
+     "swap-mixed-1"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "swap-by-albrechtsberger-c-above",
+     "swap-fux-d-above",
+     "swap-by-beethoven-c-below"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "swap-mixed-2",
+     "swap-by-beethoven-a-below"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "swap-more",
+    "groups": {
+     "melodies": [
+      "swap-melodies"
+     ],
+     "mistakes": [
+      "swap-8",
+      "swap-9",
+      "swap-10",
+      "swap-mixed-3"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "figured1",
   "address": "figured-bass",
   "steps": [

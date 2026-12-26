@@ -168,6 +168,7 @@ export class Score {
     const own_colour = variable ? colours.getPropertyValue(variable).trim() : ink;
     vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
     vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
+    if (variable) vexNote.setFlagStyle?.({ fillStyle: own_colour, strokeStyle: own_colour });
     if (sign) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
     if (DOTTED.includes(slot.length)) Dot.buildAndAttach([vexNote]);
     return { vexNote, kind };

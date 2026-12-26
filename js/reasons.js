@@ -92,8 +92,10 @@ export function trueReasons(drill) {
 
 // A line for a reason that isn't true but comes close: by the reason you chose, and by what is really wrong.
 const CHORD = ['dissonance', 'lowest', 'fourth', 'clash'];
+const SWAPPED = ['swapStrong', 'swapPass', 'swapPrepare', 'swapResolve', 'swapSeventh', 'swapStart', 'swapLeap'];
 const THROUGH = ['leap', 'back', 'row', 'turn'], HOLDING = ['notHeld', 'unprepared', 'notReleased'];
 const NEAR = [
+  [[...CHORD, ...THROUGH, ...HOLDING, 'startAbove', 'startBelow'], SWAPPED, 'nearSwapped'],
   [[...CHORD, 'notHeld'], THROUGH, 'nearMayPass'],
   [CHORD, ['unprepared', 'notReleased'], 'nearMayBeHeld'],
   [THROUGH, THROUGH, 'nearThrough'],

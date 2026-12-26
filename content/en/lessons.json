@@ -222,6 +222,19 @@
     "more": "More second voices, both voices, inverted imitation and mistakes."
    }
   },
+  "swap": {
+   "title": "Swapping the voices",
+   "about": "Double counterpoint: a line that sounds good above the melody and below it.",
+   "done": "You have finished double counterpoint at the octave. You can write a line that works on both sides of a melody, and you know why the fifth is the one to watch.",
+   "steps": {
+    "ideas": "What each interval turns into, and why only the fifth gives trouble.",
+    "examples": "Each piece in both versions. Most of them are by Fux, Albrechtsberger and Beethoven.",
+    "mistakes": "Put in by us, in pieces by Fux, Albrechtsberger and Beethoven. Say where it goes wrong and why, then repair it.",
+    "practice": "You write one line, and the staff on the other side shows it swapped.",
+    "test": "On your own, without help.",
+    "more": "Your own line against any melody, and more mistakes."
+   }
+  },
   "figured1": {
    "title": "Figured bass, simple chords",
    "about": "Harmony as Bach taught it: the two middle voices of his chorales. You can skip this part.",
@@ -276,7 +289,7 @@
   },
   "free": {
    "title": "Fugue",
-   "about": "Simple fugues, and counterpoint that can be turned upside down."
+   "about": "Simple fugues, and later fugues whose voices change places."
   },
   "canon": {
    "title": "Canon",
@@ -13147,6 +13160,793 @@
     "inverted": "Turn the melody upside down",
     "mistakes": "Find the mistakes"
    }
+  },
+  "swap-ideas": {
+   "title": "The ideas",
+   "html": "swap-ideas",
+   "questions": [
+    {
+     "ask": "You swap two voices at the octave. What does a third turn into?",
+     "answers": [
+      "A fifth",
+      "A sixth",
+      "A third"
+     ],
+     "right": 1,
+     "why": "Thirds become sixths, and sixths become thirds. Both stay sweet, so you can use them freely."
+    },
+    {
+     "ask": "Why is the fifth the one to watch?",
+     "answers": [
+      "It becomes a fourth, a dissonance",
+      "It becomes too wide",
+      "It sounds like the end"
+     ],
+     "right": 0,
+     "why": "Every other consonance stays a consonance."
+    },
+    {
+     "ask": "Your line is a tenth above the melody, and you move it down an octave. What have you got?",
+     "answers": [
+      "The voices are swapped",
+      "The line is still above, only closer",
+      "A dissonance"
+     ],
+     "right": 1,
+     "why": "A tenth becomes a third. To bring your line to the other side, you have to stay within an octave."
+    },
+    {
+     "ask": "Where can a fifth still stand?",
+     "answers": [
+      "Only at the beginning and the end",
+      "On any strong beat",
+      "In passing, by step, or held over"
+     ],
+     "right": 2,
+     "why": "Treat it as the fourth that it will become."
+    },
+    {
+     "ask": "Fux gives the two voices different note lengths. Why?",
+     "answers": [
+      "So that you can tell them apart when they change places",
+      "So that they never meet on a beat",
+      "So that the piece is longer"
+     ],
+     "right": 0,
+     "why": "He says that the difference will stand out, and confusion will be avoided."
+    }
+   ]
+  },
+  "swap-turning": {
+   "title": "One piece, two versions",
+   "intro": "In these examples the cantus firmus is in the middle. The line stands on one side as it was written, and in grey on the other side, an octave away. Press “Swapped” to hear that version.",
+   "rules": [
+    {
+     "rule": "The same notes on the other side",
+     "id": "swap-same",
+     "text": "Nothing changes in either melody. Only the intervals between them do.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s first example, whole. He wrote the upper line above the melody in D that you know from first species. In the book the swapped version stands right under it.",
+       "rhythm": "h hh qeeqq qqh qeeqq qqh qqh qeeh qqh hh w",
+       "start": 4,
+       "notes": [
+        "D4",
+        "D4",
+        "A4",
+        "A4",
+        "G4",
+        "F4",
+        "G4",
+        "E4",
+        "F4",
+        "D4",
+        "Bb4",
+        "Bb4",
+        "G4",
+        "A4",
+        "Bb4",
+        "C5",
+        "D5",
+        "A4",
+        "D5",
+        "D5",
+        "C5",
+        "F5",
+        "F5",
+        "E5",
+        "D5",
+        "E5",
+        "E5",
+        "A4",
+        "D5",
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "swap": 1
+      },
+      {
+       "good": true,
+       "say": "The model that Albrechtsberger wrote for Beethoven. It begins on an octave, which becomes a unison.",
+       "rhythm": "qqq qeeh qqh hh w",
+       "start": 2,
+       "notes": [
+        "C5",
+        "B4",
+        "C5",
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "D5",
+        "G4",
+        "C5",
+        "C5",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "C4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "swap": 1,
+       "final": "C"
+      }
+     ]
+    },
+    {
+     "rule": "It works without a cantus firmus too",
+     "id": "swap-free",
+     "text": "Here both voices are free. This is how you will meet it in the Inventions and in fugues.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s second example. Listen to the melody in the upper voice.",
+       "voices": {
+        "upper": "r:h C5:h~ | C5:h B4:h | A4:h D5:h~ | D5:q C5:q C5:q B4:e A4:e | B4:h E5:h~ | E5:h D5:h~ | D5:q G4:q C5:h~ | C5:h B4:h | C5:w",
+        "lower": "C4:w | D4:h G4:h~ | G4:q F4:q F4:q E4:e D4:e | E4:q A3:q A4:h~ | A4:h G4:h | F4:h. E4:e D4:e | E4:h. D4:e C4:e | D4:w | C4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "good": true,
+       "say": "The same piece swapped. That melody is now below, and the lower voice has come out on top.",
+       "voices": {
+        "upper": "C4:w | D4:h G4:h~ | G4:q F4:q F4:q E4:e D4:e | E4:q A3:q A4:h~ | A4:h G4:h | F4:h. E4:e D4:e | E4:h. D4:e C4:e | D4:w | C4:w",
+        "lower": "r:h C4:h~ | C4:h B3:h | A3:h D4:h~ | D4:q C4:q C4:q B3:e A3:e | B3:h E4:h~ | E4:h D4:h~ | D4:q G3:q C4:h~ | C4:h B3:h | C4:w"
+       },
+       "leads": "upper",
+       "part": true
+      }
+     ]
+    },
+    {
+     "rule": "Swap once",
+     "id": "swap-once",
+     "text": "This looks simple, but even Beethoven slipped here. Below his exercise he had to write it swapped twice, once with a voice moved down and once with a voice moved up. For one of these he took the version that was already swapped, and swapped it back. Albrechtsberger crossed it out. In his next exercise Beethoven did it again, and his teacher crossed it out again.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "The beginning of Beethoven’s exercise. His line is below the cantus firmus.",
+       "rhythm": "qqq qqh hqq",
+       "start": 2,
+       "notes": [
+        "C4",
+        "E4",
+        "F4",
+        "G4",
+        "D4",
+        "G4",
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "C5",
+        "B4",
+        "A4"
+       ],
+       "below": true
+      },
+      {
+       "say": "Swapped: the cantus firmus went down an octave, so his line is now above it.",
+       "rhythm": "qqq qqh hqq",
+       "start": 2,
+       "notes": [
+        "C4",
+        "E4",
+        "F4",
+        "G4",
+        "D4",
+        "G4",
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "C4",
+        "B3",
+        "A3"
+       ]
+      },
+      {
+       "say": "Then he moved his line down an octave as well. It sounds fine, but it is the first version again, only lower.",
+       "rhythm": "qqq qqh hqq",
+       "start": 2,
+       "notes": [
+        "C3",
+        "E3",
+        "F3",
+        "G3",
+        "D3",
+        "G3",
+        "G3",
+        "F3",
+        "E3"
+       ],
+       "cantus": [
+        "C4",
+        "B3",
+        "A3"
+       ],
+       "below": true
+      }
+     ]
+    }
+   ]
+  },
+  "swap-fifth": {
+   "title": "The fifth",
+   "intro": "The fifth is a consonance on one side and a fourth on the other. Here is where it can stand.",
+   "rules": [
+    {
+     "rule": "Not on the beat",
+     "id": "swap-fifth-beat",
+     "text": "In the strong half of the bar a fifth needs to be held over from the bar before.",
+     "marks": [
+      "swapStrong",
+      "imClash"
+     ],
+     "examples": [
+      {
+       "say": "Fux, p. 176. As it stands, there is nothing wrong with this fifth.",
+       "voices": {
+        "upper": "G4:w | F4:w",
+        "lower": "C4:w | D4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The same two bars swapped, as he prints them. Now it begins on a bare fourth.",
+       "voices": {
+        "upper": "C5:w | D5:w",
+        "lower": "G4:w | F4:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "bars": [
+        1
+       ]
+      },
+      {
+       "good": false,
+       "say": "We changed one note in Fux’s example: A instead of F at the beginning of the second bar.",
+       "rhythm": "qeeqq qqh qeeqq",
+       "start": 0,
+       "notes": [
+        "G4",
+        "G4",
+        "F4",
+        "G4",
+        "E4",
+        "A4",
+        "D4",
+        "Bb4",
+        "Bb4",
+        "G4",
+        "A4",
+        "Bb4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "G4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        6
+       ]
+      },
+      {
+       "good": true,
+       "say": "As Fux wrote it. The third becomes a sixth.",
+       "rhythm": "qeeqq qqh qeeqq",
+       "start": 0,
+       "notes": [
+        "G4",
+        "G4",
+        "F4",
+        "G4",
+        "E4",
+        "F4",
+        "D4",
+        "Bb4",
+        "Bb4",
+        "G4",
+        "A4",
+        "Bb4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "G4"
+       ],
+       "swap": 1
+      }
+     ]
+    },
+    {
+     "rule": "In passing, by step",
+     "id": "swap-fifth-pass",
+     "text": "Go to it by step and leave it by step, like any dissonance. Going on in the same direction is best. Beethoven copied this rule from Kirnberger’s book.",
+     "marks": [
+      "swapPass",
+      "swapNeighbour"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The second bar of Albrechtsberger’s model. The two eighth notes fill the space between a third and a sixth. After the swap the C is the fourth.",
+       "rhythm": "qeeh qqh",
+       "start": 0,
+       "notes": [
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "D5",
+        "G4",
+        "C5"
+       ],
+       "cantus": [
+        "F4",
+        "E4"
+       ],
+       "swap": 1
+      },
+      {
+       "good": false,
+       "say": "Here the line leaps up to the fifth. After the swap it leaps to a dissonance.",
+       "rhythm": "hqq h",
+       "start": 0,
+       "notes": [
+        "A4",
+        "C5",
+        "D5",
+        "C5"
+       ],
+       "cantus": [
+        "F4",
+        "E4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now the line walks up to the same C and past it.",
+       "rhythm": "qqqq h",
+       "start": 0,
+       "notes": [
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "C5"
+       ],
+       "cantus": [
+        "F4",
+        "E4"
+       ],
+       "swap": 1
+      }
+     ]
+    },
+    {
+     "rule": "Held, and then down",
+     "id": "swap-fifth-held",
+     "text": "A held fifth becomes a held fourth. So it has to begin as another consonance, and step down.",
+     "marks": [
+      "swapPrepare",
+      "swapResolve"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux, p. 176. The G is held, and the lower voice moves up to make a fifth. Then the G steps down. The last bar is ours.",
+       "voices": {
+        "upper": "r:h G4:h~ | G4:h F4:h | E4:w",
+        "lower": "B3:w | C4:h D4:h | C4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "good": true,
+       "say": "Swapped, it is a fourth that steps down, and all is well.",
+       "voices": {
+        "upper": "B4:w | C5:h D5:h | C5:w",
+        "lower": "r:h G4:h~ | G4:h F4:h | E4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The held note begins as a fifth. After the swap that is a fourth before the bar line, so nothing prepares the dissonance.",
+       "rhythm": "h hh",
+       "start": 4,
+       "notes": [
+        "C5",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "F4",
+        "G4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        1
+       ]
+      },
+      {
+       "good": false,
+       "say": "The held D is a fifth, and then the line leaps away from it. After the swap the dissonance is left hanging.",
+       "rhythm": "h hh",
+       "start": 4,
+       "notes": [
+        "D5",
+        "D5",
+        "E5"
+       ],
+       "cantus": [
+        "D4",
+        "G4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "swap-octave": {
+   "title": "The octave and the edges",
+   "intro": "The octave stays perfect, but it becomes a unison. And it is as far as you can go.",
+   "rules": [
+    {
+     "rule": "Don’t leap into the octave",
+     "id": "swap-leap",
+     "text": "After the swap you would leap into a unison.",
+     "marks": [
+      "swapLeap",
+      "leapIntoOctave",
+      "imParallel"
+     ],
+     "examples": [
+      {
+       "say": "Fux, p. 176. The upper voice leaps up into the octave.",
+       "voices": {
+        "upper": "G4:w | D5:w",
+        "lower": "E4:w | D4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The same, with the cantus firmus in the middle. Look at the grey line: it leaps up into the note that the melody comes down to.",
+       "rhythm": "w w",
+       "start": 0,
+       "notes": [
+        "G4",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Better not on the beat",
+     "id": "swap-octave-beat",
+     "text": "A unison in the strong half sounds as if a voice had dropped out. Fux says that you do better to avoid it, unless the note is held over. In the middle of the bar it does no harm.",
+     "marks": [
+      "swapOctave"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The line comes to the octave by step, on the beat.",
+       "rhythm": "h hqq",
+       "start": 4,
+       "notes": [
+        "E5",
+        "F5",
+        "E5",
+        "D5"
+       ],
+       "cantus": [
+        "G4",
+        "F4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now the note on the beat is a sixth.",
+       "rhythm": "h hqq",
+       "start": 4,
+       "notes": [
+        "E5",
+        "D5",
+        "E5",
+        "F5"
+       ],
+       "cantus": [
+        "G4",
+        "F4"
+       ],
+       "swap": 1
+      }
+     ]
+    },
+    {
+     "rule": "Stay within an octave",
+     "id": "swap-wide",
+     "text": "Otherwise the voices don’t change places. They only come closer.",
+     "marks": [
+      "swapWide"
+     ],
+     "examples": [
+      {
+       "say": "Fux, p. 177. He goes beyond the octave to show what happens. It begins with a tenth.",
+       "voices": {
+        "upper": "r:h E5:h~ | E5:h D5:q C5:q | B4:q D5:q E5:q F5:q | G5:h F5:h | E5:w",
+        "lower": "C4:w | D4:w~ | D4:h C4:h | B3:w | C4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "say": "The same with the upper voice an octave lower. The tenth became a third, and the voice is still above. Only where they were within an octave do they cross.",
+       "voices": {
+        "upper": "r:h E4:h~ | E4:h D4:q C4:q | B3:q D4:q E4:q F4:q | G4:h F4:h | E4:w",
+        "lower": "C4:w | D4:w~ | D4:h C4:h | B3:w | C4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The E is a tenth above. After the swap it is still above the cantus firmus.",
+       "rhythm": "h hh",
+       "start": 4,
+       "notes": [
+        "C5",
+        "E5",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now the line stays within the octave.",
+       "rhythm": "h hh",
+       "start": 4,
+       "notes": [
+        "C5",
+        "A4",
+        "E4"
+       ],
+       "cantus": [
+        "E4",
+        "C4"
+       ],
+       "swap": 1
+      }
+     ]
+    },
+    {
+     "rule": "Held sevenths",
+     "id": "swap-seventh",
+     "text": "Below the cantus firmus Fux leaves out the held seventh, because it steps down into an octave. Here that means: above it, leave out a held second or ninth that steps down.",
+     "marks": [
+      "swapSeventh"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The held E becomes a second and steps down into a unison. After the swap it is a seventh that opens into an octave.",
+       "rhythm": "h hh",
+       "start": 4,
+       "notes": [
+        "E4",
+        "E4",
+        "D4"
+       ],
+       "cantus": [
+        "C4",
+        "D4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Go on by step instead of holding the note.",
+       "rhythm": "h hh",
+       "start": 4,
+       "notes": [
+        "E4",
+        "F4",
+        "D4"
+       ],
+       "cantus": [
+        "C4",
+        "D4"
+       ],
+       "swap": 1
+      }
+     ]
+    },
+    {
+     "rule": "Begin and end",
+     "id": "swap-ends",
+     "text": "Begin and end with a unison or an octave. They are perfect on both sides.",
+     "marks": [
+      "swapStart",
+      "swapBegin",
+      "swapSharp"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "We made Albrechtsberger’s model begin on a fifth. After the swap it opens with a fourth.",
+       "rhythm": "qqq qeeh qqh hh w",
+       "start": 2,
+       "notes": [
+        "G4",
+        "A4",
+        "C5",
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "D5",
+        "G4",
+        "C5",
+        "C5",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "C4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "swap": 1,
+       "final": "C",
+       "bars": [],
+       "swapBars": [
+        1
+       ]
+      },
+      {
+       "good": true,
+       "say": "As he wrote it.",
+       "rhythm": "qqq qeeh qqh hh w",
+       "start": 2,
+       "notes": [
+        "C5",
+        "B4",
+        "C5",
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "D5",
+        "G4",
+        "C5",
+        "C5",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "C4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "swap": 1,
+       "final": "C"
+      }
+     ]
+    }
+   ]
+  },
+  "swap-more": {
+   "title": "Further practice",
+   "intro": "The more melodies you try, the sooner you hear both versions at once.",
+   "groups": {
+    "melodies": "Your own line against any melody",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "swap-melodies": {
+   "title": "Write against any melody",
+   "intro": "The same melodies as before. This time your line has to work on both sides. Choose a melody, listen to it, and write above or below it. A name beside a button means that there is an answer by that teacher.",
+   "write": "swap",
+   "studies": "cantus-study"
   },
   "figured-ideas": {
    "title": "The ideas",

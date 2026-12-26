@@ -16,6 +16,7 @@ const KINDS = {
   3: { start: 'third-', species: 3 },
   4: { start: 'fourth-', species: 4, rest: true },
   5: { start: 'fifth-', species: 5 },
+  swap: { start: 'swap-', species: 5, swap: 1 },
   trio: { start: 'trio-', names: VOICES },
   trio2: { start: 'trio2-', names: VOICES, trio: 2, rest: true },
   trio3: { start: 'trio3-', names: VOICES, trio: 3, rest: true },
