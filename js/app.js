@@ -878,7 +878,7 @@ function barParts(i) {
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && (narrow.matches || sideways.matches) ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength') + (canWait(i) ? ' ' + t('halfWaits') : cellHere(i) % 4 === 2 ? ' ' + t('halfOnBeat') : '')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
+    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength') + (canWait(i) ? ' ' + t('halfWaits') : cellHere(i) % 4 === 2 ? ' ' + t('halfOnBeat') : '')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (inTwo) return pairParts(i, heading, back);
@@ -921,7 +921,7 @@ function barParts(i) {
   return parts;
 }
 
-// What you write when the voices can be swapped, and where it begins. A phone has no room for it above the score.
+// What you write when the voices can be swapped, and where it begins. On a phone held sideways it stands in the panel, beside the score.
 const swapTask = () => t('swapTask') + ' ' + t(ex.enters === 2 ? 'swapEntersSecond' : 'swapEntersThird');
 
 // The panel for a rest: what the marks say about it, and else that the line hasn't begun yet.
@@ -1266,7 +1266,10 @@ function drawControls() {
   $('#views').hidden = finding() || (!drill && (!ex.answer || (!state.result && !reading)));
   $('[data-view=draft]').hidden = !drill;
   $$('[data-view=fux]').forEach((b) => (b.hidden = !state.result || !ex.answer));
-  $('#mode-help').textContent = (ex.swapped && !drill ? swapTask() + ' ' : stepItems[0] === chosen ? stepAbout + ' ' : '') + t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''));
+  // An upright phone has no room for this above the score, except for what to write, until the first note is there.
+  const task = ex.swapped && !drill ? swapTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
+  $('#mode-help').classList.toggle('task', first);
+  $('#mode-help').textContent = narrow.matches && first ? task : [task || (stepItems[0] === chosen ? stepAbout : ''), t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''))].filter(Boolean).join(' ');
   $('#hints-label').hidden = !guided();
   $('#lengths').hidden = !mixed || finding();
   if (mixed && !reading) {
