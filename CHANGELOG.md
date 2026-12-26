@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.1 (26 December 2026)
+
+- Swapping the voices: every exercise now says that you write a melody of your own that sounds good on both sides of the cantus firmus, and on which beat it comes in. On a phone this stands in the panel until the first note is written.
+
 ## 0.45.0 (26 December 2026)
 
 - The rest key makes an eighth rest when an eighth is chosen. In 0.44.0 it became a quarter rest.
