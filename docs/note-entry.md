@@ -39,6 +39,9 @@ are written as that one.
 What strict style avoids can still be written. The checker says so: `rhythmMarks` in `js/florid.js`, each with its author in
 `content/en/rule-sources.json`.
 
+In guided mode the colour of a note says whether that note fits, whatever its length: green, or yellow when the note itself gets a
+remark. A remark on the length would be the same for every note (`ABOUT_LENGTHS` in `js/florid.js`), so it stands in the panel.
+
 ## How it is stored
 
 A line is a row of names, one for each eighth note: `lines.<id>` in `js/store.js`. That has not changed. When the names alone would
