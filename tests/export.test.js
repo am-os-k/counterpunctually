@@ -16,7 +16,7 @@ function voice(text, start = 0) {
 const piece = (texts, more) => {
   const parts = texts.map((t, i) => ({ name: 'Voice ' + i, clef: 'treble', notes: voice(t, more?.begin) }));
   const { start, length } = parts[0].notes.at(-1);
-  return { title: 'A & B', signature: 0, begin: 0, span: 1, end: start + length, beat: 1 / 2, bpm: 80, sound: 'piano', parts, ...more };
+  return { title: 'A & B', signature: 0, begin: 0, span: 1, end: start + length, bpm: 160, sound: 'piano', parts, ...more };
 };
 
 // The score again as words, one string for each bar of the first voice: "D5/4 r/2".
@@ -80,7 +80,7 @@ test('sixteenths, three beats in a bar, and notes that go over a bar line', () =
 });
 
 test('an upbeat is a short first bar, and in MIDI it waits for its beat', () => {
-  const chorale = piece(['D5/4 C5/2 B4/4 A4/4'], { begin: 3 / 4, end: 2, beat: 1 / 4 });
+  const chorale = piece(['D5/4 C5/2 B4/4 A4/4'], { begin: 3 / 4, end: 2 });
   const xml = toMusicXml(chorale);
   assert.deepEqual(read(xml), ['D5/4', 'C5/2 B4/4 A4/4']);
   assert.match(xml, /<measure number="0" implicit="yes">/);
@@ -93,6 +93,6 @@ test('the MIDI file has a track for each voice, and a held note sounds once', ()
   assert.deepEqual(played(line), [['on', 69, 960], ['off', 69, 2880], ['on', 69, 2880], ['off', 69, 3840]]);
   assert.deepEqual(played(cantus), [['on', 62, 0], ['off', 62, 1920], ['on', 65, 1920], ['off', 65, 3840]]);
   const tempo = first.find((e) => e[1] === 81)[3];
-  assert.equal(tempo[0] * 65536 + tempo[1] * 256 + tempo[2], 375000, '80 half notes are 160 quarters');
+  assert.equal(tempo[0] * 65536 + tempo[1] * 256 + tempo[2], 375000, '160 quarter notes in a minute');
   assert.deepEqual(first.find((e) => e[1] === 88)[3].slice(0, 2), [4, 2]);
 });

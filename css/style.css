@@ -257,6 +257,12 @@ a { color: var(--accent); }
   .transport .menu .tempo { flex-direction: row; }
   .transport .menu .tempo input { flex: 1; width: auto; min-width: 0; }
   #voices:has(button:nth-child(4)) button { padding-inline: 5px; }
+  @media (max-width: 380px) {
+    .transport:has(#voices button:nth-child(4)) { gap: 5px; }
+    .transport:has(#voices button:nth-child(4)) #play { padding-inline: 9px; }
+    #voices:has(button:nth-child(4)) button { padding-inline: 2px; font-size: 0.8rem; }
+    .transport:has(#voices button:nth-child(4)) #options summary { padding-inline: 5px; font-size: 0.8rem; }
+  }
   #options summary { padding: 5px 9px; font-size: 0.9rem; }
   #panel { padding: 10px 14px; min-height: 0; font-size: 0.95rem; scroll-margin-bottom: 185px; }
   .chips { margin-bottom: 4px; }

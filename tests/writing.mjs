@@ -282,6 +282,11 @@ try {
     assert.equal(midiName, 'fifth-species-fux5-d-above.mid');
     assert.equal(file.subarray(0, 4).toString(), 'MThd');
     assert.equal(file[11], 3, 'the tempo and two voices');
+    // The speed on the screen counts quarter notes, and both files have the same.
+    const shown = Number(/\d+/.exec(await text('#bpm-text'))[0]), at = file.indexOf(Buffer.from([255, 81, 3])) + 3;
+    assert.equal(shown, 2 * Number(await page.inputValue('#bpm')));
+    assert.equal(Math.round(60e6 / file.readUIntBE(at, 3)), shown);
+    assert.ok(String(score).includes(`<beat-unit>quarter</beat-unit><per-minute>${shown}</per-minute>`));
     // The same pitch twice in a bar: two notes, or one when they are tied. With a dot and a rest.
     await go('fifth-species/fux5-e-above');
     await page.click('[data-mode=practice]');
@@ -478,11 +483,33 @@ try {
     assert.equal(await drawn() - before, 13);
     await page.click('#check');
     await page.waitForSelector('#panel h2.good');
+    // All, and each staff by itself: the buttons have the names of the staves. Then any two can play together.
+    assert.deepEqual(await page.locator('#voices button').allTextContents(), ['All', 'Your line', 'Cantus firmus', 'Swapped']);
+    const on = () => page.locator('#voices [aria-pressed=true]').allTextContents();
+    const pitches = async () => { // how many notes begin, each voice that plays adding its own
+      await page.evaluate(() => (window.strikes = []));
+      await page.click('#play');
+      await page.waitForSelector('.playing-bar');
+      await heard();
+      await key(' ');
+      return page.evaluate(() => window.strikes.length);
+    };
+    assert.deepEqual(await on(), ['Your line', 'Cantus firmus']);
+    const withCantus = await pitches();
+    await page.click('#voices [data-voice=cantus]');
+    const alone = await pitches();
+    assert.ok(alone > 0 && alone < withCantus, `${alone} of ${withCantus}`);
     await page.click('#voices [data-voice=swapped]');
-    await page.click('#play');
-    await page.waitForSelector('.playing-bar');
-    await heard();
-    await key(' ');
+    assert.deepEqual(await on(), ['Your line', 'Swapped']);
+    assert.equal(await pitches(), 2 * alone);
+    await page.click('#voices [data-voice=own]');
+    await page.click('#voices [data-voice=cantus]');
+    assert.deepEqual(await on(), ['Cantus firmus', 'Swapped']);
+    assert.equal(await pitches(), withCantus);
+    await page.click('#voices [data-voice=both]');
+    assert.deepEqual(await on(), ['All', 'Your line', 'Cantus firmus', 'Swapped']);
+    assert.equal(await pitches(), withCantus + alone);
+    await shot('swap-voices');
     await go('swapping-voices/by-albrechtsberger-c-above'); // the line is still there, although it comes in after a quarter rest
     await page.click('[data-mode=practice]');
     assert.equal(await drawn() - before, 13);

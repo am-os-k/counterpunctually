@@ -2,6 +2,10 @@
 
 import { deviceKind, standalone } from './install.js';
 
+// Quarter notes in a minute, the number that you see. What is kept is the number of beats: a beat is a half note, and in a chorale
+// a quarter. So one setting suits both, and a speed that somebody chose earlier still sounds the same.
+export const quarters = (beats, chorale) => (chorale ? beats : beats * 2);
+
 let audio; // the browser's audio engine, started by the first click or key press
 let master;
 let speaker; // only in a Safari app on a Mac: a hidden player that the sound goes through
