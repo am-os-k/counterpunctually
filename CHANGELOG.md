@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.51.0 (26 December 2026)
+
+- Every species in two, three and four voices has a step "By ear", before the mistakes. You hear a bar or two by Fux, Bellermann and others, and name the passing note, figure, suspension, rhythm or chord. The notes appear after your answer. 27 sets of questions.
+
 ## 0.50.0 (26 December 2026)
 
 - Use your own cantus firmus: after you finish a melody of your own without mistakes, press "Write against this melody". It then stands at the top of the "any melody" page of every species, for two, three and four voices, and for voice swapping. There is no answer for it, only the checker.
