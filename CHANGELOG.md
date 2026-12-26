@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.47.0 (26 December 2026)
+
+- New subject between imitation and voice swapping: simple fugues in two voices, after Fux (1725). All six steps, with 29 themes to answer, 58 rounds to write, 10 whole fugues and 17 exercises with mistakes.
+- The checker knows the theme, its entries and the closes of each round.
+- A rest inside a line no longer breaks the search for a near miss.
+- The planned subject "free" is now called Larger fugues.
+
 ## 0.46.0 (26 December 2026)
 
 - Swapping the voices now comes after the fugue, as in Fux and Bellermann.
