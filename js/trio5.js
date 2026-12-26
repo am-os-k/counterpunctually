@@ -11,7 +11,7 @@ import { interval } from './music.js';
 import { motion, isRaisedLeadingNote } from './species1.js';
 import { sortMarks, isAbout } from './melody.js';
 import { isSixthRaised } from './shorter.js';
-import { CELLS, cellOf, sizeOf, rowOf, placesOf, comesIn, put } from './rhythm.js';
+import { CELLS, cellOf, sizeOf, rowOf, placesOf, comesIn, put, sizeFor } from './rhythm.js';
 import { notesOf, barLineIn, rhythmMarks, balanceMarks, silences, waysOn } from './florid.js';
 import { withPlaces, placeOf, chordAt, chordKind, bassOf, leapMarks, inOrder, candidates, fine, isHeld, leadsHome, FOUR } from './trio.js';
 import { barMarks, moveMarks, lineMarks, isKind, isClash, onlyFourth, LOWEST, others } from './chords.js';
@@ -335,6 +335,7 @@ export const openAt = (ex, line, i) => candidates(ex, i).filter((n) => judge(ex,
 
 // ------------------------------------- the line as it is stored, and writing in it
 
+export { withPlaces };
 // The voice in whole notes as it is, and the other one as a row of eighth notes: see rhythm.js.
 export const cellsOf = (ex) => ex.own.reduce((sum, v) => sum + (v === ex.moving ? endOf(ex) + 1 : ex.cantus.length), 0);
 export const toRow = (ex, line) => ex.own.flatMap((v) => (v === ex.moving ? rowOf(ex.tracks[v], inLine(ex, line), ex.cantus.length) : line.slice(ex.starts[v], ex.starts[v] + ex.tracks[v].length)));
@@ -357,15 +358,15 @@ export function waits(ex, row) {
 }
 
 // Puts a note, or null, in place i of the line, and works out the places again.
-export function putIn(ex, line, i, n, length) {
+export function putIn(ex, line, i, n, length = sizeFor(ex, line, i, n)) {
   const { voice } = ex.slots[i];
   if (voice !== ex.moving) return { ex, line: line.map((old, k) => (k === i ? n : old)), place: i };
-  const cell = cellOf(ex.slots[i]), old = line[i] || ex.slots[i].rest ? sizeOf(ex.slots[i]) : 0;
+  const cell = cellOf(ex.slots[i]);
   const row = toRow(ex, line);
   let from = 0;
   for (const v of ex.own) if (v < voice) from += ex.cantus.length;
   const grid = row.slice(from, from + endOf(ex) + 1);
-  const written = put(put(grid, cell, old, null), cell, length ?? (old || ex.size || HALF), n);
+  const written = put(grid, cell, length, n);
   const next = fromRow(ex, [...row.slice(0, from), ...written, ...row.slice(from + grid.length)]);
   const now = withPlaces(ex, next.slots);
   return { ex: now, line: next.line, place: placeAt(now, cell) };
