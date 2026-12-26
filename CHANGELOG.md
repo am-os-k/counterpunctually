@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.53.0 (26 December 2026)
+
+- On a phone held sideways, the speed stands beside Options wherever the other buttons leave room. In exercises with note lengths, and often with three or four voices, it stays in Options.
+- On a phone, two arrows beside the piano go to the note before or after, like the arrow keys on a computer. They write nothing.
+- On a phone, a small piano replaces the words Fold and Keyboard, and Clear is in Options. Upright, with note lengths, the arrows, the piano button and Next have a row of their own.
+
 ## 0.52.1 (26 December 2026)
 
 - The row with the note lengths fits on phones of 360 and 320 px wide.
