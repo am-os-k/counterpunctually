@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.4 (26 December 2026)
+
+- Swapping the voices, on an upright phone: the page opens with the whole task in view, also in a small Safari window.
+
 ## 0.45.3 (26 December 2026)
 
 - Swapping the voices, on an upright phone: what to write stands above the score until the first note is written.

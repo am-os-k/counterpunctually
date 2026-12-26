@@ -102,6 +102,7 @@ try {
     for (const [width, height] of [[844, 390], [844, 320], [667, 325]]) {
       const { context, page } = await open({ ...PHONE, viewport: { width, height } });
       await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true })); // the installed app on an iPhone
+      // The score itself scrolls sideways, to bring the chosen bar to the middle, so its left and right edges may be out of view.
       // The score is drawn again after a change of size, which takes a moment. What is wrong after three seconds stays wrong.
       const visible = async (...parts) => {
         let wrong;
@@ -112,7 +113,7 @@ try {
             const box = await page.locator(part).boundingBox();
             const where = `${part} at ${width} x ${height}, ${page.url().split('/').slice(-2).join('/')}: ${JSON.stringify(box)}`;
             if (!box) wrong = 'is not there: ' + where;
-            else if (box.x < 0 || box.y < 12 || box.y + box.height > height + 1) wrong = 'is not in view, under the strip: ' + where;
+            else if ((part !== '#score svg' && box.x < 0) || box.y < 12 || box.y + box.height > height + 1) wrong = 'is not in view, under the strip: ' + where;
             else if (part !== '#score svg' && box.x + box.width > width + 1) wrong = 'is too wide: ' + where;
           }
         }
