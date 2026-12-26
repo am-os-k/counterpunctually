@@ -54,7 +54,7 @@
   },
   "trioTwice": {
    "title": "Same perfect interval twice",
-   "why": "The {voices} voices have two of the same perfect interval in a row by contrary motion. That is not forbidden here, but the sound stays bare."
+   "why": "The {voices} voices have two of the same perfect interval in a row by contrary motion. Bellermann allows it, and Schenker advises against it. The sound stays bare."
   },
   "trioAllSame": {
    "title": "All three the same way",

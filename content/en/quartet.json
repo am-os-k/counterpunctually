@@ -66,7 +66,7 @@
   },
   "quartetHidden": {
    "title": "Hidden perfect interval",
-   "why": "The {voices} voices move in the same direction into {anInterval}. That is only excused when the lowest voice leaps a fourth or more and the other moves a third at most."
+   "why": "The {voices} voices move in the same direction into {anInterval}. With four voices that must sometimes be tolerated, says Fux. In his answers in this species the lowest voice then leaps a fourth or more, and the other moves a third at most. Look for another way first."
   },
   "quartetHiddenExcused": {
    "title": "Hidden, but excused",
@@ -75,10 +75,6 @@
   "quartetHiddenUpper": {
    "title": "Hidden between two upper voices",
    "why": "The {voices} voices both leap in the same direction into {anInterval}. It is less obvious when at least one of them moves by step."
-  },
-  "quartetTwice": {
-   "title": "Same perfect interval twice",
-   "why": "The {voices} voices have two of the same perfect interval in a row by contrary motion. It isn’t forbidden here, but it doesn’t occur in Fux’s answers."
   },
   "quartetAllSame": {
    "title": "All four the same way",

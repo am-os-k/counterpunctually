@@ -36,7 +36,8 @@ export function shapeMarks(line, alone = false) {
     if (!line[i] || !line[i + 1] || !line[i + 2]) continue;
     const a = leapSize(i), b = leapSize(i + 1);
     const bars = [i, i + 1, i + 2];
-    if (a === 0 && b === 0) add('sameNote', i + 2, { bars });
+    // Three bars on one note are allowed in an added line (Albrechtsberger 1790, p. 24).
+    if (a === 0 && b === 0 && line[i + 3]?.step === line[i].step) add('sameNote', i + 3, { bars: [...bars, i + 3] });
     if (isLeap(a) && isLeap(b) && a * b > 0) {
       const total = interval(line[i], line[i + 2]);
       if (total.kind === 'dissonant' || total.number > 8) add('twoLeaps', i + 2, { bars, interval: total });

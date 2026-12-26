@@ -81,7 +81,7 @@ const expected = {
   'quartet-7': 'quartetClose 11',
   'quartet-mixed-1': 'quartetParallel 3-4, quartetClash 9, quartetClose 10',
   'quartet-mixed-2': 'quartetNoThird 4, quartetFourth 6, quartetEnd 12',
-  'quartet-mixed-3': 'seventhLeap 5-6, quartetHidden 8-9, quartetMinorEnd 10',
+  'quartet-mixed-3': 'seventhLeap 5-6, quartetMinorEnd 10, quartetHidden 8-9',
   'quartet-8': 'quartetParallel 3-4',
   'quartet-9': 'quartetDissonance 8',
   'quartet-10': 'majorSixthLeap 8-9',
@@ -106,3 +106,12 @@ for (const data of drills) {
     assert.ok(allFound(drill));
   });
 }
+
+test('a hidden fifth or octave with the lowest voice is a remark, and guided mode allows it', () => {
+  const data = drills.find((d) => d.id === 'quartet-5'), { ex, draft, mistakes } = makeDrill(data, fux);
+  const { mistakes: wrong, weak } = check(ex, draft);
+  assert.deepEqual(ids(wrong), []);
+  assert.ok(ids(weak).includes('quartetHidden'));
+  const i = mistakes[0].places.find((p) => ex.slots[p].voice === 0 && ex.slots[p].bar === 5);
+  assert.ok(judge(ex, draft, i, draft[i]).allowed);
+});

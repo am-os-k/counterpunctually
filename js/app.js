@@ -21,7 +21,7 @@ import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
 import { $, $$, store, el, fill, isDrill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, faulty, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, onward, t } from './content.js';
+import { ui, words, lessons, faulty, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, ruleSource, onward, t } from './content.js';
 import { drawPath } from './path.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
 
@@ -835,9 +835,10 @@ const markText = (m) => {
   if (values.interval) values.anInterval = withArticle(values.interval);
   if (m.first) Object.assign(values, { first: pretty(m.first), then: pretty(m.then) });
   Object.assign(values, lineWords(lineName(m.bar, m.voices?.[0])));
-  const { title, why } = words.marks[ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : m.id];
+  const id = ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : m.id;
+  const { title, why } = words.marks[id];
   const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
-  return { title: fill(title, values), why: fill(why, values) + hint };
+  return { title: fill(title, values), why: fill(why, values) + hint, source: ruleSource(id) };
 };
 
 // Where a mistake between two notes or two bars is.
@@ -852,10 +853,10 @@ function inBars(m) {
 }
 
 function markBox(m, level) {
-  const { title, why } = markText(m);
+  const { title, why, source } = markText(m);
   const where = m.from !== undefined ? whereTo(m) : level === 'weak' && guided() ? inBars(m) : '';
   const rule = ruleLink(m.id, chosen);
-  return el('div', 'mark ' + level, el('strong', '', where + title), el('p', '', why, rule && ' ', rule ?? ''));
+  return el('div', 'mark ' + level, el('strong', '', where + title), el('p', '', why, rule && ' ', rule ?? ''), source ? el('p', 'source', source) : '');
 }
 
 function drawPanel() {
@@ -1075,7 +1076,7 @@ const followAt = (iv, above) => (iv.semitones === 0 ? t('atUnison') : t(above ? 
 const barsLong = (cells) => t(cells === 8 ? 'oneBar' : cells % 8 ? 'someBarsHalf' : 'someBars', { count: Math.floor(cells / 8) });
 function imitationTask() {
   const { interval: iv, above, delay, kind } = imitation.imitationIn(ex, ex.sung);
-  const values = { by: ex.answerBy, lead: voiceNames[ex.lead], follow: voiceNames[1 - ex.lead], need: ex.need, at: followAt(iv, above), after: barsLong(delay) };
+  const values = { by: ex.answerBy, lead: voiceNames[ex.lead], follow: voiceNames[1 - ex.lead], need: ex.aim, at: followAt(iv, above), after: barsLong(delay) };
   return t(ex.own.length > 1 ? 'imitationBoth' : 'imitationOne', values) + (kind === 'inverted' ? ' ' + t('imitationInverted', values) : '');
 }
 // What the checker recognises in the line: how the second voice follows the first.
@@ -1083,7 +1084,7 @@ function recognised(l) {
   const found = imitation.imitationIn(shown(), imitation.sungIn(shown(), l));
   if (!found || found.count < 2) return '';
   const values = { follow: voiceNames[1 - ex.lead], at: followAt(found.interval, found.above), after: barsLong(found.delay), count: found.count, kind: ui.imitationKinds[found.kind] };
-  return t(found.count < ex.need && !found.why ? 'copySoFar' : 'copyFound', values) + (found.count >= imitation.LEAST ? ' ' + t(found.strict ? 'copyStrict' : 'copyFree') : '');
+  return t(found.count < ex.aim && !found.why ? 'copySoFar' : 'copyFound', values) + (found.count >= imitation.LEAST ? ' ' + t(found.strict ? 'copyStrict' : 'copyFree') : '');
 }
 
 // The panel for one note: the interval, how it fits, and what it has to do with the other voice.

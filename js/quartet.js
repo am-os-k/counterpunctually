@@ -74,7 +74,7 @@ export function barMarks(ex, bar, chord, at = 0) {
 
 // ------------------------------------------- from one bar to the next
 
-// Two voices that go the same way into a fifth or octave. Then "both" says how: 'parallel', 'hidden' (a mistake),
+// Two voices that go the same way into a fifth or octave. Then "both" says how: 'parallel', 'hidden' (worth a look),
 // 'excused' or 'fine'. With the bass, Fux only does it when the bass makes the leap, and the other voice moves a third at most.
 function pairMove(b, fromA, toA, fromB, toB) {
   const after = interval(toA, toB);
@@ -82,7 +82,6 @@ function pairMove(b, fromA, toA, fromB, toB) {
   const before = interval(fromA, fromB);
   const same = before.kind === 'perfect' && before.simple === after.simple;
   const how = motion(fromA, toA, fromB, toB);
-  if (how === 'contrary' && same) return { how: 'twice', after };
   if (how !== 'similar' && how !== 'parallel') return null;
   if (same) return { how: 'parallel', after };
   const a = Math.abs(toA.step - fromA.step), low = Math.abs(toB.step - fromB.step);
@@ -114,8 +113,7 @@ export function moveMarks(ex, bar, from, to) {
     const more = { interval: move.after };
     if (move.how === 'parallel') add('quartetParallel', 'mistake', [a, b], more);
     // Against shorter notes Fux writes it seven times in sixteen answers, for want of a better way (pp. 125-128, 131).
-    else if (move.how === 'hidden') ex.trio > 1 ? add('quartetHiddenNeed', 'weak', [a, b], more) : add('quartetHidden', 'mistake', [a, b], more);
-    else if (move.how === 'twice') add('quartetTwice', 'weak', [a, b], more);
+    else if (move.how === 'hidden') add(ex.trio > 1 ? 'quartetHiddenNeed' : 'quartetHidden', 'weak', [a, b], more);
     // The outer voices are heard best. In the others it only stands out when neither voice moves by step.
     else if (bar === lastBar(ex)) continue;
     else if (b < BASS && move.how === 'leaps') add('quartetHiddenUpper', 'weak', [a, b], more);
@@ -181,7 +179,7 @@ function follows(ex, bar, from, to) {
   for (const [a, b] of PAIRS) {
     if (!own(a) && !own(b)) continue;
     const key = ((((b === BASS ? 1 : 0) * 256 + code(from[a])) * 256 + code(to[a])) * 256 + code(from[b])) * 256 + code(to[b]);
-    if (!ask('p' + key, () => !['parallel', 'hidden'].includes(pairMove(b, from[a], to[a], from[b], to[b])?.how))) return false;
+    if (!ask('p' + key, () => pairMove(b, from[a], to[a], from[b], to[b])?.how !== 'parallel')) return false;
   }
   return true;
 }

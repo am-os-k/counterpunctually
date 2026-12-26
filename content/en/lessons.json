@@ -1689,7 +1689,7 @@
     {
      "rule": "Keep your line easy to sing",
      "id": "sing",
-     "text": "Everything you learned about leaps in the cantus firmus counts here too. The one difference: your line may repeat a note, though not over and over.",
+     "text": "Everything you learned about leaps in the cantus firmus counts here too. The one difference: your line may repeat a note, though not for more than three bars.",
      "marks": [
       "tritoneLeap",
       "sameNote"
@@ -9541,8 +9541,7 @@
      "id": "quartet-pairs",
      "text": "This rule doesn’t bend. In Fux’s eleven answers no pair of voices ever has parallel fifths or octaves.",
      "marks": [
-      "quartetParallel",
-      "quartetTwice"
+      "quartetParallel"
      ],
      "examples": [
       {
@@ -9630,7 +9629,7 @@
     {
      "rule": "Hidden fifths and octaves, as far as possible",
      "id": "quartet-hidden",
-     "text": "Moving the same way into a fifth or octave is sometimes necessary now. Fux does it 30 times in his eleven answers. When the lowest voice takes part, it is the one that leaps, and the other voice moves a third at most. The checker accepts that. It asks you to look again when the outer voices do it, because they are heard best, and when both voices leap.",
+     "text": "Moving the same way into a fifth or octave is sometimes necessary now. Fux does it 30 times in his eleven answers. When the lowest voice takes part, it is the one that leaps, and the other voice moves a third at most. So the checker never calls it a mistake. It asks you to look again when the lowest voice doesn’t leap, when the outer voices do it, because they are heard best, and when both voices leap.",
      "marks": [
       "quartetHidden",
       "quartetHiddenExcused",
@@ -12795,8 +12794,11 @@
     {
      "rule": "Then go free",
      "id": "im-enough",
-     "text": "Copy at least what the first voice sang alone. After that both voices may go their own way. The shortest copy in these pieces has four notes, so the checker asks for four at least.",
-     "marks": [],
+     "text": "Copy at least what the first voice sang alone. After that both voices may go their own way. No author gives a number of notes. But the shortest copy in these pieces has four, and with fewer it is hard to recognise, so the checker then asks you to look again.",
+     "marks": [
+      "imStepShort",
+      "imRhythmShort"
+     ],
      "examples": [
       {
        "good": true,
@@ -13405,7 +13407,7 @@
     {
      "rule": "It works without a cantus firmus too",
      "id": "swap-free",
-     "text": "Here both voices are free. This is how you will meet it in the Inventions and in fugues.",
+     "text": "Here both voices are free. This is how you will meet it in fugues.",
      "marks": [],
      "examples": [
       {

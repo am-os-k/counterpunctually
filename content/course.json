@@ -1510,6 +1510,9 @@
   ]
  },
  {
+  "id": "free"
+ },
+ {
   "id": "swap",
   "address": "swapping-voices",
   "steps": [
@@ -1571,9 +1574,6 @@
     }
    }
   ]
- },
- {
-  "id": "free"
  },
  {
   "id": "canon",

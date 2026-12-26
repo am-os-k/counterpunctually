@@ -23,7 +23,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   quartet5Fux, quartet5One, quartet5Drills,
   imitationWords, imitations, imitationDrills,
   swapWords, swaps, swapDrills,
-  harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills, middleBach, middleOne, middleDrills, bassBach, bassOne, bassDrills] = await Promise.all([
+  ruleSources, harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills, middleBach, middleOne, middleDrills, bassBach, bassOne, bassDrills] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies',
   'en/species2', 'exercises/species2-fux', 'exercises/species2-drills',
@@ -43,7 +43,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'exercises/quartet5-fux', 'exercises/quartet5-one', 'exercises/quartet5-drills',
   'en/imitation', 'exercises/imitation', 'exercises/imitation-drills',
   'en/swap', 'exercises/swap', 'exercises/swap-drills',
-  'en/harmony', 'exercises/figured-bach', 'exercises/figured-one', 'exercises/figured-drills',
+  'en/rule-sources', 'en/harmony', 'exercises/figured-bach', 'exercises/figured-one', 'exercises/figured-drills',
   'exercises/figured2-bach', 'exercises/figured2-one', 'exercises/figured2-drills',
   'exercises/middle-bach', 'exercises/middle-one', 'exercises/middle-drills',
   'exercises/bass-bach', 'exercises/bass-one', 'exercises/bass-drills',
@@ -54,6 +54,9 @@ Object.assign(words.reasons, lessons.reasons);
 for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part], trio4Words[part], trio5Words[part], quartetWords[part], imitationWords[part], swapWords[part], harmonyWords[part]);
 words.chord = trioWords.chord;
 words.asked = harmonyWords.asked;
+
+// Whose rule it is: an author with the page, or in a whole sentence where no author states it. A mark without a rule has none.
+export const ruleSource = (id) => ruleSources.kinds[ruleSources.marks[id]] ?? ruleSources.marks[id];
 
 // The exercises with a whole answer by an old teacher, for each kind of exercise (see practice.js).
 const against = (kind, list) => list.filter((e) => (e.species ?? e.trio ?? 1) === kind);

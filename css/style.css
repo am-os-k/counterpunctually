@@ -135,6 +135,7 @@ button.missed:disabled { opacity: 1; border-color: var(--bad); color: var(--bad)
 .perfect { color: var(--accent); } .imperfect { color: var(--good); } .dissonant, .bad { color: var(--bad); } .good { color: var(--good); }
 .mark { margin: 8px 0; }
 .mark p { margin: 0; }
+.mark .source { font-size: .85em; color: var(--soft); }
 .mark.mistake strong { color: var(--bad); }
 .mark.weak strong { color: var(--warn); }
 /* The mistake that belongs to the bar you chose */

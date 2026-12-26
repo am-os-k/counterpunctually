@@ -167,6 +167,14 @@ test('every mark the checker can give leads to a page that explains it', () => {
   assert.deepEqual(missing, []);
 });
 
+test('every mark says whose rule it is, or that no author states it', () => {
+  const { kinds, marks: sources } = read('content/en/rule-sources.json');
+  const files = ['lessons', 'species1', 'species2', 'species3', 'species4', 'species5', 'trio', 'trio2', 'trio3', 'trio4', 'trio5', 'quartet', 'imitation', 'swap', 'harmony'];
+  const all = files.flatMap((name) => Object.keys(read(`content/en/${name}.json`).marks)).filter((id) => id !== 'deadEnd'); // no rule, only what follows from the others
+  assert.deepEqual(Object.keys(sources).sort(), all.sort());
+  for (const [id, source] of Object.entries(sources)) assert.ok(kinds[source] || /p{1,2}\. \d/.test(source), id);
+});
+
 test('the full translations are complete, with all their pictures', () => {
   for (const [name, pictures] of [['bellermann-melody', 49], ['fux-first-species', 20], ['fux-second-species', 23], ['fux-third-species', 20], ['fux-fourth-species', 21], ['fux-fifth-species', 8], ['fux-three-voices-first-species', 30], ['fux-three-voices-second-species', 10], ['fux-three-voices-third-species', 5], ['fux-three-voices-fourth-species', 19], ['fux-three-voices-fifth-species', 8], ['fux-four-voices-first-species', 13], ['fux-four-voices-second-species', 4], ['fux-four-voices-third-species', 18], ['fux-four-voices-fourth-species', 11], ['fux-four-voices-fifth-species', 6]]) {
     const html = readFileSync(url(`content/en/sources/${name}.html`), 'utf8');

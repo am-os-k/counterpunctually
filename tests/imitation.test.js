@@ -27,7 +27,7 @@ test('all pieces by Fux and Bellermann pass, whichever voices are yours', () => 
 test('the checker recognises who follows whom, at which interval, and how far', () => {
   for (const piece of pieces) {
     const ex = makeExercise(follower(piece)), found = imitationIn(ex, ex.sung);
-    assert.ok(found.count >= ex.need && ex.need >= LEAST, piece.id);
+    assert.ok(found.count >= ex.aim && ex.aim >= LEAST, piece.id);
     assert.equal(found.kind, piece.interval === 'inversion' ? 'inverted' : 'direct', piece.id);
     if (piece.interval !== 'inversion') assert.equal(found.interval.number, NUMBERS[piece.interval], piece.id);
     assert.equal(copied(ex, ex.answer).own.length > 0, true);
@@ -74,22 +74,35 @@ function replay(piece) {
 for (const by of ['fux', 'bellermann']) test(`guided mode offers every note of ${by}`, () => pieces.filter((p) => p.id.includes(by)).forEach(replay));
 
 test('guided mode refuses what the rules forbid', () => {
-  const ex = makeExercise(follower(pieces.find((p) => p.id === 'imitation-bellermann-fourth-2')));
-  const i = ex.slots.findIndex((s) => s.bar === 3), line = ex.answer.map((n, k) => (k < i ? n : null));
-  assert.ok(!judge(ex, line, i, note('C4')).allowed);
+  // Here the first voice sings five notes alone, and the second has to copy them all.
+  const ex = makeExercise(follower(pieces.find((p) => p.id === 'imitation-fux-sixth')));
+  const i = ex.slots.findIndex((s, k) => ex.answer.slice(0, k + 1).filter((n) => n && n !== REST).length === 5), line = ex.answer.map((n, k) => (k < i ? n : null));
+  const other = note(ex.answer[i].name === 'G4' ? 'A4' : 'G4');
+  assert.ok(ids(judge(ex, line, i, other).reasons).includes('imStep'));
   assert.ok(judge(ex, line, i, ex.answer[i]).allowed);
+});
+
+test('a copy of fewer than four notes only gets a remark, when the first voice sang fewer alone', () => {
+  const ex = makeExercise(follower(pieces.find((p) => p.id === 'imitation-bellermann-fourth-2')));
+  assert.equal(ex.need, 1);
+  const i = ex.slots.findIndex((s) => s.bar === 3), line = ex.answer.map((n, k) => (k < i ? n : null));
+  const { allowed, weak } = judge(ex, line, i, note('C4'));
+  assert.ok(allowed);
+  assert.ok(ids(weak).includes('imStepShort'));
+  assert.deepEqual(ids(judge(ex, line, i, ex.answer[i]).weak), []);
 });
 
 test('a piece with other notes than the first voice sang is not an imitation', () => {
   for (const piece of pieces) {
     const ex = makeExercise(follower(piece)), first = ex.answer.findIndex(Boolean);
     const line = ex.answer.map((n, i) => (n && i > first && i < ex.answer.length - 1 ? ex.answer[first] : n));
-    assert.ok(ids(check(ex, line).mistakes).some((id) => ['imStep', 'imRhythm'].includes(id)), piece.id);
+    const { mistakes, weak } = check(ex, line);
+    assert.ok(ids([...mistakes, ...weak]).some((id) => /^im(Step|Rhythm)/.test(id)), piece.id);
   }
 });
 
 const PLACES = {
-  'imitation-1': 'imStep 5', 'imitation-2': 'imRhythm 4', 'imitation-3': 'imResolve 7', 'imitation-4': 'seventhLeap 4',
+  'imitation-1': 'imStepShort 5', 'imitation-2': 'imRhythm 4', 'imitation-3': 'imResolve 7', 'imitation-4': 'seventhLeap 4',
   'imitation-5': 'imParallel 5', 'imitation-6': 'imClose 6', 'imitation-7': 'imUnprepared 7', 'imitation-8': 'imHidden 7',
   'imitation-9': 'imClash 5', 'imitation-10': 'imEnd 9', 'imitation-11': 'imStep 2', 'imitation-12': 'imParallel 4',
   'imitation-mixed-1': 'imRhythm 4, imClose 7', 'imitation-mixed-2': 'imStep 2, imClose 6',
