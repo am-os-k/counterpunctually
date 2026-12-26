@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { note, interval, fromMidi, respell } from '../js/music.js';
 import { makeExercise, check, judge, openNotes, candidates } from '../js/species1.js';
+import { shapeMarks } from '../js/melody.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL('../' + p, import.meta.url)));
 const fux = read('content/exercises/species1-fux.json').map(makeExercise);
@@ -114,4 +115,10 @@ test('a cross relation is a mistake, whichever voice has the first note, and gui
   assert.ok(!openNotes(ex, upTo)[4].some((n) => n.name === 'B4'));
   const after = line.map((n, i) => (i === 6 ? note('B4') : n));
   assert.ok(check(ex, after).mistakes.some((m) => m.id === 'crossRelation' && m.from === 5 && m.bar === 6 && m.first.name === 'Bb4'));
+});
+
+test('a note may stand for three bars, and the fourth gets a remark', () => {
+  const same = (...names) => shapeMarks(names.map(note)).filter((m) => m.id === 'sameNote').map((m) => m.bars);
+  assert.deepEqual(same('D4', 'A4', 'A4', 'A4', 'G4'), []);
+  assert.deepEqual(same('D4', 'A4', 'A4', 'A4', 'A4', 'G4'), [[1, 2, 3, 4]]);
 });

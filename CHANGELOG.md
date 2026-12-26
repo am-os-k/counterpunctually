@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.46.0 (26 December 2026)
+
+- Swapping the voices now comes after the fugue, as in Fux and Bellermann.
+- Every remark and mistake shows its author and page, or says that no author states it.
+- A copy of fewer than four notes in imitation, and a hidden fifth or octave with the lowest voice in four voices (first species), are remarks now, no longer mistakes.
+- A repeated note gets a remark from the fourth bar on, no longer from the third. The remark on two fifths or octaves by contrary motion in four voices is gone.
+- The ideas of the cantus firmus link to Open Music Theory for the church modes.
+
+## 0.45.4 (26 December 2026)
+
+- Swapping the voices, on an upright phone: the page opens with the whole task in view, also in a small Safari window.
+
 ## 0.45.3 (26 December 2026)
 
 - Swapping the voices, on an upright phone: what to write stands above the score until the first note is written.

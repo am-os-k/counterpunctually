@@ -203,7 +203,7 @@
   },
   "perfectTwice": {
    "title": "Same perfect interval twice",
-   "why": "Two {interval}s in a row by contrary motion. Not forbidden here, but the sound stays bare."
+   "why": "Two {interval}s in a row by contrary motion. Bellermann allows it, and Schenker advises against it. The sound stays bare."
   },
   "octaveDown": {
    "title": "Octave downwards",
@@ -214,8 +214,8 @@
    "why": "B♭ softens the line on its way down, so it is usually followed by a lower note."
   },
   "sameNote": {
-   "title": "Same note three times",
-   "why": "The line stands still. Try to keep it moving."
+   "title": "Same note four times",
+   "why": "The line stands still. You may repeat a note, but Albrechtsberger wants no more than three bars of it."
   },
   "twoLeaps": {
    "title": "Two leaps in one direction",
@@ -243,7 +243,7 @@
   },
   "crossRelation": {
    "title": "Cross relation",
-   "why": "One voice has just had {first}, and now the other has {then}. You still hear the first note, and the second contradicts it. Schenker forbids this between two voices, and it isn’t in any of the old answers that we have in two or three voices."
+   "why": "One voice has just had {first}, and now the other has {then}. You still hear the first note, and the second contradicts it. Schenker forbids this in two voices and in three, and it isn’t in any of the old answers that we have for them."
   },
   "leapIntoOctave": {
    "title": "Leap into an octave or unison",

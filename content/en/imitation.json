@@ -2,11 +2,19 @@
  "marks": {
   "imStep": {
    "title": "The melody is different here",
-   "why": "The second voice has to follow the first note for note, at least as far as the first one sang alone, and for no fewer than four notes. At this note it takes another step or leap."
+   "why": "The second voice has to follow the first note for note, at least as far as the first one sang alone. At this note it takes another step or leap."
   },
   "imRhythm": {
    "title": "The rhythm is different here",
-   "why": "The second voice has to keep the length of each note, at least as far as the first one sang alone, and for no fewer than four notes. Here a note comes too early or too late."
+   "why": "The second voice has to keep the length of each note, at least as far as the first one sang alone. Here a note comes too early or too late."
+  },
+  "imStepShort": {
+   "title": "The melody soon goes another way",
+   "why": "At this note the second voice takes another step or leap than the first. By then it has copied fewer than four notes, and with so few it is hard to hear that one voice follows the other. All 28 pieces by Fux and Bellermann copy at least four."
+  },
+  "imRhythmShort": {
+   "title": "The rhythm soon goes another way",
+   "why": "Here the second voice leaves the rhythm of the first. By then it has copied fewer than four notes, and with so few it is hard to hear that one voice follows the other. All 28 pieces by Fux and Bellermann copy at least four."
   },
   "imClash": {
    "title": "Dissonance without preparation",
@@ -71,6 +79,7 @@
  },
  "reasons": {
   "imStep": "The second voice leaves the melody it should copy",
+  "imStepShort": "The second voice leaves the melody it should copy",
   "imRhythm": "The second voice changes the rhythm it should copy",
   "imClash": "A dissonance that doesn’t pass by step",
   "imResolve": "A held dissonance that doesn’t step down",

@@ -1,5 +1,5 @@
 [
-  {"id":"imitation-1","group":"single","from":"imitation-fux-octave","changes":{},"voices":{"lower":"r:w | r:w | C4:w | D4:w | E4:q F4:q E4:q C4:q | A3:h B3:h | C4:q D4:q E4:q C4:q | D4:w | C4:w"},"choices":["imStep","imRhythm","imClash","imParallel"]},
+  {"id":"imitation-1","group":"single","from":"imitation-fux-octave","changes":{},"voices":{"lower":"r:w | r:w | C4:w | D4:w | E4:q F4:q E4:q C4:q | A3:h B3:h | C4:q D4:q E4:q C4:q | D4:w | C4:w"},"counts":["imStepShort"],"choices":["imStepShort","imRhythm","imClash","imParallel"]},
   {"id":"imitation-2","group":"single","from":"imitation-bellermann-octave-2","changes":{},"voices":{"lower":"r:w | r:w | C4:w | B3:h A3:h | G3:h E3:h | A3:q G3:q F3:q G3:q | A3:q B3:q C4:h~ | C4:h B3:h | C4:w"},"choices":["imRhythm","imStep","imResolve","imHidden"]},
   {"id":"imitation-3","group":"single","from":"imitation-bellermann-fourth-1","changes":{},"voices":{"lower":"C4:w | D4:h F4:h~ | F4:q E4:q D4:q E4:q | F4:h. G4:q | A4:h E4:q F4:q | G4:q D4:q E4:h~ | E4:h F#4:h | G4:w"},"choices":["imResolve","imUnprepared","imClose","imParallel"]},
   {"id":"imitation-4","group":"single","from":"imitation-fux-fifth","changes":{},"voices":{"lower":"G3:w | D4:h C4:q B3:q | C4:h D4:h | E3:h E4:h | A3:h D4:h | G3:h C4:h~ | C4:h B3:h | A3:w | G3:w"},"choices":["seventhLeap","imClash","imHidden","imStep"]},

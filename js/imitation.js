@@ -76,7 +76,8 @@ export function makeExercise(data) {
   const home = sung[1].findLast((r) => r.n).n;
   return {
     signature: 0, ...data, trio: 5, imitation: true, names: NAMES, own, moving: own[0], lead, entry, begins, theme, home,
-    ...(plan && { plan }), need: plan?.need ?? Math.max(LEAST, alone.length), final: data.final ?? home.name[0], cantus: Array(bars).fill(home),
+    ...(plan && { plan }), need: plan?.need ?? alone.length, aim: plan?.need ?? Math.max(LEAST, alone.length),
+    final: data.final ?? home.name[0], cantus: Array(bars).fill(home),
     sung, voices: pieces.map(({ line }) => line), tracks: pieces.map((p) => p.slots), slots,
     starts: Object.fromEntries(own.map((voice) => [voice, slots.findIndex((s) => s.voice === voice)])),
     ranges: Object.fromEntries(own.map((voice) => [voice, rangeAround(sung[voice].filter((r) => r.n).map((r) => r.n))])),
@@ -162,9 +163,11 @@ function copyMarks(ex, sung) {
   if (ex.plan) return ex.plan.begins ? entryMarks(ex, sung) : [];
   const found = imitationIn(ex, sung);
   const follow = 1 - ex.lead, notes = sung[follow].filter((r) => r.n);
-  if (!found || found.count >= ex.need || (!found.why && notes.at(-1).end <= endOf(ex))) return []; // enough, or it isn't finished yet
+  if (!found || found.count >= ex.aim || (!found.why && notes.at(-1).end <= endOf(ex))) return []; // enough, or it isn't finished yet
   const r = notes[found.count] ?? notes.at(-1);
-  return [{ id: found.why === 'step' ? 'imStep' : 'imRhythm', level: 'mistake', cell: r.start, voices: [follow] }];
+  // Bellermann asks for as much as the first voice sang alone (p. 287). That a copy has four notes comes only from the old pieces.
+  const id = found.why === 'step' ? 'imStep' : 'imRhythm', at = { cell: r.start, voices: [follow] };
+  return [found.count < ex.need ? { id, level: 'mistake', ...at } : { id: id + 'Short', level: 'weak', ...at }];
 }
 
 // ------------------------------------------------------- the two voices together
@@ -353,11 +356,11 @@ export function candidates(ex, i = 0) {
 
 // The note that comes next in the copy: { steps, length } for each way to follow the first voice that is still open,
 // or nothing when enough has been copied.
-function toCome(ex, sung) {
+function toCome(ex, sung, until = ex.need) {
   if (ex.plan) return noteToCome(ex, sung[1 - ex.lead]);
   const first = sung[ex.lead].filter((r) => r.n), mine = sung[1 - ex.lead], count = mine.filter((r) => r.n).length;
   if (!count) return first[0] ? [{ length: size(first[0]) }] : [];
-  if (count >= ex.need || !first[count]) return [];
+  if (count >= until || !first[count]) return [];
   return Object.values(KINDS).filter((way) => { const { count: same, why } = compare(sung[ex.lead], mine, way); return same === count && !why; }).map(([way, stretch]) => {
     const opening = mine.find((r) => r.n).n, last = mine.at(-1), wants = (first[count].start - first[count - 1].start) * stretch;
     return { step: opening.step + way * (first[count].n.step - first[0].n.step), length: size(first[count]) * stretch, more: count > 1 || size(last) < wants ? wants - size(last) : 0 };
@@ -371,7 +374,7 @@ export function lengthToCome(ex, line, i) {
   const sung = sungIn(ex, line);
   sung[v] = sung[v].filter((r) => r.end <= cell);
   if (!joined(sung[v]) || sung[v].at(-1)?.end !== cell) return null;
-  const [next] = toCome(ex, sung);
+  const [next] = toCome(ex, sung, ex.aim);
   return !next ? null : next.more > 0 ? next.more : next.length;
 }
 

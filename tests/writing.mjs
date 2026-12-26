@@ -527,9 +527,16 @@ try {
     await page.tap('[data-mode=practice]');
     // What to do, in view above the score as long as nothing is written.
     assert.match(await text('#mode-help'), /both sides/);
-    await page.evaluate(() => scrollTo(0, 0));
-    assert.ok(await page.evaluate(() => document.querySelector('#mode-help').getBoundingClientRect().bottom < document.querySelector('.input-bar').getBoundingClientRect().top));
-    await shot('phone-swap-task');
+    for (const height of [664, 844]) { // in Safari with its bars, and as an installed app
+      await page.setViewportSize({ width: 390, height });
+      await go('swapping-voices/by-albrechtsberger-c-above');
+      const { top, bottom, keys } = await page.evaluate(() => ({ ...document.querySelector('#mode-help').getBoundingClientRect().toJSON(), keys: document.querySelector('.input-bar').getBoundingClientRect().top }));
+      assert.ok(top >= 0 && bottom < keys, `${height}: from ${top} to ${bottom}, and the keys begin at ${keys}`);
+      await shot('phone-swap-task-' + height);
+    }
+    await page.setViewportSize(PHONE.viewport);
+    await go('swapping-voices/by-albrechtsberger-c-above');
+    await tapWhenStill('[data-mode=practice]');
     await page.tap('[data-size="4"]'); // a half note waits for the third beat
     assert.match(await text('#panel h2'), /beat 3/);
     await piano('C5');
