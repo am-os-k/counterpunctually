@@ -1409,6 +1409,7 @@ function drawControls() {
   $('#piano').hidden = !settings.piano || finding() || looking();
   $('#fold').textContent = t(settings.piano ? 'fold' : 'keyboard'); // the triangle comes from style.css
   $('#fold').setAttribute('aria-expanded', settings.piano);
+  placeSpeed();
 }
 
 // The piano has the notes of the voice you are writing.
@@ -1643,13 +1644,14 @@ function placeAct() {
 }
 
 // ♭ ♮ ♯, delete, undo and Clear sit beside Options. On a phone they sit at the bottom, near the thumb.
-// Sideways the speed and Clear move into Options, so that all buttons fit in one row.
+// Sideways Clear moves into Options, and the speed too where it doesn't fit, so that all buttons stand in one row.
 function placeTools() {
   nameSwitches();
   if (narrow.matches) $('.edit').prepend($('#tools'));
   else $('.transport .spacer').after($('#tools'));
   // Three voices have more buttons, so upright the speed goes there too.
-  if (sideways.matches || (narrow.matches && (trio || ex.swapped))) $('#options .menu').prepend($('.tempo'));
+  if (sideways.matches) placeSpeed();
+  else if (narrow.matches && (trio || ex.swapped)) $('#options .menu').prepend($('.tempo'));
   else $('#voices').after($('.tempo'));
   // The sound stands beside the speed. On a phone there is no room for it, so there it is in Options.
   if (sideways.matches || narrow.matches) $('#options .menu').prepend(...$$('#options .tempo'), $('#sound-label'));
@@ -1658,10 +1660,21 @@ function placeTools() {
   else $('#tools').append($('#clear'));
   showTop(false);
 }
+// Sideways the speed stands beside Options when the other buttons leave room for it. Otherwise it is the first thing in Options.
+function placeSpeed() {
+  const row = $('.transport'), speed = $('.tempo');
+  if (!sideways.matches || document.body.classList.contains('top-open')) return;
+  const widths = [...row.children].filter((part) => part !== speed && part.offsetWidth && !part.matches('.spacer')).map((part) => part.getBoundingClientRect().width);
+  const gap = parseFloat(getComputedStyle(row).columnGap);
+  const free = row.clientWidth - widths.reduce((sum, width) => sum + width + gap, gap); // one gap more, for the spacer
+  const fits = free >= 142; // its least width in css/style.css, and a little for rounding
+  if (fits !== (speed.parentElement === row)) (fits ? $('.go').before(speed) : $('#options .menu').prepend(speed));
+}
 // Sideways the top of the page (menu, steps, title and modes) comes in place of the exercise when you ask for it.
 function showTop(open) {
   document.body.classList.toggle('top-open', open);
   $('#show-top').setAttribute('aria-expanded', open);
+  placeSpeed();
 }
 $('#show-top').onclick = () => showTop(!document.body.classList.contains('top-open'));
 for (const query of [narrow, sideways]) query.addEventListener('change', () => { placeTools(); drawControls(); });
@@ -1760,6 +1773,7 @@ sideways.addEventListener('change', () => (turned = true));
 addEventListener('resize', () => {
   clearTimeout(resizing);
   resizing = setTimeout(() => {
+    placeSpeed();
     drawScore();
     if (turned) { score.center(state.selected); showStaves(); }
     turned = false;

@@ -130,11 +130,20 @@ try {
         assert.ok((await page.locator('#play').boundingBox()).width >= 20, `the play button of ${exercise} at ${width} x ${height} is not squeezed`);
         await page.tap('#fold');
       }
+      // The speed stands in the row where it fits, and then the row stays a single one.
+      await page.goto(home + 'exercise.html?exercise=fux-d-above');
+      await ready(page);
+      await page.waitForSelector('#score svg');
+      await page.waitForTimeout(300);
+      const row = await page.evaluate(() => ({ inRow: Boolean(document.querySelector('.transport > .tempo')), height: document.querySelector('.transport').offsetHeight }));
+      assert.ok(!row.inRow || row.height < 50, `the row with the speed is ${row.height} high at ${width}`);
       // Looking for a mistake, the button stands beside the score. Upright it stands beside Options.
       await page.goto(home + 'first-species/pupil-2');
       await ready(page);
       await page.waitForSelector('#score svg');
-      await visible('#check', '#options summary', '#panel');
+      await visible('#check', '#options summary', '#panel', '.transport > .tempo');
+      const [speed, beside] = [await page.locator('.tempo').boundingBox(), await page.locator('#options summary').boundingBox()];
+      assert.ok(speed.x + speed.width <= beside.x && Math.abs(speed.y + speed.height / 2 - beside.y - beside.height / 2) < 3, 'the speed stands left of Options');
       await page.setViewportSize({ width: 390, height: 664 });
       await page.waitForTimeout(300);
       const [here, options] = [await page.locator('#check').boundingBox(), await page.locator('#options summary').boundingBox()];

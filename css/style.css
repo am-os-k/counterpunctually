@@ -506,7 +506,9 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   #play { min-width: 0; flex-shrink: 0; }
   .exercise #options { margin-inline-start: auto; }
   #play .word { display: none; }
-  .transport .menu .tempo input { flex: 1; min-width: 0; }
+  .transport > .tempo { flex: 1 0 140px; min-width: 140px; max-width: 190px; }
+  .transport > .tempo output { min-width: 60px; font-size: 0.85rem; white-space: nowrap; }
+  .transport .tempo input { flex: 1; min-width: 0; }
   .menu #clear { width: 100%; margin: 4px 0 8px; }
   .exercise .card, #source { margin: 0; }
   .score-card { grid-area: score; display: flex; flex-direction: column; min-height: 0; }
