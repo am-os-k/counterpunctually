@@ -270,6 +270,8 @@
  "barBeat": "Bar {bar}, beat {beat}",
  "barBeatHalf": "Bar {bar}, after beat {beat}",
  "chooseLength": "First choose how long the note lasts, then play it.",
+ "halfWaits": "If you choose a half note, there is a rest here and your line comes in on the third beat.",
+ "halfOnBeat": "A half note can only begin on the first or third beat.",
  "noneAtLength": "No note of this length is possible here. Try another length.",
  "followBothTitle": "Both voices, {at}",
  "followUnison": "at the unison",
