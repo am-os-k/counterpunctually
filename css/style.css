@@ -284,7 +284,7 @@ a { color: var(--accent); }
   .edit #lengths { padding: 2px; }
   .edit #lengths button { min-width: 34px; min-height: 38px; padding: 3px; display: grid; place-items: center; }
   /* Imitation has two buttons more there. */
-  .edit:has(#rest:not([hidden])) #lengths button { min-width: 28px; }
+  .edit:has(#rest:not([hidden])) #lengths button { min-width: clamp(20px, (100vw - 180px) / 7, 28px); padding-inline: 1px; } /* narrower on a small phone */
   .edit:has(#rest:not([hidden])) #fold[aria-expanded='true'] { font-size: 0; }
   .edit:has(#rest:not([hidden])) #fold[aria-expanded='true']::after { margin: 0 4px; vertical-align: middle; }
   .edit .spacer { min-width: 0; margin-left: -3px; }
