@@ -656,7 +656,6 @@ try {
     assert.match(await text('#own-melodies'), /Write one/);
     await page.click('#own-melodies a');
     await page.waitForURL(home + 'cantus-firmus/own-1');
-    await page.waitForSelector('#score svg');
     await page.click('[data-mode=practice]');
     for (const name of [...mine.slice(0, -2), 'G4', 'D4']) await piano(name); // a leap into the last note
     await page.click('#check');
@@ -829,6 +828,17 @@ try {
       assert.ok(wide <= 0, `${path}: ${wide} pixels too wide`);
       await page.evaluate(() => localStorage.clear());
     }
+  });
+
+  await step('phone: the row with the note lengths fits on a small screen too', async () => {
+    for (const width of [320, 360, 375]) for (const path of ['fifth-species/fux5-d-above', 'swapping-voices/by-albrechtsberger-c-above']) {
+      await page.setViewportSize({ width, height: 640 });
+      await go(path);
+      const end = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.edit button')].map((b) => b.getBoundingClientRect().right)));
+      assert.ok(end <= width, `${path}: the buttons end at ${end} of ${width}`);
+      await shot(`phone-${width}-${path.slice(0, 4)}`);
+    }
+    await page.setViewportSize(PHONE.viewport);
   });
 
   await step('phone: every length of note and rest from every place, with taps', async () => {

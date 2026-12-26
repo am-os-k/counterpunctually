@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.51.2 (26 December 2026)
+
+- On a small upright phone (360 px and narrower) the row with the note lengths fits again, with Next in view.
+
 ## 0.51.1 (26 December 2026)
 
 - Guided mode: the colour of the notes on offer says only whether the note fits. With an unusual length, such as a half note on the second beat, they were all yellow. The remark on the length now stands in the panel.

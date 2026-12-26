@@ -278,7 +278,7 @@ a { color: var(--accent); }
   .edit #lengths { padding: 2px; }
   .edit #lengths button { min-width: 34px; min-height: 38px; padding: 3px; display: grid; place-items: center; }
   /* Imitation has two buttons more there. */
-  .edit:has(#rest:not([hidden])) #lengths button { min-width: 28px; }
+  .edit:has(#rest:not([hidden])) #lengths button { min-width: clamp(20px, (100vw - 180px) / 7, 28px); padding-inline: 1px; } /* narrower on a small phone */
   .edit:has(#rest:not([hidden])) #fold[aria-expanded='true'] { font-size: 0; }
   .edit:has(#rest:not([hidden])) #fold[aria-expanded='true']::after { margin: 0 4px; vertical-align: middle; }
   .edit .spacer { min-width: 0; margin-left: -3px; }
@@ -290,6 +290,11 @@ a { color: var(--accent); }
   .edit #check { white-space: nowrap; font-size: 0.9rem; }
   #piano { height: 104px; margin-top: 8px; }
   .key.black { width: calc(74% / var(--keys)); left: calc((var(--at) + 0.63) * 100% / var(--keys)); }
+}
+
+/* The smallest phones */
+@media (max-width: 340px) {
+  .edit #act button { min-width: 46px; padding-inline: 2px; font-size: 0.8rem; }
 }
 
 /* The strip with the six steps, on every page of a subject */
