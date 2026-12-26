@@ -268,8 +268,25 @@ function restUntil(bar) {
   return placeAt(cell, voice);
 }
 
+// After a quarter rest at the beginning a half note doesn't fit yet, but the line can wait for the third beat.
+const canWait = (i = state.selected) => !inTwo && isFree(i) && before(i) === -1 && !line()[i] && cellHere(i) === 2;
+function waitForHalf() {
+  if (!isRest(state.selected)) {
+    remember();
+    state.selected = putNote(REST, state.selected, 2);
+    state.result = null;
+    saveLines();
+    stopPlaying();
+  }
+  state.size = 4;
+  select(state.selected + 1);
+  setLength(4); // when a shorter note stands there already
+}
+
 function setLength(size) {
-  if (!isFree(state.selected) || state.view !== 'mine' || finding() || size > roomAt(cellHere())) return;
+  if (!isFree(state.selected) || state.view !== 'mine' || finding()) return;
+  if (size === 4 && canWait()) return waitForHalf();
+  if (size > roomAt(cellHere())) return;
   state.size = size;
   const n = isRest(state.selected) ? REST : line()[state.selected];
   if (n && size !== lengthHere()) {
@@ -861,7 +878,7 @@ function barParts(i) {
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && (narrow.matches || sideways.matches) ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
+    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && (narrow.matches || sideways.matches) ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength') + (canWait(i) ? ' ' + t('halfWaits') : cellHere(i) % 4 === 2 ? ' ' + t('halfOnBeat') : '')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (inTwo) return pairParts(i, heading, back);
@@ -1254,7 +1271,7 @@ function drawControls() {
   $('#lengths').hidden = !mixed || finding();
   if (mixed && !reading) {
     press($$('[data-size]'), (b) => isFree(state.selected) && Number(b.dataset.size) === lengthHere());
-    $$('[data-size]').forEach((b) => (b.disabled = !isFree(state.selected) || Number(b.dataset.size) > roomAt(cellHere())));
+    $$('[data-size]').forEach((b) => (b.disabled = !isFree(state.selected) || (Number(b.dataset.size) > roomAt(cellHere()) && !(b.dataset.size === '4' && canWait()))));
   } else if (mixed) $$('[data-size]').forEach((b) => (b.disabled = true));
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
   $('#tools').hidden = $('#fold').hidden = finding() || looking();

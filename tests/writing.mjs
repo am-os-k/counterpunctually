@@ -75,6 +75,12 @@ const key = (name) => page.keyboard.press(name);
 // The lower part of a white key, where no black key covers it.
 const piano = (name) => page.click(`.key[data-midi="${midi(name)}"]`, { position: { x: 8, y: name.includes('#') ? 20 : 80 } });
 const heard = () => page.waitForFunction(() => window.loudest() > 0.01, null, { timeout: 15000 });
+// Taps a button that stays pressed, once the page stands still.
+const tapWhenStill = async (button) => {
+  for (let last = null, now = {}; JSON.stringify(last) !== JSON.stringify(now); last = now, now = await page.locator(button).boundingBox()) await page.waitForTimeout(120);
+  await page.tap(button);
+  await page.waitForSelector(button + '[aria-pressed=true]');
+};
 // The number of the bar with the grey background.
 const selected = () => page.evaluate(() => {
   const middle = (node) => { const r = node.getBoundingClientRect(); return r.left + r.width / 2; };
@@ -498,7 +504,8 @@ try {
     await go('swapping-voices/by-albrechtsberger-c-above');
     await page.tap('[data-mode=practice]');
     assert.match(await text('#panel'), /both sides/); // what to do, as long as nothing is written
-    await key('ArrowRight'); // to the third beat
+    await page.tap('[data-size="4"]'); // a half note waits for the third beat
+    assert.match(await text('#panel h2'), /beat 3/);
     await piano('C5');
     const begins = async (mode = 'practice', cells = 16) => (await saved(id, mode)).slice(0, cells).map((n) => n ?? '-').join(' ');
     assert.equal(await begins(), '- - r r C5 C5 C5 C5 - - - - - - - -');
@@ -519,7 +526,8 @@ try {
     await page.setViewportSize(PHONE.viewport);
     await page.tap('#rest'); // and away again
     assert.equal(await begins(), '- - r r C5 C5 C5 C5 A4 A4 A4 A4 - - - -');
-    await page.tap('[data-mode=guided]');
+    // The score may still be scrolling into view, and then a tap lands beside the button.
+    await tapWhenStill('[data-mode=guided]');
     await key('ArrowRight');
     await piano('C5');
     assert.equal(await begins('guided', 8), '- - r r C5 C5 C5 C5');
