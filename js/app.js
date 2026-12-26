@@ -671,7 +671,7 @@ function saveAs(kind) {
     title: `${stepOf(chosen).subject.title}: ${titleOf(chosen)}${view}`, about: $('#source').textContent, signature: ex.signature,
     begin, end, span, beat: inChorale ? 1 / 4 : 1 / 2, bpm: settings.bpm, sound: settings.sound, parts,
   };
-  const name = [chosen.address.replaceAll('/', '-'), { fux: 'answer', draft: 'mistakes' }[state.view], ex.swapped && other && 'swapped'].filter(Boolean).join('-');
+  const name = [chosen.mine ? chosen.id : chosen.address.replaceAll('/', '-'), { fux: 'answer', draft: 'mistakes' }[state.view], ex.swapped && other && 'swapped'].filter(Boolean).join('-');
   return giveFile(kind === 'midi' ? new File([toMidi(piece)], name + '.mid', { type: 'audio/midi' })
     : new File([toMusicXml(piece)], name + '.musicxml', { type: 'application/vnd.recordare.musicxml+xml' }));
 }
