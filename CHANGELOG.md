@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.45.0 (26 December 2026)
+
+- The rest key makes an eighth rest when an eighth is chosen. In 0.44.0 it became a quarter rest.
+- Whole notes and whole-bar rests, wherever you choose the note lengths yourself (keys 1 and 0).
+- The rest key works in fifth species for three and four voices too, and the checker knows rests there.
+- A new remark for an eighth note left alone beside an eighth rest.
+- A whole-bar rest now hangs from the right line of the staff.
+
 ## 0.44.0 (26 December 2026)
 
 - When a line with its own rhythm begins later in the first bar, the empty beats before it become rests, also in lines that were saved before (fifth species in two to four voices, swapping the voices).
