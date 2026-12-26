@@ -47,6 +47,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/path.js` | the strip with the steps at the top of a page |
 | `js/page.js`, `js/content.js`, `js/example.js` | what the pages share |
 | `js/score.js` | draws the staves |
+| `js/export.js` | saves a piece as a score (MusicXML) or as a MIDI file |
 | `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
 | `content/en/` | every text the page shows, ready to be translated |
 | `content/course.json` | the order of subjects, steps, pages and exercises. Subjects with a `branch` stand beside the main path, and `betaOnly` keeps a subject out of the live version |

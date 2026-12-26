@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.0 (26 December 2026)
+
+- Under Options, "Save as": what you wrote, with the other voices, as a score (MusicXML, for MuseScore and other notation programs) or as a MIDI file with a track for each voice.
+- The row for a MIDI keyboard under Options is now called "MIDI keyboard".
+
 ## 0.48.0 (26 December 2026)
 
 - Writing notes and rests is rebuilt as one shared piece for fifth species, swapping the voices, three voices, imitation and fugue. How it behaves, after MuseScore, is written down in docs/note-entry.md.
