@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.3 (26 December 2026)
+
+- Swapping the voices, on an upright phone: what to write stands above the score until the first note is written.
+
 ## 0.45.2 (26 December 2026)
 
 - In exercises that begin with a quarter rest, the half note key now works from beat 2: the rest becomes a half rest and the line comes in on beat 3.

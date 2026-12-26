@@ -237,7 +237,8 @@ a { color: var(--accent); }
   #modes button { flex: 1; }
   h1 { font-size: 1.1rem; }
   .intro > div:first-child { padding: 2px 0 6px; }
-  #mode-help { display: none; }
+  #mode-help:not(.task) { display: none; }
+  #mode-help.task { font-size: 0.85rem; line-height: 1.35; padding-bottom: 6px; }
   .card { margin: 8px 0; }
   #score { padding: 2px 0; }
   .transport { gap: 8px; }
