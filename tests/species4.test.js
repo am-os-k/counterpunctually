@@ -65,8 +65,8 @@ test('the home note is held into the close, if the melody allows it', () => {
   line[16] = note('A4');
   line[17] = note('B4');
   assert.ok(ids(ex, line).includes('closeHeldAbove'));
-  // Before its close this melody has a note that does not agree with the home note, so nothing can be held there.
-  const other = makeExercise({ ...fux[0], cantus: ['D4', 'F4', 'G4', 'E4', 'D4'], answer: ['A4', 'A4', 'D5', 'D5', 'B4', 'A4', 'C#5', 'D5'] });
+  // Before its close this melody has a note that does not agree with the home note above it, so nothing can be held there.
+  const other = makeExercise({ ...fux[0], cantus: ['D4', 'F4', 'A4', 'E4', 'D4'], answer: ['A4', 'A4', 'D5', 'D5', 'B4', 'A4', 'C#5', 'D5'] });
   assert.ok(!ids(other, other.answer).includes('closeHeldAbove'));
 });
 
