@@ -311,6 +311,7 @@ function write(n, { bar = state.selected } = {}) {
   if (bar !== state.selected) dropBlocked();
   state.selected = bar;
   remember();
+  const told = Boolean($('#mode-help.task'));
   const free = isFree(bar), { voice } = myPlaces()[bar];
   const end = free && cellHere(bar) + (line()[bar] || isRest(bar) ? sizeOf(myPlaces()[bar]) : Math.min(state.size, roomAt(cellHere(bar))));
   const second = free && cellHere(bar) % 2 === 1;
@@ -332,6 +333,7 @@ function write(n, { bar = state.selected } = {}) {
   }
   draw();
   score.center(state.selected);
+  if (told && narrow.matches) showStaves(); // what to write has made room
   if (guided()) $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
@@ -1639,7 +1641,9 @@ function showStaves() {
   if (sideways.matches) return; // there it always fits
   const bar = $('.input-bar');
   const hidden = $(inFour ? '.transport' : '.score-card').getBoundingClientRect().bottom + 8 - (bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight);
-  if (hidden > 0) scrollBy(0, Math.min(hidden, $('.score-card').getBoundingClientRect().top));
+  // What to write comes before the lower staff: see drawControls.
+  const top = narrow.matches && $('#mode-help.task') ? $('#mode-help') : $('.score-card');
+  if (hidden > 0) scrollBy(0, Math.min(hidden, top.getBoundingClientRect().top - (top.id ? 8 : 0)));
 }
 showStaves();
 let resizing, turned = false;
