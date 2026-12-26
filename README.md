@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, simple fugues in two voices, and voices that change places (double counterpoint at the octave). An optional side branch, still a work in progress, is about harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. Canon has only its ideas so far.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, simple fugues in two voices, and voices that change places (double counterpoint at the octave). An optional side branch, still a work in progress, is about harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. The species have short questions as well, by ear from second species on. Canon has only its ideas so far.
 
 ## Start it
 
@@ -40,6 +40,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/swap.js` | voices that can be swapped: the other version of a line, and the rules for both |
 | `js/drills.js` | spot the mistake |
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |
+| `js/listen.js` | the questions by ear for every species after the first, cut from the old answers |
 | `js/music.js` | notes and intervals |
 | `js/app.js` | `exercise.html`: input, modes, explanations |
 | `js/course.js`, `js/lesson.js`, `js/source.js` | `index.html` (the whole path), `lesson.html` (ideas, examples, further practice), `source.html` (full translations) |
