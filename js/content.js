@@ -3,6 +3,7 @@
 import { load, link, el, fill, store, addressOf, pathHere, showsItem } from './page.js';
 import { VOICES, FOUR } from './trio.js';
 import { read } from './imitation.js';
+import { answerOf, roundOf, wholeOf } from './fugue.js';
 import { interval } from './music.js';
 import { practice, placesFor, placeOf, isAgainst } from './practice.js';
 
@@ -22,6 +23,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   quartet4Fux, quartet4One, quartet4Drills,
   quartet5Fux, quartet5One, quartet5Drills,
   imitationWords, imitations, imitationDrills,
+  fugueWords, fugueThemes, fugues, fugueDrills,
   swapWords, swaps, swapDrills,
   harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills, middleBach, middleOne, middleDrills, bassBach, bassOne, bassDrills] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
@@ -42,6 +44,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'exercises/quartet4-fux', 'exercises/quartet4-one', 'exercises/quartet4-drills',
   'exercises/quartet5-fux', 'exercises/quartet5-one', 'exercises/quartet5-drills',
   'en/imitation', 'exercises/imitation', 'exercises/imitation-drills',
+  'en/fugue2', 'exercises/fugue2-themes', 'exercises/fugue2', 'exercises/fugue2-drills',
   'en/swap', 'exercises/swap', 'exercises/swap-drills',
   'en/harmony', 'exercises/figured-bach', 'exercises/figured-one', 'exercises/figured-drills',
   'exercises/figured2-bach', 'exercises/figured2-one', 'exercises/figured2-drills',
@@ -51,7 +54,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
 
 Object.assign(words.marks, lessons.marks);
 Object.assign(words.reasons, lessons.reasons);
-for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part], trio4Words[part], trio5Words[part], quartetWords[part], imitationWords[part], swapWords[part], harmonyWords[part]);
+for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part], trio4Words[part], trio5Words[part], quartetWords[part], imitationWords[part], fugueWords[part], swapWords[part], harmonyWords[part]);
 words.chord = trioWords.chord;
 words.asked = harmonyWords.asked;
 
@@ -71,6 +74,12 @@ const onMelodies = Object.fromEntries(Object.keys(answered).map((kind) => [kind,
 // In imitation you write the second voice against the first, and in some pieces both voices after the opening.
 const followed = imitations.map((e) => ({ ...e, write: [e.leads === 'upper' ? 'lower' : 'upper'] }));
 const imitated = [...followed, ...imitations.filter((e) => e.both).map((e) => ({ ...e, id: `${e.id}-both` }))];
+
+// Of a fugue you answer the theme, write one round, or write the whole piece. A round with "asIs" closes in a way that our rules don't
+// know, so it is only heard in the whole piece.
+const rounds = fugues.flatMap((piece) => piece.rounds.flatMap((round, i) => (round.asIs ? [] : [{ piece, number: i + 1 }])));
+const fugueRounds = rounds.map(({ piece, number }) => roundOf(piece, number));
+const fugal = [...fugueThemes.map(answerOf), ...fugueRounds, ...rounds.map(({ piece, number }) => roundOf(piece, number, 'both')), ...fugues.map(wholeOf)];
 
 // Lines of Bach's chorales over a figured bass, and without figures. In some you add only one voice, and the other three are his.
 const bach = [...figuredBach, ...figured2Bach, ...middleBach, ...bassBach];
@@ -93,6 +102,7 @@ export const exercises = [...melodies, ...masters, ...intervals, ...speciesExerc
   ...quartet4Fux, ...quartet4One, ...quartet4Drills,
   ...quartet5Fux, ...quartet5One, ...quartet5Drills,
   ...imitated, ...imitationDrills,
+  ...fugal, ...fugueDrills,
   ...swaps, ...swapDrills,
   ...chorales, ...figuredDrills, ...figured2Drills, ...middleDrills, ...bassDrills,
   ...Object.values(onMelodies).flat()];
@@ -113,7 +123,7 @@ export const linesAgainst = (melody, kind) => placesFor(kind).flatMap((place) =>
   return old.length ? old.map((e) => ({ e, by: e.answerBy ?? (/bellermann/.test(e.id) ? 'Bellermann' : 'Fux') })) : [...onMelodies[kind], ...(kind === 1 ? bellermann : [])].filter(here).map((e) => ({ e }));
 });
 
-export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed, ...swaps, ...bach]; // what the lines with mistakes are made from
+export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed, ...fugueRounds, ...swaps, ...bach]; // what the lines with mistakes are made from
 
 const find = (id) => everything.find((e) => e.id === id);
 
@@ -143,7 +153,7 @@ export const byId = (id) => { const e = find(id); return placed.has(e) ? e : und
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
-const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|swap|figured\d?|middle|bass)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|swap|figured\d?|middle|bass|canon)-/, '');
+const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|figured\d?|middle|bass)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|figured\d?|middle|bass|canon)-/, '');
 for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
 
 // The path you follow with "Next": everything except the exercises for further practice. Each side branch has a path of its own.
@@ -198,6 +208,11 @@ export function titleOf(e) {
   if (e.changes) return t('drillTitle');
   if (e.blank === 'all') return t('ownTitle', { mode: ui.modeNames[e.notes[0][0]] });
   if (e.blank) return t('fillTitle', { mode: ui.modeNames[e.notes[0][0]] });
+  if (e.fugue) {
+    const { alone, round, last, whole } = e.fugue;
+    const key = alone ? 'fugueAnswerTitle' : whole ? 'fugueWholeTitle' : last ? 'fugueLastTitle' : round === 1 ? 'fugueFirstTitle' : 'fugueSecondTitle';
+    return t('answerTitle', { title: t(key, { mode: ui.modeNames[e.final] }) + (alone || whole || e.write ? '' : t('fugueBoth')), by: [e.answerBy, e.number].filter(Boolean).join(' ') });
+  }
   if (e.imitation) {
     const [a, b] = [e.voices[e.leads], e.voices[e.leads === 'upper' ? 'lower' : 'upper']].map((voice) => read(voice).find((r) => r.n).n);
     const at = e.interval === 'inversion' ? t('followInverted') : a.midi === b.midi ? t('followUnison') : t(b.midi > a.midi ? 'followAbove' : 'followBelow', { number: words.number[interval(a, b).number] });

@@ -24,7 +24,7 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/swap.json').marks, read('content/en/harmony.json').marks);
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/fugue2.json').marks, read('content/en/swap.json').marks, read('content/en/harmony.json').marks);
 globalThis.fetch = async (path) => new Response(readFileSync(url(path))); // reads the course the way a page does
 const { inOrder, exercises, linesAgainst, path, pathOf, stepOf } = await import('../js/content.js');
 
@@ -89,7 +89,7 @@ function findings(example, rule) {
     const ex = harmony.makeExercise({ ...example, write: FOUR, whole: true });
     result = harmony.check(ex, ex.answer);
   } else if (typeof voices?.upper === 'string') {
-    const ex = imitation.makeExercise({ voices, leads, part, signature, whole: true });
+    const ex = imitation.makeExercise({ voices, leads, part, signature, whole: true, ...(example.fugue && { fugue: example.fugue }), ...(final && { final }) });
     result = imitation.check(ex, ex.answer);
   } else if (voices?.fourth) {
     const firmus = FOUR.find((name) => name !== moving && !divided?.[name]);

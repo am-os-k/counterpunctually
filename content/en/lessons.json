@@ -222,6 +222,19 @@
     "more": "More second voices, both voices, inverted imitation and mistakes."
    }
   },
+  "fugue2": {
+   "title": "Simple fugues in two voices",
+   "about": "One theme that both voices sing in turn, in three rounds.",
+   "done": "You have finished simple fugues in two voices. You can answer a theme in its mode, bring it back closer each time, and lead a piece through its closes and home again.",
+   "steps": {
+    "ideas": "What makes a fugue out of an imitation, and Fux’s method in three rounds.",
+    "examples": "Themes and answers, one of Fux’s fugues taken apart, and Beethoven’s homework with corrections.",
+    "mistakes": "First ones that we put into Fux’s fugues, then Beethoven’s own. Say where it goes wrong and why, then repair it.",
+    "practice": "Answer two themes, then write a fugue one round at a time.",
+    "test": "On your own, without help.",
+    "more": "More themes, more rounds, whole fugues and mistakes."
+   }
+  },
   "swap": {
    "title": "Swapping the voices",
    "about": "Double counterpoint: a line that sounds good above the melody and below it.",
@@ -288,8 +301,8 @@
    }
   },
   "free": {
-   "title": "Fugue",
-   "about": "Simple fugues, and later fugues whose voices change places."
+   "title": "Larger fugues",
+   "about": "Fugues for three and four voices, and fugues whose voices change places."
   },
   "canon": {
    "title": "Canon",
@@ -13247,6 +13260,770 @@
     "second": "Write the second voice",
     "both": "Write both voices after the opening",
     "inverted": "Turn the melody upside down",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "fugue2-ideas": {
+   "title": "The ideas",
+   "html": "fugue2-ideas",
+   "questions": [
+    {
+     "ask": "What does a fugue keep that an imitation can let go?",
+     "answers": [
+      "The mode, with its whole tones and semitones",
+      "The rhythm",
+      "The rest before the second voice"
+     ],
+     "right": 0,
+     "why": "Fux makes this the difference between the two. An imitation has no regard for the mode, and a fugue does."
+    },
+    {
+     "ask": "The theme begins on the first note of the mode. Where does the answer begin?",
+     "answers": [
+      "On the third",
+      "On the fifth",
+      "On any note"
+     ],
+     "right": 1,
+     "why": "And if the theme begins on the fifth, the answer begins on the first note. These notes make the mode."
+    },
+    {
+     "ask": "The theme leaps from D up to A. What does the answer do in the mode on D?",
+     "answers": [
+      "It leaps from A up to E",
+      "It leaps from D up to A again",
+      "It leaps from A up to D"
+     ],
+     "right": 2,
+     "why": "A fifth is answered by a fourth. Together the two leaps fill the octave of the mode."
+    },
+    {
+     "ask": "Where does Fux make the first close in the mode on D?",
+     "answers": [
+      "On D",
+      "On A",
+      "On F"
+     ],
+     "right": 1,
+     "why": "First on the fifth, then on the third, and only at the end on the first note."
+    },
+    {
+     "ask": "How do the entries of the theme change during the piece?",
+     "answers": [
+      "They come closer together",
+      "They get further apart",
+      "They stay as they were"
+     ],
+     "right": 0,
+     "why": "In the last round the second voice comes in while the theme has hardly begun. That makes the end feel urgent."
+    }
+   ]
+  },
+  "fugue2-answer": {
+   "title": "Theme and answer",
+   "intro": "Before you write a fugue you need a theme that fits its mode, and the right answer to it. The theme and its answer are coloured.",
+   "rules": [
+    {
+     "rule": "From the first note to the fifth, or back",
+     "id": "fg-answer",
+     "text": "If the theme begins on the first note of the mode, the answer begins on the fifth. If the theme begins on the fifth, the answer begins on the first note.",
+     "marks": [
+      "fgStart"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s theme for the mode on D, and its answer. The theme begins on D and the answer on A. Here you hear them one after the other, without counterpoint.",
+       "voices": {
+        "upper": "D4:w | F4:w | E4:w | D4:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | A3:w | C4:w | B3:w | A3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A3:w C4:w B3:w A3:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 32
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "Fux’s theme for the mode on G. It begins on D, the fifth, so the answer begins on G.",
+       "voices": {
+        "upper": "D4:w | B3:h E4:h | C4:w | B3:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | G3:w | E3:h A3:h | F3:w | E3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "G",
+       "fugue": {
+        "theme": "D4:w B3:h E4:h C4:w B3:h",
+        "answer": "G3:w E3:h A3:h F3:w E3:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 32
+        }
+       }
+      },
+      {
+       "good": false,
+       "say": "We let the answer begin on G. It has all the steps and leaps of the theme, but G is not one of the notes that make this mode.",
+       "voices": {
+        "upper": "D4:w | F4:w | E4:w | D4:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | G3:w | Bb3:w | A3:w | G3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A3:w C4:w B3:w A3:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 32
+        }
+       },
+       "bars": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Whole tones and semitones stay",
+     "id": "fg-tones",
+     "text": "The answer has a semitone where the theme has one. That is why each mode needs its own themes.",
+     "marks": [
+      "fgTone"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s theme for the mode on E. It begins with a semitone, E to F, and so does the answer, B to C.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | B4:w | C5:h E5:h | D5:h. C5:q | B4:w",
+        "lower": "E4:w | F4:h A4:h | G4:h. F4:q | E4:w | r:w | r:w | r:w | r:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "E4:w F4:h A4:h G4:h. F4:q E4:h",
+        "answer": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 32,
+         "lower": 0
+        }
+       }
+      },
+      {
+       "good": false,
+       "say": "Fux shows this himself. In the mode on A he answers A, C, B, A with E, G, F, E. The step from C to B is a semitone, but the step from G to F is a whole tone. The theme doesn’t suit the mode on A.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | E4:w | G4:w | F4:w | E4:w",
+        "lower": "A3:w | C4:w | B3:w | A3:w | r:w | r:w | r:w | r:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "A",
+       "fugue": {
+        "theme": "A3:w C4:w B3:w A3:h",
+        "answer": "E4:w G4:w F#4:w E4:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 32,
+         "lower": 0
+        }
+       },
+       "bars": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A fifth is answered by a fourth",
+     "id": "fg-fifth",
+     "text": "The two leaps share the octave of the mode. If one voice leaps from the first note to the fifth, the other leaps from the fifth to the first note. The next notes then follow the theme again.",
+     "marks": [
+      "fgStep"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bellermann. The theme leaps a fifth, C to G, and the answer a fourth, G to C.",
+       "voices": {
+        "upper": "C4:w | G4:w~ | G4:h E4:h | A4:w | G4:h F4:h | E4:w | r:w | r:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | G3:w | C4:w~ | C4:h B3:h | E4:w | D4:h C4:h | B3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "C",
+       "fugue": {
+        "theme": "C4:w G4:w. E4:h A4:w G4:h F4:h E4:h",
+        "answer": "G3:w C4:w. B3:h E4:w D4:h C4:h B3:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 48
+        }
+       }
+      },
+      {
+       "good": false,
+       "say": "Bellermann’s example of how not to do it. The answer copies the fifth, and the second voice seems to enter in another mode.",
+       "voices": {
+        "upper": "C4:w | G4:w~ | G4:h E4:h | F4:h E4:h | D4:w | r:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | G3:w | D4:w~ | D4:h B3:h | C4:h B3:h | A3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "C",
+       "fugue": {
+        "theme": "C4:w G4:w. E4:h F4:h E4:h D4:h",
+        "answer": "G3:w C4:w. B3:h C4:h B3:h A3:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 40
+        }
+       },
+       "bars": [
+        6
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux’s theme for the mode on A. It begins with a semitone, E to F. An answer with the same step would need a B flat, so Fux answers with a third, A to C. Everything after that is exact.",
+       "voices": {
+        "upper": "E4:w | F4:w | E4:h A4:h~ | A4:h G4:h | F4:w | E4:w | r:w | r:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | A3:w | C4:w | B3:h E4:h~ | E4:h D4:h | C4:q B3:h.~ | B3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "A",
+       "fugue": {
+        "theme": "E4:w F4:w E4:h A4:w G4:h F4:w E4:h",
+        "answer": "A3:w C4:w B3:h E4:w D4:h C4:q B3:q",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 48
+        }
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Keep the rhythm",
+     "id": "fg-rhythm",
+     "text": "The first note may be shorter or longer, and the last one too. In the first round the others keep their length, because this is where the listener learns the theme.",
+     "marks": [
+      "fgRhythm"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s theme for the mode on F. The answer has the same rhythm.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w | C4:w",
+        "lower": "F3:w | E3:h F3:h | G3:w | F3:w | r:w | r:w | r:w | r:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 32,
+         "lower": 0
+        }
+       }
+      },
+      {
+       "good": false,
+       "say": "The same notes, but the half notes have become a dotted note and a quarter note.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | C4:w | B3:h. C4:q | D4:w | C4:w",
+        "lower": "F3:w | E3:h F3:h | G3:w | F3:w | r:w | r:w | r:w | r:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 32,
+         "lower": 0
+        }
+       },
+       "bars": [
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fugue2-rounds": {
+   "title": "A fugue taken apart",
+   "intro": "This is Fux’s first fugue, in the mode on D. We go through it round by round. The theme is coloured each time it comes.",
+   "rules": [
+    {
+     "rule": "First round: theme and answer",
+     "id": "fg-first",
+     "text": "The lower voice sings the theme alone. In bar 4 the upper voice answers on the fifth, and the lower one goes on in florid counterpoint. Both close on A, the fifth of the mode.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bars 1 to 10. Listen to the quarter notes in the lower voice. They begin when the answer comes in, so the two are easy to tell apart.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | A4:w | C5:w | B4:w | A4:h D5:h~ | D5:q C5:q B4:q A4:q | B4:w | A4:w",
+        "lower": "D4:w | F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q E4:q A4:h~ | A4:h G4:h~ | G4:q F4:q E4:q D4:q | E4:q A3:q A4:h~ | A4:h G#4:h | A4:w"
+       },
+       "leads": "lower",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A3:w C4:w B3:w A3:h",
+        "round": 1,
+        "last": false,
+        "enters": {
+         "upper": 24,
+         "lower": 0
+        }
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Second round: another note",
+     "id": "fg-second",
+     "text": "The lower voice begins again after the close, but now on A. It leaps an octave down to get there, in place of a rest. The upper voice enters two bars later, before the theme is over. The close is on F, the third of the mode.",
+     "marks": [
+      "fgLeap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bars 10 to 20. The two voices have changed notes. The lower one now sings what was the answer, and the upper one the theme.",
+       "voices": {
+        "upper": "A4:w~ | A4:w | r:h D4:h | F4:w | E4:w | D4:h G4:h~ | G4:h F4:h | Bb4:h. A4:e G4:e | A4:h. G4:e F4:e | G4:w | F4:w",
+        "lower": "A4:h A3:h | C4:w | B3:w | A3:h D4:h~ | D4:h C4:h~ | C4:q Bb3:q A3:q G3:q | A3:h A4:h~ | A4:h G4:h~ | G4:q C4:q F4:h~ | F4:h E4:h | F4:w"
+       },
+       "leads": "lower",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A3:w C4:w B3:w A3:h",
+        "round": 2,
+        "last": false,
+        "enters": {
+         "upper": 20,
+         "lower": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Last round: closer still",
+     "id": "fg-last",
+     "text": "The lower voice has the theme on D again. The upper voice enters only one bar later. Then the fugue closes at home. Look for this close entry before you begin, because not every theme allows it.",
+     "marks": [
+      "fgTight"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bars 20 to 27. The first entry waited three bars, the second two, and this one waits one.",
+       "voices": {
+        "upper": "F4:w | r:w | A4:w | C5:w | B4:w | A4:h D5:h~ | D5:h C#5:h | D5:w",
+        "lower": "F4:w | D4:w | F4:w | E4:w | D4:h G4:h~ | G4:q F4:q E4:q D4:q | E4:w | D4:w"
+       },
+       "leads": "lower",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A3:w C4:w B3:w A3:h",
+        "round": 3,
+        "last": true,
+        "enters": {
+         "upper": 16,
+         "lower": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "rule": "The whole fugue",
+     "id": "fg-whole",
+     "text": "Now listen to it from beginning to end. Each voice sings the theme three times.",
+     "marks": [
+      "fgRounds"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Follow the coloured notes, and listen for the three closes, on A, on F and on D.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | A4:w | C5:w | B4:w | A4:h D5:h~ | D5:q C5:q B4:q A4:q | B4:w | A4:w~ | A4:w | r:h D4:h | F4:w | E4:w | D4:h G4:h~ | G4:h F4:h | Bb4:h. A4:e G4:e | A4:h. G4:e F4:e | G4:w | F4:w | r:w | A4:w | C5:w | B4:w | A4:h D5:h~ | D5:h C#5:h | D5:w",
+        "lower": "D4:w | F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q E4:q A4:h~ | A4:h G4:h~ | G4:q F4:q E4:q D4:q | E4:q A3:q A4:h~ | A4:h G#4:h | A4:h A3:h | C4:w | B3:w | A3:h D4:h~ | D4:h C4:h~ | C4:q Bb3:q A3:q G3:q | A3:h A4:h~ | A4:h G4:h~ | G4:q C4:q F4:h~ | F4:h E4:h | F4:w | D4:w | F4:w | E4:w | D4:h G4:h~ | G4:q F4:q E4:q D4:q | E4:w | D4:w"
+       },
+       "leads": "lower",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A3:w C4:w B3:w A3:h",
+        "whole": true,
+        "enters": {
+         "upper": 24,
+         "lower": 0
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "The same plan in the mode on G. Here the upper voice begins. In the second round, from bar 8, the theme comes with other note lengths.",
+       "voices": {
+        "upper": "D4:w | B3:h E4:h | C4:w | B3:h E4:h~ | E4:q D4:q C4:q B3:q | A3:h D4:h~ | D4:h C#4:h | D4:w | r:w | G4:w | E4:h A4:h | F4:w | E4:h. F#4:q | G4:h F#4:q E4:q | F#4:h B4:h~ | B4:h A4:h | B4:w | D4:w | B3:h E4:h | C4:h. B3:q | A3:q B3:q C4:q D4:q | E4:h D4:q C4:q | B3:w | A3:w | G3:w",
+        "lower": "r:w | r:w | r:w | G3:w | E3:h A3:h | F3:w | E3:w | D3:h D4:h | B3:h E4:h | C4:h B3:h | C4:h A3:h~ | A3:h D4:h~ | D4:h C4:h | B3:h C#4:h | D4:h G3:h | C4:w | B3:w | r:w | G3:w | E3:h A3:h | F3:w | E3:h A3:h~ | A3:h G3:h~ | G3:h F#3:h | G3:w"
+       },
+       "leads": "upper",
+       "final": "G",
+       "fugue": {
+        "theme": "D4:w B3:h E4:h C4:w B3:h",
+        "answer": "G3:w E3:h A3:h F3:w E3:h",
+        "whole": true,
+        "enters": {
+         "upper": 0,
+         "lower": 24
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fugue2-closes": {
+   "title": "Closes and entries",
+   "intro": "The closes divide a fugue into rounds, and the entries after them begin something new. These are the places where you can lose the listener.",
+   "rules": [
+    {
+     "rule": "Each round closes on its own note",
+     "id": "fg-close",
+     "text": "The first round closes on the fifth of the mode, the second on the third, and the last at home. If you close at home too soon, the piece is over.",
+     "marks": [
+      "fgClose",
+      "fgCloses"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux in the mode on C. The first round closes on G. The F sharp leads there.",
+       "voices": {
+        "upper": "G4:w | A4:h C5:h | B4:h A4:h | G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:q B4:q A4:q G4:q | A4:w | G4:w",
+        "lower": "r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:q G3:q G4:h~ | G4:h F#4:h | G4:w"
+       },
+       "leads": "upper",
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "round": 1,
+        "last": false,
+        "enters": {
+         "upper": 0,
+         "lower": 24
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "Fux in the mode on E. The first close is on C. He thinks ahead: when a third voice joins, a close on B would need a D sharp.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | B4:w | C5:h E5:h | D5:h. C5:q | B4:q G4:q C5:h~ | C5:h B4:h | C5:w",
+        "lower": "E4:w | F4:h A4:h | G4:h. F4:q | E4:h G4:q F4:q | E4:h D4:q C4:q | F4:h G4:h~ | G4:h F4:q E4:q | D4:w | C4:w"
+       },
+       "leads": "lower",
+       "final": "E",
+       "fugue": {
+        "theme": "E4:w F4:h A4:h G4:h. F4:q E4:h",
+        "answer": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "round": 1,
+        "last": false,
+        "enters": {
+         "upper": 24,
+         "lower": 0
+        }
+       }
+      },
+      {
+       "good": false,
+       "say": "This is how Fux ends his whole fugue on G. We use it for the first round, and then nothing is left to say. The first close should be on D.",
+       "voices": {
+        "upper": "E4:h D4:q C4:q | B3:w | A3:w | G3:w",
+        "lower": "E3:h A3:h~ | A3:h G3:h~ | G3:h F#3:h | G3:w"
+       },
+       "final": "G",
+       "fugue": {
+        "theme": "D4:w B3:h E4:h C4:w B3:h",
+        "answer": "G3:w E3:h A3:h F3:w E3:h",
+        "round": 1
+       },
+       "bars": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Return with the theme",
+     "id": "fg-return",
+     "text": "After a rest everyone listens to the voice that comes back. In a fugue it brings the theme, whole and easy to recognise.",
+     "marks": [
+      "fgIdle"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux in the mode on F. The lower voice rests for half a bar and returns with the theme on C. Two bars later the upper voice does the same on F.",
+       "voices": {
+        "upper": "C4:h B3:q A3:q | G3:w~ | G3:w | r:h F3:h | E3:h F3:h | G3:w | F3:q G3:q A3:q B3:q | C4:h B3:h~ | B3:q E3:q A3:h~ | A3:h G#3:h | A3:w",
+        "lower": "C3:w | r:h C3:h | B2:h C3:h | D3:w | C3:h B2:q A2:q | G2:q A2:q B2:q C3:q | D3:q E3:q F3:q E3:e D3:e | E3:h. D3:q | C3:h. B2:e A2:e | B2:w | A2:w"
+       },
+       "leads": "lower",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "last": false,
+        "enters": {
+         "upper": 28,
+         "lower": 12
+        }
+       }
+      },
+      {
+       "good": false,
+       "say": "We changed one note. The lower voice returns with a leap that the theme doesn’t have, and the entry is lost.",
+       "voices": {
+        "upper": "C4:h B3:q A3:q | G3:w~ | G3:w | r:h F3:h | E3:h F3:h | G3:w | F3:q G3:q A3:q B3:q | C4:h B3:h~ | B3:q E3:q A3:h~ | A3:h G#3:h | A3:w",
+        "lower": "C3:w | r:h G2:h | B2:h C3:h | D3:w | C3:h B2:q A2:q | G2:q A2:q B2:q C3:q | D3:q E3:q F3:q E3:e D3:e | E3:h. D3:q | C3:h. B2:e A2:e | B2:w | A2:w"
+       },
+       "leads": "lower",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "last": false,
+        "enters": {
+         "upper": 28,
+         "lower": 12
+        }
+       },
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The theme may bend a little",
+     "id": "fg-bend",
+     "text": "Later in the piece the listener knows the theme. Then you may begin it on other notes, and make some notes shorter or longer, as long as it is still recognised.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux in the mode on A. The upper voice begins the theme on B. At the beginning he would never allow that, he says, but in the middle he does.",
+       "voices": {
+        "upper": "E4:h B3:h | C4:w | B3:h E4:h~ | E4:h D4:h | C4:w | B3:h. C4:q | D4:q A3:q D4:h~ | D4:q C4:e B3:e C4:h | F4:h. E4:e D4:e | E4:w | D4:w | C4:w",
+        "lower": "E3:w | r:w | E3:w | F3:w | E3:h A3:h~ | A3:h G3:h | F3:w | E3:h E4:h~ | E4:h D4:h~ | D4:q G3:q C4:h~ | C4:h B3:h | C4:w"
+       },
+       "leads": "upper",
+       "final": "A",
+       "fugue": {
+        "theme": "E4:w F4:w E4:h A4:w G4:h F4:w E4:h",
+        "answer": "A3:w C4:w B3:h E4:w D4:h C4:q B3:q",
+        "round": 2,
+        "last": false,
+        "enters": {
+         "upper": 4,
+         "lower": 16
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "Fux in the mode on G. In the lower voice the first note is only half as long, and the notes after it have moved to other places in the bar.",
+       "voices": {
+        "upper": "D4:w | r:w | G4:w | E4:h A4:h | F4:w | E4:h. F#4:q | G4:h F#4:q E4:q | F#4:h B4:h~ | B4:h A4:h | B4:w",
+        "lower": "D3:h D4:h | B3:h E4:h | C4:h B3:h | C4:h A3:h~ | A3:h D4:h~ | D4:h C4:h | B3:h C#4:h | D4:h G3:h | C4:w | B3:w"
+       },
+       "leads": "lower",
+       "final": "G",
+       "fugue": {
+        "theme": "D4:w B3:h E4:h C4:w B3:h",
+        "answer": "G3:w E3:h A3:h F3:w E3:h",
+        "round": 2,
+        "last": false,
+        "enters": {
+         "upper": 16,
+         "lower": 4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fugue2-beethoven": {
+   "title": "Beethoven’s homework",
+   "intro": "Albrechtsberger let the young Beethoven write eleven fugues for two voices and corrected them. Here are four places, first as Beethoven wrote them and then as Albrechtsberger changed them. Gustav Nottebohm published both in 1873, with his remarks.",
+   "rules": [
+    {
+     "rule": "The answer comes in on time",
+     "id": "fg-ontime",
+     "text": "Albrechtsberger wants the answer to begin on the last note of the theme. Otherwise the piece stands still for a moment before it has begun.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Beethoven, fugue 1. The theme ends in bar 4, and the answer waits until bar 5.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | A4:w | Bb4:h B4:h",
+        "lower": "D4:w | F4:h F#4:h | G4:h G#4:h | A4:w | r:h F4:q Eb4:q | D4:q G3:q G4:q F4:q"
+       },
+       "part": true,
+       "signature": -1,
+       "leads": "lower"
+      },
+      {
+       "say": "Albrechtsberger. The answer enters in bar 4, and the lower voice goes on at once.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | A4:w | Bb4:h B4:h",
+        "lower": "D4:w | F4:h F#4:h | G4:h G#4:h | A4:h F4:q E4:q | D4:q E4:e F4:e G4:q F4:q"
+       },
+       "part": true,
+       "signature": -1,
+       "leads": "lower"
+      }
+     ]
+    },
+    {
+     "rule": "Three closes are enough",
+     "id": "fg-three",
+     "text": "Beethoven’s third fugue has five closes. Each extra one cuts the piece in two. Albrechtsberger takes one away.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Beethoven, fugue 3, bars 23 to 28. Both voices close on F in the third bar, and the music has to start again.",
+       "voices": {
+        "upper": "C5:h F5:h~ | F5:q E5:e D5:e E5:h | F5:h A5:h | D5:h. E5:e F5:e | E5:h G5:h | C#5:h. D5:e E5:e",
+        "lower": "Bb4:q A4:q A4:q G4:e F4:e | G4:w | F4:h. G4:e A4:e | Bb4:h A4:h | G4:h. F4:e G4:e | A4:h G4:h"
+       },
+       "part": true,
+       "signature": -1
+      },
+      {
+       "say": "Albrechtsberger. The lower voice goes to D in place of F, and the line runs on.",
+       "voices": {
+        "upper": "C5:h F5:h~ | F5:q E5:e D5:e E5:h | F5:h A5:h | r:q D5:h E5:e F5:e | E5:h G5:h | r:q C#5:h D5:e E5:e",
+        "lower": "Bb4:q A4:q A4:q G4:e F4:e | G4:w | D4:q F4:h G4:e A4:e | Bb4:h A4:h | G4:q E4:h F4:e G4:e | A4:h G4:h"
+       },
+       "part": true,
+       "signature": -1
+      }
+     ]
+    },
+    {
+     "rule": "Keep the line flowing",
+     "id": "fg-flow",
+     "text": "In florid counterpoint a half note on the third beat likes to be held over the bar line. Without that the line stops at every bar.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Beethoven, fugue 5, bars 41 to 44. The upper voice stands still on the C.",
+       "voices": {
+        "upper": "B3:w | A3:h D4:h~ | D4:q C4:e B3:e C4:h | Bb3:h. Bb3:q",
+        "lower": "D3:h G3:h~ | G3:q F3:e E3:e F3:h | E3:h A3:h~ | A3:q G3:e F3:e G3:h"
+       },
+       "part": true,
+       "signature": -1
+      },
+      {
+       "say": "Albrechtsberger. Quarter notes carry both voices on.",
+       "voices": {
+        "upper": "B3:w | A3:h D4:h~ | D4:q C4:e B3:e C4:q A3:q | Bb3:h. C4:e Bb3:e",
+        "lower": "D3:h G3:h~ | G3:q F3:e E3:e F3:q D3:q | E3:h A3:h~ | A3:q G3:e F3:e G3:h"
+       },
+       "part": true,
+       "signature": -1
+      }
+     ]
+    },
+    {
+     "rule": "Eighth notes in twos",
+     "id": "fg-eighths",
+     "text": "You know this from fifth species. In strict counterpoint eighth notes come two at a time, on the second or fourth beat.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Beethoven, fugue 7, bars 24 to 27. Three times he writes a run of eighth notes.",
+       "voices": {
+        "upper": "F4:h~ F4:e E4:e D4:e C4:e | B3:h C4:q D4:q | E4:h~ E4:e D4:e C4:e B3:e | A3:h D4:h",
+        "lower": "D3:h E3:q F3:q | G3:h~ G3:e F3:e E3:e D3:e | C3:h D3:q E3:q | F3:h. E3:e D3:e"
+       },
+       "part": true,
+       "signature": -1
+      },
+      {
+       "say": "Albrechtsberger. The same line in quarter notes.",
+       "voices": {
+        "upper": "F4:q E4:q D4:q C4:q | B3:h C4:q D4:q | E4:q D4:q C4:q B3:q | A3:h D4:h",
+        "lower": "D3:h E3:q F3:q | G3:q F3:q E3:q D3:q | C3:h D3:q E3:q | F3:h. E3:e D3:e"
+       },
+       "part": true,
+       "signature": -1
+      }
+     ]
+    }
+   ]
+  },
+  "fugue2-more": {
+   "title": "Further practice",
+   "intro": "Every exercise here has an answer by Fux or Bellermann, and yours doesn’t have to look like theirs. Fux’s advice is to look for new themes all the time.",
+   "groups": {
+    "themes": "Answer a theme",
+    "rounds": "Write one voice of a round",
+    "both": "Write both voices of a round",
+    "whole": "Write a whole fugue",
     "mistakes": "Find the mistakes"
    }
   },

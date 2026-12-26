@@ -39,6 +39,7 @@ export class Score {
   // of a bar, and "begin" and "end" say when the line does, in whole notes from the beginning of the first bar.
   // figures: what stands under the lowest staff, { bar, at, figures: [{ number, alter, alone }] }[]. pause: a fermata on the last note.
   // names: whose line each staff has, from the top down, in one or two short lines each: ["Cantus", "firmus"]. They stand over the clef.
+  // tight: narrow bars, for a melody by itself in long notes.
   // mixed: the notes have different lengths, which can change while you write. Then every bar has room for four and a bit.
   draw(picture) {
     const { Renderer, Stave } = window.VexFlow;
@@ -54,8 +55,8 @@ export class Score {
     const longest = Math.max(0, ...(picture.names ?? []).flatMap((name) => name?.map((word) => word.length) ?? []));
     this.clefWidth = Math.max(CLEF_WIDTH + 11 * Math.abs(signature), 5.4 * longest);
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
-    let minBar = picture.clock ? 160 : picture.mixed ? 148 : perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
-    const small = picture.clock ? 150 : picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
+    let minBar = picture.tight ? 60 : picture.clock ? 160 : picture.mixed ? 148 : perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
+    const small = picture.tight ? 56 : picture.clock ? 150 : picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
     if (picture.fit && (this.box.clientWidth >= 500 || this.box.clientWidth >= this.clefWidth + small * bars + 2)) { // an example is small enough to be seen whole, unless a long line would get too small to read
       minBar = small;
       this.scale = Math.min(this.scale, Math.max(0.85, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));

@@ -36,7 +36,7 @@ function lookAt({ ex, draft, slots, askedAt }) {
   const here = [...places.keys()].filter((i) => places[i].bar === bar);
   const voices = Object.values(Object.groupBy([...places.keys()], (i) => places[i].voice ?? 0));
   const next = (i, by) => { const own = voices.find((v) => v.includes(i)); return own[own.indexOf(i) + by]; };
-  const step = (i, by) => (next(i, by) === undefined ? 0 : draft[next(i, by)].step - draft[i].step);
+  const step = (i, by) => (!draft[i] || !draft[next(i, by)] ? 0 : draft[next(i, by)].step - draft[i].step);
   const now = ex.trio ? withPlaces(ex, places) : ex;
   const ties = slots && !ex.trio ? tiesOf(slots, draft) : [];
   const held = (i) => (ex.trio ? isHeld(now, draft, i) : Boolean(ties[i]));
@@ -137,6 +137,7 @@ function nearLeap({ ex, draft, places, here, voices }, id) {
     const ways = own.map((i) => draft[i]);
     for (let from = 0; from < own.length; from++) {
       for (let to = from + 2; to < own.length && to - from <= 3; to++) {
+        if (ways.slice(from, to + 1).some((n) => !n)) break; // a rest
         const up = Math.sign(ways[from + 1].step - ways[from].step);
         if (!up || !ways.slice(from, to).every((n, k) => Math.sign(ways[from + k + 1].step - n.step) === up)) break;
         if (![own[from], own[to]].some((i) => here.includes(i)) || !isIt(ways[from], ways[to])) continue;

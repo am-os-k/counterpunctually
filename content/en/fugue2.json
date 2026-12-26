@@ -1,0 +1,71 @@
+{
+ "marks": {
+  "fgStart": {
+   "title": "The theme begins on another note",
+   "why": "The first answer begins on the fifth of the mode if the theme began on its first note, and on the first note if the theme began on the fifth. It comes in here, without a rest."
+  },
+  "fgStep": {
+   "title": "The theme is different here",
+   "why": "At this note the voice takes another step or leap than it should. In the first round it has to sing the answer, where a leap of a fifth can become a fourth. Later the theme or the answer will do."
+  },
+  "fgTone": {
+   "title": "Whole tone and semitone have changed places",
+   "why": "The steps are right, but one of them has another size than in the theme. The whole tones and semitones show the mode, so a fugue mostly keeps them, and always in the first answer."
+  },
+  "fgRhythm": {
+   "title": "The rhythm of the theme is different here",
+   "why": "In the first round every note but the first and the last keeps its length. Later you may shorten or lengthen the notes, but a rest inside the theme breaks it."
+  },
+  "fgIdle": {
+   "title": "Back from a rest without the theme",
+   "why": "In a fugue everyone expects the theme when a voice returns from a rest. Fux compares a voice that comes without one to a guest without a wedding garment."
+  },
+  "fgClose": {
+   "title": "A close on another note",
+   "why": "This close should be on {wanted}. In a fugue each round has a close of its own: first on the fifth, then on the third, and at the end on the first note of the mode. A few modes close elsewhere."
+  },
+  "fgLeap": {
+   "title": "The theme slips in",
+   "why": "The theme begins here without a rest or a leap before it, so it is easy to miss."
+  },
+  "fgRounds": {
+   "title": "The theme could come back more often",
+   "why": "The whole theme is heard {count} times. In a fugue with three rounds each voice sings it three times."
+  },
+  "fgCloses": {
+   "title": "A close is missing",
+   "why": "Before the end Fux closes twice, once on the fifth of the mode and once on the third. A few modes close elsewhere, and Bellermann sometimes avoids a close on purpose."
+  },
+  "fgTight": {
+   "title": "The entries don’t come closer",
+   "why": "After the first round, let the second voice come in sooner than it did there. Bellermann finds it good, but doesn’t ask for it."
+  }
+ },
+ "reasons": {
+  "fgStart": "The answer begins on the wrong note",
+  "fgStep": "A wrong step or leap in the theme",
+  "fgTone": "A whole tone in place of a semitone, or the reverse",
+  "fgRhythm": "The theme has lost its rhythm",
+  "fgIdle": "A voice comes back from a rest without the theme",
+  "fgClose": "The close is on the wrong note",
+  "imForeign": "A sharp or flat that doesn’t belong here"
+ },
+ "place": {},
+ "teacher": {
+  "fugue2-by-beethoven-1": {
+   "fgTone": "Nottebohm: the fourth note, A, is answered by E flat. Albrechtsberger makes it an E."
+  },
+  "fugue2-by-beethoven-2": {
+   "seventhLeap": "Albrechtsberger fills the bar with smaller steps."
+  },
+  "fugue2-by-beethoven-3": {
+   "tritoneLeap": "Nottebohm calls it a leap of an augmented fourth. Albrechtsberger removes it, and adds a held dissonance in the next bar."
+  },
+  "fugue2-by-beethoven-4": {
+   "fgClose": "Nottebohm: the fugue doesn’t close in the Phrygian mode. Albrechtsberger writes a new ending."
+  },
+  "fugue2-by-beethoven-5": {
+   "imForeign": "Nottebohm: the music turns to C major without reason."
+  }
+ }
+}

@@ -12,6 +12,7 @@ import * as three5 from './trio5.js';
 import * as four from './quartet.js';
 import * as four2 from './quartet2.js';
 import * as imitation from './imitation.js';
+import { CLOSES, entriesIn, closesIn } from './fugue.js';
 import * as harmony from './harmony.js';
 import { swapPicture } from './swap.js';
 import * as melody from './melody.js';
@@ -833,6 +834,8 @@ const markText = (m) => {
   if (m.asked) values.asked = pretty(m.asked);
   if (m.number) values.number = words.number[m.number];
   if (values.interval) values.anInterval = withArticle(values.interval);
+  if (m.wanted) values.wanted = [...m.wanted].join(ui.or);
+  if (m.count !== undefined) values.count = m.count;
   if (m.first) Object.assign(values, { first: pretty(m.first), then: pretty(m.then) });
   Object.assign(values, lineWords(lineName(m.bar, m.voices?.[0])));
   const { title, why } = words.marks[ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : m.id];
@@ -878,7 +881,7 @@ function barParts(i) {
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength') + (canWait(i) ? ' ' + t('halfWaits') : cellHere(i) % 4 === 2 ? ' ' + t('halfOnBeat') : '')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
+    return [heading(''), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength') + (canWait(i) ? ' ' + t('halfWaits') : cellHere(i) % 4 === 2 ? ' ' + t('halfOnBeat') : '')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (inTwo) return pairParts(i, heading, back);
@@ -1074,16 +1077,38 @@ function choraleParts(i, heading, back) {
 const followAt = (iv, above) => (iv.semitones === 0 ? t('atUnison') : t(above ? 'atAbove' : 'atBelow', { number: withArticle(words.number[iv.number]) }));
 const barsLong = (cells) => t(cells === 8 ? 'oneBar' : cells % 8 ? 'someBarsHalf' : 'someBars', { count: Math.floor(cells / 8) });
 function imitationTask() {
+  if (ex.plan) return fugueTask();
   const { interval: iv, above, delay, kind } = imitation.imitationIn(ex, ex.sung);
   const values = { by: ex.answerBy, lead: voiceNames[ex.lead], follow: voiceNames[1 - ex.lead], need: ex.need, at: followAt(iv, above), after: barsLong(delay) };
   return t(ex.own.length > 1 ? 'imitationBoth' : 'imitationOne', values) + (kind === 'inverted' ? ' ' + t('imitationInverted', values) : '');
 }
 // What the checker recognises in the line: how the second voice follows the first.
 function recognised(l) {
+  if (ex.plan) return fugueHeard(l);
   const found = imitation.imitationIn(shown(), imitation.sungIn(shown(), l));
   if (!found || found.count < 2) return '';
   const values = { follow: voiceNames[1 - ex.lead], at: followAt(found.interval, found.above), after: barsLong(found.delay), count: found.count, kind: ui.imitationKinds[found.kind] };
   return t(found.count < ex.need && !found.why ? 'copySoFar' : 'copyFound', values) + (found.count >= imitation.LEAST ? ' ' + t(found.strict ? 'copyStrict' : 'copyFree') : '');
+}
+
+// The same for a fugue: where the theme comes in, and where the voices close.
+function fugueTask() {
+  const { plan } = ex, follow = 1 - ex.lead;
+  const barIn = (voice) => Math.floor(plan.begins[voice] / 8) + 1;
+  const values = { mode: ui.modeNames[ex.final], lead: voiceNames[ex.lead], follow: voiceNames[follow], Lead: lineWords(voiceNames[ex.lead]).Line, by: ex.answerBy, bars: ex.cantus.length, leadBar: barIn(ex.lead), followBar: barIn(follow) };
+  if (plan.alone) return t('fugueAnswerTask', values);
+  const [first, second] = CLOSES.map((where) => [...where[ex.final]].join(ui.or));
+  if (plan.whole) return t('fugueWholeTask', { ...values, first, second, final: ex.final });
+  const close = plan.last ? ex.final : [first, second][plan.round - 1];
+  return t(plan.round === 1 ? (ex.own.length > 1 ? 'fugueFirstBoth' : 'fugueFirstTask') : ex.own.length > 1 ? 'fugueRoundBoth' : 'fugueRoundTask', { ...values, close });
+}
+// Each time that the whole theme is heard, and in a whole fugue the closes too.
+function fugueHeard(l) {
+  const { plan } = ex, sung = imitation.sungIn(shown(), l), barAt = (cell) => Math.floor(cell / 8) + 1;
+  const entries = entriesIn(plan, sung).map(({ voice, start }) => t('fugueEntry', { voice: voiceNames[voice], bar: barAt(start) }));
+  if (!entries.length) return '';
+  const closes = plan.whole ? closesIn(sung).map(({ cell, letter }) => t('fugueCloseIn', { note: letter, bar: barAt(cell) })) : [];
+  return t('fugueHeard', { entries: listed(entries) }) + (closes.length ? ' ' + t('fugueClosesHeard', { closes: listed(closes) }) : '');
 }
 
 // The panel for one note: the interval, how it fits, and what it has to do with the other voice.
@@ -1103,7 +1128,7 @@ function pairParts(i, heading, back) {
   if (!marks.mistakes.some(here)) {
     const inCopy = voice !== ex.lead && imitation.copied(shown(), l).own.includes(i);
     parts.push(el('p', '', !other ? t('singsAlone') : iv.kind !== 'dissonant' ? t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] }) : t(tied(l, i) || !places()[i].at ? 'heldPair' : 'passingPair', { anInterval: withArticle(intervalName(iv)) }),
-      from && !tied(l, i) ? ' ' + moveText(from, n, i) : ''), inCopy ? el('p', 'copy', t('inCopy')) : '');
+      from && !tied(l, i) ? ' ' + moveText(from, n, i) : ''), inCopy ? el('p', 'copy', t(ex.plan ? 'inTheme' : 'inCopy')) : '');
   }
   const about = recognised(l);
   if (about) parts.push(el('p', 'soft', about));
@@ -1267,7 +1292,7 @@ function drawControls() {
   $('[data-view=draft]').hidden = !drill;
   $$('[data-view=fux]').forEach((b) => (b.hidden = !state.result || !ex.answer));
   // An upright phone has no room for this above the score, except for what to write, until the first note is there.
-  const task = ex.swapped && !drill ? swapTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
+  const task = drill ? '' : ex.swapped ? swapTask() : ex.plan ? fugueTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
   $('#mode-help').classList.toggle('task', first);
   $('#mode-help').textContent = narrow.matches && first ? task : [task || (stepItems[0] === chosen ? stepAbout : ''), t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''))].filter(Boolean).join(' ');
   $('#hints-label').hidden = !guided();
@@ -1569,7 +1594,7 @@ function sourceOf(e) {
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
   if (drill?.list) return t('listedSource', drill);
   if (inChorale) return t(drill ? 'choraleDrillSource' : 'choraleSource', piece()) + (piece().from ? ' ' + t('movedFrom', { key: nameOfKey(piece().from) }) : '');
-  if (inTwo) return t(drill ? 'imitationDrillSource' : 'answerBy', { answerBy: ex.answerBy, page: ex.page });
+  if (inTwo) return t((ex.correctedBy ? 'correctedSource' : drill ? 'imitationDrillSource' : 'answerBy') + (ex.book && !ex.correctedBy ? 'In' : ''), ex);
   if (drill && ex.swap) return t(ex.book ? 'imitationDrillSourceIn' : 'imitationDrillSource', { answerBy: ex.answerBy, book: ex.book, page: ex.page });
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);

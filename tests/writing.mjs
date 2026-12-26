@@ -313,6 +313,28 @@ try {
     await shot('imitation-repair');
   });
 
+  await step('fugue: answer a theme, and hear where it comes in', async () => {
+    await go('fugues-in-two-voices/theme-fux-d');
+    assert.match(await text('#mode-help'), /You answer it in the lower voice/);
+    await page.click('[data-mode=practice]');
+    await key('1');
+    for (const name of ['A3', 'C4', 'B3', 'A3']) await piano(name);
+    await page.click('#check');
+    await page.waitForSelector('#panel h2.good');
+    assert.match(await text('#panel'), /upper voice from bar 1 and the lower voice from bar 5/);
+    await shot('fugue-answer');
+  });
+
+  await step('fugue: a mistake of Beethoven, with the correction of his teacher', async () => {
+    await go('fugues-in-two-voices/by-beethoven-1');
+    assert.match(await text('body'), /corrected by Albrechtsberger/);
+    for (let i = 0; i < 20 && !(await page.isVisible('.reasons button')); i++) { await key('Enter'); if (!(await page.isVisible('.reasons button'))) await key('ArrowRight'); }
+    await page.click('.reasons button:has-text("in place of a semitone")');
+    await page.waitForSelector('#piano');
+    assert.match(await text('#panel'), /answered by E flat/);
+    await shot('fugue-beethoven');
+  });
+
   await step('swapping the voices: a third stave that follows, with a sound of its own', async () => {
     await go('swapping-voices/by-albrechtsberger-c-above');
     assert.equal((await page.locator('#score .voice-name').allTextContents()).join(' '), 'Your line Cantus firmus Swapped');
