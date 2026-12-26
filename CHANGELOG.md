@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.52.0 (26 December 2026)
+
+- In voice swapping, each of the three staves can be switched on or off when you listen, with a button for all.
+- The speed counts quarter notes everywhere, also in saved scores and MIDI files. Everything sounds as fast as before.
+
 ## 0.51.1 (26 December 2026)
 
 - Guided mode: the colour of the notes on offer says only whether the note fits. With an unusual length, such as a half note on the second beat, they were all yellow. The remark on the length now stands in the panel.
