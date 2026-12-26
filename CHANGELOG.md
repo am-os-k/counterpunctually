@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.44.0 (26 December 2026)
+
+- When a line with its own rhythm begins later in the first bar, the empty beats before it become rests, also in lines that were saved before (fifth species in two to four voices, swapping the voices).
+- A rest key, or 0, in fifth species for two voices and in swapping the voices. Pressing it again takes the rest away.
+- The checker knows rests: a remark for a rest inside the line or a long wait at the start, a mistake for a rest beside a dissonance or just before the last note.
+- A new rule with examples in "A line that flowers".
+
 ## 0.43.0 (26 December 2026)
 
 - New subject after imitation: Swapping the voices (double counterpoint at the octave), in all six steps. Examples and answers by Fux, Albrechtsberger and Beethoven, 13 exercises with planted mistakes, and further practice on the collected melodies.
