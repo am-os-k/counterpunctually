@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.52.1 (26 December 2026)
+
+- The row with the note lengths fits on phones of 360 and 320 px wide.
+
 ## 0.52.0 (26 December 2026)
 
 - In voice swapping, each of the three staves can be switched on or off when you listen, with a button for all.
