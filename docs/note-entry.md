@@ -25,6 +25,7 @@ Choose a length, then a note or a rest. It goes in where you are, if it fits in 
 | Rest on a rest of another length | It gets the chosen length. |
 | Rest on a note | A rest as long as that note. |
 | Delete | That note or rest goes away. The place is empty. |
+| Left and right arrow keys, or the two arrows on a phone | You go to the note, rest or empty place before or after. Nothing is written. |
 | Dot | The chosen length, or that of the note you are on, becomes half as long again, or loses its dot. |
 | Tie | Between two notes of the same pitch: held, or played again. It looks at the note before this one first, then at the one after. |
 | The same pitch twice in a bar | Two notes, since you wrote two. |

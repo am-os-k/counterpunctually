@@ -124,6 +124,11 @@
     <div class="edit">
       <span class="spacer"></span>
       <button id="fold" aria-controls="piano"></button>
+      <!-- Only on a phone. A keyboard has arrow keys for this. -->
+      <div id="move">
+        <button id="to-before" data-label="noteBefore"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+        <button id="to-after" data-label="noteAfter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+      </div>
     </div>
     <div id="piano"></div>
   </footer>

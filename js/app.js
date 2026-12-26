@@ -240,6 +240,12 @@ function select(bar, goingOn = false) {
   if (looking()) $('#panel .here')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // there the score stays in view
 }
 
+// The arrow keys, and the arrows beside the piano on a phone: to the note before or after. Nothing is written.
+function move(direction) {
+  state.showResult = false;
+  select(nextTo(state.selected, direction));
+}
+
 // ------------------------------- the length of the notes, when you choose it
 
 // On a note that is there, the buttons show and change its length. In an empty place or on a rest they set the length of what you
@@ -1387,7 +1393,9 @@ function drawControls() {
     $('#tie').disabled = !isFree(state.selected) || tie < 0;
   } else if (mixed) $$('#lengths button').forEach((b) => (b.disabled = true));
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
-  $('#tools').hidden = $('#fold').hidden = finding() || looking();
+  $('#tools').hidden = $('#fold').hidden = $('#move').hidden = finding() || looking();
+  $('#to-before').disabled = state.selected <= 0;
+  $('#to-after').disabled = state.selected >= LAST();
   $('#clear').hidden = Boolean(drill);
   $('#revert').hidden = reading || !repaired();
   const ahead = passed() && !looking() ? onward(chosen).find(isMain) : null;
@@ -1417,6 +1425,7 @@ function drawControls() {
   $('#piano').hidden = !settings.piano || finding() || looking();
   $('#fold').textContent = t(settings.piano ? 'fold' : 'keyboard'); // the triangle comes from style.css
   $('#fold').setAttribute('aria-expanded', settings.piano);
+  placeSpeed();
 }
 
 // The piano has the notes of the voice you are writing.
@@ -1600,6 +1609,8 @@ $('#sound').onchange = async (e) => {
 };
 $('#hints').checked = settings.hints;
 $('#hints').onchange = (e) => { settings.hints = e.target.checked; saveSettings(); draw(); };
+$('#to-before').onclick = () => move(-1);
+$('#to-after').onclick = () => move(1);
 $('#fold').onclick = () => { settings.piano = !settings.piano; saveSettings(); drawControls(); };
 
 document.addEventListener('keydown', (e) => {
@@ -1612,8 +1623,8 @@ document.addEventListener('keydown', (e) => {
   const actions = {
     ArrowUp: () => shift(e.shiftKey ? 7 : 1),
     ArrowDown: () => shift(e.shiftKey ? -7 : -1),
-    ArrowLeft: () => { state.showResult = false; select(nextTo(state.selected, -1)); },
-    ArrowRight: () => { state.showResult = false; select(nextTo(state.selected, 1)); },
+    ArrowLeft: () => move(-1),
+    ArrowRight: () => move(1),
     Backspace: erase, Delete: erase,
     '+': () => alter(1, true), '=': () => alter(1, true), '#': () => alter(1, true),
     '-': () => alter(-1, true),
@@ -1651,25 +1662,37 @@ function placeAct() {
 }
 
 // ♭ ♮ ♯, delete, undo and Clear sit beside Options. On a phone they sit at the bottom, near the thumb.
-// Sideways the speed and Clear move into Options, so that all buttons fit in one row.
+// Sideways Clear moves into Options, and the speed too where it doesn't fit, so that all buttons stand in one row.
 function placeTools() {
   nameSwitches();
   if (narrow.matches) $('.edit').prepend($('#tools'));
   else $('.transport .spacer').after($('#tools'));
   // Three voices have more buttons, so upright the speed goes there too.
-  if (sideways.matches || (narrow.matches && (trio || ex.swapped))) $('#options .menu').prepend($('.tempo'));
+  if (sideways.matches) placeSpeed();
+  else if (narrow.matches && (trio || ex.swapped)) $('#options .menu').prepend($('.tempo'));
   else $('#voices').after($('.tempo'));
   // The sound stands beside the speed. On a phone there is no room for it, so there it is in Options.
   if (sideways.matches || narrow.matches) $('#options .menu').prepend(...$$('#options .tempo'), $('#sound-label'));
   else $('.tempo').after($('#sound-label'));
-  if (sideways.matches || (mixed && narrow.matches)) $('#options .menu').append($('#clear')); // beside the note lengths there is no room for it
+  if (sideways.matches || narrow.matches) $('#options .menu').append($('#clear')); // on a phone there is no room for it
   else $('#tools').append($('#clear'));
   showTop(false);
+}
+// Sideways the speed stands beside Options when the other buttons leave room for it. Otherwise it is the first thing in Options.
+function placeSpeed() {
+  const row = $('.transport'), speed = $('.tempo');
+  if (!sideways.matches || document.body.classList.contains('top-open')) return;
+  const widths = [...row.children].filter((part) => part !== speed && part.offsetWidth && !part.matches('.spacer')).map((part) => part.getBoundingClientRect().width);
+  const gap = parseFloat(getComputedStyle(row).columnGap);
+  const free = row.clientWidth - widths.reduce((sum, width) => sum + width + gap, gap); // one gap more, for the spacer
+  const fits = free >= 142; // its least width in css/style.css, and a little for rounding
+  if (fits !== (speed.parentElement === row)) (fits ? $('.go').before(speed) : $('#options .menu').prepend(speed));
 }
 // Sideways the top of the page (menu, steps, title and modes) comes in place of the exercise when you ask for it.
 function showTop(open) {
   document.body.classList.toggle('top-open', open);
   $('#show-top').setAttribute('aria-expanded', open);
+  placeSpeed();
 }
 $('#show-top').onclick = () => showTop(!document.body.classList.contains('top-open'));
 for (const query of [narrow, sideways]) query.addEventListener('change', () => { placeTools(); drawControls(); });
@@ -1768,6 +1791,7 @@ sideways.addEventListener('change', () => (turned = true));
 addEventListener('resize', () => {
   clearTimeout(resizing);
   resizing = setTimeout(() => {
+    placeSpeed();
     drawScore();
     if (turned) { score.center(state.selected); showStaves(); }
     turned = false;

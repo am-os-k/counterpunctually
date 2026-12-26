@@ -199,6 +199,7 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 .input-bar.bare:not(:has(#notice:not(:empty))) { display: none; }
 .input-bar.bare .edit { display: none; }
 .edit { display: flex; gap: 6px; align-items: center; }
+#move { display: none; }
 #next, #check { min-width: 110px; }
 #piano { height: 92px; margin-top: 10px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x; user-select: none; -webkit-user-select: none; }
 #piano::-webkit-scrollbar { display: none; }
@@ -272,35 +273,28 @@ a { color: var(--accent); }
   .input-bar { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
   .edit, #tools { gap: 3px; }
   .transport:not(:has(#act)) { flex-wrap: nowrap; }
-  #fold::after { margin-left: 4px; border-width: 5px; border-top-width: 8px; }
-  #fold[aria-expanded='false']::after { border-bottom-width: 8px; }
   .edit button { flex-shrink: 0; }
   .edit button { padding: 6px 5px; min-width: 30px; min-height: 42px; }
-  #fold { font-size: 0.75rem; }
   /* The note lengths need room. While the piano is open its black keys do the work of these three. */
   .edit:has(#lengths:not([hidden])):has(#fold[aria-expanded='true']) [data-alter] { display: none; }
-  .edit:has(#lengths:not([hidden])):has(#fold[aria-expanded='false']) { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
-  .edit:has(#lengths:not([hidden])):has(#fold[aria-expanded='false']) #tools { flex-wrap: wrap; }
+  .edit:has(#lengths:not([hidden])) { flex-wrap: wrap; row-gap: 6px; }
+  .edit:has(#lengths:not([hidden])) #tools { flex: 1 0 100%; flex-wrap: wrap; }
+  .edit:has(#lengths:not([hidden])) :is(#move, #act) { flex: 1; }
   .edit #lengths { padding: 2px; }
   .edit #lengths button { min-width: 34px; min-height: 38px; padding: 3px; display: grid; place-items: center; }
   /* Imitation has two buttons more there. */
-  .edit:has(#rest:not([hidden])) #lengths button { min-width: clamp(18px, (100vw - 190px) / 7, 28px); padding-inline: 1px; } /* narrower on a small phone */
-  .edit:has(#rest:not([hidden])) #fold[aria-expanded='true'] { font-size: 0; }
-  .edit:has(#rest:not([hidden])) #fold[aria-expanded='true']::after { margin: 0 4px; vertical-align: middle; }
+  .edit:has(#rest:not([hidden])) #lengths button { min-width: 28px; }
   .edit .spacer { min-width: 0; margin-left: -3px; }
   .menu #clear { width: 100%; margin: 4px 0 8px; }
   #play { min-width: 0; flex-shrink: 0; }
   .exercise #options { margin-inline-start: auto; }
   #play .word { display: none; }
   .edit #next, .edit #check { min-width: 54px; }
-  .edit #check { white-space: nowrap; font-size: 0.9rem; }
+  @media (max-width: 380px) { .edit #tools > button { min-width: 27px; padding-inline: 3px; } }
+  .edit #act { flex: 1; }
+  .edit #check { font-size: 0.85rem; line-height: 1.15; } /* two words stand under each other */
   #piano { height: 104px; margin-top: 8px; }
   .key.black { width: calc(74% / var(--keys)); left: calc((var(--at) + 0.63) * 100% / var(--keys)); }
-}
-/* The smallest phones, 320 px wide */
-@media (max-width: 345px) {
-  .input-bar { padding-inline: 4px; }
-  .edit #delete, .edit #undo, .edit #fold { min-width: 26px; padding-inline: 2px; }
 }
 
 /* The strip with the six steps, on every page of a subject */
@@ -466,6 +460,17 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .four #voices button { padding-inline: 1px; font-size: 0.75rem; }
   .four #options summary { padding-inline: 4px; font-size: 0.8rem; }
 }
+/* Phone, either way up: a small piano with a triangle folds the keys away, and two arrows go to the note before and after. */
+@media (max-width: 500px), (max-width: 700px) and (min-height: 501px), (min-width: 501px) and (max-height: 500px) {
+  #fold { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0; }
+  #fold::before { content: ''; width: 20px; height: 15px; border: 1.5px solid var(--ink); border-radius: 2px; background: linear-gradient(var(--ink), var(--ink)) 4px 0 / 3px 8px no-repeat, linear-gradient(var(--ink), var(--ink)) 10px 0 / 3px 8px no-repeat; }
+  #fold::after { margin: 0; border-width: 4.5px; border-top-width: 6px; }
+  #fold[aria-expanded='false']::after { border-bottom-width: 6px; }
+  #move { display: flex; gap: 3px; }
+  #move button { flex: 1; display: grid; place-items: center; min-width: 34px; padding: 4px; touch-action: manipulation; } /* quick taps don't zoom */
+  #move svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
+
 /* Phone, held sideways: there is little height, so things stand side by side. The conditions are in js/app.js too. */
 #show-top { display: none; }
 @media (min-width: 501px) and (max-height: 500px) {
@@ -511,7 +516,9 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   #play { min-width: 0; flex-shrink: 0; }
   .exercise #options { margin-inline-start: auto; }
   #play .word { display: none; }
-  .transport .menu .tempo input { flex: 1; min-width: 0; }
+  .transport > .tempo { flex: 1 0 140px; min-width: 140px; max-width: 190px; }
+  .transport > .tempo output { min-width: 60px; font-size: 0.85rem; white-space: nowrap; }
+  .transport .tempo input { flex: 1; min-width: 0; }
   .menu #clear { width: 100%; margin: 4px 0 8px; }
   .exercise .card, #source { margin: 0; }
   .score-card { grid-area: score; display: flex; flex-direction: column; min-height: 0; }
@@ -529,8 +536,11 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .edit .spacer { display: none; }
   .edit button { min-height: 38px; padding: 4px 8px; white-space: nowrap; }
   .edit #act { flex: 1; }
-  .edit #act :is(button, .button) { flex: 1; min-width: 0; }
+  .edit #act :is(button, .button) { flex: 1; min-width: 0; padding-inline: 5px; }
+  .edit #act { min-width: 0; }
+  .edit #check { font-size: 0.85rem; line-height: 1.15; white-space: normal; }
   #ahead:not(:empty) { flex: 1; display: flex; }
+  #ahead:empty { display: none; }
   #piano { grid-area: piano; width: 100%; max-width: none; height: clamp(62px, 22dvh, 88px); margin: 0; }
   /* A message lies over the foot of the explanation. */
   #notice { grid-area: panel; align-self: end; z-index: 3; margin: 6px; padding: 4px 12px; background: var(--card); border: 1px solid var(--accent); border-radius: 7px; }
@@ -552,4 +562,6 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .exercise #voices button, .exercise #options summary { font-size: 0.9rem; }
   .exercise #play { flex-shrink: 0; }
   .exercise #tools { gap: 3px; }
+  .exercise .edit { gap: 4px; }
+  .exercise .edit #act :is(button, .button) { padding-inline: 2px; }
 }

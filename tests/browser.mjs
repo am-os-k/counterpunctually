@@ -123,18 +123,27 @@ try {
         await page.goto(home + 'exercise.html?exercise=' + exercise);
         await ready(page);
         await page.waitForSelector('#score svg');
-        await visible('#show-top', '#play', '#options summary', '#score svg', '#panel', '#fold', '#next', '#piano');
+        await visible('#show-top', '#play', '#options summary', '#score svg', '#panel', '#fold', '#to-before', '#to-after', '#next', '#piano');
         await page.tap('#fold');
         await visible('#options summary', '#score svg', '#panel', '#fold', '#next');
         assert.ok(!(await page.isVisible('#piano')));
         assert.ok((await page.locator('#play').boundingBox()).width >= 20, `the play button of ${exercise} at ${width} x ${height} is not squeezed`);
         await page.tap('#fold');
       }
+      // The speed stands in the row where it fits, and then the row stays a single one.
+      await page.goto(home + 'exercise.html?exercise=fux-d-above');
+      await ready(page);
+      await page.waitForSelector('#score svg');
+      await page.waitForTimeout(300);
+      const row = await page.evaluate(() => ({ inRow: Boolean(document.querySelector('.transport > .tempo')), height: document.querySelector('.transport').offsetHeight }));
+      assert.ok(!row.inRow || row.height < 50, `the row with the speed is ${row.height} high at ${width}`);
       // Looking for a mistake, the button stands beside the score. Upright it stands beside Options.
       await page.goto(home + 'first-species/pupil-2');
       await ready(page);
       await page.waitForSelector('#score svg');
-      await visible('#check', '#options summary', '#panel');
+      await visible('#check', '#options summary', '#panel', '.transport > .tempo');
+      const [speed, beside] = [await page.locator('.tempo').boundingBox(), await page.locator('#options summary').boundingBox()];
+      assert.ok(speed.x + speed.width <= beside.x && Math.abs(speed.y + speed.height / 2 - beside.y - beside.height / 2) < 3, 'the speed stands left of Options');
       await page.setViewportSize({ width: 390, height: 664 });
       await page.waitForTimeout(300);
       const [here, options] = [await page.locator('#check').boundingBox(), await page.locator('#options summary').boundingBox()];
@@ -155,7 +164,7 @@ try {
       const before = await place();
       await page.setViewportSize({ width: 390, height: 664 });
       await page.waitForTimeout(300);
-      assert.deepEqual(await place(), ['transport', 'tools', 'edit']);
+      assert.deepEqual(await place(), ['transport', 'menu', 'edit']);
       const cut = await page.evaluate(() => document.querySelector('.score-card').getBoundingClientRect().bottom - document.querySelector('.input-bar').getBoundingClientRect().top);
       assert.ok(cut <= 0, `the piano covers ${cut} pixels of the score after turning the phone`);
       await page.setViewportSize({ width, height });
@@ -163,6 +172,41 @@ try {
       assert.deepEqual(await place(), before);
       await context.close();
     }
+  });
+
+  await step('two arrows go to the note before and after on a phone', async () => {
+    for (const viewport of [PHONE.viewport, { width: 360, height: 640 }, { width: 844, height: 390 }]) {
+      const { context, page } = await open({ ...PHONE, viewport });
+      const chosen = () => page.evaluate(() => [document.querySelector('#panel h2').textContent.trim(), localStorage.getItem('cc.lines.' + JSON.parse(localStorage.getItem('cc.last')))]);
+      for (const exercise of ['fux-d-above', 'fux2-d-above', 'fux5-d-above', 'trio-d-lower']) {
+        await page.goto(home + 'exercise.html?exercise=' + exercise);
+        await ready(page);
+        await page.waitForSelector('#score svg');
+        const wide = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.edit button')].map((b) => b.getBoundingClientRect().right)));
+        assert.ok(wide <= viewport.width, `the buttons of ${exercise} end at ${wide} of ${viewport.width}`);
+        const before = await chosen();
+        await page.tap('#to-after');
+        const after = await chosen();
+        assert.notEqual(after[0], before[0], exercise + ': the next note');
+        assert.equal(after[1], before[1], exercise + ': nothing is written');
+        await page.tap('#to-before');
+        assert.deepEqual(await chosen(), before, exercise + ': and back');
+      }
+      // The longest name on the button beside them, when you repair a mistake.
+      await page.evaluate(() => { localStorage.clear(); });
+      await page.goto(home + 'exercise.html?exercise=fux-d-above');
+      await ready(page);
+      await page.waitForSelector('#score svg');
+      await page.evaluate(() => { document.querySelector('[data-mode=practice]').click(); document.querySelector('#check').textContent = 'Check answer'; });
+      const end = await page.evaluate(() => document.querySelector('#check').getBoundingClientRect().right);
+      assert.ok(end <= viewport.width - 8, `Check answer ends at ${end} of ${viewport.width}`);
+      await context.close();
+    }
+    const { context, page } = await open({ viewport: { width: 1280, height: 800 } });
+    await page.goto(home + 'exercise.html?exercise=fux-d-above');
+    await ready(page);
+    assert.ok(!(await page.isVisible('#move'))); // a computer has arrow keys
+    await context.close();
   });
 
   const { context, page } = await open({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });

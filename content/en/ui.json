@@ -43,6 +43,8 @@
  "next": "Next bar",
  "nextNote": "Next note",
  "nextShort": "Next",
+ "noteBefore": "Go to the note before",
+ "noteAfter": "Go to the note after",
  "finish": "Finish",
  "check": "Check",
  "undo": "Undo",

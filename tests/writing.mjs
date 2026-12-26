@@ -336,8 +336,10 @@ try {
     await go(path);
     await page.click('[data-mode=practice]');
     if (phone) {
-      const [end, row] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll('.edit button')].map((b) => b.getBoundingClientRect().right)), new Set([...document.querySelectorAll('.edit #lengths button, .edit #undo, .edit #fold')].map((b) => Math.round(b.getBoundingClientRect().top / 20))).size]);
+      const [end, row] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll('.edit button')].map((b) => b.getBoundingClientRect().right)), new Set([...document.querySelectorAll('.edit #lengths button, .edit #undo')].map((b) => Math.round(b.getBoundingClientRect().top / 20))).size]);
       assert.ok(end <= 390 && row === 1, `${path}: the buttons end at ${end}, on ${row} rows`);
+      const second = await page.evaluate(() => ['#fold', '#to-before', '#to-after', '#check'].map((b) => Math.round(document.querySelector(b).getBoundingClientRect().top)));
+      assert.equal(new Set(second).size, 1, `${path}: the arrows stand in one row with the piano button and Check`);
     }
     if (!(await page.isEnabled('#rest'))) await key('v');
     for (let i = 0; i < 60 && !(await page.isEnabled('[data-size="8"]')); i++) await key('ArrowRight');
