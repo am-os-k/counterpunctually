@@ -589,6 +589,30 @@ try {
     await shot('quiz');
   });
 
+  await step('questions by ear: listen, miss one, and go on until all are right', async () => {
+    for (const place of ['fourth-species/hear-suspension', 'four-voices-third-species/hear-figure']) {
+      await go(place);
+      await page.waitForSelector('.listen');
+      assert.ok(!(await page.isVisible('.example-score')), 'no notes before the answer');
+      await page.click('.listen');
+      await heard();
+      let missed = 0, asked = 0;
+      while (await page.locator('.reasons button').count()) {
+        assert.ok(asked++ < 100, 'it ends');
+        const buttons = page.locator('.reasons button');
+        await buttons.nth(Math.floor(Math.random() * await buttons.count())).click();
+        await page.waitForSelector('.example-score svg');
+        missed += await page.locator('.reasons .missed').count();
+        const said = await page.textContent('.quiz-panel p');
+        assert.match(said, /(Fig|p)\. \d+, from bar \d+/);
+        assert.ok(!said.includes('undefined'), said);
+        await page.click('.quiz-panel > button.main');
+      }
+      assert.equal(asked, 8 + missed, 'a question you miss comes back');
+      await page.waitForSelector('.quiz-panel .onward a');
+    }
+  });
+
   await step('a lesson: examples play, questions answer', async () => {
     await go('cantus-firmus/ideas');
     await page.waitForSelector('.answers button');

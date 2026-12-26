@@ -23,7 +23,7 @@ function seeded(seed) {
   };
 }
 
-for (const data of intervals.filter((e) => e.quiz)) {
+for (const data of intervals.filter((e) => e.quiz && !e.from)) {
   test(`${data.id}: every question has the right answer, and every kind of answer comes up`, () => {
     const seen = new Set();
     for (let seed = 1; seed <= 25; seed++) {

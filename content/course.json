@@ -215,6 +215,13 @@
     ]
    },
    {
+    "id": "ear",
+    "items": [
+     "species2-hear-second-note",
+     "species2-hear-passing-notes"
+    ]
+   },
+   {
     "id": "mistakes",
     "items": [
      "second-pupil",
@@ -313,6 +320,13 @@
     ]
    },
    {
+    "id": "ear",
+    "items": [
+     "species3-hear-figure",
+     "species3-hear-dissonances"
+    ]
+   },
+   {
     "id": "mistakes",
     "items": [
      "third-1",
@@ -402,6 +416,13 @@
      "species4-behind",
      "species4-ends",
      "species4-free"
+    ]
+   },
+   {
+    "id": "ear",
+    "items": [
+     "species4-hear-held-note",
+     "species4-hear-suspension"
     ]
    },
    {
@@ -495,6 +516,13 @@
     ]
    },
    {
+    "id": "ear",
+    "items": [
+     "species5-hear-rhythm",
+     "species5-hear-release"
+    ]
+   },
+   {
     "id": "mistakes",
     "items": [
      "fifth-pupil",
@@ -576,6 +604,13 @@
      "trio-motion",
      "trio-voices",
      "trio-ends"
+    ]
+   },
+   {
+    "id": "ear",
+    "items": [
+     "trio-hear-chord",
+     "trio-hear-outer-voices"
     ]
    },
    {
@@ -683,6 +718,13 @@
     ]
    },
    {
+    "id": "ear",
+    "items": [
+     "trio2-hear-second-note",
+     "trio2-hear-passing-notes"
+    ]
+   },
+   {
     "id": "mistakes",
     "items": [
      "trio2-1",
@@ -773,6 +815,13 @@
     ]
    },
    {
+    "id": "ear",
+    "items": [
+     "trio3-hear-figure",
+     "trio3-hear-dissonances"
+    ]
+   },
+   {
     "id": "mistakes",
     "items": [
      "trio3-1",
@@ -849,6 +898,13 @@
      "trio4-chords",
      "trio4-holding",
      "trio4-ends"
+    ]
+   },
+   {
+    "id": "ear",
+    "items": [
+     "trio4-hear-held-note",
+     "trio4-hear-suspension"
     ]
    },
    {
@@ -950,6 +1006,13 @@
     ]
    },
    {
+    "id": "ear",
+    "items": [
+     "trio5-hear-rhythm",
+     "trio5-hear-release"
+    ]
+   },
+   {
     "id": "mistakes",
     "items": [
      "trio5-1",
@@ -1028,6 +1091,13 @@
      "quartet-motion",
      "quartet-voices",
      "quartet-ends"
+    ]
+   },
+   {
+    "id": "ear",
+    "items": [
+     "quartet-hear-chord",
+     "quartet-hear-outer-voices"
     ]
    },
    {
@@ -1122,6 +1192,12 @@
     ]
    },
    {
+    "id": "ear",
+    "items": [
+     "quartet2-hear-passing-notes"
+    ]
+   },
+   {
     "id": "mistakes",
     "items": [
      "quartet2-1",
@@ -1193,6 +1269,13 @@
      "quartet3-chords",
      "quartet3-between",
      "quartet3-ends"
+    ]
+   },
+   {
+    "id": "ear",
+    "items": [
+     "quartet3-hear-figure",
+     "quartet3-hear-dissonances"
     ]
    },
    {
@@ -1278,6 +1361,13 @@
     ]
    },
    {
+    "id": "ear",
+    "items": [
+     "quartet4-hear-held-note",
+     "quartet4-hear-suspension"
+    ]
+   },
+   {
     "id": "mistakes",
     "items": [
      "quartet4-1",
@@ -1347,6 +1437,13 @@
      "quartet5-line",
      "quartet5-others",
      "quartet5-ends"
+    ]
+   },
+   {
+    "id": "ear",
+    "items": [
+     "quartet5-hear-rhythm",
+     "quartet5-hear-suspension"
     ]
    },
    {

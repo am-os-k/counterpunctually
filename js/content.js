@@ -64,7 +64,7 @@ export const ruleSource = (id) => ruleSources.kinds[ruleSources.marks[id]] ?? ru
 
 // The exercises with a whole answer by an old teacher, for each kind of exercise (see practice.js).
 const against = (kind, list) => list.filter((e) => (e.species ?? e.trio ?? 1) === kind);
-const answered = {
+export const answered = {
   1: [...speciesExercises, ...against(1, masters)], 2: [...species2Fux, ...against(2, masters)], 3: [...species3Fux, ...against(3, masters)],
   4: [...species4Fux, ...against(4, masters)], 5: [...species5Fux, ...against(5, masters)],
   swap: swaps,
@@ -134,7 +134,7 @@ export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...sp
 const find = (id) => everything.find((e) => e.id === id);
 
 // The course: subjects, each with six steps. The ones with a "branch" are beside the main path, and tools/build.mjs leaves out
-// the ones with "betaOnly" when it makes the live version. First species has one more, with questions. A step is a row of items: pages to read, and exercises.
+// the ones with "betaOnly" when it makes the live version. First species has one more, with questions, and the other species have one with questions by ear. A step is a row of items: pages to read, and exercises.
 // The last step, further practice, is one page that lists its exercises in groups.
 export const subjects = course.map((subject) => {
   const text = lessons.subjects[subject.id];

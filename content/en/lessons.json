@@ -34,6 +34,7 @@
    "steps": {
     "ideas": "Why the two halves of a bar are not the same, and what that makes possible.",
     "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "ear": "Hear a passing note go by, in lines by Fux and others.",
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. Say where it goes wrong and why, then repair it.",
     "practice": "Write two notes against each note of Fux’s melodies.",
     "test": "On your own, without help.",
@@ -47,6 +48,7 @@
    "steps": {
     "ideas": "How a quick line keeps its direction, and one famous exception.",
     "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "ear": "Name the figures and dissonances in the quarter notes, in lines by Fux and others.",
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
     "practice": "Write four notes against each note of Fux’s melodies.",
     "test": "On your own, without help.",
@@ -60,6 +62,7 @@
    "steps": {
     "ideas": "What a suspension is, and a question that Fux could not answer.",
     "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "ear": "Name the held notes and suspensions, in lines by Fux and others.",
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
     "practice": "Hold notes over the bar line against Fux’s melodies.",
     "test": "On your own, without help.",
@@ -73,6 +76,7 @@
    "steps": {
     "ideas": "Why Fux compares this species to a garden.",
     "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "ear": "Name the rhythm, and how a held note is released, in lines by Fux and others.",
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. In the others a mistake was put in. Say where it goes wrong and why, then repair it.",
     "practice": "Choose the length of each note yourself, against Fux’s melodies.",
     "test": "On your own, without help.",
@@ -86,6 +90,7 @@
    "steps": {
     "ideas": "Why Fux calls three voices the most perfect.",
     "examples": "Hear each rule in a good and a bad example. Many of them are by Fux and his pupil.",
+    "ear": "Name the chord, and how the outer voices move, in pieces by Fux and others.",
     "mistakes": "Fux made up the first three himself: in his book they are proposals by the pupil Joseph. Say where it goes wrong and why, then repair it.",
     "practice": "First add one voice to two of Fux’s, and then write two yourself.",
     "test": "On your own, without help.",
@@ -99,6 +104,7 @@
    "steps": {
     "ideas": "How a moving voice and a full chord go together.",
     "examples": "Passing notes over a chord, two fifths that are allowed, and a held close.",
+    "ear": "Hear a passing note between two other voices.",
     "mistakes": "Now a mistake can also be in the weak half of a bar.",
     "practice": "First add the moving voice to two of Fux’s, and then write two voices yourself.",
     "test": "On your own, without help.",
@@ -112,6 +118,7 @@
    "steps": {
     "ideas": "How a quick line fits between two slow ones.",
     "examples": "A chord that fills up on the way, dissonances against two voices, and the close.",
+    "ear": "Follow the quarter notes between two other voices.",
     "mistakes": "The mistake can be in any of the four notes of a bar.",
     "practice": "First add the quick voice, and then write two voices yourself.",
     "test": "On your own, without help.",
@@ -125,6 +132,7 @@
    "steps": {
     "ideas": "Why a held note is only a late one.",
     "examples": "Which note goes with each dissonance, how to hold and let go, and the close.",
+    "ear": "Name the suspension when there are three voices.",
     "mistakes": "Listen to the first half of each bar.",
     "practice": "First add the held voice, and then write two voices yourself.",
     "test": "On your own, without help.",
@@ -138,6 +146,7 @@
    "steps": {
     "ideas": "How a free voice and a full harmony help each other.",
     "examples": "Held notes and small notes between two other voices, almost all by Fux.",
+    "ear": "Name the rhythm, and how a held note is released, with three voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the free voice, and then write two voices yourself.",
     "test": "On your own, without help.",
@@ -151,6 +160,7 @@
    "steps": {
     "ideas": "What a fourth voice is for, and where each note of a chord belongs.",
     "examples": "Hear each rule in a good and a bad example. Most of them are by Fux.",
+    "ear": "Name the chord, and how the outer voices move, with four voices.",
     "mistakes": "One is Beethoven’s own, found by his teacher Haydn. The others were put in by us, in Fux’s answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add one voice to three of Fux’s, then two, and then write three yourself.",
     "test": "On your own, without help.",
@@ -164,6 +174,7 @@
    "steps": {
     "ideas": "Why two notes against three are so hard to find, and what the trouble is good for.",
     "examples": "Full chords, passing notes over three voices, and a close that may stop moving.",
+    "ear": "Hear a passing note against three other voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the moving voice to two of Fux’s, and then write three voices yourself.",
     "test": "On your own, without help.",
@@ -177,6 +188,7 @@
    "steps": {
     "ideas": "What a quick voice needs from the three that stand still.",
     "examples": "A full chord on the first note, a line that passes through, and faults that must be borne.",
+    "ear": "Follow the quarter notes against three other voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the quick voice to two of Fux’s, and then write three voices yourself.",
     "test": "On your own, without help.",
@@ -190,6 +202,7 @@
    "steps": {
     "ideas": "What the other voices do while one is late.",
     "examples": "The chord around a held note, a whole note that is divided, and what Fux would improve.",
+    "ear": "Name the suspension when there are four voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the held voice to two of Fux’s, and then write three voices yourself.",
     "test": "On your own, without help.",
@@ -203,6 +216,7 @@
    "steps": {
     "ideas": "How the four species come together, and how long to practise them.",
     "examples": "A free voice, three others, and Fux’s example with all species at once.",
+    "ear": "Name the rhythm and the suspension with four voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the free voice to two of Fux’s, and then write three voices yourself.",
     "test": "On your own, without help.",
@@ -326,6 +340,7 @@
   "ideas": "Ideas",
   "examples": "Examples",
   "questions": "Intervals & motions",
+  "ear": "By ear",
   "mistakes": "Mistakes",
   "practice": "Practice",
   "test": "Test",
@@ -17004,14 +17019,34 @@
    "kind": "Name the kind of interval",
    "motion": "Name the motion",
    "allowed": "Allowed or not",
-   "problem": "What is wrong"
+   "problem": "What is wrong",
+   "second": "Passing or not",
+   "passing": "Find the passing notes",
+   "figure": "Name the figure",
+   "count": "Count the dissonances",
+   "held": "Name the held note",
+   "suspension": "Name the suspension",
+   "rhythm": "Name the rhythm",
+   "release": "Follow the held note",
+   "chord": "Name the chord",
+   "outer": "Name the motion of the outer voices"
   },
   "ask": {
    "number": "Which interval is this?",
    "kind": "What kind of interval is this?",
    "motion": "How do the voices move?",
    "allowed": "Is this move allowed?",
-   "problem": "What is wrong here?"
+   "problem": "What is wrong here?",
+   "second": "What is the second note of the moving line?",
+   "passing": "You hear two bars with two notes each. Which notes are passing dissonances?",
+   "figure": "What does the line do in the first bar?",
+   "count": "How many of the first four notes are dissonances?",
+   "held": "One note is held over the bar line. What is it in the new bar?",
+   "suspension": "A dissonance is held over the bar line and steps down. Which suspension is it?",
+   "rhythm": "Which rhythm does the moving line have?",
+   "release": "The held note is a dissonance. How does it move on?",
+   "chord": "Which chord is this, counted from the lowest note?",
+   "outer": "How do the highest and the lowest voice move?"
   },
   "answers": {
    "3": "Third",
@@ -17034,7 +17069,37 @@
    "parallelPerfect": "Parallel fifths or octaves",
    "hiddenPerfect": "Hidden fifth or octave",
    "dissonance": "A dissonance",
-   "fourth": "A fourth"
+   "fourth": "A fourth",
+   "consonant": "Consonance",
+   "passing": "Passing dissonance",
+   "noteNone": "Neither",
+   "note2": "The second",
+   "note4": "The fourth",
+   "noteBoth": "Both",
+   "0": "None",
+   "1": "One",
+   "2": "Two",
+   "run": "Goes straight on by step",
+   "turn": "Turns back by step",
+   "cambiata": "Cambiata",
+   "leap": "Leaps, but no cambiata",
+   "7-6": "Seventh to sixth",
+   "4-3": "Fourth to third",
+   "9-8": "Ninth to octave",
+   "2-3": "Second to third",
+   "bass": "The lowest voice is held",
+   "hh": "Two halves",
+   "qqqq": "Four quarters",
+   "hqq": "A half and two quarters",
+   "qqh": "Two quarters and a half",
+   "e": "With eighth notes",
+   "plain": "Steps down halfway",
+   "early": "Steps down early",
+   "decorated": "Takes a detour",
+   "triad": "Third and fifth",
+   "sixth": "Third and sixth",
+   "noFifth": "Third, no fifth or sixth",
+   "hollow": "No third"
   },
   "right": "Yes.",
   "wrong": "No, it is: {answer}.",
@@ -17051,6 +17116,69 @@
   "help": "A question you miss comes back until you get it right.",
   "restart": "New questions",
   "listen": "Listen",
-  "next": "Next"
+  "next": "Next",
+  "because": {
+   "second": {
+    "consonant": "The second note agrees with the other notes.",
+    "passing": "The line goes on by step in the same direction, so the dissonance only passes."
+   },
+   "passing": {
+    "noteNone": "The second and fourth notes both agree with the other notes.",
+    "note2": "Only the second note passes through a dissonance.",
+    "note4": "Only the fourth note passes through a dissonance.",
+    "noteBoth": "Both weak halves pass through a dissonance."
+   },
+   "figure": {
+    "run": "All four notes go by step in one direction.",
+    "turn": "All four notes go by step, but the line changes direction.",
+    "cambiata": "The line steps down to a dissonance, leaps down a third, and then steps up twice.",
+    "leap": "Somewhere in these four notes the line leaps."
+   },
+   "count": {
+    "0": "All four notes agree with the other notes.",
+    "1": "One of the four is a dissonance.",
+    "2": "Two of the four are dissonances."
+   },
+   "held": {
+    "consonant": "The held note still agrees after the bar line.",
+    "dissonant": "The other notes move and the held note rubs against them: a suspension."
+   },
+   "suspension": {
+    "7-6": "The seventh above the lowest note steps down to the sixth.",
+    "4-3": "The fourth above the lowest note steps down to the third.",
+    "9-8": "The ninth above the lowest note steps down to the octave.",
+    "2-3": "Here the lower voice is held. It steps down, and the second becomes a third.",
+    "bass": "Here the lowest voice itself is held and steps down."
+   },
+   "rhythm": {
+    "hh": "Two half notes, as in second species.",
+    "qqqq": "Four quarter notes, as in third species.",
+    "hqq": "The long note comes first, then two quarters.",
+    "qqh": "Two quarters lead to a half note.",
+    "e": "Eighth notes go by quickly in this bar."
+   },
+   "release": {
+    "plain": "The note is held for half a bar and then steps down.",
+    "early": "The note is held for only a quarter, and the note of resolution comes early.",
+    "decorated": "The line touches another note before the note of resolution comes."
+   },
+   "chord": {
+    "triad": "Above the lowest note stand a third and a fifth, the full triad.",
+    "sixth": "Above the lowest note stand a third and a sixth.",
+    "noFifth": "There is a third, but the other notes are only doubled.",
+    "hollow": "Without a third the chord sounds open and hollow."
+   },
+   "outer": {
+    "contrary": "The outer voices move in opposite directions, towards each other or apart.",
+    "oblique": "One of the outer voices stays while the other moves.",
+    "similar": "The outer voices move the same way, but not by the same distance.",
+    "parallel": "The outer voices move the same way and keep the same interval."
+   }
+  },
+  "fourthLow": "A fourth with the lowest voice counts as a dissonance.",
+  "from": "{by}, from bar {bar}.",
+  "by": "{answerBy}, p. {page}",
+  "byIn": "{answerBy}, in {book}, p. {page}",
+  "fromOne": "{by}, bar {bar}."
  }
 }

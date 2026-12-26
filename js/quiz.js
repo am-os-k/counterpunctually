@@ -30,6 +30,17 @@ export function answerOf(type, lower, upper) {
   return type === 'problem' ? problem : problem === 'fine' ? 'yes' : 'no';
 }
 
+export function shuffled(list, random) {
+  const mixed = [...list];
+  for (let k = mixed.length - 1; k > 0; k--) {
+    const other = Math.floor(random() * (k + 1));
+    [mixed[k], mixed[other]] = [mixed[other], mixed[k]];
+  }
+  return mixed;
+}
+// Each of these answers about equally often, in any order.
+export const spread = (answers, count, random) => shuffled(Array.from({ length: count }, (_, k) => answers[k % answers.length]), random);
+
 // data: { quiz, count }. Returns [{ lower, upper, answer }], each kind of answer about equally often.
 export function makeQuestions({ quiz: type, count }, exercises, random = Math.random) {
   const pick = (list) => list[Math.floor(random() * list.length)];
@@ -58,13 +69,8 @@ export function makeQuestions({ quiz: type, count }, exercises, random = Math.ra
     }
   }
 
-  const answers = Array.from({ length: count }, (_, k) => CHOICES[type][k % CHOICES[type].length]);
-  for (let k = answers.length - 1; k > 0; k--) {
-    const other = Math.floor(random() * (k + 1));
-    [answers[k], answers[other]] = [answers[other], answers[k]];
-  }
   const used = new Set();
-  return answers.map((wanted) => {
+  return spread(CHOICES[type], count, random).map((wanted) => {
     for (let tries = 0; ; tries++) {
       const q = question(wanted);
       const name = [...q.lower, ...q.upper].map((n) => n.name).join(' ');
