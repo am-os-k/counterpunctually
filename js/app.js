@@ -240,6 +240,12 @@ function select(bar, goingOn = false) {
   if (looking()) $('#panel .here')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // there the score stays in view
 }
 
+// The arrow keys, and the arrows beside the piano on a phone: to the note before or after. Nothing is written.
+function move(direction) {
+  state.showResult = false;
+  select(nextTo(state.selected, direction));
+}
+
 // ------------------------------- the length of the notes, when you choose it
 
 // On a note that is there, the buttons show and change its length. In an empty place or on a rest they set the length of what you
@@ -1379,7 +1385,9 @@ function drawControls() {
     $('#tie').disabled = !isFree(state.selected) || tie < 0;
   } else if (mixed) $$('#lengths button').forEach((b) => (b.disabled = true));
   // While you look for a mistake there is nothing to write yet, so the piano and its tools stay away.
-  $('#tools').hidden = $('#fold').hidden = finding() || looking();
+  $('#tools').hidden = $('#fold').hidden = $('#move').hidden = finding() || looking();
+  $('#to-before').disabled = state.selected <= 0;
+  $('#to-after').disabled = state.selected >= LAST();
   $('#clear').hidden = Boolean(drill);
   $('#revert').hidden = reading || !repaired();
   const ahead = passed() && !looking() ? onward(chosen).find(isMain) : null;
@@ -1593,6 +1601,8 @@ $('#sound').onchange = async (e) => {
 };
 $('#hints').checked = settings.hints;
 $('#hints').onchange = (e) => { settings.hints = e.target.checked; saveSettings(); draw(); };
+$('#to-before').onclick = () => move(-1);
+$('#to-after').onclick = () => move(1);
 $('#fold').onclick = () => { settings.piano = !settings.piano; saveSettings(); drawControls(); };
 
 document.addEventListener('keydown', (e) => {
@@ -1605,8 +1615,8 @@ document.addEventListener('keydown', (e) => {
   const actions = {
     ArrowUp: () => shift(e.shiftKey ? 7 : 1),
     ArrowDown: () => shift(e.shiftKey ? -7 : -1),
-    ArrowLeft: () => { state.showResult = false; select(nextTo(state.selected, -1)); },
-    ArrowRight: () => { state.showResult = false; select(nextTo(state.selected, 1)); },
+    ArrowLeft: () => move(-1),
+    ArrowRight: () => move(1),
     Backspace: erase, Delete: erase,
     '+': () => alter(1, true), '=': () => alter(1, true), '#': () => alter(1, true),
     '-': () => alter(-1, true),
@@ -1656,7 +1666,7 @@ function placeTools() {
   // The sound stands beside the speed. On a phone there is no room for it, so there it is in Options.
   if (sideways.matches || narrow.matches) $('#options .menu').prepend(...$$('#options .tempo'), $('#sound-label'));
   else $('.tempo').after($('#sound-label'));
-  if (sideways.matches || (mixed && narrow.matches)) $('#options .menu').append($('#clear')); // beside the note lengths there is no room for it
+  if (sideways.matches || narrow.matches) $('#options .menu').append($('#clear')); // on a phone there is no room for it
   else $('#tools').append($('#clear'));
   showTop(false);
 }
