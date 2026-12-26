@@ -6,6 +6,7 @@ import { read } from './imitation.js';
 import { answerOf, roundOf, wholeOf } from './fugue.js';
 import { interval } from './music.js';
 import { practice, placesFor, placeOf, isAgainst } from './practice.js';
+import { myMelodies } from './mine.js';
 
 export const [ui, words, lessons, course, masters, speciesExercises, drills, tunes, intervals, bellermann, collection,
   words2, species2Fux, species2Drills, words3, species3Fux, species3Drills,
@@ -72,7 +73,9 @@ const answered = {
   quartet: [...quartetFux, ...quartetMasters], quartet2: quartet2Fux, quartet3: quartet3Fux, quartet4: quartet4Fux, quartet5: quartet5Fux,
 };
 // What there is to write against each melody of the collection where they have none. Bellermann gives five of his melodies without one.
-const onMelodies = Object.fromEntries(Object.keys(answered).map((kind) => [kind, practice(kind, collection, kind === '1' ? [...answered[1], ...bellermann] : answered[kind])]));
+// Your own melodies come after them, in the same way.
+export const mine = myMelodies();
+const onMelodies = Object.fromEntries(Object.keys(answered).map((kind) => [kind, [collection, mine].flatMap((list) => practice(kind, list, kind === '1' ? [...answered[1], ...bellermann] : answered[kind]))]));
 
 // In imitation you write the second voice against the first, and in some pieces both voices after the opening.
 const followed = imitations.map((e) => ({ ...e, write: [e.leads === 'upper' ? 'lower' : 'upper'] }));
@@ -157,7 +160,7 @@ export const byId = (id) => { const e = find(id); return placed.has(e) ? e : und
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
 const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|figured\d?|middle|bass)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|figured\d?|middle|bass|canon)-/, '');
-for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = `${step.subject.address}/${nameOf(e.id)}`;
+for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = e.mine ? 'exercise.html?exercise=' + e.id : `${step.subject.address}/${nameOf(e.id)}`; // only this device knows your own
 
 // The path you follow with "Next": everything except the exercises for further practice. Each side branch has a path of its own.
 export const pathOf = (branch) => steps.filter((step) => step.subject.branch === branch).flatMap((step) => step.items);
@@ -224,12 +227,13 @@ export function titleOf(e) {
   if (e.figures && e.write.includes('fourth')) return t(e.write.length === 1 ? 'choraleBassTitle' : 'choraleAllTitle', e);
   if (e.figures) return t(e.write.length === 1 ? 'choraleOneTitle' : 'choraleTitle', { ...e, voice: ui.fourVoiceNames[FOUR.indexOf(e.write[0])] });
   const mode = e.name ?? ui.modeNames[e.final];
+  if (e.mine && !e.voices) return t('mineTitle', { mode, position: ui.positions[e.position] });
   const byWhom = (title) => (e.answerBy ? t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') }) : title);
   const voice = (name) => [...ui.voiceNames, ...ui.fourVoiceNames][[...VOICES, ...FOUR].indexOf(name)];
   if (e.voices && e.write.length === 1) return byWhom(t('trioOneTitle', { mode, voice: voice(e.write[0]) }));
   if (e.voices?.fourth && e.write.length === 2) return byWhom(t('quartetTwoTitle', { mode, voice: voice(e.write[0]), other: voice(e.write[1]) }));
   if (e.moving && (e.figure || e.answerBy)) return byWhom(t({ 3: 'trioQuartersTitle', 4: 'trioHeldTitle', 5: 'trioFloridTitle' }[e.trio] ?? 'trioHalvesTitle', { mode, voice: voice(e.moving) }));
-  if (e.voices) return t('trioTitle', { mode, voice: voice(e.firmus) });
+  if (e.voices) return t(e.mine ? 'mineTrioTitle' : 'trioTitle', { mode, voice: voice(e.firmus) });
   return byWhom(t('exerciseTitle', { mode, position: ui.positions[e.position] }));
 }
 
@@ -239,7 +243,7 @@ export function onward(e, className = 'button main') {
   const path = pathOf(branch), here = path.indexOf(e);
   const list = step.groups.find((g) => g.page && g.page !== e && g.items.includes(e))?.page;
   if (list) {
-    const back = link(addressOf(list), className, t(list.faulty ? 'backToLines' : 'backToMelodies'));
+    const back = link(addressOf(list) + (e.mine ? '#own-melodies' : ''), className, t(list.faulty ? 'backToLines' : 'backToMelodies'));
     back.dataset.short = t('backShort');
     return [back];
   }

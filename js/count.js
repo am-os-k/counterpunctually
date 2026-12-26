@@ -9,6 +9,7 @@
 //   on.phone, on.tablet, on.computer, as.app, with.sync, version.0.8.0
 //   open.<id>            a page or exercise was opened      done.<id>   it was finished
 //
+// Exercises on a melody of your own are all counted as "mine", without its notes.
 // Any new page counts by itself through its id. For anything else, call count('some-name').
 
 import { BUILD, CHANNEL } from './build.js';
@@ -35,12 +36,14 @@ export const setCounting = (on) => write({ ...read(), off: !on, waiting: [] });
 // Not from tests, robots, or the phone preview, which is a frame.
 const isReal = () => canCount() && isCounting() && !navigator.webdriver && window.top === window && !/bot|crawl|spider|headless/i.test(navigator.userAgent);
 
+export const withoutNotes = (name) => name.replace(/mine-([a-g]b?\d)+/, 'mine');
+
 export function count(...names) {
   if (!isReal()) return;
   const state = read();
   const today = dayOf(new Date());
   const sent = state.day === today ? state.sent ?? [] : [];
-  const fresh = names.filter((name) => !sent.includes(name));
+  const fresh = names.map(withoutNotes).filter((name) => !sent.includes(name));
   if (!fresh.length) return;
   write({ ...state, day: today, sent: [...sent, ...fresh], waiting: [...(state.waiting ?? []), ...fresh].slice(-200) });
   plan();
