@@ -297,6 +297,11 @@ a { color: var(--accent); }
   #piano { height: 104px; margin-top: 8px; }
   .key.black { width: calc(74% / var(--keys)); left: calc((var(--at) + 0.63) * 100% / var(--keys)); }
 }
+/* The smallest phones, 320 px wide */
+@media (max-width: 345px) {
+  .input-bar { padding-inline: 4px; }
+  .edit #delete, .edit #undo, .edit #fold { min-width: 26px; padding-inline: 2px; }
+}
 
 /* The strip with the six steps, on every page of a subject */
 #path { margin: 6px 0 14px; }
