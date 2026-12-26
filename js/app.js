@@ -22,8 +22,9 @@ import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { toMidi, toMusicXml } from './export.js';
 import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
-import { $, $$, store, el, fill, giveFile, isDrill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, faulty, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, ruleSource, onward, t } from './content.js';
+import { $, $$, store, el, fill, addressOf, giveFile, isDrill, markPassed, startPage } from './page.js';
+import { ui, words, lessons, faulty, byFux, bellermann, inOrder, byId, openItem, stepOf, titleOf, titleOfPage, ruleLink, ruleSource, onward, t } from './content.js';
+import { addMelody, canKeep } from './mine.js';
 import { drawPath } from './path.js';
 import { midiSupported, connectMidi, midiInputs, pickInput, listenTo } from './midi.js';
 
@@ -670,7 +671,7 @@ function saveAs(kind) {
     title: `${stepOf(chosen).subject.title}: ${titleOf(chosen)}${view}`, about: $('#source').textContent, signature: ex.signature,
     begin, end, span, beat: inChorale ? 1 / 4 : 1 / 2, bpm: settings.bpm, sound: settings.sound, parts,
   };
-  const name = [chosen.address.replaceAll('/', '-'), { fux: 'answer', draft: 'mistakes' }[state.view], ex.swapped && other && 'swapped'].filter(Boolean).join('-');
+  const name = [chosen.mine ? chosen.id : chosen.address.replaceAll('/', '-'), { fux: 'answer', draft: 'mistakes' }[state.view], ex.swapped && other && 'swapped'].filter(Boolean).join('-');
   return giveFile(kind === 'midi' ? new File([toMidi(piece)], name + '.mid', { type: 'audio/midi' })
     : new File([toMusicXml(piece)], name + '.musicxml', { type: 'application/vnd.recordare.musicxml+xml' }));
 }
@@ -1309,7 +1310,7 @@ function resultParts() {
     const rule = ruleLink(m.id, chosen);
     return el('div', 'result', button, rule);
   };
-  const parts = [el('h2', count ? 'bad' : 'good', title), inTwo ? el('p', '', recognised(line())) : '', ...mistakes.map(row)];
+  const parts = [el('h2', count ? 'bad' : 'good', title), ...(!count && chosen.blank === 'all' ? offerMelody() : []), inTwo ? el('p', '', recognised(line())) : '', ...mistakes.map(row)];
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
@@ -1318,6 +1319,18 @@ function resultParts() {
     parts.push(...farewell());
   }
   return parts;
+}
+
+// A finished melody of your own can be the cantus firmus in every species. It is kept as it is now.
+function offerMelody() {
+  const notes = line().map((n) => n.name);
+  if (!canKeep(notes)) return [];
+  const button = el('button', '', t('mineUse'));
+  button.onclick = () => {
+    addMelody(notes);
+    location.assign(addressOf(byId('species1-melodies')) + '#own-melodies');
+  };
+  return [el('p', '', t('mineOffer')), el('p', '', button)];
 }
 
 // What comes after this exercise: the button itself stands beside Options, in every view. The rest is for the panel.
@@ -1662,6 +1675,7 @@ function sourceOf(e) {
   if (drill && ex.swap) return t(ex.book ? 'imitationDrillSourceIn' : 'imitationDrillSource', { answerBy: ex.answerBy, book: ex.book, page: ex.page });
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);
+  if (e.mine) return t('mineSource');
   if (e.by) return t(e.given ? 'melodyGiven' : e.from ? 'melodyByFrom' : 'melodyBy', e);
   if (bellermann.includes(e)) return t('bellermannSource', { page: e.page });
   if (drill?.page) return t('drillPupilPage', { page: drill.page });

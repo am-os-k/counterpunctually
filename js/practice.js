@@ -61,6 +61,6 @@ export function practice(kind, melodies, known) {
     if (!names) return [{ ...made, position: place, cantus: forLine(notes, place) }];
     const write = names.filter((name) => name !== place);
     return [{ ...made, firmus: place, write, voices: { [place]: forVoice(notes, place) },
-      ...(more.trio && { moving: moving[`${kind}-${place}`] ?? write[(number + i) % write.length] }) }];
+      ...(more.trio && { moving: moving[`${kind}-${place}`] ?? write[((melody.turn ?? number) + i) % write.length] }) }];
   }));
 }

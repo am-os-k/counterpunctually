@@ -1,8 +1,18 @@
 # Changelog
 
-## 0.49.1 (26 December 2026)
+## 0.51.1 (26 December 2026)
 
 - Guided mode: the colour of the notes on offer says only whether the note fits. With an unusual length, such as a half note on the second beat, they were all yellow. The remark on the length now stands in the panel.
+- On a small upright phone (360 px and narrower) the row with the note lengths fits again, with Next in view.
+
+## 0.51.0 (26 December 2026)
+
+- Every species in two, three and four voices has a step "By ear", before the mistakes. You hear a bar or two by Fux, Bellermann and others, and name the passing note, figure, suspension, rhythm or chord. The notes appear after your answer. 27 sets of questions.
+
+## 0.50.0 (26 December 2026)
+
+- Use your own cantus firmus: after you finish a melody of your own without mistakes, press "Write against this melody". It then stands at the top of the "any melody" page of every species, for two, three and four voices, and for voice swapping. There is no answer for it, only the checker.
+- Fourth species: the checker no longer asks for a held close where the melody makes that impossible on your side of it (for example a line above a melody that ends D A G). Where a line below can hold the home note, it now does ask for it (for example C A G).
 
 ## 0.49.0 (26 December 2026)
 
