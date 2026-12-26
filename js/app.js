@@ -21,7 +21,7 @@ import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksI
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { toMidi, toMusicXml } from './export.js';
-import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
+import { playNotes, silence, loadChosen, chooseSound, joinTies, quarters } from './sound.js';
 import { $, $$, store, el, fill, giveFile, isDrill, markPassed, startPage } from './page.js';
 import { ui, words, lessons, faulty, byFux, bellermann, inOrder, openItem, stepOf, titleOf, titleOfPage, ruleLink, ruleSource, onward, t } from './content.js';
 import { drawPath } from './path.js';
@@ -53,20 +53,16 @@ const { motion, raises, isRaisedLeadingNote } = species1;
 const onStaff = (step) => inKey(ex.signature, step);
 const { trio } = ex; // the species in three or four voices, where several can be yours. Then the line has one of them after the other: see trio.js
 document.body.classList.toggle('four', inFour);
-if (trio && !inTwo) {
+// The voices that you switch on and off one by one, from the top staff down. Two voices, also in imitation, have both/upper/lower instead.
+const switches = ex.swapped ? (ex.above ? ['own', 'cantus', 'swapped'] : ['swapped', 'cantus', 'own']) : trio && !inTwo ? ex.names : null;
+if (switches) {
   // One button for each voice, after the one for all of them.
   const [all] = $$('#voices button');
-  $('#voices').replaceChildren(all, ...ex.names.map((name) => {
-    const button = el('button', '', t(name));
+  $('#voices').replaceChildren(all, ...switches.map((name) => {
+    const button = el('button', '', ex.swapped ? '' : t(name)); // the names of the staves come in drawControls
     button.dataset.voice = name;
     return button;
   }));
-}
-// With voices that can be swapped, the last button plays the swapped version.
-if (ex.swapped) {
-  const button = el('button', '', t('swapped'));
-  button.dataset.voice = 'swapped';
-  $('#voices').append(button);
 }
 // Bach harmonised some tunes several times. Then each of his versions has a button beside your line.
 if (ex.versions) {
@@ -556,8 +552,9 @@ function drawAndShowPanel() {
 
 let timers = [];
 
-// The voices you hear, with three or more. Each one can be switched on and off.
-const heard = new Set(ex.names);
+// The voices you hear, with three staves or more. Each one can be switched on and off.
+// With voices that can be swapped you begin with the line as you write it: both versions at once run in octaves.
+const heard = new Set(ex.swapped ? ['own', 'cantus'] : ex.names);
 
 // voice: 'both', 'upper' or 'lower'
 function sound(bars, voice = 'both', length = 1.3) {
@@ -595,11 +592,14 @@ function soundFrom(first, length) {
   }
   const [own, given] = ex.above ? ['upper', 'lower'] : ['lower', 'upper'];
   const start = startOf(first);
-  const l = playVoice === 'swapped' ? shownLine().map((n) => n && ex.move(n)) : shownLine(), slots = places(), ties = l.map((_, i) => tied(l, i));
-  const written = l.map((n, i) => (n && slots[i].bar + slots[i].at >= start ? { midi: n.midi, at: slots[i].bar + slots[i].at, length: slots[i].length } : null));
-  const ownLine = joinTies(written, ties.map((tie, i) => tie && Boolean(written[i - 1])));
+  const l = shownLine(), slots = places(), ties = l.map((_, i) => tied(l, i));
+  const sung = (pitch) => {
+    const written = l.map((n, i) => (n && slots[i].bar + slots[i].at >= start ? { midi: pitch(n).midi, at: slots[i].bar + slots[i].at, length: slots[i].length } : null));
+    return joinTies(written, ties.map((tie, i) => tie && Boolean(written[i - 1])));
+  };
   const cantus = (ex.cantus ?? []).map((n, bar) => ({ midi: n.midi, at: Math.max(bar, start), length: bar + 1 - Math.max(bar, start) }));
-  const notes = [...(playVoice === given ? [] : ownLine), ...(playVoice === own ? [] : cantus)].filter((n) => n && n.at >= start && n.length > 0);
+  const plays = ex.swapped ? (voice) => heard.has(voice) : (voice) => playVoice !== (voice === 'own' ? given : own);
+  const notes = [...(plays('own') ? sung((n) => n) : []), ...(plays('cantus') ? cantus : []), ...(ex.swapped && plays('swapped') ? sung(ex.move) : [])].filter((n) => n && n.at >= start && n.length > 0);
   return playNotes(settings.sound, notes.map((n) => ({ midi: n.midi, at: (n.at - start) * length, length: n.length * length }))).catch(() => notify(t('soundFailed')));
 }
 // When a place comes, in whole notes from the beginning of the first bar.
@@ -609,8 +609,8 @@ const startOf = (i) => (inChorale ? timeOf(places()[i]) : places()[i].bar ? plac
 
 let playVoice = 'both';
 
-// How long a whole note lasts. It is counted as two beats, and in a chorale as four.
-const barLength = () => (inChorale ? 240 : 120) / settings.bpm;
+// How long a whole note lasts, in seconds.
+const barLength = () => 240 / quarters(settings.bpm, inChorale);
 
 // from: the bar to begin with. loopFrom: where a loop goes back to.
 async function startPlaying(from = 0, loopFrom = from) {
@@ -661,16 +661,17 @@ const togglePlaying = () => (state.playing === null ? startPlaying() : stopPlayi
 // The line that you look at, with the voices around it, as a file for another program. See js/export.js.
 function saveAs(kind) {
   const refused = state.view === 'mine' && blocked(); // a note that can't stay isn't saved either
-  const other = playVoice === 'swapped'; // then the version that you hear
+  // With voices that can be swapped: the cantus with the version that you hear, or with both.
+  const versions = ['own', 'swapped'].filter((voice) => heard.has(voice)), saved = versions.length ? versions : ['own'];
   const staves = score.voices().map((voice, k) => ({ ...voice, notes: voice.notes.filter(({ place }) => !(refused && place === state.selected)), name: partName(k) }));
-  const parts = ex.swapped ? staves.filter((voice, k) => k === 1 || voice.own !== other) : staves;
+  const parts = ex.swapped ? staves.filter((_, k) => k === 1 || saved.includes(switches[k])) : staves;
   const view = state.view === 'mine' ? '' : ` (${viewName()})`;
   const { begin, end, span } = score.clock;
   const piece = {
     title: `${stepOf(chosen).subject.title}: ${titleOf(chosen)}${view}`, about: $('#source').textContent, signature: ex.signature,
-    begin, end, span, beat: inChorale ? 1 / 4 : 1 / 2, bpm: settings.bpm, sound: settings.sound, parts,
+    begin, end, span, bpm: quarters(settings.bpm, inChorale), sound: settings.sound, parts,
   };
-  const name = [chosen.address.replaceAll('/', '-'), { fux: 'answer', draft: 'mistakes' }[state.view], ex.swapped && other && 'swapped'].filter(Boolean).join('-');
+  const name = [chosen.address.replaceAll('/', '-'), { fux: 'answer', draft: 'mistakes' }[state.view], ex.swapped && saved.includes('swapped') && (saved.length > 1 ? 'both-ways' : 'swapped')].filter(Boolean).join('-');
   return giveFile(kind === 'midi' ? new File([toMidi(piece)], name + '.mid', { type: 'audio/midi' })
     : new File([toMusicXml(piece)], name + '.musicxml', { type: 'application/vnd.recordare.musicxml+xml' }));
 }
@@ -678,7 +679,7 @@ const viewName = () => { const [button] = $$('#views [aria-pressed=true]'); retu
 // Whose line staff k has, counted from the top.
 function partName(k) {
   const firmus = ui.staffNames.cantus.replace('|', ' ');
-  if (ex.swapped) return k === 1 ? firmus : playVoice === 'swapped' ? t('swapped') : viewName(); // the cantus stands in the middle
+  if (ex.swapped) return k === 1 ? firmus : switches[k] === 'swapped' ? t('swapped') : viewName(); // the cantus stands in the middle
   if (!trio) return ex.cantus && (k === 0) !== ex.above ? firmus : viewName();
   const name = ex.names.filter((_, voice) => shown().tracks[voice].length)[k]; // a chorale can have only the tune and the bass
   return name === ex.firmus ? firmus : t(name);
@@ -1328,7 +1329,8 @@ function drawControls() {
   const n = line()[activeBar()];
   press($$('#modes button'), (b) => b.dataset.mode === mode);
   press($$('#views button'), (b) => b.dataset.view === state.view && Number(b.dataset.version ?? state.version) === state.version);
-  press($$('#voices button'), (b) => (trio && !inTwo ? (b.dataset.voice === 'both' ? heard.size === ex.names.length : heard.has(b.dataset.voice)) : b.dataset.voice === playVoice));
+  press($$('#voices button'), (b) => (switches ? (b.dataset.voice === 'both' ? heard.size === switches.length : heard.has(b.dataset.voice)) : b.dataset.voice === playVoice));
+  if (ex.swapped) staffNames().forEach((name, k) => ($(`#voices [data-voice=${switches[k]}]`).textContent = name.join(' ')));
   press($$('[data-alter]'), (b) => Boolean(n) && Number(b.dataset.alter) === n.alter);
   if (ex.outer) $$('#voices button').forEach((b) => (b.hidden = b.dataset.voice !== 'both' && !shown().tracks[ex.names.indexOf(b.dataset.voice)].length));
   if (ex.versions) $('#source').textContent = sourceOf(chosen);
@@ -1528,9 +1530,9 @@ $$('#views button').forEach((b) => (b.onclick = () => {
 $$('#voices button').forEach((b) => (b.onclick = () => {
   playVoice = b.dataset.voice;
   if (inTwo) { heard.clear(); ex.names.forEach((voice) => ['both', voice].includes(playVoice) && heard.add(voice)); }
-  else if (trio && playVoice === 'both') ex.names.forEach((voice) => heard.add(voice));
-  else if (trio && !heard.delete(playVoice)) heard.add(playVoice);
-  if (!heard.size) ex.names?.forEach((voice) => heard.add(voice)); // silence is no choice
+  else if (switches && playVoice === 'both') switches.forEach((voice) => heard.add(voice));
+  else if (switches && !heard.delete(playVoice)) heard.add(playVoice);
+  if (switches && !heard.size) switches.forEach((voice) => heard.add(voice)); // silence is no choice
   drawControls();
   replay();
 }));
@@ -1548,7 +1550,10 @@ $('#check').onclick = () => (finding() ? sayHere() : looking() ? $('[data-view=m
 $('#revert').onclick = revert;
 $('#play').onclick = togglePlaying;
 
-const showBpm = () => ($('#bpm-text').textContent = t('bpm', { bpm: settings.bpm }));
+const showBpm = () => {
+  $('#bpm-text').textContent = t('bpm', { bpm: quarters(settings.bpm, inChorale) });
+  $('#bpm').setAttribute('aria-valuetext', $('#bpm-text').textContent);
+};
 $('#bpm').value = settings.bpm;
 $('#bpm').oninput = (e) => { settings.bpm = Number(e.target.value); showBpm(); };
 $('#bpm').onchange = () => { saveSettings(); replay(); };
@@ -1711,7 +1716,7 @@ $('#title').textContent = titleOf(chosen);
 document.title = titleOfPage(chosen);
 drawPath(chosen);
 $('#source').textContent = sourceOf(chosen);
-if (trio && !inTwo) $('[data-voice=both]').textContent = t('all');
+if (switches) $('[data-voice=both]').textContent = t('all');
 if (drill?.list) $('[data-view=draft]').textContent = t('mistakes');
 drawPlay();
 openFirstEmpty();

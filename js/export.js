@@ -1,11 +1,11 @@
 // Takes a piece out of the app: as a score file for notation programs (MusicXML), or as a MIDI file.
 //
 // Both begin with the same piece, which doesn't depend on how a line is written or stored:
-//   { title, about, signature, begin, end, span, beat, bpm, sound, parts: [{ name, clef, notes }] }
+//   { title, about, signature, begin, end, span, bpm, sound, parts: [{ name, clef, notes }] }
 // notes: { n, start, length, tied, rest }[], in whole notes from the beginning of the first bar, in the order they sound.
 // "tied" means that it is the note before it, held on. Where nothing stands there is a rest.
 // span is the length of a bar. "begin" and "end" say when the piece does: with an upbeat it begins later than 0.
-// beat is the note value that "bpm" counts. sound: one of the instruments in PROGRAMS.
+// bpm counts quarter notes. sound: one of the instruments in PROGRAMS.
 // js/app.js makes the piece from what is on the staves.
 
 const PROGRAMS = { piano: 1, organ: 20, harpsichord: 7, recorder: 75 }; // General MIDI, counted from 1
@@ -99,7 +99,7 @@ function barXml(pieces, bar, signature) {
 }
 
 export function toMusicXml(piece) {
-  const { title, about, signature = 0, begin = 0, end, span = 1, beat, bpm, sound, parts } = piece;
+  const { title, about, signature = 0, begin = 0, end, span = 1, bpm, sound, parts } = piece;
   const bars = Array.from({ length: Math.ceil(end / span - 1e-6) }, (_, i) => ({ line: units(i * span), start: units(Math.max(begin, i * span)), end: units(Math.min(end, (i + 1) * span)) }));
   const upbeat = begin > 0;
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -117,7 +117,7 @@ export function toMusicXml(piece) {
       lines.push(`<measure number="${k + (upbeat ? 0 : 1)}"${upbeat && !k ? ' implicit="yes"' : ''}>`);
       if (!k) {
         lines.push(`<attributes><divisions>${UNIT / 4}</divisions><key><fifths>${signature}</fifths></key><time><beats>${span * 4}</beats><beat-type>4</beat-type></time><clef><sign>${sign}</sign><line>${line}</line></clef></attributes>`);
-        if (!i) lines.push(`<direction placement="above"><direction-type><metronome><beat-unit>${NAMES[units(beat)]}</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type><sound tempo="${bpm * beat * 4}"/></direction>`);
+        if (!i) lines.push(`<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type><sound tempo="${bpm}"/></direction>`);
       }
       lines.push(...barXml(pieces[k], bar, signature));
       if (k === bars.length - 1) lines.push('<barline location="right"><bar-style>light-heavy</bar-style></barline>');
@@ -164,11 +164,11 @@ export function sounding(notes) {
 }
 
 export function toMidi(piece) {
-  const { title, signature = 0, end, span = 1, beat, bpm, sound, parts } = piece;
+  const { title, signature = 0, end, span = 1, bpm, sound, parts } = piece;
   const last = ticks(end);
   const first = track([
     [0, meta(3, ascii(title))],
-    [0, meta(81, bytes(Math.round(60e6 / (bpm * beat * 4)), 3))],
+    [0, meta(81, bytes(Math.round(60e6 / bpm), 3))],
     [0, meta(88, [span * 4, 2, 24, 8])],
     [0, meta(89, [signature & 255, 0])],
   ], last);

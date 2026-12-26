@@ -12,7 +12,7 @@ import * as imitation from './imitation.js';
 import * as harmony from './harmony.js';
 import { withSwap, swapPicture } from './swap.js';
 import { Score } from './score.js';
-import { playNotes, silence, loadChosen, chooseSound, joinTies } from './sound.js';
+import { playNotes, silence, loadChosen, chooseSound, joinTies, quarters } from './sound.js';
 
 const settings = { sound: 'piano', bpm: 86, ...store.get('settings', {}) };
 let stop = () => {};
@@ -20,21 +20,28 @@ export const stopExample = () => stop();
 
 // The speed and the sound are the same everywhere, also in the exercises.
 let replay = () => {};
-function speedControl() {
+function speedControl(hymn) {
+  const text = () => t('bpm', { bpm: quarters(settings.bpm, hymn) });
   const slider = Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2, value: settings.bpm });
   slider.setAttribute('aria-label', t('tempo'));
   slider.oninput = () => {
     settings.bpm = Number(slider.value);
     $$('.tempo').forEach((other) => {
       other.firstChild.value = settings.bpm;
-      other.lastChild.textContent = t('bpm', settings);
+      other.show();
     });
   };
   slider.onchange = () => {
     store.set('settings', { ...store.get('settings', {}), bpm: settings.bpm });
     replay();
   };
-  return el('label', 'tempo', slider, el('output', '', t('bpm', settings)));
+  const label = el('label', 'tempo', slider, el('output'));
+  label.show = () => {
+    label.lastChild.textContent = text();
+    slider.setAttribute('aria-valuetext', text());
+  };
+  label.show();
+  return label;
 }
 function soundControl() {
   const list = el('select', 'sound', ...['piano', 'organ', 'harpsichord', 'recorder'].map((name) => new Option(ui[name], name)));
@@ -129,7 +136,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   }
   const score = new Score(box);
   let playing = null, chosen = null; // places in the line
-  const controls = el('div', 'controls', speedControl(), soundControl());
+  const controls = el('div', 'controls', speedControl(hymn), soundControl());
   controls.hidden = true;
   // The mark that moves along follows the voice with the most notes.
   const timeOf = (slot) => (hymn ? harmony.timeOf(hymn, slot) : slot.bar + slot.at);
@@ -180,7 +187,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     draw();
     try { await loadChosen(settings); } catch { return mine(); }
     if (stopped) return;
-    const length = (hymn ? 240 : 120) / settings.bpm; // of a whole note
+    const length = 240 / quarters(settings.bpm, hymn); // of a whole note
     const sung = turned?.getAttribute('aria-pressed') === 'true' ? line.map(both.move) : line;
     const begin = hymn ? Math.max(hymn.begin, from * hymn.span) : from;
     const sounds = [
