@@ -2,7 +2,7 @@
 //
 // Every piece is stored under 'cc.' + key, with one key for each thing that can change by itself:
 //   done.<id>      true when a page or exercise is finished
-//   lines.<id>     the lines you wrote for an exercise
+//   lines.<id>     the lines you wrote for an exercise, and under "cuts" what their names alone don't tell: see cutsOf in rhythm.js
 //   last           what you opened last
 //   settings       sound, speed, MIDI: these belong to the device and are not synced
 // 'cc.changed' remembers when each piece was last changed. That is all it takes to combine two devices:
@@ -49,6 +49,7 @@ export const store = {
 const isObject = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
 const isId = (x) => typeof x === 'string' && /^[a-z0-9-]{1,60}$/.test(x);
 const isNote = (x) => x === null || (typeof x === 'string' && /^([A-G][#b]?-?\d|r)$/.test(x)); // r is a rest
+const isCuts = (x) => isObject(x) && Object.entries(x).every(([mode, text]) => isId(mode) && typeof text === 'string' && /^[-oah]{0,999}$/.test(text));
 const isLine = (x) => Array.isArray(x) && x.length < 1000 && x.every(isNote);
 
 // Of the pieces that this version uses, only what it could have written itself gets in: the value, or
@@ -61,7 +62,7 @@ function clean(key, value) {
   if (kind === 'last') return isId(value) ? value : undefined;
   if (kind === 'settings') return isObject(value) ? value : undefined;
   if (kind === 'lines') {
-    return isId(id) && isObject(value) ? Object.fromEntries(Object.entries(value).filter(([mode, line]) => isId(mode) && isLine(line))) : undefined;
+    return isId(id) && isObject(value) ? Object.fromEntries(Object.entries(value).filter(([mode, line]) => (mode === 'cuts' ? isCuts(line) : isId(mode) && isLine(line)))) : undefined;
   }
   return value;
 }

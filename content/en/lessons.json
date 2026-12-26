@@ -5043,6 +5043,51 @@
      ]
     },
     {
+     "rule": "Hold from a strong beat",
+     "id": "weak-held",
+     "text": "A note that is held into a stronger beat begins on the first or third beat itself. From the second beat a half note is possible, and you can write it, but it belongs to freer music.",
+     "marks": [
+      "weakHeld"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The half note begins on the second beat and covers the third.",
+       "rhythm": "qhq h",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "A3",
+        "C4"
+       ],
+       "start": 0,
+       "bars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same notes, with the long one first.",
+       "rhythm": "hqq h",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "A3",
+        "C4"
+       ],
+       "start": 0
+      }
+     ]
+    },
+    {
      "rule": "Let no species take over",
      "id": "mixture",
      "text": "Mix the lengths. A whole note stands still while everything else moves, and too much of one length soon sounds like an exercise.",
@@ -5206,9 +5251,10 @@
     {
      "rule": "Two at a time, by step",
      "id": "eighths-step",
-     "text": "In all twelve of Fux’s lines the eighth notes move by step. The checker marks a leap as worth another look.",
+     "text": "In all twelve of Fux’s lines the eighth notes move by step. The checker marks a leap as worth another look. It also gives a remark for one that stands alone.",
      "marks": [
-      "eighthsLeap"
+      "eighthsLeap",
+      "eighthAlone"
      ],
      "examples": [
       {
@@ -5250,6 +5296,30 @@
         "C4"
        ],
        "start": 0
+      },
+      {
+       "good": false,
+       "say": "The same notes once more, but now each eighth note is alone between quarters.",
+       "rhythm": "qeqeq h",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "A3",
+        "C4"
+       ],
+       "start": 0,
+       "bars": [
+        2,
+        3,
+        4,
+        5
+       ]
       }
      ]
     },
