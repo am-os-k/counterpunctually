@@ -11,7 +11,7 @@ import { interval } from './music.js';
 import { motion, isRaisedLeadingNote } from './species1.js';
 import { sortMarks, isAbout } from './melody.js';
 import { isSixthRaised } from './shorter.js';
-import { CELLS, cellOf, sizeOf, toGrid, fromGrid, put } from './rhythm.js';
+import { CELLS, cellOf, sizeOf, rowOf, placesOf, comesIn, put } from './rhythm.js';
 import { notesOf, barLineIn, rhythmMarks, balanceMarks, waysOn } from './florid.js';
 import { withPlaces, placeOf, chordAt, chordKind, bassOf, leapMarks, inOrder, candidates, fine, isHeld, leadsHome, FOUR } from './trio.js';
 import { barMarks, moveMarks, lineMarks, isKind, isClash, onlyFourth, LOWEST, others } from './chords.js';
@@ -226,7 +226,7 @@ export function check(ex, line) {
   const last = at(endOf(ex) - 1);
   if (last && !ex.part) marks.push(...closeLevel(ex, whole, last));
   notes.forEach((_, k) => marks.push(...noteLevel(ex, piece, k).map((m) => ({ ...m, bar: placeAt(ex, m.bar), places: m.places.map((c) => placeAt(ex, c)), ...(m.from !== undefined && { from: placeAt(ex, m.from) }) }))));
-  const full = line.every(Boolean);
+  const full = line.every((n, i) => n || ex.slots[i].rest);
   marks.push(...wholeMarks(ex, line, notes));
   if (!ex.part) marks.push(...lineMarks(ex, line));
   if (full && !ex.part) {
@@ -333,24 +333,30 @@ export const openAt = (ex, line, i) => candidates(ex, i).filter((n) => judge(ex,
 
 // The voice in whole notes as it is, and the other one as a row of eighth notes: see rhythm.js.
 export const cellsOf = (ex) => ex.own.reduce((sum, v) => sum + (v === ex.moving ? endOf(ex) + 1 : ex.cantus.length), 0);
-export const toRow = (ex, line) => ex.own.flatMap((v) => (v === ex.moving ? toGrid(ex.tracks[v], inLine(ex, line), ex.cantus.length) : line.slice(ex.starts[v], ex.starts[v] + ex.tracks[v].length)));
+export const toRow = (ex, line) => ex.own.flatMap((v) => (v === ex.moving ? rowOf(ex.tracks[v], inLine(ex, line), ex.cantus.length) : line.slice(ex.starts[v], ex.starts[v] + ex.tracks[v].length)));
 export function fromRow(ex, row) {
   const slots = [], line = [];
   let from = 0;
   for (const v of ex.own) {
     const long = v === ex.moving ? endOf(ex) + 1 : ex.cantus.length, part = row.slice(from, from += long);
-    const written = v === ex.moving ? fromGrid(part, Math.min(HALF, ex.tracks[v][0].at * CELLS)) : { slots: ex.tracks[v], line: part };
+    const written = v === ex.moving ? placesOf(part, Math.min(HALF, ex.tracks[v][0].at * CELLS)) : { slots: ex.tracks[v], line: part };
     slots.push(...written.slots.map((s) => ({ ...s, voice: v })));
     line.push(...written.line);
   }
   return { slots, line };
 }
 
+// The moving voice rests until its first note, when that is in the first bar.
+export function waits(ex, row) {
+  const from = ex.own.filter((v) => v < ex.moving).length * ex.cantus.length, to = from + endOf(ex) + 1;
+  return ex.own.includes(ex.moving) ? [...row.slice(0, from), ...comesIn(row.slice(from, to), Math.min(HALF, ex.tracks[ex.moving][0].at * CELLS)), ...row.slice(to)] : row;
+}
+
 // Puts a note, or null, in place i of the line, and works out the places again.
 export function putIn(ex, line, i, n, length) {
   const { voice } = ex.slots[i];
   if (voice !== ex.moving) return { ex, line: line.map((old, k) => (k === i ? n : old)), place: i };
-  const cell = cellOf(ex.slots[i]), old = line[i] ? sizeOf(ex.slots[i]) : 0;
+  const cell = cellOf(ex.slots[i]), old = line[i] || ex.slots[i].rest ? sizeOf(ex.slots[i]) : 0;
   const row = toRow(ex, line);
   let from = 0;
   for (const v of ex.own) if (v < voice) from += ex.cantus.length;

@@ -110,7 +110,8 @@ export class Score {
         if (i === count - 1) stave.setEndBarType(picture.clock ? 2 : 3);
         stave.setContext(context).draw();
         const drawn = [], signs = {}; // the last sign on each line or space of this bar
-        for (const [k, slot] of slots.entries()) if (slot.bar === i) {
+        const quiet = i ? 0 : this.opening(slots); // how many places still belong to the rest at the beginning
+        for (const [k, slot] of slots.entries()) if (slot.bar === i && k >= quiet) {
           const n = notes[k], held = own ? picture.ties?.[from + k] : ties?.[k];
           if (slot.rest) this.drawRest({ stave, clef, context, ink, length: slot.length, slot });
           else if (n) {
@@ -126,7 +127,14 @@ export class Score {
           context.closeGroup();
         }
         beams.forEach((beam) => beam.setContext(context).setStyle({ fillStyle: ink, strokeStyle: ink }).draw());
-        if (i === 0 && slots[0].at) this.drawRest({ stave, clef, context, ink, length: slots[0].at });
+        if (i === 0 && slots[0].at) {
+          let at = 0;
+          const until = quiet ? slots[quiet - 1].at + slots[quiet - 1].length : slots[0].at;
+          for (const length of [1, 0.5, 0.25, 0.125]) if (at + length <= until) {
+            this.drawRest({ stave, clef, context, ink, length, slot: { bar: 0, at, length } });
+            at += length;
+          }
+        }
       }
     }
 
@@ -195,8 +203,13 @@ export class Score {
     return make('text', { x: x - (sign && !alone ? 3 : 0), y, class: 'label figure' }, sign + (alone ? '' : number));
   }
 
-  // The line may come in after a half rest, or a quarter rest. In imitation a rest can stand anywhere, and then it has a slot.
-  drawRest({ stave, clef, context, ink, length, slot = { bar: 0, at: 0, length } }) {
+  // The line may come in after a half rest, or a quarter rest. When it waits longer, those rests are drawn as one.
+  opening(slots) {
+    return slots[0].at ? slots.findIndex((s) => s.bar || !s.rest) : 0;
+  }
+
+  // Any other rest has a slot.
+  drawRest({ stave, clef, context, ink, length, slot }) {
     const rest = new window.VexFlow.StaveNote({ keys: [clef === 'bass' ? 'd/3' : 'b/4'], duration: DURATION[length] + 'r', clef });
     rest.setStyle({ fillStyle: ink, strokeStyle: ink });
     this.place(rest, stave, (length === 1 ? this.left(slot.bar) + this.widthOf(slot.bar) / 2 : this.at(slot)) - 6, context);

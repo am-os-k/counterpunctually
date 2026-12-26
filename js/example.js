@@ -65,7 +65,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true });
   const names = voices && namesOf(voices), three = pair || hymn ? (pair || hymn).voices : names?.map((name) => voices[name].map(note));
   const { tracks, moving: h } = pair || hymn ? pair || hymn : three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
-  const line = pair || hymn ? (pair || hymn).answer : three ? three.flat() : notes.map(note), given = cantus && cantus.map(note);
+  const line = pair || hymn ? (pair || hymn).answer : three ? three.flat() : notes.map((n) => n && note(n)), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   const button = el('button', '', '▶');
   button.setAttribute('aria-label', ui.play);
@@ -144,13 +144,13 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     playing, fit: true, selected: playing === null ? chosen : null, wholeBar: true,
     playLabel: chosen === null ? '' : t(numberOf(places[chosen].bar) ? 'playHere' : 'playUpbeat', { bar: numberOf(places[chosen].bar) }),
     noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
-    labels: line.map((n, i) => (given && labels ? labelOf(i, n) : null)),
-    motions: line.map((n, i) => (given && labels && i && !places[i].at ? {
+    labels: line.map((n, i) => (given && labels && n ? labelOf(i, n) : null)),
+    motions: line.map((n, i) => (given && labels && n && line[i - 1] && !places[i].at ? {
       [below ? 'lower' : 'upper']: Math.sign(n.midi - line[i - 1].midi),
       [below ? 'upper' : 'lower']: Math.sign(under(i).midi - under(i - 1).midi),
       wrong: bars.includes(i + 1) && ['similar', 'parallel'].includes(motion(under(i - 1), under(i), line[i - 1], n)) && interval(under(i), n).kind === 'perfect',
     } : null)),
-    moves: line.map((n, i) => (!given && !three && labels && i && Math.abs(n.step - line[i - 1].step) > 1
+    moves: line.map((n, i) => (!given && !three && labels && n && line[i - 1] && Math.abs(n.step - line[i - 1].step) > 1
       ? { label: interval(line[i - 1], n).label, kind: leapMark(line[i - 1], n)?.level === 'mistake' ? 'wrong' : '' } : null)),
     ...trio,
     ...picture,

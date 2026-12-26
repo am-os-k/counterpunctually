@@ -10,14 +10,14 @@ import { leapMark, shapeMarks, sortMarks, ok, rangeFor, isAbout } from './melody
 import { motion, isRaisedLeadingNote } from './species1.js';
 import { bothWays, withSwap } from './swap.js';
 import { candidates, foreignMarks, heldClose, closeCanBeHeld } from './shorter.js';
-import { CELLS, cellOf, sizeOf, slotsFrom, plainRhythm, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
+import { CELLS, cellOf, sizeOf, slotsFrom, plainRhythm, tiesOf, rowOf, placesOf, put } from './rhythm.js';
 
 const HALF = 4, QUARTER = 2, EIGHTH = 1;
 
 // "enters": when the line comes in, if not after a half rest: 2 is after a quarter rest.
 export function makeExercise(data) {
-  const cantus = data.cantus.map(note), answer = data.answer?.map(note) ?? null;
-  const ex = { signature: 0, ...data, cantus, answer, slots: slotsFrom(data.rhythm ?? plainRhythm(cantus.length), data.enters ?? data.start), size: HALF, above: data.position === 'above', range: rangeFor(data, cantus, answer) };
+  const cantus = data.cantus.map(note), answer = data.answer?.map((n) => n && note(n)) ?? null;
+  const ex = { signature: 0, ...data, cantus, answer, slots: slotsFrom(data.rhythm ?? plainRhythm(cantus.length), data.enters ?? data.start), size: HALF, above: data.position === 'above', range: rangeFor(data, cantus, answer?.filter(Boolean)) };
   return data.swap ? withSwap(ex) : ex;
 }
 
@@ -31,14 +31,20 @@ const closingBar = (ex) => endOf(ex) - CELLS;
 export const barLineIn = (r) => { const line = (barAt(r.start) + 1) * CELLS; return line < r.end ? line : null; };
 
 // Whole notes instead of written pieces. A gap in the line gives a new beginning: see "joined".
+// A note right after a written rest says so, and so does one right before it: { rested, rests }.
 export function notesOf(slots, line) {
   const notes = [];
   const ties = tiesOf(slots, line);
+  let silent = null; // until when the last rest lasts
   slots.forEach((slot, i) => {
-    if (!line[i]) return;
     const start = cellOf(slot), end = start + sizeOf(slot);
+    if (slot.rest) {
+      if (notes.at(-1)?.end === start) notes.at(-1).rests = true;
+      silent = end;
+    }
+    if (!line[i]) return;
     if (ties[i]) notes.at(-1).end = end;
-    else notes.push({ n: line[i], start, end });
+    else notes.push({ n: line[i], start, end, ...(silent === start && { rested: true }) });
   });
   return notes;
 }
@@ -66,7 +72,7 @@ function marksOneWay(ex, notes, k) {
   if (iv.number > 10) add('farApart', 'weak', { interval: iv });
   if (ex.above ? r.n.midi < ex.cantus[barAt(r.start)].midi : r.n.midi > ex.cantus[barAt(r.start)].midi) add('crossing', 'weak');
 
-  const first = !ex.part && k === 0 && r.start <= HALF;
+  const first = !ex.part && k === 0 && (r.start <= HALF || r.rested);
   if (first && (iv.kind !== 'perfect' || (iv.simple === 5 && r.n.midi < ex.cantus[0].midi))) add(ex.above ? 'startAbove' : 'startBelow', 'mistake', { interval: iv });
   if (isLast(ex, r)) {
     if (iv.simple !== 1) add('ending', 'mistake', { interval: iv });
@@ -83,6 +89,7 @@ function marksOneWay(ex, notes, k) {
   if (r.end % CELLS === 0 && contradicts(r.n, cantusAfter)) add('crossRelation', 'mistake', { bar: r.end, from: r.end - 1, own: [r.end - 1], first: r.n, then: cantusAfter });
   if (p) moveMarks(ex, { r, p, q }, add, marks);
   if (p) dissonanceMarks(ex, { r, p, q, o }, add);
+  if (!first) restMarks(ex, r, add);
   return marks;
 }
 
@@ -178,7 +185,27 @@ const isCambiata = (ex, a, b, c) => size(b) === QUARTER && place(c) === HALF && 
   && b.n.step - a.n.step === -1 && c.n.step - b.n.step === -2
   && over(ex, b.start, b.n).kind === 'dissonant' && over(ex, c.start, c.n).kind !== 'dissonant';
 
+// A dissonance needs a note on both sides, so it can't stand beside a rest. On the first beat there is a mark for it already.
+function restMarks(ex, r, add) {
+  const before = over(ex, r.start, r.n), after = over(ex, r.end - 1, r.n);
+  if (r.rested && place(r) && before.kind === 'dissonant') add('restDissonance', 'mistake', { from: r.start - 1, interval: before });
+  else if (r.rests && after.kind === 'dissonant') add('restDissonance', 'mistake', { bar: r.end, from: r.end - 1, own: [r.end - 1], interval: after });
+}
+
 // ------------------------------------------------------- the line as a whole
+
+// The rests themselves. Fux lets a line come in after half a bar (pp. 59-60). Inside a line for two voices he writes none.
+function silences(ex, notes) {
+  const marks = [], rests = ex.slots.filter((s) => s.rest).map((s) => ({ start: cellOf(s), end: cellOf(s) + sizeOf(s) }));
+  const add = (id, level, { start }) => marks.push({ id, level, bar: start });
+  const opening = rests.filter((r) => !(notes[0]?.start < r.start));
+  const late = opening.find((r) => r.end > HALF);
+  if (late) add('restLong', 'weak', late);
+  for (const r of rests.slice(opening.length)) if (!rests.some((x) => x.end === r.start)) add('restInside', 'weak', r);
+  const last = rests.at(-1);
+  if (last?.end === endOf(ex) && !ex.part) add('restClose', 'mistake', last);
+  return marks;
+}
 
 // The shape of the line. A gap in it counts as a note that is missing.
 function lineMarks(notes, full) {
@@ -217,8 +244,8 @@ export function check(ex, line) {
     const before = (cell) => notes[notes.findIndex((r) => r.start === cell) - 1]?.start;
     for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === id && times.has(before(marks[k].bar))) marks.splice(k, 1);
   }
-  const full = line.every(Boolean);
-  marks.push(...lineMarks(notes, full));
+  const full = line.every((n, i) => n || slots[i].rest);
+  marks.push(...silences(ex, notes), ...lineMarks(notes, full));
   if (full) marks.push(...wholeMarks(ex, notes));
   const find = (cell) => slots.findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
   return sortMarks(marks.map((m) => ({ ...m, ...(m.bar !== null && { bar: find(m.bar) }), ...(m.from !== undefined && { from: find(m.from) }), ...(m.bars && { bars: m.bars.map(find) }), ...(m.own && { own: m.own.map(find) }) })), full);
@@ -263,11 +290,11 @@ export function waysOn(ex, list, all = false) {
   return [...holds.map((more) => ({ held: [...list.slice(0, -1), { ...last, end: now + more }] })), { length: HALF }, { length: QUARTER }];
 }
 
-// May this note stand here, and if not, why? A new note gets the length ex.size, a note that is there keeps its own.
+// May this note, or a rest, stand here, and if not, why? A new note gets the length ex.size, a note that is there keeps its own.
 export function judge(ex, line, i, n) {
   const at = ex.slots[i], cell = cellOf(at);
-  const grid = put(toGrid(ex.slots, line, ex.cantus.length), cell, line[i] ? sizeOf(at) : ex.size, n);
-  const written = fromGrid(grid, cellOf(ex.slots[0]));
+  const row = put(rowOf(ex.slots, line, ex.cantus.length), cell, line[i] || at.rest ? sizeOf(at) : ex.size, n);
+  const written = placesOf(row, cellOf(ex.slots[0]));
   const now = { ...ex, slots: written.slots };
   const here = written.slots.findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
   const { mistakes, weak } = check(now, written.line);
@@ -275,7 +302,7 @@ export function judge(ex, line, i, n) {
   const reasons = mistakes.filter(near);
   const notes = notesOf(written.slots, written.line);
   const own = notes.findIndex((r) => r.start <= cell && cell < r.end);
-  if (!reasons.length && own === notes.length - 1 && notes[own].start < endOf(ex) && !canFinish(ex, notes)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here });
+  if (!reasons.length && own >= 0 && own === notes.length - 1 && !notes[own].rests && notes[own].start < endOf(ex) && !canFinish(ex, notes)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here });
   return { allowed: !reasons.length, reasons, weak: weak.filter(near) };
 }
 

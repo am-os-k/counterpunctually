@@ -5501,6 +5501,88 @@
        ]
       }
      ]
+    },
+    {
+     "rule": "After its first note the line sings on",
+     "id": "rests",
+     "text": "It may come in after a rest of up to half a bar. Fux’s fifth species lines for two voices have no other rest, so the checker gives a remark for one inside the line. A rest beside a dissonance, or just before the last note, is a mistake.",
+     "marks": [
+      "restInside",
+      "restLong",
+      "restDissonance",
+      "restClose"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Fux’s line above the melody in E. It waits for half a bar, and then goes on without a break.",
+       "rhythm": "h qqqq qqqq",
+       "notes": [
+        "E5",
+        "E5",
+        "D5",
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4",
+        "D4"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4"
+       ]
+      },
+      {
+       "good": false,
+       "say": "The same line, changed. The rest breaks off the melody just as it gets going.",
+       "rhythm": "h qqqQ qqqq",
+       "notes": [
+        "E5",
+        "E5",
+        "D5",
+        "C5",
+        null,
+        "A4",
+        "G4",
+        "F4",
+        "D4"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4"
+       ],
+       "bars": [
+        4,
+        6
+       ]
+      },
+      {
+       "good": false,
+       "say": "Now the rest comes right after a dissonance, the ninth on the second beat, and nothing follows to resolve it.",
+       "rhythm": "h qqH qqqq",
+       "notes": [
+        "E5",
+        "E5",
+        "D5",
+        null,
+        "A4",
+        "G4",
+        "F4",
+        "D4"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4"
+       ],
+       "bars": [
+        3
+       ]
+      }
+     ]
     }
    ]
   },

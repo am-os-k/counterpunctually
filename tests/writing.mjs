@@ -492,6 +492,36 @@ try {
     }
   });
 
+  await step('phone: a line that begins later gets its rest, and there is a key for rests', async () => {
+    const id = read('swap').find((e) => e.answerBy === 'Albrechtsberger').id;
+    await go('swapping-voices/by-albrechtsberger-c-above');
+    await page.tap('[data-mode=practice]');
+    await key('ArrowRight'); // to the third beat
+    await piano('C5');
+    const begins = async (mode = 'practice', cells = 16) => (await saved(id, mode)).slice(0, cells).map((n) => n ?? '-').join(' ');
+    assert.equal(await begins(), '- - r r C5 C5 C5 C5 - - - - - - - -');
+    await shot('phone-rest-opening');
+    // As a line was stored before there were rests.
+    await page.evaluate((i) => { const lines = JSON.parse(localStorage.getItem('cc.lines.' + i)); lines.practice[2] = lines.practice[3] = null; localStorage.setItem('cc.lines.' + i, JSON.stringify(lines)); }, id);
+    await go('swapping-voices/by-albrechtsberger-c-above');
+    await page.tap('[data-mode=practice]');
+    await piano('A4');
+    await page.tap('#rest');
+    assert.equal(await begins(), '- - r r C5 C5 C5 C5 A4 A4 A4 A4 r r r r');
+    await key('ArrowLeft');
+    assert.match(await text('#panel'), /A rest/);
+    await shot('phone-rest');
+    await page.setViewportSize({ width: 844, height: 390 });
+    await shot('phone-rest-sideways');
+    await page.setViewportSize(PHONE.viewport);
+    await page.tap('#rest'); // and away again
+    assert.equal(await begins(), '- - r r C5 C5 C5 C5 A4 A4 A4 A4 - - - -');
+    await page.tap('[data-mode=guided]');
+    await key('ArrowRight');
+    await piano('C5');
+    assert.equal(await begins('guided', 8), '- - r r C5 C5 C5 C5');
+  });
+
   // On an iPhone the list of a menu closes, and so does the keyboard, when the field loses the focus.
   const keepsFocus = async (field) => {
     await page.tap(field);

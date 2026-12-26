@@ -15,7 +15,7 @@ import * as imitation from './imitation.js';
 import * as harmony from './harmony.js';
 import { swapPicture } from './swap.js';
 import * as melody from './melody.js';
-import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
+import { cellOf, sizeOf, cellsIn, roomAt, tiesOf, rowOf, placesOf, comesIn, put, REST } from './rhythm.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksIn } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
@@ -114,7 +114,7 @@ function placeName(i) {
   return t(length === 1 ? 'bar' : length < 0.5 ? 'barNote' : at ? 'barSecond' : 'barFirst', { bar: barOf(i), note: at / length + 1 });
 }
 const isGiven = (bar) => (inTwo ? imitation.isGiven(ex, places()[bar]) : Boolean(ex.given?.[bar])); // written by Fux, not by you
-const isRest = (i) => Boolean(places()[i]?.rest); // only in imitation
+const isRest = (i) => Boolean(places()[i]?.rest);
 const isFull = () => line().every((n, i) => n || isRest(i));
 // The lowest and highest note on offer, in three voices for the voice you are writing.
 const rangeAt = (i) => (trio ? piece().ranges[places()[i].voice] : ex.range).map(note);
@@ -137,15 +137,17 @@ const emptyLine = () => Array.from({ length: LENGTH }, (_, i) => ex.given?.[i] ?
 // With mixed lengths a stored line is a row of eighth notes. Here it gets its notes and its places.
 function unpack(mode, stored) {
   if (!mixed) return (lines[mode] = stored);
-  ({ slots: rhythms[mode], line: lines[mode] } = trio ? florids.fromRow(ex, stored) : fromGrid(stored, ex.enters));
+  ({ slots: rhythms[mode], line: lines[mode] } = trio ? florids.fromRow(ex, stored) : placesOf(stored, ex.enters));
 }
-const pack = (mode, line) => (!mixed ? line : trio ? florids.toRow(laid(rhythms[mode]), line) : toGrid(rhythms[mode], line, ex.cantus.length));
+// A line that comes in later than its first place has rests until then.
+const waits = (row) => (!mixed || inTwo ? row : trio ? florids.waits(ex, row) : comesIn(row, ex.enters));
+const pack = (mode, line) => (!mixed ? line : trio ? florids.toRow(laid(rhythms[mode]), line) : rowOf(rhythms[mode], line, ex.cantus.length));
 
 const saved = store.get('lines.' + ex.id, {});
 const lines = {}; // one separate line for each mode
 for (const mode of ['guided', 'practice', 'test']) {
   const names = saved[mode];
-  unpack(mode, Array.isArray(names) && names.length === LENGTH ? names.map((n, i) => ex.given?.[i] ?? (n === imitation.REST.name ? imitation.REST : n ? note(n) : null)) : emptyLine());
+  unpack(mode, Array.isArray(names) && names.length === LENGTH ? waits(names.map((n, i) => ex.given?.[i] ?? (n === REST.name ? REST : n ? note(n) : null))) : emptyLine());
 }
 if (drill) {
   lines.drill = [...drill.draft];
@@ -237,12 +239,12 @@ const cellHere = (i = state.selected) => cellOf(myPlaces()[i]);
 const lengthHere = () => (line()[state.selected] || isRest(state.selected) ? sizeOf(myPlaces()[state.selected]) : Math.min(state.size, roomAt(cellHere())));
 function takeLength() {
   const i = state.selected;
-  if (isFree(i) && line()[i]) state.size = Math.min(inTwo ? 8 : 4, lengthHere());
+  if (isFree(i) && (line()[i] || isRest(i))) state.size = Math.min(inTwo ? 8 : 4, lengthHere());
   // As long as you copy the other voice, the length of the next note is known.
-  else if (inTwo && guided() && isFree(i) && !isRest(i)) state.size = Math.min(8, imitation.lengthToCome(mine(), line(), i) ?? Math.min(4, state.size));
+  else if (inTwo && guided() && isFree(i)) state.size = Math.min(8, imitation.lengthToCome(mine(), line(), i) ?? Math.min(4, state.size));
 }
 
-// Puts a note, or null, in the line and works out the places again. Returns the place where it now stands.
+// Puts a note, a rest or null in the line and works out the places again. Returns the place where it now stands.
 function putNote(n, bar, size) {
   if (!mixed) {
     line()[bar] = n;
@@ -253,15 +255,23 @@ function putNote(n, bar, size) {
     [lines[mode], rhythms[mode]] = [written.line, written.ex.slots];
     return written.place;
   }
-  const cell = cellHere(bar), old = line()[bar] ? sizeOf(myPlaces()[bar]) : 0;
+  const cell = cellHere(bar), old = line()[bar] || isRest(bar) ? sizeOf(myPlaces()[bar]) : 0;
   unpack(mode, put(put(pack(mode, line()), cell, old, null), cell, size ?? (old || state.size), n));
-  return myPlaces().findIndex((slot) => cellOf(slot) <= cell && cell < cellOf(slot) + sizeOf(slot));
+  return placeAt(cell);
+}
+const placeAt = (cell, voice) => myPlaces().findIndex((slot) => slot.voice === voice && cellOf(slot) <= cell && cell < cellOf(slot) + sizeOf(slot));
+
+// The first bar gets its rests. Returns where the note in this place is now.
+function restUntil(bar) {
+  const cell = cellHere(bar), { voice } = myPlaces()[bar];
+  unpack(mode, waits(pack(mode, line())));
+  return placeAt(cell, voice);
 }
 
 function setLength(size) {
   if (!isFree(state.selected) || state.view !== 'mine' || finding() || size > roomAt(cellHere())) return;
   state.size = size;
-  const n = line()[state.selected];
+  const n = isRest(state.selected) ? REST : line()[state.selected];
   if (n && size !== lengthHere()) {
     remember();
     state.selected = state.explain = putNote(n, state.selected, size);
@@ -285,9 +295,10 @@ function write(n, { bar = state.selected } = {}) {
   state.selected = bar;
   remember();
   const free = isFree(bar), { voice } = myPlaces()[bar];
-  const end = free && cellHere(bar) + (line()[bar] ? sizeOf(myPlaces()[bar]) : Math.min(state.size, roomAt(cellHere(bar))));
+  const end = free && cellHere(bar) + (line()[bar] || isRest(bar) ? sizeOf(myPlaces()[bar]) : Math.min(state.size, roomAt(cellHere(bar))));
   const second = free && cellHere(bar) % 2 === 1;
   bar = state.selected = state.explain = putNote(n, bar);
+  if (mixed && !inTwo) bar = state.selected = state.explain = restUntil(bar);
   if (second) state.size = 2; // after two eighth notes comes something longer
   state.result = null;
   saveLines();
@@ -307,12 +318,18 @@ function write(n, { bar = state.selected } = {}) {
   if (guided()) $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
-// In imitation a voice may be silent for a moment.
+// Where a rest can be written: in imitation, and in a free rhythm for two voices.
+const mayRest = inTwo || (mixed && !trio);
 function writeRest() {
   const { selected } = state;
-  if (!inTwo || state.view !== 'mine' || finding() || !isFree(selected)) return;
+  if (!mayRest || state.view !== 'mine' || finding() || !isFree(selected)) return;
+  if (isRest(selected)) return erase();
+  const why = !inTwo && guided() ? judge({ ...mine(), size: Math.max(2, state.size) }, line(), selected, REST).reasons[0] : null;
+  if (why) return notify(t('noRest', { why: markText(why).title }));
+  notify('');
   remember();
-  const place = putNote(imitation.REST, selected, line()[selected] || isRest(selected) ? undefined : Math.min(4, state.size)), end = cellOf(myPlaces()[place]) + sizeOf(myPlaces()[place]);
+  // Eighth notes come in pairs, so an eighth rest is only there to fill what is left.
+  const place = putNote(REST, selected, line()[selected] ? undefined : Math.max(inTwo ? 1 : 2, Math.min(4, state.size))), end = cellOf(myPlaces()[place]) + sizeOf(myPlaces()[place]);
   state.result = null;
   saveLines();
   stopPlaying();
@@ -629,7 +646,7 @@ function drawScore() {
   const wrong = state.view === 'draft' || finding() ? drill.found : state.view === 'mine' ? state.result?.mistakes ?? [] : [];
   const wrongBars = new Set(wrong.flatMap((m) => (m.own ?? (m.inBars || inChorale ? m.places : /^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar))));
   const editing = state.view === 'mine' && state.playing === null;
-  const showHints = guided() && settings.hints && editing && ((!l[state.selected] && !isRest(state.selected)) || bad);
+  const showHints = guided() && settings.hints && editing && ((!l[state.selected] && !(inTwo && isRest(state.selected))) || bad);
   const copy = inTwo && !hidden ? imitation.copied(shown(), l) : null; // the melody that both voices have
   const hints = showHints ? allowedNow().map((n) => ({ ...n, look: remarksOn(state.selected, n).length > 0 })) : [];
 
@@ -843,6 +860,7 @@ function barParts(i) {
   if (!n) {
     const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
     const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && slots[i].bar === ex.cantus.length - 2) || (mixed && slots[i - 1].at % 0.5 === 0)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
+    if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
     return [heading(''), inTwo && !hasOwnNotes() ? el('p', '', imitationTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : ''];
@@ -874,7 +892,7 @@ function barParts(i) {
     const mayLeap = slots[i].at === 0.25 && from?.step - n.step === 1; // a cambiata can begin here
     const inside = mixed ? insideMixed(i, iv, from, n) : ex.species === 4 && (slots[i].at === 0 ? tied(l, i) : iv.kind !== 'dissonant')
       ? (slots[i].at ? 'canBeHeld' : iv.kind === 'dissonant' ? 'suspension' : 'heldConsonance') : ex.species === 3 && slots[i].at ? (iv.kind !== 'dissonant' ? 'free' : mayLeap ? 'cambiata' : 'passing3') : slots[i].at ? (iv.kind === 'dissonant' ? 'passing' : 'second') : ex.species === 2 && i === LAST() - 2 && iv.simple === 5 ? 'closeFifth' : iv.kind + 'Inside';
-    const place = i === 0 ? 'first' : i === LAST() ? 'last' : i === LAST() - 1 ? (onTop >= 0 ? 'beforeLastAbove' : 'beforeLastBelow') : inside;
+    const place = i === slots.findIndex((s) => !s.rest) ? 'first' : i === LAST() ? 'last' : i === LAST() - 1 ? (onTop >= 0 ? 'beforeLastAbove' : 'beforeLastBelow') : inside;
     const sentences = [t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] })];
     const fits = !marks.mistakes.some(here); // in practice mode, praise only what is right
     if (fits && words.place[place]) sentences.push(words.place[place]);
@@ -886,6 +904,15 @@ function barParts(i) {
   if (weak.length) parts.push(el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak')));
   if (back) parts.push(back);
   return parts;
+}
+
+// The panel for a rest: what the marks say about it, and else that the line hasn't begun yet.
+function restParts(i) {
+  if (openTest()) return [el('p', '', t('restHelp'))];
+  const marks = check(shown(), shownLine()), here = (m) => m.bar === i;
+  const mistakes = guided() || state.result || state.view !== 'mine' ? marks.mistakes.filter(here) : [], weak = remarksHere(marks, i, here);
+  return [...mistakes.map((m) => markBox(m, 'mistake')), el('p', '', t(places().slice(0, i).every((s) => s.rest) ? 'restOpening' : 'restHelp')),
+    ...(weak.length ? [el('h3', '', t('worthALook')), ...weak.map((m) => markBox(m, 'weak'))] : [])];
 }
 
 // Guided mode names a remark with every note it is about, also when it comes from the notes after it. Elsewhere it stands
@@ -1408,7 +1435,8 @@ $$('#voices button').forEach((b) => (b.onclick = () => {
   drawControls();
   replay();
 }));
-for (const button of [$('[data-size="8"]'), $('#rest')]) button.hidden = !inTwo; // the others are for every free rhythm
+$('[data-size="8"]').hidden = !inTwo; // the others are for every free rhythm
+$('#rest').hidden = !mayRest;
 $('#rest').onclick = writeRest;
 $$('[data-size]').forEach((b) => (b.onclick = () => setLength(Number(b.dataset.size))));
 $$('[data-alter]').forEach((b) => (b.onclick = () => alter(Number(b.dataset.alter))));
@@ -1454,7 +1482,7 @@ document.addEventListener('keydown', (e) => {
     '+': () => alter(1, true), '=': () => alter(1, true), '#': () => alter(1, true),
     '-': () => alter(-1, true),
     ...(trio && { v: () => selectVoice() }), // the same bar in your next voice
-    ...(inTwo && { 1: () => setLength(8), 0: writeRest }),
+    ...(inTwo && { 1: () => setLength(8) }), ...(mayRest && { 0: writeRest }),
     ...(mixed && { 2: () => setLength(4), 4: () => setLength(2), 8: () => setLength(1) }),
   };
   if (!onButton) {

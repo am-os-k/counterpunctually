@@ -15,7 +15,7 @@
 import { note, fromStep, interval, inKey, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.js';
 import { motion } from './species1.js';
-import { CELLS, cellOf, sizeOf, cellsIn, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
+import { CELLS, REST, cellOf, sizeOf, cellsIn, tiesOf, toGrid, fromGrid, put } from './rhythm.js';
 import { rhythmMarks, waysOn } from './florid.js';
 import { withPlaces, inOrder } from './trio.js';
 
@@ -23,7 +23,7 @@ const HALF = 4, QUARTER = 2, EIGHTH = 1;
 export const LEAST = 4; // the shortest imitation by Fux or Bellermann has four notes
 const NAMES = ['upper', 'lower'];
 const LETTERS = { w: 8, h: 4, q: 2, e: 1 };
-export const REST = { name: 'r', midi: -1 };
+export { REST };
 
 // "D4:w | r:h A4:h" -> [{ n, start, end }], and a rest without n.
 export function read(score) {

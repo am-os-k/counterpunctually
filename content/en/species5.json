@@ -20,6 +20,22 @@
    "title": "Dissonance that turns back",
    "why": "This note makes {anInterval}, a dissonance, and {line} steps back from it. Fux’s rule is that a dissonance goes on in the same direction. He does write this once himself, on the fourth beat, and Bellermann allows it."
   },
+  "restInside": {
+   "title": "A rest inside the line",
+   "why": "In Fux’s lines for two voices the melody sings on from its first note to its last. A rest breaks it off, so write one only if you mean it. In three voices Joseph rests once, where he couldn’t hold his notes any longer, and his teacher approves."
+  },
+  "restLong": {
+   "title": "A long wait",
+   "why": "Fux lets a line come in after half a bar. Here it stays silent for longer, and the melody of the other voice stands alone."
+  },
+  "restDissonance": {
+   "title": "Dissonance beside a rest",
+   "why": "This note makes {anInterval}, a dissonance. It needs a note before it and a note after it, so it can’t stand beside a rest."
+  },
+  "restClose": {
+   "title": "Silent just before the end",
+   "why": "The close needs the note that leads into the last one, so {line} can’t rest here."
+  },
   "noTies": {
    "title": "No held notes",
    "why": "Before the close no note is held over the bar line. Fux praises his pupil for the held notes, because they bring much grace to the counterpoint."

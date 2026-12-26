@@ -14,13 +14,13 @@ const CELLS = 8; // eighth notes in a bar, as in rhythm.js
 export function withSwap(ex) {
   const steps = (ex.above ? -7 : 7) * ex.swap;
   const move = (n) => ({ ...n, ...fromStep(n.step + steps, n.alter) });
-  return { ...ex, move, swapped: { ...ex, above: !ex.above, answer: ex.answer?.map(move) ?? null, range: rangeAround(ex.range.map((name) => move(note(name)))) } };
+  return { ...ex, move, swapped: { ...ex, above: !ex.above, answer: ex.answer?.map((n) => n && move(n)) ?? null, range: rangeAround(ex.range.map((name) => move(note(name)))) } };
 }
 
 // The mark that says it in terms of the swap, for what goes wrong in the other version. The other marks keep their name.
 const OWN = {
   notHeld: 'swapStrong', dissonanceLeap: 'swapPass', dissonanceRow: 'swapPass', neighbour: 'swapNeighbour',
-  unprepared: 'swapPrepare', resolution: 'swapResolve', seventhBelow: 'swapSeventh',
+  restDissonance: 'swapPass', unprepared: 'swapPrepare', resolution: 'swapResolve', seventhBelow: 'swapSeventh',
   startAbove: 'swapStart', startBelow: 'swapStart', firstUnison: 'swapOctave', leapIntoOctave: 'swapLeap', crossing: 'swapWide',
 };
 const WEAK = ['swapOctave', 'swapWide', 'swapNeighbour']; // Fux only advises here

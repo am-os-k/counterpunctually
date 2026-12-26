@@ -273,7 +273,7 @@ export function voiceMarks(ex, line) {
 
 export function lineMarks(ex, line) {
   const marks = voiceMarks(ex, line), bars = ex.cantus.length;
-  if (!line.every(Boolean)) return marks;
+  if (!line.every((n, i) => n || ex.slots?.[i].rest)) return marks;
   const isFull = (bar) => [0, 0.25, 0.5].map((at) => chordAt(ex, line, bar, at)).some((chord) => chord.every(Boolean) && ['triad', 'sixth'].includes(chordKind(chord)));
   if (ex.cantus.filter((_, bar) => isFull(bar)).length < bars / 3) marks.push({ id: 'trioThin', level: 'weak', bar: null });
   return marks;
