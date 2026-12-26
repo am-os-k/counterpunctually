@@ -1324,13 +1324,23 @@ function press(buttons, isOn) {
   buttons.forEach((b) => b.setAttribute('aria-pressed', isOn(b)));
 }
 
+// With voices that can be swapped, the buttons have the names of the staves. A phone has room for short ones only.
+function nameSwitches() {
+  if (!ex.swapped) return;
+  staffNames().forEach((name, k) => {
+    const button = $(`#voices [data-voice=${switches[k]}]`), whole = name.join(' ');
+    button.textContent = narrow.matches || sideways.matches ? ui.shortNames[switches[k]] : whole;
+    button.setAttribute('aria-label', whole);
+  });
+}
+
 function drawControls() {
   const reading = state.view !== 'mine'; // Fux's line or the one with the mistakes: nothing to write there
   const n = line()[activeBar()];
   press($$('#modes button'), (b) => b.dataset.mode === mode);
   press($$('#views button'), (b) => b.dataset.view === state.view && Number(b.dataset.version ?? state.version) === state.version);
   press($$('#voices button'), (b) => (switches ? (b.dataset.voice === 'both' ? heard.size === switches.length : heard.has(b.dataset.voice)) : b.dataset.voice === playVoice));
-  if (ex.swapped) staffNames().forEach((name, k) => ($(`#voices [data-voice=${switches[k]}]`).textContent = name.join(' ')));
+  nameSwitches();
   press($$('[data-alter]'), (b) => Boolean(n) && Number(b.dataset.alter) === n.alter);
   if (ex.outer) $$('#voices button').forEach((b) => (b.hidden = b.dataset.voice !== 'both' && !shown().tracks[ex.names.indexOf(b.dataset.voice)].length));
   if (ex.versions) $('#source').textContent = sourceOf(chosen);
@@ -1622,6 +1632,7 @@ function placeAct() {
 // ♭ ♮ ♯, delete, undo and Clear sit beside Options. On a phone they sit at the bottom, near the thumb.
 // Sideways the speed and Clear move into Options, so that all buttons fit in one row.
 function placeTools() {
+  nameSwitches();
   if (narrow.matches) $('.edit').prepend($('#tools'));
   else $('.transport .spacer').after($('#tools'));
   // Three voices have more buttons, so upright the speed goes there too.

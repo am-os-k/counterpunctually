@@ -62,6 +62,7 @@
  "swapEntersSecond": "It comes in after a short rest, on the second or third beat.",
  "swapEntersThird": "It comes in after a rest, on the third beat.",
  "swapped": "Swapped",
+ "shortNames": { "own": "Line", "cantus": "Cantus", "swapped": "Swapped" },
  "swappedInterval": "swapped: {interval}",
  "first": "First",
  "second": "Second",
