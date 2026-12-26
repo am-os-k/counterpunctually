@@ -40,8 +40,7 @@ function ownSection() {
 }
 function ownCard(data) {
   const example = makeExample({ notes: data.notes });
-  const lines = linesAgainst(data, page.write).map((line) => ({ ...line, closed: noClose(line.e) }));
-  const why = lines.find((line) => line.closed)?.closed;
+  const lines = linesAgainst(data, page.write), clash = noClose(lines[0].e); // the same on every side
   const remove = el('button', 'quiet', ui.mineRemove), back = el('button', '', ui.mineBack);
   const gone = el('p', 'soft', ui.mineRemoved, ' ', back);
   gone.hidden = true;
@@ -49,8 +48,8 @@ function ownCard(data) {
   remove.onclick = () => { stopExample(); removeMelody(data); show(false); back.focus(); };
   back.onclick = () => { addMelody(data.notes); show(true); example.draw(); remove.focus(); };
   example.node.append(
-    el('p', 'say write', el('strong', '', ui.modeNames[data.final]), ...lines.filter((line) => !line.closed).map(lineButton), remove),
-    why ? el('p', 'say', t(why.id, Object.fromEntries(Object.entries(why.values).map(([key, n]) => [key, pretty(n)])))) : '');
+    el('p', 'say write', el('strong', '', ui.modeNames[data.final]), ...(clash ? [] : lines.map(lineButton)), remove),
+    clash ? el('p', 'say', t('mineNoClose', { note: pretty(clash.note), raised: pretty(clash.raised) })) : '');
   examples.push(example);
   return el('div', '', example.node, gone);
 }

@@ -95,7 +95,7 @@ function* melodies(count) {
 
 test('guided mode finds a way against every melody, except where we say that no line can close', () => {
   const rules = { 1: species1, 2: shorter, 3: shorter, 4: shorter, trio };
-  const closed = ['C4 E4 D4', 'G3 B3 A3'].map((end) => ({ id: 'x', final: end.at(-2), notes: ['A3', 'C4', 'D4', 'F4', ...end.split(' ')] }));
+  const closed = ['C4 E4 D4', 'G3 B3 A3', 'C4 A3 G3'].map((end) => ({ id: 'x', final: end.at(-2), notes: ['A3', 'C4', 'D4', 'F4', ...end.split(' ')] }));
   let without = 0;
   for (const m of [...melodies(Number(process.env.MANY ?? 60)), ...closed]) for (const [kind, { makeExercise, openAt, openNotes }] of Object.entries(rules)) {
     for (const e of practice(kind, [m], [])) {
@@ -104,8 +104,8 @@ test('guided mode finds a way against every melody, except where we say that no 
       const why = noClose(e);
       assert.equal(!open.length, Boolean(why), `${kind} ${placeOf(e)}: ${m.notes.join(' ')}`);
       if (why) without++;
-      if (why?.id === 'noCloseRaised') assert.equal((note(m.notes.at(-1)).midi - why.values.raised.midi + 12) % 12, 1);
+      if (why) assert.equal((note(m.notes.at(-1)).midi - why.raised.midi + 12) % 12, 1);
     }
   }
-  assert.ok(without > 5);
+  assert.ok(without >= 10);
 });

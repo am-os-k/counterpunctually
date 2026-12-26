@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { makeExercise, check, openNotes } from '../js/shorter.js';
+import { makeExercise, check, closeCanBeHeld, openNotes } from '../js/shorter.js';
 import { makeDrill, guessBar, allFound } from '../js/drills.js';
 import { nameAll } from './naming.js';
 import { note } from '../js/music.js';
@@ -93,3 +93,10 @@ for (const data of drills) {
     assert.ok(allFound(drill));
   });
 }
+
+test('the held close is only asked for where the home note agrees with the melody on the side of the line', () => {
+  const asks = (position, end) => closeCanBeHeld(makeExercise({ cantus: ['G3', 'A3', 'B3', ...end], position, final: 'G', species: 4 }));
+  assert.deepEqual([asks('above', ['D4', 'A3', 'G3']), asks('below', ['D4', 'A3', 'G3'])], [false, true]);
+  assert.deepEqual([asks('above', ['C4', 'A3', 'G3']), asks('below', ['C4', 'A3', 'G3'])], [true, false]);
+  assert.deepEqual([asks('above', ['B3', 'A3', 'G3']), asks('below', ['B3', 'A3', 'G3'])], [true, true]);
+});

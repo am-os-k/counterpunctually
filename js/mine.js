@@ -6,7 +6,6 @@
 import { store, allEntries, isMelody } from './store.js';
 import { note, fromStep } from './music.js';
 import { raises } from './species1.js';
-import { makeExercise, openNotes } from './shorter.js';
 import { FOUR } from './trio.js';
 
 const START = 'melody.';
@@ -29,18 +28,12 @@ export const canKeep = (notes) => isMelody(nameOf(notes));
 export const addMelody = (notes) => store.set('melody.' + nameOf(notes), true);
 export const removeMelody = ({ notes }) => store.remove(START + nameOf(notes)); // the lines against it stay, for when it comes back
 
-// Against some endings no line can close. The old melodies don't have them, but yours can. Returns why, or null.
-// These two are the only ones that a search through some thousands of melodies found: see tests/mine.test.js.
+// First species in two and three voices can't close against a melody that ends like C E D: the C♯ of the close would follow the C.
+// The old melodies don't end like that, but yours can. Returns the two notes that clash, or null. It is the only ending that a
+// search through some thousands of melodies found: see tests/mine.test.js.
 export function noClose(e) {
+  if (e.species || e.trio || FOUR.includes(e.firmus) || !raises(e)) return null;
   const notes = (e.voices ? e.voices[e.firmus] : e.cantus).map(note);
   const before = notes.at(-3), home = notes.at(-1);
-  const above = (((before.step - home.step) % 7) + 7) % 7;
-  // First species in two and three voices: the raised note of the close would follow the same note without its sharp.
-  if (!e.species && !e.trio && !FOUR.includes(e.firmus) && raises(e) && above === 6) return { id: 'noCloseRaised', values: { note: before, raised: fromStep(before.step, before.alter + 1) } };
-  // Fourth species above: the note to hold over would begin as a fourth. Sometimes there is room to do it below the melody.
-  if (e.species === 4 && e.position === 'above' && above === 4) {
-    const ex = makeExercise(e);
-    if (!openNotes(ex, ex.slots.map(() => null))[0].length) return { id: 'noCloseHeld', values: { note: before, home } };
-  }
-  return null;
+  return (before.step - home.step + 71) % 7 === 0 ? { note: before, raised: fromStep(before.step, before.alter + 1) } : null;
 }
