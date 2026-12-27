@@ -607,7 +607,7 @@
      "trio-chords",
      "trio-motion",
      "trio-voices",
-     "trio-ends"
+     "trio-ends", "trio-rules"
     ]
    },
    {
@@ -718,7 +718,7 @@
     "items": [
      "trio2-chords",
      "trio2-beats",
-     "trio2-ends"
+     "trio2-ends", "trio2-rules"
     ]
    },
    {
@@ -901,7 +901,7 @@
     "items": [
      "trio4-chords",
      "trio4-holding",
-     "trio4-ends"
+     "trio4-ends", "trio4-rules"
     ]
    },
    {
@@ -1521,7 +1521,7 @@
      "imitation-intervals",
      "imitation-together",
      "imitation-lines",
-     "imitation-ends"
+     "imitation-ends", "imitation-rules"
     ]
    },
    {
@@ -1626,7 +1626,7 @@
      "fugue2-answer",
      "fugue2-rounds",
      "fugue2-closes",
-     "fugue2-beethoven"
+     "fugue2-beethoven", "fugue2-rules"
     ]
    },
    {
