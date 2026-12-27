@@ -37,6 +37,10 @@ test('every exercise and every page has exactly one place on the path', () => {
   assert.deepEqual([...placed].sort(), [...Object.keys(pages), ...exercises.map((e) => e.id)].sort());
 });
 
+test('an exercise says how it opens with a mode that exists', () => {
+  for (const e of inOrder) assert.ok([undefined, 'guided', 'practice'].includes(e.opens) && typeof e.start !== 'string', e.id);
+});
+
 test('every subject goes through the same six steps, the species with questions in between, or only has the ideas so far, and everything has a name', () => {
   for (const subject of course) {
     const text = subjects[subject.id];
