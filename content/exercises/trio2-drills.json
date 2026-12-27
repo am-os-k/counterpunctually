@@ -10,7 +10,7 @@
   {"id": "trio2-9", "group": "single", "from": "trio2-d-upper", "changes": {"upper 4": "E4"}, "choices": ["trioClash", "trioFourth", "trioPassLeap", "trioParallel"]},
   {"id": "trio2-10", "group": "single", "from": "trio2-f-lower", "changes": {"upper 8": "E4"}, "choices": ["trioHidden", "trioParallel", "trioClash", "trioDissonance"]},
   {"id": "trio2-11", "group": "single", "from": "trio2-f-lower", "changes": {"lower 11": "Bb2"}, "choices": ["trioResolve", "trioClose", "trioHeldEarly", "trioPassBack"]},
-  {"id": "trio2-12", "group": "single", "from": "trio2-e-upper", "changes": {"upper 10": "G4"}, "choices": ["trioMinorEnd", "trioClose", "trioEnd", "trioHidden"]},
+  {"id": "trio2-12", "group": "single", "from": "trio2-e-upper", "changes": {"upper 10": "G4"}, "choices": ["trioMinorEnd", "trioClose", "trioEnd", "trioPassLeap", "trioHidden"]},
   {"id": "trio2-mixed-1", "group": "mixed", "from": "trio2-d-middle", "changes": {"middle 1b": "G3", "lower 4": "B2", "middle 10b": "C4"}, "choices": ["trioFourth", "trioBeats", "trioClose", "trioPassLeap", "trioHidden"]},
   {"id": "trio2-mixed-2", "group": "mixed", "from": "trio2-f-upper", "changes": {"lower 2": "E3", "lower 5": "F3", "upper 8b": "D5"}, "choices": ["trioParallel", "trioFourth", "trioPassLeap", "trioHeldEarly", "trioClash"]},
   {"id": "trio2-mixed-3", "group": "mixed", "from": "trio2-d-upper", "changes": {"upper 4b": "A4", "lower 8": "E3", "upper 10": "E5"}, "choices": ["trioPassBack", "seventhLeap", "trioBeats", "trioResolve", "trioFourth"]},

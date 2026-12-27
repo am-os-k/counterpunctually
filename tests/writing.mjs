@@ -562,6 +562,16 @@ try {
     await page.waitForSelector('#panel:has-text("Also true in bar 9")');
   });
 
+  await step('in the middle of a line no reason about its beginning or its close is offered', async () => {
+    await go('first-species/mixed-2');
+    for (let i = 0; i < 5; i++) await key('ArrowRight');
+    await key('Enter');
+    await page.waitForSelector('.reasons button');
+    assert.equal(await page.locator('.reasons button').count(), 4);
+    assert.doesNotMatch(await page.locator('.reasons').innerText(), /begin|end/);
+    assert.equal(await page.locator('#panel').evaluate((panel) => [...panel.childNodes].filter((n) => n.nodeType === 3 && n.data.trim()).length), 0); // no stray text
+  });
+
   await step('only the mistake of the chosen bar is marked in the list', async () => {
     await go('first-species/mixed-2');
     for (let i = 0; i < 40 && !(await page.locator('#piano').isVisible()); i++) {

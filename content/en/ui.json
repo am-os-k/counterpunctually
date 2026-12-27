@@ -185,8 +185,6 @@
 "nearNoneHeld": "Not quite. There is no held note in between here. The two intervals follow each other directly.",
 "nearBeats": "Not quite. The two intervals don't follow each other directly: another note comes in between. Compare the strong beats.",
 "nearBarline": "Not quite. The two intervals follow each other directly here, with nothing in between.",
-"nearEnd": "Not quite. That would be about the bar before the last. Look at the last bar itself.",
-"nearClose": "Not quite. The last bar itself is fine. Look at the bar before it.",
 "nearStepBelow": "Not quite. The line does go to its last note by step. Look at which side it comes from.",
  "staffNames": { "cantus": "Cantus|firmus", "swapped": "Swapped", "pupil": "Joseph", "planted": "After|{by}", "corrected": "Corrected", "yours": "Your|line", "inTwoLines": { "Albrechtsberger": "Albrechts-|berger" } },
 "drillShow": "Show me",

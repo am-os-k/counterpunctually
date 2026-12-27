@@ -17,6 +17,7 @@ import * as harmony from './harmony.js';
 import { swapPicture } from './swap.js';
 import * as melody from './melody.js';
 import { cellOf, sizeOf, roomAt, fitting, dotted, tiesOf, cutsOf, withCuts, REST } from './rhythm.js';
+import { choicesHere } from './reasons.js';
 import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksIn } from './drills.js';
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
@@ -1242,7 +1243,8 @@ function drillParts() {
     const all = drill.list && el('button', 'quiet back', t('drillShowAll'));
     if (all) all.onclick = giveUp;
     if (asking) {
-      const choices = (drill.choices ?? Object.keys(faulty.reasons).filter((id) => mistakes.some((m) => m.id === id))).map((id) => {
+      const ids = drill.choices ?? Object.keys(faulty.reasons).filter((id) => mistakes.some((m) => m.id === id));
+      const choices = choicesHere(drill, ids).map((id) => {
         const button = el('button', said.includes(id) ? 'right' : '', (drill.list ? faulty : words).reasons[id]);
         button.disabled = wrong.includes(id) || said.includes(id);
         button.onclick = () => sayReason(id);

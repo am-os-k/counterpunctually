@@ -90,6 +90,30 @@ export function trueReasons(drill) {
   return choices.filter((id) => ids.has(id));
 }
 
+// Some reasons can only be true in one place: the first bar, the last one, or the one before it.
+const PLACES = {
+  first: ['startAbove', 'startBelow', 'melodyStart', 'trioStart', 'quartetStart', 'swapStart', 'start'],
+  close: [...FAMILY.close, ...FAMILY.heldClose, 'close'],
+  last: [...FAMILY.end, ...FAMILY.minorEnd, 'hEnd', 'last'],
+  inside: ['unisonInside'],
+};
+// Do you go to the last note the right way? That is as much about the last bar.
+const INTO_LAST = ['melodyClose', 'melodyCloseLeap'];
+
+// The reasons to choose from in the bar that was asked about: the ones that could be true there. "ids" are all of the drill's.
+export function choicesHere(drill, ids = drill.choices) {
+  const { slots, draft, askedAt, asking, said, list } = drill;
+  const last = slots ? Math.max(...slots.map((s) => s.bar)) : draft.length - 1, bar = slots ? slots[askedAt].bar : askedAt;
+  const at = { first: bar === 0, close: bar === last - 1, last: bar === last, inside: bar > 0 && bar < last };
+  const known = new Set([...(list ? [asking.id] : trueReasons(drill)), ...said]);
+  return ids.filter((id) => {
+    if (known.has(id) || (bar === last && INTO_LAST.includes(id))) return true;
+    if (list && id === 'ending') return bar < last; // an ending that comes too early
+    const place = Object.keys(PLACES).find((name) => PLACES[name].includes(id));
+    return !place || at[place];
+  });
+}
+
 // A line for a reason that isn't true but comes close: by the reason you chose, and by what is really wrong.
 const CHORD = ['dissonance', 'lowest', 'fourth', 'clash'];
 const SWAPPED = ['swapStrong', 'swapPass', 'swapPrepare', 'swapResolve', 'swapSeventh', 'swapStart', 'swapLeap'];
@@ -111,8 +135,6 @@ const NEAR = [
   [['behindHeld'], ['parallel', 'hidden'], 'nearNoneHeld'],
   [['parallel', 'hidden'], ['beats'], 'nearBeats'],
   [['beats'], ['parallel', 'hidden'], 'nearBarline'],
-  [['close'], ['end', 'minorEnd'], 'nearEnd'],
-  [['end', 'minorEnd'], ['close', 'heldClose'], 'nearClose'],
 ];
 
 // Returns [the name of the text, what to fill in], or null when the reason is simply not true.

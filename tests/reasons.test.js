@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from '../js/drills.js';
-import { trueReasons, nearMiss } from '../js/reasons.js';
+import { trueReasons, nearMiss, choicesHere } from '../js/reasons.js';
 import { roundOf } from '../js/fugue.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../content/' + path, import.meta.url)));
@@ -93,4 +93,36 @@ test('every line that explains a near miss has its words', () => {
       }
     }
   }
+});
+
+test('only reasons that could be true in the bar are offered, and always at least four', () => {
+  const first = /^(startAbove|startBelow|(melody|trio|quartet|swap)Start)$/, last = /^(ending|melodyEnd|(trio|quartet)(Minor)?End|imEnd|hEnd)$/;
+  const before = /^(close(Held)?(Above|Below)2?|(trio|trio4|quartet|im)Close)$/;
+  let asked = 0;
+  for (const e of all.filter((e) => e.choices && e.changes)) {
+    const d = makeDrill(e, all);
+    const barOf = (i) => (d.slots ? d.slots[i].bar : i), end = Math.max(...d.draft.map((_, i) => barOf(i)));
+    for (let i = 0; i < d.draft.length; i++) {
+      Object.assign(d, { found: [] });
+      guessBar(d, i);
+      if (!d.asking) continue;
+      asked++;
+      const here = choicesHere(d), bar = barOf(i), where = `${e.id}, bar ${bar + 1}: ${here}`;
+      assert.ok(here.length >= 4, where);
+      assert.ok(here.includes(d.asking.id) && trueReasons(d).every((id) => here.includes(id)), where);
+      for (const id of here.filter((id) => !trueReasons(d).includes(id))) {
+        if (first.test(id)) assert.equal(bar, 0, where);
+        if (last.test(id)) assert.equal(bar, end, where);
+        if (before.test(id)) assert.equal(bar, end - 1, where);
+      }
+    }
+  }
+  assert.ok(asked > 400, String(asked));
+});
+
+test('after Fux Fig. 21, bar 6 has no reasons about the beginning or the close', () => {
+  const d = drill('mixed-2');
+  choose(d, 6);
+  assert.ok(d.choices.includes('startBelow') && d.choices.includes('closeBelow'));
+  assert.ok(!choicesHere(d).some((id) => /^(start|close)/.test(id)));
 });
