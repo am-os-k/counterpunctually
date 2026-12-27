@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.56.1 (27 December 2026)
+
+- Guided mode no longer freezes in three and four voices when you go to a far bar of a line that is still mostly empty.
+
 ## 0.56.0 (27 December 2026)
 
 - The cantus firmus and first species: Examples is now called Rules. Ideas tells you why, in four ideas. Rules shows what follows from each of them, in the same order and with other music, and ends with a list of all the rules.
