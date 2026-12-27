@@ -12,6 +12,7 @@ import { notify, drawPlay } from './screen.js';
 
 // voice: 'both', 'upper' or 'lower'
 export function sound(bars, voice = 'both', length = 1.3) {
+  stopPlaying(); // also a note that still waits for the instrument to load
   if (trio) {
     const notes = bars.flatMap((i, k) => chordOf(shownLine(), i).filter(Boolean).map(({ midi }) => ({ midi, at: k * length, length })));
     return playNotes(settings.sound, notes).catch(() => notify(t('soundFailed')));

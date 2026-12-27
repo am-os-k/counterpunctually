@@ -3,7 +3,8 @@
 ## 0.58.1 (27 December 2026)
 
 - Organ and recorder: low notes no longer begin out of tune. The recorded pipes took up to a quarter of a second to find their pitch, and that part is now skipped. A note also stops sooner, so that it doesn't sound through the next one.
-- When you change the speed or stop, a note that was about to begin is no longer heard for a moment.
+- With every instrument: if you chose a bar and played, or entered another note, before the sound had loaded, the first note was heard on top of the right one. It now stays silent. The same goes for a note that was about to begin when you stop, change the speed or replace it.
+- In Safari and the apps installed from it, notes begin at the same moment: some harpsichord notes came up to 13 thousandths of a second late. Piano and harpsichord notes end a little sooner.
 
 ## 0.58.0 (27 December 2026)
 

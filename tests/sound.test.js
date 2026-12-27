@@ -39,7 +39,7 @@ test('a low organ note begins where the pipe has found its pitch, and rises from
   assert.deepEqual(played[0].volume.steps[0].slice(0, 2), ['set', 0]);
   await playNotes('piano', [{ midi: 60, at: 0, length: 1 }]);
   assert.equal(played[1].from, 0);
-  assert.deepEqual(played[1].volume.steps[0].slice(0, 2), ['set', 0.5]);
+  assert.equal(played[1].volume.steps[1][2] - played[1].volume.steps[0][2] < 0.002, true);
 });
 
 test('stopping lets the note that sounds die away, and the ones after it never begin', async () => {
@@ -52,4 +52,26 @@ test('stopping lets the note that sounds die away, and the ones after it never b
   assert.equal(played[0].volume.steps.at(-1)[0], 'fade');
   assert.ok(!played[0].volume.cut);
   assert.ok(played[1].volume.cut);
+});
+
+test('a note that waits for its instrument is not heard when another one takes its place', async () => {
+  played.length = 0;
+  Engine.last.currentTime = 2;
+  const first = playNotes('harpsichord', [{ midi: 60, at: 0, length: 1 }]); // begins to load
+  silence();
+  const second = playNotes('harpsichord', [{ midi: 72, at: 0, length: 1 }]);
+  await Promise.all([first, second]);
+  assert.equal(played.length, 1);
+  assert.equal(played[0].playbackRate.value, 2 ** ((72 - 72.004) / 12));
+});
+
+test('after a pause in which the clock stood still, the old note does not come back', async () => {
+  silence();
+  played.length = 0;
+  await playNotes('piano', [{ midi: 60, at: 0, length: 1 }]);
+  Engine.last.currentTime = 2.5;
+  Engine.last.state = 'interrupted';
+  silence();
+  Engine.last.state = 'running';
+  assert.ok(played[0].volume.cut);
 });

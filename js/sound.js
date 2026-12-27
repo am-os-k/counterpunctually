@@ -55,22 +55,28 @@ async function keepGoing() {
   watching = false;
 }
 
-// MP3 files begin with a moment of silence. Find where the note really starts.
-function findStart(buffer) {
+// The clock has to run before notes are put on it: a phone may need a moment for that after a pause.
+const running = () => (audio.state === 'running' ? null : Promise.race([audio.resume(), new Promise((done) => setTimeout(done, 600))]).catch(() => {}));
+
+const isPipe = (name) => name === 'organ' || name === 'recorder';
+
+// Find where the note really starts. Safari leaves a moment in front of an MP3 file with a faint trace of the sound that follows, up
+// to 11% of its strength. A string is loud at once, so there anything fainter is skipped. A pipe begins softly.
+function findStart(buffer, pipe) {
   const data = buffer.getChannelData(0);
   let peak = 0;
   for (const x of data) peak = Math.max(peak, Math.abs(x));
-  const first = data.findIndex((x) => Math.abs(x) > peak * 0.02);
-  return Math.max(0, first / buffer.sampleRate - 0.004);
+  const first = data.findIndex((x) => Math.abs(x) > peak * (pipe ? 0.02 : 0.13));
+  return Math.max(0, first / buffer.sampleRate - (pipe ? 0.004 : 0.0005));
 }
 
 // A pipe needs a moment to find its pitch: the lowest of the organ begin up to a semitone too high, the lowest of the recorder an
 // octave. sounds/sounds.json says for each file how many seconds pass until it is within 12 cents and close to its full
 // strength. Playing begins there, with a short rise so that it doesn't click.
-const RISE = 0.012;
+const RISE = 0.012, STRING_RISE = 0.001;
 
-// How long a note takes to die away. A pipe stops at once, or it would sound through the beginning of the next note.
-const dying = (name) => (name === 'organ' || name === 'recorder' ? 0.05 : 0.15);
+// How long a note takes to die away. If it is too long, you hear it through the beginning of the next note.
+const dying = (name) => (isPipe(name) ? 0.05 : 0.08);
 
 async function fetchOk(url) {
   const answer = await fetch(url);
@@ -85,7 +91,7 @@ export function loadInstrument(name) {
     return Promise.all(index[name].map(async ([file, midi, skip = 0]) => {
       const bytes = await (await fetchOk(`sounds/${name}/${file}`)).arrayBuffer();
       const buffer = await audio.decodeAudioData(bytes);
-      return { midi, buffer, start: findStart(buffer) + skip, skipped: skip > 0 };
+      return { midi, buffer, start: findStart(buffer, isPipe(name)) + skip, skipped: skip > 0 };
     }));
   })().catch((error) => {
     delete instruments[name]; // so that the next click tries again
@@ -95,8 +101,13 @@ export function loadInstrument(name) {
 }
 
 // notes: [{ midi, at, length }] in seconds from now.
+// If something silences them while the instrument still loads, they never sound.
+let silenced = 0; // how often
 export async function playNotes(name, notes) {
+  const before = silenced;
   const samples = await loadInstrument(name);
+  await running();
+  if (silenced !== before) return;
   const now = audio.currentTime + 0.05;
   for (const { midi, at, length } of notes) playOne(name, samples, midi, now + at, now + at + length);
 }
@@ -108,10 +119,8 @@ function playOne(name, samples, midi, begin, end) {
   source.buffer = best.buffer;
   source.playbackRate.value = 2 ** ((midi - best.midi) / 12); // play it faster or slower to tune it
   const volume = audio.createGain();
-  if (best.skipped) {
-    volume.gain.setValueAtTime(0, begin);
-    volume.gain.linearRampToValueAtTime(0.5, begin + RISE);
-  } else volume.gain.setValueAtTime(0.5, begin);
+  volume.gain.setValueAtTime(0, begin);
+  volume.gain.linearRampToValueAtTime(0.5, begin + (best.skipped ? RISE : STRING_RISE));
   volume.gain.setValueAtTime(0.5, end);
   volume.gain.linearRampToValueAtTime(0, end + dying(name));
   source.connect(volume).connect(master);
@@ -123,7 +132,8 @@ function playOne(name, samples, midi, begin, end) {
 }
 
 function fadeOut({ source, volume, begin }) {
-  if (begin > audio.currentTime) { // not begun yet: without this, one that is just about to would still be heard for a moment
+  // Not begun yet, or the clock stands still: without this, you would hear it for a moment at the start of what comes next.
+  if (begin > audio.currentTime || audio.state !== 'running') {
     volume.disconnect();
     source.stop();
     return;
@@ -134,6 +144,7 @@ function fadeOut({ source, volume, begin }) {
 }
 
 export function silence() {
+  silenced += 1;
   ringing.forEach(fadeOut);
   ringing = new Set();
 }
@@ -157,6 +168,7 @@ export async function changeInstrument(name) {
 export async function loadChosen(settings) {
   let name;
   do await loadInstrument(name = settings.sound); while (name !== settings.sound);
+  await running();
 }
 
 // After a choice in a list of sounds. If the new one can't be loaded, the old one stays. Returns whether it worked.
