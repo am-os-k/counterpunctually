@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.59.0 (27 December 2026)
+
+- Three voices (first, second and fourth species), imitation and two-voice fugue: Ideas now tells you why, and Rules shows what follows from each idea, with more of Bellermann's own good and bad examples.
+
 ## 0.58.0 (27 December 2026)
 
 - Third to fifth species: Ideas now tells you why, and Rules shows what follows from each idea, with many of Bellermann's own good and bad examples, and good ones by Beethoven in fourth species.
