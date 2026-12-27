@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.55.0 (27 December 2026)
+
+- Most examples now come from Fux, Bellermann or Beethoven, and each of those says under the notes which book, page and bars it is from. Many of the wrong ones are a historical passage with one note changed.
+
 ## 0.54.1 (27 December 2026)
 
 - Two practice exercises in second species with four voices work again. In fifth species with three voices, the explanation of the last bar but one no longer stops.
