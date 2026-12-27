@@ -90,12 +90,15 @@
    "done": "You have finished fifth species, and with it Fux’s whole course in two voices. You can mix all kinds of movement in one line that sings, and you know why each of them is there.",
    "steps": {
     "ideas": "Why Fux compares this species to a garden.",
-    "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Name the rhythm, and how a held note is released, in lines by Fux and others.",
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. In the others a mistake was put in. Say where it goes wrong and why, then repair it.",
     "practice": "Choose the length of each note yourself, against Fux’s melodies.",
     "test": "On your own, without help.",
     "more": "More melodies and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "trio1": {
@@ -6089,6 +6092,258 @@
   "species5-ideas": {
    "title": "The ideas",
    "html": "species5-ideas",
+   "ideas": [
+    {
+     "id": "weight",
+     "marks": [
+      "limping"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The rhythm of Joseph’s bar, marked NB in the book. The line stops on the half note.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
+       "rhythm": "qqh w",
+       "notes": [
+        "D5",
+        "C5",
+        "B4",
+        "A4"
+       ],
+       "cantus": [
+        "G4",
+        "F4"
+       ],
+       "start": 0,
+       "bars": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "Better, says Fux: first the half note, then the quarters.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
+       "rhythm": "hqq w",
+       "notes": [
+        "D5",
+        "C5",
+        "B4",
+        "A4"
+       ],
+       "cantus": [
+        "G4",
+        "F4"
+       ],
+       "start": 0
+      }
+     ]
+    },
+    {
+     "id": "blossom",
+     "marks": [
+      "eighthsPlace"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph’s line below the melody in F begins like this.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 78, bars 1–3",
+       "notes": [
+        "F3",
+        "F3",
+        "E3",
+        "D3",
+        "C3",
+        "Bb2",
+        "A2"
+       ],
+       "cantus": [
+        "F3",
+        "G3",
+        "A3"
+       ],
+       "below": true,
+       "rhythm": "h qeeqq h"
+      },
+      {
+       "good": false,
+       "say": "The same notes, with the eighth notes on the third beat.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 78, bars 1–3. The rhythm is changed.",
+       "notes": [
+        "F3",
+        "F3",
+        "E3",
+        "D3",
+        "C3",
+        "Bb2",
+        "A2"
+       ],
+       "cantus": [
+        "F3",
+        "G3",
+        "A3"
+       ],
+       "below": true,
+       "bars": [
+        4,
+        5
+       ],
+       "rhythm": "h qqeeq h"
+      }
+     ]
+    },
+    {
+     "id": "detour",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The plain suspension of fourth species.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 7–9",
+       "notes": [
+        "F5",
+        "F5",
+        "E5",
+        "E5"
+       ],
+       "cantus": [
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "rhythm": "h hh h"
+      },
+      {
+       "good": true,
+       "say": "The same place as Fux wrote it, with two eighth notes: the consonance is touched early and then comes to rest.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 77, bars 7–9",
+       "notes": [
+        "F5",
+        "F5",
+        "E5",
+        "D5",
+        "E5",
+        "E5"
+       ],
+       "cantus": [
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "rhythm": "h qeeh h"
+      }
+     ]
+    },
+    {
+     "id": "whole",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Bellermann calls this line “altogether bad”. Listen to the rhythm: every other bar is the same.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 186",
+       "notes": [
+        "D5",
+        "C5",
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "E5",
+        "C5",
+        "F5",
+        "E5",
+        "D5",
+        "C5",
+        "B4",
+        "C5",
+        "D5",
+        "E5",
+        "F5",
+        "E5",
+        "C5",
+        "D5",
+        "E5",
+        "D5",
+        "C5",
+        "B4",
+        "A4",
+        "B4",
+        "C#5",
+        "E5",
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "rhythm": "dq qqqq dq qqqq dq qqqq dq qqqq dq qqqq w",
+       "start": 0
+      },
+      {
+       "good": true,
+       "say": "This one he calls good, over the same melody. Held notes carry it over the bar lines.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 186",
+       "notes": [
+        "A4",
+        "D5",
+        "D5",
+        "C5",
+        "A4",
+        "B4",
+        "C5",
+        "G4",
+        "C5",
+        "C5",
+        "B4",
+        "A4",
+        "B4",
+        "E5",
+        "E5",
+        "D5",
+        "D5",
+        "C5",
+        "C5",
+        "B4",
+        "C5",
+        "D5",
+        "A4",
+        "D5",
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "rhythm": "hh qqqq qqh hqq hh hh hh hqq qqh hh w",
+       "start": 0
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "Why does Fux call this counterpoint florid?",
@@ -6143,59 +6398,82 @@
    ]
   },
   "species5-mixing": {
-   "title": "Long and short",
-   "intro": "The first half of the bar is strong, so it likes the longer note. Joseph once did it the other way round, and these are his teacher’s examples of how to do better.",
+   "title": "The bar has weight",
+   "intro": "The first half of the bar is strong, so it likes the longer note.",
    "rules": [
     {
      "rule": "Two quarters and a half note",
      "id": "limp",
-     "text": "At the beginning of a bar this seems to limp, unless the half note is held over. The upper line in these examples is by Fux, and the lower one was added here.",
+     "text": "At the beginning of a bar this seems to limp, unless the half note is held over. Bellermann says that it “sounds hard”, and that the composers of the sixteenth century almost never wrote it.",
      "marks": [
       "limping"
      ],
      "examples": [
       {
        "good": false,
-       "say": "The rhythm of Joseph’s bar, marked NB in the book. The line stops on the half note.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
-       "rhythm": "qqh w",
+       "say": "Bellermann’s example of what to avoid, twice in a row.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 183. The lower voice is ours.",
        "notes": [
-        "D5",
+        "E4",
+        "F4",
+        "G4",
+        "A4",
+        "G4",
+        "F4",
+        "G4",
+        "C5",
         "C5",
         "B4",
-        "A4"
+        "C5"
        ],
        "cantus": [
-        "G4",
-        "F4"
+        "C4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
        ],
-       "start": 0,
        "bars": [
         1,
         2,
-        3
-       ]
-      },
-      {
-       "good": true,
-       "say": "Better, says Fux: first the half note, then the quarters.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
-       "rhythm": "hqq w",
-       "notes": [
-        "D5",
-        "C5",
-        "B4",
-        "A4"
+        3,
+        4,
+        5,
+        6
        ],
-       "cantus": [
-        "G4",
-        "F4"
-       ],
+       "rhythm": "qqh qqh hh hh w",
        "start": 0
       },
       {
        "good": true,
-       "say": "Or go on with two more quarter notes.",
+       "say": "The same notes his way, with the long note first. This is “better and more natural”.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 183. The lower voice is ours.",
+       "notes": [
+        "E4",
+        "F4",
+        "G4",
+        "A4",
+        "G4",
+        "F4",
+        "G4",
+        "C5",
+        "C5",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "C4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "rhythm": "hqq hqq hh hh w",
+       "start": 0
+      },
+      {
+       "good": true,
+       "say": "Fux also gives two ways out. You can go on with two more quarter notes.",
        "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
        "rhythm": "qqqq w",
        "notes": [
@@ -6277,94 +6555,12 @@
        "rhythm": "h hqq"
       }
      ]
-    },
-    {
-     "rule": "Let no species take over",
-     "id": "mixture",
-     "text": "Mix the lengths. A whole note stands still while everything else moves, and too much of one length soon sounds like an exercise.",
-     "marks": [
-      "oneSpecies",
-      "wholeInside"
-     ],
-     "examples": [
-      {
-       "good": false,
-       "say": "Four free half notes in a row. This has become second species.",
-       "rhythm": "hh hh w",
-       "notes": [
-        "A4",
-        "F4",
-        "A4",
-        "C5",
-        "B4"
-       ],
-       "cantus": [
-        "D4",
-        "F4",
-        "G4"
-       ],
-       "start": 0,
-       "bars": [
-        4
-       ]
-      },
-      {
-       "good": false,
-       "say": "The line stops for a whole bar.",
-       "rhythm": "qqqq w hqq h",
-       "notes": [
-        "E4",
-        "F4",
-        "G4",
-        "A4",
-        "B4",
-        "C5",
-        "B4",
-        "A4",
-        "G4"
-       ],
-       "cantus": [
-        "C4",
-        "G3",
-        "A3",
-        "E3"
-       ],
-       "start": 0,
-       "bars": [
-        5
-       ]
-      },
-      {
-       "good": true,
-       "say": "Joseph’s beginning above the melody in F: a held note, quarters, a half note and another held note.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 78, bars 1–4",
-       "rhythm": "h hqq qqh qqh",
-       "notes": [
-        "F4",
-        "F4",
-        "E4",
-        "D4",
-        "C4",
-        "A3",
-        "C4",
-        "C4",
-        "A3",
-        "D4"
-       ],
-       "cantus": [
-        "F3",
-        "G3",
-        "A3",
-        "F3"
-       ]
-      }
-     ]
     }
    ]
   },
   "species5-eighths": {
-   "title": "Eighth notes",
-   "intro": "Two eighth notes together are a small ornament. Fux shows where they belong.",
+   "title": "Eighth notes are an ornament",
+   "intro": "They come two at a time, in a light place, and go by quickly.",
    "rules": [
     {
      "rule": "On the second or fourth beat",
@@ -6575,7 +6771,7 @@
    ]
   },
   "species5-release": {
-   "title": "A richer release",
+   "title": "The release may take a detour",
    "intro": "In fourth species the held dissonance went straight to its consonance. Now it may take a small detour. Fux says that the substance stays the same.",
    "rules": [
     {
@@ -6586,43 +6782,27 @@
      "examples": [
       {
        "good": true,
-       "say": "The plain suspension of fourth species.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 7–9",
+       "say": "With two eighth notes, from Joseph’s line below the melody in C. The held D is a second. It touches C and B, and comes back to C.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 80, bars 3–5",
        "notes": [
-        "F5",
-        "F5",
-        "E5",
-        "E5"
+        "D4",
+        "D4",
+        "C4",
+        "B3",
+        "C4",
+        "C4"
        ],
        "cantus": [
-        "A4",
-        "G4",
-        "F4"
+        "F4",
+        "E4",
+        "G4"
        ],
-       "rhythm": "h hh h"
-      },
-      {
-       "good": true,
-       "say": "The same place as Fux wrote it, with two eighth notes: the consonance is touched early and then comes to rest.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 77, bars 7–9",
-       "notes": [
-        "F5",
-        "F5",
-        "E5",
-        "D5",
-        "E5",
-        "E5"
-       ],
-       "cantus": [
-        "A4",
-        "G4",
-        "F4"
-       ],
+       "below": true,
        "rhythm": "h qeeh h"
       },
       {
        "good": true,
-       "say": "The next bars of the same line. Here it first leaps down to another consonance.",
+       "say": "Or a leap down to another consonance first, and then the release.",
        "from": "Fux, Gradus ad Parnassum (1725), p. 77, bars 8–10",
        "notes": [
         "E5",
@@ -6643,7 +6823,7 @@
     {
      "rule": "The release may come early",
      "id": "early",
-     "text": "Then you may play it again on the third beat. Everywhere else a repeated note is still a mistake.",
+     "text": "Then you may play it again on the third beat. Bellermann explains what this was good for: the singer could take a breath between the two. Everywhere else a repeated note is still a mistake.",
      "marks": [],
      "examples": [
       {
@@ -6702,9 +6882,124 @@
    ]
   },
   "species5-lines": {
-   "title": "A line that flowers",
-   "intro": "Aloysius praised Joseph for two things: he listened to the melody, and he came into the strong half with held notes.",
+   "title": "One melody, not four species",
+   "intro": "Play your line by itself. You should hear a melody, and not the species it is made of.",
    "rules": [
+    {
+     "rule": "Let no species take over",
+     "id": "mixture",
+     "text": "Mix the lengths. Too much of one length soon sounds like an exercise, and a whole note stands still while everything else moves.",
+     "marks": [
+      "oneSpecies",
+      "wholeInside"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Four free half notes in a row. This has become second species.",
+       "rhythm": "hh hh w",
+       "notes": [
+        "A4",
+        "F4",
+        "A4",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "G4"
+       ],
+       "start": 0,
+       "bars": [
+        4
+       ]
+      },
+      {
+       "good": false,
+       "say": "The whole note makes the line “lame”, says Bellermann. It is no mistake, but he doesn’t recommend it.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 185. The lower voice is ours.",
+       "notes": [
+        "G4",
+        "C5",
+        "G4",
+        "A4",
+        "B4",
+        "B4"
+       ],
+       "cantus": [
+        "C4",
+        "A3",
+        "E4",
+        "D4"
+       ],
+       "bars": [
+        2
+       ],
+       "rhythm": "h w qqh h"
+      },
+      {
+       "good": true,
+       "say": "Joseph’s beginning above the melody in F: a held note, quarters, a half note and another held note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 78, bars 1–4",
+       "rhythm": "h hqq qqh qqh",
+       "notes": [
+        "F4",
+        "F4",
+        "E4",
+        "D4",
+        "C4",
+        "A3",
+        "C4",
+        "C4",
+        "A3",
+        "D4"
+       ],
+       "cantus": [
+        "F3",
+        "G3",
+        "A3",
+        "F3"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No rhythm again and again",
+     "id": "figure5",
+     "text": "A striking rhythm makes a good beginning. But if it keeps coming back, you hear the pattern and no longer the melody. After its beginning the line should go on calmly, says Bellermann. The checker does not mark this, so listen for it yourself.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Joseph’s line above the melody in G: four bars, and each has its own rhythm.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 79, bars 6–9",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "C5",
+        "B4",
+        "G4",
+        "B4",
+        "B4"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "G4",
+        "E4"
+       ],
+       "rhythm": "qqqq qeeqq qqh h",
+       "start": 0
+      }
+     ]
+    },
     {
      "rule": "Held notes bring grace",
      "id": "grace",
@@ -6884,6 +7179,11 @@
      ]
     }
    ]
+  },
+  "species5-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "species5-more": {
    "title": "Further practice",
