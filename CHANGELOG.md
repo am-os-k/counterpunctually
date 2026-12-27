@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.56.0 (27 December 2026)
+
+- The cantus firmus and first species: Examples is now called Rules. Ideas tells you why, in four ideas. Rules shows what follows from each of them, in the same order and with other music, and ends with a list of all the rules.
+- On a narrow phone, the bars and pages in a source stay on one line.
+
 ## 0.55.1 (27 December 2026)
 
 - The code is tidied: one shared part plays the music, the exercise page is split by kind of exercise, and the species share the basic test for parallel fifths and octaves. Nothing changes in the app.
