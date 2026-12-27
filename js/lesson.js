@@ -127,6 +127,11 @@ const drawAll = () => examples.forEach((example) => example.draw());
 await startPage(ui, drawAll);
 document.title = titleOfPage(page);
 const text = page.html ? await loadHtml(page.html) : null;
+// <div data-example="cantus-leaps/tritone/1"> in a text is the first example of that rule on that page.
+text?.querySelectorAll('[data-example]').forEach((place) => {
+  const [id, rule, number] = place.dataset.example.split('/');
+  place.replaceWith(exampleCard(lessons.pages[id].rules.find((r) => r.id === rule).examples[number - 1]));
+});
 const next = el('div', 'onward', ...onward(page));
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
 if (page.rules || page.studies || page.faulty) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
