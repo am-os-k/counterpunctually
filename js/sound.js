@@ -9,7 +9,7 @@ export const quarters = (beats, chorale) => (chorale ? beats : beats * 2);
 let audio; // the browser's audio engine, started by the first click or key press
 let master;
 let speaker; // only in a Safari app on a Mac: a hidden player that the sound goes through
-const instruments = {}; // name -> promise of [{ midi, buffer, start }]
+const instruments = {}; // name -> promise of [{ midi, buffer, start, skipped }]
 let index; // the list of files, from sounds/sounds.json
 let ringing = new Set(); // the notes that sound or are still to come
 
@@ -64,6 +64,14 @@ function findStart(buffer) {
   return Math.max(0, first / buffer.sampleRate - 0.004);
 }
 
+// A pipe needs a moment to find its pitch: the lowest of the organ begin up to a semitone too high, the lowest of the recorder an
+// octave. sounds/sounds.json says for each file how many seconds pass until it is within 12 cents and close to its full
+// strength. Playing begins there, with a short rise so that it doesn't click.
+const RISE = 0.012;
+
+// How long a note takes to die away. A pipe stops at once, or it would sound through the beginning of the next note.
+const dying = (name) => (name === 'organ' || name === 'recorder' ? 0.05 : 0.15);
+
 async function fetchOk(url) {
   const answer = await fetch(url);
   if (!answer.ok) throw new Error(url + ' ' + answer.status);
@@ -74,10 +82,10 @@ export function loadInstrument(name) {
   engine();
   instruments[name] ??= (async () => {
     index ??= await (await fetchOk('sounds/sounds.json')).json();
-    return Promise.all(index[name].map(async ([file, midi]) => {
+    return Promise.all(index[name].map(async ([file, midi, skip = 0]) => {
       const bytes = await (await fetchOk(`sounds/${name}/${file}`)).arrayBuffer();
       const buffer = await audio.decodeAudioData(bytes);
-      return { midi, buffer, start: findStart(buffer) };
+      return { midi, buffer, start: findStart(buffer) + skip, skipped: skip > 0 };
     }));
   })().catch((error) => {
     delete instruments[name]; // so that the next click tries again
@@ -100,9 +108,12 @@ function playOne(name, samples, midi, begin, end) {
   source.buffer = best.buffer;
   source.playbackRate.value = 2 ** ((midi - best.midi) / 12); // play it faster or slower to tune it
   const volume = audio.createGain();
-  volume.gain.setValueAtTime(0.5, begin);
+  if (best.skipped) {
+    volume.gain.setValueAtTime(0, begin);
+    volume.gain.linearRampToValueAtTime(0.5, begin + RISE);
+  } else volume.gain.setValueAtTime(0.5, begin);
   volume.gain.setValueAtTime(0.5, end);
-  volume.gain.linearRampToValueAtTime(0, end + 0.15);
+  volume.gain.linearRampToValueAtTime(0, end + dying(name));
   source.connect(volume).connect(master);
   source.start(begin, best.start);
   source.stop(end + 0.2);
@@ -111,7 +122,12 @@ function playOne(name, samples, midi, begin, end) {
   source.onended = () => ringing.delete(one);
 }
 
-function fadeOut({ source, volume }) {
+function fadeOut({ source, volume, begin }) {
+  if (begin > audio.currentTime) { // not begun yet: without this, one that is just about to would still be heard for a moment
+    volume.disconnect();
+    source.stop();
+    return;
+  }
   volume.gain.cancelScheduledValues(0);
   volume.gain.setTargetAtTime(0, audio.currentTime, 0.03);
   source.stop(audio.currentTime + 0.2);

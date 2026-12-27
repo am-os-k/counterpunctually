@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.58.1 (27 December 2026)
+
+- Organ and recorder: low notes no longer begin out of tune. The recorded pipes took up to a quarter of a second to find their pitch, and that part is now skipped. A note also stops sooner, so that it doesn't sound through the next one.
+- When you change the speed or stop, a note that was about to begin is no longer heard for a moment.
+
 ## 0.58.0 (27 December 2026)
 
 - Third to fifth species: Ideas now tells you why, and Rules shows what follows from each idea, with many of Bellermann's own good and bad examples, and good ones by Beethoven in fourth species.
