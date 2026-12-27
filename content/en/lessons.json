@@ -1341,9 +1341,10 @@
      "id": "fuller",
      "text": "A piece full of perfect consonances would be “empty and devoid of all harmony”.",
      "marks": [
-      "perfectTwice"
+      "perfectTwice",
+      "perfectRow"
      ],
-     "ear": "This is advice, not a strict rule. The app doesn’t count your fifths and octaves, so let your ear decide.",
+     "ear": "This is advice, not a strict rule. The old answers never have more than two perfect consonances in a row, so the app gives a remark from the third on.",
      "examples": [
       {
        "good": false,

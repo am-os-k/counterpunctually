@@ -121,6 +121,14 @@ function lineMarks(ex, line) {
     run = now.kind === 'imperfect' && now.number === was.number ? run + 1 : 1;
     if (run === 4) marks.push({ id: 'sameInterval', level: 'weak', bar: i, bars: [i - 3, i - 2, i - 1, i], interval: now });
   }
+  // Three or more fifths, octaves or unisons in a row, in any order. The old answers never have more than two. One remark for the
+  // whole row: it stands in the third bar and lists them all.
+  let row = [];
+  line.forEach((n, i) => {
+    if (!n || interval(ex.cantus[i], n).kind !== 'perfect') { row = []; return; }
+    row.push(i);
+    if (row.length === 3) marks.push({ id: 'perfectRow', level: 'weak', bar: i, bars: row });
+  });
   return marks;
 }
 

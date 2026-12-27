@@ -96,7 +96,7 @@ test('every blocked note comes with a reason, and every reason has words', () =>
   const source = readFileSync(new URL('../js/species1.js', import.meta.url), 'utf8');
   const used = new Set([...source.matchAll(/'([a-z]+[A-Za-z]+)', '(?:mistake|weak)'/g)].map((m) => m[1]));
   ['foreignNote', 'foreignNoteNoSharp', 'startAbove', 'startBelow', 'closeAbove', 'closeBelow', 'dissonance', 'fourth', 'parallelPerfect', 'hiddenPerfect',
-    'tritoneLeap', 'chromaticStep', 'awkwardLeap', 'deadEnd', 'sameNote', 'twoLeaps', 'leapNotTurned', 'sameInterval',
+    'tritoneLeap', 'chromaticStep', 'awkwardLeap', 'deadEnd', 'sameNote', 'twoLeaps', 'leapNotTurned', 'sameInterval', 'perfectRow',
     'twoPeaks', 'tritoneOutline', 'manyLeaps'].forEach((id) => used.add(id));
   for (const id of used) assert.ok(words.marks[id]?.title && words.marks[id]?.why, 'no words for ' + id);
   for (const n of candidates(dorian)) {
@@ -115,6 +115,21 @@ test('a cross relation is a mistake, whichever voice has the first note, and gui
   assert.ok(!openNotes(ex, upTo)[4].some((n) => n.name === 'B4'));
   const after = line.map((n, i) => (i === 6 ? note('B4') : n));
   assert.ok(check(ex, after).mistakes.some((m) => m.id === 'crossRelation' && m.from === 5 && m.bar === 6 && m.first.name === 'Bb4'));
+});
+
+test('three perfect consonances in a row get one remark, and two get none', () => {
+  const ex = makeExercise({ final: 'D', position: 'above', cantus: ['D4', 'F4', 'E4', 'D4', 'G4', 'F4', 'E4', 'D4'] });
+  const rows = (...names) => check(ex, names.map((n) => n && note(n))).weak.filter((m) => m.id === 'perfectRow').map((m) => [m.bar, m.bars]);
+  assert.deepEqual(rows('D5', 'C5', 'G4', 'A4', 'B4', 'A4', 'C#5', 'D5'), []); // two at the start
+  assert.deepEqual(rows('D5', 'C5', 'E5', 'F5', 'B4', 'A4', 'C#5', 'D5'), [[2, [0, 1, 2]]]);
+  assert.deepEqual(rows('D5', 'C5', 'E5', 'D5', 'B4', 'A4', 'C#5', 'D5'), [[2, [0, 1, 2, 3]]]); // one remark, however long the row
+  assert.deepEqual(rows('D5', 'C5', null, 'D5', 'G5', null, null, null), []); // an empty bar may still become a third
+});
+
+test('none of the old answers in first species has three perfect consonances in a row', () => {
+  const masters = read('content/exercises/masters.json').filter((e) => e.species === 1).map(makeExercise);
+  assert.equal(masters.length, 4);
+  for (const ex of [...fux, ...masters]) assert.ok(!check(ex, ex.answer).weak.some((m) => m.id === 'perfectRow'), ex.id);
 });
 
 test('a note may stand for three bars, and the fourth gets a remark', () => {
