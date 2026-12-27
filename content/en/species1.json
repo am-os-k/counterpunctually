@@ -205,6 +205,10 @@
    "title": "Same perfect interval twice",
    "why": "Two {interval}s in a row by contrary motion. Bellermann allows it, and Schenker advises against it. The sound stays bare."
   },
+  "perfectRow": {
+   "title": "Three or more perfect consonances in a row",
+   "why": "Fifths, octaves and unisons sound bare when they follow each other. The old answers that we have for first species never use more than two in a row. A third or sixth in between makes it fuller."
+  },
   "octaveDown": {
    "title": "Octave downwards",
    "why": "An octave leap is more natural upwards than downwards."
