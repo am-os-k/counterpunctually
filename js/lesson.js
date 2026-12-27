@@ -18,7 +18,7 @@ const examples = [];
 function exampleCard(data) {
   const example = makeExample({ ...data, side: data.good === undefined ? null : el('strong', data.good ? 'good' : 'bad', data.good ? ui.soundsRight : ui.soundsWrong) });
   example.node.append(el('p', 'say', data.say));
-  if (data.from) example.node.append(el('p', 'from', data.from)); // where the notes come from
+  if (data.from) example.node.append(el('p', 'from', data.from.replace(/(pp?\.|bars) /g, '$1\u00a0').replaceAll('–', '\u2060–\u2060'))); // where the notes come from. "bars 1–2" stays on one line
   examples.push(example);
   return example.node;
 }
