@@ -418,6 +418,7 @@
       {
        "good": false,
        "say": "Fux’s melody in D with one note written twice. The line gets stuck on E.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6. One note changed.",
        "notes": [
         "D4",
         "F4",
@@ -434,6 +435,7 @@
       {
        "good": true,
        "say": "As Fux wrote it, the line keeps moving.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6",
        "notes": [
         "D4",
         "F4",
@@ -475,6 +477,7 @@
       {
        "good": true,
        "say": "Fux again. No pattern returns, so no note gets an accent.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 62, bars 1–9",
        "notes": [
         "C4",
         "E4",
@@ -498,6 +501,7 @@
       {
        "good": true,
        "say": "One of Bellermann’s own examples, eleven notes long. Sing it, and see if you still remember the beginning.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 103",
        "notes": [
         "G4",
         "A4",
@@ -532,6 +536,7 @@
       {
        "good": false,
        "say": "The same melody by Fux, but with another last note. It begins on D and stops on F.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–11. One note changed.",
        "notes": [
         "D4",
         "F4",
@@ -552,6 +557,7 @@
       {
        "good": true,
        "say": "Fux comes home to D.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–11",
        "notes": [
         "D4",
         "F4",
@@ -580,12 +586,13 @@
       {
        "good": false,
        "say": "The last note is reached by a leap.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 122, bars 9–13. One note changed.",
        "notes": [
-        "F4",
-        "A4",
-        "G4",
-        "F4",
-        "D4"
+        "B4",
+        "D5",
+        "C5",
+        "B4",
+        "G4"
        ],
        "bars": [
         4,
@@ -595,12 +602,13 @@
       {
        "good": false,
        "say": "The last step comes from below.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 122, bars 9–13. One note changed.",
        "notes": [
-        "A4",
-        "G4",
+        "B4",
+        "D5",
+        "C5",
         "F4",
-        "C4",
-        "D4"
+        "G4"
        ],
        "bars": [
         4,
@@ -609,13 +617,14 @@
       },
       {
        "good": true,
-       "say": "The step comes from above. The note before it may be reached by a leap of a third.",
+       "say": "The close as Bellermann wrote it. The step comes from above. The note before it may be reached by a leap of a third.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 122, bars 9–13",
        "notes": [
-        "F4",
+        "B4",
+        "D5",
+        "C5",
         "A4",
-        "G4",
-        "E4",
-        "D4"
+        "G4"
        ]
       }
      ]
@@ -631,29 +640,34 @@
      "examples": [
       {
        "good": false,
-       "say": "F♯ doesn’t belong to Dorian.",
+       "say": "F♯ doesn’t belong to Dorian. Fux has F here.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–7. One note changed.",
        "notes": [
         "D4",
         "F4",
+        "E4",
+        "D4",
         "G4",
         "F#4",
-        "G4",
         "A4"
        ],
        "bars": [
-        4
+        6
        ]
       },
       {
        "good": true,
-       "say": "B♭ softens the way down.",
+       "say": "The end of a melody in Lydian. B♭ softens the way down.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 121, bars 7–14",
        "notes": [
-        "D4",
         "F4",
-        "A4",
-        "Bb4",
-        "A4",
-        "G4"
+        "C4",
+        "D4",
+        "C4",
+        "Bb3",
+        "A3",
+        "G3",
+        "F3"
        ]
       }
      ]
@@ -705,7 +719,8 @@
      "examples": [
       {
        "good": false,
-       "say": "A melody by Bellermann with its second note changed: now it leaps a tritone, F to B.",
+       "say": "The second note is changed: now the line leaps a tritone, F to B.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 121, bars 1–6. One note changed.",
        "notes": [
         "F4",
         "B4",
@@ -722,6 +737,7 @@
       {
        "good": true,
        "say": "As Bellermann wrote it: a fifth, easy to find.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 121, bars 1–6",
        "notes": [
         "F4",
         "C5",
@@ -744,6 +760,7 @@
       {
        "good": false,
        "say": "Bellermann’s example: the line turns on F and on B.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 108",
        "notes": [
         "G4",
         "F4",
@@ -762,6 +779,7 @@
       {
        "good": true,
        "say": "Also his: it doesn’t stop on B but goes on to C.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 108",
        "notes": [
         "E4",
         "F4",
@@ -785,27 +803,31 @@
       {
        "good": false,
        "say": "A leap of a seventh.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 51, bars 4–9. One note changed.",
        "notes": [
         "C4",
-        "B4",
+        "B3",
         "A4",
         "G4",
-        "E4"
+        "E4",
+        "F4"
        ],
        "bars": [
-        1,
-        2
+        2,
+        3
        ]
       },
       {
        "good": true,
-       "say": "An octave is allowed upwards, and clear to sing.",
+       "say": "What Fux wrote. An octave is allowed upwards, and clear to sing.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51, bars 4–9",
        "notes": [
         "C4",
-        "C5",
-        "B4",
+        "A3",
+        "A4",
         "G4",
-        "E4"
+        "E4",
+        "F4"
        ]
       }
      ]
@@ -820,13 +842,15 @@
      "examples": [
       {
        "good": false,
-       "say": "A major sixth, G to E.",
+       "say": "A major sixth, C to A. The melody is older than this course, and not every teacher was as strict as Fux: Beethoven was given it for his exercises.",
+       "from": "Given to Beethoven for his exercises, from G. Nottebohm, Beethovens Studien (1873), p. 26",
        "notes": [
+        "E4",
+        "C4",
+        "A4",
         "F4",
         "G4",
-        "E5",
-        "D5",
-        "C5"
+        "E4"
        ],
        "bars": [
         2,
@@ -836,6 +860,7 @@
       {
        "good": true,
        "say": "Bellermann’s example of the minor sixth, E to C.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 108",
        "notes": [
         "G4",
         "A4",
@@ -861,21 +886,24 @@
       {
        "good": false,
        "say": "A minor sixth down.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 62, bars 2–7. One note changed.",
        "notes": [
-        "A4",
-        "C5",
         "E4",
         "F4",
+        "C5",
+        "E4",
+        "A4",
         "G4"
        ],
        "bars": [
-        2,
-        3
+        3,
+        4
        ]
       },
       {
        "good": true,
        "say": "The same leap, turned upwards.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 120, bars 3–7",
        "notes": [
         "F4",
         "E4",
@@ -903,7 +931,8 @@
      "examples": [
       {
        "good": false,
-       "say": "The end of a melody by Bellermann, changed so that the line runs on upwards after the fifth.",
+       "say": "The end of a melody, changed so that the line runs on upwards after the fifth.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 120, bars 7–13. Two notes changed.",
        "notes": [
         "D4",
         "A4",
@@ -922,6 +951,7 @@
       {
        "good": true,
        "say": "As Bellermann wrote it: after the fifth the line turns, and visits the notes it jumped over.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 120, bars 7–13",
        "notes": [
         "D4",
         "A4",
@@ -945,6 +975,7 @@
       {
        "good": false,
        "say": "Bellermann prints this one as a bad melody. The first two leaps make a ninth.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 107",
        "notes": [
         "D4",
         "A4",
@@ -966,6 +997,7 @@
       {
        "good": true,
        "say": "And this one he says everyone will gladly sing.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 108",
        "notes": [
         "E4",
         "A4",
@@ -992,7 +1024,8 @@
      "examples": [
       {
        "good": false,
-       "say": "A melody by Bellermann with its high point moved up a fourth. From A up to a high D: an eleventh.",
+       "say": "The high point is moved up a fourth. From A up to a high D: an eleventh.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 120, bars 1–13. Three notes changed.",
        "notes": [
         "D4",
         "C4",
@@ -1016,6 +1049,7 @@
       {
        "good": true,
        "say": "As Bellermann wrote it, from A to A: exactly an octave.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 120, bars 1–13",
        "notes": [
         "D4",
         "C4",
@@ -1045,35 +1079,33 @@
       {
        "good": false,
        "say": "You hear a D minor chord, not a melody.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6. Two notes changed.",
        "notes": [
         "D4",
         "F4",
-        "A4",
-        "F4",
         "D4",
-        "E4",
-        "D4"
+        "A4",
+        "G4",
+        "F4"
        ],
        "bars": [
         1,
         2,
         3,
-        4,
-        5
+        4
        ]
       },
       {
        "good": true,
-       "say": "Similar notes, but steps between them keep it a line.",
+       "say": "Fux begins with the same notes, but the steps after F keep it a line.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6",
        "notes": [
         "D4",
         "F4",
         "E4",
-        "A4",
+        "D4",
         "G4",
-        "F4",
-        "E4",
-        "D4"
+        "F4"
        ]
       }
      ]
@@ -1089,6 +1121,7 @@
       {
        "good": false,
        "say": "The top note comes twice. The second time it no longer surprises.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 62, bars 1–12. One note changed.",
        "notes": [
         "C4",
         "E4",
@@ -1111,6 +1144,7 @@
       {
        "good": true,
        "say": "Fux’s original has one high point, in bar 6.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 62, bars 1–12",
        "notes": [
         "C4",
         "E4",
@@ -1165,6 +1199,7 @@
       {
        "good": true,
        "say": "Fux mixes the two.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 1–12",
        "notes": [
         "A3",
         "C4",
@@ -1327,6 +1362,7 @@
       {
        "good": true,
        "say": "A third, then another third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 4–5",
        "notes": [
         "F4",
         "E4"
@@ -1376,6 +1412,7 @@
       {
        "good": true,
        "say": "Fux’s own beginning over the same melody: after the octave only thirds and a sixth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 1–5",
        "notes": [
         "A4",
         "E4",
@@ -1410,7 +1447,8 @@
      "examples": [
       {
        "good": false,
-       "say": "Joseph begins like this, with a G below the melody in D. His teacher says he has left the mode (Fux, p. 48).",
+       "say": "Joseph begins like this, with a G below the melody in D. His teacher says he has left the mode.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48",
        "notes": [
         "G3",
         "D4"
@@ -1427,6 +1465,7 @@
       {
        "good": true,
        "say": "The teacher’s correction, an octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 1–2",
        "notes": [
         "D3",
         "D3"
@@ -1465,6 +1504,7 @@
       {
        "good": true,
        "say": "It ends with an octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51, bars 9–10",
        "notes": [
         "D5",
         "E5"
@@ -1492,6 +1532,7 @@
       {
        "good": false,
        "say": "Fux’s ending with C in place of C♯. C is a minor sixth above E and doesn’t pull towards D.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 9–11. One note changed.",
        "notes": [
         "D5",
         "C5",
@@ -1509,6 +1550,7 @@
       {
        "good": true,
        "say": "As Fux wrote it. With C♯ the sixth is major and opens into the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 9–11",
        "notes": [
         "D5",
         "C#5",
@@ -1523,6 +1565,7 @@
       {
        "good": true,
        "say": "Below the cantus firmus: a minor third that closes into the unison.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 9–11",
        "notes": [
         "D4",
         "C#4",
@@ -1564,6 +1607,7 @@
       {
        "good": true,
        "say": "Oblique: one stays, the other moves.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–2",
        "notes": [
         "A4",
         "A4"
@@ -1588,6 +1632,7 @@
       {
        "good": true,
        "say": "Parallel: both go the same way, and the number stays the same. The first third is minor and the second major, but both are thirds. Fine for a few thirds or sixths.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 4–5",
        "notes": [
         "F4",
         "E4"
@@ -1610,6 +1655,7 @@
       {
        "good": false,
        "say": "Two fifths in a row: Fux’s correction of Joseph’s line below the melody in D, with its last note changed.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 48, bars 2–4. One note changed.",
        "notes": [
         "D3",
         "A3",
@@ -1644,7 +1690,8 @@
       },
       {
        "good": true,
-       "say": "As it stands in Fux: a sixth after the fifth (p. 48).",
+       "say": "As it stands in Fux: a sixth after the fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 2–4",
        "notes": [
         "D3",
         "A3",
@@ -1669,7 +1716,8 @@
      "examples": [
       {
        "good": false,
-       "say": "Joseph goes from a third into a fifth, both voices downwards (Fux, p. 48).",
+       "say": "Joseph goes from a third into a fifth, both voices downwards.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48",
        "notes": [
         "D4",
         "A3"
@@ -1686,7 +1734,8 @@
       },
       {
        "good": false,
-       "say": "His teacher fills in the leap, as a singer might with quicker notes, and two fifths come out in a row (Fux, p. 49).",
+       "say": "His teacher fills in the leap, as a singer might with quicker notes, and two fifths come out in a row.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 49",
        "notes": [
         "D4",
         "C4",
@@ -1708,6 +1757,7 @@
       {
        "good": true,
        "say": "The teacher’s correction: from a tenth into the same fifth, by contrary motion.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48",
        "notes": [
         "D3",
         "A3"
@@ -1737,7 +1787,8 @@
      "examples": [
       {
        "good": false,
-       "say": "Joseph leaps from F to B, a tritone. His teacher calls it “the devil in music” (Fux, p. 51).",
+       "say": "Joseph leaps from F to B, a tritone. His teacher calls it “the devil in music”.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51",
        "notes": [
         "F3",
         "F3",
@@ -1759,6 +1810,7 @@
       {
        "good": true,
        "say": "The correction in Fux. The repeated notes are fine.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51, bars 5–8",
        "notes": [
         "F3",
         "F3",
@@ -1786,15 +1838,16 @@
       {
        "good": false,
        "say": "In bar 2 you hear a single voice.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 51, bars 5–7. One note changed.",
        "notes": [
-        "F4",
-        "F4",
-        "G4"
+        "A4",
+        "A4",
+        "B4"
        ],
        "cantus": [
-        "D4",
-        "F4",
-        "E4"
+        "A3",
+        "A4",
+        "G4"
        ],
        "bars": [
         2
@@ -1802,16 +1855,17 @@
       },
       {
        "good": true,
-       "say": "With a third you hear both.",
+       "say": "Fux writes a third there, and you hear both.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51, bars 5–7",
        "notes": [
-        "F4",
         "A4",
-        "G4"
+        "C5",
+        "B4"
        ],
        "cantus": [
-        "D4",
-        "F4",
-        "E4"
+        "A3",
+        "A4",
+        "G4"
        ]
       }
      ]
@@ -1826,7 +1880,8 @@
      "examples": [
       {
        "good": false,
-       "say": "The upper voice leaps down into the octave while the lower rises.",
+       "say": "Fux marks this leap as bad. The upper voice leaps down into the octave while the lower rises.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 54, a fifth higher",
        "notes": [
         "D5",
         "A4"
@@ -1907,33 +1962,35 @@
      "examples": [
       {
        "good": false,
-       "say": "A twelfth in bar 2.",
+       "say": "A twelfth in bar 3.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 52, bars 3–5. One note changed.",
        "notes": [
-        "D5",
-        "G5",
-        "F5"
+        "C4",
+        "F4",
+        "A4"
        ],
        "cantus": [
-        "D4",
-        "C4",
-        "D4"
+        "A3",
+        "F3",
+        "D3"
        ],
        "bars": [
-        2
+        3
        ]
       },
       {
        "good": true,
-       "say": "A tenth at most.",
+       "say": "Fux stays on F, a tenth above the melody.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 52, bars 3–5",
        "notes": [
-        "D5",
-        "E5",
-        "F5"
+        "C4",
+        "F4",
+        "F4"
        ],
        "cantus": [
-        "D4",
-        "C4",
-        "D4"
+        "A3",
+        "F3",
+        "D3"
        ]
       }
      ]
@@ -1950,14 +2007,14 @@
        "good": false,
        "say": "Four thirds in a row.",
        "notes": [
-        "E4",
         "F4",
+        "E4",
         "G4",
         "A4"
        ],
        "cantus": [
-        "C4",
         "D4",
+        "C4",
         "E4",
         "F4"
        ],
@@ -1970,16 +2027,17 @@
       },
       {
        "good": true,
-       "say": "The same lower voice, with more variety.",
+       "say": "Fux puts a sixth between them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 4–7",
        "notes": [
-        "E4",
         "F4",
+        "E4",
         "C5",
         "A4"
        ],
        "cantus": [
-        "C4",
         "D4",
+        "C4",
         "E4",
         "F4"
        ]
@@ -2535,38 +2593,40 @@
      "examples": [
       {
        "good": false,
-       "say": "The second bar begins with a fourth.",
+       "say": "The last bar begins with a fourth.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 59, bars 3–5. One note changed.",
        "notes": [
-        "A4",
+        "C5",
         "G4",
-        "F4",
-        "E4",
-        "F4"
+        "A4",
+        "D5",
+        "C5"
        ],
        "cantus": [
+        "E4",
         "D4",
-        "C4",
-        "D4"
+        "G4"
        ],
        "slots": 2,
        "bars": [
-        3
+        5
        ]
       },
       {
        "good": true,
-       "say": "Now it begins with a sixth, and the fifth follows in the weak half.",
+       "say": "Fux begins it with a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 59, bars 3–5",
        "notes": [
-        "A4",
-        "B4",
-        "A4",
+        "C5",
         "G4",
-        "F4"
+        "A4",
+        "D5",
+        "B4"
        ],
        "cantus": [
+        "E4",
         "D4",
-        "C4",
-        "D4"
+        "G4"
        ],
        "slots": 2
       }
@@ -2584,6 +2644,7 @@
       {
        "good": true,
        "say": "This is Fux’s first example. A fifth and a third, with a fourth in between.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 56",
        "notes": [
         "G4",
         "F4",
@@ -2597,30 +2658,32 @@
       },
       {
        "good": true,
-       "say": "The same below a melody.",
+       "say": "The same below a melody: a third, a fourth and a sixth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 2–3",
        "notes": [
-        "C4",
-        "B3",
-        "A3"
+        "A3",
+        "G3",
+        "F3"
        ],
        "cantus": [
-        "E4",
-        "C4"
+        "C4",
+        "D4"
        ],
        "slots": 2,
        "below": true
       },
       {
        "good": false,
-       "say": "The line leaps to a seventh. You hear it stick out.",
+       "say": "The line leaps to a fourth, and away from it. You hear it stick out.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 60, bars 4–5. One note changed.",
        "notes": [
-        "E4",
-        "B4",
+        "C5",
+        "F4",
         "A4"
        ],
        "cantus": [
         "C4",
-        "F4"
+        "A3"
        ],
        "slots": 2,
        "bars": [
@@ -2629,14 +2692,15 @@
       },
       {
        "good": false,
-       "say": "The fourth turns back to the note it came from. Bellermann calls this a neighbour note.",
+       "say": "The second turns back to the note it came from. Bellermann calls this a neighbour note.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 61, bars 8–9. One note changed.",
        "notes": [
-        "G4",
-        "F4",
-        "G4"
+        "B4",
+        "A4",
+        "B4"
        ],
        "cantus": [
-        "C4",
+        "G4",
         "E4"
        ],
        "slots": 2,
@@ -2657,6 +2721,7 @@
       {
        "good": true,
        "say": "The opening of Fux’s own line in D. In every leap both notes are consonances.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 59, bars 1–4",
        "notes": [
         "A4",
         "D5",
@@ -2676,15 +2741,19 @@
       },
       {
        "good": false,
-       "say": "Leaping away from a seventh.",
+       "say": "The same opening with one note changed. The line leaps to a ninth, and away from it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 59, bars 1–3. One note changed.",
        "notes": [
-        "G4",
+        "A4",
+        "E5",
+        "A4",
         "B4",
-        "E5"
+        "C5"
        ],
        "cantus": [
-        "C4",
-        "C5"
+        "D4",
+        "F4",
+        "E4"
        ],
        "slots": 2,
        "bars": [
@@ -2710,6 +2779,7 @@
       {
        "good": false,
        "say": "Joseph’s mistake. Three fifths in the strong halves, with thirds in between.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
        "notes": [
         "D5",
         "B4",
@@ -2732,6 +2802,7 @@
       {
        "good": false,
        "say": "This is how the ear hears it, says his teacher.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
        "notes": [
         "D5",
         "C5",
@@ -2751,6 +2822,7 @@
       {
        "good": false,
        "say": "With octaves it is the same.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
        "notes": [
         "E5",
         "C5",
@@ -2773,6 +2845,7 @@
       {
        "good": true,
        "say": "The same octaves with leaps of a fourth. Now the ear forgets the first one, and Fux writes “good” beside it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
        "notes": [
         "E5",
         "B4",
@@ -2799,25 +2872,31 @@
      "examples": [
       {
        "good": false,
-       "say": "From a third into a fifth, both downwards. The note between them is only a third away.",
+       "say": "From a sixth into a fifth, both downwards. The note between them is only a third away.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 60, bars 3–5. One note changed.",
        "notes": [
-        "B4",
-        "G4",
-        "A4"
+        "F3",
+        "D3",
+        "E3",
+        "C3",
+        "D3"
        ],
        "cantus": [
-        "G4",
-        "D4"
+        "D4",
+        "C4",
+        "A3"
        ],
        "slots": 2,
+       "below": true,
        "bars": [
-        1,
-        3
+        3,
+        5
        ]
       },
       {
        "good": true,
        "say": "From a sixth into a fifth, also downwards. Here Fux puts a leap of a fourth in between, and that is enough.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 59",
        "notes": [
         "C5",
         "G4",
@@ -2843,14 +2922,18 @@
       {
        "good": false,
        "say": "A fifth in the weak half and another right after it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 60, bars 2–4. One note changed.",
        "notes": [
-        "D5",
+        "C5",
+        "G4",
         "A4",
-        "B4"
+        "B4",
+        "C5"
        ],
        "cantus": [
+        "C4",
         "D4",
-        "E4"
+        "C4"
        ],
        "slots": 2,
        "bars": [
@@ -2860,15 +2943,19 @@
       },
       {
        "good": true,
-       "say": "The same melody, with a sixth after the bar line.",
+       "say": "Fux comes down by step, and the voices move in opposite directions into the fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 2–4",
        "notes": [
-        "D5",
+        "C5",
+        "B4",
         "A4",
+        "B4",
         "C5"
        ],
        "cantus": [
+        "C4",
         "D4",
-        "E4"
+        "C4"
        ],
        "slots": 2
       }
@@ -2890,41 +2977,45 @@
      "examples": [
       {
        "good": false,
-       "say": "The line stops on A.",
+       "say": "The line stops on B.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 60, bars 3–5. One note changed.",
        "notes": [
-        "F4",
-        "A4",
-        "A4",
-        "G4",
-        "F4"
+        "C4",
+        "A3",
+        "B3",
+        "B3",
+        "G3"
        ],
        "cantus": [
+        "E4",
         "D4",
-        "F4",
-        "D4"
+        "G4"
        ],
        "slots": 2,
+       "below": true,
        "bars": [
-        2,
-        3
+        3,
+        4
        ]
       },
       {
        "good": true,
-       "say": "Now it goes on.",
+       "say": "Fux goes on.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 3–5",
        "notes": [
-        "F4",
-        "G4",
-        "A4",
-        "G4",
-        "F4"
+        "C4",
+        "A3",
+        "B3",
+        "A3",
+        "G3"
        ],
        "cantus": [
+        "E4",
         "D4",
-        "F4",
-        "D4"
+        "G4"
        ],
-       "slots": 2
+       "slots": 2,
+       "below": true
       }
      ]
     },
@@ -2938,37 +3029,39 @@
      "examples": [
       {
        "good": false,
-       "say": "The second bar begins with a unison.",
+       "say": "The last bar begins with a unison.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 62, bars 2–4. One note changed.",
        "notes": [
-        "A4",
-        "G4",
+        "E4",
         "F4",
-        "A4",
-        "G4"
+        "G4",
+        "D4",
+        "C4"
        ],
        "cantus": [
-        "D4",
-        "F4",
-        "E4"
+        "C4",
+        "B3",
+        "C4"
        ],
        "slots": 2,
        "bars": [
-        3
+        5
        ]
       },
       {
        "good": true,
        "say": "The unison comes in the weak half, and the line steps back up.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 6–8",
        "notes": [
+        "C5",
         "A4",
         "B4",
-        "A4",
-        "F4",
-        "G4"
+        "D5",
+        "E5"
        ],
        "cantus": [
-        "D4",
-        "F4",
+        "A4",
+        "G4",
         "E4"
        ],
        "slots": 2
@@ -2986,6 +3079,7 @@
       {
        "good": true,
        "say": "Fux’s example with a minor sixth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60",
        "notes": [
         "E4",
         "C5",
@@ -3003,6 +3097,7 @@
       {
        "good": true,
        "say": "And with an octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60",
        "notes": [
         "E4",
         "E5",
@@ -3019,23 +3114,22 @@
       },
       {
        "good": false,
-       "say": "A minor sixth downwards is harder to sing. Fux does it twice, but it is worth another look.",
+       "say": "A minor sixth downwards is harder to sing. Fux does it twice, here in his own line, but it is worth another look.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 61, bars 12–13",
        "notes": [
-        "E5",
-        "C5",
-        "E4",
-        "G4",
-        "A4"
+        "G3",
+        "B2",
+        "D3"
        ],
        "cantus": [
-        "C4",
-        "C4",
-        "F4"
+        "B3",
+        "A3"
        ],
        "slots": 2,
+       "below": true,
        "bars": [
-        2,
-        3
+        1,
+        2
        ]
       }
      ]
@@ -3085,6 +3179,7 @@
       {
        "good": true,
        "say": "Above: a fifth and a major sixth, opening out to the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 59, bars 9–11",
        "notes": [
         "D5",
         "A4",
@@ -3102,6 +3197,7 @@
       {
        "good": true,
        "say": "Below: a fifth and a minor third, closing in to the unison.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 9–11",
        "notes": [
         "D4",
         "D3",
@@ -3120,6 +3216,7 @@
       {
        "good": false,
        "say": "After the fifth the line goes down instead of up to the leading note, so the close is missing.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 59, bars 9–11. One note changed.",
        "notes": [
         "D5",
         "A4",
@@ -3148,6 +3245,7 @@
       {
        "good": true,
        "say": "Joseph’s ending: a sixth and a minor third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 8–10",
        "notes": [
         "C4",
         "B3",
@@ -3176,6 +3274,7 @@
       {
        "good": true,
        "say": "Fux’s ending above the melody in A: a fifth, a major sixth and the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 62, bars 9–11",
        "notes": [
         "C5",
         "E4",
@@ -3204,6 +3303,7 @@
       {
        "good": true,
        "say": "Fux’s line above the melody in E comes in on a fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 1–4",
        "notes": [
         "B4",
         "C5",
@@ -3223,6 +3323,7 @@
       {
        "good": false,
        "say": "A sixth to begin with. The first note is still the beginning, so it has to be a perfect consonance.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 60, bars 1–4. Three notes changed.",
        "notes": [
         "C5",
         "E5",
@@ -3316,17 +3417,18 @@
      "examples": [
       {
        "good": false,
-       "say": "The second bar begins with an augmented fourth.",
+       "say": "The second bar begins with a ninth.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 66, bars 2–3. One note changed.",
        "notes": [
         "A4",
         "B4",
         "C5",
         "D5",
-        "B4"
+        "F5"
        ],
        "cantus": [
-        "D4",
-        "F4"
+        "F4",
+        "E4"
        ],
        "slots": 4,
        "bars": [
@@ -3335,17 +3437,18 @@
       },
       {
        "good": true,
-       "say": "One note further down it begins with a fifth. Notice that the third note of the first bar is a dissonance, in passing.",
+       "say": "Joseph steps on into the octave. Notice that the second note of the first bar is a dissonance, in passing.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66, bars 2–3",
        "notes": [
         "A4",
         "B4",
         "C5",
         "D5",
-        "C5"
+        "E5"
        ],
        "cantus": [
-        "D4",
-        "F4"
+        "F4",
+        "E4"
        ],
        "slots": 4
       }
@@ -3363,6 +3466,7 @@
       {
        "good": true,
        "say": "Joseph begins his line in D like this. The second and fourth notes pass.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66, bars 1–2",
        "notes": [
         "D4",
         "E4",
@@ -3379,6 +3483,7 @@
       {
        "good": true,
        "say": "His line below begins with the same steps. Here only the second note is a dissonance, because G under D is a fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 1–2",
        "notes": [
         "D3",
         "E3",
@@ -3416,16 +3521,17 @@
       {
        "good": false,
        "say": "The fourth turns back to the third. That keeps the notes moving “without effort”, and the line goes nowhere.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 7–8. One note changed.",
        "notes": [
-        "E4",
-        "F4",
-        "E4",
-        "D4",
-        "C4"
+        "B4",
+        "C5",
+        "B4",
+        "A4",
+        "G4"
        ],
        "cantus": [
-        "C4",
-        "A3"
+        "G4",
+        "E4"
        ],
        "slots": 4,
        "bars": [
@@ -3443,6 +3549,7 @@
       {
        "good": true,
        "say": "One of Fux’s figures: a sixth, a fifth, a fourth and a third.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 64",
        "notes": [
         "A4",
         "G4",
@@ -3459,6 +3566,7 @@
       {
        "good": true,
        "say": "Another one, with a leap at the beginning.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 64",
        "notes": [
         "E4",
         "G4",
@@ -3485,6 +3593,7 @@
       {
        "good": true,
        "say": "Joseph’s line above the melody in E begins with a leap from a fifth to a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 1–2",
        "notes": [
         "B4",
         "G4",
@@ -3500,21 +3609,22 @@
       },
       {
        "good": false,
-       "say": "Here the line leaps to a seventh.",
+       "say": "The same beginning, but now the line leaps to a seventh.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 1–2. One note changed.",
        "notes": [
-        "E4",
         "B4",
-        "A4",
         "G4",
-        "A4"
+        "D5",
+        "B4",
+        "C5"
        ],
        "cantus": [
-        "C4",
-        "F4"
+        "E4",
+        "C4"
        ],
        "slots": 4,
        "bars": [
-        2
+        3
        ]
       }
      ]
@@ -3536,6 +3646,7 @@
       {
        "good": true,
        "say": "An octave, a seventh, a fifth and a sixth. This is the figure in Fux’s lesson.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 65",
        "notes": [
         "D5",
         "C5",
@@ -3552,6 +3663,7 @@
       {
        "good": true,
        "say": "The same figure below a melody.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 3–4",
        "notes": [
         "C4",
         "B3",
@@ -3569,6 +3681,7 @@
       {
        "good": true,
        "say": "What it comes from, says Fux. Here the leap is between the first two notes, and both are consonances.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 65",
        "notes": [
         "D5",
         "B4",
@@ -3614,16 +3727,17 @@
       {
        "good": false,
        "say": "The line leaps on down, and the dissonance is left hanging.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 66, bars 3–4. Two notes changed.",
        "notes": [
+        "E5",
         "D5",
-        "C5",
-        "A4",
-        "F4",
-        "E4"
+        "B4",
+        "G4",
+        "F4"
        ],
        "cantus": [
-        "D4",
-        "C4"
+        "E4",
+        "D4"
        ],
        "slots": 4,
        "bars": [
@@ -3633,6 +3747,7 @@
       {
        "good": true,
        "say": "In Joseph’s line in D, the cambiata ends on the first note of the next bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66, bars 3–4",
        "notes": [
         "E5",
         "D5",
@@ -3666,10 +3781,11 @@
       {
        "good": false,
        "say": "A fifth on the fourth note, and another right after it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 2–3. One note changed.",
        "notes": [
-        "G4",
-        "E4",
-        "F4",
+        "C5",
+        "B4",
+        "A4",
         "G4",
         "A4"
        ],
@@ -3685,11 +3801,12 @@
       },
       {
        "good": true,
-       "say": "The same bar, now leading down to a third.",
+       "say": "Joseph goes on down to a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 2–3",
        "notes": [
-        "G4",
-        "E4",
-        "F4",
+        "C5",
+        "B4",
+        "A4",
         "G4",
         "F4"
        ],
@@ -3701,19 +3818,21 @@
       },
       {
        "good": false,
-       "say": "Both voices go up into the fifth.",
+       "say": "Both voices go down into the fifth.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 68, bars 8–9. One note changed.",
        "notes": [
-        "F4",
-        "A4",
-        "D5",
-        "B4",
-        "C5"
+        "E3",
+        "C3",
+        "D3",
+        "E3",
+        "D3"
        ],
        "cantus": [
-        "D4",
-        "F4"
+        "C4",
+        "A3"
        ],
        "slots": 4,
+       "below": true,
        "bars": [
         4,
         5
@@ -3721,19 +3840,21 @@
       },
       {
        "good": true,
-       "say": "Now the upper voice comes down into it.",
+       "say": "In Joseph’s line below the melody in F, the lower voice goes up to a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 68, bars 8–9",
        "notes": [
-        "F4",
-        "A4",
-        "B4",
-        "D5",
-        "C5"
+        "E3",
+        "C3",
+        "D3",
+        "E3",
+        "F3"
        ],
        "cantus": [
-        "D4",
-        "F4"
+        "C4",
+        "A3"
        ],
-       "slots": 4
+       "slots": 4,
+       "below": true
       }
      ]
     },
@@ -3747,17 +3868,18 @@
      "examples": [
       {
        "good": false,
-       "say": "Two fifths with one short note between them.",
+       "say": "Two octaves with one short note between them.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 167, bars 3–4. One note changed.",
        "notes": [
+        "C5",
         "D5",
-        "B4",
-        "A4",
-        "F4",
-        "G4"
+        "E5",
+        "C5",
+        "D5"
        ],
        "cantus": [
-        "D4",
-        "C4"
+        "E4",
+        "D4"
        ],
        "slots": 4,
        "bars": [
@@ -3767,17 +3889,18 @@
       },
       {
        "good": true,
-       "say": "The same bar, now leading to a third.",
+       "say": "Bellermann leaps up to a tenth instead.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 167, bars 3–4",
        "notes": [
+        "C5",
         "D5",
-        "B4",
-        "A4",
-        "F4",
-        "E4"
+        "E5",
+        "C5",
+        "F5"
        ],
        "cantus": [
-        "D4",
-        "C4"
+        "E4",
+        "D4"
        ],
        "slots": 4
       }
@@ -3792,6 +3915,7 @@
       {
        "good": true,
        "say": "In Joseph’s line in D, two bars in a row begin with an octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66, bars 3–5",
        "notes": [
         "E5",
         "D5",
@@ -3831,6 +3955,7 @@
       {
        "good": true,
        "say": "Fux’s first ending above. The line runs up to the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66",
        "notes": [
         "G4",
         "A4",
@@ -3847,6 +3972,7 @@
       {
        "good": true,
        "say": "His second one, with a cambiata.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66",
        "notes": [
         "E5",
         "D5",
@@ -3863,6 +3989,7 @@
       {
        "good": true,
        "say": "And his ending below.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66",
        "notes": [
         "C#4",
         "A3",
@@ -3880,6 +4007,7 @@
       {
        "good": false,
        "say": "The run turns back too early. The close is missing.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 66, bars 10–11. One note changed.",
        "notes": [
         "G4",
         "A4",
@@ -3908,19 +4036,21 @@
      "examples": [
       {
        "good": true,
-       "say": "An ending above the melody in A.",
+       "say": "The end of Bellermann’s line below the melody in A.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 171, bars 11–12",
        "notes": [
-        "D4",
-        "E4",
-        "F#4",
-        "G#4",
-        "A4"
+        "D3",
+        "E3",
+        "F#3",
+        "G#3",
+        "A3"
        ],
        "cantus": [
         "B3",
         "A3"
        ],
-       "slots": 4
+       "slots": 4,
+       "below": true
       }
      ]
     },
@@ -3936,6 +4066,7 @@
       {
        "good": true,
        "say": "In E he begins on the fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 1–4",
        "notes": [
         "B4",
         "G4",
@@ -3962,6 +4093,7 @@
       {
        "good": false,
        "say": "A sixth is not firm enough for the beginning.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 1–4. One note changed.",
        "notes": [
         "C5",
         "G4",
@@ -4036,6 +4168,7 @@
       {
        "good": true,
        "say": "Two bars from Joseph’s line in F. A leap, a run up, a run down and another leap.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 68, bars 6–8",
        "notes": [
         "G4",
         "E4",
@@ -4067,16 +4200,17 @@
       {
        "good": false,
        "say": "The line stops on A.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 3–4. One note changed.",
        "notes": [
         "F4",
         "G4",
         "A4",
         "A4",
-        "G4"
+        "C5"
        ],
        "cantus": [
         "D4",
-        "E4"
+        "C4"
        ],
        "slots": 4,
        "bars": [
@@ -4086,17 +4220,18 @@
       },
       {
        "good": true,
-       "say": "Now it goes on.",
+       "say": "Joseph goes on.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 3–4",
        "notes": [
         "F4",
         "G4",
         "A4",
         "B4",
-        "G4"
+        "C5"
        ],
        "cantus": [
         "D4",
-        "E4"
+        "C4"
        ],
        "slots": 4
       }
@@ -4113,16 +4248,17 @@
       {
        "good": false,
        "say": "The second bar begins with a unison.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 66, bars 4–5. One note changed.",
        "notes": [
-        "A4",
+        "D5",
+        "C5",
         "Bb4",
         "A4",
-        "G4",
-        "F4"
+        "G4"
        ],
        "cantus": [
         "D4",
-        "F4"
+        "G4"
        ],
        "slots": 4,
        "bars": [
@@ -4132,6 +4268,7 @@
       {
        "good": true,
        "say": "From Joseph’s line in D: an octave leap down to the unison, and away again.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66, bars 6–7",
        "notes": [
         "F5",
         "F4",
@@ -4178,6 +4315,7 @@
       {
        "good": true,
        "say": "In Joseph’s line below the melody in F, B♭ makes the leap to F a pure fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 68, bars 5–6",
        "notes": [
         "Bb2",
         "F3",
@@ -4289,6 +4427,7 @@
       {
        "good": true,
        "say": "Fux’s first example. Every held note is a consonance in both bars.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 69",
        "notes": [
         "C5",
         "C5",
@@ -4321,6 +4460,7 @@
       {
        "good": true,
        "say": "Fux’s second example: a chain of sevenths and sixths.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 70",
        "notes": [
         "E5",
         "E5",
@@ -4343,16 +4483,17 @@
       {
        "good": false,
        "say": "Here the line leaps to the seventh. Nothing has prepared the ear for it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 74, bars 3–5. One note changed.",
        "notes": [
-        "A4",
-        "F5",
-        "E5",
-        "D5"
+        "G4",
+        "C5",
+        "Bb4",
+        "Bb4"
        ],
        "cantus": [
+        "E4",
         "D4",
-        "G4",
-        "F4"
+        "G4"
        ],
        "slots": "held",
        "bars": [
@@ -4371,37 +4512,39 @@
      "examples": [
       {
        "good": false,
-       "say": "The held note is a seventh before the bar line.",
+       "say": "The held note is a second before the bar line.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 74, bars 4–6. One note changed.",
        "notes": [
-        "B4",
-        "B4",
-        "C5",
+        "Bb4",
+        "Bb4",
+        "A4",
         "A4"
        ],
        "cantus": [
-        "C4",
-        "E4",
+        "D4",
+        "G4",
         "F4"
        ],
        "slots": "held",
        "bars": [
-        1,
-        2
+        3,
+        4
        ]
       },
       {
        "good": true,
-       "say": "Now a sixth is held, and it turns into a fourth.",
+       "say": "In Joseph’s line a sixth is held, and it turns into a seventh.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 3–5",
        "notes": [
-        "A4",
-        "A4",
-        "G4",
-        "F4"
+        "C5",
+        "C5",
+        "Bb4",
+        "Bb4"
        ],
        "cantus": [
-        "C4",
         "E4",
-        "D4"
+        "D4",
+        "G4"
        ],
        "slots": "held"
       }
@@ -4424,6 +4567,7 @@
       {
        "good": true,
        "say": "Fux’s chain of fourths and thirds.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 70",
        "notes": [
         "G4",
         "G4",
@@ -4446,6 +4590,7 @@
       {
        "good": true,
        "say": "The same with the delay taken away. This is what lies behind it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 70",
        "notes": [
         "G4",
         "F4",
@@ -4464,6 +4609,7 @@
       {
        "good": false,
        "say": "Joseph’s question: why not up? Fux forbids it, but he calls the question harder than the Gordian knot.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 73",
        "notes": [
         "F4",
         "F4",
@@ -4484,16 +4630,17 @@
       {
        "good": false,
        "say": "The dissonance leaps away. You keep waiting for the release.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 74, bars 3–5. One note changed.",
        "notes": [
-        "F5",
-        "F5",
-        "D5",
-        "D5"
+        "C5",
+        "C5",
+        "A4",
+        "Bb4"
        ],
        "cantus": [
+        "E4",
         "D4",
-        "G4",
-        "F4"
+        "G4"
        ],
        "slots": "held",
        "bars": [
@@ -4512,16 +4659,17 @@
       {
        "good": true,
        "say": "A second that opens into a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 146, bars 13–15",
        "notes": [
         "D4",
         "D4",
         "C4",
-        "A3"
+        "C4"
        ],
        "cantus": [
-        "D4",
+        "F4",
         "E4",
-        "C4"
+        "D4"
        ],
        "slots": "held",
        "below": true
@@ -4529,16 +4677,17 @@
       {
        "good": true,
        "say": "A fourth that opens into a fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 75, bars 2–4",
        "notes": [
-        "E4",
-        "E4",
-        "D4",
-        "D4"
+        "A3",
+        "A3",
+        "G3",
+        "G3"
        ],
        "cantus": [
-        "G4",
-        "A4",
-        "F4"
+        "C4",
+        "D4",
+        "C4"
        ],
        "slots": "held",
        "below": true
@@ -4556,6 +4705,7 @@
       {
        "good": false,
        "say": "Fux’s example of what he leaves out.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 72. The last bar is ours.",
        "notes": [
         "B2",
         "B2",
@@ -4577,6 +4727,7 @@
       {
        "good": true,
        "say": "The same notes with the line on top. A second that closes into a unison is good, says Fux.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 73. The last bar is ours.",
        "notes": [
         "B3",
         "B3",
@@ -4609,17 +4760,18 @@
      "examples": [
       {
        "good": false,
-       "say": "An octave, a ninth and an octave.",
+       "say": "Fux marks this as bad: an octave, a ninth and an octave.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 71. The last bar is ours.",
        "notes": [
-        "A5",
-        "A5",
-        "G5",
-        "G5"
+        "E5",
+        "E5",
+        "D5",
+        "D5"
        ],
        "cantus": [
-        "A4",
-        "G4",
-        "E4"
+        "E4",
+        "D4",
+        "B3"
        ],
        "slots": "held",
        "bars": [
@@ -4630,13 +4782,14 @@
       {
        "good": false,
        "say": "The same without the delay. Now you see the octaves.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 71",
        "notes": [
-        "A5",
-        "G5"
+        "E5",
+        "D5"
        ],
        "cantus": [
-        "A4",
-        "G4"
+        "E4",
+        "D4"
        ],
        "bars": [
         1,
@@ -4645,17 +4798,18 @@
       },
       {
        "good": true,
-       "say": "If you start from a tenth, the simpler piece is good, and so is the suspension.",
+       "say": "And this as good. If you start from a tenth, the simpler piece is good, and so is the suspension.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 71. The last bar is ours.",
        "notes": [
-        "A5",
-        "A5",
-        "G5",
-        "G5"
+        "E5",
+        "E5",
+        "D5",
+        "D5"
        ],
        "cantus": [
-        "F4",
-        "G4",
-        "E4"
+        "C4",
+        "D4",
+        "B3"
        ],
        "slots": "held"
       }
@@ -4732,6 +4886,7 @@
       {
        "good": true,
        "say": "Above: the seventh releases into the leading note, and then comes home.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 9–11",
        "notes": [
         "D5",
         "D5",
@@ -4748,6 +4903,7 @@
       {
        "good": true,
        "say": "Below: a second, a minor third and the unison.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 9–11",
        "notes": [
         "D4",
         "D4",
@@ -4792,6 +4948,7 @@
       {
        "good": true,
        "say": "Perhaps the shortest exercise there is: a rest, one suspension and the end.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 75, bars 8–10",
        "notes": [
         "E5",
         "E5",
@@ -4816,6 +4973,7 @@
       {
        "good": true,
        "say": "The beginning of Joseph’s line above the melody in F.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 75, bars 1–3",
        "notes": [
         "F4",
         "F4",
@@ -4847,36 +5005,38 @@
      "examples": [
       {
        "good": false,
-       "say": "The A could have been held. It is a fifth in the next bar.",
+       "say": "The C could have been held. In the next bar it is a fourth, and it can step down to B.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 75, bars 6–8. One note changed.",
        "notes": [
-        "A4",
-        "F4",
-        "A4",
-        "E4"
+        "C5",
+        "D5",
+        "B4",
+        "B4"
        ],
        "cantus": [
-        "F4",
-        "D4",
-        "C4"
+        "A4",
+        "G4",
+        "E4"
        ],
        "slots": "held",
        "bars": [
-        2
+        1
        ]
       },
       {
        "good": true,
-       "say": "Now it is.",
+       "say": "Joseph holds it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 75, bars 6–8",
        "notes": [
-        "A4",
-        "A4",
-        "F4",
-        "E4"
+        "C5",
+        "C5",
+        "B4",
+        "B4"
        ],
        "cantus": [
-        "F4",
-        "D4",
-        "C4"
+        "A4",
+        "G4",
+        "E4"
        ],
        "slots": "held"
       }
@@ -4891,6 +5051,7 @@
       {
        "good": true,
        "say": "From Joseph’s line in D. The third bar is free. His teacher asks about it, and Joseph says that he wanted to avoid “a hateful repetition”.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 4–7",
        "notes": [
         "Bb4",
         "Bb4",
@@ -4997,6 +5158,7 @@
       {
        "good": false,
        "say": "The rhythm of Joseph’s bar, marked NB in the book. The line stops on the half note.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
        "rhythm": "qqh w",
        "notes": [
         "D5",
@@ -5018,6 +5180,7 @@
       {
        "good": true,
        "say": "Better, says Fux: first the half note, then the quarters.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
        "rhythm": "hqq w",
        "notes": [
         "D5",
@@ -5034,6 +5197,7 @@
       {
        "good": true,
        "say": "Or go on with two more quarter notes.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
        "rhythm": "qqqq w",
        "notes": [
         "D5",
@@ -5051,6 +5215,7 @@
       {
        "good": true,
        "say": "Or hold the half note over the bar line. Here it becomes a suspension.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 81. The lower voice is ours.",
        "rhythm": "qqh hh w",
        "notes": [
         "D5",
@@ -5080,37 +5245,37 @@
       {
        "good": false,
        "say": "The half note begins on the second beat and covers the third.",
-       "rhythm": "qhq h",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 78, bars 1–2. The rhythm is changed.",
        "notes": [
-        "C5",
-        "B4",
-        "A4",
-        "G4"
+        "F4",
+        "F4",
+        "E4",
+        "D4"
        ],
        "cantus": [
-        "A3",
-        "C4"
+        "F3",
+        "G3"
        ],
-       "start": 0,
+       "rhythm": "h qhq",
        "bars": [
-        2
+        3
        ]
       },
       {
        "good": true,
-       "say": "The same notes, with the long one first.",
-       "rhythm": "hqq h",
+       "say": "The same notes in Joseph’s own rhythm, with the long one first.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 78, bars 1–2",
        "notes": [
-        "C5",
-        "B4",
-        "A4",
-        "G4"
+        "F4",
+        "F4",
+        "E4",
+        "D4"
        ],
        "cantus": [
-        "A3",
-        "C4"
+        "F3",
+        "G3"
        ],
-       "start": 0
+       "rhythm": "h hqq"
       }
      ]
     },
@@ -5173,6 +5338,7 @@
       {
        "good": true,
        "say": "Joseph’s beginning above the melody in F: a held note, quarters, a half note and another held note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 78, bars 1–4",
        "rhythm": "h hqq qqh qqh",
        "notes": [
         "F4",
@@ -5212,6 +5378,7 @@
       {
        "good": true,
        "say": "On the fourth beat, from Joseph’s line above the melody in G.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 79, bars 1–3",
        "rhythm": "h qqqee h",
        "notes": [
         "G4",
@@ -5231,6 +5398,7 @@
       {
        "good": true,
        "say": "On the second beat, from Fux’s own line below the melody in D.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 77, bars 3–5",
        "rhythm": "h qeeqq qqqq",
        "notes": [
         "C4",
@@ -5253,24 +5421,24 @@
       },
       {
        "good": false,
-       "say": "On the third beat. The ornament gets more weight than the notes around it.",
-       "rhythm": "qqeeq h",
+       "say": "The first line again, with the eighth notes on the third beat. The ornament gets more weight than the notes around it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 79, bars 1–2. The rhythm is changed.",
        "notes": [
-        "C5",
-        "B4",
-        "A4",
         "G4",
-        "A4",
-        "C5"
+        "G4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
        ],
        "cantus": [
-        "A3",
-        "E4"
+        "G3",
+        "C4"
        ],
-       "start": 0,
+       "rhythm": "h qqeeq",
        "bars": [
-        3,
-        4
+        4,
+        5
        ]
       }
      ]
@@ -5308,44 +5476,52 @@
       },
       {
        "good": true,
-       "say": "Now they run on to the next beat.",
-       "rhythm": "qeeqq h",
+       "say": "Joseph lets them run on to the next beat.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 79, bars 6–7",
        "notes": [
         "C5",
         "B4",
         "A4",
         "G4",
-        "F4",
-        "E4"
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "C5"
        ],
        "cantus": [
-        "A3",
-        "C4"
+        "E4",
+        "D4"
        ],
+       "rhythm": "qqqq qeeqq",
        "start": 0
       },
       {
        "good": false,
        "say": "The same notes once more, but now each eighth note is alone between quarters.",
-       "rhythm": "qeqeq h",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 79, bars 6–7. The rhythm is changed.",
        "notes": [
         "C5",
         "B4",
         "A4",
         "G4",
-        "F4",
-        "E4"
+        "A4",
+        "B4",
+        "C5",
+        "D5",
+        "C5"
        ],
        "cantus": [
-        "A3",
-        "C4"
+        "E4",
+        "D4"
        ],
+       "rhythm": "qqqq qeqeq",
        "start": 0,
        "bars": [
-        2,
-        3,
-        4,
-        5
+        6,
+        7,
+        8,
+        9
        ]
       }
      ]
@@ -5360,38 +5536,40 @@
      "examples": [
       {
        "good": false,
-       "say": "The last quarter note is a dissonance and turns back.",
-       "rhythm": "hqq h",
+       "say": "The second quarter note is a dissonance and turns back.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 78, bars 1–2. Two notes changed.",
        "notes": [
-        "C5",
-        "B4",
-        "A4",
-        "B4"
+        "E5",
+        "E5",
+        "D5",
+        "E5",
+        "C5"
        ],
        "cantus": [
         "E4",
-        "B3"
+        "C4"
        ],
-       "start": 0,
+       "rhythm": "h qqqq",
        "bars": [
         3
        ]
       },
       {
        "good": true,
-       "say": "This one goes on in the same direction.",
-       "rhythm": "hqq h",
+       "say": "Joseph goes on in the same direction.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 78, bars 1–2",
        "notes": [
+        "E5",
+        "E5",
+        "D5",
         "C5",
-        "B4",
-        "A4",
-        "G4"
+        "B4"
        ],
        "cantus": [
         "E4",
-        "B3"
+        "C4"
        ],
-       "start": 0
+       "rhythm": "h qqqq"
       }
      ]
     }
@@ -5410,53 +5588,56 @@
       {
        "good": true,
        "say": "The plain suspension of fourth species.",
-       "rhythm": "h hh w",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 7–9",
        "notes": [
-        "D5",
-        "D5",
-        "C5",
-        "D5"
+        "F5",
+        "F5",
+        "E5",
+        "E5"
        ],
        "cantus": [
-        "D4",
-        "E4",
-        "D4"
-       ]
-      },
-      {
-       "good": true,
-       "say": "The same with two eighth notes: the consonance is touched early and then comes to rest.",
-       "rhythm": "h qeeh w",
-       "notes": [
-        "D5",
-        "D5",
-        "C5",
-        "B4",
-        "C5",
-        "D5"
-       ],
-       "cantus": [
-        "D4",
-        "E4",
-        "D4"
-       ]
-      },
-      {
-       "good": true,
-       "say": "Here the line first leaps down to another consonance.",
-       "rhythm": "h qqh w",
-       "notes": [
-        "D5",
-        "D5",
+        "A4",
         "G4",
-        "C5",
+        "F4"
+       ],
+       "rhythm": "h hh h"
+      },
+      {
+       "good": true,
+       "say": "The same place as Fux wrote it, with two eighth notes: the consonance is touched early and then comes to rest.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 77, bars 7–9",
+       "notes": [
+        "F5",
+        "F5",
+        "E5",
+        "D5",
+        "E5",
+        "E5"
+       ],
+       "cantus": [
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "rhythm": "h qeeh h"
+      },
+      {
+       "good": true,
+       "say": "The next bars of the same line. Here it first leaps down to another consonance.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 77, bars 8–10",
+       "notes": [
+        "E5",
+        "E5",
+        "A4",
+        "D5",
         "D5"
        ],
        "cantus": [
-        "D4",
-        "E4",
-        "D4"
-       ]
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "rhythm": "h qqh h"
       }
      ]
     },
@@ -5469,6 +5650,7 @@
       {
        "good": true,
        "say": "From Joseph’s line above the melody in A, at the end of a chain of held notes.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 80, bars 7–9. Without the eighth notes.",
        "rhythm": "h qqh hh",
        "notes": [
         "D5",
@@ -5497,19 +5679,20 @@
       {
        "good": false,
        "say": "The held seventh never reaches its sixth.",
-       "rhythm": "h qqh h",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 77, bars 8–10. Two notes changed.",
        "notes": [
-        "D5",
-        "D5",
-        "G4",
-        "B4",
-        "A4"
+        "E5",
+        "E5",
+        "A4",
+        "C5",
+        "G4"
        ],
        "cantus": [
-        "D4",
-        "E4",
-        "F4"
+        "G4",
+        "F4",
+        "E4"
        ],
+       "rhythm": "h qqh h",
        "bars": [
         2,
         4
@@ -5534,6 +5717,7 @@
       {
        "good": true,
        "say": "From Joseph’s line above the melody in A. Hear how each held note leans into the next bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 80, bars 1–4",
        "rhythm": "h hqq qqh hqq",
        "notes": [
         "A4",
@@ -5557,6 +5741,7 @@
       {
        "good": true,
        "say": "From his line below the melody in F, with two held notes in a row.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 78, bars 7–10",
        "rhythm": "h hh qqh qqh",
        "notes": [
         "F3",
@@ -5588,6 +5773,7 @@
       {
        "good": true,
        "say": "The beginning of the line that Fux wrote for Joseph as a model.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 77, bars 1–4",
        "rhythm": "h qqqq qqqq qqh",
        "notes": [
         "A4",
@@ -5627,6 +5813,7 @@
       {
        "good": true,
        "say": "From Fux’s line above the melody in E. It waits for half a bar, and then goes on without a break.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 78, bars 1–3",
        "rhythm": "h qqqq qqqq",
        "notes": [
         "E5",
@@ -5648,6 +5835,7 @@
       {
        "good": false,
        "say": "The same line, changed. The rest breaks off the melody just as it gets going.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 78, bars 1–3. A rest put in.",
        "rhythm": "h qqqQ qqqq",
        "notes": [
         "E5",
@@ -5673,6 +5861,7 @@
       {
        "good": false,
        "say": "Now the rest comes right after a dissonance, the ninth on the second beat, and nothing follows to resolve it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 78, bars 1–3. A rest put in.",
        "rhythm": "h qqH qqqq",
        "notes": [
         "E5",
@@ -5793,6 +5982,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s first example, with the melody in the upper voice. Three triads in a row.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 87, bars 1–3",
        "voices": {
         "upper": [
          "D4",
@@ -5814,24 +6004,25 @@
       {
        "good": false,
        "say": "The second bar has only a fifth and an octave. It sounds empty between the others.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 88, bars 3–6. One note changed.",
        "voices": {
         "upper": [
-         "E4",
-         "D4",
-         "C4",
-         "C4"
+         "C5",
+         "G4",
+         "B4",
+         "D5"
         ],
         "middle": [
-         "C4",
-         "A3",
-         "G3",
-         "A3"
+         "E4",
+         "D4",
+         "G4",
+         "F4"
         ],
         "lower": [
-         "C3",
-         "D3",
          "E3",
-         "F3"
+         "G3",
+         "E3",
+         "D3"
         ]
        },
        "bars": [
@@ -5849,6 +6040,7 @@
       {
        "good": true,
        "say": "The lowest voice steps up from E to F: a third and a sixth.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 84",
        "voices": {
         "upper": [
          "E4",
@@ -5867,6 +6059,7 @@
       {
        "good": true,
        "say": "Here it leaps down from E to C: a third and a fifth. Both examples are Fux’s.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 84",
        "voices": {
         "upper": [
          "B3",
@@ -5955,25 +6148,26 @@
       {
        "good": false,
        "say": "B and C sound together over E.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 89, bars 1–3. One note changed.",
        "voices": {
         "upper": [
+         "F4",
+         "A4",
+         "B4"
+        ],
+        "middle": [
          "D4",
          "C4",
          "C4"
         ],
-        "middle": [
-         "B3",
-         "B3",
-         "A3"
-        ],
         "lower": [
-         "G3",
-         "E3",
-         "F3"
+         "D3",
+         "F3",
+         "E3"
         ]
        },
        "bars": [
-        2
+        3
        ],
        "wrong": [
         "upper",
@@ -5982,22 +6176,23 @@
       },
       {
        "good": true,
-       "say": "With the sixth alone.",
+       "say": "Fux has the sixth alone, with a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 89, bars 1–3",
        "voices": {
         "upper": [
+         "F4",
+         "A4",
+         "G4"
+        ],
+        "middle": [
          "D4",
          "C4",
          "C4"
         ],
-        "middle": [
-         "B3",
-         "G3",
-         "A3"
-        ],
         "lower": [
-         "G3",
-         "E3",
-         "F3"
+         "D3",
+         "F3",
+         "E3"
         ]
        }
       }
@@ -6075,6 +6270,7 @@
       {
        "good": false,
        "say": "Joseph wrote this beginning. All voices go up, and the upper two leap into a false fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 85",
        "voices": {
         "upper": [
          "E4",
@@ -6099,6 +6295,7 @@
       {
        "good": true,
        "say": "His teacher’s own beginning. The lowest voice climbs, and the others come down to meet it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 82",
        "voices": {
         "upper": [
          "G4",
@@ -6130,23 +6327,27 @@
      "examples": [
       {
        "good": false,
-       "say": "The upper and the lowest voice both go up into a fifth.",
+       "say": "The upper and the lowest voice both go down into an octave.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 89, bars 1–3. One note changed.",
        "voices": {
         "upper": [
-         "E4",
-         "A4"
+         "F4",
+         "A4",
+         "E4"
         ],
         "middle": [
-         "G3",
-         "F3"
+         "D4",
+         "C4",
+         "C4"
         ],
         "lower": [
-         "C3",
-         "D3"
+         "D3",
+         "F3",
+         "E3"
         ]
        },
        "bars": [
-        2
+        3
        ],
        "wrong": [
         "upper",
@@ -6155,19 +6356,23 @@
       },
       {
        "good": true,
-       "say": "With contrary motion into the fifth.",
+       "say": "They still move together here, but into a third. That is how Fux begins.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 89, bars 1–3",
        "voices": {
         "upper": [
-         "C5",
-         "A4"
+         "F4",
+         "A4",
+         "G4"
         ],
         "middle": [
-         "G3",
-         "F3"
+         "D4",
+         "C4",
+         "C4"
         ],
         "lower": [
-         "C3",
-         "D3"
+         "D3",
+         "F3",
+         "E3"
         ]
        }
       }
@@ -6182,6 +6387,7 @@
       {
        "good": true,
        "say": "This is Fux’s whole example. The lowest voice climbs step by step, and at the end it falls back home.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 82",
        "voices": {
         "upper": [
          "G4",
@@ -6231,6 +6437,7 @@
       {
        "good": false,
        "say": "Joseph tried this to avoid a hidden fifth. The lowest voice leaps down a seventh.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 88",
        "voices": {
         "upper": [
          "A4",
@@ -6261,6 +6468,7 @@
       {
        "good": true,
        "say": "His teacher’s way. The hidden fifth in the second bar is the lesser evil.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 87, bars 7–10",
        "voices": {
         "upper": [
          "A4",
@@ -6297,6 +6505,7 @@
       {
        "good": false,
        "say": "Another of Joseph’s ideas. In the third bar the middle and the lowest voice are the same.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 87",
        "voices": {
         "upper": [
          "A4",
@@ -6328,6 +6537,7 @@
       {
        "good": true,
        "say": "The octave in its place. A unison “contributes less to the harmony”, says his teacher.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 87, bars 7–10",
        "voices": {
         "upper": [
          "A4",
@@ -6361,6 +6571,7 @@
       {
        "good": true,
        "say": "Joseph’s middle voice leaps, and comes back to A. His teacher says that it cannot be rejected.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 83",
        "voices": {
         "upper": [
          "G4",
@@ -6391,6 +6602,7 @@
       {
        "good": true,
        "say": "The teacher’s middle voice comes down by step. He finds this more natural and more varied.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 82",
        "voices": {
         "upper": [
          "G4",
@@ -6437,6 +6649,7 @@
       {
        "good": true,
        "say": "Fux opens his Dorian example with D at the bottom.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 88, bars 1–3",
        "voices": {
         "upper": [
          "F4",
@@ -6458,6 +6671,7 @@
       {
        "good": false,
        "say": "With B♭ on top there is a sixth over the home note. It does not sound like home.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 88, bars 1–3. One note changed.",
        "voices": {
         "upper": [
          "Bb4",
@@ -6496,6 +6710,7 @@
       {
        "good": true,
        "say": "The close of Fux’s first example. The upper voice comes down, the middle one goes up, and the lowest one leaps.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 87, bars 9–11",
        "voices": {
         "upper": [
          "F4",
@@ -6517,6 +6732,7 @@
       {
        "good": false,
        "say": "The raised note is missing, so nothing pulls up to the end.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 87, bars 9–11. One note changed.",
        "voices": {
         "upper": [
          "F4",
@@ -6556,6 +6772,7 @@
       {
        "good": true,
        "say": "Fux ends with a fifth above the home note, and no third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 89, bars 9–11",
        "voices": {
         "upper": [
          "D4",
@@ -6577,6 +6794,7 @@
       {
        "good": false,
        "say": "The same with a minor third.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 89, bars 9–11. One note changed.",
        "voices": {
         "upper": [
          "D4",
@@ -6612,6 +6830,7 @@
       {
        "good": true,
        "say": "Joseph’s own close. His teacher praises his “very prudent judgement”.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 90, bars 8–10",
        "voices": {
         "upper": [
          "C5",
@@ -6720,6 +6939,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s first example. In the third bar there are only C and E at first. The second note adds the A.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 95, bars 1–4",
        "voices": {
         "upper": [
          "D4",
@@ -6759,6 +6979,7 @@
       {
        "good": true,
        "say": "From Fux’s example in E. The G in the second bar is a fourth above the others, and it leads from F to A.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 97, bars 2–4",
        "voices": {
         "upper": [
          "A4",
@@ -6784,6 +7005,7 @@
       {
        "good": false,
        "say": "The same G, but now the voice leaps away from it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 97, bars 2–4. Two notes changed.",
        "voices": {
         "upper": [
          "A4",
@@ -6815,6 +7037,7 @@
       {
        "good": false,
        "say": "Here it turns back to F.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 97, bars 2–4. One note changed.",
        "voices": {
         "upper": [
          "A4",
@@ -6854,6 +7077,7 @@
       {
        "good": true,
        "say": "From Fux’s last example. Listen to the C in the lowest voice, on its way from D to B♭.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 98, bars 4–6",
        "voices": {
         "upper": [
          "D4",
@@ -6895,6 +7119,7 @@
       {
        "good": true,
        "say": "Fux’s own example. The middle and the lowest voice make a fifth in each bar, with a leap of a third between them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 97, bars 3–4",
        "voices": {
         "upper": [
          "F4",
@@ -6925,16 +7150,17 @@
      "examples": [
       {
        "good": false,
-       "say": "Two octaves between the middle and the lowest voice. The third between them is too small to help.",
+       "say": "Two octaves between the upper and the lowest voice. The third between them is too small to help.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 95, bars 2–3. One note changed.",
        "voices": {
         "upper": [
-         "F4",
-         "E4"
+         "D5",
+         "B4",
+         "C5"
         ],
         "middle": [
-         "D4",
-         "B3",
-         "C4"
+         "F4",
+         "E4"
         ],
         "lower": [
          "D3",
@@ -6942,28 +7168,29 @@
         ]
        },
        "trio": 2,
-       "moving": "middle",
+       "moving": "upper",
        "bars": [
         1,
         2
        ],
        "wrong": [
-        "middle",
+        "upper",
         "lower"
        ]
       },
       {
        "good": true,
-       "say": "With a leap of a fourth between them.",
+       "say": "Fux begins the bar with a fifth, and only the second bar has an octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 95, bars 2–3",
        "voices": {
         "upper": [
-         "F4",
-         "E4"
+         "A4",
+         "B4",
+         "C5"
         ],
         "middle": [
-         "D4",
-         "A3",
-         "C4"
+         "F4",
+         "E4"
         ],
         "lower": [
          "D3",
@@ -6971,7 +7198,7 @@
         ]
        },
        "trio": 2,
-       "moving": "middle"
+       "moving": "upper"
       }
      ]
     }
@@ -6990,6 +7217,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s example in E.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 97, bars 1–3",
        "voices": {
         "upper": [
          "G4",
@@ -7025,6 +7253,7 @@
       {
        "good": true,
        "say": "The close of Fux’s first example. The D is held over and steps down to C♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 95, bars 9–11",
        "voices": {
         "upper": [
          "F4",
@@ -7050,6 +7279,7 @@
       {
        "good": false,
        "say": "The held D leaps down, so the dissonance is never released.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 95, bars 9–11. One note changed.",
        "voices": {
         "upper": [
          "F4",
@@ -7081,27 +7311,24 @@
       {
        "good": false,
        "say": "Held over in the middle of a piece. The movement stops.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 95, bars 3–5. One note changed.",
        "voices": {
         "upper": [
-         "F4",
          "E4",
          "D4",
-         "F4"
+         "G4"
         ],
         "middle": [
-         "F3",
-         "A3",
-         "A3",
-         "G3",
-         "B3",
          "C4",
-         "D4"
+         "A3",
+         "B3",
+         "G3",
+         "G3"
         ],
         "lower": [
-         "D3",
          "C3",
          "G3",
-         "D3"
+         "E3"
         ]
        },
        "trio": 2,
@@ -7124,6 +7351,7 @@
       {
        "good": true,
        "say": "The close of Fux’s third example, with C♯ and G. He ends with a major third, because a fifth would follow another fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 96, bars 9–11",
        "voices": {
         "upper": [
          "A4",
@@ -7159,6 +7387,7 @@
       {
        "good": true,
        "say": "Fux ends his first example in E like this. The upper voice passes through the last bar but one without stopping.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 97, bars 8–10",
        "voices": {
         "upper": [
          "C5",
@@ -7271,6 +7500,7 @@
       {
        "good": true,
        "say": "From Fux’s first example. The second bar begins with only C and E. The third note, G, completes the triad.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 2–4",
        "voices": {
         "upper": [
          "A4",
@@ -7300,6 +7530,7 @@
       {
        "good": true,
        "say": "In the lowest voice, from an example by Bellermann. The first bar has only C and E until the A comes.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 211, bars 8–9",
        "voices": {
         "upper": [
          "C5",
@@ -7332,26 +7563,27 @@
      "examples": [
       {
        "good": true,
-       "say": "C is an octave above the lowest voice and a third below the highest.",
+       "say": "E is a third above the lowest voice and a sixth above the middle one.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 8–9",
        "voices": {
         "upper": [
-         "E4",
-         "G4"
+         "E5",
+         "D5",
+         "C5",
+         "B4",
+         "A4"
         ],
         "middle": [
-         "C4",
-         "D4",
-         "E4",
-         "C4",
-         "B3"
+         "G4",
+         "F4"
         ],
         "lower": [
          "C3",
-         "G3"
+         "D3"
         ]
        },
        "trio": 3,
-       "moving": "middle"
+       "moving": "upper"
       },
       {
        "good": false,
@@ -7403,6 +7635,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s second example. E passes between D and F, and G leads on to A.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 1–2",
        "voices": {
         "upper": [
          "D4",
@@ -7426,6 +7659,7 @@
       {
        "good": false,
        "say": "The line leaps away from the E.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 100, bars 1–2. Two notes changed.",
        "voices": {
         "upper": [
          "D4",
@@ -7494,7 +7728,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux, first example. B is the dissonance, and after the leap to G the line steps up to A.",
+       "say": "B is the dissonance, and after the leap to G the line steps up to A.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 3–4",
        "voices": {
         "upper": [
          "C5",
@@ -7518,13 +7753,14 @@
       {
        "good": false,
        "say": "After the leap the line goes on down. The B is never answered.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 100, bars 3–4. One note changed.",
        "voices": {
         "upper": [
          "C5",
          "B4",
          "G4",
          "E4",
-         "G4"
+         "B4"
         ],
         "middle": [
          "E4",
@@ -7532,7 +7768,7 @@
         ],
         "lower": [
          "C3",
-         "G2"
+         "G3"
         ]
        },
        "trio": 3,
@@ -7547,6 +7783,7 @@
       {
        "good": true,
        "say": "Bellermann’s form, in the lowest voice. E is the dissonance, and the leap to C crosses the bar line.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 211, bars 3–5",
        "voices": {
         "upper": [
          "C5",
@@ -7586,6 +7823,7 @@
       {
        "good": true,
        "say": "The close of Fux’s third example. G is a step below A, and the line returns.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 10–11",
        "voices": {
         "upper": [
          "C#5",
@@ -7687,6 +7925,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s third example.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 1–3",
        "voices": {
         "upper": [
          "A4",
@@ -7725,6 +7964,7 @@
       {
        "good": true,
        "say": "The close of Fux’s first example. C♯ comes first, and again at the end.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 10–11",
        "voices": {
         "upper": [
          "C#5",
@@ -7748,6 +7988,7 @@
       {
        "good": false,
        "say": "The last note is A, and nobody steps up to D.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 100, bars 10–11. Three notes changed.",
        "voices": {
         "upper": [
          "C#5",
@@ -7865,6 +8106,7 @@
       {
        "good": true,
        "say": "From Fux’s second example. Two sevenths in a row, each with a third above.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 108, bars 2–5",
        "voices": {
         "upper": [
          "A4",
@@ -7893,6 +8135,7 @@
       {
        "good": true,
        "say": "The octave in place of the third. Fux put a mark of doubt here, but the melody left no choice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 106, bars 5–7",
        "voices": {
         "upper": [
          "E5",
@@ -7927,6 +8170,7 @@
       {
        "good": true,
        "say": "The close of Fux’s first example.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 106, bars 9–11",
        "voices": {
         "upper": [
          "D5",
@@ -7992,6 +8236,7 @@
       {
        "good": true,
        "say": "Bellermann, with C held over B♭.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 224, bars 3–5",
        "voices": {
         "upper": [
          "E4",
@@ -8016,6 +8261,7 @@
       {
        "good": false,
        "say": "The same ninth with a fifth. No third is heard in the whole bar.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 224, bars 3–5. Two notes changed.",
        "voices": {
         "upper": [
          "F4",
@@ -8058,6 +8304,7 @@
       {
        "good": true,
        "say": "From Fux’s third example, two seconds one after the other. D has a fourth above it as well, and C a fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 108, bars 2–5",
        "voices": {
         "upper": [
          "F4",
@@ -8133,6 +8380,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s answer in Phrygian. The held E comes down by a leap, because it is a consonance. The C becomes a fourth and steps down.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 109, bars 1–4. Two notes changed.",
        "voices": {
         "upper": [
          "E5",
@@ -8205,6 +8453,7 @@
       {
        "good": true,
        "say": "From Bellermann’s answer in C. The C becomes a seventh, and steps down to B.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 226, bars 2–4. One note changed.",
        "voices": {
         "upper": [
          "E4",
@@ -8229,11 +8478,12 @@
       {
        "good": false,
        "say": "The line steps up from the seventh.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 108, bars 3–5. Two notes changed.",
        "voices": {
         "upper": [
-         "E4",
+         "G4",
          "F4",
-         "G4"
+         "Bb4"
         ],
         "middle": [
          "C4",
@@ -8242,9 +8492,9 @@
          "D4"
         ],
         "lower": [
-         "A2",
+         "E3",
          "D3",
-         "B2"
+         "G3"
         ]
        },
        "trio": 4,
@@ -8269,6 +8519,7 @@
       {
        "good": true,
        "say": "Bars 2 to 5 of Fux’s first example, the place that Joseph marked. The C is a fourth twice, because the G in the lowest voice stays.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 106, bars 2–5",
        "voices": {
         "upper": [
          "D5",
@@ -8297,6 +8548,7 @@
       {
        "good": false,
        "say": "Now the lowest voice moves on. The fourth prepares a seventh, and the ear has nothing to hold on to.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 106, bars 2–5. Two notes changed.",
        "voices": {
         "upper": [
          "D5",
@@ -8341,23 +8593,24 @@
      "examples": [
       {
        "good": false,
-       "say": "D over D, a ninth, and then C over C. The two octaves are still there.",
+       "say": "E over E, a ninth, and then D over D. The two octaves are still there.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 105. The middle voice is ours.",
        "voices": {
         "upper": [
+         "E5",
+         "E5",
          "D5",
-         "D5",
-         "C5",
-         "B4"
+         "D5"
         ],
         "middle": [
+         "G4",
          "F4",
-         "E4",
-         "D4"
+         "A4"
         ],
         "lower": [
+         "E3",
          "D3",
-         "C3",
-         "G3"
+         "F3"
         ]
        },
        "trio": 4,
@@ -8374,6 +8627,7 @@
       {
        "good": true,
        "say": "A over D, a sixth, and then G over C. Good authors accept these fifths, says Aloysius.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 105. The middle voice is ours.",
        "voices": {
         "upper": [
          "A4",
@@ -8412,6 +8666,7 @@
       {
        "good": true,
        "say": "The beginning that Fux gives in Joseph’s third example. The low D in the middle voice is the bass for a moment.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 108, bars 1–5",
        "voices": {
         "upper": [
          "D4",
@@ -8454,6 +8709,7 @@
       {
        "good": true,
        "say": "The close of Fux’s second example, with a seventh.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 108, bars 9–11",
        "voices": {
         "upper": [
          "A4",
@@ -8478,6 +8734,7 @@
       {
        "good": true,
        "say": "The close of the third, in the lowest voice. A fourth stands above the held D.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 108, bars 9–11",
        "voices": {
         "upper": [
          "F4",
@@ -8590,6 +8847,7 @@
       {
        "good": true,
        "say": "Fux, with two eighth notes. The held C steps down to B, and the line comes back to B on the third beat.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 3–5",
        "voices": {
         "upper": [
          "C5",
@@ -8622,7 +8880,8 @@
       },
       {
        "good": true,
-       "say": "Also Fux. The E is held, the line leaps down to A, and then D arrives where the ear expects it.",
+       "say": "The E is held, the line leaps down to A, and then D arrives where the ear expects it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 8–10",
        "voices": {
         "upper": [
          "G4",
@@ -8654,6 +8913,7 @@
       {
        "good": false,
        "say": "The same place, but now D never comes.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 112, bars 8–10. Two notes changed.",
        "voices": {
         "upper": [
          "G4",
@@ -8701,6 +8961,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s second answer. From A the voice leaps to F, and the eighth notes lead it back up.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 1–3",
        "voices": {
         "upper": [
          "D4",
@@ -8731,6 +8992,7 @@
       {
        "good": false,
        "say": "Here the line leaps out of the eighth notes.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 112, bars 1–3. Two notes changed.",
        "voices": {
         "upper": [
          "D4",
@@ -8773,6 +9035,7 @@
       {
        "good": true,
        "say": "The two bars that Schenker means, the second and third here. No single note is wrong.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 2–5",
        "voices": {
         "upper": [
          "C4",
@@ -8811,6 +9074,7 @@
       {
        "good": true,
        "say": "Seven bars from the first answer. Only one rhythm comes twice in a row.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 2–8",
        "voices": {
         "upper": [
          "A4",
@@ -8883,6 +9147,7 @@
       {
        "good": true,
        "say": "Every bar here begins with a held note, the first one too. Fux does this four times in a row.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 7–10",
        "voices": {
         "upper": [
          "A4",
@@ -8964,6 +9229,7 @@
       {
        "good": true,
        "say": "From Fux’s second answer. The middle one of these bars begins with only D and F. Then the free voice leaps down to A, and the triad is there.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 5–7",
        "voices": {
         "upper": [
          "G4",
@@ -9045,6 +9311,7 @@
       {
        "good": true,
        "say": "Fux, in the lowest voice. Each quarter note either fits both others or passes by step.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 1–3",
        "voices": {
         "upper": [
          "A4",
@@ -9119,6 +9386,7 @@
       {
        "good": true,
        "say": "Fux begins with a held note in the lowest voice. For a moment the middle voice is the bass.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 1–2",
        "voices": {
         "upper": [
          "A4",
@@ -9143,6 +9411,7 @@
       {
        "good": true,
        "say": "In Phrygian he begins with the major third, G♯. Schenker adds that the G♯ couldn’t be held here.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 1–2",
        "voices": {
         "upper": [
          "E4",
@@ -9175,6 +9444,7 @@
       {
        "good": true,
        "say": "The close of the first answer. The held D is a fourth above the lowest voice, with the fifth beside it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 9–11",
        "voices": {
         "upper": [
          "E5",
@@ -9203,6 +9473,7 @@
       {
        "good": true,
        "say": "In Phrygian, with a seventh and its third. The line walks down to G♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 8–10",
        "voices": {
         "upper": [
          "C5",
@@ -9322,6 +9593,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s first example. Each bar has its third and its fifth, and one note twice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 1–3",
        "voices": {
         "first": [
          "F4",
@@ -9348,6 +9620,7 @@
       {
        "good": false,
        "say": "Three bars from another answer, with one note changed. In the second bar the third is gone. Four voices sing, and still it sounds empty.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 121, bars 6–8. One note changed.",
        "voices": {
         "first": [
          "C5",
@@ -9377,6 +9650,7 @@
       {
        "good": true,
        "say": "Here the lowest voice has the third of the chord. It sounds just as full, with a third and a sixth above it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 5–7",
        "voices": {
         "first": [
          "B4",
@@ -9413,6 +9687,7 @@
       {
        "good": true,
        "say": "The lowest note comes twice in the first bar, the third in the second.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 1–2",
        "voices": {
         "first": [
          "F4",
@@ -9435,6 +9710,7 @@
       {
        "good": false,
        "say": "The raised C is in two voices.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 115, bars 9–10. One note changed.",
        "voices": {
         "first": [
          "D5",
@@ -9476,6 +9752,7 @@
       {
        "good": true,
        "say": "Joseph asked about this one. The second and third voices are a fourth apart in the first bar, and both fit the D below.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 1–2",
        "voices": {
         "first": [
          "F4",
@@ -9531,6 +9808,7 @@
       {
        "good": false,
        "say": "A and B fit the lowest note, but not each other.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 117, bars 8–9. One note changed.",
        "voices": {
         "first": [
          "G4",
@@ -9570,6 +9848,7 @@
       {
        "good": true,
        "say": "Fux’s own illustration of the natural order.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 116",
        "voices": {
         "first": [
          "E4"
@@ -9588,6 +9867,7 @@
       {
        "good": true,
        "say": "The order that Joseph expected from the keys of a keyboard. As one chord it isn’t wrong, but listen how dark the third sounds down there.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 116",
        "voices": {
         "first": [
          "C4"
@@ -9657,6 +9937,7 @@
       {
        "good": true,
        "say": "Fux goes from bar 4 to bar 5 of his first example.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 4–5",
        "voices": {
         "first": [
          "B4",
@@ -9679,6 +9960,7 @@
       {
        "good": false,
        "say": "The third voice goes down along with the lowest one, from one fifth to the next.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 115, bars 4–5. Two notes changed.",
        "voices": {
         "first": [
          "B4",
@@ -9749,6 +10031,7 @@
       {
        "good": false,
        "say": "The first voice leaps up into an octave while the lowest one steps up.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 119, bars 3–4. One note changed.",
        "voices": {
         "first": [
          "A4",
@@ -9778,6 +10061,7 @@
       {
        "good": true,
        "say": "What Fux wrote there. The first voice goes to the sixth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 119, bars 3–4",
        "voices": {
         "first": [
          "A4",
@@ -9834,7 +10118,8 @@
       },
       {
        "good": true,
-       "say": "Fux. The lowest voice climbs. One voice comes down to meet it, and the two others wait.",
+       "say": "The lowest voice climbs. One voice comes down to meet it, and the two others wait.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 118, bars 7–8",
        "voices": {
         "first": [
          "E4",
@@ -9874,6 +10159,7 @@
       {
        "good": true,
        "say": "Three bars by Fux. Look at the third voice: it hardly has to move at all.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 3–5",
        "voices": {
         "first": [
          "C5",
@@ -9938,6 +10224,7 @@
       {
        "good": true,
        "say": "Fux, with all four voices close together.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 121, bars 1–3",
        "voices": {
         "first": [
          "C5",
@@ -10005,6 +10292,7 @@
       {
        "good": false,
        "say": "Fux himself, with the melody in the second voice. In the third bar here the second voice goes above the first. He accepts it, and the checker only asks if you meant it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 120, bars 1–3",
        "voices": {
         "first": [
          "A4",
@@ -10038,6 +10326,7 @@
       {
        "good": true,
        "say": "The same bars with the melody on top. No voice crosses another.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 120, bars 1–2",
        "voices": {
         "first": [
          "F4",
@@ -10076,6 +10365,7 @@
       {
        "good": true,
        "say": "Fux begins in Phrygian with a G♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 119, bars 1–2",
        "voices": {
         "first": [
          "G#4",
@@ -10099,6 +10389,7 @@
       {
        "good": false,
        "say": "A sixth above the home note. This is really a chord on another note.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 119, bars 1–2. One note changed.",
        "voices": {
         "first": [
          "G#4",
@@ -10139,6 +10430,7 @@
       {
        "good": true,
        "say": "The close of Fux’s first example. The first voice steps up from C♯, and the melody steps down.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 9–11",
        "voices": {
         "first": [
          "D5",
@@ -10166,6 +10458,7 @@
       {
        "good": false,
        "say": "The C is not raised, so nothing pulls towards D.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 115, bars 9–11. One note changed.",
        "voices": {
         "first": [
          "D5",
@@ -10207,6 +10500,7 @@
       {
        "good": true,
        "say": "Dorian, with the melody in the lowest voice. The last chord has an F♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 118, bars 9–11",
        "voices": {
         "first": [
          "D5",
@@ -10234,6 +10528,7 @@
       {
        "good": false,
        "say": "With F natural the chord is minor, and it doesn’t come to rest.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 118, bars 9–11. One note changed.",
        "voices": {
         "first": [
          "D5",
@@ -10345,6 +10640,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s second example. Each strong half has its third and its fifth or sixth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 1–4",
        "voices": {
         "first": [
          "F4",
@@ -10429,6 +10725,7 @@
       {
        "good": true,
        "say": "From Fux’s first example. The A in the third voice clashes with G and B for a moment, on its way from B to G.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 4–6",
        "voices": {
         "first": [
          "D4",
@@ -10459,6 +10756,7 @@
       {
        "good": false,
        "say": "The moving voice steps to an A, which clashes with the G and the B below it, and then leaps away.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 122, bars 4–6. One note changed.",
        "voices": {
         "first": [
          "B4",
@@ -10495,6 +10793,7 @@
       {
        "good": false,
        "say": "Here it touches a D and turns back.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 122, bars 7–9. One note changed.",
        "voices": {
         "first": [
          "A4",
@@ -10539,6 +10838,7 @@
       {
        "good": true,
        "say": "From the third example, with the melody in the third voice. In the first of these bars the lowest voice passes through F on its way from G to E.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 4–6",
        "voices": {
         "first": [
          "D5",
@@ -10584,7 +10884,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux, going from bar 5 to bar 6. ",
+       "say": "Fux, going from bar 5 to bar 6.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 5–6",
        "voices": {
         "first": [
          "E5",
@@ -10610,6 +10911,7 @@
       {
        "good": false,
        "say": "With C in place of B the first and the lowest voice make an octave in both strong halves.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 122, bars 5–6. One note changed.",
        "voices": {
         "first": [
          "E5",
@@ -10649,6 +10951,7 @@
       {
        "good": true,
        "say": "Between the third and the lowest voice there is a fifth in each strong half, with a leap of a third between them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 3–4",
        "voices": {
         "first": [
          "C5",
@@ -10684,6 +10987,7 @@
       {
        "good": true,
        "say": "The second and the lowest voice go down together into a fifth, and the lowest one only steps. Fux lets it stand.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 2–3",
        "voices": {
         "first": [
          "F4",
@@ -10723,6 +11027,7 @@
       {
        "good": true,
        "say": "The beginning of the third example. While the lowest voice rests, the D of the melody is the bass.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 1–3",
        "voices": {
         "first": [
          "D5",
@@ -10763,6 +11068,7 @@
       {
        "good": true,
        "say": "Fux’s second example. The moving voice stops on C♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 9–11",
        "voices": {
         "first": [
          "A4",
@@ -10795,6 +11101,7 @@
       {
        "good": true,
        "say": "When the lowest voice moves, there is a way: it leaps down an octave from A to A.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 122, bars 9–11",
        "voices": {
         "first": [
          "D5",
@@ -10826,6 +11133,7 @@
       {
        "good": false,
        "say": "In the middle of a piece the half notes keep moving. Here the C is held over the bar line.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 122, bars 2–4. One note changed.",
        "voices": {
         "first": [
          "A4",
@@ -10939,6 +11247,7 @@
       {
        "good": true,
        "say": "The beginning of the example that Aloysius calls “an excellent proof of your progress”. The second voice runs over the melody in the lowest.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 125, bars 1–4",
        "voices": {
         "first": [
          "F4",
@@ -10989,6 +11298,7 @@
       {
        "good": true,
        "say": "Joseph asks about the middle one of these bars. The B is there twice, in the first and the third voice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 124, bars 3–5",
        "voices": {
         "first": [
          "C5",
@@ -11023,6 +11333,7 @@
       {
        "good": true,
        "say": "The way he expected it, with a G in the third voice. It is allowed, says Aloysius, but it takes away “not a little from the fullness”. Listen to the end of the middle bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), pp. 124–125",
        "voices": {
         "first": [
          "C5",
@@ -11074,6 +11385,7 @@
       {
        "good": true,
        "say": "The first bar of Fux’s first example. E and G pass between the notes of the chord.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 124, bars 1–2",
        "voices": {
         "first": [
          "D4",
@@ -11102,6 +11414,7 @@
       {
        "good": false,
        "say": "Now the line leaps away from the G.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 124, bars 1–2. Three notes changed.",
        "voices": {
         "first": [
          "D4",
@@ -11178,7 +11491,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. The D is a seventh above the E in the lowest voice. The line leaps down to B, and C♯ leads it on.",
+       "say": "The D is a seventh above the E in the lowest voice. The line leaps down to B, and C♯ leads it on.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 124, bars 5–6",
        "voices": {
         "first": [
          "E5",
@@ -11206,6 +11520,7 @@
       {
        "good": false,
        "say": "After the leap the line goes on down, and nobody comes back for the D.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 124, bars 5–6. One note changed.",
        "voices": {
         "first": [
          "E5",
@@ -11249,6 +11564,7 @@
       {
        "good": true,
        "say": "The beginning of that example. The three others stand still, so the ear hears one long scale.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 130, bars 1–3",
        "voices": {
         "first": [
          "B4",
@@ -11300,6 +11616,7 @@
       {
        "good": true,
        "say": "Joseph marked this place with an A. The third and the lowest voice both go up into a fifth. It is “the harder to perceive because it is in a middle part”.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 127, bars 8–9",
        "voices": {
         "first": [
          "E5",
@@ -11337,6 +11654,7 @@
       {
        "good": true,
        "say": "The close of the first example. C♯ comes at the beginning of the bar and again at its end.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 124, bars 9–11",
        "voices": {
         "first": [
          "A4",
@@ -11372,6 +11690,7 @@
       {
        "good": true,
        "say": "In the third example the third voice stops on A, and the first voice has the leading note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 126, bars 9–11",
        "voices": {
         "first": [
          "D5",
@@ -11406,6 +11725,7 @@
       {
        "good": false,
        "say": "The C isn’t raised, so nothing pulls towards D.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 124, bars 9–11. Two notes changed.",
        "voices": {
         "first": [
          "A4",
@@ -11523,6 +11843,7 @@
       {
        "good": true,
        "say": "Four bars of his first example. D and C are held over in turn. D becomes a fourth, and C a ninth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5",
        "voices": {
         "first": [
          "A4",
@@ -11558,6 +11879,7 @@
       {
        "good": true,
        "say": "The same bars without the delay. The three other voices haven’t changed.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5. Without the delay.",
        "voices": {
         "first": [
          "D5",
@@ -11598,6 +11920,7 @@
       {
        "good": false,
        "say": "E is held over F, with C beside it. When E steps down to D, D and C clash.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 132",
        "voices": {
         "first": [
          "C5",
@@ -11635,6 +11958,7 @@
       {
        "good": true,
        "say": "Fux’s remedy. The third voice has two halves, and leaves the C before D arrives.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 133",
        "voices": {
         "first": [
          "C5",
@@ -11677,6 +12001,7 @@
       {
        "good": true,
        "say": "From the example with the melody at the bottom. The second voice moves in halves twice here.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 134, bars 6–11",
        "voices": {
         "first": [
          "F5",
@@ -11743,7 +12068,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. The held F becomes a fourth above C, the E a ninth above D, and the D a fourth above A. Each steps down.",
+       "say": "The held F becomes a fourth above C, the E a ninth above D, and the D a fourth above A. Each steps down.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 7–11",
        "voices": {
         "first": [
          "A4",
@@ -11785,6 +12111,7 @@
       {
        "good": false,
        "say": "In the last bar but one B is struck in the place of the held D. It comes as a surprise.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 133, bars 7–11. One note changed.",
        "voices": {
         "first": [
          "A4",
@@ -11889,6 +12216,7 @@
       {
        "good": true,
        "say": "Listen to the last two of these bars. The second voice goes from D to G, and the third from the low D to the one above.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5",
        "voices": {
         "first": [
          "A4",
@@ -11940,6 +12268,7 @@
       {
        "good": true,
        "say": "The beginning of the first example.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 1–5",
        "voices": {
         "first": [
          "A4",
@@ -11980,6 +12309,7 @@
       {
        "good": true,
        "say": "The close of the last one, with the held note in the lowest voice. The last chord has an F♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 135, bars 7–11",
        "voices": {
         "first": [
          "D5",
@@ -12029,6 +12359,7 @@
       {
        "good": true,
        "say": "The middle one of these bars is the sixth of the example. On the downbeat its fifth is missing.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 5–7",
        "voices": {
         "first": [
          "B4",
@@ -12059,6 +12390,7 @@
       {
        "good": true,
        "say": "The fourth of these bars is the fifth of his last example. The held F stands below two G’s. Fux goes over this bar and asks what else those voices could have had.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 135, bars 2–7",
        "voices": {
         "first": [
          "A4",
@@ -12187,6 +12519,7 @@
       {
        "good": true,
        "say": "The beginning of Fux’s first example. Each bar has a rhythm of its own.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 136, bars 1–4",
        "voices": {
         "first": [
          "A4",
@@ -12227,6 +12560,7 @@
       {
        "good": false,
        "say": "Here the line leaps away from an E that clashes with the D and the F below it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 136, bars 1–4. One note changed.",
        "voices": {
         "first": [
          "A4",
@@ -12282,7 +12616,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. In the third of these bars E is held over D. The line leaps down to A, and D comes on the third beat. That D is held in its turn.",
+       "say": "In the third of these bars E is held over D. The line leaps down to A, and D comes on the third beat. That D is held in its turn.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 136, bars 7–11",
        "voices": {
         "first": [
          "D5",
@@ -12381,6 +12716,7 @@
       {
        "good": true,
        "say": "The free voice is the lowest. In the middle one of these bars the first voice moves in halves.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 137, bars 4–6",
        "voices": {
         "first": [
          "B4",
@@ -12429,7 +12765,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. The third voice goes up, from A to C, and the lowest one goes down.",
+       "say": "The third voice goes up, from A to C, and the lowest one goes down.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 136, bars 7–9",
        "voices": {
         "first": [
          "D5",
@@ -12465,6 +12802,7 @@
       {
        "good": false,
        "say": "With A in the lowest voice, both go up together from one octave to the next.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 136, bars 7–9. One note changed.",
        "voices": {
         "first": [
          "D5",
@@ -12522,6 +12860,7 @@
       {
        "good": true,
        "say": "The end of the first example once more. The last held D steps down to C♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 136, bars 7–11",
        "voices": {
         "first": [
          "D5",
@@ -12567,6 +12906,7 @@
       {
        "good": false,
        "say": "Without the raised C nothing pulls towards the end.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 136, bars 7–11. One note changed.",
        "voices": {
         "first": [
          "D5",
@@ -12626,6 +12966,7 @@
       {
        "good": true,
        "say": "Fux’s last example in this part of the book, complete.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 138",
        "voices": {
         "first": [
          "A4",
@@ -12821,6 +13162,7 @@
       {
        "good": true,
        "say": "The opening of Fux’s last example. The upper voice sings two bars alone. When the lower voice comes in, an octave below, you already know what it will sing.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 142, bars 1–6",
        "voices": {
         "upper": "C5:w | D5:w | E5:q D5:q C5:q B4:q | A4:h D5:h | C5:h E5:h | F5:w",
         "lower": "r:w | r:w | C4:w | D4:w | E4:q D4:q C4:q B3:q | A3:w"
@@ -12829,7 +13171,8 @@
       },
       {
        "good": true,
-       "say": "Bellermann. Here one bar is enough. The upper voice enters a fifth above.",
+       "say": "Here one bar is enough. The upper voice enters a fifth above.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 1–5",
        "voices": {
         "upper": "r:w | A4:w | C5:w~ | C5:h B4:h | A4:w",
         "lower": "D4:w | F4:w~ | F4:h E4:h | D4:w~ | D4:w"
@@ -12848,7 +13191,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Bellermann. The lower voice follows a fourth below, step for step.",
+       "say": "The lower voice follows a fourth below, step for step.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 1–5",
        "voices": {
         "upper": "F4:w | G4:h A4:h | Bb4:w | A4:q Bb4:q C5:h~ | C5:w",
         "lower": "r:w | C4:w | D4:h E4:h | F4:h. E4:q | D4:w"
@@ -12859,6 +13203,7 @@
       {
        "good": false,
        "say": "We changed one note in an example by Fux. The upper voice goes up a step to its third note, but the lower one goes down a third. The ear loses the melody there.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 142, bars 1–4. One note changed.",
        "voices": {
         "upper": "G4:h A4:q B4:q | C5:h B4:h | A4:h B4:q C5:q | D5:w",
         "lower": "r:w | A3:h B3:q G3:q | D4:h C4:h | B3:w"
@@ -12880,7 +13225,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Bellermann. The dotted note and the quarter notes come back just as they were.",
+       "say": "The dotted note and the quarter notes come back just as they were.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 290, bars 1–6",
        "voices": {
         "upper": "C5:w | B4:h. A4:q | G4:h E4:q F4:q | G4:q D4:q G4:q F4:q | E4:q D4:q C4:q B3:q | C4:w",
         "lower": "r:w | r:w | C4:w | B3:h. A3:q | G3:h E3:h | A3:w"
@@ -12890,6 +13236,7 @@
       {
        "good": false,
        "say": "The same notes, but the dotted note has lost its dot. The rhythm that you remembered is gone.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 290, bars 1–6. The rhythm is changed.",
        "voices": {
         "upper": "C5:w | B4:h. A4:q | G4:h E4:q F4:q | G4:q D4:q G4:q F4:q | E4:q D4:q C4:q B3:q | C4:w",
         "lower": "r:w | r:w | C4:w | B3:h A3:h | G3:h E3:h | A3:w"
@@ -12912,7 +13259,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. The lower voice copies the opening and then goes its own way. This is the example that made Joseph ask whether everything had to be repeated.",
+       "say": "The lower voice copies the opening and then goes its own way. This is the example that made Joseph ask whether everything had to be repeated.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 140, bars 1–6",
        "voices": {
         "upper": "D4:w | E4:w | F#4:h A4:h | G4:h C5:q B4:q | A4:q B4:q C5:q A4:q | B4:w",
         "lower": "r:w | r:w | D4:w | E4:w | F#4:h A4:h | G4:w"
@@ -12922,6 +13270,7 @@
       {
        "good": true,
        "say": "Bellermann goes much further here. Nearly the whole melody comes back.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 287, bars 1–8",
        "voices": {
         "upper": "G4:w | A4:w | B4:h D5:h | C5:h F5:q E5:q | D5:q C5:q B4:q A4:e G4:e | A4:h. G4:q | F4:h G4:h~ | G4:w",
         "lower": "r:w | r:w | G4:w | A4:w | B4:h D5:h | C5:h F5:q E5:q | D5:q C5:q B4:q A4:e G4:e | A4:w"
@@ -12945,6 +13294,7 @@
       {
        "good": true,
        "say": "Fux, at the third above.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 141, bars 1–5",
        "voices": {
         "upper": "r:w | r:w | B4:w | C5:h A4:h | B4:w",
         "lower": "G4:w | A4:h F4:h | G4:h F4:h | E4:h F4:h | D4:w"
@@ -12954,6 +13304,7 @@
       {
        "good": true,
        "say": "Fux, at the fourth above.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 141, bars 1–5",
        "voices": {
         "upper": "r:w | C5:w | D5:h C5:h | B4:w | C5:w",
         "lower": "G4:w | A4:h G4:h | F4:w | G4:h F4:h | E4:w"
@@ -12963,6 +13314,7 @@
       {
        "good": true,
        "say": "Fux, at the sixth above.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 142, bars 1–5",
        "voices": {
         "upper": "r:w | r:w | A4:h C5:h | E5:h B4:q C5:q | D5:w",
         "lower": "C4:h E4:h | G4:h D4:q E4:q | F4:w | E4:h G4:h | F4:w"
@@ -12982,6 +13334,7 @@
       {
        "good": true,
        "say": "Fux, at the second above. The first voice begins with a major third, G to B. In the copy it is a minor third, A to C.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 141, bars 1–5",
        "voices": {
         "upper": "r:w | r:w | A4:h C5:q D5:q | E5:h C5:h | D5:w",
         "lower": "G4:h B4:q C5:q | D5:h B4:h | C5:h A4:h | r:h A4:h~ | A4:w"
@@ -12991,6 +13344,7 @@
       {
        "good": false,
        "say": "The A flat keeps the whole tone of the first voice exactly. But it belongs to another scale, and you hear that at once.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 287, bars 1–5. One note changed.",
        "voices": {
         "upper": "r:w | G4:w~ | G4:h F4:h | Bb4:h. Ab4:e G4:e | A4:w",
         "lower": "F4:w~ | F4:h E4:h | A4:h. G4:e F4:e | G4:q F4:q D4:q E4:q | F4:w"
@@ -13011,7 +13365,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Bellermann. The upper voice begins with a fourth down. The lower voice answers with a fourth up, and so on.",
+       "say": "The upper voice begins with a fourth down. The lower voice answers with a fourth up, and so on.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 290, bars 1–7",
        "voices": {
         "upper": "C5:h G4:h | A4:h. B4:q | C5:q B4:q C5:q D5:q | E5:h D5:h~ | D5:q C5:q C5:h~ | C5:q B4:q A4:q G4:q | F4:w",
         "lower": "r:w | r:w | r:w | C4:h F4:h | E4:h. D4:q | C4:q D4:q C4:q B3:q | A3:w"
@@ -13020,7 +13375,8 @@
       },
       {
        "good": true,
-       "say": "Also Bellermann. The upper voice begins with a third up, the lower one with a third down.",
+       "say": "The upper voice begins with a third up, the lower one with a third down.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 291, bars 1–5",
        "voices": {
         "upper": "D4:h F4:h | E4:h F4:q G4:q | A4:h G4:q F4:q | E4:h G4:h~ | G4:w",
         "lower": "r:w | r:w | D4:h B3:h | C4:h B3:q A3:q | G3:w"
@@ -13046,7 +13402,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. The quarter notes touch a dissonance and go on by step.",
+       "say": "The quarter notes touch a dissonance and go on by step.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 142, bars 4–6",
        "voices": {
         "upper": "A4:h D5:h | C5:h E5:h | F5:w",
         "lower": "D4:w | E4:q D4:q C4:q B3:q | A3:w"
@@ -13056,6 +13413,7 @@
       {
        "good": false,
        "say": "We put in the A. It makes a fourth with the lower voice, and the upper voice leaps to it and away from it.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 287, bars 4–7. One note changed.",
        "voices": {
         "upper": "F4:q G4:q A4:q B4:q | C5:q A4:q C5:h~ | C5:h B4:h | C5:w",
         "lower": "F4:q E4:q C4:q D4:q | E4:h. D4:e C4:e | D4:w | C4:w"
@@ -13068,6 +13426,7 @@
       {
        "good": false,
        "say": "Fux wrote B in place of the A. The A comes by step, but then the line turns back up. The checker gives a remark here and doesn’t count it as a mistake, but none of the 28 pieces does this.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 142, bars 5–10. One note changed.",
        "voices": {
         "upper": "D5:w | C5:h E5:h | D5:h A4:h | C5:q G4:q C5:h~ | C5:h B4:h | C5:w",
         "lower": "F4:h D4:h | E4:h D4:q C4:q | F4:h G4:q F4:q | E4:w | D4:w | C4:w"
@@ -13090,7 +13449,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Bellermann. In the last bars a held note becomes a dissonance several times, now above and now below, and each time it steps down.",
+       "say": "In the last bars a held note becomes a dissonance several times, now above and now below, and each time it steps down.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 1–8",
        "voices": {
         "upper": "r:w | F4:w | G4:h Bb4:h~ | Bb4:q A4:q D5:h~ | D5:h C5:h~ | C5:q Bb4:q Bb4:h | A4:w | G4:w",
         "lower": "C4:w | D4:h F4:h~ | F4:q E4:q D4:q E4:q | F4:h. G4:q | A4:h E4:q F4:q | G4:q D4:q G4:h~ | G4:h F#4:h | G4:w"
@@ -13101,6 +13461,7 @@
       {
        "good": false,
        "say": "The held E becomes a fourth, and then it goes up. The dissonance is left hanging.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 288, bars 1–8. Two notes changed.",
        "voices": {
         "upper": "r:w | F4:w | G4:h Bb4:h~ | Bb4:q A4:q D5:h~ | D5:h C5:h~ | C5:q Bb4:q Bb4:h | A4:w | G4:w",
         "lower": "C4:w | D4:h F4:h~ | F4:q E4:q D4:q E4:q | F4:h. G4:q | A4:h E4:q F4:q | G4:q D4:q E4:h~ | E4:h F#4:h | G4:w"
@@ -13114,6 +13475,7 @@
       {
        "good": false,
        "say": "The held D was a dissonance before the bar line already. It has to begin as a consonance.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 142, bars 6–9. One note changed.",
        "voices": {
         "upper": "F5:q E5:q D5:h~ | D5:h C5:h~ | C5:h B4:h | C5:w",
         "lower": "A3:h E4:h | C4:q D4:q E4:q C4:q | D4:w | C4:w"
@@ -13137,7 +13499,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. The voices never reach a perfect interval in the same direction.",
+       "say": "The voices never reach a perfect interval in the same direction.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 142, bars 3–7",
        "voices": {
         "upper": "A4:h B4:q C5:q | D5:h C5:h | B4:h C5:h~ | C5:h B4:h | C5:w",
         "lower": "D4:h C4:h | B3:h C4:q D4:q | E4:h D4:q C4:q | D4:w | C4:w"
@@ -13147,6 +13510,7 @@
       {
        "good": false,
        "say": "Two fifths in a row.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 142, bars 3–6. One note changed.",
        "voices": {
         "upper": "A4:h B4:q C5:q | D5:h A4:h | B4:h C5:h~ | C5:w",
         "lower": "D4:h C4:h | B3:h C4:q D4:q | E4:h D4:q C4:q | D4:w"
@@ -13159,6 +13523,7 @@
       {
        "good": false,
        "say": "Both voices go up into a fifth.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 288, bars 6–9. One note changed.",
        "voices": {
         "upper": "A4:h G4:h | A4:h D5:h | C5:q G4:q C5:h~ | C5:w",
         "lower": "D4:h E4:h | F4:h G4:q F4:q | E4:h. D4:e C4:e | D4:w"
@@ -13181,7 +13546,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Bellermann. One voice holds while the other moves, and then they change roles.",
+       "say": "One voice holds while the other moves, and then they change roles.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 289, bars 4–8",
        "voices": {
         "upper": "A4:h. G4:q | F4:q E4:q D4:q E4:q | F4:q C4:q F4:h~ | F4:h E4:h | F4:w",
         "lower": "F3:q D3:q F3:q G3:q | A3:h Bb3:h~ | Bb3:q A3:q A3:q G3:e F3:e | G3:w | F3:w"
@@ -13191,6 +13557,7 @@
       {
        "good": false,
        "say": "The high G lies two octaves above the lower voice.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 289, bars 3–6. One note changed.",
        "voices": {
         "upper": "G4:h. A4:q | B4:q G5:q D5:h~ | D5:q C5:q B4:h~ | B4:w",
         "lower": "C4:h B3:h | G3:h. A3:q | B3:h. C4:q | D4:w"
@@ -13218,7 +13585,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. Both voices rest once in the middle. The lower voice comes back with a third up and two steps down, and one bar later the upper voice comes back with the same.",
+       "say": "Both voices rest once in the middle. The lower voice comes back with a third up and two steps down, and one bar later the upper voice comes back with the same.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 141, bars 1–10",
        "voices": {
         "upper": "r:w | r:w | B4:w | C5:h A4:h | B4:h A4:h | G4:w | r:h G4:h | B4:h A4:q G4:q | A4:w | G4:w",
         "lower": "G4:w | A4:h F4:h | G4:h F4:h | E4:h F4:h | D4:w | r:h E4:h | G4:h F4:q E4:q | D4:h G4:h~ | G4:h F#4:h | G4:w"
@@ -13228,6 +13596,7 @@
       {
        "good": false,
        "say": "Now the upper voice returns with notes that neither voice sings anywhere else.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 141, bars 1–10. One note changed.",
        "voices": {
         "upper": "r:w | r:w | B4:w | C5:h A4:h | B4:h A4:h | G4:w | r:h C5:h | B4:h A4:q G4:q | A4:w | G4:w",
         "lower": "G4:w | A4:h F4:h | G4:h F4:h | E4:h F4:h | D4:w | r:h E4:h | G4:h F4:q E4:q | D4:h G4:h~ | G4:h F#4:h | G4:w"
@@ -13249,7 +13618,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. The C is held over the bar line, and the line keeps its tension.",
+       "say": "The C is held over the bar line, and the line keeps its tension.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 142, bars 3–7",
        "voices": {
         "upper": "A4:h B4:q C5:q | D5:h C5:h | B4:h C5:h~ | C5:h B4:h | C5:w",
         "lower": "D4:h C4:h | B3:h C4:q D4:q | E4:h D4:q C4:q | D4:w | C4:w"
@@ -13259,6 +13629,7 @@
       {
        "good": false,
        "say": "Here the B is struck twice, and the line stops for a moment.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 142, bars 3–7. One note is struck again.",
        "voices": {
         "upper": "A4:h B4:q C5:q | D5:h C5:h | B4:q B4:q C5:h~ | C5:h B4:h | C5:w",
         "lower": "D4:h C4:h | B3:h C4:q D4:q | E4:h D4:q C4:q | D4:w | C4:w"
@@ -13287,7 +13658,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. A major sixth opens into the octave.",
+       "say": "A major sixth opens into the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 142, bars 6–9",
        "voices": {
         "upper": "F5:q E5:q D5:h~ | D5:h C5:h~ | C5:h B4:h | C5:w",
         "lower": "A3:h B3:h | C4:q D4:q E4:q C4:q | D4:w | C4:w"
@@ -13296,7 +13668,8 @@
       },
       {
        "good": true,
-       "say": "Bellermann. A minor third closes into the unison.",
+       "say": "A minor third closes into the unison.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 4–7",
        "voices": {
         "upper": "A4:q Bb4:q C5:h~ | C5:q Bb4:q Bb4:h | A4:w | G4:w",
         "lower": "F4:h. E4:q | D4:h G4:h~ | G4:h F#4:h | G4:w"
@@ -13307,6 +13680,7 @@
       {
        "good": false,
        "say": "Without the sharp the third is major, and nothing pulls it into the last note.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 288, bars 4–7. One note changed.",
        "voices": {
         "upper": "A4:q Bb4:q C5:h~ | C5:q Bb4:q Bb4:h | A4:w | G4:w",
         "lower": "F4:h. E4:q | D4:h G4:h~ | G4:h F4:h | G4:w"
@@ -13329,7 +13703,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux. F sharp goes up to G, twice.",
+       "say": "F sharp goes up to G, twice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 141, bars 7–10",
        "voices": {
         "upper": "A4:h G4:h | F#4:h G4:h~ | G4:h F#4:h | G4:w",
         "lower": "C4:h B3:q C4:q | D4:h C4:q B3:q | A3:w | G3:w"
@@ -13339,6 +13714,7 @@
       {
        "good": false,
        "say": "The first F sharp falls to D.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 141, bars 7–10. One note added.",
        "voices": {
         "upper": "A4:h G4:h | F#4:q D4:q G4:h~ | G4:h F#4:h | G4:w",
         "lower": "C4:h B3:q C4:q | D4:h C4:q B3:q | A3:w | G3:w"
@@ -13433,6 +13809,7 @@
       {
        "good": true,
        "say": "Fux’s theme for the mode on D, and its answer. The theme begins on D and the answer on A. Here you hear them one after the other, without counterpoint.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 146",
        "voices": {
         "upper": "D4:w | F4:w | E4:w | D4:w | r:w | r:w | r:w | r:w",
         "lower": "r:w | r:w | r:w | r:w | A3:w | C4:w | B3:w | A3:w"
@@ -13454,6 +13831,7 @@
       {
        "good": true,
        "say": "Fux’s theme for the mode on G. It begins on D, the fifth, so the answer begins on G.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 151",
        "voices": {
         "upper": "D4:w | B3:h E4:h | C4:w | B3:w | r:w | r:w | r:w | r:w",
         "lower": "r:w | r:w | r:w | r:w | G3:w | E3:h A3:h | F3:w | E3:w"
@@ -13475,6 +13853,7 @@
       {
        "good": false,
        "say": "We let the answer begin on G. It has all the steps and leaps of the theme, but G is not one of the notes that make this mode.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 146",
        "voices": {
         "upper": "D4:w | F4:w | E4:w | D4:w | r:w | r:w | r:w | r:w",
         "lower": "r:w | r:w | r:w | r:w | G3:w | Bb3:w | A3:w | G3:w"
@@ -13509,6 +13888,7 @@
       {
        "good": true,
        "say": "Fux’s theme for the mode on E. It begins with a semitone, E to F, and so does the answer, B to C.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 149",
        "voices": {
         "upper": "r:w | r:w | r:w | r:w | B4:w | C5:h E5:h | D5:h. C5:q | B4:w",
         "lower": "E4:w | F4:h A4:h | G4:h. F4:q | E4:w | r:w | r:w | r:w | r:w"
@@ -13563,7 +13943,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Bellermann. The theme leaps a fifth, C to G, and the answer a fourth, G to C.",
+       "say": "The theme leaps a fifth, C to G, and the answer a fourth, G to C.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 317",
        "voices": {
         "upper": "C4:w | G4:w~ | G4:h E4:h | A4:w | G4:h F4:h | E4:w | r:w | r:w | r:w | r:w | r:w | r:w",
         "lower": "r:w | r:w | r:w | r:w | r:w | r:w | G3:w | C4:w~ | C4:h B3:h | E4:w | D4:h C4:h | B3:w"
@@ -13585,6 +13966,7 @@
       {
        "good": false,
        "say": "Bellermann’s example of how not to do it. The answer copies the fifth, and the second voice seems to enter in another mode.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 316",
        "voices": {
         "upper": "C4:w | G4:w~ | G4:h E4:h | F4:h E4:h | D4:w | r:w | r:w | r:w | r:w | r:w",
         "lower": "r:w | r:w | r:w | r:w | r:w | G3:w | D4:w~ | D4:h B3:h | C4:h B3:h | A3:w"
@@ -13609,6 +13991,7 @@
       {
        "good": true,
        "say": "Fux’s theme for the mode on A. It begins with a semitone, E to F. An answer with the same step would need a B flat, so Fux answers with a third, A to C. Everything after that is exact.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 151",
        "voices": {
         "upper": "E4:w | F4:w | E4:h A4:h~ | A4:h G4:h | F4:w | E4:w | r:w | r:w | r:w | r:w | r:w | r:w",
         "lower": "r:w | r:w | r:w | r:w | r:w | r:w | A3:w | C4:w | B3:h E4:h~ | E4:h D4:h | C4:q B3:h.~ | B3:w"
@@ -13640,6 +14023,7 @@
       {
        "good": true,
        "say": "Fux’s theme for the mode on F. The answer has the same rhythm.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 150",
        "voices": {
         "upper": "r:w | r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w | C4:w",
         "lower": "F3:w | E3:h F3:h | G3:w | F3:w | r:w | r:w | r:w | r:w"
@@ -13661,6 +14045,7 @@
       {
        "good": false,
        "say": "The same notes, but the half notes have become a dotted note and a quarter note.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 150. The rhythm is changed.",
        "voices": {
         "upper": "r:w | r:w | r:w | r:w | C4:w | B3:h. C4:q | D4:w | C4:w",
         "lower": "F3:w | E3:h F3:h | G3:w | F3:w | r:w | r:w | r:w | r:w"
@@ -13699,6 +14084,7 @@
       {
        "good": true,
        "say": "Bars 1 to 10. Listen to the quarter notes in the lower voice. They begin when the answer comes in, so the two are easy to tell apart.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 146, bars 1–10",
        "voices": {
         "upper": "r:w | r:w | r:w | A4:w | C5:w | B4:w | A4:h D5:h~ | D5:q C5:q B4:q A4:q | B4:w | A4:w",
         "lower": "D4:w | F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q E4:q A4:h~ | A4:h G4:h~ | G4:q F4:q E4:q D4:q | E4:q A3:q A4:h~ | A4:h G#4:h | A4:w"
@@ -13729,6 +14115,7 @@
       {
        "good": true,
        "say": "Bars 10 to 20. The two voices have changed notes. The lower one now sings what was the answer, and the upper one the theme.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 146, bars 10–20",
        "voices": {
         "upper": "A4:w~ | A4:w | r:h D4:h | F4:w | E4:w | D4:h G4:h~ | G4:h F4:h | Bb4:h. A4:e G4:e | A4:h. G4:e F4:e | G4:w | F4:w",
         "lower": "A4:h A3:h | C4:w | B3:w | A3:h D4:h~ | D4:h C4:h~ | C4:q Bb3:q A3:q G3:q | A3:h A4:h~ | A4:h G4:h~ | G4:q C4:q F4:h~ | F4:h E4:h | F4:w"
@@ -13759,6 +14146,7 @@
       {
        "good": true,
        "say": "Bars 20 to 27. The first entry waited three bars, the second two, and this one waits one.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 146, bars 20–27",
        "voices": {
         "upper": "F4:w | r:w | A4:w | C5:w | B4:w | A4:h D5:h~ | D5:h C#5:h | D5:w",
         "lower": "F4:w | D4:w | F4:w | E4:w | D4:h G4:h~ | G4:q F4:q E4:q D4:q | E4:w | D4:w"
@@ -13789,6 +14177,7 @@
       {
        "good": true,
        "say": "Follow the coloured notes, and listen for the three closes, on A, on F and on D.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 146, bars 1–27",
        "voices": {
         "upper": "r:w | r:w | r:w | A4:w | C5:w | B4:w | A4:h D5:h~ | D5:q C5:q B4:q A4:q | B4:w | A4:w~ | A4:w | r:h D4:h | F4:w | E4:w | D4:h G4:h~ | G4:h F4:h | Bb4:h. A4:e G4:e | A4:h. G4:e F4:e | G4:w | F4:w | r:w | A4:w | C5:w | B4:w | A4:h D5:h~ | D5:h C#5:h | D5:w",
         "lower": "D4:w | F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q E4:q A4:h~ | A4:h G4:h~ | G4:q F4:q E4:q D4:q | E4:q A3:q A4:h~ | A4:h G#4:h | A4:h A3:h | C4:w | B3:w | A3:h D4:h~ | D4:h C4:h~ | C4:q Bb3:q A3:q G3:q | A3:h A4:h~ | A4:h G4:h~ | G4:q C4:q F4:h~ | F4:h E4:h | F4:w | D4:w | F4:w | E4:w | D4:h G4:h~ | G4:q F4:q E4:q D4:q | E4:w | D4:w"
@@ -13808,6 +14197,7 @@
       {
        "good": true,
        "say": "The same plan in the mode on G. Here the upper voice begins. In the second round, from bar 8, the theme comes with other note lengths.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 151, bars 1–25",
        "voices": {
         "upper": "D4:w | B3:h E4:h | C4:w | B3:h E4:h~ | E4:q D4:q C4:q B3:q | A3:h D4:h~ | D4:h C#4:h | D4:w | r:w | G4:w | E4:h A4:h | F4:w | E4:h. F#4:q | G4:h F#4:q E4:q | F#4:h B4:h~ | B4:h A4:h | B4:w | D4:w | B3:h E4:h | C4:h. B3:q | A3:q B3:q C4:q D4:q | E4:h D4:q C4:q | B3:w | A3:w | G3:w",
         "lower": "r:w | r:w | r:w | G3:w | E3:h A3:h | F3:w | E3:w | D3:h D4:h | B3:h E4:h | C4:h B3:h | C4:h A3:h~ | A3:h D4:h~ | D4:h C4:h | B3:h C#4:h | D4:h G3:h | C4:w | B3:w | r:w | G3:w | E3:h A3:h | F3:w | E3:h A3:h~ | A3:h G3:h~ | G3:h F#3:h | G3:w"
@@ -13844,6 +14234,7 @@
       {
        "good": true,
        "say": "Fux in the mode on C. The first round closes on G. The F sharp leads there.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 153, bars 1–10",
        "voices": {
         "upper": "G4:w | A4:h C5:h | B4:h A4:h | G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:q B4:q A4:q G4:q | A4:w | G4:w",
         "lower": "r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:q G3:q G4:h~ | G4:h F#4:h | G4:w"
@@ -13864,6 +14255,7 @@
       {
        "good": true,
        "say": "Fux in the mode on E. The first close is on C. He thinks ahead: when a third voice joins, a close on B would need a D sharp.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 149, bars 1–9",
        "voices": {
         "upper": "r:w | r:w | r:w | B4:w | C5:h E5:h | D5:h. C5:q | B4:q G4:q C5:h~ | C5:h B4:h | C5:w",
         "lower": "E4:w | F4:h A4:h | G4:h. F4:q | E4:h G4:q F4:q | E4:h D4:q C4:q | F4:h G4:h~ | G4:h F4:q E4:q | D4:w | C4:w"
@@ -13884,6 +14276,7 @@
       {
        "good": false,
        "say": "This is how Fux ends his whole fugue on G. We use it for the first round, and then nothing is left to say. The first close should be on D.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 151, bars 22–25",
        "voices": {
         "upper": "E4:h D4:q C4:q | B3:w | A3:w | G3:w",
         "lower": "E3:h A3:h~ | A3:h G3:h~ | G3:h F#3:h | G3:w"
@@ -13911,6 +14304,7 @@
       {
        "good": true,
        "say": "Fux in the mode on F. The lower voice rests for half a bar and returns with the theme on C. Two bars later the upper voice does the same on F.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 150, bars 11–21",
        "voices": {
         "upper": "C4:h B3:q A3:q | G3:w~ | G3:w | r:h F3:h | E3:h F3:h | G3:w | F3:q G3:q A3:q B3:q | C4:h B3:h~ | B3:q E3:q A3:h~ | A3:h G#3:h | A3:w",
         "lower": "C3:w | r:h C3:h | B2:h C3:h | D3:w | C3:h B2:q A2:q | G2:q A2:q B2:q C3:q | D3:q E3:q F3:q E3:e D3:e | E3:h. D3:q | C3:h. B2:e A2:e | B2:w | A2:w"
@@ -13931,6 +14325,7 @@
       {
        "good": false,
        "say": "We changed one note. The lower voice returns with a leap that the theme doesn’t have, and the entry is lost.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 150, bars 11–21. One note changed.",
        "voices": {
         "upper": "C4:h B3:q A3:q | G3:w~ | G3:w | r:h F3:h | E3:h F3:h | G3:w | F3:q G3:q A3:q B3:q | C4:h B3:h~ | B3:q E3:q A3:h~ | A3:h G#3:h | A3:w",
         "lower": "C3:w | r:h G2:h | B2:h C3:h | D3:w | C3:h B2:q A2:q | G2:q A2:q B2:q C3:q | D3:q E3:q F3:q E3:e D3:e | E3:h. D3:q | C3:h. B2:e A2:e | B2:w | A2:w"
@@ -13962,6 +14357,7 @@
       {
        "good": true,
        "say": "Fux in the mode on A. The upper voice begins the theme on B. At the beginning he would never allow that, he says, but in the middle he does.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 151, bars 12–23",
        "voices": {
         "upper": "E4:h B3:h | C4:w | B3:h E4:h~ | E4:h D4:h | C4:w | B3:h. C4:q | D4:q A3:q D4:h~ | D4:q C4:e B3:e C4:h | F4:h. E4:e D4:e | E4:w | D4:w | C4:w",
         "lower": "E3:w | r:w | E3:w | F3:w | E3:h A3:h~ | A3:h G3:h | F3:w | E3:h E4:h~ | E4:h D4:h~ | D4:q G3:q C4:h~ | C4:h B3:h | C4:w"
@@ -13982,6 +14378,7 @@
       {
        "good": true,
        "say": "Fux in the mode on G. In the lower voice the first note is only half as long, and the notes after it have moved to other places in the bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 151, bars 8–17",
        "voices": {
         "upper": "D4:w | r:w | G4:w | E4:h A4:h | F4:w | E4:h. F#4:q | G4:h F#4:q E4:q | F#4:h B4:h~ | B4:h A4:h | B4:w",
         "lower": "D3:h D4:h | B3:h E4:h | C4:h B3:h | C4:h A3:h~ | A3:h D4:h~ | D4:h C4:h | B3:h C#4:h | D4:h G3:h | C4:w | B3:w"
@@ -14015,6 +14412,7 @@
      "examples": [
       {
        "say": "Beethoven, fugue 1. The theme ends in bar 4, and the answer waits until bar 5.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 73, bars 1–6",
        "voices": {
         "upper": "r:w | r:w | r:w | r:w | A4:w | Bb4:h B4:h",
         "lower": "D4:w | F4:h F#4:h | G4:h G#4:h | A4:w | r:h F4:q Eb4:q | D4:q G3:q G4:q F4:q"
@@ -14024,7 +14422,8 @@
        "leads": "lower"
       },
       {
-       "say": "Albrechtsberger. The answer enters in bar 4, and the lower voice goes on at once.",
+       "say": "The answer enters in bar 4, and the lower voice goes on at once.",
+       "from": "Albrechtsberger’s correction, from G. Nottebohm, Beethovens Studien (1873), p. 73",
        "voices": {
         "upper": "r:w | r:w | r:w | A4:w | Bb4:h B4:h",
         "lower": "D4:w | F4:h F#4:h | G4:h G#4:h | A4:h F4:q E4:q | D4:q E4:e F4:e G4:q F4:q"
@@ -14043,6 +14442,7 @@
      "examples": [
       {
        "say": "Beethoven, fugue 3, bars 23 to 28. Both voices close on F in the third bar, and the music has to start again.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 76, bars 23–28",
        "voices": {
         "upper": "C5:h F5:h~ | F5:q E5:e D5:e E5:h | F5:h A5:h | D5:h. E5:e F5:e | E5:h G5:h | C#5:h. D5:e E5:e",
         "lower": "Bb4:q A4:q A4:q G4:e F4:e | G4:w | F4:h. G4:e A4:e | Bb4:h A4:h | G4:h. F4:e G4:e | A4:h G4:h"
@@ -14051,7 +14451,8 @@
        "signature": -1
       },
       {
-       "say": "Albrechtsberger. The lower voice goes to D in place of F, and the line runs on.",
+       "say": "The lower voice goes to D in place of F, and the line runs on.",
+       "from": "Albrechtsberger’s correction, from G. Nottebohm, Beethovens Studien (1873), p. 76",
        "voices": {
         "upper": "C5:h F5:h~ | F5:q E5:e D5:e E5:h | F5:h A5:h | r:q D5:h E5:e F5:e | E5:h G5:h | r:q C#5:h D5:e E5:e",
         "lower": "Bb4:q A4:q A4:q G4:e F4:e | G4:w | D4:q F4:h G4:e A4:e | Bb4:h A4:h | G4:q E4:h F4:e G4:e | A4:h G4:h"
@@ -14069,6 +14470,7 @@
      "examples": [
       {
        "say": "Beethoven, fugue 5, bars 41 to 44. The upper voice stands still on the C.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 80, bars 41–44",
        "voices": {
         "upper": "B3:w | A3:h D4:h~ | D4:q C4:e B3:e C4:h | Bb3:h. Bb3:q",
         "lower": "D3:h G3:h~ | G3:q F3:e E3:e F3:h | E3:h A3:h~ | A3:q G3:e F3:e G3:h"
@@ -14077,7 +14479,8 @@
        "signature": -1
       },
       {
-       "say": "Albrechtsberger. Quarter notes carry both voices on.",
+       "say": "Quarter notes carry both voices on.",
+       "from": "Albrechtsberger’s correction, from G. Nottebohm, Beethovens Studien (1873), p. 80",
        "voices": {
         "upper": "B3:w | A3:h D4:h~ | D4:q C4:e B3:e C4:q A3:q | Bb3:h. C4:e Bb3:e",
         "lower": "D3:h G3:h~ | G3:q F3:e E3:e F3:q D3:q | E3:h A3:h~ | A3:q G3:e F3:e G3:h"
@@ -14095,6 +14498,7 @@
      "examples": [
       {
        "say": "Beethoven, fugue 7, bars 24 to 27. Three times he writes a run of eighth notes.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 82, bars 24–27",
        "voices": {
         "upper": "F4:h~ F4:e E4:e D4:e C4:e | B3:h C4:q D4:q | E4:h~ E4:e D4:e C4:e B3:e | A3:h D4:h",
         "lower": "D3:h E3:q F3:q | G3:h~ G3:e F3:e E3:e D3:e | C3:h D3:q E3:q | F3:h. E3:e D3:e"
@@ -14103,7 +14507,8 @@
        "signature": -1
       },
       {
-       "say": "Albrechtsberger. The same line in quarter notes.",
+       "say": "The same line in quarter notes.",
+       "from": "Albrechtsberger’s correction, from G. Nottebohm, Beethovens Studien (1873), p. 82",
        "voices": {
         "upper": "F4:q E4:q D4:q C4:q | B3:h C4:q D4:q | E4:q D4:q C4:q B3:q | A3:h D4:h",
         "lower": "D3:h E3:q F3:q | G3:q F3:q E3:q D3:q | C3:h D3:q E3:q | F3:h. E3:e D3:e"
@@ -14195,6 +14600,7 @@
       {
        "good": true,
        "say": "Fux’s first example, whole. He wrote the upper line above the melody in D that you know from first species. In the book the swapped version stands right under it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 177, bars 1–11",
        "rhythm": "h hh qeeqq qqh qeeqq qqh qqh qeeh qqh hh w",
        "start": 4,
        "notes": [
@@ -14249,6 +14655,7 @@
       {
        "good": true,
        "say": "The model that Albrechtsberger wrote for Beethoven. It begins on an octave, which becomes a unison.",
+       "from": "Albrechtsberger, from G. Nottebohm, Beethovens Studien (1873), p. 125, bars 1–5",
        "rhythm": "qqq qeeh qqh hh w",
        "start": 2,
        "notes": [
@@ -14287,6 +14694,7 @@
       {
        "good": true,
        "say": "Fux’s second example. Listen to the melody in the upper voice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 178",
        "voices": {
         "upper": "r:h C5:h~ | C5:h B4:h | A4:h D5:h~ | D5:q C5:q C5:q B4:e A4:e | B4:h E5:h~ | E5:h D5:h~ | D5:q G4:q C5:h~ | C5:h B4:h | C5:w",
         "lower": "C4:w | D4:h G4:h~ | G4:q F4:q F4:q E4:e D4:e | E4:q A3:q A4:h~ | A4:h G4:h | F4:h. E4:e D4:e | E4:h. D4:e C4:e | D4:w | C4:w"
@@ -14297,6 +14705,7 @@
       {
        "good": true,
        "say": "The same piece swapped. That melody is now below, and the lower voice has come out on top.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 178. The voices are swapped.",
        "voices": {
         "upper": "C4:w | D4:h G4:h~ | G4:q F4:q F4:q E4:e D4:e | E4:q A3:q A4:h~ | A4:h G4:h | F4:h. E4:e D4:e | E4:h. D4:e C4:e | D4:w | C4:w",
         "lower": "r:h C4:h~ | C4:h B3:h | A3:h D4:h~ | D4:q C4:q C4:q B3:e A3:e | B3:h E4:h~ | E4:h D4:h~ | D4:q G3:q C4:h~ | C4:h B3:h | C4:w"
@@ -14314,6 +14723,7 @@
      "examples": [
       {
        "say": "The beginning of Beethoven’s exercise. His line is below the cantus firmus.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 128, bars 1–3",
        "rhythm": "qqq qqh hqq",
        "start": 2,
        "notes": [
@@ -14336,6 +14746,7 @@
       },
       {
        "say": "Swapped: the cantus firmus went down an octave, so his line is now above it.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 128",
        "rhythm": "qqq qqh hqq",
        "start": 2,
        "notes": [
@@ -14357,6 +14768,7 @@
       },
       {
        "say": "Then he moved his line down an octave as well. It sounds fine, but it is the first version again, only lower.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 128",
        "rhythm": "qqq qqh hqq",
        "start": 2,
        "notes": [
@@ -14395,7 +14807,8 @@
      ],
      "examples": [
       {
-       "say": "Fux, p. 176. As it stands, there is nothing wrong with this fifth.",
+       "say": "As it stands, there is nothing wrong with this fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 176",
        "voices": {
         "upper": "G4:w | F4:w",
         "lower": "C4:w | D4:w"
@@ -14406,6 +14819,7 @@
       {
        "good": false,
        "say": "The same two bars swapped, as he prints them. Now it begins on a bare fourth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 176",
        "voices": {
         "upper": "C5:w | D5:w",
         "lower": "G4:w | F4:w"
@@ -14419,6 +14833,7 @@
       {
        "good": false,
        "say": "We changed one note in Fux’s example: A instead of F at the beginning of the second bar.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 177, bars 3–5. The first note is ours, and one note is changed.",
        "rhythm": "qeeqq qqh qeeqq",
        "start": 0,
        "notes": [
@@ -14450,6 +14865,7 @@
       {
        "good": true,
        "say": "As Fux wrote it. The third becomes a sixth.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 177, bars 3–5. The first note is ours.",
        "rhythm": "qeeqq qqh qeeqq",
        "start": 0,
        "notes": [
@@ -14488,6 +14904,7 @@
       {
        "good": true,
        "say": "The second bar of Albrechtsberger’s model. The two eighth notes fill the space between a third and a sixth. After the swap the C is the fourth.",
+       "from": "Albrechtsberger, from G. Nottebohm, Beethovens Studien (1873), p. 125, bars 2–3",
        "rhythm": "qeeh qqh",
        "start": 0,
        "notes": [
@@ -14557,7 +14974,8 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux, p. 176. The G is held, and the lower voice moves up to make a fifth. Then the G steps down. The last bar is ours.",
+       "say": "The G is held, and the lower voice moves up to make a fifth. Then the G steps down.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 176. The last bar is ours.",
        "voices": {
         "upper": "r:h G4:h~ | G4:h F4:h | E4:w",
         "lower": "B3:w | C4:h D4:h | C4:w"
@@ -14568,6 +14986,7 @@
       {
        "good": true,
        "say": "Swapped, it is a fourth that steps down, and all is well.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 176. The last bar is ours.",
        "voices": {
         "upper": "B4:w | C5:h D5:h | C5:w",
         "lower": "r:h G4:h~ | G4:h F4:h | E4:w"
@@ -14634,7 +15053,8 @@
      ],
      "examples": [
       {
-       "say": "Fux, p. 176. The upper voice leaps up into the octave.",
+       "say": "The upper voice leaps up into the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 176",
        "voices": {
         "upper": "G4:w | D5:w",
         "lower": "E4:w | D4:w"
@@ -14720,7 +15140,8 @@
      ],
      "examples": [
       {
-       "say": "Fux, p. 177. He goes beyond the octave to show what happens. It begins with a tenth.",
+       "say": "Fux goes beyond the octave to show what happens. It begins with a tenth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 177",
        "voices": {
         "upper": "r:h E5:h~ | E5:h D5:q C5:q | B4:q D5:q E5:q F5:q | G5:h F5:h | E5:w",
         "lower": "C4:w | D4:w~ | D4:h C4:h | B3:w | C4:w"
@@ -14730,6 +15151,7 @@
       },
       {
        "say": "The same with the upper voice an octave lower. The tenth became a third, and the voice is still above. Only where they were within an octave do they cross.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 177",
        "voices": {
         "upper": "r:h E4:h~ | E4:h D4:q C4:q | B3:q D4:q E4:q F4:q | G4:h F4:h | E4:w",
         "lower": "C4:w | D4:w~ | D4:h C4:h | B3:w | C4:w"
@@ -14834,6 +15256,7 @@
       {
        "good": false,
        "say": "We made Albrechtsberger’s model begin on a fifth. After the swap it opens with a fourth.",
+       "from": "After Albrechtsberger, from G. Nottebohm, Beethovens Studien (1873), p. 125, bars 1–5. Two notes changed.",
        "rhythm": "qqq qeeh qqh hh w",
        "start": 2,
        "notes": [
@@ -14868,6 +15291,7 @@
       {
        "good": true,
        "say": "As he wrote it.",
+       "from": "Albrechtsberger, from G. Nottebohm, Beethovens Studien (1873), p. 125, bars 1–5",
        "rhythm": "qqq qeeh qqh hh w",
        "start": 2,
        "notes": [
@@ -17061,6 +17485,9 @@
    "outer": "How do the highest and the lowest voice move?"
   },
   "answers": {
+   "0": "None",
+   "1": "One",
+   "2": "Two",
    "3": "Third",
    "4": "Fourth",
    "5": "Fifth",
@@ -17088,9 +17515,6 @@
    "note2": "The second",
    "note4": "The fourth",
    "noteBoth": "Both",
-   "0": "None",
-   "1": "One",
-   "2": "Two",
    "run": "Goes straight on by step",
    "turn": "Turns back by step",
    "cambiata": "Cambiata",
