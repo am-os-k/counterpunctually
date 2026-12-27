@@ -84,11 +84,11 @@ test('the notes of an example are in the bars that it names, with as many change
 });
 
 test('a source has the same form everywhere', () => {
-  for (const { place, from } of examples) if (from !== undefined) assert.match(from, /\((1725|1901|1873)\), pp?\. \d/, place);
+  for (const { place, from } of examples) if (from !== undefined) assert.match(from, /\((1725|1901|1873|1890)\), pp?\. \d/, place);
 });
 
 test('the rules have other music than the ideas they follow from', () => {
-  const music = ({ notes, cantus }) => JSON.stringify([notes, cantus]);
+  const music = ({ notes, cantus, voices }) => JSON.stringify([notes, cantus, voices]);
   for (const [page, { ideas }] of Object.entries(pages)) {
     if (!ideas) continue;
     const heard = ideas.flatMap((idea) => idea.examples.map(music));

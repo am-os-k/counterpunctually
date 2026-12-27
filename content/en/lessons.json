@@ -107,12 +107,15 @@
    "done": "You have finished first species in three voices. You can fill a bar with a complete chord, and you know when the melody matters more.",
    "steps": {
     "ideas": "Why Fux calls three voices the most perfect.",
-    "examples": "Hear each rule in a good and a bad example. Many of them are by Fux and his pupil.",
+    "examples": "What follows from each idea: every rule in a good and a bad example. Many of them are by Fux and his pupil.",
     "ear": "Name the chord, and how the outer voices move, in pieces by Fux and others.",
     "mistakes": "Fux made up the first three himself: in his book they are proposals by the pupil Joseph. Say where it goes wrong and why, then repair it.",
     "practice": "First add one voice to two of Fux’s, and then write two yourself.",
     "test": "On your own, without help.",
     "more": "More melodies and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "trio2": {
@@ -121,12 +124,15 @@
    "done": "You have finished second species in three voices. You can move one voice through a full chord, and you look a bar ahead while you write.",
    "steps": {
     "ideas": "How a moving voice and a full chord go together.",
-    "examples": "Passing notes over a chord, two fifths that are allowed, and a held close.",
+    "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Hear a passing note between two other voices.",
     "mistakes": "Now a mistake can also be in the weak half of a bar.",
     "practice": "First add the moving voice to two of Fux’s, and then write two voices yourself.",
     "test": "On your own, without help.",
     "more": "More melodies and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "trio3": {
@@ -149,12 +155,15 @@
    "done": "You have finished fourth species in three voices. You can hold a note until it becomes a dissonance, and you know which third note belongs beside it.",
    "steps": {
     "ideas": "Why a held note is only a late one.",
-    "examples": "Which note goes with each dissonance, how to hold and let go, and the close.",
+    "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Name the suspension when there are three voices.",
     "mistakes": "Listen to the first half of each bar.",
     "practice": "First add the held voice, and then write two voices yourself.",
     "test": "On your own, without help.",
     "more": "More melodies, answers and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "trio5": {
@@ -247,11 +256,14 @@
    "done": "You have finished imitation. You can let one voice follow another at any interval, and still keep two independent melodies. This is where fugue and canon begin.",
    "steps": {
     "ideas": "How one voice follows another, and how both stay independent.",
-    "examples": "How to follow, at which interval, and how the two voices fit. Almost all by Fux and Bellermann.",
+    "examples": "What follows from each idea: every rule in examples, almost all by Fux and Bellermann.",
     "mistakes": "Put in by us, in pieces by Fux and Bellermann. Say where it goes wrong and why, then repair it.",
     "practice": "The first voice is given. You write the one that follows.",
     "test": "On your own, without help.",
     "more": "More second voices, both voices, inverted imitation and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "fugue2": {
@@ -260,11 +272,14 @@
    "done": "You have finished simple fugues in two voices. You can answer a theme in its mode, bring it back closer each time, and lead a piece through its closes and home again.",
    "steps": {
     "ideas": "What makes a fugue out of an imitation, and Fux’s method in three rounds.",
-    "examples": "Themes and answers, one of Fux’s fugues taken apart, and Beethoven’s homework with corrections.",
+    "examples": "What follows from each idea, with one of Fux’s fugues taken apart, and Beethoven’s homework with corrections.",
     "mistakes": "First ones that we put into Fux’s fugues, then Beethoven’s own. Say where it goes wrong and why, then repair it.",
     "practice": "Answer two themes, then write a fugue one round at a time.",
     "test": "On your own, without help.",
     "more": "More themes, more rounds, whole fugues and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "swap": {
@@ -7212,6 +7227,195 @@
   "trio-ideas": {
    "title": "The ideas",
    "html": "trio-ideas",
+   "ideas": [
+    {
+     "id": "chord",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Two voices from Fux’s example in F. There are only thirds and sixths, all of them warm.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 91, bars 4–7, without the middle voice",
+       "notes": [
+        "A4",
+        "Bb4",
+        "C5",
+        "A4"
+       ],
+       "cantus": [
+        "F3",
+        "D3",
+        "E3",
+        "F3"
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same with the middle voice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 91, bars 4–7",
+       "voices": {
+        "upper": [
+         "A4",
+         "Bb4",
+         "C5",
+         "A4"
+        ],
+        "middle": [
+         "C4",
+         "F4",
+         "G4",
+         "C4"
+        ],
+        "lower": [
+         "F3",
+         "D3",
+         "E3",
+         "F3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "duets",
+     "marks": [
+      "trioAllSame",
+      "trioHiddenUpper"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "All voices go up. The second bar has D, B and F.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 85",
+       "voices": {
+        "upper": [
+         "E4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "G3",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3"
+        ]
+       },
+       "bars": [
+        2
+       ]
+      },
+      {
+       "say": "The upper two alone.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 85",
+       "notes": [
+        "E4",
+        "F4"
+       ],
+       "cantus": [
+        "G3",
+        "B3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "melody",
+     "marks": [],
+     "examples": [
+      {
+       "say": "The teacher’s own example. In the second bar he has an octave and a third, but no fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 82",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4",
+         "D4",
+         "D4",
+         "C4"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "C4",
+         "A3",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "C3"
+        ]
+       }
+      },
+      {
+       "say": "Joseph’s way. Now the second bar has a full triad.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 83",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4",
+         "D4",
+         "D4",
+         "C4"
+        ],
+        "middle": [
+         "E4",
+         "A3",
+         "G3",
+         "A3",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "C3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "home",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of Fux’s example in C. The upper voice steps down, the middle one steps up, and the lowest one leaps from G to C.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 93, bars 10–12",
+       "voices": {
+        "upper": [
+         "E4",
+         "D4",
+         "C4"
+        ],
+        "middle": [
+         "C4",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "G3",
+         "C3"
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "Why does Fux call writing for three voices the most perfect?",
@@ -7266,7 +7470,7 @@
    ]
   },
   "trio-chords": {
-   "title": "Full chords",
+   "title": "Three voices can sing a whole chord",
    "intro": "With three voices you can have a third and a fifth at the same time. The numbers give the interval of each voice with the lowest one.",
    "rules": [
     {
@@ -7386,23 +7590,46 @@
      ],
      "examples": [
       {
-       "good": false,
-       "say": "The middle voice is a fourth above the lowest one.",
+       "good": true,
+       "say": "In the first bar the upper two are a fourth apart. Both fit the lowest voice, so nothing is wrong.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 91, bars 1–3",
        "voices": {
         "upper": [
-         "E4",
+         "F4",
+         "G4",
+         "A4"
+        ],
+        "middle": [
+         "C4",
+         "C4",
+         "C4"
+        ],
+        "lower": [
+         "F3",
+         "E3",
+         "F3"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "C is a fourth above the lowest voice. Fux has E at the bottom.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 89, bars 2–4. One note changed.",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "middle": [
+         "C4",
          "C4",
          "D4"
         ],
-        "middle": [
-         "G3",
-         "A3",
-         "G3"
-        ],
         "lower": [
-         "C3",
-         "E3",
-         "B2"
+         "F3",
+         "G3",
+         "D3"
         ]
        },
        "bars": [
@@ -7412,27 +7639,6 @@
         "middle",
         "lower"
        ]
-      },
-      {
-       "good": true,
-       "say": "The upper two voices are a fourth apart in the second bar. Both fit the lowest voice.",
-       "voices": {
-        "upper": [
-         "E4",
-         "C4",
-         "D4"
-        ],
-        "middle": [
-         "G3",
-         "G3",
-         "G3"
-        ],
-        "lower": [
-         "C3",
-         "E3",
-         "B2"
-        ]
-       }
       }
      ]
     },
@@ -7500,33 +7706,35 @@
    ]
   },
   "trio-motion": {
-   "title": "Three pairs of voices",
+   "title": "Three voices are three duets",
    "intro": "Three voices make three duets. Cover one voice with your hand, and the other two should still go well together.",
    "rules": [
     {
      "rule": "No parallels in any pair",
      "id": "trio-pairs",
-     "text": "Two fifths or octaves in a row are just as wrong between the upper two voices.",
+     "text": "Two fifths or octaves in a row are just as wrong between the upper two voices. Don’t slip from a false fifth into a real one either.",
      "marks": [
       "trioParallel",
-      "trioTwice"
+      "trioTwice",
+      "trioHiddenUpper"
      ],
      "examples": [
       {
        "good": false,
-       "say": "The upper two voices move from one fifth to the next. Each of them is fine with the lowest voice.",
+       "say": "Bellermann writes “bad” beside this close. The upper two go up from a false fifth into a fifth.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 195",
        "voices": {
         "upper": [
-         "A4",
-         "G4"
+         "D5",
+         "E5"
         ],
         "middle": [
-         "D4",
-         "C4"
+         "G#4",
+         "A4"
         ],
         "lower": [
-         "F3",
-         "E3"
+         "B3",
+         "A3"
         ]
        },
        "bars": [
@@ -7539,19 +7747,20 @@
       },
       {
        "good": true,
-       "say": "The same notes turned round. Now the upper voices are a fourth apart, and that is fine.",
+       "say": "The same notes with the upper voices the other way round. Of all the closes in this mode he calls this the best, even if a modern ear has to get used to it.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 195",
        "voices": {
         "upper": [
-         "D5",
-         "C5"
+         "G#4",
+         "A4"
         ],
         "middle": [
-         "A4",
-         "G4"
+         "D4",
+         "E4"
         ],
         "lower": [
-         "F3",
-         "E3"
+         "B3",
+         "A3"
         ]
        }
       }
@@ -7560,56 +7769,103 @@
     {
      "rule": "Not all in the same direction",
      "id": "trio-together",
-     "text": "It can go well when you arrive on a chord with a sixth. Mostly something goes wrong between two of the voices.",
+     "text": "Mostly something goes wrong between two of the voices. It can go well on chords with a third and a sixth, and better downwards than upwards. In the better composers of the sixteenth century Bellermann finds it almost only downwards.",
      "marks": [
-      "trioAllSame",
-      "trioHiddenUpper"
+      "trioAllSame"
      ],
      "examples": [
       {
        "good": false,
-       "say": "Joseph wrote this beginning. All voices go up, and the upper two leap into a false fifth.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 85",
+       "say": "All voices go down together into the third bar.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 88, bars 7–9. One note changed.",
        "voices": {
         "upper": [
-         "E4",
-         "F4",
-         "E4"
+         "C5",
+         "E5",
+         "D5"
         ],
         "middle": [
-         "G3",
-         "B3",
-         "C4"
+         "A4",
+         "G4",
+         "F4"
         ],
         "lower": [
-         "C3",
-         "D3",
-         "E3"
+         "F3",
+         "G3",
+         "D3"
         ]
        },
        "bars": [
-        2
+        3
        ]
       },
       {
        "good": true,
-       "say": "His teacher’s own beginning. The lowest voice climbs, and the others come down to meet it.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 82",
+       "say": "In Fux’s own version the lowest voice goes up while the others come down.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 88, bars 7–9",
        "voices": {
         "upper": [
+         "C5",
+         "E5",
+         "D5"
+        ],
+        "middle": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "lower": [
+         "F3",
+         "C3",
+         "D3"
+        ]
+       }
+      },
+      {
+       "say": "Thirds and sixths, all of them moving down. Bellermann writes “good” beside it.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 196",
+       "voices": {
+        "upper": [
+         "C5",
+         "B4",
+         "A4",
+         "G4"
+        ],
+        "middle": [
          "G4",
          "F4",
-         "E4"
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "E4",
+         "D4",
+         "C4",
+         "B3"
+        ]
+       }
+      },
+      {
+       "say": "The same upwards. This he calls “less good”.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 196",
+       "voices": {
+        "upper": [
+         "A4",
+         "B4",
+         "C5",
+         "D5"
         ],
         "middle": [
          "E4",
-         "D4",
-         "C4"
+         "F4",
+         "G4",
+         "A4"
         ],
         "lower": [
-         "C3",
-         "D3",
-         "E3"
+         "C4",
+         "D4",
+         "E4",
+         "F4"
         ]
        }
       }
@@ -7618,7 +7874,7 @@
     {
      "rule": "Hidden fifths and octaves",
      "id": "trio-hidden",
-     "text": "The old rule still counts: go into a fifth or octave by contrary or oblique motion. With three voices there is one excuse. The lowest voice leaps a fourth or more, and the other takes a small step. The checker lets that pass, and asks you to look again.",
+     "text": "The old rule still counts: go into a fifth or octave by contrary or oblique motion. With three voices there is one excuse. The lowest voice leaps a fourth or more, and the other takes a small step. Bellermann adds that the leap must bring a full triad. The checker lets the excuse pass, and asks you to look again.",
      "marks": [
       "trioHidden",
       "trioHiddenBass"
@@ -7654,24 +7910,50 @@
        ]
       },
       {
-       "good": true,
-       "say": "They still move together here, but into a third. That is how Fux begins.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 89, bars 1–3",
+       "good": false,
+       "say": "The lowest voice leaps, but it brings only an octave and a fifth. Bellermann calls this just as faulty as with two voices.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 196. The last bar is ours.",
        "voices": {
         "upper": [
-         "F4",
-         "A4",
-         "G4"
+         "D5",
+         "C5",
+         "B4"
         ],
         "middle": [
-         "D4",
-         "C4",
-         "C4"
+         "G4",
+         "G4",
+         "G4"
         ],
         "lower": [
-         "D3",
-         "F3",
-         "E3"
+         "G3",
+         "C3",
+         "G3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same leap, a fourth down, and now there is a full triad: G, B and D. This he allows.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 196",
+       "voices": {
+        "upper": [
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "C4",
+         "B3"
+        ],
+        "lower": [
+         "C4",
+         "G3"
         ]
        }
       }
@@ -7685,32 +7967,29 @@
      "examples": [
       {
        "good": true,
-       "say": "This is Fux’s whole example. The lowest voice climbs step by step, and at the end it falls back home.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 82",
+       "say": "Albrechtsberger’s lowest voice climbs step by step from F to C. The other two begin far above it and come down.",
+       "from": "Albrechtsberger, in G. Saunders, Examples in Strict Counterpoint (1890), p. 61, bars 7–11",
        "voices": {
         "upper": [
+         "D5",
+         "B4",
+         "C5",
          "G4",
-         "F4",
-         "E4",
-         "D4",
-         "D4",
-         "C4"
+         "G4"
         ],
         "middle": [
+         "A4",
+         "G4",
          "E4",
          "D4",
-         "C4",
+         "E4"
+        ],
+        "lower": [
+         "F3",
+         "G3",
          "A3",
          "B3",
          "C4"
-        ],
-        "lower": [
-         "C3",
-         "D3",
-         "E3",
-         "F3",
-         "G3",
-         "C3"
         ]
        }
       }
@@ -7719,7 +7998,7 @@
    ]
   },
   "trio-voices": {
-   "title": "Three singers",
+   "title": "The melody comes before the chord",
    "intro": "Each voice should be a line that someone would like to sing. That includes the middle one.",
    "rules": [
     {
@@ -7861,71 +8140,59 @@
      ]
     },
     {
-     "rule": "Variety in every line",
+     "rule": "An octave, if the line is better for it",
      "id": "trio-variety",
-     "text": "Two versions of the same six bars. Both are correct, but the second middle voice moves more by step and touches A only once. Can you hear why Fux prefers it?",
+     "text": "A bar may do without its fifth when that gives one of the voices a better way. Joseph asks about such a bar, and is told once more that much must be granted to the melody.",
      "marks": [],
      "ear": "Both versions follow the rules, so the app would mark neither. Let your ear decide.",
      "examples": [
       {
        "good": true,
-       "say": "Joseph’s middle voice leaps, and comes back to A. His teacher says that it cannot be rejected.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 83",
+       "say": "Fux’s upper voice moves by step. The second bar has an octave and no fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 88, bars 8–11",
        "voices": {
         "upper": [
+         "E5",
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "middle": [
          "G4",
          "F4",
          "E4",
-         "D4",
-         "D4",
-         "C4"
-        ],
-        "middle": [
-         "E4",
-         "A3",
-         "G3",
-         "A3",
-         "B3",
-         "C4"
+         "D4"
         ],
         "lower": [
          "C3",
          "D3",
-         "E3",
-         "F3",
-         "G3",
-         "C3"
+         "A3",
+         "D3"
         ]
        }
       },
       {
        "good": true,
-       "say": "The teacher’s middle voice comes down by step. He finds this more natural and more varied.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 82",
+       "say": "What Joseph asks for: with A the second bar is a full triad, but the line has to leap down and up again.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 88, bars 8–11. One note changed.",
        "voices": {
         "upper": [
+         "E5",
+         "A4",
+         "C#5",
+         "D5"
+        ],
+        "middle": [
          "G4",
          "F4",
          "E4",
-         "D4",
-         "D4",
-         "C4"
-        ],
-        "middle": [
-         "E4",
-         "D4",
-         "C4",
-         "A3",
-         "B3",
-         "C4"
+         "D4"
         ],
         "lower": [
          "C3",
          "D3",
-         "E3",
-         "F3",
-         "G3",
-         "C3"
+         "A3",
+         "D3"
         ]
        }
       }
@@ -7934,7 +8201,7 @@
    ]
   },
   "trio-ends": {
-   "title": "Beginning and end",
+   "title": "The lowest voice carries the home note",
    "intro": "The first and the last bar make the mode clear, and there the lowest voice has the most to say.",
    "rules": [
     {
@@ -8152,6 +8419,11 @@
     }
    ]
   },
+  "trio-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
+  },
   "trio-more": {
    "title": "Further practice",
    "intro": "“This exercise I commend to you most highly again and again,” says Fux.",
@@ -8172,6 +8444,166 @@
   "trio2-ideas": {
    "title": "The ideas",
    "html": "trio2-ideas",
+   "ideas": [
+    {
+     "id": "carry",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Only the notes on the strong half, from Fux’s example in F.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 98, bars 2–4, without the second half notes",
+       "voices": {
+        "upper": [
+         "E5",
+         "C5",
+         "A4"
+        ],
+        "middle": [
+         "G4",
+         "A4",
+         "F4"
+        ],
+        "lower": [
+         "C3",
+         "F3",
+         "F3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "As Fux wrote it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 98, bars 2–4",
+       "voices": {
+        "upper": [
+         "E5",
+         "D5",
+         "C5",
+         "Bb4",
+         "A4"
+        ],
+        "middle": [
+         "G4",
+         "A4",
+         "F4"
+        ],
+        "lower": [
+         "C3",
+         "F3",
+         "F3"
+        ]
+       },
+       "trio": 2,
+       "moving": "upper"
+      }
+     ]
+    },
+    {
+     "id": "milder",
+     "marks": [
+      "parallelBeats"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Two fifths, with only a leap of a third between them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 97, bars 3–4, without the upper voice",
+       "notes": [
+        "A3",
+        "F3",
+        "G3"
+       ],
+       "cantus": [
+        "D3",
+        "C3"
+       ],
+       "slots": 2,
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "say": "With the upper voice, as Fux writes it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 97, bars 3–4",
+       "voices": {
+        "upper": [
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "A3",
+         "F3",
+         "G3"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 2,
+       "moving": "middle"
+      }
+     ]
+    },
+    {
+     "id": "wait",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Two separate notes in every bar.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 95, bars 9–11. One note changed.",
+       "voices": {
+        "upper": [
+         "A4",
+         "D5",
+         "A4",
+         "C#5",
+         "D5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D4",
+         "A3",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "upper"
+      },
+      {
+       "good": true,
+       "say": "Fux’s own close. The D stays where it is.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 95, bars 9–11",
+       "voices": {
+        "upper": [
+         "A4",
+         "D5",
+         "D5",
+         "C#5",
+         "D5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D4",
+         "A3",
+         "D3"
+        ]
+       },
+       "trio": 2,
+       "moving": "upper"
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "The strong half of a bar has only a third. What can you do?",
@@ -8226,8 +8658,8 @@
    ]
   },
   "trio2-chords": {
-   "title": "What the second note can do",
-   "intro": "The first half note belongs to the chord. The second one can complete it, change it, or pass through.",
+   "title": "The first note carries the chord",
+   "intro": "The second note can complete it, change it, or pass through.",
    "rules": [
     {
      "rule": "Complete the chord",
@@ -8259,6 +8691,40 @@
          "D3",
          "C3",
          "G3"
+        ]
+       },
+       "trio": 2,
+       "moving": "middle"
+      },
+      {
+       "good": true,
+       "say": "In bars 2 and 3 the chord on the strong half has only two different notes. Bellermann puts a star over each note that completes it.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 202",
+       "voices": {
+        "upper": [
+         "Bb4",
+         "A4",
+         "A4",
+         "Bb4",
+         "A4"
+        ],
+        "middle": [
+         "D4",
+         "E4",
+         "F4",
+         "C4",
+         "D4",
+         "F4",
+         "E4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "G3",
+         "F3",
+         "D3",
+         "G3",
+         "A3"
         ]
        },
        "trio": 2,
@@ -8404,7 +8870,7 @@
    ]
   },
   "trio2-beats": {
-   "title": "From one strong half to the next",
+   "title": "A full chord makes the ear milder",
    "intro": "The ear connects the strong halves with each other. Two octaves or fifths there are still a fault, but with three voices there is one more way out.",
    "rules": [
     {
@@ -8417,25 +8883,51 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux’s own example. The middle and the lowest voice make a fifth in each bar, with a leap of a third between them.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 97, bars 3–4",
+       "say": "Bellermann has E with B, and then D with A. The third voice makes the first chord E, G and B.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 202",
        "voices": {
         "upper": [
+         "B4",
+         "G4",
+         "A4",
+         "B4",
+         "C5"
+        ],
+        "middle": [
+         "G4",
          "F4",
          "E4"
         ],
-        "middle": [
-         "A3",
-         "F3",
-         "G3"
-        ],
         "lower": [
-         "D3",
-         "C3"
+         "E4",
+         "D4",
+         "C4"
         ]
        },
        "trio": 2,
-       "moving": "middle"
+       "moving": "upper"
+      },
+      {
+       "good": true,
+       "say": "It can happen in the lowest voice as well.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 202",
+       "voices": {
+        "upper": [
+         "G4",
+         "A4"
+        ],
+        "middle": [
+         "E4",
+         "F4"
+        ],
+        "lower": [
+         "C4",
+         "E4",
+         "D4"
+        ]
+       },
+       "trio": 2,
+       "moving": "lower"
       }
      ]
     },
@@ -8504,7 +8996,7 @@
    ]
   },
   "trio2-ends": {
-   "title": "Beginning and end",
+   "title": "At the close, one note is worth waiting for",
    "intro": "The moving voice may come in late, and at the close it may hold back.",
    "rules": [
     {
@@ -8672,6 +9164,57 @@
        },
        "trio": 2,
        "moving": "lower"
+      },
+      {
+       "good": true,
+       "say": "Bellermann writes “good” beside this one. The voices are as close as they can be.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 203",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F#4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "A3",
+         "D4",
+         "D4",
+         "C#4",
+         "D4"
+        ]
+       },
+       "trio": 2,
+       "moving": "lower"
+      },
+      {
+       "say": "“Not good”, he writes here. The melody is an octave higher, and the diminished chord falls apart.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 203",
+       "voices": {
+        "upper": [
+         "F5",
+         "E5",
+         "D5"
+        ],
+        "middle": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "lower": [
+         "A3",
+         "D4",
+         "D4",
+         "C#4",
+         "D4"
+        ]
+       },
+       "trio": 2,
+       "moving": "lower"
       }
      ]
     },
@@ -8712,6 +9255,11 @@
      ]
     }
    ]
+  },
+  "trio2-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "trio2-more": {
    "title": "Further practice",
@@ -9337,6 +9885,159 @@
   "trio4-ideas": {
    "title": "The ideas",
    "html": "trio4-ideas",
+   "ideas": [
+    {
+     "id": "plain",
+     "marks": [],
+     "examples": [
+      {
+       "say": "“Without ligature”, says the heading.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 103",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4",
+         "D4",
+         "C4"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "C4",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3",
+         "G3",
+         "C3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "“With ligature.” The middle voice makes a ninth, a seventh and a fourth, one after the other.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 103",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4",
+         "D4",
+         "C4"
+        ],
+        "middle": [
+         "E4",
+         "E4",
+         "D4",
+         "D4",
+         "C4",
+         "C4",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3",
+         "G3",
+         "C3"
+        ]
+       },
+       "trio": 4,
+       "moving": "middle"
+      }
+     ]
+    },
+    {
+     "id": "after",
+     "marks": [
+      "heldParallel"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Behind the held D there are two octaves.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 105. The last bar is ours.",
+       "notes": [
+        "D5",
+        "D5",
+        "C5",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "A3"
+       ],
+       "slots": "held",
+       "bars": [
+        1,
+        3
+       ]
+      },
+      {
+       "say": "Behind the held A there are two fifths.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 105. The last bar is ours.",
+       "notes": [
+        "A4",
+        "A4",
+        "G4",
+        "G4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "B3"
+       ],
+       "slots": "held"
+      }
+     ]
+    },
+    {
+     "id": "chain",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Three seconds in a row, each of them released downwards.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 219",
+       "voices": {
+        "upper": [
+         "C5",
+         "D5",
+         "C5",
+         "B4",
+         "A4"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "E4",
+         "E4",
+         "E4"
+        ],
+        "lower": [
+         "A3",
+         "C4",
+         "C4",
+         "B3",
+         "B3",
+         "A3",
+         "A3",
+         "G#3",
+         "A3"
+        ]
+       },
+       "trio": 4,
+       "moving": "lower"
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "What is a held note, in Fux’s words?",
@@ -9391,7 +10092,7 @@
    ]
   },
   "trio4-chords": {
-   "title": "Which notes belong together",
+   "title": "The third voice sings as if nothing were held",
    "intro": "Beside each held dissonance there is a third voice. Bellermann goes through them one by one, and the names of the intervals count from the lowest voice.",
    "rules": [
     {
@@ -9453,6 +10154,39 @@
          "F3"
         ]
        },
+       "trio": 4,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "The middle voice has D already, so nobody waits for it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 106, bars 5–7. One note changed.",
+       "voices": {
+        "upper": [
+         "B4",
+         "E5",
+         "E5",
+         "D5",
+         "D5"
+        ],
+        "middle": [
+         "G4",
+         "D4",
+         "A4"
+        ],
+        "lower": [
+         "E3",
+         "F3",
+         "F3"
+        ]
+       },
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper",
+        "middle"
+       ],
        "trio": 4,
        "moving": "upper"
       }
@@ -9527,60 +10261,85 @@
     {
      "rule": "A ninth with a third",
      "id": "trio4-with9",
-     "text": "The ninth steps down to the octave. With a third beside it that sounds full. With the fifth it stays empty, and Bellermann asks you to avoid that altogether.",
+     "text": "The ninth steps down to the octave. With a third beside it that sounds full. With the sixth it sounds much less well, and with the fifth it is empty. Bellermann asks you to avoid that altogether.",
      "marks": [
       "trio4Ninth"
      ],
      "examples": [
       {
        "good": true,
-       "say": "Bellermann, with C held over B♭.",
-       "from": "Bellermann, Der Contrapunkt (1901), p. 224, bars 3–5",
+       "say": "“Good”, with the third.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 217. The last bar is ours.",
        "voices": {
         "upper": [
-         "E4",
-         "D4",
-         "G4"
+         "G4",
+         "D5",
+         "D5",
+         "C5",
+         "C5"
         ],
         "middle": [
-         "C4",
-         "C4",
-         "Bb3",
-         "Bb3"
+         "D4",
+         "E4",
+         "F4"
         ],
         "lower": [
-         "A3",
-         "Bb3",
-         "G3"
+         "B3",
+         "C4",
+         "A3"
         ]
        },
        "trio": 4,
-       "moving": "middle"
+       "moving": "upper"
+      },
+      {
+       "say": "With the sixth. “Not very good.”",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 217. The last bar is ours.",
+       "voices": {
+        "upper": [
+         "G4",
+         "D5",
+         "D5",
+         "C5",
+         "C5"
+        ],
+        "middle": [
+         "G4",
+         "A4",
+         "F4"
+        ],
+        "lower": [
+         "B3",
+         "C4",
+         "A3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
       },
       {
        "good": false,
-       "say": "The same ninth with a fifth. No third is heard in the whole bar.",
-       "from": "After Bellermann, Der Contrapunkt (1901), p. 224, bars 3–5. Two notes changed.",
+       "say": "With the fifth. “Empty.”",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 217. The last bar is ours.",
        "voices": {
         "upper": [
-         "F4",
-         "F4",
-         "G4"
+         "G4",
+         "D5",
+         "D5",
+         "C5",
+         "C5"
         ],
         "middle": [
-         "C4",
-         "C4",
-         "Bb3",
-         "Bb3"
+         "G4",
+         "G4",
+         "F4"
         ],
         "lower": [
-         "A3",
-         "Bb3",
-         "G3"
+         "B3",
+         "C4",
+         "A3"
         ]
        },
-       "trio": 4,
-       "moving": "middle",
        "bars": [
         2
        ],
@@ -9588,7 +10347,9 @@
         "upper",
         "middle",
         "lower"
-       ]
+       ],
+       "trio": 4,
+       "moving": "upper"
       }
      ]
     },
@@ -9631,41 +10392,43 @@
       },
       {
        "good": false,
-       "say": "A seventh under the upper voice. It steps down into an octave, and that is forbidden in every kind of music, says Bellermann.",
+       "say": "“Bad.” B in the lowest voice makes a seventh with A, and steps down into an octave. Bellermann says that this is forbidden in all music with several voices.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 219. The last bar is ours.",
        "voices": {
         "upper": [
-         "E4",
-         "F4",
+         "B4",
+         "C5",
          "A4"
         ],
         "middle": [
-         "B3",
-         "D4",
-         "C4"
+         "G4",
+         "A4",
+         "F4"
         ],
         "lower": [
          "G3",
-         "G3",
-         "F3",
-         "F3"
+         "B3",
+         "B3",
+         "A3",
+         "D4"
         ]
        },
-       "trio": 4,
-       "moving": "lower",
        "bars": [
         2
        ],
        "wrong": [
-        "upper",
+        "middle",
         "lower"
-       ]
+       ],
+       "trio": 4,
+       "moving": "lower"
       }
      ]
     }
    ]
   },
   "trio4-holding": {
-   "title": "Hold and let go",
+   "title": "A dissonance is as good as what follows it",
    "intro": "Prepare, hold, step down. A third voice changes nothing in that order, but it gives you one new freedom.",
    "rules": [
     {
@@ -9678,12 +10441,11 @@
      "examples": [
       {
        "good": true,
-       "say": "The beginning of Fux’s answer in Phrygian. The held E comes down by a leap, because it is a consonance. The C becomes a fourth and steps down.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 109, bars 1–4. Two notes changed.",
+       "say": "From Bellermann’s answer in C. The C is there before the bar line, becomes a seventh and steps down.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 226, bars 2–4",
        "voices": {
         "upper": [
-         "E5",
-         "E5",
+         "G4",
          "C5",
          "C5",
          "B4",
@@ -9691,15 +10453,13 @@
         ],
         "middle": [
          "E4",
-         "C4",
-         "D4",
+         "F4",
          "G4"
         ],
         "lower": [
-         "E3",
-         "A3",
-         "G3",
-         "E3"
+         "C4",
+         "D4",
+         "E4"
         ]
        },
        "trio": 4,
@@ -9707,37 +10467,35 @@
       },
       {
        "good": false,
-       "say": "The C is struck and not held. It takes the listener by surprise.",
+       "say": "E is struck against F, and nothing has prepared the listener for it. Fux holds a D here.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 109, bars 5–7. One note changed.",
        "voices": {
         "upper": [
-         "E5",
-         "E5",
-         "D5",
-         "C5",
-         "B4",
-         "B4"
-        ],
-        "middle": [
-         "E4",
-         "B3",
-         "D4",
+         "A3",
+         "A4",
          "G4"
         ],
+        "middle": [
+         "A3",
+         "D4",
+         "E4",
+         "C4",
+         "C4"
+        ],
         "lower": [
-         "E3",
-         "G3",
-         "G3",
+         "F3",
+         "F3",
          "E3"
         ]
        },
-       "trio": 4,
-       "moving": "upper",
        "bars": [
-        3
+        2
        ],
        "wrong": [
-        "upper"
-       ]
+        "middle"
+       ],
+       "trio": 4,
+       "moving": "middle"
       }
      ]
     },
@@ -9751,59 +10509,61 @@
      "examples": [
       {
        "good": true,
-       "say": "From Bellermann’s answer in C. The C becomes a seventh, and steps down to B.",
-       "from": "After Bellermann, Der Contrapunkt (1901), p. 226, bars 2–4. One note changed.",
+       "say": "From Fux’s answer in E. The D becomes a seventh, and steps down to C.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 109, bars 6–8",
        "voices": {
         "upper": [
-         "E4",
-         "F4",
-         "G4"
+         "C5",
+         "D5",
+         "D5",
+         "C5",
+         "C5"
         ],
         "middle": [
-         "C4",
-         "C4",
-         "B3",
-         "C4"
+         "A4",
+         "G4",
+         "E4"
         ],
         "lower": [
-         "C3",
-         "D3",
-         "E3"
+         "F3",
+         "E3",
+         "C3"
         ]
        },
        "trio": 4,
-       "moving": "middle"
+       "moving": "upper"
       },
       {
        "good": false,
-       "say": "The line steps up from the seventh.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 108, bars 3–5. Two notes changed.",
+       "say": "Here the line leaps away from the seventh.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 109, bars 6–8. One note changed.",
        "voices": {
         "upper": [
-         "G4",
-         "F4",
-         "Bb4"
+         "C5",
+         "D5",
+         "D5",
+         "B4",
+         "C5"
         ],
         "middle": [
-         "C4",
-         "C4",
-         "D4",
-         "D4"
+         "A4",
+         "G4",
+         "E4"
         ],
         "lower": [
+         "F3",
          "E3",
-         "D3",
-         "G3"
+         "C3"
         ]
        },
-       "trio": 4,
-       "moving": "middle",
        "bars": [
         2
        ],
        "wrong": [
-        "middle"
-       ]
+        "upper"
+       ],
+       "trio": 4,
+       "moving": "upper"
       }
      ]
     },
@@ -9879,6 +10639,72 @@
        "wrong": [
         "upper"
        ]
+      },
+      {
+       "good": true,
+       "say": "Bellermann likes this best just before a close. The C is a fourth twice over the G that stays.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 226, bars 9–12",
+       "voices": {
+        "upper": [
+         "A4",
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "C5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "F3",
+         "G3",
+         "G3",
+         "C4"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
+      },
+      {
+       "say": "Aloysius shows how far this can go, and calls it most elegant. Exercises are stricter, so there the checker would mark some of these notes.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 107. The last bar is ours.",
+       "voices": {
+        "upper": [
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "B4",
+         "A4",
+         "A4",
+         "G4",
+         "G4"
+        ],
+        "middle": [
+         "B3",
+         "E4",
+         "D4",
+         "C4",
+         "B3",
+         "C4"
+        ],
+        "lower": [
+         "G3",
+         "G3",
+         "G3",
+         "G3",
+         "G3",
+         "C3"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
       }
      ]
     },
@@ -9892,28 +10718,27 @@
      "examples": [
       {
        "good": false,
-       "say": "E over E, a ninth, and then D over D. The two octaves are still there.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 105. The middle voice is ours.",
+       "say": "“Bad.” The D is an octave, then a ninth, and then the voices meet on C, an octave again. Bellermann calls what lies behind it very ugly.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 217. The last bar is ours.",
        "voices": {
         "upper": [
-         "E5",
-         "E5",
+         "A4",
          "D5",
-         "D5"
+         "D5",
+         "C5",
+         "C5"
         ],
         "middle": [
-         "G4",
          "F4",
-         "A4"
+         "E4",
+         "F4"
         ],
         "lower": [
-         "E3",
-         "D3",
-         "F3"
+         "D4",
+         "C4",
+         "A3"
         ]
        },
-       "trio": 4,
-       "moving": "upper",
        "bars": [
         1,
         2
@@ -9921,39 +10746,42 @@
        "wrong": [
         "upper",
         "lower"
-       ]
+       ],
+       "trio": 4,
+       "moving": "upper"
       },
       {
        "good": true,
-       "say": "A over D, a sixth, and then G over C. Good authors accept these fifths, says Aloysius.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 105. The middle voice is ours.",
+       "say": "“Good.” This ninth comes from a tenth, and the lowest voice goes up to meet it.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 217. The last bar is ours.",
        "voices": {
         "upper": [
-         "A4",
-         "A4",
          "G4",
-         "G4"
+         "A4",
+         "A4"
         ],
         "middle": [
-         "F4",
          "E4",
-         "D4"
+         "G4",
+         "G4",
+         "F4",
+         "F4"
         ],
         "lower": [
-         "D3",
          "C3",
-         "B2"
+         "F3",
+         "D3"
         ]
        },
        "trio": 4,
-       "moving": "upper"
+       "moving": "middle"
       }
      ]
     }
    ]
   },
   "trio4-ends": {
-   "title": "Beginning and end",
+   "title": "A chain of delays pulls towards the close",
    "intro": "The held line comes in late, and it ends with the most famous dissonance of all.",
    "rules": [
     {
@@ -10007,19 +10835,19 @@
      "examples": [
       {
        "good": true,
-       "say": "The close of Fux’s second example, with a seventh.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 108, bars 9–11",
+       "say": "A close by Bellermann, with a seventh.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 224, bars 9–11",
        "voices": {
         "upper": [
-         "A4",
-         "G4",
-         "F#4"
-        ],
-        "middle": [
          "D4",
          "D4",
          "C#4",
          "D4"
+        ],
+        "middle": [
+         "A3",
+         "G3",
+         "A3"
         ],
         "lower": [
          "F3",
@@ -10028,7 +10856,7 @@
         ]
        },
        "trio": 4,
-       "moving": "middle"
+       "moving": "upper"
       },
       {
        "good": true,
@@ -10058,6 +10886,11 @@
      ]
     }
    ]
+  },
+  "trio4-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "trio4-more": {
    "title": "Further practice",
@@ -14405,6 +15238,98 @@
   "imitation-ideas": {
    "title": "The ideas",
    "html": "imitation-ideas",
+   "ideas": [
+    {
+     "id": "learn",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The upper voice sings two bars alone. Then the lower one begins on the same D.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 287, bars 1–8",
+       "voices": {
+        "upper": "D4:w | A4:h. G4:q | F4:q D4:q D5:h~ | D5:h C5:h~ | C5:h Bb4:h~ | Bb4:q A4:q A4:q G4:e F4:e | G4:w | F4:w",
+        "lower": "r:w | r:w | D4:w | A4:h. G4:q | F4:q E4:q D4:q E4:q | F4:q C4:q F4:h~ | F4:h E4:h | F4:w"
+       },
+       "leads": "upper",
+       "signature": -1
+      },
+      {
+       "say": "Listen for the moment when the lower voice comes in.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 294, without the lowest voice",
+       "leads": "upper",
+       "voices": {
+        "upper": "B3:h D4:h | C4:q B3:q A3:h | G3:h r:q E4:q",
+        "lower": "r:w | r:h A3:h | B3:h A3:h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "shape",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The lower voice follows a third below.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 1–7",
+       "voices": {
+        "upper": "E4:h. F4:q | G4:h A4:h~ | A4:q G4:q A4:q B4:q | C5:h D5:h~ | D5:q C5:q B4:q G4:q | A4:w | G4:w",
+        "lower": "r:w | C4:h. D4:q | E4:h F4:h~ | F4:q E4:q F4:q G4:q | A4:h G4:h~ | G4:h F#4:h | G4:w"
+       },
+       "leads": "upper"
+      }
+     ]
+    },
+    {
+     "id": "two",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s example at the fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 142, bars 1–9",
+       "voices": {
+        "upper": "r:w | r:h D4:h | A4:h G4:q F#4:q | G4:w | r:h B4:h | E4:h A4:h | D4:h G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "G3:w | D4:h C4:q B3:q | C4:h D4:h | B3:h E4:h | A3:h D4:h | G3:h C4:h~ | C4:h B3:h | A3:w | G3:w"
+       },
+       "leads": "lower"
+      }
+     ]
+    },
+    {
+     "id": "promise",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The last bars of Fux’s first example. The lower voice rests in the third bar here, and comes back.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 140, bars 5–11",
+       "voices": {
+        "upper": "A4:q B4:q C5:q A4:q | B4:h E5:h | D5:h C5:h | B4:h A4:h~ | A4:h G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "F#4:h A4:h | G4:w | r:h E5:h | D5:h C5:h | B4:w | A4:w | G4:w"
+       },
+       "part": "end"
+      }
+     ]
+    },
+    {
+     "id": "end",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The last three bars of a piece in A.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 5–7",
+       "voices": {
+        "upper": "C5:h. B4:e A4:e | B4:w | A4:w",
+        "lower": "A4:q E4:q A4:h~ | A4:h G#4:h | A4:w"
+       },
+       "part": "end"
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "How much of the first voice does the second have to imitate?",
@@ -14449,7 +15374,7 @@
    ]
   },
   "imitation-entering": {
-   "title": "Following",
+   "title": "First you learn it, then you recognise it",
    "intro": "One voice begins. The other follows, and you can hear that it sings the same thing. The notes that both voices share are coloured.",
    "rules": [
     {
@@ -14581,7 +15506,7 @@
    ]
   },
   "imitation-intervals": {
-   "title": "At any interval",
+   "title": "The shape counts, not the exact notes",
    "intro": "Fux wrote an example for every interval from the unison to the octave, and Bellermann wrote one or more for each.",
    "rules": [
     {
@@ -14687,7 +15612,7 @@
    ]
   },
   "imitation-together": {
-   "title": "Both voices together",
+   "title": "One idea, but still two voices",
    "intro": "While the second voice copies, the first one sings on. From here on it is counterpoint as you know it, with a free rhythm in both voices.",
    "rules": [
     {
@@ -14871,7 +15796,7 @@
    ]
   },
   "imitation-lines": {
-   "title": "Each voice by itself",
+   "title": "A rest is a promise",
    "intro": "The rules for a single melody still hold in both voices. These are the ones that imitation adds.",
    "rules": [
     {
@@ -14943,7 +15868,7 @@
    ]
   },
   "imitation-ends": {
-   "title": "The end",
+   "title": "You decide where it ends",
    "intro": "Imitation has no cantus firmus to tell you where the end is. You prepare it yourself.",
    "rules": [
     {
@@ -15027,6 +15952,11 @@
     }
    ]
   },
+  "imitation-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
+  },
   "imitation-more": {
    "title": "Further practice",
    "intro": "Every exercise here has an answer by Fux or Bellermann. Yours doesn’t have to look like theirs.",
@@ -15040,6 +15970,131 @@
   "fugue2-ideas": {
    "title": "The ideas",
    "html": "fugue2-ideas",
+   "ideas": [
+    {
+     "id": "home",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "A theme in the mode on F, and Bellermann’s answer. First you hear F and C, and then C and F.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 310",
+       "voices": {
+        "upper": "F4:w | C5:w | B4:h C5:q D5:q | E5:h D5:h | C5:w | r:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | C4:w | F4:w | E4:h F4:q G4:q | A4:h G4:h | F4:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F4:w C5:w B4:h C5:q D5:q E5:h D5:h C5:h",
+        "answer": "C4:w F4:w E4:h F4:q G4:q A4:h G4:h F4:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 40
+        }
+       }
+      },
+      {
+       "say": "An exact copy, a fourth lower. It leaps from C to G and needs an F sharp.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 310",
+       "voices": {
+        "upper": "F4:w | C5:w | B4:h C5:q D5:q | E5:h D5:h | C5:w | r:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | C4:w | G4:w | F#4:h G4:q A4:q | B4:h A4:h | G4:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F4:w C5:w B4:h C5:q D5:q E5:h D5:h C5:h",
+        "answer": "C4:w F4:w E4:h F4:q G4:q A4:h G4:h F4:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 40
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "closer",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s fugue in the mode on F. The second voice waits for three bars.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 150, bars 1–11",
+       "voices": {
+        "upper": "r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w | C4:h E4:h~ | E4:h D4:q C4:q | B3:h C4:h~ | C4:h B3:h | C4:h B3:q A3:q",
+        "lower": "F3:w | E3:h F3:h | G3:w | F3:h E3:q F3:q | G3:q F3:q E3:q C3:q | F3:h G3:h | A3:h. G3:q | F3:w | G3:h F3:q E3:q | D3:w | C3:w"
+       },
+       "leads": "lower",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 1,
+        "last": false,
+        "enters": {
+         "upper": 24,
+         "lower": 0
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "The end of the same fugue. Now it waits for one bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 150, bars 21–30",
+       "voices": {
+        "upper": "A3:w | r:w | C4:w | B3:h C4:h | D4:w | C4:h A3:h | Bb3:h. A3:e G3:e | A3:h G3:q F3:q | G3:w | F3:w",
+        "lower": "A2:w | F3:w | E3:h F3:h | G3:w | F3:h G3:h | A3:q G3:q F3:q E3:q | D3:h E3:h | F3:q C3:q F3:h~ | F3:h E3:h | F3:w"
+       },
+       "leads": "lower",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 3,
+        "last": true,
+        "enters": {
+         "upper": 16,
+         "lower": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "journey",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s whole fugue in the mode on C. The closes are in bars 10, 19 and 27.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 153, bars 1–27",
+       "voices": {
+        "upper": "G4:w | A4:h C5:h | B4:h A4:h | G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:q B4:q A4:q G4:q | A4:w | G4:w | r:w | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:h C5:h~ | C5:q B4:q A4:q G4:q | F4:h E4:h~ | E4:h D4:h | E4:w | G4:w | A4:h C5:h | B4:h A4:h | G4:w | A4:h G4:q F4:q | G4:q C4:q C5:h~ | C5:h B4:h | C5:w",
+        "lower": "r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:q G3:q G4:h~ | G4:h F#4:h | G4:h G3:h | A3:h C4:h | B3:h A3:h | G3:h A3:q B3:q | C4:h. B3:q | A3:h. B3:e C4:e | D4:h C4:h | D4:h E4:h | F4:w | E4:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:h F4:h~ | F4:q E4:q D4:q C4:q | D4:w | C4:w"
+       },
+       "leads": "upper",
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "whole": true,
+        "enters": {
+         "upper": 0,
+         "lower": 24
+        }
+       }
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "What does a fugue keep that an imitation can let go?",
@@ -15094,7 +16149,7 @@
    ]
   },
   "fugue2-answer": {
-   "title": "Theme and answer",
+   "title": "The answer keeps the home",
    "intro": "Before you write a fugue you need a theme that fits its mode, and the right answer to it. The theme and its answer are coloured.",
    "rules": [
     {
@@ -15371,7 +16426,7 @@
    ]
   },
   "fugue2-rounds": {
-   "title": "A fugue taken apart",
+   "title": "Each round comes closer",
    "intro": "This is Fux’s first fugue, in the mode on D. We go through it round by round. The theme is coloured each time it comes.",
    "rules": [
     {
@@ -15518,7 +16573,7 @@
    ]
   },
   "fugue2-closes": {
-   "title": "Closes and entries",
+   "title": "The closes make a journey",
    "intro": "The closes divide a fugue into rounds, and the entries after them begin something new. These are the places where you can lose the listener.",
    "rules": [
     {
@@ -15532,22 +16587,22 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux in the mode on C. The first round closes on G. The F sharp leads there.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 153, bars 1–10",
+       "say": "Fux in the mode on A. The first round closes on E. F steps down to it, and D steps up.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 151, bars 1–12",
        "voices": {
-        "upper": "G4:w | A4:h C5:h | B4:h A4:h | G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:q B4:q A4:q G4:q | A4:w | G4:w",
-        "lower": "r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:q G3:q G4:h~ | G4:h F#4:h | G4:w"
+        "upper": "E4:w | F4:w | E4:h A4:h~ | A4:h G4:h | F4:w | E4:h C4:q D4:q | E4:q F4:q G4:h~ | G4:h F4:q E4:q | F4:w | E4:q D4:q E4:h~ | E4:h D4:h | E4:h B3:h",
+        "lower": "r:w | r:w | r:w | r:w | r:w | A3:w | C4:w | B3:h E4:h~ | E4:h D4:h | C4:q B3:q A3:q G3:q | F3:w | E3:w"
        },
        "leads": "upper",
-       "final": "C",
+       "final": "A",
        "fugue": {
-        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
-        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "theme": "E4:w F4:w E4:h A4:w G4:h F4:w E4:h",
+        "answer": "A3:w C4:w B3:h E4:w D4:h C4:q B3:q",
         "round": 1,
         "last": false,
         "enters": {
          "upper": 0,
-         "lower": 24
+         "lower": 40
         }
        }
       },
@@ -15700,7 +16755,7 @@
    ]
   },
   "fugue2-beethoven": {
-   "title": "Beethoven’s homework",
+   "title": "You learn it by doing it often",
    "intro": "Albrechtsberger let the young Beethoven write eleven fugues for two voices and corrected them. Here are four places, first as Beethoven wrote them and then as Albrechtsberger changed them. Gustav Nottebohm published both in 1873, with his remarks.",
    "rules": [
     {
@@ -15818,6 +16873,11 @@
      ]
     }
    ]
+  },
+  "fugue2-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "fugue2-more": {
    "title": "Further practice",
