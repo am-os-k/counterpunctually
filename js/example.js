@@ -1,6 +1,6 @@
 // A short piece of music on a card, with a play button. Used in lessons and in quizzes.
 
-import { $$, el, store } from './page.js';
+import { el } from './page.js';
 import { ui, t } from './content.js';
 import { note, interval } from './music.js';
 import { bestClef, leapMark } from './melody.js';
@@ -12,47 +12,15 @@ import * as imitation from './imitation.js';
 import * as harmony from './harmony.js';
 import { withSwap, swapPicture } from './swap.js';
 import { Score } from './score.js';
-import { playNotes, silence, loadChosen, chooseSound, joinTies, quarters } from './sound.js';
-
-const settings = { sound: 'piano', bpm: 86, ...store.get('settings', {}) };
-let stop = () => {};
-export const stopExample = () => stop();
+import { notesFrom, newPlaces } from './sound.js';
+import { play as playPiece, playAgain, stopPlaying, speedControl, soundControl } from './player.js';
 
 // The speed and the sound are the same everywhere, also in the exercises.
-let replay = () => {};
-function speedControl(hymn) {
-  const text = () => t('bpm', { bpm: quarters(settings.bpm, hymn) });
-  const slider = Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2, value: settings.bpm });
-  slider.setAttribute('aria-label', t('tempo'));
-  slider.oninput = () => {
-    settings.bpm = Number(slider.value);
-    $$('.tempo').forEach((other) => {
-      other.firstChild.value = settings.bpm;
-      other.show();
-    });
-  };
-  slider.onchange = () => {
-    store.set('settings', { ...store.get('settings', {}), bpm: settings.bpm });
-    replay();
-  };
-  const label = el('label', 'tempo', slider, el('output'));
-  label.show = () => {
-    label.lastChild.textContent = text();
-    slider.setAttribute('aria-valuetext', text());
-  };
-  label.show();
-  return label;
-}
-function soundControl() {
+const newSpeed = (hymn) => speedControl(el('label', 'tempo', Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2 }), el('output')), hymn);
+function newSounds() {
   const list = el('select', 'sound', ...['piano', 'organ', 'harpsichord', 'recorder'].map((name) => new Option(ui[name], name)));
   list.setAttribute('aria-label', ui.sound);
-  list.value = settings.sound;
-  list.onchange = async () => {
-    const worked = await chooseSound(settings, list.value);
-    $$('select.sound').forEach((other) => (other.value = settings.sound));
-    if (worked) store.set('settings', { ...store.get('settings', {}), sound: settings.sound });
-  };
-  return list;
+  return soundControl(list);
 }
 
 // notes: the line. cantus: the given one, if there are two. below: the line is the lower voice. bars: the ones to show in red.
@@ -132,16 +100,16 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   });
   if (turned) {
     turned.setAttribute('aria-pressed', false);
-    turned.onclick = () => { turned.setAttribute('aria-pressed', turned.getAttribute('aria-pressed') === 'false'); replay(); };
+    turned.onclick = () => { turned.setAttribute('aria-pressed', turned.getAttribute('aria-pressed') === 'false'); playAgain(); };
   }
   const score = new Score(box);
   let playing = null, chosen = null; // places in the line
-  const controls = el('div', 'controls', speedControl(hymn), soundControl());
+  const controls = el('div', 'controls', newSpeed(hymn), newSounds());
   controls.hidden = true;
   // The mark that moves along follows the voice with the most notes.
   const timeOf = (slot) => (hymn ? harmony.timeOf(hymn, slot) : slot.bar + slot.at);
   const startOf = (i) => timeOf(places[i]);
-  const lead = pair || hymn ? [...places.keys()].sort((a, b) => startOf(a) - startOf(b)).filter((i, k, all) => !k || startOf(i) > startOf(all[k - 1])) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
+  const lead = pair || hymn ? newPlaces(places.length, startOf) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
   const firstOf = (bar) => lead.find((i) => places[i].bar === bar);
 
   const draw = () => score.draw({
@@ -165,44 +133,36 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   });
 
   // from: the bar to begin with, counted from 0.
-  async function play(from = 0) {
-    stop();
+  function play(from = 0) {
+    stopPlaying();
     controls.hidden = false;
-    const timers = [];
-    let stopped = false;
-    const mine = stop = () => {
-      stopped = true;
-      timers.forEach(clearTimeout);
-      silence();
-      playing = null;
-      button.textContent = '▶';
-      button.setAttribute('aria-label', ui.play);
-      if (box.isConnected) draw();
-      stop = replay = () => {};
-    };
-    replay = () => play(places[playing].bar);
     playing = firstOf(from);
     button.textContent = '■';
     button.setAttribute('aria-label', ui.stop);
     draw();
-    try { await loadChosen(settings); } catch { return mine(); }
-    if (stopped) return;
-    const length = 240 / quarters(settings.bpm, hymn); // of a whole note
-    const sung = turned?.getAttribute('aria-pressed') === 'true' ? line.map(both.move) : line;
     const begin = hymn ? Math.max(hymn.begin, from * hymn.span) : from;
-    const sounds = [
-      // A note that is held into the first bar begins there.
-      ...joinTies(sung.map((n, i) => (!n || places[i].bar < from ? null : { midi: n.midi, at: (startOf(i) - begin) * length, length: places[i].length * length })), ties.map((tie, i) => tie && places[i - 1].bar >= from)),
-      ...(given ?? []).map((n, bar) => ({ midi: n.midi, at: (bar - from) * length, length })).slice(from),
-    ];
-    playNotes(settings.sound, sounds).catch(mine);
-    lead.filter((i) => places[i].bar >= from).forEach((i) => timers.push(setTimeout(() => { playing = i; draw(); score.center(i); }, (startOf(i) - begin) * length * 1000)));
-    timers.push(setTimeout(mine, ((hymn ? hymn.end : places.at(-1).bar + 1) - begin) * length * 1000));
+    return playPiece({
+      chorale: Boolean(hymn),
+      notes: () => [
+        ...notesFrom(begin, turned?.getAttribute('aria-pressed') === 'true' ? line.map(both.move) : line, places, ties, timeOf),
+        ...notesFrom(begin, given ?? [], (given ?? []).map((_, bar) => ({ bar, at: 0, length: 1 }))),
+      ],
+      steps: lead.filter((i) => places[i].bar >= from).map((i) => ({ place: i, at: startOf(i) - begin })),
+      show(i) { playing = i; draw(); score.center(i); },
+      end: (hymn ? hymn.end : places.at(-1).bar + 1) - begin,
+      again: () => play(places[playing].bar),
+      stopped() {
+        playing = null;
+        button.textContent = '▶';
+        button.setAttribute('aria-label', ui.play);
+        if (box.isConnected) draw();
+      },
+    });
   }
-  button.onclick = () => (playing === null ? play() : stop());
+  button.onclick = () => (playing === null ? play() : stopPlaying());
 
   function choose(bar) {
-    stop();
+    stopPlaying();
     chosen = firstOf(bar);
     controls.hidden = false;
     draw();

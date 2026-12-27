@@ -7,7 +7,8 @@ import { makeQuestions, problemOf, CHOICES } from './quiz.js';
 import { makeHeard, pairsOf, KINDS } from './listen.js';
 import { interval, pretty } from './music.js';
 import { motion } from './species1.js';
-import { makeExample, stopExample } from './example.js';
+import { makeExample } from './example.js';
+import { stopPlaying } from './player.js';
 
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
@@ -62,7 +63,7 @@ function why({ lower, upper, answer }) {
 }
 
 function draw() {
-  stopExample();
+  stopPlaying();
   if (!left.length) {
     markPassed(quiz.id);
     drawPath(quiz);

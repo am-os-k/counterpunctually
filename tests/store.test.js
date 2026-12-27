@@ -103,7 +103,7 @@ test('files of every format still open, and the newest format is written as in i
   const newest = JSON.parse(files.find((text) => JSON.parse(text).format === FORMAT)).entries;
   for (const text of files) assert.deepEqual(readBackup(text), newest);
   const kinds = (code) => new Set([...code.matchAll(/store\.set\('([a-z]+)/g)].map((m) => m[1]));
-  const written = new Set(['page', 'content', 'app', 'lesson', 'quizpage', 'mine'].flatMap((name) => [...kinds(readFileSync(new URL(`../js/${name}.js`, import.meta.url), 'utf8'))]));
+  const written = new Set(['page', 'content', 'app', 'lesson', 'quizpage', 'mine', 'settings'].flatMap((name) => [...kinds(readFileSync(new URL(`../js/${name}.js`, import.meta.url), 'utf8'))]));
   // A new kind of piece needs no new format, because older versions keep it as it is. Those that came after the example:
   const later = ['melody'];
   assert.deepEqual([...written].sort(), [...new Set(Object.keys(newest).map((key) => key.split('.')[0])), ...later].sort(), 'the example has every kind of piece the app writes');

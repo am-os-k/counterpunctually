@@ -163,3 +163,18 @@ export function joinTies(notes, ties) {
   });
   return joined;
 }
+
+// When a place comes, in whole notes from the beginning of the first bar.
+const timeIn = ({ bar, at }) => bar + at;
+
+// What a line sounds like from a moment on: { midi, at, length }[]. What is still sounding then is played from there on.
+export function notesFrom(start, line, slots, ties = [], timeOf = timeIn) {
+  const cut = slots.map((slot, i) => {
+    const begin = Math.max(timeOf(slot), start), end = timeOf(slot) + slot.length;
+    return line[i] && end > begin ? { midi: line[i].midi, at: begin - start, length: end - begin } : null;
+  });
+  return joinTies(cut, cut.map((_, i) => ties[i] && Boolean(cut[i - 1])));
+}
+
+// The places where something new begins, in whichever voice, from left to right. timeOf(i) says when.
+export const newPlaces = (count, timeOf) => Array.from({ length: count }, (_, i) => i).sort((a, b) => timeOf(a) - timeOf(b)).filter((i, k, all) => !k || timeOf(i) > timeOf(all[k - 1]));

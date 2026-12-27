@@ -22,7 +22,9 @@ import { makeDrill, allFound, guessBar, guessReason, showNext, showAll, remarksI
 import { Score } from './score.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { toMidi, toMusicXml } from './export.js';
-import { playNotes, silence, loadChosen, chooseSound, joinTies, quarters } from './sound.js';
+import { playNotes, notesFrom, newPlaces, quarters } from './sound.js';
+import { play, playAgain, stopPlaying, speedControl, soundControl } from './player.js';
+import { settings, keep } from './settings.js';
 import { $, $$, store, el, fill, addressOf, giveFile, isDrill, markPassed, startPage } from './page.js';
 import { ui, words, lessons, faulty, byFux, bellermann, inOrder, byId, openItem, stepOf, titleOf, titleOfPage, ruleLink, ruleSource, onward, t } from './content.js';
 import { addMelody, canKeep } from './mine.js';
@@ -122,9 +124,6 @@ const inRange = (n, i) => rangeAt(i)[0].step <= n.step && n.step <= rangeAt(i)[1
 
 
 // ---------------------------------------------------------- what is stored
-
-const settings = { mode: 'guided', hints: true, piano: true, sound: 'piano', bpm: 86, midi: false, midiName: '', ...store.get('settings', {}) };
-const saveSettings = () => store.set('settings', settings);
 
 // Practice gives help, the test gives none. In further practice you choose.
 const { id: step, about: stepAbout, items: stepItems } = stepOf(chosen);
@@ -558,8 +557,6 @@ function drawAndShowPanel() {
 
 // --------------------------------------------------------------- playback
 
-let timers = [];
-
 // The voices you hear, with three staves or more. Each one can be switched on and off.
 // With voices that can be swapped you begin with the line as you write it: both versions at once run in octaves.
 const heard = new Set(ex.swapped ? ['own', 'cantus'] : ex.names);
@@ -581,34 +578,23 @@ function sound(bars, voice = 'both', length = 1.3) {
   return playNotes(settings.sound, notes).catch(() => notify(t('soundFailed')));
 }
 
-// Everything from this place to the end. length: how long a bar lasts.
-function soundFrom(first, length) {
+// Everything from a moment to the end, in whole notes.
+function notesOf(start) {
+  const l = shownLine();
   if (trio) {
-    const start = startOf(first), l = shownLine(), { starts, tracks } = shown();
-    const notes = piece().voices.flatMap((given, voice) => {
+    const { starts, tracks } = shown();
+    return piece().voices.flatMap((given, voice) => {
       if (!heard.has(ex.names[voice])) return [];
-      const from = starts[voice], line = from === undefined ? given : tracks[voice].map((_, i) => l[from + i]);
-      // Whatever is still sounding at the start is played from there on.
-      const cut = tracks[voice].map((slot, i) => {
-        const begin = Math.max(timeOf(slot), start), end = timeOf(slot) + slot.length;
-        return line[i] && end > begin ? { midi: line[i].midi, at: begin - start, length: end - begin } : null;
-      });
-      const held = (inTwo || inChorale) && from === undefined ? threeRules.givenTies(shown(), voice) : line.map((_, i) => from !== undefined && tied(l, from + i));
-      return joinTies(cut, held.map((tie, i) => tie && Boolean(cut[i - 1])));
+      const from = starts[voice], own = from !== undefined;
+      const ties = own ? tracks[voice].map((_, i) => tied(l, from + i)) : inTwo || inChorale ? threeRules.givenTies(shown(), voice) : [];
+      return notesFrom(start, own ? tracks[voice].map((_, i) => l[from + i]) : given, tracks[voice], ties, timeOf);
     });
-    return playNotes(settings.sound, notes.map((n) => ({ midi: n.midi, at: n.at * length, length: n.length * length }))).catch(() => notify(t('soundFailed')));
   }
-  const [own, given] = ex.above ? ['upper', 'lower'] : ['lower', 'upper'];
-  const start = startOf(first);
-  const l = shownLine(), slots = places(), ties = l.map((_, i) => tied(l, i));
-  const sung = (pitch) => {
-    const written = l.map((n, i) => (n && slots[i].bar + slots[i].at >= start ? { midi: pitch(n).midi, at: slots[i].bar + slots[i].at, length: slots[i].length } : null));
-    return joinTies(written, ties.map((tie, i) => tie && Boolean(written[i - 1])));
-  };
-  const cantus = (ex.cantus ?? []).map((n, bar) => ({ midi: n.midi, at: Math.max(bar, start), length: bar + 1 - Math.max(bar, start) }));
+  const [own, given] = ex.above ? ['upper', 'lower'] : ['lower', 'upper'], ties = l.map((_, i) => tied(l, i));
+  const sung = (pitch) => notesFrom(start, l.map((n) => n && pitch(n)), places(), ties);
   const plays = ex.swapped ? (voice) => heard.has(voice) : (voice) => playVoice !== (voice === 'own' ? given : own);
-  const notes = [...(plays('own') ? sung((n) => n) : []), ...(plays('cantus') ? cantus : []), ...(ex.swapped && plays('swapped') ? sung(ex.move) : [])].filter((n) => n && n.at >= start && n.length > 0);
-  return playNotes(settings.sound, notes.map((n) => ({ midi: n.midi, at: (n.at - start) * length, length: n.length * length }))).catch(() => notify(t('soundFailed')));
+  return [...(plays('own') ? sung((n) => n) : []), ...(plays('cantus') && ex.cantus ? notesFrom(start, ex.cantus, ex.cantus.map((_, bar) => ({ bar, at: 0, length: 1 }))) : []),
+    ...(ex.swapped && plays('swapped') ? sung(ex.move) : [])];
 }
 // When a place comes, in whole notes from the beginning of the first bar.
 const timeOf = (slot) => (inChorale ? harmony.timeOf(ex, slot) : slot.bar + slot.at);
@@ -617,50 +603,31 @@ const startOf = (i) => (inChorale ? timeOf(places()[i]) : places()[i].bar ? plac
 
 let playVoice = 'both';
 
-// How long a whole note lasts, in seconds.
-const barLength = () => 240 / quarters(settings.bpm, inChorale);
-
-// from: the bar to begin with. loopFrom: where a loop goes back to.
-async function startPlaying(from = 0, loopFrom = from) {
+// from: the place to begin with. loopFrom: where a loop goes back to.
+function startPlaying(from = 0, loopFrom = from) {
   stopPlaying();
-  const length = barLength();
   // The mark that moves along follows the line. In three voices that is the one with the most notes.
   // In imitation it goes to every new note of yours, in whichever voice.
-  const track = inTwo || inChorale ? [...places().keys()].sort((a, b) => startOf(a) - startOf(b)).filter((i, k, all) => !k || startOf(i) > startOf(all[k - 1])) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving));
-  const first = trio ? track.find((i) => startOf(i) >= startOf(from)) : from;
-  const bars = track.filter((i) => i >= first);
+  const track = inTwo || inChorale ? newPlaces(places().length, startOf) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving));
+  const first = trio ? track.find((i) => startOf(i) >= startOf(from)) : from, start = startOf(first);
   state.playing = first;
   drawPlay();
-  const token = (startPlaying.token = {});
   notify(t('loading'));
-  try { await loadChosen(settings); } catch { stopPlaying(); return notify(t('soundFailed')); }
-  notify('');
-  if (startPlaying.token !== token) return; // stopped while loading
-  soundFrom(first, length);
-  bars.forEach((bar) => timers.push(setTimeout(() => {
-    state.playing = bar;
-    drawScore();
-    score.center(bar);
-  }, (timeOf(places()[bar]) - startOf(first)) * length * 1000)));
-  state.loopFrom = loopFrom;
-  timers.push(setTimeout(() => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()), ((ex.end ?? places().at(-1).bar + 1) - startOf(first)) * length * 1000));
-}
-
-function stopPlaying() {
-  startPlaying.token = null;
-  timers.forEach(clearTimeout);
-  timers = [];
-  silence();
-  if (state.playing === null) return;
-  state.playing = null;
-  drawScore();
-  drawPlay();
+  play({
+    chorale: inChorale,
+    notes: () => notesOf(start),
+    steps: track.filter((i) => i >= first).map((i) => ({ place: i, at: timeOf(places()[i]) - start })),
+    show(i) { state.playing = i; drawScore(); score.center(i); },
+    end: (ex.end ?? places().at(-1).bar + 1) - start,
+    ended: () => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()),
+    again: () => startPlaying(state.playing, loopFrom),
+    loaded: () => notify(''),
+    failed: () => notify(t('soundFailed')),
+    stopped() { state.playing = null; drawScore(); drawPlay(); },
+  });
 }
 
 const playFrom = () => (wholeBar() ? barStart(state.selected) : state.selected);
-
-// After a change of speed or voice: carry on from the bar that is playing.
-const replay = () => state.playing !== null && startPlaying(state.playing, state.loopFrom);
 
 const togglePlaying = () => (state.playing === null ? startPlaying() : stopPlaying());
 
@@ -1547,10 +1514,7 @@ $$('#modes button').forEach((b) => (b.onclick = () => {
   stopPlaying();
   dropBlocked();
   mode = b.dataset.mode;
-  if (step === 'more') {
-    settings.mode = mode;
-    saveSettings();
-  }
+  if (step === 'more') keep({ mode });
   notify('');
   Object.assign(state, { result: null, view: 'mine' });
   showTop(false);
@@ -1576,7 +1540,7 @@ $$('#voices button').forEach((b) => (b.onclick = () => {
   else if (switches && !heard.delete(playVoice)) heard.add(playVoice);
   if (switches && !heard.size) switches.forEach((voice) => heard.add(voice)); // silence is no choice
   drawControls();
-  replay();
+  playAgain();
 }));
 $('#rest').onclick = writeRest;
 $('#dot').onclick = setDot;
@@ -1592,28 +1556,13 @@ $('#check').onclick = () => (finding() ? sayHere() : looking() ? $('[data-view=m
 $('#revert').onclick = revert;
 $('#play').onclick = togglePlaying;
 
-const showBpm = () => {
-  $('#bpm-text').textContent = t('bpm', { bpm: quarters(settings.bpm, inChorale) });
-  $('#bpm').setAttribute('aria-valuetext', $('#bpm-text').textContent);
-};
-$('#bpm').value = settings.bpm;
-$('#bpm').oninput = (e) => { settings.bpm = Number(e.target.value); showBpm(); };
-$('#bpm').onchange = () => { saveSettings(); replay(); };
-$('#bpm').setAttribute('aria-label', t('tempo'));
-showBpm();
-$('#sound').value = settings.sound;
-$('#sound').onchange = async (e) => {
-  const worked = await chooseSound(settings, e.target.value);
-  $('#sound').value = settings.sound;
-  if (!worked) return notify(t('soundFailed'));
-  saveSettings();
-  if (state.playing === null) sound([state.explain]);
-};
+speedControl($('.tempo'), inChorale);
+soundControl($('#sound'), { chosen: () => state.playing === null && sound([state.explain]), failed: () => notify(t('soundFailed')) });
 $('#hints').checked = settings.hints;
-$('#hints').onchange = (e) => { settings.hints = e.target.checked; saveSettings(); draw(); };
+$('#hints').onchange = (e) => { keep({ hints: e.target.checked }); draw(); };
 $('#to-before').onclick = () => move(-1);
 $('#to-after').onclick = () => move(1);
-$('#fold').onclick = () => { settings.piano = !settings.piano; saveSettings(); drawControls(); };
+$('#fold').onclick = () => { keep({ piano: !settings.piano }); drawControls(); };
 
 document.addEventListener('keydown', (e) => {
   if ($('#dialog').open || e.target.matches('select, input[type=text]')) return;
@@ -1745,8 +1694,7 @@ async function startMidi() {
   } catch {
     return notify(t('midiDenied'));
   }
-  settings.midi = true;
-  saveSettings();
+  keep({ midi: true });
   $('#midi-connect').hidden = true;
   $('#midi').hidden = false;
   fillMidiList();
@@ -1754,8 +1702,7 @@ async function startMidi() {
 $('#midi-connect').onclick = startMidi;
 $('#midi').onchange = () => {
   const chosen = midiInputs().find((i) => i.id === $('#midi').value);
-  settings.midiName = chosen ? chosen.name : null; // null means: switched off on purpose
-  saveSettings();
+  keep({ midiName: chosen ? chosen.name : null }); // null means: switched off on purpose
   useMidi();
 };
 

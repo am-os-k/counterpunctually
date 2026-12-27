@@ -3,7 +3,8 @@
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
 import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, t } from './content.js';
 import { drawPath } from './path.js';
-import { makeExample, stopExample } from './example.js';
+import { makeExample } from './example.js';
+import { stopPlaying } from './player.js';
 import { addMelody, noClose, removeMelody } from './mine.js';
 import { pretty } from './music.js';
 
@@ -45,7 +46,7 @@ function ownCard(data) {
   const gone = el('p', 'soft', ui.mineRemoved, ' ', back);
   gone.hidden = true;
   const show = (there) => { example.node.hidden = !there; gone.hidden = there; };
-  remove.onclick = () => { stopExample(); removeMelody(data); show(false); back.focus(); };
+  remove.onclick = () => { stopPlaying(); removeMelody(data); show(false); back.focus(); };
   back.onclick = () => { addMelody(data.notes); show(true); example.draw(); remove.focus(); };
   example.node.append(
     el('p', 'say write', el('strong', '', ui.modeNames[data.final]), ...(clash ? [] : lines.map(lineButton)), remove),
