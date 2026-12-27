@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.59.1 (27 December 2026)
+
+- Organ and recorder: low notes no longer begin out of tune. The recorded pipes took up to a quarter of a second to find their pitch, and that part is now skipped. A note also stops sooner, so that it doesn't sound through the next one.
+- When you change the speed or stop, a note that was about to begin is no longer heard for a moment.
+
 ## 0.59.0 (27 December 2026)
 
 - Three voices (first, second and fourth species), imitation and two-voice fugue: Ideas now tells you why, and Rules shows what follows from each idea, with more of Bellermann's own good and bad examples.
