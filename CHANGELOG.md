@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.58.0 (27 December 2026)
+
+- Third to fifth species: Ideas now tells you why, and Rules shows what follows from each idea, with many of Bellermann's own good and bad examples, and good ones by Beethoven in fourth species.
+
 ## 0.57.0 (27 December 2026)
 
 - Second species: Ideas now tells you why, in four ideas, and Rules shows what follows from each of them. With good and bad examples by Bellermann, and a place where he and Fux disagree.
