@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.53.1 (27 December 2026)
+
+- First species in two voices: a remark on three or more perfect consonances in a row. The lesson says so too.
+
 ## 0.53.0 (26 December 2026)
 
 - On a phone held sideways, the speed stands beside Options wherever the other buttons leave room. In exercises with note lengths, and often with three or four voices, it stays in Options.
