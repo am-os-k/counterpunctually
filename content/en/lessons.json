@@ -73,12 +73,15 @@
    "done": "You have finished fourth species. You can prepare a dissonance, hold it and release it, you hear the simpler piece behind it, and you have written chains of suspensions above and below a melody.",
    "steps": {
     "ideas": "What a suspension is, and a question that Fux could not answer.",
-    "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Name the held notes and suspensions, in lines by Fux and others.",
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
     "practice": "Hold notes over the bar line against Fux’s melodies.",
     "test": "On your own, without help.",
     "more": "More melodies and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "species5": {
@@ -5190,6 +5193,196 @@
   "species4-ideas": {
    "title": "The ideas",
    "html": "species4-ideas",
+   "ideas": [
+    {
+     "id": "delay",
+     "marks": [],
+     "examples": [
+      {
+       "say": "First without the delay: both voices come down in thirds.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 70",
+       "notes": [
+        "G4",
+        "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "C4",
+        "B3",
+        "A3"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now each note of the line is held a little longer. Every third becomes a fourth first.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 70",
+       "notes": [
+        "G4",
+        "G4",
+        "F4",
+        "F4",
+        "E4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "C4",
+        "B3",
+        "A3"
+       ],
+       "slots": "held"
+      }
+     ]
+    },
+    {
+     "id": "release",
+     "marks": [
+      "resolution"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The dissonance is released upwards. Fux forbids this.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 73",
+       "notes": [
+        "F4",
+        "F4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held",
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "say": "The same without the delay: three thirds, and nothing wrong with them.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 73",
+       "notes": [
+        "F4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "D4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hides",
+     "marks": [
+      "heldParallel",
+      "parallelPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Fux marks this as bad: an octave, a ninth and an octave.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 71. The last bar is ours.",
+       "notes": [
+        "E5",
+        "E5",
+        "D5",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "B3"
+       ],
+       "slots": "held",
+       "bars": [
+        1,
+        3
+       ]
+      },
+      {
+       "good": false,
+       "say": "The same without the delay. Now you see the octaves.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 71",
+       "notes": [
+        "E5",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "id": "last",
+     "marks": [
+      "closeHeldAbove"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of Joseph’s line in D. C♯ comes half a bar late.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 9–11",
+       "notes": [
+        "D5",
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held"
+      }
+     ]
+    },
+    {
+     "id": "price",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From Joseph’s line in D: the third bar is free.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 4–7",
+       "notes": [
+        "Bb4",
+        "Bb4",
+        "G4",
+        "A4",
+        "C5",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "G4",
+        "F4",
+        "A4"
+       ],
+       "slots": "held"
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "What is a held note, according to Fux?",
@@ -5244,7 +5437,7 @@
    ]
   },
   "species4-holding": {
-   "title": "Holding a note",
+   "title": "A dissonance can be a delay",
    "intro": "You hold a note by playing it again after the bar line. The two halves are joined by a bow and sound as one long note.",
    "rules": [
     {
@@ -5341,20 +5534,24 @@
      "examples": [
       {
        "good": false,
-       "say": "The held note is a second before the bar line.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 74, bars 4–6. One note changed.",
+       "say": "Bellermann shows what goes wrong with this melody. C is a fourth before the bar line, so it can’t be held. No other note would work either, so in such melodies the checker doesn’t ask for a suspension at the close.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 177",
        "notes": [
-        "Bb4",
-        "Bb4",
-        "A4",
-        "A4"
+        "A3",
+        "A3",
+        "C4",
+        "C4",
+        "B3",
+        "C4"
        ],
        "cantus": [
+        "E4",
+        "F4",
         "D4",
-        "G4",
-        "F4"
+        "C4"
        ],
        "slots": "held",
+       "below": true,
        "bars": [
         3,
         4
@@ -5382,7 +5579,7 @@
    ]
   },
   "species4-release": {
-   "title": "The way out",
+   "title": "The beauty is in the release",
    "intro": "The held dissonance has only one way to go: down by step, to a consonance.",
    "rules": [
     {
@@ -5395,66 +5592,23 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux’s chain of fourths and thirds.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 70",
+       "say": "Beethoven, in an exercise from his lessons: a seventh goes to a sixth, then a fourth to a third.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 26, bars 6–9",
        "notes": [
-        "G4",
-        "G4",
-        "F4",
-        "F4",
-        "E4",
-        "E4",
-        "D4",
-        "C4"
+        "D5",
+        "D5",
+        "C5",
+        "C5",
+        "B4",
+        "A4"
        ],
        "cantus": [
-        "E4",
-        "D4",
-        "C4",
-        "B3",
-        "A3"
-       ],
-       "slots": "held"
-      },
-      {
-       "good": true,
-       "say": "The same with the delay taken away. This is what lies behind it.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 70",
-       "notes": [
-        "G4",
         "F4",
         "E4",
-        "D4",
-        "C4"
-       ],
-       "cantus": [
-        "E4",
-        "D4",
-        "C4",
-        "B3",
-        "A3"
-       ]
-      },
-      {
-       "good": false,
-       "say": "Joseph’s question: why not up? Fux forbids it, but he calls the question harder than the Gordian knot.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 73",
-       "notes": [
-        "F4",
-        "F4",
         "G4",
         "F4"
        ],
-       "cantus": [
-        "D4",
-        "E4",
-        "D4"
-       ],
-       "slots": "held",
-       "bars": [
-        2,
-        3
-       ]
+       "slots": "held"
       },
       {
        "good": false,
@@ -5575,8 +5729,8 @@
    ]
   },
   "species4-behind": {
-   "title": "What lies behind it",
-   "intro": "Take the delay away, and you see the simpler piece behind the suspensions. That one has to be good as well.",
+   "title": "A delay hides nothing",
+   "intro": "Take the delay away and look at the simpler piece. That one has to be good as well.",
    "rules": [
     {
      "rule": "No octaves behind a held note",
@@ -5589,18 +5743,18 @@
      "examples": [
       {
        "good": false,
-       "say": "Fux marks this as bad: an octave, a ninth and an octave.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 71. The last bar is ours.",
+       "say": "Bellermann writes “altogether bad” beside this: an octave, a ninth and an octave.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 176. The last bar is ours.",
        "notes": [
-        "E5",
-        "E5",
-        "D5",
-        "D5"
-       ],
-       "cantus": [
+        "E4",
         "E4",
         "D4",
-        "B3"
+        "D4"
+       ],
+       "cantus": [
+        "E3",
+        "D3",
+        "B2"
        ],
        "slots": "held",
        "bars": [
@@ -5609,36 +5763,19 @@
        ]
       },
       {
-       "good": false,
-       "say": "The same without the delay. Now you see the octaves.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 71",
+       "good": true,
+       "say": "This one he allows, as an exception. The ninth comes from a tenth, so without the delay the voices move in opposite directions.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 176. The last bar is ours.",
        "notes": [
-        "E5",
-        "D5"
-       ],
-       "cantus": [
         "E4",
+        "E4",
+        "D4",
         "D4"
        ],
-       "bars": [
-        1,
-        2
-       ]
-      },
-      {
-       "good": true,
-       "say": "And this as good. If you start from a tenth, the simpler piece is good, and so is the suspension.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 71. The last bar is ours.",
-       "notes": [
-        "E5",
-        "E5",
-        "D5",
-        "D5"
-       ],
        "cantus": [
-        "C4",
-        "D4",
-        "B3"
+        "C3",
+        "D3",
+        "B2"
        ],
        "slots": "held"
       }
@@ -5647,14 +5784,40 @@
     {
      "rule": "Not the same interval all the time",
      "id": "row",
-     "text": "Three fifths in the weak halves still sound like a row of fifths. The checker marks this as worth another look.",
+     "text": "The held note only delays, so the ear joins the weak halves. The checker marks three in a row as worth another look.",
      "marks": [
       "heldRow"
      ],
      "examples": [
       {
        "good": false,
-       "say": "The line comes down in fifths.",
+       "say": "Octaves in three weak halves. Bellermann writes “bad” beside it.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 178",
+       "notes": [
+        "D5",
+        "D5",
+        "F5",
+        "F5",
+        "A5",
+        "A5"
+       ],
+       "cantus": [
+        "D4",
+        "F4",
+        "A4",
+        "F4"
+       ],
+       "slots": "held",
+       "bars": [
+        1,
+        3,
+        5
+       ]
+      },
+      {
+       "good": false,
+       "say": "Fifths in three weak halves. Beside this he writes “not very good”.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 178",
        "notes": [
         "C5",
         "C5",
@@ -5678,7 +5841,8 @@
       },
       {
        "good": true,
-       "say": "Upwards it is different. Here the fifths are in the strong halves, and Bellermann finds them not unpleasant.",
+       "say": "Upwards it is different. The fifths are in the strong halves, and what lies behind them is a row of sixths. He calls this good, as long as you don’t do it too often.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 178. The last bar is ours.",
        "notes": [
         "A4",
         "A4",
@@ -5700,8 +5864,8 @@
    ]
   },
   "species4-ends": {
-   "title": "Beginning and ending",
-   "intro": "The most important suspension is the last one. It delays the leading note, just before the line comes home.",
+   "title": "The last delay means most",
+   "intro": "Find the last suspension first. It delays the leading note, just before the line comes home.",
    "rules": [
     {
      "rule": "Hold the home note over",
@@ -5714,35 +5878,35 @@
      "examples": [
       {
        "good": true,
-       "say": "Above: the seventh releases into the leading note, and then comes home.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 9–11",
+       "say": "Above: the seventh releases into the leading note, and then comes home. From Bellermann’s line in C.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 181, bars 9–11",
        "notes": [
-        "D5",
-        "D5",
-        "C#5",
-        "D5"
+        "C5",
+        "C5",
+        "B4",
+        "C5"
        ],
        "cantus": [
-        "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
        ],
        "slots": "held"
       },
       {
        "good": true,
        "say": "Below: a second, a minor third and the unison.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 9–11",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 181, bars 9–11",
        "notes": [
-        "D4",
-        "D4",
-        "C#4",
-        "D4"
+        "C4",
+        "C4",
+        "B3",
+        "C4"
        ],
        "cantus": [
-        "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
        ],
        "slots": "held",
        "below": true
@@ -5750,16 +5914,17 @@
       {
        "good": false,
        "say": "The leading note is there, but nothing holds it back.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 181, bars 9–11. Two notes changed.",
        "notes": [
+        "G4",
         "A4",
         "B4",
-        "C#5",
-        "D5"
+        "C5"
        ],
        "cantus": [
-        "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
        ],
        "slots": "held",
        "bars": [
@@ -5821,7 +5986,7 @@
    ]
   },
   "species4-free": {
-   "title": "When to hold, and when not",
+   "title": "Hold, but not at any price",
    "intro": "“Is every single bar to be given its ligature?” asks Joseph. “Altogether, wherever it can be,” says his teacher.",
    "rules": [
     {
@@ -5879,27 +6044,32 @@
      "examples": [
       {
        "good": true,
-       "say": "From Joseph’s line in D. The third bar is free. His teacher asks about it, and Joseph says that he wanted to avoid “a hateful repetition”.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 74, bars 4–7",
+       "say": "Beethoven lets go for one bar. That way he reaches the D he needs for the last suspension.",
+       "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 26, bars 8–11",
        "notes": [
-        "Bb4",
-        "Bb4",
-        "G4",
+        "B4",
         "A4",
-        "C5",
-        "C5"
+        "D5",
+        "D5",
+        "C#5",
+        "D5"
        ],
        "cantus": [
-        "D4",
         "G4",
         "F4",
-        "A4"
+        "E4",
+        "D4"
        ],
        "slots": "held"
       }
      ]
     }
    ]
+  },
+  "species4-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "species4-more": {
    "title": "Further practice",
