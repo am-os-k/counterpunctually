@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.55.1 (27 December 2026)
+
+- The code is tidied: one shared part plays the music, the exercise page is split by kind of exercise, and the species share the basic test for parallel fifths and octaves. Nothing changes in the app.
+
 ## 0.55.0 (27 December 2026)
 
 - Most examples now come from Fux, Bellermann or Beethoven, and each of those says under the notes which book, page and bars it is from. Many of the wrong ones are a historical passage with one note changed.
