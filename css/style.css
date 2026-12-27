@@ -350,6 +350,8 @@ th:last-child, td:last-child { padding-right: 0; }
 .example .write { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .example .write strong { margin-right: 6px; }
 .example .say { grid-column: 1 / -1; padding: 0 14px 12px 0; margin: 0 !important; }
+.example .say:has(+ .from) { padding-bottom: 2px; }
+.example .from { grid-column: 1 / -1; padding: 0 14px 12px 0; margin: 0 !important; color: var(--soft); font-size: 0.85rem; }
 .questions { padding: 18px 20px; margin-top: 34px; }
 .question { margin-top: 20px; }
 .question h3 { font-size: 1rem; margin: 0 0 8px; }
@@ -379,7 +381,7 @@ th:last-child, td:last-child { padding-right: 0; }
   .steps:has(a:nth-child(7)) a[aria-current] .name { overflow: hidden; text-overflow: ellipsis; }
   .steps a:not([aria-current]) .name { display: none; }
   #path { margin-bottom: 8px; }
-  .example .say { padding: 0 12px 10px; }
+  .example .say, .example .from { padding: 0 12px 10px; }
   #lesson h1 { font-size: 1.35rem; margin-top: 4px; }
 }
 

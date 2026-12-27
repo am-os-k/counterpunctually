@@ -17,6 +17,7 @@ const examples = [];
 function exampleCard(data) {
   const example = makeExample({ ...data, side: data.good === undefined ? null : el('strong', data.good ? 'good' : 'bad', data.good ? ui.soundsRight : ui.soundsWrong) });
   example.node.append(el('p', 'say', data.say));
+  if (data.from) example.node.append(el('p', 'from', data.from)); // where the notes come from
   examples.push(example);
   return example.node;
 }
