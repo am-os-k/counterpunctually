@@ -129,7 +129,7 @@ const saveSettings = () => store.set('settings', settings);
 // Practice gives help, the test gives none. In further practice you choose.
 const { id: step, about: stepAbout, items: stepItems } = stepOf(chosen);
 const MODES = { practice: ['guided', 'practice'], test: ['test'] }[step] ?? ['guided', 'practice', 'test'];
-let mode = drill ? 'drill' : step === 'practice' ? chosen.start ?? 'guided' : step === 'test' ? 'test' : settings.mode;
+let mode = drill ? 'drill' : step === 'practice' ? chosen.opens ?? 'guided' : step === 'test' ? 'test' : settings.mode;
 
 const florids = inTwo ? imitation : trio ? three5 : florid; // where lines with mixed lengths are stored and written
 const LENGTH = mixed ? florids.cellsOf(ex) : fixedPlaces.length; // of a line as it is stored
@@ -1070,7 +1070,7 @@ function trioParts(i, heading, back) {
   if (!marks.mistakes.some(here)) {
     const notes = [...new Set([...chord].reverse().filter(Boolean).map(pretty))].join(', ');
     const place = bar === 0 ? 'trioFirst' : bar === ex.cantus.length - 1 ? 'trioLast' : bar === ex.cantus.length - 2 ? 'trioClose' : null;
-    const special = ex.moving < 0 || !full ? null : trio === 5 && voice === ex.moving ? mixedPlace(l, i, chord, from) : ex.trio === 4 && voice === ex.moving ? heldPlace(l, i, chord) : bar === ex.cantus.length - 2 && tied(l, three.placeOf(ex, ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from?.step - n.step === 1 ? 'trio3Cambiata' : 'trio3Passing') : null;
+    const special = ex.moving < 0 || !full ? null : trio === 5 && voice === ex.moving ? mixedPlace(l, i, chord, from) : ex.trio === 4 && voice === ex.moving ? heldPlace(l, i, chord) : bar === ex.cantus.length - 2 && tied(l, three.placeOf(shown(), ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from?.step - n.step === 1 ? 'trio3Cambiata' : 'trio3Passing') : null;
     parts.push(el('p', '', special ? words.place[special] : full ? fill(words.chord[three.chordKind(chord)], { notes }) : words.chord.open, full && !special && place ? ' ' + words.place[place] : ''));
     if (from && !tied(l, i)) parts.push(el('p', '', moveText(from, n, i)));
   }

@@ -392,6 +392,29 @@ try {
     for (const path of FREE) await everyLength(path, false);
   });
 
+  await step('the explanation of every bar, with other lengths than in the answer', async () => {
+    await go('three-voices-fifth-species/albrechtsberger-e-middle');
+    await page.click('[data-mode=practice]');
+    const { upper, lower } = read('trio-masters').find((e) => e.id === 'trio5-albrechtsberger-e-middle').voices;
+    const last = upper.slice(-3), halves = [...Array(2 * lower.length - 6).fill('B4'), last[0], last[0], last[0], last[1]];
+    // Whole notes up to the close, which is held as in the answer, so there are fewer notes than there. A line is kept as eighths.
+    const line = [...halves.flatMap((name) => Array(4).fill(name)), last[2], ...lower];
+    await page.evaluate((practice) => localStorage.setItem('cc.lines.trio5-albrechtsberger-e-middle', JSON.stringify({ practice })), line);
+    await go('three-voices-fifth-species/albrechtsberger-e-middle');
+    await page.click('[data-mode=practice]');
+    for (let i = 0; i < 50; i++) await key('ArrowRight');
+    for (let i = 0; i < 50; i++) await key('ArrowLeft');
+    assert.ok((await text('#panel')).length > 20);
+  });
+
+  await step('practice with a line that begins after a rest', async () => {
+    for (const name of ['one-d-first-third', 'one-d-second-first']) {
+      await go('four-voices-second-species/' + name);
+      await page.locator('#piano .key.allowed').first().click();
+      assert.ok((await saved('quartet2-' + name, 'guided')).some(Boolean), name);
+    }
+  });
+
   await step('the dot and the tie', async () => {
     await go('fifth-species/fux5-d-above');
     await page.evaluate(() => localStorage.clear());

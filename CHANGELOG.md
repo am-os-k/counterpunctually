@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.54.1 (27 December 2026)
+
+- Two practice exercises in second species with four voices work again. In fifth species with three voices, the explanation of the last bar but one no longer stops.
+
 ## 0.54.0 (27 December 2026)
 
 - The Ideas pages of the cantus firmus and first species in two voices are rewritten. You hear each idea first, in music by Fux and Bellermann, then read why, and then get the rule. All the rules stand together at the end. The earlier texts are kept on the branch backup-ideas-0.53.1.
