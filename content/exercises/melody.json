@@ -36,7 +36,7 @@
     { "id": "find-three", "tune": "g", "changes": { "4": "B3", "7": "F#4", "13": "D4" }, "choices": ["melodyCloseLeap", "sharpInMelody", "seventhLeap", "repeated", "tritoneLeap"] },
 
     { "id": "own-1", "tune": "d", "blank": "all" },
-    { "id": "own-2", "tune": "e", "blank": "all", "start": "practice" },
+    { "id": "own-2", "tune": "e", "blank": "all", "opens": "practice" },
     { "id": "own-3", "tune": "f", "blank": "all" },
     { "id": "own-4", "tune": "g", "blank": "all" },
     { "id": "own-5", "tune": "a", "blank": "all" },
