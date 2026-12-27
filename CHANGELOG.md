@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.54.0 (27 December 2026)
+
+- The Ideas pages of the cantus firmus and first species in two voices are rewritten. You hear each idea first, in music by Fux and Bellermann, then read why, and then get the rule. All the rules stand together at the end. The earlier texts are kept on the branch backup-ideas-0.53.1.
+- A text can show an example from the lessons in its place (data-example).
+
 ## 0.53.2 (27 December 2026)
 
 - Find the mistakes: the reasons to choose from are only ones that could be true in the chosen bar. 43 exercises got another reason, so that at least four remain.

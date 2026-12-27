@@ -66,7 +66,14 @@ test('examples only show, they never ask', () => {
 
 test('the ideas have a text, and each question has a right answer and a reason', () => {
   for (const page of Object.values(pages)) {
-    if (page.html) assert.ok(existsSync(url(`content/en/${page.html}.html`)));
+    if (page.html) {
+      const file = url(`content/en/${page.html}.html`);
+      assert.ok(existsSync(file));
+      for (const [, place] of readFileSync(file, 'utf8').matchAll(/data-example="([^"]*)"/g)) {
+        const [id, rule, number] = place.split('/');
+        assert.ok(pages[id]?.rules.find((r) => r.id === rule)?.examples[number - 1], `${page.html}: no example ${place}`);
+      }
+    }
     for (const q of page.questions ?? []) assert.ok(q.answers[q.right] && q.why && new Set(q.answers).size === q.answers.length);
   }
 });

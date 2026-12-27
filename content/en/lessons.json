@@ -417,7 +417,7 @@
      "examples": [
       {
        "good": false,
-       "say": "The line gets stuck on E.",
+       "say": "Fux’s melody in D with one note written twice. The line gets stuck on E.",
        "notes": [
         "D4",
         "F4",
@@ -433,7 +433,7 @@
       },
       {
        "good": true,
-       "say": "Fux’s melody keeps moving.",
+       "say": "As Fux wrote it, the line keeps moving.",
        "notes": [
         "D4",
         "F4",
@@ -531,7 +531,7 @@
      "examples": [
       {
        "good": false,
-       "say": "It begins on D, but stops on F.",
+       "say": "The same melody by Fux, but with another last note. It begins on D and stops on F.",
        "notes": [
         "D4",
         "F4",
@@ -705,30 +705,30 @@
      "examples": [
       {
        "good": false,
-       "say": "A leap of a tritone, F to B.",
+       "say": "A melody by Bellermann with its second note changed: now it leaps a tritone, F to B.",
        "notes": [
-        "D4",
-        "E4",
         "F4",
         "B4",
         "A4",
-        "G4"
+        "B4",
+        "C5",
+        "D5"
        ],
        "bars": [
-        3,
-        4
+        1,
+        2
        ]
       },
       {
        "good": true,
-       "say": "A third instead: easy to find.",
+       "say": "As Bellermann wrote it: a fifth, easy to find.",
        "notes": [
-        "D4",
-        "E4",
         "F4",
+        "C5",
         "A4",
-        "G4",
-        "F4"
+        "B4",
+        "C5",
+        "D5"
        ]
       }
      ]
@@ -903,14 +903,15 @@
      "examples": [
       {
        "good": false,
-       "say": "After the fifth it runs on in the same direction.",
+       "say": "The end of a melody by Bellermann, changed so that the line runs on upwards after the fifth.",
        "notes": [
         "D4",
         "A4",
         "B4",
-        "C5",
-        "B4",
-        "A4"
+        "G4",
+        "F4",
+        "E4",
+        "D4"
        ],
        "bars": [
         1,
@@ -920,11 +921,12 @@
       },
       {
        "good": true,
-       "say": "After the fifth it turns, and visits the notes it jumped over.",
+       "say": "As Bellermann wrote it: after the fifth the line turns, and visits the notes it jumped over.",
        "notes": [
         "D4",
         "A4",
         "G4",
+        "E4",
         "F4",
         "E4",
         "D4"
@@ -1348,7 +1350,7 @@
      "examples": [
       {
        "good": false,
-       "say": "Only fifths and octaves. Every move is allowed, and still it sounds bare.",
+       "say": "A melody by Fux with only fifths and octaves above it. Every move is allowed, and still it sounds bare.",
        "notes": [
         "A4",
         "G4",
@@ -1408,10 +1410,10 @@
      "examples": [
       {
        "good": false,
-       "say": "Joseph begins like this, with a G below the melody in D. His teacher says he has left the mode.",
+       "say": "Joseph begins like this, with a G below the melody in D. His teacher says he has left the mode (Fux, p. 48).",
        "notes": [
         "G3",
-        "D3"
+        "D4"
        ],
        "cantus": [
         "D4",
@@ -1489,7 +1491,7 @@
      "examples": [
       {
        "good": false,
-       "say": "C is a minor sixth above E. It doesn’t pull towards D.",
+       "say": "Fux’s ending with C in place of C♯. C is a minor sixth above E and doesn’t pull towards D.",
        "notes": [
         "D5",
         "C5",
@@ -1506,7 +1508,7 @@
       },
       {
        "good": true,
-       "say": "With C♯ the sixth is major and opens into the octave.",
+       "say": "As Fux wrote it. With C♯ the sixth is major and opens into the octave.",
        "notes": [
         "D5",
         "C#5",
@@ -1607,19 +1609,22 @@
      "examples": [
       {
        "good": false,
-       "say": "Two fifths in a row.",
+       "say": "Two fifths in a row: Fux’s correction of Joseph’s line below the melody in D, with its last note changed.",
        "notes": [
-        "A4",
-        "B4"
+        "D3",
+        "A3",
+        "G3"
        ],
        "cantus": [
-        "D4",
-        "E4"
+        "F4",
+        "E4",
+        "D4"
        ],
        "bars": [
-        1,
-        2
-       ]
+        2,
+        3
+       ],
+       "below": true
       },
       {
        "good": false,
@@ -1639,15 +1644,18 @@
       },
       {
        "good": true,
-       "say": "The same lower voice, with a third after the fifth.",
+       "say": "As it stands in Fux: a sixth after the fifth (p. 48).",
        "notes": [
-        "A4",
-        "G4"
+        "D3",
+        "A3",
+        "F3"
        ],
        "cantus": [
-        "D4",
-        "E4"
-       ]
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "below": true
       }
      ]
     },
@@ -1661,51 +1669,54 @@
      "examples": [
       {
        "good": false,
-       "say": "From a third into a fifth, both upwards.",
+       "say": "Joseph goes from a third into a fifth, both voices downwards (Fux, p. 48).",
        "notes": [
-        "E4",
-        "A4"
+        "D4",
+        "A3"
        ],
        "cantus": [
-        "C4",
-        "D4"
+        "F4",
+        "E4"
        ],
        "bars": [
         1,
         2
-       ]
+       ],
+       "below": true
       },
       {
        "good": false,
-       "say": "Why it matters: fill in the leap, as a singer might with quicker notes, and two fifths come out in a row.",
+       "say": "His teacher fills in the leap, as a singer might with quicker notes, and two fifths come out in a row (Fux, p. 49).",
        "notes": [
-        "E4",
-        "F4",
-        "G4",
-        "A4"
+        "D4",
+        "C4",
+        "Bb3",
+        "A3"
        ],
        "cantus": [
-        "C4",
-        "C4",
-        "C4",
-        "D4"
+        "F4",
+        "F4",
+        "F4",
+        "E4"
        ],
        "bars": [
         3,
         4
-       ]
+       ],
+       "below": true
       },
       {
        "good": true,
-       "say": "The same fifth, reached by contrary motion.",
+       "say": "The teacher’s correction: from a tenth into the same fifth, by contrary motion.",
        "notes": [
-        "G4",
-        "A4"
+        "D3",
+        "A3"
        ],
        "cantus": [
-        "E4",
-        "D4"
-       ]
+        "F4",
+        "E4"
+       ],
+       "below": true
       }
      ]
     }
@@ -1726,7 +1737,7 @@
      "examples": [
       {
        "good": false,
-       "say": "Joseph writes F to B, a tritone. His teacher calls it “the devil in music”.",
+       "say": "Joseph leaps from F to B, a tritone. His teacher calls it “the devil in music” (Fux, p. 51).",
        "notes": [
         "F3",
         "F3",
@@ -1747,7 +1758,7 @@
       },
       {
        "good": true,
-       "say": "The correction. The repeated notes are fine.",
+       "say": "The correction in Fux. The repeated notes are fine.",
        "notes": [
         "F3",
         "F3",
