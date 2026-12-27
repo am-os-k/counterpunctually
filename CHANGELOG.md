@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.53.2 (27 December 2026)
+
+- Find the mistakes: the reasons to choose from are only ones that could be true in the chosen bar. 43 exercises got another reason, so that at least four remain.
+
 ## 0.53.1 (27 December 2026)
 
 - First species in two voices: a remark on three or more perfect consonances in a row. The lesson says so too.

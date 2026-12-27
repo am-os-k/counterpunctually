@@ -13,5 +13,5 @@
   {"id": "fifth-8", "species": 5, "group": "single", "from": "fux5-g-below", "changes": {"3": "C3", "4": "C3"}, "choices": ["seventhBelow", "unprepared", "resolution", "dissonanceLeap"]},
   {"id": "fifth-9", "species": 5, "group": "single", "from": "fux5-e-below", "changes": {"18": "F4"}, "choices": ["hiddenPerfect", "notHeld", "dissonanceBack", "resolution"]},
   {"id": "fifth-10", "species": 5, "group": "single", "from": "fux5-e-above", "changes": {"28": "E5"}, "choices": ["resolution", "closeHeldAbove", "unprepared", "repeated2"]},
-  {"id": "fifth-mixed-4", "species": 5, "group": "mixed", "from": "fux5-c-below", "changes": {"18": "G3", "19": "G3", "4": "B3", "9": "G4"}, "choices": ["closeHeldBelow", "resolution", "notHeld", "dissonanceLeap", "closeBelow2"]}
+  {"id": "fifth-mixed-4", "species": 5, "group": "mixed", "from": "fux5-c-below", "changes": {"18": "G3", "19": "G3", "4": "B3", "9": "G4"}, "choices": ["closeHeldBelow", "resolution", "unprepared", "notHeld", "dissonanceLeap", "closeBelow2"]}
 ]
