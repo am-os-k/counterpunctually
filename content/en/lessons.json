@@ -56,12 +56,15 @@
    "done": "You have finished third species. You can lead a run of notes through passing dissonances to its goal, you know the cambiata and why it was allowed, and you have written quick lines above and below a melody.",
    "steps": {
     "ideas": "How a quick line keeps its direction, and one famous exception.",
-    "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Name the figures and dissonances in the quarter notes, in lines by Fux and others.",
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
     "practice": "Write four notes against each note of Fux’s melodies.",
     "test": "On your own, without help.",
     "more": "More melodies and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "species4": {
@@ -4005,6 +4008,229 @@
   "species3-ideas": {
    "title": "The ideas",
    "html": "species3-ideas",
+   "ideas": [
+    {
+     "id": "somewhere",
+     "marks": [
+      "dissonanceBack"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Joseph begins his line in D like this. The second and fourth notes are dissonances, and you hardly notice them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66, bars 1–2",
+       "notes": [
+        "D4",
+        "E4",
+        "F4",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": false,
+       "say": "Bellermann writes “bad” beside this. Twice the line steps to a dissonance and turns back.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 161",
+       "notes": [
+        "C5",
+        "D5",
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "F4",
+        "E4"
+       ],
+       "slots": 4,
+       "bars": [
+        2,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "id": "grace",
+     "marks": [],
+     "examples": [
+      {
+       "say": "First the plain form. The leap is at the start, between two consonances.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 65",
+       "notes": [
+        "D5",
+        "B4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4
+      },
+      {
+       "say": "Then the cambiata. The leap comes one note later, and it leaves from a dissonance.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 65",
+       "notes": [
+        "D5",
+        "C5",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "id": "remembers",
+     "marks": [
+      "parallelPerfect",
+      "hiddenPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A fifth on the fourth note, and another right after it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 2–3. One note changed.",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "C4",
+        "D4"
+       ],
+       "slots": 4,
+       "bars": [
+        4,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "Joseph goes on down to a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 2–3",
+       "notes": [
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4"
+       ],
+       "cantus": [
+        "C4",
+        "D4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "id": "goal",
+     "marks": [
+      "ending"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The last bars of Joseph’s line in D: one long run up to the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66, bars 9–11",
+       "notes": [
+        "A4",
+        "D4",
+        "E4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": 4
+      }
+     ]
+    },
+    {
+     "id": "pattern",
+     "marks": [],
+     "examples": [
+      {
+       "good": false,
+       "say": "The same figure in every bar. Bellermann made this up to show what to avoid.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 166",
+       "notes": [
+        "E4",
+        "F4",
+        "G4",
+        "E4",
+        "F4",
+        "G4",
+        "A4",
+        "F4",
+        "G4"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "E4"
+       ],
+       "slots": 4,
+       "bars": [
+        1,
+        5,
+        9
+       ]
+      },
+      {
+       "good": true,
+       "say": "Two bars from Joseph’s line in F. A leap, a run up, a run down and another leap.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 68, bars 6–8",
+       "notes": [
+        "G4",
+        "E4",
+        "F4",
+        "G4",
+        "A4",
+        "G4",
+        "F4",
+        "A4",
+        "G4"
+       ],
+       "cantus": [
+        "E3",
+        "F3",
+        "C4"
+       ],
+       "slots": 4
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "Which note of the bar must always be a consonance?",
@@ -4059,13 +4285,13 @@
    ]
   },
   "species3-passing": {
-   "title": "Passing notes",
-   "intro": "The first note of each bar carries the weight. The other three lead on, and each of them may pass through a dissonance.",
+   "title": "Every step leads somewhere",
+   "intro": "Look at the first note of the bar, and then at every dissonance: what comes before it, and what comes after.",
    "rules": [
     {
      "rule": "A consonance on the first note",
      "id": "first",
-     "text": "It sounds together with a new note of the cantus firmus.",
+     "text": "Always, in every bar.",
      "marks": [
       "firstDissonance"
      ],
@@ -4112,7 +4338,7 @@
     {
      "rule": "A dissonance between two consonances",
      "id": "between",
-     "text": "In a run by step, consonance and dissonance take turns.",
+     "text": "Step into it, and step on in the same direction.",
      "marks": [
       "dissonanceRow",
       "dissonanceBack"
@@ -4120,24 +4346,24 @@
      "examples": [
       {
        "good": true,
-       "say": "Joseph begins his line in D like this. The second and fourth notes pass.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 66, bars 1–2",
+       "say": "From Joseph’s line above the melody in F: a fifth, a fourth, a third, a second and a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 68, bars 8–9",
        "notes": [
-        "D4",
-        "E4",
-        "F4",
         "G4",
-        "A4"
+        "F4",
+        "E4",
+        "D4",
+        "C4"
        ],
        "cantus": [
-        "D4",
-        "F4"
+        "C4",
+        "A3"
        ],
        "slots": 4
       },
       {
        "good": true,
-       "say": "His line below begins with the same steps. Here only the second note is a dissonance, because G under D is a fifth.",
+       "say": "Below the melody in D he steps upwards. Only the second note is a dissonance, because G under D is a fifth.",
        "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 1–2",
        "notes": [
         "D3",
@@ -4287,8 +4513,8 @@
    ]
   },
   "species3-cambiata": {
-   "title": "The cambiata",
-   "intro": "This figure has five notes, and it is the only place where you may leap away from a dissonance. In the music of the fifteenth and sixteenth centuries it goes downwards.",
+   "title": "Grace may bend a rule",
+   "intro": "The cambiata has five notes, and it is the only place where you may leap away from a dissonance. In this course it goes downwards, as in the music of the fifteenth and sixteenth centuries.",
    "rules": [
     {
      "rule": "Down to a dissonance, then a leap of a third",
@@ -4300,24 +4526,7 @@
      "examples": [
       {
        "good": true,
-       "say": "An octave, a seventh, a fifth and a sixth. This is the figure in Fux’s lesson.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 65",
-       "notes": [
-        "D5",
-        "C5",
-        "A4",
-        "B4",
-        "C5"
-       ],
-       "cantus": [
-        "D4",
-        "C4"
-       ],
-       "slots": 4
-      },
-      {
-       "good": true,
-       "say": "The same figure below a melody.",
+       "say": "In Joseph’s line below the melody in D: a third, a fourth, a sixth and a fifth.",
        "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 3–4",
        "notes": [
         "C4",
@@ -4335,20 +4544,21 @@
       },
       {
        "good": true,
-       "say": "What it comes from, says Fux. Here the leap is between the first two notes, and both are consonances.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 65",
+       "say": "Bellermann uses it too, in his line below the melody in C.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 172, bars 3–4",
        "notes": [
-        "D5",
-        "B4",
-        "A4",
-        "B4",
-        "C5"
+        "C4",
+        "B3",
+        "G3",
+        "A3",
+        "B3"
        ],
        "cantus": [
-        "D4",
-        "C4"
+        "E4",
+        "G4"
        ],
-       "slots": 4
+       "slots": 4,
+       "below": true
       },
       {
        "good": false,
@@ -4421,8 +4631,8 @@
    ]
   },
   "species3-barline": {
-   "title": "From bar to bar",
-   "intro": "Only at the bar line do both voices move together. That is where you look for parallels.",
+   "title": "The ear remembers",
+   "intro": "Look at the last notes before the bar line and the first one after it, and at every B that comes near an F.",
    "rules": [
     {
      "rule": "No fifths or octaves across the bar line",
@@ -4433,44 +4643,6 @@
       "hiddenPerfect"
      ],
      "examples": [
-      {
-       "good": false,
-       "say": "A fifth on the fourth note, and another right after it.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 2–3. One note changed.",
-       "notes": [
-        "C5",
-        "B4",
-        "A4",
-        "G4",
-        "A4"
-       ],
-       "cantus": [
-        "C4",
-        "D4"
-       ],
-       "slots": 4,
-       "bars": [
-        4,
-        5
-       ]
-      },
-      {
-       "good": true,
-       "say": "Joseph goes on down to a third.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 2–3",
-       "notes": [
-        "C5",
-        "B4",
-        "A4",
-        "G4",
-        "F4"
-       ],
-       "cantus": [
-        "C4",
-        "D4"
-       ],
-       "slots": 4
-      },
       {
        "good": false,
        "say": "Both voices go down into the fifth.",
@@ -4590,11 +4762,59 @@
        "slots": 4
       }
      ]
+    },
+    {
+     "rule": "B♭ where B would be harsh",
+     "id": "flat",
+     "text": "Joseph writes it when the line comes near F.",
+     "marks": [
+      "tritoneLeap"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "From B up to F is a diminished fifth, hard to sing and harsh to hear.",
+       "notes": [
+        "D5",
+        "A4",
+        "B4",
+        "F5",
+        "E5"
+       ],
+       "cantus": [
+        "D4",
+        "C4"
+       ],
+       "slots": 4,
+       "bars": [
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "In Joseph’s line below the melody in F, B♭ makes the leap to F a pure fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 68, bars 5–6",
+       "notes": [
+        "Bb2",
+        "F3",
+        "Bb3",
+        "A3",
+        "G3"
+       ],
+       "cantus": [
+        "D3",
+        "E3"
+       ],
+       "slots": 4,
+       "below": true
+      }
+     ]
     }
    ]
   },
   "species3-ends": {
-   "title": "Beginning and ending",
+   "title": "The run has a goal",
    "intro": "“For the most part,” says Fux, the last bar but one “has more difficulty than the others.” It helps to know a few ways through it.",
    "rules": [
     {
@@ -4607,58 +4827,6 @@
       "ending"
      ],
      "examples": [
-      {
-       "good": true,
-       "say": "Fux’s first ending above. The line runs up to the octave.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 66",
-       "notes": [
-        "G4",
-        "A4",
-        "B4",
-        "C#5",
-        "D5"
-       ],
-       "cantus": [
-        "E4",
-        "D4"
-       ],
-       "slots": 4
-      },
-      {
-       "good": true,
-       "say": "His second one, with a cambiata.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 66",
-       "notes": [
-        "E5",
-        "D5",
-        "B4",
-        "C#5",
-        "D5"
-       ],
-       "cantus": [
-        "E4",
-        "D4"
-       ],
-       "slots": 4
-      },
-      {
-       "good": true,
-       "say": "And his ending below.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 66",
-       "notes": [
-        "C#4",
-        "A3",
-        "B3",
-        "C#4",
-        "D4"
-       ],
-       "cantus": [
-        "E4",
-        "D4"
-       ],
-       "slots": 4,
-       "below": true
-      },
       {
        "good": false,
        "say": "The run turns back too early. The close is missing.",
@@ -4678,6 +4846,58 @@
        "bars": [
         4
        ]
+      },
+      {
+       "good": true,
+       "say": "Bellermann circles around C♯ and then steps up to the octave.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 167, bars 10–11",
+       "notes": [
+        "C#5",
+        "E5",
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": true,
+       "say": "One of Fux’s endings above, with a cambiata.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66",
+       "notes": [
+        "E5",
+        "D5",
+        "B4",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": true,
+       "say": "And one of his endings below.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 66",
+       "notes": [
+        "C#4",
+        "A3",
+        "B3",
+        "C#4",
+        "D4"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 4,
+       "below": true
       }
      ]
     },
@@ -4780,40 +5000,37 @@
    ]
   },
   "species3-lines": {
-   "title": "A line that flows",
-   "intro": "Your line now has about forty notes. It should not sound like an exercise for the fingers.",
+   "title": "A pattern is not a melody",
+   "intro": "Your line now has about forty notes. Play it by itself, and listen for places where it goes round in circles.",
    "rules": [
     {
      "rule": "Change the figure",
      "id": "figure",
-     "text": "The checker does not mark this, so listen for it yourself.",
+     "text": "Run upwards for a while, then downwards, with a leap or a cambiata here and there. The checker does not mark this, so listen for it yourself.",
      "marks": [],
      "examples": [
       {
        "good": false,
-       "say": "The same figure three times. Bellermann calls this dull.",
+       "say": "Bellermann’s second example, now below the melody. The same figure comes three times.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 166",
        "notes": [
-        "D5",
-        "E5",
-        "F5",
-        "D5",
-        "C5",
-        "D5",
-        "E5",
-        "C5",
-        "B4",
-        "C5",
-        "D5",
-        "B4",
-        "C5"
+        "A4",
+        "G4",
+        "E4",
+        "F4",
+        "G4",
+        "F4",
+        "D4",
+        "E4",
+        "F4"
        ],
        "cantus": [
-        "F4",
-        "E4",
-        "D4",
-        "E4"
+        "C5",
+        "B4",
+        "A4"
        ],
        "slots": 4,
+       "below": true,
        "bars": [
         1,
         5,
@@ -4822,23 +5039,23 @@
       },
       {
        "good": true,
-       "say": "Two bars from Joseph’s line in F. A leap, a run up, a run down and another leap.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 68, bars 6–8",
+       "say": "From his own line in D: down with a leap at the end, up by step, and round again.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 167, bars 5–7",
        "notes": [
-        "G4",
-        "E4",
-        "F4",
+        "D5",
+        "C5",
+        "B4",
         "G4",
         "A4",
-        "G4",
-        "F4",
-        "A4",
-        "G4"
+        "B4",
+        "C5",
+        "D5",
+        "C5"
        ],
        "cantus": [
-        "E3",
-        "F3",
-        "C4"
+        "G4",
+        "F4",
+        "A4"
        ],
        "slots": 4
       }
@@ -4938,56 +5155,13 @@
        "slots": 4
       }
      ]
-    },
-    {
-     "rule": "B♭ where B would be harsh",
-     "id": "flat",
-     "text": "Joseph writes it when the line comes near F.",
-     "marks": [
-      "tritoneLeap"
-     ],
-     "examples": [
-      {
-       "good": false,
-       "say": "From B up to F is a diminished fifth, hard to sing and harsh to hear.",
-       "notes": [
-        "D5",
-        "A4",
-        "B4",
-        "F5",
-        "E5"
-       ],
-       "cantus": [
-        "D4",
-        "C4"
-       ],
-       "slots": 4,
-       "bars": [
-        3,
-        4
-       ]
-      },
-      {
-       "good": true,
-       "say": "In Joseph’s line below the melody in F, B♭ makes the leap to F a pure fifth.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 68, bars 5–6",
-       "notes": [
-        "Bb2",
-        "F3",
-        "Bb3",
-        "A3",
-        "G3"
-       ],
-       "cantus": [
-        "D3",
-        "E3"
-       ],
-       "slots": 4,
-       "below": true
-      }
-     ]
     }
    ]
+  },
+  "species3-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "species3-more": {
    "title": "Further practice",
