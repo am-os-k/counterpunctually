@@ -141,3 +141,16 @@ for (const data of drills) {
     assert.ok(allFound(drill));
   });
 }
+
+// Someone can go to a far bar while the line is still empty. The search for the way there used to go on for minutes.
+test('guided mode answers within seconds at the last bar of an empty line', () => {
+  for (const [species, id] of [[3, 'quartet3-e-third-fourth'], [4, 'quartet4-d-first-second'], [5, 'quartet5-d-first-second']]) {
+    const ex = makeExercise(file(species, 'fux').find((data) => data.id === id)), { openAt } = rules[species];
+    for (const v of ex.own) {
+      const last = ex.slots.findLastIndex((s) => s.voice === v), began = performance.now();
+      const open = openAt(ex, Array(ex.slots.length).fill(null), last);
+      assert.ok(open.some((n) => n.name === ex.answer[last].name), `${id}, place ${last}`);
+      assert.ok(performance.now() - began < 20000, `${id}, place ${last} takes too long`);
+    }
+  }
+});

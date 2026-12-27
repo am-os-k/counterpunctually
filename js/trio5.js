@@ -246,7 +246,22 @@ const once = (marks) => marks.filter((m, i) => marks.findIndex((x) => x.id === m
 
 // Can the lines still be finished after these notes? It looks for one way, with plain rhythms.
 const memory = new WeakMap(); // what was worked out before, for each cantus
+// With a note far ahead of an empty place there can be no end to the looking. So it stops after a number of steps, and the
+// note may stand. Without a gap no dead end was seen that took more than 125,000 steps. With a gap it stops sooner: what
+// it misses there comes up when the line gets that far.
+const STEPS = 150000, STEPS_GAP = 20000;
+const TOO_LONG = Symbol('too long');
 function canFinish(ex, notes, whole) {
+  try {
+    return findEnd(ex, notes, whole);
+  } catch (stop) {
+    if (stop !== TOO_LONG) throw stop;
+    return true;
+  }
+}
+function findEnd(ex, notes, whole) {
+  const gap = ex.own.some((v) => v !== ex.moving && whole[v].some((n, bar) => n && bar && !whole[v][bar - 1]));
+  let steps = gap ? STEPS_GAP : STEPS;
   if (!memory.has(ex.cantus)) memory.set(ex.cantus, { known: new Map(), bars: new Map() });
   const { known, bars } = memory.get(ex.cantus);
   const end = endOf(ex), slow = ex.own.filter((v) => v !== ex.moving);
@@ -256,6 +271,7 @@ function canFinish(ex, notes, whole) {
 
   // Everything about the last note of the list, and about the bars that begin with it or while it lasts.
   const good = (list, whole) => {
+    if (!steps--) throw TOO_LONG;
     const r = list.at(-1), before = list.at(-2) ?? null;
     if (!fine(noteLevel(ex, { notes: list, whole }, list.length - 1))) return false;
     const line = place(r) === 0 ? r.start : barLineIn(r);
