@@ -607,7 +607,7 @@
      "trio-chords",
      "trio-motion",
      "trio-voices",
-     "trio-ends"
+     "trio-ends", "trio-rules"
     ]
    },
    {
