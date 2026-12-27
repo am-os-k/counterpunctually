@@ -1,8 +1,8 @@
 # How notes and rests are entered
 
 This holds for every exercise where you choose the length of each note yourself: fifth species, swapping the voices, fifth species in
-three voices, imitation and fugue. They share one piece of code, `put()` in `js/rhythm.js`, and one set of buttons and keys in
-`js/app.js`. The behaviour follows MuseScore (its functions `setNoteRest`, `makeGap` and `changeCRlen`), except where this page says so.
+three voices, imitation and fugue. They share one piece of code, `put()` in `js/rhythm.js`, and one set of buttons and keys, in
+`js/app.js` and `js/exercise/writing.js`. The behaviour follows MuseScore (its functions `setNoteRest`, `makeGap` and `changeCRlen`), except where this page says so.
 
 ## The rule
 

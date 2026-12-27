@@ -9,7 +9,7 @@
 
 import { note, inKey, fromStep, interval, accidental, keyAlter } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, judgeWith, rangeFor } from './melody.js';
-import { motion, isRaisedLeadingNote, raises, crossMarks, candidates as firstCandidates } from './species1.js';
+import { motion, sameWay, perfectAgain, isRaisedLeadingNote, raises, crossMarks, candidates as firstCandidates } from './species1.js';
 
 // Two notes in every bar (or four) and one in the last. With "rest" the line leaves out the first one.
 export function slotsOf(bars, rest, count = 2) {
@@ -125,8 +125,8 @@ function stepMarks(ex, i, from, to) {
   if (isStrong(ex, i)) {
     const before = intervalAt(ex, i - 1, from), after = intervalAt(ex, i, to);
     const how = motion(under(ex, i - 1), under(ex, i), from, to);
-    if (after.kind === 'perfect' && (how === 'similar' || how === 'parallel')) {
-      add(before.kind === 'perfect' && before.simple === after.simple ? 'parallelPerfect' : 'hiddenPerfect', 'mistake', { interval: after });
+    if (after.kind === 'perfect' && sameWay(how)) {
+      add(perfectAgain(before, after) ? 'parallelPerfect' : 'hiddenPerfect', 'mistake', { interval: after });
     }
     if (how === 'contrary' && after.simple === 1 && after.number < before.number && Math.abs(to.step - from.step) > 1) add('leapIntoOctave', 'mistake', { interval: after });
   }
@@ -190,8 +190,8 @@ function turnMarks(ex, i, a, b, c) {
   if (isStrong(ex, i) && isStrong(ex, i - 2) && !ties(ex, i, b, c) && Math.abs(b.step - a.step) < 3) {
     const before = intervalAt(ex, i - 2, a), after = intervalAt(ex, i, c);
     const how = motion(under(ex, i - 2), under(ex, i), a, c);
-    if (after.kind === 'perfect' && (how === 'similar' || how === 'parallel')) {
-      const same = before.kind === 'perfect' && before.simple === after.simple;
+    if (after.kind === 'perfect' && sameWay(how)) {
+      const same = perfectAgain(before, after);
       marks.push({ id: same ? 'parallelBeats' : 'hiddenBeats', level: 'mistake', bar: i, from: i - 2, bars: [i - 2, i - 1, i], interval: after });
     }
   }
@@ -207,7 +207,7 @@ function nearMarks(ex, line) {
     if (!a || !b || !c || Math.abs(c.step - b.step) > 2 || Math.abs(b.step - a.step) > 2) continue;
     const before = intervalAt(ex, i - 2, a), after = intervalAt(ex, i, c);
     const how = motion(under(ex, i - 2), under(ex, i), a, c);
-    if (after.kind === 'perfect' && before.simple === after.simple && (how === 'similar' || how === 'parallel')) {
+    if (after.kind === 'perfect' && before.simple === after.simple && sameWay(how)) {
       marks.push({ id: 'parallelNear', level: 'weak', bar: i, from: i - 2, bars: [i - 2, i - 1, i], interval: after });
     }
   }

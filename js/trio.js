@@ -13,7 +13,7 @@
 
 import { note, fromStep, interval, inKey, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.js';
-import { motion, raises, isRaisedLeadingNote } from './species1.js';
+import { motion, sameWay, perfectAgain, raises, isRaisedLeadingNote } from './species1.js';
 import { slotsOf } from './shorter.js';
 import { slotsFrom, plainRhythm, tiesOf } from './rhythm.js';
 
@@ -213,10 +213,10 @@ export function moveMarks(ex, bar, from, to) {
     const after = interval(to[a], to[b]);
     if (after.kind !== 'perfect') continue;
     const before = interval(from[a], from[b]);
-    const same = before.kind === 'perfect' && before.simple === after.simple;
+    const same = perfectAgain(before, after);
     const how = motion(from[a], to[a], from[b], to[b]);
     if (how === 'contrary' && same) add('trioTwice', 'weak', [a, b], { interval: after });
-    if (how !== 'similar' && how !== 'parallel') continue;
+    if (!sameWay(how)) continue;
     if (same) add('trioParallel', 'mistake', [a, b], { interval: after });
     else if (b !== 2) add('trioHiddenUpper', 'weak', [a, b], { interval: after });
     // The bass leaps a fourth or fifth and the other voice takes a small step. At the close that is how it should be.

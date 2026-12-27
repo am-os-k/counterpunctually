@@ -4,7 +4,7 @@ import { el } from './page.js';
 import { ui, t } from './content.js';
 import { note, interval } from './music.js';
 import { bestClef, leapMark } from './melody.js';
-import { motion } from './species1.js';
+import { motion, sameWay } from './species1.js';
 import { slotsOf, isTie } from './shorter.js';
 import { slotsFrom, tiesOf } from './rhythm.js';
 import { namesOf, rowsOf, tracksOf } from './trio.js';
@@ -124,7 +124,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     motions: line.map((n, i) => (given && labels && n && line[i - 1] && !places[i].at ? {
       [below ? 'lower' : 'upper']: Math.sign(n.midi - line[i - 1].midi),
       [below ? 'upper' : 'lower']: Math.sign(under(i).midi - under(i - 1).midi),
-      wrong: bars.includes(i + 1) && ['similar', 'parallel'].includes(motion(under(i - 1), under(i), line[i - 1], n)) && interval(under(i), n).kind === 'perfect',
+      wrong: bars.includes(i + 1) && sameWay(motion(under(i - 1), under(i), line[i - 1], n)) && interval(under(i), n).kind === 'perfect',
     } : null)),
     moves: line.map((n, i) => (!given && !three && labels && n && line[i - 1] && Math.abs(n.step - line[i - 1].step) > 1
       ? { label: interval(line[i - 1], n).label, kind: leapMark(line[i - 1], n)?.level === 'mistake' ? 'wrong' : '' } : null)),

@@ -16,7 +16,7 @@
 
 import { note, fromStep, interval, inKey, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.js';
-import { motion } from './species1.js';
+import { motion, sameWay, perfectAgain } from './species1.js';
 import { CELLS, REST, cellOf, sizeOf, cellsIn, tiesOf, toGrid, placesOf, put, sizeFor } from './rhythm.js';
 import { rhythmMarks, waysOn } from './florid.js';
 import { withPlaces, inOrder } from './trio.js';
@@ -224,14 +224,14 @@ function pairMarks(ex, sung, from = 0) {
     if (typeof cross === 'number') add('crossRelation', 'mistake', t, { back: t - 1, first: was[cross].n, then: now[1 - cross].n });
     const old = interval(was[0].n, was[1].n);
     if (iv.kind === 'perfect' && isNew[0] && isNew[1]) {
-      const same = old.kind === 'perfect' && old.simple === iv.simple;
-      if (['similar', 'parallel'].includes(motion(was[0].n, now[0].n, was[1].n, now[1].n))) add(same ? 'imParallel' : 'imHidden', 'mistake', t, { interval: iv, back: t - 1 });
+      const same = perfectAgain(old, iv);
+      if (sameWay(motion(was[0].n, now[0].n, was[1].n, now[1].n))) add(same ? 'imParallel' : 'imHidden', 'mistake', t, { interval: iv, back: t - 1 });
     }
     // Under both notes of a bar line lies the same perfect interval, with only small notes in between.
     const bar = sung.map((notes) => heardAt(notes, t - CELLS));
     if (t % CELLS === 0 && iv.kind === 'perfect' && isNew[0] && isNew[1] && bar[0]?.start === t - CELLS && bar[1]?.start === t - CELLS && !marks.some((m) => m.cell === t)) {
       const first = interval(bar[0].n, bar[1].n);
-      if (first.kind === 'perfect' && first.simple === iv.simple && ['similar', 'parallel'].includes(motion(bar[0].n, now[0].n, bar[1].n, now[1].n))) add('imBeats', 'weak', t, { interval: iv, back: t - CELLS });
+      if (perfectAgain(first, iv) && sameWay(motion(bar[0].n, now[0].n, bar[1].n, now[1].n))) add('imBeats', 'weak', t, { interval: iv, back: t - CELLS });
     }
     if (last) {
       const right = old.quality === 'M' ? old.simple === 6 : old.quality === 'm' && old.simple === 3;

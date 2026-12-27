@@ -5,7 +5,7 @@
 // The words are in content/en/trio2.json and content/en/quartet2.json.
 
 import { interval } from './music.js';
-import { motion } from './species1.js';
+import { motion, sameWay, perfectAgain } from './species1.js';
 import { placeOf, chordAt, chordKind, leapMarks, leadsHome, lastBar } from './trio.js';
 import { barMarks, moveMarks, isKind, isClash, LOWEST, others } from './chords.js';
 import { rulesOf } from './trio-line.js';
@@ -78,7 +78,7 @@ function turnMarks(ex, k, A, B, C) {
   if (b.midi !== c.midi && Math.abs(into) < 3) for (const other of others(ex)) {
     if (!A[other] || !C[other]) continue;
     const before = interval(A[other], a), after = interval(C[other], c);
-    if (after.kind !== 'perfect' || before.kind !== 'perfect' || before.simple !== after.simple || !['similar', 'parallel'].includes(motion(A[other], C[other], a, c))) continue;
+    if (!perfectAgain(before, after) || !sameWay(motion(A[other], C[other], a, c))) continue;
     const saved = after.simple === 5 && Math.abs(into) === 2;
     add(saved ? 'trioThirdLeap' : 'trioBeats', saved ? 'weak' : 'mistake', [here, here - 1, here - 2], { interval: after, voices: [other, v].sort() });
   }

@@ -19,6 +19,7 @@
 // What Bach does himself decides what is a mistake here. See tests/harmony.test.js.
 
 import { note, fromStep, interval, inKey, accidental } from './music.js';
+import { perfectAgain } from './species1.js';
 import { sortMarks, isAbout } from './melody.js';
 import { FOUR, inOrder } from './trio.js';
 
@@ -288,7 +289,7 @@ function moveMarks(ex, from, to, before, after) {
     if (!places.length || from[a].n.midi === to[a].n.midi || from[b].n.midi === to[b].n.midi) continue;
     const before = interval(from[a].n, from[b].n), after = interval(to[a].n, to[b].n);
     const same = Math.sign(to[a].n.midi - from[a].n.midi) === Math.sign(to[b].n.midi - from[b].n.midi);
-    const twice = before.kind === 'perfect' && before.simple === after.simple;
+    const twice = perfectAgain(before, after);
     if (after.kind !== 'perfect' || (!twice && !(same && b === BASS && a === 0 && ex.own.includes(BASS) && Math.abs(to[a].n.step - from[a].n.step) > 1))) continue;
     const [first, last] = [from[a].place ?? from[b].place, to[a].place ?? to[b].place];
     marks.push({ id: !twice ? 'hDirect' : same ? 'hParallel' : 'hTwice', level: twice && same ? 'mistake' : 'weak', bar: last, from: first, places, into: [to[a].place, to[b].place].filter((p) => p !== undefined), voices: [a, b], interval: after });

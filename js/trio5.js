@@ -8,7 +8,7 @@
 // in eighth notes. The words are in content/en/trio5.json, and many in the files of the other species.
 
 import { interval } from './music.js';
-import { motion, isRaisedLeadingNote } from './species1.js';
+import { motion, sameWay, perfectAgain, isRaisedLeadingNote } from './species1.js';
 import { sortMarks, isAbout } from './melody.js';
 import { isSixthRaised } from './shorter.js';
 import { CELLS, cellOf, sizeOf, rowOf, placesOf, comesIn, put, sizeFor } from './rhythm.js';
@@ -177,7 +177,7 @@ function noteLevel(ex, { notes, whole }, k) {
       const [low, next] = [q, r].map((x) => sounding(ex, whole, voice, x.start));
       if (!low || !next) return;
       const before = interval(low, q.n), after = interval(next, r.n);
-      if (after.kind !== 'perfect' || before.kind !== 'perfect' || before.simple !== after.simple || !['similar', 'parallel'].includes(motion(low, next, q.n, r.n))) return;
+      if (!perfectAgain(before, after) || !sameWay(motion(low, next, q.n, r.n))) return;
       const more = { interval: after, voices: [voice, v].sort() }, all = [r.start, p.start, q.start];
       if (place(q) === 0 && size(p) === HALF) {
         const saved = after.simple === 5 && Math.abs(into) === 2;

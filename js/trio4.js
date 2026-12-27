@@ -5,7 +5,7 @@
 // half. The words are in content/en/trio4.json, and some in trio2.json and species4.json.
 
 import { interval, inKey } from './music.js';
-import { motion } from './species1.js';
+import { motion, sameWay, perfectAgain } from './species1.js';
 import { placeOf, chordAt, chordKind, bassOf, leapMarks, isHeld, leadsHome, FOUR } from './trio.js';
 import { barMarks, moveMarks, isKind, isClash, onlyFourth as allFourths, LOWEST, others } from './chords.js';
 import { rulesOf } from './trio-line.js';
@@ -116,7 +116,7 @@ function turnMarks(ex, k, A, B, C) {
         if (!A[other] || !C[other]) continue;
         const before = interval(A[other], a), after = interval(C[other], c);
         const how = motion(A[other], C[other], a, c);
-        if (after.kind !== 'perfect' || before.kind !== 'perfect' || before.simple !== after.simple || !['similar', 'parallel'].includes(how)) continue;
+        if (!perfectAgain(before, after) || !sameWay(how)) continue;
         const saved = after.simple === 5 && Math.abs(into) === 2;
         add(saved ? 'trioThirdLeap' : 'trioBeats', saved ? 'weak' : 'mistake', [here, here - 1, here - 2], { interval: after, voices: [other, v].sort() });
       }

@@ -6,7 +6,7 @@
 
 import { interval } from './music.js';
 import { sortMarks } from './melody.js';
-import { motion } from './species1.js';
+import { motion, sameWay, perfectAgain } from './species1.js';
 import { placeOf, chordAt, chordKind, barMarks, moveMarks, lineMarks, inOrder, candidates, fine, judgeWith, leapMarks, isHeld, leadsHome } from './trio.js';
 
 export { isHeld };
@@ -82,7 +82,7 @@ function lineIntoMarks(ex, bar, from, to, dissonant = isPassing(ex, bar - 1, fro
       if (other === h || !from.strong[other] || !to[other]) continue;
       const before = interval(from.strong[other], a), after = interval(to[other], c);
       const how = motion(from.strong[other], to[other], a, c);
-      if (after.kind !== 'perfect' || before.kind !== 'perfect' || before.simple !== after.simple || !['similar', 'parallel'].includes(how)) continue;
+      if (!perfectAgain(before, after) || !sameWay(how)) continue;
       const saved = after.simple === 5 && Math.abs(b.step - a.step) === 2;
       add(saved ? 'trioThirdLeap' : 'trioBeats', saved ? 'weak' : 'mistake', [here, here - 1, here - 2], { interval: after, voices: [other, h].sort() });
     }

@@ -43,12 +43,19 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |
 | `js/listen.js` | the questions by ear for every species after the first, cut from the old answers |
 | `js/music.js` | notes and intervals |
-| `js/app.js` | `exercise.html`: input, modes, explanations |
+| `js/app.js` | `exercise.html`: its buttons, keys and MIDI. The rest of that page is in `js/exercise/`, in the order of the next rows; each file uses only what comes before it |
+| `js/exercise/open.js`, `line.js` | the exercise that is open, with its lines and what is going on; questions about your line, such as which notes can come next |
+| `js/exercise/parts.js` | the pieces of the panel that every kind of exercise needs |
+| `js/exercise/alone.js`, `two.js`, `swapping.js`, `more.js`, `pair.js`, `chorale.js` | what differs on the screen for each kind of exercise: a melody by itself, two voices, voices that can be swapped, three and four voices, imitation and fugue, harmony |
+| `js/exercise/picture.js`, `drill.js`, `panel.js`, `screen.js` | drawing: the score, the panel for finding mistakes, the panel for everything else, and the whole page with its buttons |
+| `js/exercise/playing.js`, `saving.js`, `writing.js`, `pointer.js` | doing: what you hear, what you save, everything that changes your line, and the mouse and finger on the score |
 | `js/course.js`, `js/lesson.js`, `js/source.js` | `index.html` (the whole path), `lesson.html` (ideas, examples, further practice), `source.html` (full translations) |
 | `js/path.js` | the strip with the steps at the top of a page |
 | `js/page.js`, `js/content.js`, `js/example.js` | what the pages share |
 | `js/score.js` | draws the staves |
 | `js/export.js` | saves a piece as a score (MusicXML) or as a MIDI file |
+| `js/player.js` | plays a piece with the mark that moves along, and has the speed and sound controls, for every page |
+| `js/settings.js` | what you have chosen for this device, such as the speed and the sound |
 | `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
 | `content/en/` | every text the page shows, ready to be translated |
 | `content/course.json` | the order of subjects, steps, pages and exercises. Subjects with a `branch` stand beside the main path, and `betaOnly` keeps a subject out of the live version |

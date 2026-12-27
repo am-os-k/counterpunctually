@@ -8,7 +8,7 @@
 
 import { interval, accidental } from './music.js';
 import { leapMark, sortMarks } from './melody.js';
-import { motion, raises, isRaisedLeadingNote } from './species1.js';
+import { motion, sameWay, perfectAgain, raises, isRaisedLeadingNote } from './species1.js';
 import { placeOf, chordAt, chordKind, bassOf, lastBar, isHome, isRaisedThird, mayRaise, voiceMarks, inOrder, candidates, fine, judgeWith, main, crossMarks } from './trio.js';
 
 export { candidates, voiceMarks as lineMarks };
@@ -80,10 +80,9 @@ function pairMove(b, fromA, toA, fromB, toB) {
   const after = interval(toA, toB);
   if (after.kind !== 'perfect') return null;
   const before = interval(fromA, fromB);
-  const same = before.kind === 'perfect' && before.simple === after.simple;
   const how = motion(fromA, toA, fromB, toB);
-  if (how !== 'similar' && how !== 'parallel') return null;
-  if (same) return { how: 'parallel', after };
+  if (!sameWay(how)) return null;
+  if (perfectAgain(before, after)) return { how: 'parallel', after };
   const a = Math.abs(toA.step - fromA.step), low = Math.abs(toB.step - fromB.step);
   if (b === BASS && !((low >= 3 && a <= 2) || a === 7)) return { how: 'hidden', after };
   return { how: a === 1 || (b < BASS && low === 1) ? 'step' : 'leaps', after };

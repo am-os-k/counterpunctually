@@ -5,7 +5,7 @@
 // The words are in content/en/trio3.json, and some in species3.json.
 
 import { interval } from './music.js';
-import { isRaisedLeadingNote, motion } from './species1.js';
+import { isRaisedLeadingNote, motion, sameWay, perfectAgain } from './species1.js';
 import { isSixthRaised } from './shorter.js';
 import { placeOf, chordAt, chordKind, leapMarks, leadsHome, FOUR } from './trio.js';
 import { barMarks, moveMarks, isKind, isClash, LOWEST, others } from './chords.js';
@@ -95,7 +95,7 @@ function turnMarks(ex, k, A, B, C) {
       if (!A[other] || !C[other]) continue;
       const before = interval(A[other], a), after = interval(C[other], c);
       const how = motion(A[other], C[other], a, c);
-      if (after.kind === 'perfect' && before.kind === 'perfect' && before.simple === after.simple && ['similar', 'parallel'].includes(how)) add('trio3Near', 'weak', [here, here - 1, here - 2], { interval: after, voices: [other, v].sort() });
+      if (perfectAgain(before, after) && sameWay(how)) add('trio3Near', 'weak', [here, here - 1, here - 2], { interval: after, voices: [other, v].sort() });
     }
   }
   return marks;

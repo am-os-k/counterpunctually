@@ -7,7 +7,7 @@
 
 import { note, interval, accidental, contradicts } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, rangeFor, isAbout } from './melody.js';
-import { motion, isRaisedLeadingNote } from './species1.js';
+import { motion, sameWay, perfectAgain, isRaisedLeadingNote } from './species1.js';
 import { bothWays, withSwap } from './swap.js';
 import { candidates, foreignMarks, heldClose, closeCanBeHeld } from './shorter.js';
 import { CELLS, cellOf, sizeOf, cellsIn, slotsFrom, plainRhythm, tiesOf, rowOf, placesOf, comesIn, put, sizeFor } from './rhythm.js';
@@ -157,13 +157,13 @@ function moveMarks(ex, { r, p, q }, add, marks) {
   if (place(r) === 0) {
     const under = [ex.cantus[barAt(p.end - 1)], ex.cantus[barAt(r.start)]];
     const before = over(ex, p.end - 1, p.n), after = over(ex, r.start, r.n), how = motion(...under, p.n, r.n);
-    const together = how === 'similar' || how === 'parallel';
-    if (after.kind === 'perfect' && together) add(before.kind === 'perfect' && before.simple === after.simple ? 'parallelPerfect' : 'hiddenPerfect', 'mistake', { ...where, interval: after });
+    const together = sameWay(how);
+    if (after.kind === 'perfect' && together) add(perfectAgain(before, after) ? 'parallelPerfect' : 'hiddenPerfect', 'mistake', { ...where, interval: after });
     if (how === 'contrary' && after.simple === 1 && after.number < before.number && Math.abs(r.n.step - p.n.step) > 1) add('leapIntoOctave', 'mistake', { ...where, interval: after });
     // From one first beat to the next, or from the third quarter: a small note between them hides nothing.
     if (q && barAt(q.start) === barAt(p.start) && Math.abs(p.n.step - q.n.step) < 3) {
       const first = over(ex, q.start, q.n), over2 = motion(...under, q.n, r.n);
-      const same = first.kind === 'perfect' && first.simple === after.simple && (over2 === 'similar' || over2 === 'parallel');
+      const same = first.kind === 'perfect' && first.simple === after.simple && sameWay(over2);
       if (same && place(q) === 0 && size(p) === HALF) add('parallelBeats', 'mistake', { from: q.start, bars: [q.start, p.start, r.start], interval: after });
       if (same && place(q) === HALF && Math.abs(r.n.step - p.n.step) < 3) add('parallelNear', 'weak', { from: q.start, bars: [q.start, p.start, r.start], interval: after });
     }

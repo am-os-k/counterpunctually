@@ -83,6 +83,12 @@ export function motion(c1, c2, n1, n2) {
   return interval(c1, n1).number === interval(c2, n2).number ? 'parallel' : 'similar';
 }
 
+// Two tests that every species needs. What it then allows or forbids is its own affair.
+// Do both voices go up, or both down? how: what motion() says.
+export const sameWay = (how) => how === 'similar' || how === 'parallel';
+// The same perfect interval two times: two fifths, or two octaves or unisons.
+export const perfectAgain = (before, after) => after.kind === 'perfect' && before.kind === 'perfect' && before.simple === after.simple;
+
 // The marks belong to bar i, the bar you arrive in.
 function moveMarks(ex, i, from, to) {
   const marks = [];
@@ -91,10 +97,9 @@ function moveMarks(ex, i, from, to) {
   const after = interval(ex.cantus[i], to);
   const how = motion(ex.cantus[i - 1], ex.cantus[i], from, to);
 
-  if (after.kind === 'perfect' && (how === 'similar' || how === 'parallel')) {
-    const same = before.kind === 'perfect' && before.simple === after.simple;
-    add(same ? 'parallelPerfect' : 'hiddenPerfect', 'mistake', { interval: after });
-  } else if (after.kind === 'perfect' && how === 'contrary' && before.kind === 'perfect' && before.simple === after.simple) {
+  if (after.kind === 'perfect' && sameWay(how)) {
+    add(perfectAgain(before, after) ? 'parallelPerfect' : 'hiddenPerfect', 'mistake', { interval: after });
+  } else if (how === 'contrary' && perfectAgain(before, after)) {
     add('perfectTwice', 'weak', { interval: after });
   }
 

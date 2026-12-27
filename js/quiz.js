@@ -1,7 +1,7 @@
 // Short questions about one or two bars, taken from Fux's exercises. Every time there are new ones.
 
 import { note, interval } from './music.js';
-import { makeExercise, motion } from './species1.js';
+import { makeExercise, motion, sameWay, perfectAgain } from './species1.js';
 import { leapMark } from './melody.js';
 
 export const CHOICES = {
@@ -17,8 +17,8 @@ export function problemOf(lower, upper) {
   const [before, after] = [0, 1].map((i) => interval(lower[i], upper[i]));
   if (after.kind === 'dissonant') return after.simple === 4 && after.quality === 'P' ? 'fourth' : 'dissonance';
   const how = motion(lower[0], lower[1], upper[0], upper[1]);
-  if (after.kind !== 'perfect' || !['similar', 'parallel'].includes(how)) return 'fine';
-  return before.kind === 'perfect' && before.simple === after.simple ? 'parallelPerfect' : 'hiddenPerfect';
+  if (after.kind !== 'perfect' || !sameWay(how)) return 'fine';
+  return perfectAgain(before, after) ? 'parallelPerfect' : 'hiddenPerfect';
 }
 
 export function answerOf(type, lower, upper) {

@@ -6,7 +6,9 @@
 // "tied" means that it is the note before it, held on. Where nothing stands there is a rest.
 // span is the length of a bar. "begin" and "end" say when the piece does: with an upbeat it begins later than 0.
 // bpm counts quarter notes. sound: one of the instruments in PROGRAMS.
-// js/app.js makes the piece from what is on the staves.
+// js/exercise/saving.js makes the piece from what is on the staves.
+
+import { keyAlter } from './music.js';
 
 const PROGRAMS = { piano: 1, organ: 20, harpsichord: 7, recorder: 75 }; // General MIDI, counted from 1
 const SOUNDS = { piano: 'keyboard.piano', organ: 'keyboard.organ.pipe', harpsichord: 'keyboard.harpsichord', recorder: 'wind.flutes.recorder' };
@@ -40,8 +42,6 @@ function rests(at, size) {
 }
 
 const escape = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const KEY_ORDER = 'FCGDAEB';
-const inSignature = (signature, letter) => { const place = KEY_ORDER.indexOf(letter); return place < signature ? 1 : 6 - place < -signature ? -1 : 0; };
 
 // One voice, cut into what can be written in each bar: [{ n, at, size, from, to }]. from, to: tied to the piece before or after it.
 function cut(notes, bars) {
@@ -86,7 +86,7 @@ function barXml(pieces, bar, signature) {
     now = at + size;
     if (!n) { out.push(restXml(size)); continue; }
     const letter = n.name[0], octave = n.name.replace(/^[A-G][#b]*/, ''), line = letter + octave;
-    const sign = !from && n.alter !== (signs[line] ?? inSignature(signature, letter)) ? { 1: 'sharp', 0: 'natural', '-1': 'flat' }[n.alter] : null;
+    const sign = !from && n.alter !== (signs[line] ?? keyAlter(signature, n.step)) ? { 1: 'sharp', 0: 'natural', '-1': 'flat' }[n.alter] : null;
     if (!from) signs[line] = n.alter;
     const [type, dotted] = valueOf(size);
     const ties = [from && 'stop', to && 'start'].filter(Boolean);
