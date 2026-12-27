@@ -263,6 +263,7 @@
  "done": "Done",
  "comingLater": "Coming later",
  "firstVersion": "This is a first version. Examples and exercises come later.",
+ "whyThese": "Why these rules? Back to the idea",
  "soundsRight": "Good",
  "soundsWrong": "Not good",
  "goodInterval": "This makes {anInterval}, {kind}.",

@@ -15,7 +15,8 @@
      "cantus-even",
      "cantus-home",
      "cantus-leaps",
-     "cantus-shape"
+     "cantus-shape",
+     "cantus-rules"
     ]
    },
    {
@@ -92,9 +93,10 @@
     "id": "examples",
     "items": [
      "species1-sounds",
-     "species1-ends",
      "species1-motion",
-     "species1-lines"
+     "species1-ends",
+     "species1-lines",
+     "species1-rules"
     ]
    },
    {

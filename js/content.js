@@ -140,7 +140,7 @@ export const subjects = course.map((subject) => {
   const text = lessons.subjects[subject.id];
   const made = { ...subject, ...text };
   made.steps = (subject.steps ?? []).map((step) => ({
-    ...step, subject: made, title: lessons.steps[step.id], about: text.steps[step.id],
+    ...step, subject: made, title: text.names?.[step.id] ?? lessons.steps[step.id], about: text.steps[step.id],
     items: (step.items ?? [step.page]).map(find),
     groups: Object.entries(step.groups ?? {}).map(([id, items]) => {
       const first = find(items[0]);

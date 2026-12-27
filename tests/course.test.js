@@ -70,9 +70,10 @@ test('the ideas have a text, and each question has a right answer and a reason',
       const file = url(`content/en/${page.html}.html`);
       assert.ok(existsSync(file));
       for (const [, place] of readFileSync(file, 'utf8').matchAll(/data-example="([^"]*)"/g)) {
-        const [id, rule, number] = place.split('/');
-        assert.ok(pages[id]?.rules.find((r) => r.id === rule)?.examples[number - 1], `${page.html}: no example ${place}`);
+        const [id, number] = place.split('/');
+        assert.ok(page.ideas?.find((idea) => idea.id === id)?.examples[number - 1], `${page.html}: no example ${place}`);
       }
+      for (const [, id] of readFileSync(file, 'utf8').matchAll(/data-page="([^"]*)"/g)) assert.ok(pages[id], `${page.html}: no page ${id}`);
     }
     for (const q of page.questions ?? []) assert.ok(q.answers[q.right] && q.why && new Set(q.answers).size === q.answers.length);
   }
@@ -136,8 +137,8 @@ function findings(example, rule) {
 }
 
 for (const [name, page] of Object.entries(pages)) {
-  for (const rule of page.rules ?? []) {
-    test(`${name}, "${rule.rule}": the bad examples break this rule and the good ones don't`, () => {
+  for (const rule of [...(page.rules ?? []), ...(page.ideas ?? [])]) {
+    test(`${name}, "${rule.rule ?? rule.id}": the bad examples break this rule and the good ones don't`, () => {
       for (const id of rule.marks) assert.ok(marks[id] ?? species.marks[id], id + ' has a text');
       for (const example of rule.examples) {
         if (example.good === undefined) continue; // only to listen to

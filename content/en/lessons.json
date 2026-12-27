@@ -5,12 +5,15 @@
    "about": "How to write one graceful melody.",
    "done": "You have finished the cantus firmus. You know what makes a melody graceful, you can hear where one goes wrong, and you have written your own.",
    "steps": {
-    "ideas": "What the old teachers wanted to hear, and why their rules help.",
-    "examples": "Hear each rule in a good and a bad example.",
+    "ideas": "What the old teachers wanted to hear, and why.",
+    "examples": "What follows from each idea: every rule in a good and a bad example.",
     "mistakes": "Now listen for yourself. Say where a melody goes wrong and why, then repair it.",
     "practice": "Fill gaps in Fux’s melodies, then write your own.",
     "test": "On your own, without help.",
     "more": "More melodies, for as long as you like."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "species1": {
@@ -19,12 +22,15 @@
    "done": "You have finished first species. You know why the voices move as they do, you can hear when they stop being two, and you have written lines above and below a melody.",
    "steps": {
     "ideas": "What makes two voices sound well together, and why.",
-    "examples": "Hear each rule in a good and a bad example.",
+    "examples": "What follows from each idea: every rule in a good and a bad example.",
     "questions": "Short questions, to check that you recognise the intervals and motions.",
     "mistakes": "Fux made up the first three himself: in his book the pupil Joseph makes these mistakes. Say where it goes wrong and why, then repair it.",
     "practice": "Write a second voice above and below Fux’s melodies.",
     "test": "On your own, without help.",
     "more": "More melodies, mistakes and listening."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "species2": {
@@ -350,6 +356,176 @@
   "cantus-ideas": {
    "title": "The ideas",
    "html": "cantus-ideas",
+   "ideas": [
+    {
+     "id": "repeat",
+     "marks": [
+      "repeated"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Fux’s melody in D with one note written twice. The line gets stuck on E.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6. One note changed.",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "E4",
+        "G4",
+        "F4"
+       ],
+       "bars": [
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "As Fux wrote it, the line keeps moving.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ground",
+     "marks": [
+      "melodyStart",
+      "melodyEnd"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The same melody by Fux, but with another last note. It begins on D and stops on F.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–11. One note changed.",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "F4"
+       ],
+       "bars": [
+        11
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux comes home to D.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–11",
+       "notes": [
+        "D4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
+        "F4",
+        "A4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tritone",
+     "marks": [
+      "tritoneLeap",
+      "awkwardLeap",
+      "chromaticStep"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The second note is changed: now the line leaps a tritone, F to B.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 121, bars 1–6. One note changed.",
+       "notes": [
+        "F4",
+        "B4",
+        "A4",
+        "B4",
+        "C5",
+        "D5"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "As Bellermann wrote it: a fifth, easy to find.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 121, bars 1–6",
+       "notes": [
+        "F4",
+        "C5",
+        "A4",
+        "B4",
+        "C5",
+        "D5"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "turn",
+     "marks": [
+      "leapNotTurned",
+      "fourthNotTurned"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The end of a melody, changed so that the line runs on upwards after the fifth.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 120, bars 7–13. Two notes changed.",
+       "notes": [
+        "D4",
+        "A4",
+        "B4",
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "bars": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "As Bellermann wrote it: after the fifth the line turns, and visits the notes it jumped over.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 120, bars 7–13",
+       "notes": [
+        "D4",
+        "A4",
+        "G4",
+        "E4",
+        "F4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "What does Bellermann mean by the grace of a melody?",
@@ -404,28 +580,28 @@
    ]
   },
   "cantus-even": {
-   "title": "An even line",
-   "intro": "Every note counts the same, so that you can follow the line itself. Play each pair and listen for a note that pushes itself forward.",
+   "title": "Nothing hides the line",
+   "intro": "Write in whole notes, without words. Then see to it that no note pushes itself forward.",
    "rules": [
     {
      "rule": "Do not repeat a note",
      "id": "repeat",
-     "text": "A repeated note holds up “the even succession of notes” and gets more weight than its neighbours.",
+     "text": "Every note moves on to another one. The same note may come back later.",
      "marks": [
       "repeated"
      ],
      "examples": [
       {
        "good": false,
-       "say": "Fux’s melody in D with one note written twice. The line gets stuck on E.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6. One note changed.",
+       "say": "B is written twice, and the line stops there for a moment.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 53, bars 1–6. One note changed.",
        "notes": [
-        "D4",
-        "F4",
-        "E4",
-        "E4",
-        "G4",
-        "F4"
+        "G3",
+        "C4",
+        "B3",
+        "B3",
+        "C4",
+        "E4"
        ],
        "bars": [
         3,
@@ -434,15 +610,15 @@
       },
       {
        "good": true,
-       "say": "As Fux wrote it, the line keeps moving.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6",
+       "say": "As Fux wrote it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 53, bars 1–6",
        "notes": [
-        "D4",
-        "F4",
-        "E4",
-        "D4",
-        "G4",
-        "F4"
+        "G3",
+        "C4",
+        "B3",
+        "G3",
+        "C4",
+        "E4"
        ]
       }
      ]
@@ -450,7 +626,7 @@
     {
      "rule": "Do not let the bars fall into groups",
      "id": "groups",
-     "text": "If a pattern comes back, you start counting, and the first note of each group stands out.",
+     "text": "No pattern of two, three or four bars should keep coming back.",
      "marks": [],
      "ear": "This is advice, not a strict rule. The app doesn’t mark it in your exercises, so let your ear decide.",
      "examples": [
@@ -493,9 +669,9 @@
      ]
     },
     {
-     "rule": "Keep it to one thought",
+     "rule": "Write about nine to thirteen notes",
      "id": "length",
-     "text": "About nine to thirteen notes. When you reach the last one, you should still have the first in your ear.",
+     "text": "Fourteen or fifteen is the most. When you reach the last note, you should still have the first in your ear.",
      "marks": [],
      "examples": [
       {
@@ -521,13 +697,13 @@
    ]
   },
   "cantus-home": {
-   "title": "Leaving home and returning",
-   "intro": "The melody sets out from its ground note, visits the other notes of the mode, and comes to rest where it began.",
+   "title": "It leaves home and returns",
+   "intro": "Where the melody begins, how it ends, and which notes it may visit on the way.",
    "rules": [
     {
      "rule": "Begin and end on the ground note",
      "id": "ground",
-     "text": "The ground note is home. If the melody stops anywhere else, it stays in the air.",
+     "text": "The ground note is home: D in Dorian, E in Phrygian, F in Lydian, G in Mixolydian, A in Aeolian and C in Ionian.",
      "marks": [
       "melodyStart",
       "melodyEnd"
@@ -535,41 +711,39 @@
      "examples": [
       {
        "good": false,
-       "say": "The same melody by Fux, but with another last note. It begins on D and stops on F.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–11. One note changed.",
+       "say": "It begins on E, but stops on G.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 51, bars 1–10. One note changed.",
        "notes": [
-        "D4",
-        "F4",
         "E4",
+        "C4",
         "D4",
-        "G4",
-        "F4",
+        "C4",
+        "A3",
         "A4",
         "G4",
-        "F4",
         "E4",
-        "F4"
+        "F4",
+        "G4"
        ],
        "bars": [
-        11
+        10
        ]
       },
       {
        "good": true,
-       "say": "Fux comes home to D.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–11",
+       "say": "Fux comes home to E.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51, bars 1–10",
        "notes": [
-        "D4",
-        "F4",
         "E4",
+        "C4",
         "D4",
-        "G4",
-        "F4",
+        "C4",
+        "A3",
         "A4",
         "G4",
-        "F4",
         "E4",
-        "D4"
+        "F4",
+        "E4"
        ]
       }
      ]
@@ -640,19 +814,18 @@
      "examples": [
       {
        "good": false,
-       "say": "F♯ doesn’t belong to Dorian. Fux has F here.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–7. One note changed.",
+       "say": "F♯ doesn’t belong to Phrygian. Fux has F here.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 51, bars 5–10. One note changed.",
        "notes": [
-        "D4",
-        "F4",
-        "E4",
-        "D4",
+        "A3",
+        "A4",
         "G4",
+        "E4",
         "F#4",
-        "A4"
+        "E4"
        ],
        "bars": [
-        6
+        5
        ]
       },
       {
@@ -675,8 +848,8 @@
    ]
   },
   "cantus-leaps": {
-   "title": "Steps and leaps",
-   "intro": "Imagine that every line is sung without an instrument to help. Then you hear why some leaps are welcome and others are not.",
+   "title": "A voice has to find every note",
+   "intro": "The table has all the steps and leaps you may use. The examples show the ones that go wrong most easily.",
    "table": {
     "head": [
      "Up and down",
@@ -710,7 +883,7 @@
     {
      "rule": "No tritone",
      "id": "tritone",
-     "text": "F to B is the interval the old composers avoided most. Try to sing it cleanly.",
+     "text": "Look out for F and B. A leap between them is never allowed, upwards or downwards.",
      "marks": [
       "tritoneLeap",
       "awkwardLeap",
@@ -719,32 +892,34 @@
      "examples": [
       {
        "good": false,
-       "say": "The second note is changed: now the line leaps a tritone, F to B.",
-       "from": "After Bellermann, Der Contrapunkt (1901), p. 121, bars 1–6. One note changed.",
+       "say": "A leap from F to B.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 121, bars 7–13. One note changed.",
        "notes": [
+        "D4",
+        "E4",
         "F4",
         "B4",
-        "A4",
-        "B4",
-        "C5",
-        "D5"
+        "G4",
+        "F4",
+        "E4"
        ],
        "bars": [
-        1,
-        2
+        3,
+        4
        ]
       },
       {
        "good": true,
-       "say": "As Bellermann wrote it: a fifth, easy to find.",
-       "from": "Bellermann, Der Contrapunkt (1901), p. 121, bars 1–6",
+       "say": "As Bellermann wrote it: a third.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 121, bars 7–13",
        "notes": [
+        "D4",
+        "E4",
         "F4",
-        "C5",
         "A4",
-        "B4",
-        "C5",
-        "D5"
+        "G4",
+        "F4",
+        "E4"
        ]
       }
      ]
@@ -917,8 +1092,8 @@
    ]
   },
   "cantus-shape": {
-   "title": "The shape of the line",
-   "intro": "Now the whole line: does it rise and fall gracefully? Here the rules are less strict. The checker calls these points “worth another look”, not mistakes, because “most is left to the composer’s right musical feeling”.",
+   "title": "A leap asks for an answer",
+   "intro": "Now the whole line. These rules are less strict. The checker calls these points “worth another look”, not mistakes, because “most is left to the composer’s right musical feeling”.",
    "rules": [
     {
      "rule": "After a big leap, turn back",
@@ -931,16 +1106,15 @@
      "examples": [
       {
        "good": false,
-       "say": "The end of a melody, changed so that the line runs on upwards after the fifth.",
-       "from": "After Bellermann, Der Contrapunkt (1901), p. 120, bars 7–13. Two notes changed.",
+       "say": "After the fifth it goes on upwards.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 122, bars 1–6. One note changed.",
        "notes": [
-        "D4",
-        "A4",
-        "B4",
+        "C4",
         "G4",
+        "A4",
         "F4",
-        "E4",
-        "D4"
+        "A4",
+        "G4"
        ],
        "bars": [
         1,
@@ -950,16 +1124,15 @@
       },
       {
        "good": true,
-       "say": "As Bellermann wrote it: after the fifth the line turns, and visits the notes it jumped over.",
-       "from": "Bellermann, Der Contrapunkt (1901), p. 120, bars 7–13",
+       "say": "As Bellermann wrote it: after the fifth it turns back by a third.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 122, bars 1–6",
        "notes": [
-        "D4",
-        "A4",
+        "C4",
         "G4",
         "E4",
         "F4",
-        "E4",
-        "D4"
+        "A4",
+        "G4"
        ]
       }
      ]
@@ -1078,33 +1251,37 @@
      "examples": [
       {
        "good": false,
-       "say": "You hear a D minor chord, not a melody.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6. Two notes changed.",
+       "say": "You hear an A minor chord, not a melody.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 55, bars 1–7. Two notes changed.",
        "notes": [
-        "D4",
-        "F4",
-        "D4",
-        "A4",
-        "G4",
+        "A3",
+        "C4",
+        "A3",
+        "E4",
+        "C4",
+        "E4",
         "F4"
        ],
        "bars": [
         1,
         2,
         3,
-        4
+        4,
+        5,
+        6
        ]
       },
       {
        "good": true,
-       "say": "Fux begins with the same notes, but the steps after F keep it a line.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 1–6",
+       "say": "Fux begins with the same two notes, but the steps between the leaps keep it a line.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 1–7",
        "notes": [
+        "A3",
+        "C4",
+        "B3",
         "D4",
-        "F4",
+        "C4",
         "E4",
-        "D4",
-        "G4",
         "F4"
        ]
       }
@@ -1222,6 +1399,270 @@
   "species1-ideas": {
    "title": "The ideas",
    "html": "species1-ideas",
+   "ideas": [
+    {
+     "id": "fuller",
+     "marks": [
+      "perfectTwice",
+      "perfectRow"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "A melody by Fux with only fifths and octaves above it. Every move is allowed, and still it sounds bare.",
+       "notes": [
+        "A4",
+        "G4",
+        "B4",
+        "A4",
+        "C5"
+       ],
+       "cantus": [
+        "A3",
+        "C4",
+        "B3",
+        "D4",
+        "C4"
+       ],
+       "bars": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux’s own beginning over the same melody: after the octave only thirds and a sixth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 1–5",
+       "notes": [
+        "A4",
+        "E4",
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "A3",
+        "C4",
+        "B3",
+        "D4",
+        "C4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "parallel",
+     "marks": [
+      "parallelPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Two fifths in a row: Fux’s correction of Joseph’s line below the melody in D, with its last note changed.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 48, bars 2–4. One note changed.",
+       "notes": [
+        "D3",
+        "A3",
+        "G3"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "bars": [
+        2,
+        3
+       ],
+       "below": true
+      },
+      {
+       "good": true,
+       "say": "As it stands in Fux: a sixth after the fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 2–4",
+       "notes": [
+        "D3",
+        "A3",
+        "F3"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "below": true
+      }
+     ]
+    },
+    {
+     "id": "hidden",
+     "marks": [
+      "hiddenPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph goes from a third into a fifth, both voices downwards.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48",
+       "notes": [
+        "D4",
+        "A3"
+       ],
+       "cantus": [
+        "F4",
+        "E4"
+       ],
+       "bars": [
+        1,
+        2
+       ],
+       "below": true
+      },
+      {
+       "good": false,
+       "say": "His teacher fills in the leap, as a singer might with quicker notes, and two fifths come out in a row.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 49",
+       "notes": [
+        "D4",
+        "C4",
+        "Bb3",
+        "A3"
+       ],
+       "cantus": [
+        "F4",
+        "F4",
+        "F4",
+        "E4"
+       ],
+       "bars": [
+        3,
+        4
+       ],
+       "below": true
+      }
+     ]
+    },
+    {
+     "id": "begin",
+     "marks": [
+      "startAbove",
+      "startBelow"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph begins like this, with a G below the melody in D. His teacher says he has left the mode.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48",
+       "notes": [
+        "G3",
+        "D4"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "below": true,
+       "bars": [
+        1
+       ]
+      },
+      {
+       "good": true,
+       "say": "The teacher’s correction, an octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 1–2",
+       "notes": [
+        "D3",
+        "D3"
+       ],
+       "cantus": [
+        "D4",
+        "F4"
+       ],
+       "below": true
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "marks": [
+      "closeAbove",
+      "closeBelow",
+      "leadingNoteUp",
+      "foreignNote",
+      "foreignNoteNoSharp",
+      "earlyLeadingNote"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "As Fux wrote it. With C♯ the sixth is major and opens into the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 9–11",
+       "notes": [
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sing",
+     "marks": [
+      "tritoneLeap",
+      "sameNote"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph leaps from F to B, a tritone. His teacher calls it “the devil in music”.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51",
+       "notes": [
+        "F3",
+        "F3",
+        "B3",
+        "C4"
+       ],
+       "cantus": [
+        "A3",
+        "A4",
+        "G4",
+        "E4"
+       ],
+       "below": true,
+       "bars": [
+        2,
+        3
+       ]
+      },
+      {
+       "good": true,
+       "say": "The correction in Fux. The repeated notes are fine.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51, bars 5–8",
+       "notes": [
+        "F3",
+        "F3",
+        "C4",
+        "C4"
+       ],
+       "cantus": [
+        "A3",
+        "A4",
+        "G4",
+        "E4"
+       ],
+       "below": true
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "Why use more thirds and sixths than fifths and octaves?",
@@ -1276,13 +1717,13 @@
    ]
   },
   "species1-sounds": {
-   "title": "Which intervals to use",
-   "intro": "Two voices now sound together. What matters is the distance between them in each bar.",
+   "title": "Thirds and sixths make it full",
+   "intro": "Which intervals you may use, and which ones to prefer.",
    "rules": [
     {
      "rule": "Use only consonances",
      "id": "consonance",
-     "text": "A consonance can stand alone. A dissonance points beyond itself, and with one note against one note there is no room to explain it.",
+     "text": "A consonance can stand alone. A dissonance points beyond itself, and with one note against one note there is no room to explain it. The same intervals with an octave added, such as the tenth, count too.",
      "marks": [
       "dissonance"
      ],
@@ -1377,7 +1818,7 @@
     {
      "rule": "More thirds and sixths than fifths and octaves",
      "id": "fuller",
-     "text": "A piece full of perfect consonances would be “empty and devoid of all harmony”.",
+     "text": "You need the perfect ones at the beginning and the end. In between, let thirds and sixths have the upper hand.",
      "marks": [
       "perfectTwice",
       "perfectRow"
@@ -1386,46 +1827,41 @@
      "examples": [
       {
        "good": false,
-       "say": "A melody by Fux with only fifths and octaves above it. Every move is allowed, and still it sounds bare.",
+       "say": "Only fifths and octaves. Every move is allowed, and still it sounds bare.",
        "notes": [
-        "A4",
-        "G4",
-        "B4",
-        "A4",
-        "C5"
+        "D5",
+        "F5",
+        "E5",
+        "G5"
        ],
        "cantus": [
-        "A3",
-        "C4",
-        "B3",
-        "D4",
-        "C4"
+        "G4",
+        "F4",
+        "A4",
+        "G4"
        ],
        "bars": [
         1,
         2,
         3,
-        4,
-        5
+        4
        ]
       },
       {
        "good": true,
-       "say": "Fux’s own beginning over the same melody: after the octave only thirds and a sixth.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 1–5",
+       "say": "Fux over the same bars: one fifth, and thirds around it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 5–8",
        "notes": [
-        "A4",
-        "E4",
-        "G4",
-        "F4",
-        "E4"
+        "B4",
+        "C5",
+        "C5",
+        "B4"
        ],
        "cantus": [
-        "A3",
-        "C4",
-        "B3",
-        "D4",
-        "C4"
+        "G4",
+        "F4",
+        "A4",
+        "G4"
        ]
       }
      ]
@@ -1433,8 +1869,8 @@
    ]
   },
   "species1-ends": {
-   "title": "Beginning and ending",
-   "intro": "The beginning shows where home is. The ending brings both voices back to it, each from its own side.",
+   "title": "It sets out and comes to rest",
+   "intro": "The first bar, the last one, and the one before it.",
    "rules": [
     {
      "rule": "Begin with a perfect consonance",
@@ -1447,41 +1883,43 @@
      "examples": [
       {
        "good": false,
-       "say": "Joseph begins like this, with a G below the melody in D. His teacher says he has left the mode.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 48",
+       "say": "It begins with a third.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 51, bars 1–3. One note changed.",
        "notes": [
-        "G3",
-        "D4"
-       ],
-       "cantus": [
-        "D4",
+        "G4",
+        "C5",
         "F4"
        ],
-       "below": true,
+       "cantus": [
+        "E4",
+        "C4",
+        "D4"
+       ],
        "bars": [
         1
        ]
       },
       {
        "good": true,
-       "say": "The teacher’s correction, an octave.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 1–2",
+       "say": "Fux begins with a fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 51, bars 1–3",
        "notes": [
-        "D3",
-        "D3"
-       ],
-       "cantus": [
-        "D4",
+        "B4",
+        "C5",
         "F4"
        ],
-       "below": true
+       "cantus": [
+        "E4",
+        "C4",
+        "D4"
+       ]
       }
      ]
     },
     {
      "rule": "End on the unison or octave",
      "id": "end",
-     "text": "The end, says the teacher, is a sign “of rest”. Both voices arrive at home.",
+     "text": "Both voices end on the home note.",
      "marks": [
       "ending"
      ],
@@ -1531,17 +1969,17 @@
      "examples": [
       {
        "good": false,
-       "say": "Fux’s ending with C in place of C♯. C is a minor sixth above E and doesn’t pull towards D.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 9–11. One note changed.",
+       "say": "With F the sixth is minor, and it doesn’t pull towards G.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 53, bars 12–14. One note changed.",
        "notes": [
-        "D5",
-        "C5",
-        "D5"
+        "G4",
+        "F4",
+        "G4"
        ],
        "cantus": [
-        "F4",
-        "E4",
-        "D4"
+        "B3",
+        "A3",
+        "G3"
        ],
        "bars": [
         2
@@ -1549,32 +1987,32 @@
       },
       {
        "good": true,
-       "say": "As Fux wrote it. With C♯ the sixth is major and opens into the octave.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 9–11",
+       "say": "As Fux wrote it, with F♯. The sixth is major and opens into the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 53, bars 12–14",
        "notes": [
-        "D5",
-        "C#5",
-        "D5"
+        "G4",
+        "F#4",
+        "G4"
        ],
        "cantus": [
-        "F4",
-        "E4",
-        "D4"
+        "B3",
+        "A3",
+        "G3"
        ]
       },
       {
        "good": true,
        "say": "Below the cantus firmus: a minor third that closes into the unison.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 9–11",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 10–12",
        "notes": [
-        "D4",
-        "C#4",
-        "D4"
+        "A3",
+        "G#3",
+        "A3"
        ],
        "cantus": [
-        "F4",
-        "E4",
-        "D4"
+        "C4",
+        "B3",
+        "A3"
        ],
        "below": true
       }
@@ -1583,8 +2021,27 @@
    ]
   },
   "species1-motion": {
-   "title": "How the voices move",
-   "intro": "Fux’s idea of variety is passing from one interval to another. There are four ways to do it. The arrows between the staves show them.",
+   "title": "Two voices should stay two",
+   "intro": "There are four ways for two voices to move. The arrows between the staves show them. The table says which ones may lead where.",
+   "table": {
+    "head": [
+     "Moving to",
+     "Contrary or oblique motion",
+     "Both voices in the same direction"
+    ],
+    "rows": [
+     [
+      "A perfect consonance",
+      "Allowed",
+      "Not allowed"
+     ],
+     [
+      "An imperfect consonance",
+      "Allowed",
+      "Allowed"
+     ]
+    ]
+   },
    "rules": [
     {
      "rule": "Use mostly contrary and oblique motion",
@@ -1647,41 +2104,42 @@
     {
      "rule": "No parallel fifths or octaves",
      "id": "parallel",
-     "text": "The notes blend so completely that two voices become one.",
+     "text": "Two fifths or two octaves may not follow each other when both voices move the same way, by step or by leap.",
      "marks": [
       "parallelPerfect"
      ],
      "examples": [
       {
        "good": false,
-       "say": "Two fifths in a row: Fux’s correction of Joseph’s line below the melody in D, with its last note changed.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 48, bars 2–4. One note changed.",
+       "say": "Two fifths in a row.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 55, bars 8–10. One note changed.",
        "notes": [
-        "D3",
-        "A3",
-        "G3"
+        "C3",
+        "G3",
+        "F3"
        ],
        "cantus": [
-        "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
        ],
+       "below": true,
        "bars": [
         2,
         3
-       ],
-       "below": true
+       ]
       },
       {
        "good": false,
        "say": "Two octaves in a row are worse still.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 51, bars 8–9. One note changed.",
        "notes": [
-        "D5",
-        "E5"
+        "E5",
+        "F5"
        ],
        "cantus": [
-        "D4",
-        "E4"
+        "E4",
+        "F4"
        ],
        "bars": [
         1,
@@ -1690,17 +2148,17 @@
       },
       {
        "good": true,
-       "say": "As it stands in Fux: a sixth after the fifth.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 2–4",
+       "say": "What Fux wrote in place of the two fifths.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 8–10",
        "notes": [
-        "D3",
-        "A3",
-        "F3"
+        "C3",
+        "G3",
+        "A3"
        ],
        "cantus": [
-        "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
        ],
        "below": true
       }
@@ -1716,92 +2174,18 @@
      "examples": [
       {
        "good": false,
-       "say": "Joseph goes from a third into a fifth, both voices downwards.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 48",
+       "say": "From a sixth into a fifth, both downwards.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 47, bars 2–4. One note changed.",
        "notes": [
-        "D4",
-        "A3"
-       ],
-       "cantus": [
-        "F4",
-        "E4"
-       ],
-       "bars": [
-        1,
-        2
-       ],
-       "below": true
-      },
-      {
-       "good": false,
-       "say": "His teacher fills in the leap, as a singer might with quicker notes, and two fifths come out in a row.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 49",
-       "notes": [
-        "D4",
-        "C4",
-        "Bb3",
-        "A3"
-       ],
-       "cantus": [
-        "F4",
-        "F4",
-        "F4",
-        "E4"
-       ],
-       "bars": [
-        3,
-        4
-       ],
-       "below": true
-      },
-      {
-       "good": true,
-       "say": "The teacher’s correction: from a tenth into the same fifth, by contrary motion.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 48",
-       "notes": [
-        "D3",
-        "A3"
-       ],
-       "cantus": [
-        "F4",
-        "E4"
-       ],
-       "below": true
-      }
-     ]
-    }
-   ]
-  },
-  "species1-lines": {
-   "title": "Two good lines",
-   "intro": "Each voice has to be a melody by itself, and the two have to stay together without melting into one.",
-   "rules": [
-    {
-     "rule": "Keep your line easy to sing",
-     "id": "sing",
-     "text": "Everything you learned about leaps in the cantus firmus counts here too. The one difference: your line may repeat a note, though not for more than three bars.",
-     "marks": [
-      "tritoneLeap",
-      "sameNote"
-     ],
-     "examples": [
-      {
-       "good": false,
-       "say": "Joseph leaps from F to B, a tritone. His teacher calls it “the devil in music”.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 51",
-       "notes": [
-        "F3",
-        "F3",
-        "B3",
-        "C4"
-       ],
-       "cantus": [
-        "A3",
         "A4",
-        "G4",
-        "E4"
+        "C5",
+        "A4"
        ],
-       "below": true,
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
        "bars": [
         2,
         3
@@ -1809,28 +2193,25 @@
       },
       {
        "good": true,
-       "say": "The correction in Fux. The repeated notes are fine.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 51, bars 5–8",
+       "say": "Fux comes into the same fifth by contrary motion.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 47, bars 2–4",
        "notes": [
-        "F3",
-        "F3",
-        "C4",
-        "C4"
-       ],
-       "cantus": [
-        "A3",
         "A4",
         "G4",
-        "E4"
+        "A4"
        ],
-       "below": true
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ]
       }
      ]
     },
     {
      "rule": "No unison in the middle",
      "id": "unison",
-     "text": "One of the voices seems “absorbed and lost”.",
+     "text": "You may use it in the first and the last bar.",
      "marks": [
       "unisonInside"
      ],
@@ -1873,7 +2254,7 @@
     {
      "rule": "Do not leap when the voices close in on an octave",
      "id": "closein",
-     "text": "Coming closer by step is fine. Fux won’t accept a leap here, and even less into a unison.",
+     "text": "Coming closer by step is fine. Fux won’t accept a leap here, and even less into a unison. If you begin on a unison, don’t leave it by a leap either.",
      "marks": [
       "leapIntoOctave"
      ],
@@ -1905,6 +2286,107 @@
        "cantus": [
         "G3",
         "A3"
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Not more than three thirds or sixths in a row",
+     "id": "row",
+     "text": "This is Schenker’s. One voice only follows the other, and it becomes monotonous.",
+     "marks": [
+      "sameInterval"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Four thirds in a row.",
+       "notes": [
+        "F4",
+        "E4",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "E4",
+        "F4"
+       ],
+       "bars": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux puts a sixth between them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 4–7",
+       "notes": [
+        "F4",
+        "E4",
+        "C5",
+        "A4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "E4",
+        "F4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "species1-lines": {
+   "title": "Both lines are for singing",
+   "intro": "Your line has to be a melody by itself, and stay close enough to the other one.",
+   "rules": [
+    {
+     "rule": "Keep your line easy to sing",
+     "id": "sing",
+     "text": "Everything you learned about leaps in the cantus firmus counts here too. The one difference: your line may repeat a note, though not for more than three bars.",
+     "marks": [
+      "tritoneLeap",
+      "sameNote",
+      "majorSixthLeap"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph leaps up a major sixth. His teacher says that it is forbidden here.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 53",
+       "notes": [
+        "G4",
+        "E5",
+        "D5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "The correction in Fux: a fourth, and then back.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 53, bars 9–11",
+       "notes": [
+        "G4",
+        "C5",
+        "A4"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4"
        ]
       }
      ]
@@ -1991,55 +2473,6 @@
         "A3",
         "F3",
         "D3"
-       ]
-      }
-     ]
-    },
-    {
-     "rule": "Not more than three thirds or sixths in a row",
-     "id": "row",
-     "text": "This is Schenker’s. One voice only follows the other, and it becomes monotonous.",
-     "marks": [
-      "sameInterval"
-     ],
-     "examples": [
-      {
-       "good": false,
-       "say": "Four thirds in a row.",
-       "notes": [
-        "F4",
-        "E4",
-        "G4",
-        "A4"
-       ],
-       "cantus": [
-        "D4",
-        "C4",
-        "E4",
-        "F4"
-       ],
-       "bars": [
-        1,
-        2,
-        3,
-        4
-       ]
-      },
-      {
-       "good": true,
-       "say": "Fux puts a sixth between them.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 55, bars 4–7",
-       "notes": [
-        "F4",
-        "E4",
-        "C5",
-        "A4"
-       ],
-       "cantus": [
-        "D4",
-        "C4",
-        "E4",
-        "F4"
        ]
       }
      ]
@@ -17382,6 +17815,16 @@
      "why": "Each voice has its own space, so you can tell them apart. At the unison they keep crossing."
     }
    ]
+  },
+  "cantus-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
+  },
+  "species1-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   }
  },
  "marks": {

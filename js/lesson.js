@@ -30,6 +30,9 @@ function ruleSection(rule) {
   return section;
 }
 
+// The names of the rules on another page, each with a link to it.
+const listSection = (e) => el('section', '', el('h2', '', e.title), el('ul', '', ...e.rules.map((rule) => el('li', '', link(`${addressOf(e)}#${rule.id}`, '', rule.rule)))));
+
 const lineButton = ({ e, by }) => link(addressOf(e), 'button',
   t(e.firmus ? e.firmus + 'Melody' : e.position === 'above' ? 'lineAbove' : 'lineBelow'), by ? el('span', 'soft', ' · ' + by) : null, isDone(e) ? el('span', 'good', ' ✓') : null);
 
@@ -129,21 +132,26 @@ const drawAll = () => examples.forEach((example) => example.draw());
 await startPage(ui, drawAll);
 document.title = titleOfPage(page);
 const text = page.html ? await loadHtml(page.html) : null;
-// <div data-example="cantus-leaps/tritone/1"> in a text is the first example of that rule on that page.
+// In the text of the ideas, <div data-example="tritone/1"> is the first example of that idea, and <a data-page="cantus-leaps"> a link.
 text?.querySelectorAll('[data-example]').forEach((place) => {
-  const [id, rule, number] = place.dataset.example.split('/');
-  place.replaceWith(exampleCard(lessons.pages[id].rules.find((r) => r.id === rule).examples[number - 1]));
+  const [id, number] = place.dataset.example.split('/');
+  place.replaceWith(exampleCard(page.ideas.find((idea) => idea.id === id).examples[number - 1]));
 });
+text?.querySelectorAll('[data-page]').forEach((a) => (a.href = addressOf(byId(a.dataset.page))));
+// Where rules follow from an idea, the page leads back to it.
+const reasons = page.rules && step.subject.steps[0].items.find((e) => e.ideas);
 const next = el('div', 'onward', ...onward(page));
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
-if (page.rules || page.studies || page.faulty) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
+if (page.rules || page.list || page.studies || page.faulty) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
   el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
+  reasons ? el('p', '', link(`${addressOf(reasons)}#${page.id}`, '', ui.whyThese)) : '',
   step.subject.unfinished ? el('p', 'soft', ui.firstVersion) : '',
   step.subject.branch && step.id === 'ideas' ? el('p', 'soft', lessons.branches[step.subject.branch].about) : '',
   ...(text ? text.childNodes : []),
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
+  ...(page.list ? step.items.filter((e) => e.rules).map(listSection) : []),
   page.write ? ownSection() : '',
   ...studiesOf(page).map(studySection),
   ...(page.faulty ?? []).map(faultySection),

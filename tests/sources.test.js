@@ -44,7 +44,7 @@ function voicesOf({ voices, notes, answer, cantus, below, position, rhythm, star
 
 // Which page a melody is on. The other exercises say it themselves.
 const FUX = { 'fux-d': 47, 'fux-e': 51, 'fux-f': 52, 'fux-g': 53, 'fux-a': 55, 'fux-c': 62 };
-const BELLERMANN = { d2: 120, e3: 120, e4: 120, f3: 121, f4: 121, g2: 122 };
+const BELLERMANN = { d2: 120, e3: 120, e4: 120, f3: 121, f4: 121, g2: 122, e2: 121, c1: 122 };
 const pageOf = ({ id, page }) => page ?? FUX[id] ?? BELLERMANN[id.replace('bellermann-', '')];
 
 const pieces = readdirSync(new URL('exercises/', folder)).filter((file) => !/drills|bach|figured|bass|middle|intervals|themes|melody\.json/.test(file))
@@ -62,7 +62,7 @@ function changes(example, source, shift) {
 }
 
 const NUMBERS = { One: 1, Two: 2, Three: 3 };
-const examples = Object.entries(pages).flatMap(([page, { rules }]) => (rules ?? []).flatMap((rule) => rule.examples.map((example, i) => ({ place: `${page}/${rule.id}/${i + 1}`, ...example }))));
+const examples = Object.entries(pages).flatMap(([page, { rules = [], ideas = [] }]) => [...rules, ...ideas].flatMap((rule) => rule.examples.map((example, i) => ({ place: `${page}/${rule.id}/${i + 1}`, ...example }))));
 
 test('the notes of an example are in the bars that it names, with as many changes as it says', () => {
   let compared = 0;
@@ -85,4 +85,15 @@ test('the notes of an example are in the bars that it names, with as many change
 
 test('a source has the same form everywhere', () => {
   for (const { place, from } of examples) if (from !== undefined) assert.match(from, /\((1725|1901|1873)\), pp?\. \d/, place);
+});
+
+test('the rules have other music than the ideas they follow from', () => {
+  const music = ({ notes, cantus }) => JSON.stringify([notes, cantus]);
+  for (const [page, { ideas }] of Object.entries(pages)) {
+    if (!ideas) continue;
+    const heard = ideas.flatMap((idea) => idea.examples.map(music));
+    for (const example of examples) {
+      if (example.place.startsWith(page.replace('ideas', '')) && !example.place.startsWith(page)) assert.ok(!heard.includes(music(example)), example.place);
+    }
+  }
 });
