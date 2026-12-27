@@ -1521,7 +1521,7 @@
      "imitation-intervals",
      "imitation-together",
      "imitation-lines",
-     "imitation-ends"
+     "imitation-ends", "imitation-rules"
     ]
    },
    {
@@ -1626,7 +1626,7 @@
      "fugue2-answer",
      "fugue2-rounds",
      "fugue2-closes",
-     "fugue2-beethoven"
+     "fugue2-beethoven", "fugue2-rules"
     ]
    },
    {

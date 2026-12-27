@@ -256,11 +256,14 @@
    "done": "You have finished imitation. You can let one voice follow another at any interval, and still keep two independent melodies. This is where fugue and canon begin.",
    "steps": {
     "ideas": "How one voice follows another, and how both stay independent.",
-    "examples": "How to follow, at which interval, and how the two voices fit. Almost all by Fux and Bellermann.",
+    "examples": "What follows from each idea: every rule in examples, almost all by Fux and Bellermann.",
     "mistakes": "Put in by us, in pieces by Fux and Bellermann. Say where it goes wrong and why, then repair it.",
     "practice": "The first voice is given. You write the one that follows.",
     "test": "On your own, without help.",
     "more": "More second voices, both voices, inverted imitation and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "fugue2": {
@@ -269,11 +272,14 @@
    "done": "You have finished simple fugues in two voices. You can answer a theme in its mode, bring it back closer each time, and lead a piece through its closes and home again.",
    "steps": {
     "ideas": "What makes a fugue out of an imitation, and Fux’s method in three rounds.",
-    "examples": "Themes and answers, one of Fux’s fugues taken apart, and Beethoven’s homework with corrections.",
+    "examples": "What follows from each idea, with one of Fux’s fugues taken apart, and Beethoven’s homework with corrections.",
     "mistakes": "First ones that we put into Fux’s fugues, then Beethoven’s own. Say where it goes wrong and why, then repair it.",
     "practice": "Answer two themes, then write a fugue one round at a time.",
     "test": "On your own, without help.",
     "more": "More themes, more rounds, whole fugues and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "swap": {
@@ -15232,6 +15238,98 @@
   "imitation-ideas": {
    "title": "The ideas",
    "html": "imitation-ideas",
+   "ideas": [
+    {
+     "id": "learn",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The upper voice sings two bars alone. Then the lower one begins on the same D.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 287, bars 1–8",
+       "voices": {
+        "upper": "D4:w | A4:h. G4:q | F4:q D4:q D5:h~ | D5:h C5:h~ | C5:h Bb4:h~ | Bb4:q A4:q A4:q G4:e F4:e | G4:w | F4:w",
+        "lower": "r:w | r:w | D4:w | A4:h. G4:q | F4:q E4:q D4:q E4:q | F4:q C4:q F4:h~ | F4:h E4:h | F4:w"
+       },
+       "leads": "upper",
+       "signature": -1
+      },
+      {
+       "say": "Listen for the moment when the lower voice comes in.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 294, without the lowest voice",
+       "leads": "upper",
+       "voices": {
+        "upper": "B3:h D4:h | C4:q B3:q A3:h | G3:h r:q E4:q",
+        "lower": "r:w | r:h A3:h | B3:h A3:h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "shape",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The lower voice follows a third below.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 1–7",
+       "voices": {
+        "upper": "E4:h. F4:q | G4:h A4:h~ | A4:q G4:q A4:q B4:q | C5:h D5:h~ | D5:q C5:q B4:q G4:q | A4:w | G4:w",
+        "lower": "r:w | C4:h. D4:q | E4:h F4:h~ | F4:q E4:q F4:q G4:q | A4:h G4:h~ | G4:h F#4:h | G4:w"
+       },
+       "leads": "upper"
+      }
+     ]
+    },
+    {
+     "id": "two",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s example at the fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 142, bars 1–9",
+       "voices": {
+        "upper": "r:w | r:h D4:h | A4:h G4:q F#4:q | G4:w | r:h B4:h | E4:h A4:h | D4:h G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "G3:w | D4:h C4:q B3:q | C4:h D4:h | B3:h E4:h | A3:h D4:h | G3:h C4:h~ | C4:h B3:h | A3:w | G3:w"
+       },
+       "leads": "lower"
+      }
+     ]
+    },
+    {
+     "id": "promise",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The last bars of Fux’s first example. The lower voice rests in the third bar here, and comes back.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 140, bars 5–11",
+       "voices": {
+        "upper": "A4:q B4:q C5:q A4:q | B4:h E5:h | D5:h C5:h | B4:h A4:h~ | A4:h G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "F#4:h A4:h | G4:w | r:h E5:h | D5:h C5:h | B4:w | A4:w | G4:w"
+       },
+       "part": "end"
+      }
+     ]
+    },
+    {
+     "id": "end",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The last three bars of a piece in A.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 5–7",
+       "voices": {
+        "upper": "C5:h. B4:e A4:e | B4:w | A4:w",
+        "lower": "A4:q E4:q A4:h~ | A4:h G#4:h | A4:w"
+       },
+       "part": "end"
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "How much of the first voice does the second have to imitate?",
@@ -15276,7 +15374,7 @@
    ]
   },
   "imitation-entering": {
-   "title": "Following",
+   "title": "First you learn it, then you recognise it",
    "intro": "One voice begins. The other follows, and you can hear that it sings the same thing. The notes that both voices share are coloured.",
    "rules": [
     {
@@ -15408,7 +15506,7 @@
    ]
   },
   "imitation-intervals": {
-   "title": "At any interval",
+   "title": "The shape counts, not the exact notes",
    "intro": "Fux wrote an example for every interval from the unison to the octave, and Bellermann wrote one or more for each.",
    "rules": [
     {
@@ -15514,7 +15612,7 @@
    ]
   },
   "imitation-together": {
-   "title": "Both voices together",
+   "title": "One idea, but still two voices",
    "intro": "While the second voice copies, the first one sings on. From here on it is counterpoint as you know it, with a free rhythm in both voices.",
    "rules": [
     {
@@ -15698,7 +15796,7 @@
    ]
   },
   "imitation-lines": {
-   "title": "Each voice by itself",
+   "title": "A rest is a promise",
    "intro": "The rules for a single melody still hold in both voices. These are the ones that imitation adds.",
    "rules": [
     {
@@ -15770,7 +15868,7 @@
    ]
   },
   "imitation-ends": {
-   "title": "The end",
+   "title": "You decide where it ends",
    "intro": "Imitation has no cantus firmus to tell you where the end is. You prepare it yourself.",
    "rules": [
     {
@@ -15854,6 +15952,11 @@
     }
    ]
   },
+  "imitation-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
+  },
   "imitation-more": {
    "title": "Further practice",
    "intro": "Every exercise here has an answer by Fux or Bellermann. Yours doesn’t have to look like theirs.",
@@ -15867,6 +15970,131 @@
   "fugue2-ideas": {
    "title": "The ideas",
    "html": "fugue2-ideas",
+   "ideas": [
+    {
+     "id": "home",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "A theme in the mode on F, and Bellermann’s answer. First you hear F and C, and then C and F.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 310",
+       "voices": {
+        "upper": "F4:w | C5:w | B4:h C5:q D5:q | E5:h D5:h | C5:w | r:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | C4:w | F4:w | E4:h F4:q G4:q | A4:h G4:h | F4:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F4:w C5:w B4:h C5:q D5:q E5:h D5:h C5:h",
+        "answer": "C4:w F4:w E4:h F4:q G4:q A4:h G4:h F4:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 40
+        }
+       }
+      },
+      {
+       "say": "An exact copy, a fourth lower. It leaps from C to G and needs an F sharp.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 310",
+       "voices": {
+        "upper": "F4:w | C5:w | B4:h C5:q D5:q | E5:h D5:h | C5:w | r:w | r:w | r:w | r:w | r:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | C4:w | G4:w | F#4:h G4:q A4:q | B4:h A4:h | G4:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F4:w C5:w B4:h C5:q D5:q E5:h D5:h C5:h",
+        "answer": "C4:w F4:w E4:h F4:q G4:q A4:h G4:h F4:h",
+        "round": 1,
+        "alone": true,
+        "enters": {
+         "upper": 0,
+         "lower": 40
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "closer",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Fux’s fugue in the mode on F. The second voice waits for three bars.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 150, bars 1–11",
+       "voices": {
+        "upper": "r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w | C4:h E4:h~ | E4:h D4:q C4:q | B3:h C4:h~ | C4:h B3:h | C4:h B3:q A3:q",
+        "lower": "F3:w | E3:h F3:h | G3:w | F3:h E3:q F3:q | G3:q F3:q E3:q C3:q | F3:h G3:h | A3:h. G3:q | F3:w | G3:h F3:q E3:q | D3:w | C3:w"
+       },
+       "leads": "lower",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 1,
+        "last": false,
+        "enters": {
+         "upper": 24,
+         "lower": 0
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "The end of the same fugue. Now it waits for one bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 150, bars 21–30",
+       "voices": {
+        "upper": "A3:w | r:w | C4:w | B3:h C4:h | D4:w | C4:h A3:h | Bb3:h. A3:e G3:e | A3:h G3:q F3:q | G3:w | F3:w",
+        "lower": "A2:w | F3:w | E3:h F3:h | G3:w | F3:h G3:h | A3:q G3:q F3:q E3:q | D3:h E3:h | F3:q C3:q F3:h~ | F3:h E3:h | F3:w"
+       },
+       "leads": "lower",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 3,
+        "last": true,
+        "enters": {
+         "upper": 16,
+         "lower": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "journey",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s whole fugue in the mode on C. The closes are in bars 10, 19 and 27.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 153, bars 1–27",
+       "voices": {
+        "upper": "G4:w | A4:h C5:h | B4:h A4:h | G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:q B4:q A4:q G4:q | A4:w | G4:w | r:w | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:h C5:h~ | C5:q B4:q A4:q G4:q | F4:h E4:h~ | E4:h D4:h | E4:w | G4:w | A4:h C5:h | B4:h A4:h | G4:w | A4:h G4:q F4:q | G4:q C4:q C5:h~ | C5:h B4:h | C5:w",
+        "lower": "r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:q G3:q G4:h~ | G4:h F#4:h | G4:h G3:h | A3:h C4:h | B3:h A3:h | G3:h A3:q B3:q | C4:h. B3:q | A3:h. B3:e C4:e | D4:h C4:h | D4:h E4:h | F4:w | E4:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:h F4:h~ | F4:q E4:q D4:q C4:q | D4:w | C4:w"
+       },
+       "leads": "upper",
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "whole": true,
+        "enters": {
+         "upper": 0,
+         "lower": 24
+        }
+       }
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "What does a fugue keep that an imitation can let go?",
@@ -15921,7 +16149,7 @@
    ]
   },
   "fugue2-answer": {
-   "title": "Theme and answer",
+   "title": "The answer keeps the home",
    "intro": "Before you write a fugue you need a theme that fits its mode, and the right answer to it. The theme and its answer are coloured.",
    "rules": [
     {
@@ -16198,7 +16426,7 @@
    ]
   },
   "fugue2-rounds": {
-   "title": "A fugue taken apart",
+   "title": "Each round comes closer",
    "intro": "This is Fux’s first fugue, in the mode on D. We go through it round by round. The theme is coloured each time it comes.",
    "rules": [
     {
@@ -16345,7 +16573,7 @@
    ]
   },
   "fugue2-closes": {
-   "title": "Closes and entries",
+   "title": "The closes make a journey",
    "intro": "The closes divide a fugue into rounds, and the entries after them begin something new. These are the places where you can lose the listener.",
    "rules": [
     {
@@ -16359,22 +16587,22 @@
      "examples": [
       {
        "good": true,
-       "say": "Fux in the mode on C. The first round closes on G. The F sharp leads there.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 153, bars 1–10",
+       "say": "Fux in the mode on A. The first round closes on E. F steps down to it, and D steps up.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 151, bars 1–12",
        "voices": {
-        "upper": "G4:w | A4:h C5:h | B4:h A4:h | G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:q B4:q A4:q G4:q | A4:w | G4:w",
-        "lower": "r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:q G3:q G4:h~ | G4:h F#4:h | G4:w"
+        "upper": "E4:w | F4:w | E4:h A4:h~ | A4:h G4:h | F4:w | E4:h C4:q D4:q | E4:q F4:q G4:h~ | G4:h F4:q E4:q | F4:w | E4:q D4:q E4:h~ | E4:h D4:h | E4:h B3:h",
+        "lower": "r:w | r:w | r:w | r:w | r:w | A3:w | C4:w | B3:h E4:h~ | E4:h D4:h | C4:q B3:q A3:q G3:q | F3:w | E3:w"
        },
        "leads": "upper",
-       "final": "C",
+       "final": "A",
        "fugue": {
-        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
-        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "theme": "E4:w F4:w E4:h A4:w G4:h F4:w E4:h",
+        "answer": "A3:w C4:w B3:h E4:w D4:h C4:q B3:q",
         "round": 1,
         "last": false,
         "enters": {
          "upper": 0,
-         "lower": 24
+         "lower": 40
         }
        }
       },
@@ -16527,7 +16755,7 @@
    ]
   },
   "fugue2-beethoven": {
-   "title": "Beethoven’s homework",
+   "title": "You learn it by doing it often",
    "intro": "Albrechtsberger let the young Beethoven write eleven fugues for two voices and corrected them. Here are four places, first as Beethoven wrote them and then as Albrechtsberger changed them. Gustav Nottebohm published both in 1873, with his remarks.",
    "rules": [
     {
@@ -16645,6 +16873,11 @@
      ]
     }
    ]
+  },
+  "fugue2-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "fugue2-more": {
    "title": "Further practice",
