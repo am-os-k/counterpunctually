@@ -39,12 +39,15 @@
    "done": "You have finished second species. You know what makes the two halves of a bar different, you can let a dissonance pass, and you have written flowing lines above and below a melody.",
    "steps": {
     "ideas": "Why the two halves of a bar are not the same, and what that makes possible.",
-    "examples": "Hear each rule in a good and a bad example. Many of them are Fux’s own.",
+    "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Hear a passing note go by, in lines by Fux and others.",
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. Say where it goes wrong and why, then repair it.",
     "practice": "Write two notes against each note of Fux’s melodies.",
     "test": "On your own, without help.",
     "more": "More melodies and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "species3": {
@@ -2959,6 +2962,222 @@
   "species2-ideas": {
    "title": "The ideas",
    "html": "species2-ideas",
+   "ideas": [
+    {
+     "id": "passing",
+     "marks": [
+      "dissonanceBack"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s first example: a fifth and a third, with a fourth in between. The line walks through it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 56",
+       "notes": [
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "cantus": [
+        "C4",
+        "C4"
+       ],
+       "slots": 2
+      },
+      {
+       "good": false,
+       "say": "The line steps out to a ninth and turns back. Bellermann calls this a neighbour note. The old composers, he says, used it only in quicker notes.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 154",
+       "notes": [
+        "C5",
+        "D5",
+        "C5"
+       ],
+       "cantus": [
+        "C4",
+        "E4"
+       ],
+       "slots": 2,
+       "bars": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "id": "beats",
+     "marks": [
+      "parallelBeats",
+      "parallelPerfect"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Joseph’s mistake: fifths at the start of three bars, with thirds in between.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
+       "notes": [
+        "D5",
+        "B4",
+        "C5",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "slots": 2,
+       "bars": [
+        1,
+        3,
+        5
+       ]
+      },
+      {
+       "good": false,
+       "say": "This is how the ear hears it, says his teacher.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
+       "notes": [
+        "D5",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "bars": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "forget",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Octaves at the start of three bars, with leaps of a fourth. Fux writes “good” beside it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
+       "notes": [
+        "E5",
+        "B4",
+        "D5",
+        "A4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "slots": 2
+      },
+      {
+       "say": "The same pattern a step lower. Bellermann writes “bad” beside it.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 155",
+       "notes": [
+        "D5",
+        "A4",
+        "C5",
+        "G4",
+        "B4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "B3"
+       ],
+       "slots": 2
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "marks": [
+      "closeAbove2",
+      "ending"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s ending above the melody in D: a fifth, a major sixth and the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 59, bars 9–11",
+       "notes": [
+        "D5",
+        "A4",
+        "B4",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": 2
+      }
+     ]
+    },
+    {
+     "id": "moving",
+     "marks": [
+      "repeated2"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "Fux’s line above the melody in C, with one note changed. The line stops on C.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 62, bars 4–7. One note changed.",
+       "notes": [
+        "B4",
+        "A4",
+        "G4",
+        "B4",
+        "C5",
+        "C5",
+        "E5"
+       ],
+       "cantus": [
+        "G4",
+        "E4",
+        "A4",
+        "G4"
+       ],
+       "slots": 2,
+       "bars": [
+        5,
+        6
+       ]
+      },
+      {
+       "good": true,
+       "say": "As Fux wrote it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 62, bars 4–7",
+       "notes": [
+        "B4",
+        "A4",
+        "G4",
+        "B4",
+        "C5",
+        "D5",
+        "E5"
+       ],
+       "cantus": [
+        "G4",
+        "E4",
+        "A4",
+        "G4"
+       ],
+       "slots": 2
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "Which half of the bar must always be a consonance?",
@@ -3013,13 +3232,13 @@
    ]
   },
   "species2-halves": {
-   "title": "Strong and weak",
-   "intro": "The first half of each bar carries the weight. The second half leads on, and that gives a dissonance its place.",
+   "title": "The weak half carries you on",
+   "intro": "Look at each note of your line by its place in the bar: the strong half first, then the weak one.",
    "rules": [
     {
      "rule": "A consonance in the strong half",
      "id": "strong",
-     "text": "This is the note the ear holds on to.",
+     "text": "Never a second, fourth or seventh there, and in this species there is no exception.",
      "marks": [
       "strongDissonance"
      ],
@@ -3068,7 +3287,7 @@
     {
      "rule": "A dissonance only in passing",
      "id": "passing",
-     "text": "It fills the space between two notes a third apart, by step and in one direction.",
+     "text": "Step into it, and step on in the same direction. The three notes together span a third.",
      "marks": [
       "dissonanceLeap",
       "dissonanceBack"
@@ -3076,22 +3295,7 @@
      "examples": [
       {
        "good": true,
-       "say": "This is Fux’s first example. A fifth and a third, with a fourth in between.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 56",
-       "notes": [
-        "G4",
-        "F4",
-        "E4"
-       ],
-       "cantus": [
-        "C4",
-        "C4"
-       ],
-       "slots": 2
-      },
-      {
-       "good": true,
-       "say": "The same below a melody: a third, a fourth and a sixth.",
+       "say": "Fux below a melody: a third, a fourth in passing, and a sixth.",
        "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 2–3",
        "notes": [
         "A3",
@@ -3107,16 +3311,16 @@
       },
       {
        "good": false,
-       "say": "The line leaps to a fourth, and away from it. You hear it stick out.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 60, bars 4–5. One note changed.",
+       "say": "It steps up to a seventh, which is fine so far, but then leaps away.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 154",
        "notes": [
+        "B4",
         "C5",
-        "F4",
         "A4"
        ],
        "cantus": [
-        "C4",
-        "A3"
+        "D4",
+        "F4"
        ],
        "slots": 2,
        "bars": [
@@ -3125,7 +3329,7 @@
       },
       {
        "good": false,
-       "say": "The second turns back to the note it came from. Bellermann calls this a neighbour note.",
+       "say": "The line steps down to a second and back up again.",
        "from": "After Fux, Gradus ad Parnassum (1725), p. 61, bars 8–9. One note changed.",
        "notes": [
         "B4",
@@ -3198,32 +3402,32 @@
    ]
   },
   "species2-between": {
-   "title": "From bar to bar",
-   "intro": "Between two bars both voices move, so the rules of first species return. But the ear also connects the strong halves with each other.",
+   "title": "The ear joins the strong halves",
+   "intro": "Check two things: from each strong half to the next, and from the weak half over the bar line.",
    "rules": [
     {
      "rule": "No fifths or octaves in two strong halves in a row",
      "id": "beats",
-     "text": "A note only a third away does not hide them.",
+     "text": "A step or a third in between does not separate them. A leap of a fourth or more does, though Bellermann advises against doing that several times in a row.",
      "marks": [
       "parallelBeats"
      ],
      "examples": [
       {
        "good": false,
-       "say": "Joseph’s mistake. Three fifths in the strong halves, with thirds in between.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
+       "say": "Octaves at the start of each bar. The sixths in between don’t help.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 154",
        "notes": [
-        "D5",
-        "B4",
         "C5",
         "A4",
-        "B4"
+        "B4",
+        "G4",
+        "A4"
        ],
        "cantus": [
-        "G4",
-        "F4",
-        "E4"
+        "C4",
+        "B3",
+        "A3"
        ],
        "slots": 2,
        "bars": [
@@ -3234,17 +3438,17 @@
       },
       {
        "good": false,
-       "say": "This is how the ear hears it, says his teacher.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
+       "say": "“Just as much” octaves as these, says Bellermann.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 154",
        "notes": [
-        "D5",
         "C5",
-        "B4"
+        "B4",
+        "A4"
        ],
        "cantus": [
-        "G4",
-        "F4",
-        "E4"
+        "C4",
+        "B3",
+        "A3"
        ],
        "bars": [
         1,
@@ -3253,43 +3457,17 @@
        ]
       },
       {
-       "good": false,
-       "say": "With octaves it is the same.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
-       "notes": [
-        "E5",
-        "C5",
-        "D5",
-        "B4",
-        "C5"
-       ],
-       "cantus": [
-        "E4",
-        "D4",
-        "C4"
-       ],
-       "slots": 2,
-       "bars": [
-        1,
-        3,
-        5
-       ]
-      },
-      {
        "good": true,
-       "say": "The same octaves with leaps of a fourth. Now the ear forgets the first one, and Fux writes “good” beside it.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 58",
+       "say": "Two octaves again, but Fux leaps down a fourth between them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 4–5",
        "notes": [
-        "E5",
-        "B4",
-        "D5",
-        "A4",
-        "C5"
+        "C5",
+        "G4",
+        "A4"
        ],
        "cantus": [
-        "E4",
-        "D4",
-        "C4"
+        "C4",
+        "A3"
        ],
        "slots": 2
       }
@@ -3298,11 +3476,44 @@
     {
      "rule": "No hidden ones between the strong halves",
      "id": "beats-hidden",
-     "text": "If both voices go the same way from one strong half into a fifth or octave in the next, a step or a third in between does not help.",
+     "text": "If both voices go the same way from one strong half into a fifth or octave in the next, only a leap of a fourth or more helps.",
      "marks": [
-      "hiddenBeats"
+      "hiddenBeats",
+      "hiddenPerfect"
      ],
      "examples": [
+      {
+       "good": false,
+       "say": "In whole notes: from a sixth into a fifth, both downwards. Bellermann writes “bad” beside it.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 155",
+       "notes": [
+        "C5",
+        "A4"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "bars": [
+        1,
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "The same with a leap of a fourth in between. Now he writes “good”.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 155",
+       "notes": [
+        "C5",
+        "G4",
+        "A4"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "slots": 2
+      },
       {
        "good": false,
        "say": "From a sixth into a fifth, both downwards. The note between them is only a third away.",
@@ -3325,21 +3536,6 @@
         3,
         5
        ]
-      },
-      {
-       "good": true,
-       "say": "From a sixth into a fifth, also downwards. Here Fux puts a leap of a fourth in between, and that is enough.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 59",
-       "notes": [
-        "C5",
-        "G4",
-        "A4"
-       ],
-       "cantus": [
-        "E4",
-        "D4"
-       ],
-       "slots": 2
       }
      ]
     },
@@ -3397,13 +3593,13 @@
    ]
   },
   "species2-lines": {
-   "title": "A line that keeps moving",
-   "intro": "Your line now has nearly twenty notes. It should flow like a melody, and it needs space to do so.",
+   "title": "The line keeps moving",
+   "intro": "Your line now has about twenty notes. These rules keep it going, and give it space.",
    "rules": [
     {
      "rule": "Do not repeat a note",
      "id": "repeat2",
-     "text": "In first species that was allowed. Bellermann asks for a melody that keeps moving here.",
+     "text": "In first species you could. Here the line should go on with every half bar.",
      "marks": [
       "repeated2"
      ],
@@ -3455,7 +3651,7 @@
     {
      "rule": "A unison only in the weak half",
      "id": "unison2",
-     "text": "There it goes by quickly. Bellermann likes it best when the line then steps back the way it came.",
+     "text": "There it goes by quickly. After a leap into it, step back the way you came. In the strong half it belongs only in the first and last bar.",
      "marks": [
       "strongUnison"
      ],
@@ -3483,7 +3679,28 @@
       },
       {
        "good": true,
-       "say": "The unison comes in the weak half, and the line steps back up.",
+       "say": "Bellermann leaps down into the unison and steps back up.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 156",
+       "notes": [
+        "D5",
+        "C5",
+        "B4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "D4",
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "slots": 2
+      },
+      {
+       "good": true,
+       "say": "Fux does the same.",
        "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 6–8",
        "notes": [
         "C5",
@@ -3569,6 +3786,11 @@
     }
    ]
   },
+  "species2-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
+  },
   "species2-more": {
    "title": "Further practice",
    "intro": "“The drop hollows the stone, not by force, but by falling often,” says Fux. Do as many of these as you like, in any order.",
@@ -3595,13 +3817,13 @@
    ]
   },
   "species2-ends": {
-   "title": "Beginning and ending",
-   "intro": "Fux advises you to look at the ending before you begin to write. In this species it nearly always goes the same way.",
+   "title": "The ending is prepared",
+   "intro": "Write the last two bars first. In this species they nearly always go the same way.",
    "rules": [
     {
      "rule": "A fifth, then the close",
      "id": "close2",
-     "text": "The last bar but one has a fifth and then the note that leads home.",
+     "text": "In the last bar but one: a fifth and then a major sixth above the melody, or a fifth and then a minor third below it.",
      "marks": [
       "closeAbove2",
       "closeBelow2",
@@ -3610,62 +3832,62 @@
      ],
      "examples": [
       {
-       "good": true,
-       "say": "Above: a fifth and a major sixth, opening out to the octave.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 59, bars 9–11",
+       "good": false,
+       "say": "After the fifth the line leaps down instead of stepping up to B, so the sixth is missing.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 62, bars 10–12. One note changed.",
        "notes": [
-        "D5",
+        "C5",
+        "G4",
         "A4",
-        "B4",
-        "C#5",
-        "D5"
+        "F4",
+        "C5"
        ],
        "cantus": [
-        "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
+       ],
+       "slots": 2,
+       "bars": [
+        4
+       ]
+      },
+      {
+       "good": true,
+       "say": "Above: a fifth and a major sixth, opening out to the octave.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 62, bars 10–12",
+       "notes": [
+        "C5",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "D4",
+        "C4"
        ],
        "slots": 2
       },
       {
        "good": true,
        "say": "Below: a fifth and a minor third, closing in to the unison.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 9–11",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 62, bars 10–12",
        "notes": [
-        "D4",
-        "D3",
-        "A3",
-        "C#4",
-        "D4"
+        "C4",
+        "C3",
+        "G3",
+        "B3",
+        "C4"
        ],
        "cantus": [
-        "F4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
        ],
        "slots": 2,
        "below": true
-      },
-      {
-       "good": false,
-       "say": "After the fifth the line goes down instead of up to the leading note, so the close is missing.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 59, bars 9–11. One note changed.",
-       "notes": [
-        "D5",
-        "A4",
-        "B4",
-        "G4",
-        "D5"
-       ],
-       "cantus": [
-        "F4",
-        "E4",
-        "D4"
-       ],
-       "slots": 2,
-       "bars": [
-        4
-       ]
       }
      ]
     },
