@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.61.0 (28 December 2026)
+
+- Find the mistakes: a finished exercise now keeps your repaired line and the teacher's, to compare and play, also after you leave. "Do it again" starts it over. For exercises finished before this, only the teacher's line can be shown.
+
 ## 0.60.0 (28 December 2026)
 
 - Click any note, in every exercise and example, and you hear all voices at that moment, also the notes that are held. The small triangle above it plays from there, also in the middle of a bar.
