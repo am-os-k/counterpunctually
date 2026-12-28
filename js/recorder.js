@@ -29,6 +29,8 @@ const TAP = `registerProcessor('tap', class extends AudioWorkletProcessor {
 
 // history: what js/sound.js has done, the newest last.
 export async function record(audio, output, history) {
+  // Firefox can load the part below only once its sound runs, and reports an error if the page is left while it waits.
+  while (!audio.currentTime) await new Promise((done) => setTimeout(done, 20));
   const file = URL.createObjectURL(new Blob([TAP], { type: 'text/javascript' }));
   await audio.audioWorklet.addModule(file);
   URL.revokeObjectURL(file);
