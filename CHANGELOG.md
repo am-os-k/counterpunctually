@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.60.0 (28 December 2026)
+
+- Click any note, in every exercise and example, and you hear all voices at that moment, also the notes that are held. The small triangle above it plays from there, also in the middle of a bar.
+- Find the mistakes: you can choose each note, with the bar still marked around it. The answer is still the bar.
+- In examples, a click on a note makes a sound, and the left and right arrow keys go note by note.
+
 ## 0.59.4 (28 December 2026)
 
 - Name the chord, by ear, in three voices: a sixth without a third now has its own answer, "Sixth, no third". The answer "No third" is now called "Only a fifth or octave", also in four voices.
