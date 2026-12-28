@@ -16,9 +16,6 @@ export function lineFor(bar) {
   return line().map((n, i) => (drop && i === state.selected ? null : n));
 }
 
-// The first note of the bar that a note is in, and of the bar after it or before it.
-export const barStart = (i) => places().findIndex((s) => s.bar === places()[i].bar);
-
 // On a note that is there, the buttons show and change its length. In an empty place or on a rest they set the length of what you
 // write next. All of it is described in docs/note-entry.md.
 export const cellHere = (i = state.selected) => cellOf(myPlaces()[i]);
@@ -62,8 +59,9 @@ export function emptyPlaces() {
 }
 // When a place comes, in whole notes from the beginning of the first bar.
 export const timeOf = (slot) => (inChorale ? harmony.timeOf(ex, slot) : slot.bar + slot.at);
-// A line that comes in after a rest still starts with the whole first bar.
-export const startOf = (i) => (inChorale ? timeOf(places()[i]) : places()[i].bar ? places()[i].bar + places()[i].at : i && !trio ? places()[i].at : 0);
+export const startOf = (i) => timeOf(places()[i]);
+// What you hear and play from: the selected note, or what you clicked on in a voice that isn't yours.
+export const momentHere = () => (state.moment?.selected === state.selected ? state.moment.slot : null);
 
 // In the weak half, or when it is held over, a dissonance is nothing to be alarmed about.
 export const labelOf = (i, n) => {

@@ -5,13 +5,13 @@ import * as three from '../trio.js';
 import { stopPlaying } from '../player.js';
 import { $ } from '../page.js';
 import {
-  guided, state, isGiven, inRange, judge, mine, before, trio, chordOf, ex, under, placeName, finding, rangeAt, onStaff, line, wholeBar,
+  guided, state, isGiven, inRange, judge, mine, before, trio, chordOf, ex, under, placeName, finding, rangeAt, onStaff, line, isRest, places,
   shownLine,
 } from './open.js';
-import { forGuided, lineFor, aboutNote, barStart } from './line.js';
+import { forGuided, lineFor, aboutNote } from './line.js';
 import { intervalName, moveName, whereTo, inBars, markText } from './parts.js';
 import { score } from './picture.js';
-import { startPlaying, playFrom, sound } from './playing.js';
+import { startPlaying, playFrom, sound, soundMoment } from './playing.js';
 import { write, select } from './writing.js';
 
 export const box = $('#score');
@@ -90,14 +90,15 @@ box.addEventListener('pointercancel', () => {
 box.addEventListener('click', (event) => {
   if (justDragged) return;
   if (event.target.closest('.play-here')) return startPlaying(playFrom());
-  const { bar: at, note: n, onOwnStaff } = score.locate(event);
-  const bar = wholeBar() && !trio ? barStart(at) : at;
+  const { bar, note: n, onOwnStaff, moment } = score.locate(event);
   state.showResult = false;
   const place = !finger && state.view === 'mine' && !finding() && !isGiven(bar) && onOwnStaff && n && inRange(n, bar);
   if (!place || line()[bar]?.step === n.step) {
     stopPlaying();
-    select(bar);
-    if (shownLine()[bar]) sound([bar]);
+    const here = places()[bar], elsewhere = moment && (moment.bar !== here.bar || moment.at !== here.at);
+    select(bar, false, elsewhere ? moment : null);
+    if (elsewhere) soundMoment();
+    else if (shownLine()[bar] || isRest(bar)) sound([bar]);
     return;
   }
   tip.hidden = true;

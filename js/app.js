@@ -10,7 +10,6 @@ import {
   mode, setMode, step, state, places, varied, ex, looking, LAST, inTwo, heard, switches, finding, inChorale, trio, mixed, guided, drill,
   narrow, sideways, chosen,
 } from './exercise/open.js';
-import { barStart } from './exercise/line.js';
 import { drawScore, score } from './exercise/picture.js';
 import { notify, showTop, draw, drawControls, placeTools, sourceOf, drawPlay, showStaves, placeSpeed } from './exercise/screen.js';
 import { togglePlaying, sound, startPlaying, playFrom } from './exercise/playing.js';
@@ -41,8 +40,7 @@ $$('#views button').forEach((b) => (b.onclick = () => {
   if (b.dataset.version) state.version = Number(b.dataset.version);
   state.showResult = state.view === 'mine';
   // The other line can have other places. Then you stay in the same bar.
-  if (varied || ex.versions) state.selected = Math.max(0, places().findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= (looking() ? 0 : at))));
-  if (looking()) state.selected = barStart(state.selected);
+  if (varied || ex.versions) state.selected = Math.max(0, places().findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at)));
   state.selected = Math.min(state.selected, LAST());
   state.explain = state.selected;
   draw();

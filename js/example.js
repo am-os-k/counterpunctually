@@ -12,7 +12,8 @@ import * as imitation from './imitation.js';
 import * as harmony from './harmony.js';
 import { withSwap, swapPicture } from './swap.js';
 import { Score } from './score.js';
-import { notesFrom, newPlaces } from './sound.js';
+import { notesFrom, newPlaces, playNotes } from './sound.js';
+import { settings } from './settings.js';
 import { play as playPiece, playAgain, stopPlaying, speedControl, soundControl } from './player.js';
 
 // The speed and the sound are the same everywhere, also in the exercises.
@@ -35,7 +36,7 @@ function newSounds() {
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // swap: the line also stands on the other side of the cantus, an octave away, and a button plays that version. "swapBars" has the notes that are red there.
 // Returns { node, draw, play, controls }. Call draw() once the node is on the page.
-// The play button starts at the beginning. A click on a bar chooses it, and the triangle above it plays from there. The speed and the sound appear once you use the example.
+// The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
 export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [] }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(fugue && { fugue }), ...(final && { final }) });
@@ -103,22 +104,22 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     turned.onclick = () => { turned.setAttribute('aria-pressed', turned.getAttribute('aria-pressed') === 'false'); playAgain(); };
   }
   const score = new Score(box);
-  let playing = null, chosen = null; // places in the line
+  let playing = null; // a place in the line
+  let chosen = null; // the moment that you clicked on: { bar, at, length }
   const controls = el('div', 'controls', newSpeed(hymn), newSounds());
   controls.hidden = true;
   // The mark that moves along follows the voice with the most notes.
   const timeOf = (slot) => (hymn ? harmony.timeOf(hymn, slot) : slot.bar + slot.at);
   const startOf = (i) => timeOf(places[i]);
   const lead = pair || hymn ? newPlaces(places.length, startOf) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
-  const firstOf = (bar) => lead.find((i) => places[i].bar === bar);
 
   const draw = () => score.draw({
     line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm || pair), tight: Boolean(fugue?.alone),
     range: [all[steps.indexOf(Math.min(...steps))], all[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(all), cantus: given && bestClef(given) },
-    playing, fit: true, selected: playing === null ? chosen : null, wholeBar: true,
-    playLabel: chosen === null ? '' : t(numberOf(places[chosen].bar) ? 'playHere' : 'playUpbeat', { bar: numberOf(places[chosen].bar) }),
+    playing, fit: true, moment: playing === null ? chosen : null,
+    playLabel: chosen && t(chosen.at ? 'playNote' : numberOf(chosen.bar) ? 'playHere' : 'playUpbeat', { bar: numberOf(chosen.bar) }),
     noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
     labels: line.map((n, i) => (given && labels && n ? labelOf(i, n) : null)),
     motions: line.map((n, i) => (given && labels && n && line[i - 1] && !places[i].at ? {
@@ -132,25 +133,28 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     ...picture,
   });
 
-  // from: the bar to begin with, counted from 0.
-  function play(from = 0) {
+  // Everything from a moment to the end.
+  const notesOf = (from) => [
+    ...notesFrom(from, turned?.getAttribute('aria-pressed') === 'true' ? line.map(both.move) : line, places, ties, timeOf),
+    ...notesFrom(from, given ?? [], (given ?? []).map((_, bar) => ({ bar, at: 0, length: 1 }))),
+  ];
+
+  // from: when to begin, in whole notes from the beginning of the first bar.
+  function play(from = hymn ? hymn.begin : 0) {
+    let now = from;
     stopPlaying();
     controls.hidden = false;
-    playing = firstOf(from);
+    playing = lead.findLast((i) => startOf(i) <= from) ?? lead[0];
     button.textContent = '■';
     button.setAttribute('aria-label', ui.stop);
     draw();
-    const begin = hymn ? Math.max(hymn.begin, from * hymn.span) : from;
     return playPiece({
       chorale: Boolean(hymn),
-      notes: () => [
-        ...notesFrom(begin, turned?.getAttribute('aria-pressed') === 'true' ? line.map(both.move) : line, places, ties, timeOf),
-        ...notesFrom(begin, given ?? [], (given ?? []).map((_, bar) => ({ bar, at: 0, length: 1 }))),
-      ],
-      steps: lead.filter((i) => places[i].bar >= from).map((i) => ({ place: i, at: startOf(i) - begin })),
-      show(i) { playing = i; draw(); score.center(i); },
-      end: (hymn ? hymn.end : places.at(-1).bar + 1) - begin,
-      again: () => play(places[playing].bar),
+      notes: () => notesOf(from),
+      steps: lead.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
+      show(i) { playing = i; now = startOf(i); draw(); score.center(i); },
+      end: (hymn ? hymn.end : places.at(-1).bar + 1) - from,
+      again: () => play(now),
       stopped() {
         playing = null;
         button.textContent = '▶';
@@ -161,23 +165,25 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   }
   button.onclick = () => (playing === null ? play() : stopPlaying());
 
-  function choose(bar) {
+  // You hear what sounds at that moment in every voice, also the notes that began before it.
+  function choose(moment) {
     stopPlaying();
-    chosen = firstOf(bar);
+    chosen = moment;
     controls.hidden = false;
     draw();
+    playNotes(settings.sound, notesOf(timeOf(chosen)).filter((n) => !n.at).map(({ midi }) => ({ midi, at: 0, length: 1.3 }))).catch(() => {});
   }
-  const playHere = () => play(places[chosen].bar);
-  box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.barAt(event)));
+  const playHere = () => play(timeOf(chosen));
+  box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.momentAt(event)));
   box.tabIndex = 0;
   box.onkeydown = (event) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
     if (step) {
-      const bar = chosen === null ? 0 : places[chosen].bar + step;
-      if (firstOf(bar) === undefined) return;
-      choose(bar);
-      score.center(chosen);
-    } else if (event.key === ' ') event.shiftKey && chosen !== null && playing === null ? playHere() : button.click();
+      const all = score.moments(), next = all[chosen ? all.findIndex((m) => timeOf(m) === timeOf(chosen)) + step : 0];
+      if (!next) return;
+      choose(next);
+      score.centerOn(next);
+    } else if (event.key === ' ') event.shiftKey && chosen && playing === null ? playHere() : button.click();
     else return;
     event.preventDefault();
     event.stopPropagation();

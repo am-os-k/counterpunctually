@@ -62,6 +62,7 @@ async function open(options) {
       return url;
     };
     HTMLMediaElement.prototype.play = function () { window.speaker = this; return play.call(this); };
+    window.soundNow = () => files.get(window.speaker.src);
     window.loudest = () => {
       const { speaker } = window, sound = speaker && !speaker.paused && files.get(speaker.src);
       if (!sound) return 0;
@@ -725,6 +726,77 @@ try {
     assert.equal(await page.locator('select.sound').last().inputValue(), 'harpsichord', 'the other examples follow');
     await shot('lesson');
     await page.locator('.example select.sound').first().selectOption('piano');
+  });
+
+  await step('any note can be chosen: you hear every voice at that moment, and the triangle plays from there', async () => {
+    // Is each of these notes in the sound, and none of the others? An organ has a steady tone to measure.
+    const sounds = async (there, gone = []) => {
+      await page.waitForFunction(() => window.loudest() > 0.05, null, { timeout: 15000 });
+      const strengths = await page.evaluate((notes) => {
+        const all = window.soundNow(), part = all.subarray(8820, 8820 + 22050);
+        return notes.map((midi) => {
+          const turn = 2 * Math.PI * 440 * 2 ** ((midi - 69) / 12) / 44100;
+          let re = 0, im = 0;
+          part.forEach((x, k) => { const w = x * (1 - Math.cos((2 * Math.PI * k) / part.length)); re += w * Math.cos(turn * k); im += w * Math.sin(turn * k); });
+          return Math.hypot(re, im) / part.length / 32767;
+        });
+      }, [...there, ...gone].map(midi));
+      const least = Math.min(...strengths.slice(0, there.length));
+      assert.ok(least > 0.005 && strengths.slice(there.length).every((x) => x < least / 4), `${there} without ${gone}: ${strengths.map((x) => x.toFixed(4))}`);
+    };
+    const clickOn = async (score, number) => { // counted from the top staff down, with the rests
+      const { x, y, width, height } = await score.locator('.vf-notehead').nth(number).boundingBox();
+      await page.mouse.click(x + width / 2, y + height / 2);
+    };
+    const x = async (score, name) => Number(await score.locator(name).getAttribute('x'));
+    await go('second-species/ideas');
+    await page.evaluate(() => localStorage.setItem('cc.settings', JSON.stringify({ sound: 'organ', bpm: 40 })));
+
+    // An example: the lower voice moves on to G while the C above it is held.
+    await go('imitation/ideas');
+    const example = page.locator('.example-score').first();
+    await example.scrollIntoViewIfNeeded();
+    await clickOn(example, 21);
+    await sounds(['C5', 'G4'], ['A4', 'D5']);
+    const chosen = await x(example, '.selected-bar');
+    await shot('any-note-example');
+    await example.locator('.play-here').click();
+    await page.waitForSelector('.playing-bar');
+    assert.equal(await x(example, '.playing-bar'), chosen);
+    await sounds(['C5', 'G4'], ['A4', 'D5']);
+    await key('Space'); // stop
+    await key('ArrowLeft');
+    assert.ok(await x(example, '.selected-bar') < chosen);
+    await sounds(['C5', 'A4'], ['G4', 'D5']);
+
+    // Find the mistakes: you can choose each note, and the answer is still its bar.
+    await go('second-species/pupil');
+    const score = page.locator('#score');
+    await score.locator('svg').waitFor();
+    await clickOn(score, 3);
+    await sounds(['B4', 'F4'], ['A4', 'D4']);
+    const note = await x(score, '.selected-note');
+    assert.ok(note > await x(score, '.selected-bar'));
+    await score.locator('.play-here').click();
+    await page.waitForSelector('.playing-bar');
+    assert.equal(await x(score, '.playing-bar'), note);
+    await sounds(['B4', 'F4'], ['A4', 'D4']);
+    await page.click('#play');
+    await page.click('#check');
+    assert.match(await text('#panel'), /Bar 2 is fine/);
+
+    // A note in the voice that isn't yours, while yours is still empty.
+    await go('imitation/bellermann-third-1');
+    await score.locator('svg').waitFor();
+    await clickOn(score, 6);
+    await sounds(['G3'], ['A3', 'F3']);
+    const given = await x(score, '.selected-note');
+    await score.locator('.play-here').click();
+    await page.waitForSelector('.selected-note', { state: 'detached' });
+    await sounds(['G3'], ['A3', 'F3']);
+    await page.click('#play');
+    assert.equal(await x(score, '.selected-note'), given);
+    await page.evaluate(() => localStorage.removeItem('cc.settings'));
   });
 
   await step('a melody of your own is the cantus firmus in every species, and can be removed and put back', async () => {

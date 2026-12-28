@@ -75,6 +75,7 @@
  "options": "Options",
  "loop": "Loop",
  "playHere": "Play from bar {bar}",
+ "playNote": "Play from this note",
  "sound": "Sound",
  "piano": "Piano",
  "organ": "Organ",

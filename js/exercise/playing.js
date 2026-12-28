@@ -1,14 +1,28 @@
 // What you hear on the exercise page: single notes, and the whole piece from a place on.
 
+import * as three from '../trio.js';
 import { playNotes, notesFrom, newPlaces } from '../sound.js';
 import { stopPlaying, play } from '../player.js';
 import { settings } from '../settings.js';
 import { $ } from '../page.js';
 import { t } from '../content.js';
-import { trio, chordOf, shownLine, ex, under, shown, piece, heard, tied, inTwo, inChorale, threeRules, places, state, wholeBar } from './open.js';
-import { timeOf, startOf, barStart } from './line.js';
+import { trio, chordOf, shownLine, ex, under, shown, piece, heard, tied, inTwo, inChorale, threeRules, places, state } from './open.js';
+import { timeOf, startOf, momentHere } from './line.js';
 import { drawScore, score } from './picture.js';
 import { notify, drawPlay } from './screen.js';
+
+// What sounds in every voice at the moment you clicked on, also the notes that began before it.
+export function soundMoment() {
+  const { bar, at } = momentHere(), l = shownLine();
+  if (trio) return soundChord((inTwo || inChorale ? threeRules : three).chordAt(shown(), l, bar, at));
+  // With one line of yours it is a moment before that line comes in, or a bar of the cantus.
+  const own = places().findLastIndex((s) => timeOf(s) <= timeOf({ bar, at }));
+  soundChord([l[own], ex.cantus?.[bar]]);
+}
+function soundChord(chord) {
+  stopPlaying();
+  playNotes(settings.sound, chord.filter(Boolean).map(({ midi }) => ({ midi, at: 0, length: 1.3 }))).catch(() => notify(t('soundFailed')));
+}
 
 // voice: 'both', 'upper' or 'lower'
 export function sound(bars, voice = 'both', length = 1.3) {
@@ -47,30 +61,30 @@ function notesOf(start) {
     ...(ex.swapped && plays('swapped') ? sung(ex.move) : [])];
 }
 
-// from: the place to begin with. loopFrom: where a loop goes back to.
-export function startPlaying(from = 0, loopFrom = from) {
+// from: when to begin, in whole notes from the beginning of the first bar. loopFrom: where a loop goes back to.
+export function startPlaying(from = ex.begin ?? 0, loopFrom = from) {
   stopPlaying();
+  let now = from;
   // The mark that moves along follows the line. In three voices that is the one with the most notes.
   // In imitation it goes to every new note of yours, in whichever voice.
   const track = inTwo || inChorale ? newPlaces(places().length, startOf) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving));
-  const first = trio ? track.find((i) => startOf(i) >= startOf(from)) : from, start = startOf(first);
-  state.playing = first;
+  state.playing = track.findLast((i) => startOf(i) <= from) ?? track[0];
   drawPlay();
   notify(t('loading'));
   play({
     chorale: inChorale,
-    notes: () => notesOf(start),
-    steps: track.filter((i) => i >= first).map((i) => ({ place: i, at: timeOf(places()[i]) - start })),
-    show(i) { state.playing = i; drawScore(); score.center(i); },
-    end: (ex.end ?? places().at(-1).bar + 1) - start,
+    notes: () => notesOf(from),
+    steps: track.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
+    show(i) { state.playing = i; now = startOf(i); drawScore(); score.center(i); },
+    end: (ex.end ?? places().at(-1).bar + 1) - from,
     ended: () => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()),
-    again: () => startPlaying(state.playing, loopFrom),
+    again: () => startPlaying(now, loopFrom),
     loaded: () => notify(''),
     failed: () => notify(t('soundFailed')),
     stopped() { state.playing = null; drawScore(); drawPlay(); },
   });
 }
 
-export const playFrom = () => (wholeBar() ? barStart(state.selected) : state.selected);
+export const playFrom = () => timeOf(momentHere() ?? places()[state.selected]);
 
 export const togglePlaying = () => (state.playing === null ? startPlaying() : stopPlaying());

@@ -10,7 +10,7 @@ import { $, markPassed } from '../page.js';
 import { t } from '../content.js';
 import { drawPath } from '../path.js';
 import {
-  state, mode, line, rhythms, blocked, lines, wholeBar, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, inTwo, guided, mine,
+  state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, inTwo, guided, mine,
   mixed, florids, unpack, waits, pack, saveLines, tied, finding, isGiven, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
   onStaff, check, chosen, act,
 } from './open.js';
@@ -31,16 +31,12 @@ export function dropBlocked() {
   if (blocked()) lines.guided[state.selected] = null;
 }
 
-function nextTo(i, direction) {
-  if (!wholeBar()) return i + direction;
-  const { bar } = places()[i];
-  return trio ? i + direction : Math.max(0, places().findIndex((s) => s.bar === Math.min(places().at(-1).bar, bar + direction)));
-}
-
-export function select(bar, goingOn = false) {
+// moment: what you clicked on in a voice that isn't yours, when no note of yours begins there.
+export function select(bar, goingOn = false, moment = null) {
   if (drill) drill.asking = drill.fine = null;
   if (bar !== state.selected) dropBlocked();
   state.selected = state.explain = Math.max(0, Math.min(LAST(), bar));
+  state.moment = moment && { selected: state.selected, slot: moment };
   takeLength(goingOn);
   draw();
   score.center(state.selected);
@@ -51,7 +47,7 @@ export function select(bar, goingOn = false) {
 // The arrow keys, and the arrows beside the piano on a phone: to the note before or after. Nothing is written.
 export function move(direction) {
   state.showResult = false;
-  select(nextTo(state.selected, direction));
+  select(state.selected + direction);
 }
 const LENGTHS = [8, 4, 2, 1]; // without a dot
 // goingOn: you have just written something, and what you chose for it stays chosen, unless a note is there.
@@ -121,6 +117,7 @@ export function write(n, { bar = state.selected } = {}) {
   notify('');
   if (bar !== state.selected) dropBlocked();
   state.selected = bar;
+  state.moment = null;
   remember();
   const told = Boolean($('#mode-help.task'));
   const free = isFree(bar), { voice } = myPlaces()[bar];

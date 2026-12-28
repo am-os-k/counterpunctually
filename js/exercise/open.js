@@ -145,6 +145,7 @@ export function saveLines() {
 
 export const state = {
   selected: 0, // the bar you are writing in
+  moment: null, // a moment in a voice that isn't yours, which you clicked on: { selected, slot }. It counts until you go to another place
   explain: 0, // the bar the panel talks about
   result: null, // the outcome of Check
   view: 'mine', // or 'fux', or 'draft': the line with the mistakes in it
@@ -161,7 +162,7 @@ export const shownLine = () => ({ fux: piece().answer, draft: drill?.draft })[st
 export const guided = () => mode === 'guided';
 export const finding = () => Boolean(drill) && !allFound(drill); // still looking for the mistakes
 export const looking = () => Boolean(drill?.list) && state.view === 'draft'; // reading the list of mistakes that comes with a faulty line
-export const wholeBar = () => finding() || looking(); // there you choose a bar, not a note
+export const wholeBar = () => finding() || looking(); // there your answer is a bar, not a note
 export const openTest = () => mode === 'test' && !state.result && state.view === 'mine';
 
 export const passed = () => Boolean(state.result) && !state.result.mistakes.length;

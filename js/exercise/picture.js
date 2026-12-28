@@ -12,7 +12,7 @@ import {
   shownLine, places, state, blocked, openTest, finding, drill, inChorale, barOf, guided, inTwo, isRest, shown, sideways, ex, varied, mixed,
   tied, trio, rangeAt, wholeBar, isGiven, under, onStaff, repaired, act,
 } from './open.js';
-import { allowedNow, remarksOn, aboutNote, labelOf, nearby } from './line.js';
+import { allowedNow, remarksOn, aboutNote, labelOf, nearby, momentHere } from './line.js';
 import { swapped } from './swapping.js';
 import { trioPicture } from './more.js';
 import { pairPicture } from './pair.js';
@@ -48,11 +48,12 @@ export function drawScore() {
     above: ex.above,
     clefs: ex.clefs,
     selected: state.playing === null ? state.selected : null,
+    moment: state.playing === null ? momentHere() : null,
     wholeBar: wholeBar(),
     playing: state.playing,
     noteClass: l.map((_, i) => (wrongBars.has(i) || (bad && i === state.selected) ? 'wrong' : copy?.own.includes(i) ? 'copy' : isGiven(i) ? 'given' : '')),
     hints,
-    playLabel: t(barOf(state.selected) ? 'playHere' : 'playUpbeat', { bar: barOf(state.selected) }),
+    playLabel: t((momentHere() ?? slots[state.selected]).at ? 'playNote' : barOf(state.selected) ? 'playHere' : 'playUpbeat', { bar: barOf(state.selected) }),
     labels: l.map((n, i) => (ex.cantus && !trio && n && !hidden ? labelOf(i, n) : null)),
     // One voice: name the leaps between the notes.
     moves: ex.cantus || hidden ? [] : l.map((n, i) => {

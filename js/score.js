@@ -40,6 +40,8 @@ export class Score {
   // of a bar, and "begin" and "end" say when the line does, in whole notes from the beginning of the first bar.
   // figures: what stands under the lowest staff, { bar, at, figures: [{ number, alter, alone }] }[]. pause: a fermata on the last note.
   // names: whose line each staff has, from the top down, in one or two short lines each: ["Cantus", "firmus"]. They stand over the clef.
+  // selected: the place in the line that you are in. moment: something else to play from, { bar, at, length }, also where only another voice
+  // has a note. It has a mark of its own, and so has the selected note when the whole bar around it is marked (wholeBar).
   // tight: narrow bars, for a melody by itself in long notes.
   // mixed: the notes have different lengths, which can change while you write. Then every bar has room for four and a bit.
   draw(picture) {
@@ -96,6 +98,10 @@ export class Score {
         back.append(make('rect', { ...this.marked(picture.selected), y: top - 13, height: 66, rx: 5, class: 'selected-staff' }));
       }
     }
+    const { moment } = picture, here = moment ?? this.slots[picture.selected]; // what the small triangle plays from
+    if (moment || (here && picture.wholeBar && here.length < this.clock.span)) {
+      back.append(make('rect', { ...this.spanOf(here), y: 16, height: this.height - 22, rx: 5, class: picture.selected == null ? 'selected-bar' : 'selected-note' }));
+    }
     if (picture.playing != null) {
       back.append(make('rect', { x: this.slotLeft(picture.playing), y: 16, width: this.slotWidth(picture.playing), height: this.height - 22, rx: 5, class: 'playing-bar' }));
     }
@@ -141,7 +147,7 @@ export class Score {
     for (const { name, top, clef } of this.staves) name?.forEach((word, k) => front.append(make('text', { x: 3, y: top - OVER_CLEF[clef] - 11 * (name.length - 1 - k), class: 'label voice-name' }, word)));
     if (picture.pause) front.append(this.fermata());
     (picture.figures ?? []).forEach((f) => f.figures.forEach((figure, k) => front.append(this.figure(figure, this.at({ ...f, length: 0.25 }), this.figureY + 14 * k))));
-    if (picture.selected != null) front.append(this.playHere(picture.selected, picture.playLabel));
+    if (here) front.append(this.playHere(here, picture.playLabel));
     // In a chorale so many notes can be on offer that they would run into one another. Then neighbours stand side by side, and
     // the ones with a sharp or flat of their own are only on the piano.
     const offered = picture.hints || [], many = picture.clock && offered.length > 8;
@@ -279,10 +285,19 @@ export class Score {
   // These count the notes of the line, not the bars.
   slotLeft(i) { return this.timeX(this.slots[i].bar, this.slots[i].at); }
   slotWidth(i) { return this.slots[i].length * this.bar; }
-  // The bar under the mouse or finger, counted from 0, whichever staff that is on.
-  barAt(event) {
-    const x = (event.clientX - this.svg.getBoundingClientRect().left) / this.scale;
-    return Math.max(0, Math.min(this.slots.at(-1).bar, Math.floor(((x - this.clefWidth) / this.bar + this.clock.begin) / this.clock.span)));
+  spanOf({ bar, at, length }) { return { x: this.timeX(bar, at), width: length * this.bar }; }
+  timeOf({ bar, at }) { return bar * this.clock.span + at; }
+  // Every moment when something begins, in whichever voice: { bar, at, length }[]. Each lasts until the next one.
+  moments() {
+    const whole = Array.from({ length: this.slots.at(-1).bar + 1 }, (_, bar) => ({ bar, at: 0 }));
+    const all = this.staves.flatMap(({ from, slots = from === undefined ? whole : this.slots }) => slots).sort((a, b) => this.timeOf(a) - this.timeOf(b));
+    const begins = all.filter((s, k) => !k || this.timeOf(s) > this.timeOf(all[k - 1]));
+    return begins.map(({ bar, at }, k) => ({ bar, at, length: (begins[k + 1] ? this.timeOf(begins[k + 1]) : this.clock.end) - this.timeOf({ bar, at }) }));
+  }
+  // The moment under the mouse or finger, whichever staff that is on.
+  momentAt(event) {
+    const x = (event.clientX - this.svg.getBoundingClientRect().left) / this.scale, all = this.moments();
+    return all.findLast((m) => this.timeX(m.bar, m.at) <= x) ?? all[0];
   }
   marked(i, wholeBar) { return { x: wholeBar ? this.left(this.slots[i].bar) : this.slotLeft(i), width: wholeBar ? this.widthOf(this.slots[i].bar) : this.slotWidth(i) }; }
   middle(i) { return this.at(this.slots[i]); }
@@ -318,12 +333,12 @@ export class Score {
     if (n) this.front.append(...this.ghost(i, n, 'hover ' + kind));
   }
 
-  // The small triangle above the selected bar. The whole strip above the bar can be clicked.
-  playHere(i, label) {
-    const x = this.middle(i) + 12;
+  // The small triangle above the note that is chosen. The whole strip above it can be clicked.
+  playHere(slot, label) {
+    const x = this.at(slot) + (slot.at ? -4 : 12); // beside the number of the bar, or right over a later note
     const g = make('g', { class: 'play-here', role: 'button', 'aria-label': label });
     g.append(make('title', {}, label));
-    g.append(make('rect', { ...this.marked(i, this.picture.wholeBar), y: -4, height: 20 }));
+    g.append(make('rect', { ...this.spanOf(slot), y: -4, height: 20 }));
     g.append(make('path', { d: `M${x} 3 L${x + 8} 7.8 L${x} 12.6 Z` }));
     return g;
   }
@@ -348,7 +363,7 @@ export class Score {
     return g;
   }
 
-  // Which bar and which height is under the mouse or finger?
+  // Which bar and which height is under the mouse or finger? Over a staff that isn't yours, "moment" is what you point at there.
   locate(event) {
     const box = this.svg.getBoundingClientRect();
     const x = (event.clientX - box.left) / this.scale;
@@ -361,7 +376,9 @@ export class Score {
     const bar = (staves ? staff.from : 0) + Math.max(0, (staves ? staff.slots : this.slots).findLastIndex((s) => s.bar * span + s.at <= time));
     const step = Math.round(TOP_LINE_STEP[staff.clef] - (y - staff.top) / 5);
     const onOwnStaff = y > this.yOf(staff.high, staff) - 6 && y < this.yOf(staff.low, staff) + 6;
-    return { bar, note: step > 0 ? inKey(this.picture.signature, step) : null, onOwnStaff };
+    const near = this.staves.reduce((a, b) => (Math.abs(y - b.top - 20) < Math.abs(y - a.top - 20) ? b : a));
+    const moment = onOwnStaff || near.from !== undefined ? null : this.momentAt(event);
+    return { moment, bar, note: step > 0 ? inKey(this.picture.signature, step) : null, onOwnStaff };
   }
 
   // What stands on the staves, from the top down, for js/export.js. "place" is where a note of your own stands in the line.
@@ -378,8 +395,9 @@ export class Score {
   }
 
   // On a narrow screen, bring a bar to the middle.
-  center(i) {
-    const target = this.middle(i) * this.scale - this.box.clientWidth / 2;
+  center(i) { this.centerOn(this.slots[i]); }
+  centerOn(slot) {
+    const target = this.at(slot) * this.scale - this.box.clientWidth / 2;
     this.box.scrollTo({ left: target, behavior: 'smooth' });
   }
 }
