@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.59.4 (28 December 2026)
+
+- Name the chord, by ear, in three voices: a sixth without a third now has its own answer, "Sixth, no third". The answer "No third" is now called "Only a fifth or octave", also in four voices.
+
 ## 0.59.3 (28 December 2026)
 
 - Notes are mixed first, by the browser's own offline mixer, and then played like an ordinary sound file, in every browser. Played live on a Mac and an iPhone, a note sometimes began at a wrong pitch and then jumped to the right one, although the app had handed over the right notes. Nothing more has to be downloaded. To be confirmed by listening.
