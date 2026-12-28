@@ -116,6 +116,11 @@ function listedDrill(data, right, draft, slots, check) {
   return { ...data, ex, draft, slots, mistakesIn, mistakes, ...atStart() };
 }
 
+// The exercise from the beginning, or as it is once you have repaired it: every mistake found.
+// "given" when you had it shown to you.
+export const restart = (drill) => Object.assign(drill, atStart());
+export const asFinished = (drill, given) => Object.assign(drill, atStart(), { found: [...drill.mistakes], shown: given });
+
 export const allFound = (drill) => !drill.asking && drill.found.length === drill.mistakes.length;
 
 // "The mistake is in this bar." A mistake between bars counts in each of them.

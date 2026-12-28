@@ -199,6 +199,8 @@
  "drillAgain": "Change the line and check it again, or look at Fux’s answer above the score.",
  "drillDone": "Repaired. Well done!",
  "drillDoneShown": "Repaired.",
+"drillRedo": "Do it again",
+"drillLost": "You finished this before repaired lines were kept, so yours isn’t here. Do it again and it will be.",
  "drillCompare": "There is often more than one good repair. Above the score you can switch between the version with the mistakes, yours and Fux's, and listen.",
  "drillShowAll": "Show all mistakes",
  "listedTitle": "A faulty line by {by}, {position} the melody",

@@ -16,7 +16,7 @@ import * as imitation from '../imitation.js';
 import * as harmony from '../harmony.js';
 import * as melody from '../melody.js';
 import { tiesOf, REST, withCuts, cutsOf } from '../rhythm.js';
-import { makeDrill, allFound } from '../drills.js';
+import { makeDrill, allFound, asFinished } from '../drills.js';
 import { settings } from '../settings.js';
 import { store, isDrill } from '../page.js';
 import { inOrder, openItem, byFux, ui, t, stepOf } from '../content.js';
@@ -122,15 +122,23 @@ for (const mode of ['guided', 'practice', 'test']) {
   const names = saved[mode];
   unpack(mode, Array.isArray(names) && names.length === LENGTH ? waits(withCuts(fromNames(names), saved.cuts?.[mode])) : emptyLine());
 }
-if (drill) {
+// A drill starts afresh until you have repaired it. From then on your repair is kept.
+const kept = Boolean(drill) && Array.isArray(saved.drill) && saved.drill.length === LENGTH;
+export function lineWithMistakes() {
   lines.drill = [...drill.draft];
   rhythms.drill = drill.slots;
 }
+if (kept) unpack('drill', waits(withCuts(fromNames(saved.drill), saved.cuts?.drill)));
+else if (drill) lineWithMistakes();
+// While you work on a drill again, the repair that is stored stays as it is.
 export function saveLines() {
-  if (drill) return; // a drill starts afresh each time
+  if (!drill) storeLines(Object.keys(lines));
+}
+export const saveRepair = () => storeLines(['drill']);
+function storeLines(modes) {
   const names = {}, cuts = {};
   const refused = blocked();
-  for (const each in lines) {
+  for (const each of modes) {
     const kept = lines[each].map((n, i) => (n && !(each === mode && i === state.selected && refused) ? n : null)), row = pack(each, kept);
     names[each] = row.map((n) => n?.name ?? null);
     if (!mixed) continue;
@@ -152,16 +160,28 @@ export const state = {
   version: 0, // which one by Bach, when there are several
   playing: null, // the bar being played
   undo: [],
+  solved: false, // a drill that you have repaired, now or before: the teacher's line stays at hand
+  lost: false, // repaired before repairs were kept, so yours isn't there
   playVoice: 'both', // with two voices: which of them you hear, or both
   size: 4, // with mixed lengths: the length of the next note, in eighth notes
 };
+// A drill that you finished opens as you left it.
+if (drill) {
+  const done = Boolean(store.get('done.' + ex.id, false));
+  if (kept || done) {
+    asFinished(drill, !done);
+    state.solved = true;
+    if (kept) state.result = { mistakes: drill.mistakesIn(lines.drill, rhythms.drill), weak: [] };
+    else Object.assign(state, { lost: true, view: 'draft' });
+  }
+}
 // What the buttons in the panel and the keys of the piano do. writing.js fills this in, so that the drawing doesn't need the writing.
 export const act = {};
 export const line = () => lines[mode];
 export const shownLine = () => ({ fux: piece().answer, draft: drill?.draft })[state.view] ?? line();
 export const guided = () => mode === 'guided';
 export const finding = () => Boolean(drill) && !allFound(drill); // still looking for the mistakes
-export const looking = () => Boolean(drill?.list) && state.view === 'draft'; // reading the list of mistakes that comes with a faulty line
+export const looking = () => Boolean(drill?.list) && state.view === 'draft' && !state.lost; // reading the list of mistakes that comes with a faulty line
 export const wholeBar = () => finding() || looking(); // there your answer is a bar, not a note
 export const openTest = () => mode === 'test' && !state.result && state.view === 'mine';
 

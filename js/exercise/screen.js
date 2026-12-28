@@ -78,7 +78,8 @@ export function drawControls() {
   // Fux's answer comes after Check. The version with the mistakes stays at hand while you repair it.
   $('#views').hidden = finding() || (!drill && (!ex.answer || (!state.result && !reading)));
   $('[data-view=draft]').hidden = !drill;
-  $$('[data-view=fux]').forEach((b) => (b.hidden = !state.result || !ex.answer));
+  $$('[data-view=fux]').forEach((b) => (b.hidden = !(state.result || state.solved) || !ex.answer));
+  $('[data-view=mine]').hidden = state.lost;
   // An upright phone has no room for this above the score, except for what to write, until the first note is there.
   const task = drill ? '' : ex.swapped ? swapTask() : ex.plan ? fugueTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
   $('#mode-help').classList.toggle('task', first);
@@ -100,7 +101,7 @@ export function drawControls() {
   $('#to-after').disabled = state.selected >= LAST();
   $('#clear').hidden = Boolean(drill);
   $('#revert').hidden = reading || !repaired();
-  const ahead = passed() && !looking() ? onward(chosen).find(isMain) : null;
+  const ahead = (passed() && !looking()) || state.lost ? onward(chosen).find(isMain) : null;
   if (ahead && (narrow.matches || sideways.matches)) {
     ahead.setAttribute('aria-label', ahead.textContent);
     ahead.textContent = ahead.dataset.short ?? t('nextItem');

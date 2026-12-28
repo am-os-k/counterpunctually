@@ -4,14 +4,14 @@ import { fromStep, note, fromMidi } from '../music.js';
 import * as imitation from '../imitation.js';
 import * as harmony from '../harmony.js';
 import { sizeOf, dotted, roomAt, cellOf, REST } from '../rhythm.js';
-import { guessBar, guessReason, showAll, showNext } from '../drills.js';
+import { guessBar, guessReason, showAll, showNext, restart } from '../drills.js';
 import { stopPlaying } from '../player.js';
 import { $, markPassed } from '../page.js';
 import { t } from '../content.js';
 import { drawPath } from '../path.js';
 import {
   state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, inTwo, guided, mine,
-  mixed, florids, unpack, waits, pack, saveLines, tied, finding, isGiven, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
+  mixed, florids, unpack, waits, pack, saveLines, saveRepair, lineWithMistakes, passed, tied, finding, isGiven, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
   onStaff, check, chosen, act,
 } from './open.js';
 import { cellHere, placeAt, canWrite, lengthHere, withDot, tieHere, endAt, emptyPlaces, startOf, hasOwnNotes, activeBar, nearby } from './line.js';
@@ -210,6 +210,16 @@ export function revert() {
   draw();
 }
 
+// A finished drill from the beginning. Your earlier repair is kept until you finish again.
+function redo() {
+  stopPlaying();
+  restart(drill);
+  lineWithMistakes();
+  Object.assign(state, { solved: false, lost: false, result: null, view: 'mine', undo: [], selected: 0, explain: 0, moment: null });
+  draw();
+  score.center(0);
+}
+
 export function shift(steps) {
   const bar = activeBar();
   // In an empty bar, begin with a third from the cantus, or next to the note before.
@@ -265,6 +275,10 @@ export function runCheck() {
   notify('');
   state.result = drill ? { mistakes: drill.mistakesIn(line(), myPlaces()), weak: [] } : check(mine(), line());
   state.showResult = true;
+  if (drill && passed()) {
+    state.solved = true;
+    saveRepair();
+  }
   if (!state.result.mistakes.length && !drill?.shown) tick();
   draw();
   $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -309,7 +323,7 @@ function showMistake() {
   if (!open) drawAndShowPanel();
 }
 
-Object.assign(act, { select, sound, writeMidi, sayReason, giveUp, showMistake });
+Object.assign(act, { select, sound, writeMidi, sayReason, giveUp, showMistake, redo });
 
 export function openFirstEmpty() {
   state.selected = state.explain = emptyPlaces()[0] ?? 0;

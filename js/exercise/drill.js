@@ -50,14 +50,19 @@ export function drillParts() {
       ...remarks.map((m) => boxOf(m, 'weak')),
       el('p', '', t('drillFind')), drill.missed ? show : '', all || '', alsoTrue, ...found.map(explain)];
   }
+  const redo = () => {
+    const button = el('button', 'quiet back', t('drillRedo'));
+    button.onclick = act.redo;
+    return button;
+  };
   if (looking()) {
     const { also } = faulty.lines[drill.id];
-    return [el('h2', '', t('listedMistakes', { by: drill.lineBy })), el('p', 'soft', t('listedHelp')), ...mistakes.map(explain), also ? el('p', '', also) : ''];
+    return [el('h2', '', t('listedMistakes', { by: drill.lineBy })), el('p', 'soft', t('listedHelp')), ...mistakes.map(explain), also ? el('p', '', also) : '', state.solved ? redo() : ''];
   }
 
-  if (state.view === 'draft') return [el('h2', '', t('drillWas')), ...found.map(explain)];
+  if (state.view === 'draft') return [el('h2', '', t('drillWas')), state.lost ? el('p', 'soft', t('drillLost')) : '', ...found.map(explain), state.solved ? redo() : ''];
   if (passed()) {
-    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy || inTwo || inChorale ? 'drillCompareBy' : 'drillCompare')), ...farewell()];
+    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy || inTwo || inChorale ? 'drillCompareBy' : 'drillCompare')), redo(), ...farewell()];
   }
   if (state.result) {
     const left = state.result.mistakes;

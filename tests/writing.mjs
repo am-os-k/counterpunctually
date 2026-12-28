@@ -583,6 +583,37 @@ try {
     }
   });
 
+  await step('a finished drill keeps your repair and the teacher’s line', async () => {
+    const names = async () => (await page.locator('#score .voice-name').allTextContents()).join(' ');
+    const repair = await saved('pupil-2', 'drill');
+    assert.ok(repair, 'the repair is stored');
+    await go('first-species/pupil-2');
+    await page.waitForSelector('#panel h2.good');
+    assert.equal(await names(), 'Cantus firmus Your line');
+    await shot('drill-again-opened');
+    await page.click('[data-view=fux]');
+    assert.equal(await names(), 'Cantus firmus Fux');
+    await page.click('[data-view=mine]');
+    await page.click('#panel button:has-text("Do it again")');
+    assert.ok(!(await page.isVisible('#views')), 'nothing to compare while you look for the mistake');
+    assert.equal(await page.textContent('#check'), 'It\u2019s here'.replace('\u2019', "'"));
+    await go('first-species/pupil-2'); // left halfway: the earlier repair is still there
+    assert.deepEqual(await saved('pupil-2', 'drill'), repair);
+    await page.waitForSelector('#panel h2.good');
+    // Finished before repairs were kept: there is only the line with the mistake and the teacher's.
+    await page.evaluate(() => localStorage.removeItem('cc.lines.pupil-2'));
+    await go('first-species/pupil-2');
+    assert.equal(await names(), 'Cantus firmus Joseph');
+    assert.ok(!(await page.isVisible('[data-view=mine]')));
+    await shot('drill-again-before');
+    await page.click('[data-view=fux]');
+    assert.equal(await names(), 'Cantus firmus Fux');
+    await page.click('[data-view=draft]');
+    await page.click('#panel button:has-text("Do it again")');
+    assert.equal(await names(), 'Cantus firmus Joseph');
+    assert.ok(!(await page.isVisible('#views')));
+  });
+
   await step('a reason that comes close is explained, and a second one that is true is asked for', async () => {
     await go('exercise.html?exercise=find-three');
     for (let i = 0; i < 6; i++) await key('ArrowRight');
