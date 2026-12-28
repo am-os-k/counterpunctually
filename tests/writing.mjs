@@ -215,7 +215,7 @@ try {
   // Another sound while something plays: the rest of the notes come from other samples, and the music goes on where it was.
   const changesSound = async (list, name) => {
     const at = async () => Number(await page.locator('.playing-bar').getAttribute('x'));
-    await page.waitForFunction(() => window.strikes.length > 0 && window.speaker.duration > 1 && window.speaker.currentTime > 0);
+    await page.waitForFunction(() => window.strikes.length > 0 && !window.speaker.paused && window.speaker.duration > 1 && window.speaker.currentTime > 0); // not the file from before, which is stopped
     const before = await at();
     const count = await page.evaluate(() => window.strikes.length);
     const rest = () => page.evaluate(() => window.speaker.duration - window.speaker.currentTime), toGo = await rest();
