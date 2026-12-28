@@ -36,7 +36,7 @@ let page;
 async function open(options) {
   await page?.context().close();
   const context = await browser.newContext(options);
-  context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack ?? String(e.error())); });
+  context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(`${e.error().stack || e.error()} (${e.page()?.url()})`); });
   // Listens to what the app really plays: the loudest moment in the last 0.7 seconds of the file that the player is in.
   await context.addInitScript(() => {
     window.strikes = []; // every note that is given to the mixer
