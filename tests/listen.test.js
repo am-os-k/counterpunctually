@@ -95,5 +95,11 @@ test('the figures and suspensions are named as in the lessons', () => {
   assert.equal(at('figure', 'fux3-d-below', 1), 'run');
   assert.equal(at('suspension', 'fux4-d-below', 2), '2-3');
   assert.equal(at('chord', 'trio-d-middle', 1), 'noFifth');
+  assert.equal(at('chord', 'trio-d-middle', 3), 'bareSixth'); // E, E and C
+  // Four voices never have a sixth without a third in the old answers, so there it is not on offer.
+  for (const data of heard.filter((e) => e.quiz === 'chord')) {
+    const offered = data.answers ?? KINDS.chord.answers;
+    for (const q of all('chord', data.from)) assert.ok(offered.includes(q.answer), `${q.piece.e.id}, bar ${q.bar + 1}`);
+  }
   assert.equal(pieceOf(exercises.find((e) => e.id === 'fux4-d-below')).moving, 1);
 });

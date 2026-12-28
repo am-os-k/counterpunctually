@@ -139,11 +139,11 @@ export const KINDS = {
     return { answer: down && next.at === 0.5 ? 'plain' : down && next.at === 0.25 ? 'early' : 'decorated', at: [here] };
   } },
   // First species in three and four voices
-  chord: { bars: 1, answers: ['triad', 'sixth', 'noFifth', 'hollow'], find(piece, bar) {
+  chord: { bars: 1, answers: ['triad', 'sixth', 'noFifth', 'bareSixth', 'hollow'], find(piece, bar) {
     const chord = chordAt(piece, bar);
     if (!chord.every(Boolean)) return null; // one comes in after a rest
     const low = lowestOf(chord), has = new Set(chord.map((n) => interval(low, n).simple));
-    if (!has.has(3)) return { answer: 'hollow' };
+    if (!has.has(3)) return { answer: has.has(6) ? 'bareSixth' : 'hollow' };
     return { answer: has.has(5) ? 'triad' : has.has(6) ? 'sixth' : 'noFifth' };
   } },
   outer: { bars: 2, answers: ['contrary', 'oblique', 'similar', 'parallel'], find(piece, bar) {

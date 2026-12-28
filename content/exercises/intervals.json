@@ -20,7 +20,7 @@
  {"id": "species5-hear-release", "quiz": "release", "from": "5", "count": 8, "byEar": true},
  {"id": "trio-hear-chord", "quiz": "chord", "from": "trio", "count": 8, "byEar": true},
  {"id": "trio-hear-outer-voices", "quiz": "outer", "from": "trio", "count": 8, "byEar": true},
- {"id": "quartet-hear-chord", "quiz": "chord", "from": "quartet", "count": 8, "byEar": true},
+ {"id": "quartet-hear-chord", "quiz": "chord", "from": "quartet", "count": 8, "byEar": true, "answers": ["triad", "sixth", "noFifth", "hollow"]},
  {"id": "quartet-hear-outer-voices", "quiz": "outer", "from": "quartet", "count": 8, "byEar": true},
  {"id": "trio2-hear-second-note", "quiz": "second", "from": "trio2", "count": 8, "byEar": true},
  {"id": "trio2-hear-passing-notes", "quiz": "passing", "from": "trio2", "count": 8, "byEar": true},

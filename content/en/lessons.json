@@ -19904,7 +19904,8 @@
    "triad": "Third and fifth",
    "sixth": "Third and sixth",
    "noFifth": "Third, no fifth or sixth",
-   "hollow": "No third"
+   "bareSixth": "Sixth, no third",
+   "hollow": "Only a fifth or octave"
   },
   "right": "Yes.",
   "wrong": "No, it is: {answer}.",
@@ -19971,7 +19972,8 @@
     "triad": "Above the lowest note stand a third and a fifth, the full triad.",
     "sixth": "Above the lowest note stand a third and a sixth.",
     "noFifth": "There is a third, but the other notes are only doubled.",
-    "hollow": "Without a third the chord sounds open and hollow."
+    "bareSixth": "Above the lowest note stands a sixth. There is no third, and the other note is the octave.",
+    "hollow": "There is no third and no sixth, only a fifth or an octave, so the chord sounds open and hollow."
    },
    "outer": {
     "contrary": "The outer voices move in opposite directions, towards each other or apart.",
