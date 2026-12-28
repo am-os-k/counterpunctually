@@ -29,7 +29,8 @@ function engine() {
       speaker = new Audio();
       speaker.srcObject = stream.stream;
     } else master.connect(audio.destination);
-    if (CHANNEL === 'beta') import('./recorder.js').then((r) => r.record(audio, master, history)).catch(() => {}); // the sound does without it
+    // Only where the wrong notes are heard: in Safari and its apps. In Firefox a test once froze with the recorder loaded.
+    if (CHANNEL === 'beta' && navigator.vendor?.startsWith('Apple')) import('./recorder.js').then((r) => r.record(audio, master, history)).catch(() => {}); // the sound does without it
   }
   if (audio.state !== 'running') audio.resume();
   if (speaker?.paused) { // also after the pause key on the keyboard

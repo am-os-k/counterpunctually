@@ -1,4 +1,4 @@
-// Only in the beta: keeps the last half minute of sound on this device, so that a wrong note can be looked into afterwards. Nothing is
+// Only in the beta, in Safari and its apps: keeps the last half minute of sound on this device, so that a wrong note can be looked into afterwards. Nothing is
 // sent anywhere. The button saves a sound file (WAV) that anybody can play, with a list of what was planned at its end.
 // js/sound.js loads this file after the first sound.
 

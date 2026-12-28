@@ -2,7 +2,7 @@
 
 ## 0.59.2 (28 December 2026)
 
-- Only in the beta: the button "Wrong sound?" appears once something has played. It saves the last half minute of sound as a file on your device, with a list of the notes that were planned, to find out why a note sometimes begins at the wrong pitch. Nothing is sent.
+- Only in the beta, in Safari and the apps installed from it: the button "Wrong sound?" appears once something has played. It saves the last half minute of sound as a file on your device, with a list of the notes that were planned, to find out why a note sometimes begins at the wrong pitch. Nothing is sent.
 
 ## 0.59.1 (27 December 2026)
 
