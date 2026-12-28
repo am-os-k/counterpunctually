@@ -1,7 +1,6 @@
 // Plays the recorded notes in sounds/. An instrument is loaded only when it is first needed.
 
-import { deviceKind, standalone } from './install.js';
-import { CHANNEL } from './build.js';
+import { mix, wav } from './mixed.js';
 
 // Quarter notes in a minute, the number that you see. What is kept is the number of beats: a beat is a half note, and in a chorale
 // a quarter. So one setting suits both, and a speed that somebody chose earlier still sounds the same.
@@ -9,55 +8,56 @@ export const quarters = (beats, chorale) => (chorale ? beats : beats * 2);
 
 let audio; // the browser's audio engine, started by the first click or key press
 let master;
-let speaker; // only in a Safari app on a Mac: a hidden player that the sound goes through
 const instruments = {}; // name -> promise of [{ midi, buffer, start, skipped }]
 let index; // the list of files, from sounds/sounds.json
-const history = []; // the last notes that were planned and silenced, for js/recorder.js
 let ringing = new Set(); // the notes that sound or are still to come
 
-const safariApp = () => standalone() && deviceKind().system === 'mac' && navigator.vendor.startsWith('Apple');
+// What Safari and its apps play live sometimes begins at a wrong pitch and then jumps to the right one, although the app hands over the
+// right notes. So there the notes are mixed first, and the result is played like any sound file.
+const READY_MIXED = Boolean(globalThis.navigator?.vendor?.startsWith('Apple'));
+const RATE = 44100; // of the files in sounds/
+let speaker; // plays what is ready mixed. speaker.notes: what that is, { name, midi, at, length }[]
+let unlocked = false;
 
 function engine() {
+  if (READY_MIXED) return readyMixed();
   if (!audio) {
     audio = new (window.AudioContext || window.webkitAudioContext)();
     master = audio.createDynamicsCompressor();
-    // Installed on a Mac from Safari, the app was silent while the same page in Safari was not. Safari is known to
-    // lose what goes straight to the loudspeakers, and to play the same sound through a media element.
-    if (safariApp()) {
-      const stream = audio.createMediaStreamDestination();
-      master.connect(stream);
-      speaker = new Audio();
-      speaker.srcObject = stream.stream;
-    } else master.connect(audio.destination);
-    // Only where the wrong notes are heard: in Safari and its apps. In Firefox a test once froze with the recorder loaded.
-    if (CHANNEL === 'beta' && navigator.vendor?.startsWith('Apple')) import('./recorder.js').then((r) => r.record(audio, master, history)).catch(() => {}); // the sound does without it
+    master.connect(audio.destination);
   }
   if (audio.state !== 'running') audio.resume();
-  if (speaker?.paused) { // also after the pause key on the keyboard
-    speaker.play().catch((error) => {
-      if (error.name === 'AbortError' || !speaker) return;
-      speaker = null;
-      master.disconnect();
-      master.connect(audio.destination);
-    });
-  }
-  keepGoing();
   return audio;
 }
 
-// Safari can say that it is playing while its clock stands still. Only stopping and starting again helps.
-let watching = false;
-async function keepGoing() {
-  if (watching) return;
-  watching = true;
-  const before = audio.currentTime;
-  await new Promise((done) => setTimeout(done, 500));
-  if (audio.state === 'running' && audio.currentTime === before) {
-    await audio.suspend().catch(() => {});
-    audio.resume().catch(() => {});
+// Safari lets a player begin only in answer to a click. This silence does, and after it the player may begin at any time.
+function readyMixed() {
+  if (!audio) {
+    audio = new OfflineAudioContext(1, 1, RATE); // only opens the files
+    speaker = new Audio();
+    if (navigator.audioSession) navigator.audioSession.type = 'ambient'; // on a phone: like a game, not like a music app
   }
-  watching = false;
+  if (!unlocked && speaker.paused) playFile([], []).then(() => (unlocked = true), () => {});
+  return audio;
 }
+
+async function playFile(parts, notes) {
+  URL.revokeObjectURL(speaker.src);
+  speaker.src = URL.createObjectURL(new Blob([wav(mix(parts, RATE), RATE)], { type: 'audio/wav' }));
+  speaker.notes = notes;
+  try { await speaker.play(); } catch (error) {
+    if (error.name !== 'AbortError') throw error; // that one says: something else plays now, or it was stopped
+  }
+}
+
+function playMixed(name, samples, notes) {
+  return playFile(notes.map(({ midi, at, length }) => {
+    const { buffer, start, skipped, midi: recorded } = nearest(samples, midi);
+    return { data: buffer.getChannelData(0), start, tuned: 2 ** ((midi - recorded) / 12), at, length, rise: skipped ? RISE : STRING_RISE, dying: dying(name) };
+  }), notes.map((n) => ({ ...n, name })));
+}
+
+const nearest = (samples, midi) => samples.reduce((a, b) => (Math.abs(b.midi - midi) < Math.abs(a.midi - midi) ? b : a));
 
 // The clock has to run before notes are put on it: a phone may need a moment for that after a pause.
 const running = () => (audio.state === 'running' ? null : Promise.race([audio.resume(), new Promise((done) => setTimeout(done, 600))]).catch(() => {}));
@@ -105,20 +105,21 @@ export function loadInstrument(name) {
 }
 
 // notes: [{ midi, at, length }] in seconds from now.
-// If something silences them while the instrument still loads, they never sound.
+// If something silences them while the instrument still loads, they never sound. It is done when they begin to sound.
 let silenced = 0; // how often
 export async function playNotes(name, notes) {
   const before = silenced;
   const samples = await loadInstrument(name);
-  await running();
+  if (!READY_MIXED) await running();
   if (silenced !== before) return;
+  if (READY_MIXED) return playMixed(name, samples, notes);
   const now = audio.currentTime + 0.05;
   for (const { midi, at, length } of notes) playOne(name, samples, midi, now + at, now + at + length);
 }
 
 // begin and end: on the clock of the audio engine.
 function playOne(name, samples, midi, begin, end) {
-  const best = samples.reduce((a, b) => (Math.abs(b.midi - midi) < Math.abs(a.midi - midi) ? b : a));
+  const best = nearest(samples, midi);
   const source = audio.createBufferSource();
   source.buffer = best.buffer;
   source.playbackRate.value = 2 ** ((midi - best.midi) / 12); // play it faster or slower to tune it
@@ -132,13 +133,7 @@ function playOne(name, samples, midi, begin, end) {
   source.stop(end + 0.2);
   const one = { name, midi, begin, end, source, volume };
   ringing.add(one);
-  note({ name, midi, sample: best.midi, tuned: source.playbackRate.value, from: best.start, begin, end });
   source.onended = () => ringing.delete(one);
-}
-
-function note(what) {
-  history.push({ now: audio.currentTime, page: Math.round(performance.now()), ...what });
-  if (history.length > 300) history.shift();
 }
 
 function fadeOut({ source, volume, begin }) {
@@ -155,7 +150,10 @@ function fadeOut({ source, volume, begin }) {
 
 export function silence() {
   silenced += 1;
-  if (ringing.size) note({ silenced: ringing.size });
+  if (speaker) {
+    speaker.pause();
+    speaker.notes = [];
+  }
   ringing.forEach(fadeOut);
   ringing = new Set();
 }
@@ -166,6 +164,11 @@ export async function changeInstrument(name) {
   wanted = name;
   const samples = await loadInstrument(name);
   if (wanted !== name) return; // another one was chosen in the meantime
+  if (READY_MIXED) {
+    const here = speaker.currentTime, left = speaker.notes.filter((n) => n.at + n.length > here + 0.15);
+    if (!left.length || left[0].name === name) return;
+    return playMixed(name, samples, left.map((n) => ({ midi: n.midi, at: Math.max(0, n.at - here), length: n.length - Math.max(0, here - n.at) })));
+  }
   const now = audio.currentTime + 0.02;
   for (const one of [...ringing]) {
     if (one.name === name || one.end < now + 0.15) continue; // a note that is nearly over may finish
@@ -179,7 +182,7 @@ export async function changeInstrument(name) {
 export async function loadChosen(settings) {
   let name;
   do await loadInstrument(name = settings.sound); while (name !== settings.sound);
-  await running();
+  if (!READY_MIXED) await running();
 }
 
 // After a choice in a list of sounds. If the new one can't be loaded, the old one stays. Returns whether it worked.

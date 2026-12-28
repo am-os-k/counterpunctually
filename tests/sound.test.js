@@ -76,10 +76,27 @@ test('after a pause in which the clock stood still, the old note does not come b
   assert.ok(played[0].volume.cut);
 });
 
-test('the saved sound keeps its place when something was skipped, and has the plan at its end', async () => {
-  const { wav } = await import('../js/recorder.js');
-  const view = new DataView(wav([{ from: 10, sound: Float32Array.of(1, 0) }, { from: 14, sound: Float32Array.of(-1) }], 10, 5, 48000, { a: 1 }));
-  assert.deepEqual([0, 1, 2, 3, 4].map((i) => view.getInt16(44 + i * 2, true)), [32767, 0, 0, 0, -32767]);
-  assert.equal(view.getUint32(4, true), view.byteLength - 8);
-  assert.equal(new TextDecoder().decode(new Uint8Array(view.buffer, 62, view.getUint32(58, true))), '{"a":1}');
+test('ready mixed: each note begins at its moment, tuned, and dies away', async () => {
+  const { mix } = await import('../js/mixed.js');
+  const rate = 1000, data = Float32Array.from({ length: 1000 }, (_, i) => i / 1000); // rises evenly, so that the value says the place
+  const part = { data, start: 0.1, tuned: 2, at: 0, length: 0.2, rise: 0.001, dying: 0.08 };
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a}, not ${b}`);
+  const one = mix([part], rate);
+  assert.ok(one.slice(0, 51).every((x) => x === 0), 'silence first');
+  near(one[150], 0.35 * 0.3); // after 0.1 s: 0.1 + 2 * 0.1 into the recording
+  near(one[290], 0.35 * 0.58 / 2); // half of the dying
+  assert.ok(one.slice(330).every((x) => x === 0));
+  const two = mix([part, { ...part, at: 0.5 }], rate);
+  near(two[650], one[150]);
+  near(mix([part, part], rate)[150], 2 * one[150]);
+  near(mix([{ ...part, length: 5 }], rate).at(-1), 0); // longer than the recording
+  assert.ok(mix([], rate).every((x) => x === 0));
+});
+
+test('ready mixed: too loud a sound becomes softer as a whole', async () => {
+  const { wav } = await import('../js/mixed.js');
+  const values = (sound) => [...new Int16Array(wav(Float32Array.from(sound), 44100), 44)];
+  assert.deepEqual(values([0.5, -0.25]), [16383, -8191]);
+  assert.deepEqual(values([1.9, -0.95]), [31128, -15564]);
+  assert.equal(new DataView(wav(new Float32Array(3), 44100)).getUint32(40, true), 6);
 });

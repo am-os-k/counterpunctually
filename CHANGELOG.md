@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.59.3 (28 December 2026)
+
+- In Safari and the apps installed from it, notes are mixed first and then played like an ordinary sound file. Played live, a note sometimes began at a wrong pitch and then jumped to the right one, although the app had handed over the right notes. Nothing more has to be downloaded.
+- While something loads, the moving mark now waits until the sound begins.
+- The button "Wrong sound?" from 0.59.2 is gone.
+
 ## 0.59.2 (28 December 2026)
 
 - Only in the beta, in Safari and the apps installed from it: the button "Wrong sound?" appears once something has played. It saves the last half minute of sound as a file on your device, with a list of the notes that were planned, to find out why a note sometimes begins at the wrong pitch. Nothing is sent.

@@ -39,7 +39,8 @@ export async function play({ notes, steps, show, end, ended = stopPlaying, stopp
   loaded();
   if (current !== piece) return; // stopped while loading
   const length = 240 / quarters(settings.bpm, chorale); // of a whole note, in seconds
-  playNotes(settings.sound, notes().map((n) => ({ midi: n.midi, at: n.at * length, length: n.length * length }))).catch(fail);
+  try { await playNotes(settings.sound, notes().map((n) => ({ midi: n.midi, at: n.at * length, length: n.length * length }))); } catch { return fail(); }
+  if (current !== piece) return;
   const later = (at, run) => piece.timers.push(setTimeout(run, at * length * 1000));
   for (const { place, at } of steps) later(at, () => show(place));
   later(end, ended);

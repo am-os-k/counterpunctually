@@ -567,6 +567,3 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .exercise .edit { gap: 4px; }
   .exercise .edit #act :is(button, .button) { padding-inline: 2px; }
 }
-
-/* Only in the beta: js/recorder.js */
-.wrong-sound { position: fixed; right: calc(8px + env(safe-area-inset-right)); bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 5; padding: 4px 10px; font-size: 0.85rem; }

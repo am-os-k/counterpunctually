@@ -56,8 +56,8 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/export.js` | saves a piece as a score (MusicXML) or as a MIDI file |
 | `js/player.js` | plays a piece with the mark that moves along, and has the speed and sound controls, for every page |
 | `js/settings.js` | what you have chosen for this device, such as the speed and the sound |
-| `js/recorder.js` | only in the beta, in Safari and its apps: saves the last half minute of sound when you heard a wrong note |
 | `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
+| `js/mixed.js` | mixes notes into a sound file, which is how Safari plays them |
 | `content/en/` | every text the page shows, ready to be translated |
 | `content/course.json` | the order of subjects, steps, pages and exercises. Subjects with a `branch` stand beside the main path, and `betaOnly` keeps a subject out of the live version |
 | `404.html`, `js/lost.js` | for an address that doesn't exist |
