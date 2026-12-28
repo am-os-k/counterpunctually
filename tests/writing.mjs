@@ -37,24 +37,32 @@ async function open(options) {
   await page?.context().close();
   const context = await browser.newContext(options);
   context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack ?? String(e.error())); });
-  // Listens to what the app really plays: the loudest moment since the last look.
+  // Listens to what the app really plays: the loudest moment in the last 0.7 seconds of the file that the player is in.
   await context.addInitScript(() => {
-    const Real = window.AudioContext;
-    window.AudioContext = class extends Real {
-      constructor() { super(); window.audio = this; this.ear = this.createAnalyser(); this.ear.fftSize = 32768; }
+    window.strikes = []; // every note that is given to the mixer
+    const files = new Map(), { createObjectURL } = URL, { play } = HTMLMediaElement.prototype;
+    const Real = window.OfflineAudioContext;
+    window.OfflineAudioContext = class extends Real {
       createBufferSource() {
         const node = super.createBufferSource(), start = node.start.bind(node);
-        node.start = (when, from) => { window.strikes.push({ when, sample: node.buffer.length }); start(when, from); };
+        node.start = (when, from) => { // without a time it is all of it, already mixed
+          if (when !== undefined) window.strikes.push({ when, sample: node.buffer.length });
+          start(when, from);
+        };
         return node;
       }
-      createDynamicsCompressor() { const node = super.createDynamicsCompressor(); node.connect(this.ear); return node; }
     };
-    window.strikes = []; // every note that is given to the audio engine
+    URL.createObjectURL = (file) => {
+      const url = createObjectURL.call(URL, file);
+      if (file.type === 'audio/wav') file.arrayBuffer().then((bytes) => files.set(url, new Int16Array(bytes, 44)));
+      return url;
+    };
+    HTMLMediaElement.prototype.play = function () { window.speaker = this; return play.call(this); };
     window.loudest = () => {
-      if (!window.audio) return 0;
-      const wave = new Float32Array(32768);
-      window.audio.ear.getFloatTimeDomainData(wave);
-      return Math.max(...wave.map(Math.abs));
+      const { speaker } = window, sound = speaker && !speaker.paused && files.get(speaker.src);
+      if (!sound) return 0;
+      const now = speaker.currentTime * 44100;
+      return sound.subarray(Math.max(0, now - 30000), now).reduce((most, x) => Math.max(most, Math.abs(x)), 0) / 32767;
     };
   });
   page = await context.newPage();
@@ -207,19 +215,22 @@ try {
   // Another sound while something plays: the rest of the notes come from other samples, and the music goes on where it was.
   const changesSound = async (list, name) => {
     const at = async () => Number(await page.locator('.playing-bar').getAttribute('x'));
-    await page.waitForFunction(() => window.strikes.length > 0);
+    await page.waitForFunction(() => window.strikes.length > 0 && window.speaker.duration > 1 && window.speaker.currentTime > 0);
     const before = await at();
     const count = await page.evaluate(() => window.strikes.length);
+    const rest = () => page.evaluate(() => window.speaker.duration - window.speaker.currentTime), toGo = await rest();
+    const file = await page.evaluate(() => window.speaker.src);
     await list.selectOption(name);
     await page.waitForFunction((n) => window.strikes.length > n, count);
-    const { old, now, clock } = await page.evaluate((n) => ({ old: window.strikes.slice(0, n), now: window.strikes.slice(n), clock: window.audio.currentTime }), count);
-    const left = old.filter((s) => s.when > clock);
-    assert.ok(left.length > 2, 'the music is not nearly over');
-    assert.deepEqual(now.filter((s) => s.when > clock + 0.1).map((s) => s.when.toFixed(3)), left.filter((s) => s.when > clock + 0.1).map((s) => s.when.toFixed(3)), 'each note keeps its moment');
+    const { old, now } = await page.evaluate((n) => ({ old: window.strikes.slice(0, n), now: window.strikes.slice(n) }), count);
+    assert.ok(old.length > 2);
+    assert.deepEqual(now.map((s) => s.when), old.map((s) => s.when), 'each note keeps its moment');
     assert.ok(!now.some((s) => old.some((o) => o.sample === s.sample)), 'the samples are those of the other instrument');
+    await page.waitForFunction((file) => window.speaker.src !== file && window.speaker.currentTime > 0, file);
+    assert.ok(await rest() < toGo && await rest() > toGo - 3, 'the music goes on where it was');
     assert.ok(await at() >= before, 'the music does not go back');
     await page.waitForFunction(() => window.loudest() > 0.01);
-    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cc.settings')).sound), name);
+    await page.waitForFunction((name) => JSON.parse(localStorage.getItem('cc.settings')).sound === name, name);
   };
   await step('another sound while the exercise plays', async () => {
     await page.fill('#bpm', '100');
@@ -967,40 +978,17 @@ try {
     assert.equal((await saved('fux-d-above', 'guided'))[0], 'D5');
   });
 
-  await step('a Safari app on a Mac plays through a media element, and starts again when its clock stands still', async () => {
+  await step('everything goes through one player, which begins again after the pause key', async () => {
     await open(COMPUTER);
-    await page.context().addInitScript(() => {
-      const pretend = (name, value) => Object.defineProperty(navigator, name, { get: () => value });
-      pretend('standalone', true);
-      pretend('vendor', 'Apple Computer, Inc.');
-      pretend('userAgent', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15');
-      const play = HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play = function () { window.speaker = this; return play.call(this); };
-    });
+    await page.context().addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; }); // nothing is played live
     await go('first-species/fux-d-above');
     await piano('A4');
     await heard();
-    await page.waitForFunction(() => window.speaker && !window.speaker.paused && window.speaker.currentTime > 0);
-    // What reaches the media element is the sound itself.
-    await page.evaluate(() => {
-      const ear = window.audio.ear = window.audio.createAnalyser();
-      ear.fftSize = 32768;
-      window.audio.createMediaStreamSource(window.speaker.srcObject).connect(ear);
-    });
-    await piano('F4');
-    await heard();
-    // After the pause key, the next note is heard again.
+    const first = await page.evaluateHandle(() => window.speaker);
     await page.evaluate(() => window.speaker.pause());
     await piano('E4');
-    await page.waitForFunction(() => !window.speaker.paused);
-    await page.waitForTimeout(700);
-    await page.evaluate(() => {
-      const { audio } = window, suspend = audio.suspend.bind(audio);
-      Object.defineProperty(audio, 'currentTime', { configurable: true, get: () => 5 });
-      audio.suspend = () => { window.restarted = true; delete audio.currentTime; return suspend(); };
-    });
-    await piano('G4');
-    await page.waitForFunction(() => window.restarted && window.audio.state === 'running');
+    await heard();
+    assert.ok(await page.evaluate((speaker) => speaker === window.speaker, first));
   });
 } finally {
   await browser.close();

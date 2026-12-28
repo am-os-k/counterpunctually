@@ -2,7 +2,8 @@
 
 ## 0.59.3 (28 December 2026)
 
-- In Safari and the apps installed from it, notes are mixed first and then played like an ordinary sound file. Played live, a note sometimes began at a wrong pitch and then jumped to the right one, although the app had handed over the right notes. Nothing more has to be downloaded.
+- Notes are mixed first, by the browser's own offline mixer, and then played like an ordinary sound file, in every browser. Played live on a Mac and an iPhone, a note sometimes began at a wrong pitch and then jumped to the right one, although the app had handed over the right notes. Nothing more has to be downloaded. To be confirmed by listening.
+- Another instrument, chosen while something plays, takes over at the same place without striking the notes again.
 - While something loads, the moving mark now waits until the sound begins.
 - The button "Wrong sound?" from 0.59.2 is gone.
 
