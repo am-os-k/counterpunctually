@@ -3,6 +3,8 @@
  "thisDevice": "this device",
  "isInstalled": "You are using the installed app right now.",
  "wasInstalled": "Installed. Open Counterpunctually from your home screen, Dock, Start menu or apps.",
+ "wrongSound": "Wrong sound?",
+ "wrongSoundWhy": "Heard a wrong note? This saves the last half minute of sound as a file on your device. Nothing is sent.",
  "subtitle": "Learn counterpoint from historical sources",
  "exerciseTitle": "{mode}, line {position}",
  "trioTitle": "{mode}, melody in the {voice} voice",

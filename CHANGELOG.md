@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.59.2 (28 December 2026)
+
+- Only in the beta: the button "Wrong sound?" appears once something has played. It saves the last half minute of sound as a file on your device, with a list of the notes that were planned, to find out why a note sometimes begins at the wrong pitch. Nothing is sent.
+
 ## 0.59.1 (27 December 2026)
 
 - Organ and recorder: low notes no longer begin out of tune. The recorded pipes took up to a quarter of a second to find their pitch, and that part is now skipped. A note also stops sooner, so that it doesn't sound through the next one.

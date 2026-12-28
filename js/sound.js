@@ -1,6 +1,7 @@
 // Plays the recorded notes in sounds/. An instrument is loaded only when it is first needed.
 
 import { deviceKind, standalone } from './install.js';
+import { CHANNEL } from './build.js';
 
 // Quarter notes in a minute, the number that you see. What is kept is the number of beats: a beat is a half note, and in a chorale
 // a quarter. So one setting suits both, and a speed that somebody chose earlier still sounds the same.
@@ -11,6 +12,7 @@ let master;
 let speaker; // only in a Safari app on a Mac: a hidden player that the sound goes through
 const instruments = {}; // name -> promise of [{ midi, buffer, start, skipped }]
 let index; // the list of files, from sounds/sounds.json
+const history = []; // the last notes that were planned and silenced, for js/recorder.js
 let ringing = new Set(); // the notes that sound or are still to come
 
 const safariApp = () => standalone() && deviceKind().system === 'mac' && navigator.vendor.startsWith('Apple');
@@ -27,6 +29,7 @@ function engine() {
       speaker = new Audio();
       speaker.srcObject = stream.stream;
     } else master.connect(audio.destination);
+    if (CHANNEL === 'beta') import('./recorder.js').then((r) => r.record(audio, master, history)).catch(() => {}); // the sound does without it
   }
   if (audio.state !== 'running') audio.resume();
   if (speaker?.paused) { // also after the pause key on the keyboard
@@ -128,7 +131,13 @@ function playOne(name, samples, midi, begin, end) {
   source.stop(end + 0.2);
   const one = { name, midi, begin, end, source, volume };
   ringing.add(one);
+  note({ name, midi, sample: best.midi, tuned: source.playbackRate.value, from: best.start, begin, end });
   source.onended = () => ringing.delete(one);
+}
+
+function note(what) {
+  history.push({ now: audio.currentTime, page: Math.round(performance.now()), ...what });
+  if (history.length > 300) history.shift();
 }
 
 function fadeOut({ source, volume, begin }) {
@@ -145,6 +154,7 @@ function fadeOut({ source, volume, begin }) {
 
 export function silence() {
   silenced += 1;
+  if (ringing.size) note({ silenced: ringing.size });
   ringing.forEach(fadeOut);
   ringing = new Set();
 }

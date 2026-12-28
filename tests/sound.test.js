@@ -75,3 +75,11 @@ test('after a pause in which the clock stood still, the old note does not come b
   Engine.last.state = 'running';
   assert.ok(played[0].volume.cut);
 });
+
+test('the saved sound keeps its place when something was skipped, and has the plan at its end', async () => {
+  const { wav } = await import('../js/recorder.js');
+  const view = new DataView(wav([{ from: 10, sound: Float32Array.of(1, 0) }, { from: 14, sound: Float32Array.of(-1) }], 10, 5, 48000, { a: 1 }));
+  assert.deepEqual([0, 1, 2, 3, 4].map((i) => view.getInt16(44 + i * 2, true)), [32767, 0, 0, 0, -32767]);
+  assert.equal(view.getUint32(4, true), view.byteLength - 8);
+  assert.equal(new TextDecoder().decode(new Uint8Array(view.buffer, 62, view.getUint32(58, true))), '{"a":1}');
+});
