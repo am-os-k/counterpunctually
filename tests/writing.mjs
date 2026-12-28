@@ -41,6 +41,10 @@ async function open(options) {
   await context.addInitScript(() => {
     window.strikes = []; // every note that is given to the mixer
     const files = new Map(), { createObjectURL } = URL, { play } = HTMLMediaElement.prototype;
+    const RealBlob = window.Blob;
+    window.Blob = class extends RealBlob {
+      constructor(parts, options) { super(parts, options); if (options?.type === 'audio/wav') this.sound = new Int16Array(parts[0].buffer, 44); }
+    };
     const Real = window.OfflineAudioContext;
     window.OfflineAudioContext = class extends Real {
       createBufferSource() {
@@ -54,7 +58,7 @@ async function open(options) {
     };
     URL.createObjectURL = (file) => {
       const url = createObjectURL.call(URL, file);
-      if (file.type === 'audio/wav') file.arrayBuffer().then((bytes) => files.set(url, new Int16Array(bytes, 44)));
+      if (file.sound) files.set(url, file.sound);
       return url;
     };
     HTMLMediaElement.prototype.play = function () { window.speaker = this; return play.call(this); };
