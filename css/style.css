@@ -640,6 +640,7 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 }
 
 /* Chants: notes without bars, with their words */
+.passage { margin-top: 28px; }
 .chant { padding: 8px 10px 4px; }
 .chant-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 36px; }
 .chant-score { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }

@@ -588,6 +588,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "species5-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "species5-more",
     "groups": {
