@@ -26,6 +26,9 @@ const vexKey = (n) => `${n.name[0].toLowerCase()}${n.name.slice(1, -1)}/${n.name
 export class Score {
   constructor(box) {
     this.box = box;
+    this.aim = null; // where a page turn is going
+    for (const type of ['pointerdown', 'wheel', 'touchstart']) box.addEventListener(type, () => (this.aim = null), { passive: true }); // you take over
+    box.addEventListener('scroll', () => Math.abs(box.scrollLeft - this.aim) < 1 && (this.aim = null), { passive: true });
   }
 
   // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
@@ -165,6 +168,7 @@ export class Score {
       motions.forEach((m, i) => m && front.append(this.arrows(picture.rows ? this.left(i) : this.slotLeft(i), y, m)));
     });
     this.box.scrollLeft = scroll;
+    if (this.aim !== null) this.scroll(this.aim); // drawing again stops a page turn halfway
   }
 
   // kind: "wrong", "given", or "copy" for a note of the melody that both voices share. sign: it needs a sharp, flat or natural.
@@ -395,10 +399,30 @@ export class Score {
     });
   }
 
-  // On a narrow screen, bring a bar to the middle.
-  center(i) { this.centerOn(this.slots[i]); }
-  centerOn(slot) {
-    const target = this.at(slot) * this.scale - this.box.clientWidth / 2;
-    this.box.scrollTo({ left: target, behavior: 'smooth' });
+  // When the score is wider than the screen it moves as you turn a page: it stays still until you get to a bar that
+  // isn't wholly in view, and then that bar goes to the left edge. Going back, it goes to the right edge.
+  turnTo(i) { this.turnToMoment(this.slots[i]); }
+  turnToMoment(slot) {
+    const view = this.box.clientWidth, from = this.aim ?? this.box.scrollLeft, edge = 8 * this.scale; // the arrows on a bar line stay in view
+    const barStart = (bar) => (bar ? this.left(bar) * this.scale - edge : 0);
+    const start = barStart(slot.bar), end = (this.left(slot.bar) + this.widthOf(slot.bar)) * this.scale + edge;
+    let to = from;
+    if (end - start <= view) {
+      if (start < from - 1) { // back: as many of the bars before it as fit
+        let first = slot.bar;
+        while (first && end - barStart(first - 1) <= view) first--;
+        to = barStart(first);
+      } else if (end > from + view + 1) to = start;
+    } else { // a bar wider than the screen is turned through from note to note
+      const left = this.timeX(slot.bar, slot.at) * this.scale - edge, right = left + Math.min(slot.length * this.bar * this.scale, view / 2) + edge;
+      if (from < start - 1 || from + view > end + 1 || left < from - 1 || right > from + view + 1) to = right <= start + view ? start : Math.min(left, end - view);
+    }
+    to = Math.max(0, Math.min(to, this.box.scrollWidth - view));
+    if (Math.abs(to - this.box.scrollLeft) >= 1) this.scroll(to);
+    else this.aim = null;
+  }
+  scroll(to) {
+    this.aim = to;
+    this.box.scrollTo({ left: to, behavior: 'smooth' });
   }
 }

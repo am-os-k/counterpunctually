@@ -182,7 +182,7 @@ addEventListener('resize', () => {
   resizing = setTimeout(() => {
     placeSpeed();
     drawScore();
-    if (turned) { score.center(state.selected); showStaves(); }
+    if (turned) { score.turnTo(state.selected); showStaves(); }
     turned = false;
   }, 100);
 });

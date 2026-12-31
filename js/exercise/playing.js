@@ -89,7 +89,7 @@ export function startPlaying(from = ex.begin ?? 0, loopFrom = from) {
     chorale: inChorale,
     notes: () => notesOf(from),
     steps: track.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
-    show(i) { state.playing = i; now = startOf(i); drawScore(); score.center(i); },
+    show(i) { state.playing = i; now = startOf(i); drawScore(); score.turnTo(i); },
     end: (ex.end ?? places().at(-1).bar + 1) - from,
     ended: () => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()),
     again: () => startPlaying(now, loopFrom),
