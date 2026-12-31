@@ -3,7 +3,7 @@
 import { load, link, el, fill, store, addressOf, pathHere, showsItem } from './page.js';
 import { VOICES, FOUR } from './trio.js';
 import { read } from './imitation.js';
-import { answerOf, roundOf, wholeOf } from './fugue.js';
+import { answerOf, roundOf, partOf, wholeOf } from './fugue.js';
 import { interval, pretty } from './music.js';
 import { practice, placesFor, placeOf, isAgainst } from './practice.js';
 import { myMelodies, noClose } from './mine.js';
@@ -26,7 +26,9 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   quartet5Fux, quartet5One, quartet5Drills,
   imitationWords, imitations, imitationDrills,
   fugueWords, fugueThemes, fugues, fugueDrills,
+  fugue3Words, fugues3, fugue3Drills, fugues4, fugue4Drills,
   swapWords, swaps, swapDrills,
+  canonWords, canons, canonDrills,
   ruleSources, harmonyWords, figuredBach, figuredOne, figuredDrills, figured2Bach, figured2One, figured2Drills, middleBach, middleOne, middleDrills, bassBach, bassOne, bassDrills] = await Promise.all([
   'en/ui', 'en/species1', 'en/lessons', 'course', 'exercises/masters',
   'exercises/species1-fux', 'exercises/species1-drills', 'exercises/melody', 'exercises/intervals', 'exercises/species1-bellermann', 'exercises/melodies',
@@ -47,7 +49,9 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'exercises/quartet5-fux', 'exercises/quartet5-one', 'exercises/quartet5-drills',
   'en/imitation', 'exercises/imitation', 'exercises/imitation-drills',
   'en/fugue2', 'exercises/fugue2-themes', 'exercises/fugue2', 'exercises/fugue2-drills',
+  'en/fugue3', 'exercises/fugue3', 'exercises/fugue3-drills', 'exercises/fugue4', 'exercises/fugue4-drills',
   'en/swap', 'exercises/swap', 'exercises/swap-drills',
+  'en/canon', 'exercises/canon', 'exercises/canon-drills',
   'en/rule-sources', 'en/harmony', 'exercises/figured-bach', 'exercises/figured-one', 'exercises/figured-drills',
   'exercises/figured2-bach', 'exercises/figured2-one', 'exercises/figured2-drills',
   'exercises/middle-bach', 'exercises/middle-one', 'exercises/middle-drills',
@@ -56,7 +60,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
 
 Object.assign(words.marks, lessons.marks);
 Object.assign(words.reasons, lessons.reasons);
-for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part], trio4Words[part], trio5Words[part], quartetWords[part], imitationWords[part], fugueWords[part], swapWords[part], harmonyWords[part]);
+for (const part of ['marks', 'reasons', 'place', 'teacher']) Object.assign(words[part], words2[part], words3[part], words4[part], words5[part], trioWords[part], trio2Words[part], trio3Words[part], trio4Words[part], trio5Words[part], quartetWords[part], imitationWords[part], fugueWords[part], fugue3Words[part], swapWords[part], canonWords[part], harmonyWords[part]);
 words.chord = trioWords.chord;
 words.asked = harmonyWords.asked;
 
@@ -90,6 +94,10 @@ const imitated = [...followed, ...imitations.filter((e) => e.both).map((e) => ({
 const rounds = fugues.flatMap((piece) => piece.rounds.flatMap((round, i) => (round.asIs ? [] : [{ piece, number: i + 1 }])));
 const fugueRounds = rounds.map(({ piece, number }) => roundOf(piece, number));
 const fugal = [...fugueThemes.map(answerOf), ...fugueRounds, ...rounds.map(({ piece, number }) => roundOf(piece, number, 'both')), ...fugues.map(wholeOf)];
+// With three or four voices you write one voice in a part of a fugue, or all of them, or the whole piece.
+const inParts = [...fugues3, ...fugues4], partsOf = (write) => inParts.flatMap((piece) => piece.parts.map((_, i) => partOf(piece, i + 1, write)));
+const fugueParts = partsOf();
+fugal.push(...fugueParts, ...partsOf('all'), ...inParts.map(wholeOf));
 
 // Lines of Bach's chorales over a figured bass, and without figures. In some you add only one voice, and the other three are his.
 const bach = [...figuredBach, ...figured2Bach, ...middleBach, ...bassBach];
@@ -113,8 +121,9 @@ export const exercises = [...melodies, ...masters, ...intervals, ...speciesExerc
   ...quartet5Fux, ...quartet5One, ...quartet5Drills,
   ...quartetBellermann,
   ...imitated, ...imitationDrills,
-  ...fugal, ...fugueDrills,
+  ...fugal, ...fugueDrills, ...fugue3Drills, ...fugue4Drills,
   ...swaps, ...swapDrills,
+  ...canons, ...canonDrills,
   ...chorales, ...figuredDrills, ...figured2Drills, ...middleDrills, ...bassDrills,
   ...Object.values(onMelodies).flat()];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
@@ -135,7 +144,7 @@ export const linesAgainst = (melody, kind) => placesFor(kind).flatMap((place) =>
   return old.length ? old.map((e) => ({ e, by: e.answerBy ?? (/bellermann/.test(e.id) ? 'Bellermann' : 'Fux') })) : [...onMelodies[kind], ...(kind === 1 ? bellermann : [])].filter(here).map((e) => ({ e }));
 });
 
-export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed, ...fugueRounds, ...swaps, ...bach]; // what the lines with mistakes are made from
+export const byFux = [...speciesExercises, ...species2Fux, ...species3Fux, ...species4Fux, ...species5Fux, ...trioFux, ...trio2Fux, ...trio3Fux, ...trio3Bellermann, ...trio4Fux, ...trio4Bellermann, ...trio5Fux, ...quartetFux, ...quartet2Fux, ...quartet3Fux, ...quartet4Fux, ...quartet5Fux, ...followed, ...fugueRounds, ...fugueParts, ...swaps, ...canons, ...bach]; // what the lines with mistakes are made from
 
 const find = (id) => everything.find((e) => e.id === id);
 
@@ -171,7 +180,7 @@ export const byId = (id) => { const e = find(id); return placed.has(e) ? e : und
 
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
-const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|figured\d?|middle|bass)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|figured\d?|middle|bass|canon)-/, '');
+const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|canon|figured\d?|middle|bass)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|figured\d?|middle|bass|canon)-/, '');
 for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = e.mine ? 'exercise.html?exercise=' + e.id : `${step.subject.address}/${nameOf(e.id)}`; // only this device knows your own
 
 // The path you follow with "Next": everything except the exercises for further practice. Each side branch has a path of its own.
@@ -222,6 +231,7 @@ export const t = (key, values) => fill(ui[key], values);
 // Why first species can't close against a melody of your own. clash: from noClose in mine.js.
 export const noCloseText = ({ note, raised }) => t('mineNoClose', { note: pretty(note), raised: pretty(raised) });
 
+const nameOfVoice = (name) => [...ui.voiceNames, ...ui.fourVoiceNames][[...VOICES, ...FOUR].indexOf(name)];
 export function titleOf(e) {
   if (e.reading) return e.title;
   if (e.quiz) return lessons.quiz.titles[e.quiz] + (e.byEar ? ', ' + lessons.quiz.byEar : '');
@@ -235,12 +245,17 @@ export function titleOf(e) {
   if (e.blank) return t('fillTitle', { mode: ui.modeNames[e.notes[0][0]] });
   if (e.fugue) {
     const { alone, round, last, whole } = e.fugue;
+    if (Object.keys(e.voices).length > 2 && !whole) {
+      const title = t(last ? 'fuguePartEnds' : round === 1 ? 'fuguePartBegins' : 'fuguePartMiddle', { mode: ui.modeNames[e.final], voice: e.write ? t('fuguePartVoice', { voice: nameOfVoice(e.write[0]) }) : t('fuguePartVoices') });
+      return t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') });
+    }
     const key = alone ? 'fugueAnswerTitle' : whole ? 'fugueWholeTitle' : last ? 'fugueLastTitle' : round === 1 ? 'fugueFirstTitle' : 'fugueSecondTitle';
     return t('answerTitle', { title: t(key, { mode: ui.modeNames[e.final] }) + (alone || whole || e.write ? '' : t('fugueBoth')), by: [e.answerBy, e.number].filter(Boolean).join(' ') });
   }
   if (e.imitation) {
     const [a, b] = [e.voices[e.leads], e.voices[e.leads === 'upper' ? 'lower' : 'upper']].map((voice) => read(voice).find((r) => r.n).n);
     const at = e.interval === 'inversion' ? t('followInverted') : a.midi === b.midi ? t('followUnison') : t(b.midi > a.midi ? 'followAbove' : 'followBelow', { number: words.number[interval(a, b).number] });
+    if (e.canon) return t('answerTitle', { title: t(e.canon.to ? 'canonJoinTitle' : 'canonTitle', { at }), by: e.answerBy });
     return t('answerTitle', { title: e.write ? at[0].toUpperCase() + at.slice(1) : t('followBothTitle', { at }), by: [e.answerBy, e.number].filter(Boolean).join(' ') });
   }
   if (e.figures && e.write.includes('fourth')) return t(e.write.length === 1 ? 'choraleBassTitle' : 'choraleAllTitle', e);
@@ -248,11 +263,10 @@ export function titleOf(e) {
   const mode = e.name ?? ui.modeNames[e.final];
   if (e.mine && !e.voices) return t('mineTitle', { mode, position: ui.positions[e.position] });
   const byWhom = (title) => (e.answerBy ? t('answerTitle', { title, by: [e.answerBy, e.number].filter(Boolean).join(' ') }) : title);
-  const voice = (name) => [...ui.voiceNames, ...ui.fourVoiceNames][[...VOICES, ...FOUR].indexOf(name)];
-  if (e.voices && e.write.length === 1) return byWhom(t('trioOneTitle', { mode, voice: voice(e.write[0]) }));
-  if (e.voices?.fourth && e.write.length === 2) return byWhom(t('quartetTwoTitle', { mode, voice: voice(e.write[0]), other: voice(e.write[1]) }));
-  if (e.moving && (e.figure || e.answerBy)) return byWhom(t({ 3: 'trioQuartersTitle', 4: 'trioHeldTitle', 5: 'trioFloridTitle' }[e.trio] ?? 'trioHalvesTitle', { mode, voice: voice(e.moving) }));
-  if (e.voices) return t(e.mine ? 'mineTrioTitle' : 'trioTitle', { mode, voice: voice(e.firmus) });
+  if (e.voices && e.write.length === 1) return byWhom(t('trioOneTitle', { mode, voice: nameOfVoice(e.write[0]) }));
+  if (e.voices?.fourth && e.write.length === 2) return byWhom(t('quartetTwoTitle', { mode, voice: nameOfVoice(e.write[0]), other: nameOfVoice(e.write[1]) }));
+  if (e.moving && (e.figure || e.answerBy)) return byWhom(t({ 3: 'trioQuartersTitle', 4: 'trioHeldTitle', 5: 'trioFloridTitle' }[e.trio] ?? 'trioHalvesTitle', { mode, voice: nameOfVoice(e.moving) }));
+  if (e.voices) return t(e.mine ? 'mineTrioTitle' : 'trioTitle', { mode, voice: nameOfVoice(e.firmus) });
   return byWhom(t('exerciseTitle', { mode, position: ui.positions[e.position] }));
 }
 

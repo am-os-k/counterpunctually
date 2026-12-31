@@ -5,8 +5,9 @@ import { remarksIn } from '../drills.js';
 import { stopPlaying } from '../player.js';
 import { el } from '../page.js';
 import { words, t, faulty } from '../content.js';
-import { drill, places, state, barOf, finding, act, barName, looking, passed, inTwo, inChorale } from './open.js';
+import { drill, places, state, barOf, finding, act, barName, looking, passed, freeVoices, inChorale } from './open.js';
 import { markBox, listed, farewell } from './parts.js';
+import { canonHelp } from './pair.js';
 
 // The panel of a drill: find the bar, give the reason, repair, check.
 export function drillParts() {
@@ -62,13 +63,13 @@ export function drillParts() {
 
   if (state.view === 'draft') return [el('h2', '', t('drillWas')), state.lost ? el('p', 'soft', t('drillLost')) : '', ...found.map(explain), state.solved ? redo() : ''];
   if (passed()) {
-    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy || inTwo || inChorale ? 'drillCompareBy' : 'drillCompare')), faulty.notes[drill.id] ? el('p', '', faulty.notes[drill.id]) : '', redo(), ...farewell()];
+    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy || freeVoices || inChorale ? 'drillCompareBy' : 'drillCompare')), faulty.notes[drill.id] ? el('p', '', faulty.notes[drill.id]) : '', redo(), ...farewell()];
   }
   if (state.result) {
     const left = state.result.mistakes;
-    return [el('h2', 'bad', left.length === 1 ? t('resultFailOne') : t('resultFail', { count: left.length })), el('p', '', t(drill.lineBy || inTwo || inChorale ? 'drillAgainBy' : 'drillAgain')), ...left.map(explain)];
+    return [el('h2', 'bad', left.length === 1 ? t('resultFailOne') : t('resultFail', { count: left.length })), el('p', '', t(drill.lineBy || freeVoices || inChorale ? 'drillAgainBy' : 'drillAgain')), ...left.map(explain)];
   }
-  return [el('h2', '', t('drillRepair')), el('p', '', t('drillRepairHelp')), el('h3', '', t('drillWas')), alsoTrue, ...(drill.list ? mistakes : found).map(explain)];
+  return [el('h2', '', t('drillRepair')), el('p', '', t('drillRepairHelp')), freeVoices && canonHelp() ? el('p', '', canonHelp()) : '', el('h3', '', t('drillWas')), alsoTrue, ...(drill.list ? mistakes : found).map(explain)];
 }
 
 // Why the reason you chose isn't it.

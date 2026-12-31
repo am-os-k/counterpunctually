@@ -11,7 +11,7 @@ import { nameAll } from './naming.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url)));
 const pieces = read('content/exercises/fugue2.json'), themes = read('content/exercises/fugue2-themes.json'), drills = read('content/exercises/fugue2-drills.json');
-const words = read('content/en/fugue2.json');
+const words = read('content/en/fugue2.json'), more = read('content/en/fugue3.json');
 const ids = (marks) => marks.map((m) => m.id);
 const rounds = pieces.flatMap((piece) => piece.rounds.flatMap((round, i) => (round.asIs ? [] : [[piece, i + 1]])));
 const sources = rounds.map(([piece, number]) => roundOf(piece, number));
@@ -108,5 +108,5 @@ test('each exercise with mistakes has the ones it should have, and the old teach
 
 test('every remark has its words', () => {
   const source = readFileSync(new URL('../js/fugue.js', import.meta.url), 'utf8');
-  for (const id of new Set(source.match(/'fg[A-Z][A-Za-z]+'/g).map((s) => s.slice(1, -1)))) assert.ok(words.marks[id], id);
+  for (const id of new Set(source.match(/'fg[A-Z][A-Za-z]+'/g).map((s) => s.slice(1, -1)))) assert.ok(words.marks[id] ?? more.marks[id], id);
 });

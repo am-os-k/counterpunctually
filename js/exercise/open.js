@@ -32,19 +32,20 @@ export const chosen = await openItem(isExercise, here.find((e) => e.id === store
 export const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
 export const ex = drill ? drill.ex : chosen.notes || chosen.blank ? melody.makeMelody(chosen) : (chosen.figures ? harmony : chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
 export const inFour = ex.names === three.FOUR;
-// Two voices that both have a rhythm of their own. For the screen that is a third kind of exercise in more voices.
-export const inTwo = Boolean(ex.imitation);
+// Imitation and fugues: two, three or four voices that all have a rhythm of their own. For the screen that is a third kind of exercise in more voices.
+export const freeVoices = Boolean(ex.imitation);
+const onlyTwo = freeVoices && ex.names.length === 2;
 // A line of a chorale over a figured bass. The voices have a note on each beat, and a bar has three or four of them.
 export const inChorale = Boolean(ex.harmony);
-export const voiceNames = inFour ? ui.fourVoiceNames : inTwo ? [ui.voiceNames[0], ui.voiceNames[2]] : ui.voiceNames;
-export const threeRules = inTwo ? imitation : inChorale ? harmony : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
+export const voiceNames = inFour ? ui.fourVoiceNames : onlyTwo ? [ui.voiceNames[0], ui.voiceNames[2]] : ui.voiceNames;
+export const threeRules = freeVoices ? imitation : inChorale ? harmony : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
 // A melody by itself and each species have their own rules.
 export const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 // The note on this line or space, as the key signature has it.
 export const onStaff = (step) => inKey(ex.signature, step);
 export const { trio } = ex; // the species in three or four voices, where several can be yours. Then the line has one of them after the other: see trio.js
 // The voices that you switch on and off one by one, from the top staff down. Two voices, also in imitation, have both/upper/lower instead.
-export const switches = ex.swapped ? (ex.above ? ['own', 'cantus', 'swapped'] : ['swapped', 'cantus', 'own']) : trio && !inTwo ? ex.names : null;
+export const switches = ex.swapped ? (ex.above ? ['own', 'cantus', 'swapped'] : ['swapped', 'cantus', 'own']) : trio && !onlyTwo ? ex.names : null;
 ex.clefs = { line: melody.bestClef(ex.answer?.filter(Boolean) ?? ex.range?.map(note) ?? []), cantus: ex.cantus && melody.bestClef(ex.cantus) };
 
 // ------------------------------------------------------------------ the places
@@ -63,7 +64,7 @@ export const places = () => (piece() !== ex ? piece().slots : varied && state.vi
 export const LAST = () => places().length - 1;
 export const barOf = (i) => places()[i].bar + (ex.begin ? 0 : 1); // the number printed above the score. An upbeat is bar 0
 export const barName = (bar) => t(bar ? 'bar' : 'upbeat', { bar });
-export const under = (i) => (inChorale ? chordOf(shownLine(), i)[3] : inTwo ? chordOf(shownLine(), i)[1 - places()[i].voice] : ex.cantus[places()[i].bar]);
+export const under = (i) => (inChorale ? chordOf(shownLine(), i)[3] : freeVoices ? (onlyTwo ? chordOf(shownLine(), i)[1 - places()[i].voice] : imitation.lowestOf(chordOf(shownLine(), i))) : ex.cantus[places()[i].bar]);
 // The place of the note before this one in the same voice. The first note of a voice has none.
 export const before = (i) => (trio && Object.values(shown().starts).includes(i) ? -1 : i - 1);
 // The exercise as the rules want it: with the places as they are now, and the length of the note you will write.
@@ -71,12 +72,12 @@ const laid = (slots) => (trio ? three.withPlaces(ex, slots) : { ...ex, slots });
 export const mine = () => (mixed ? { ...laid(myPlaces()), size: state.size } : ex);
 export const shown = () => (piece() !== ex ? piece() : varied ? laid(places()) : ex);
 // Can you choose how long the note in this place is? Not in the last bar, and in three voices only in the voice that moves.
-export const isFree = (i) => mixed && (trio ? (inTwo ? !isGiven(i) : places()[i].voice === ex.moving) && barOf(i) < ex.cantus.length : i < LAST());
+export const isFree = (i) => mixed && (trio ? (freeVoices ? !isGiven(i) : places()[i].voice === ex.moving) && barOf(i) < ex.cantus.length : i < LAST());
 // In fourth and fifth species the same note again after the bar line is a note held over.
 export const tied = (l, i) => (trio ? Boolean(threeRules.isHeld?.(shown(), l, i)) : mixed ? tiesOf(places(), l)[i] : ex.species === 4 && shorter.isTie(places(), l, i));
 // The three notes that sound at this place. While one voice still rests, the moment it comes in counts.
 const atOf = (i) => places()[i].at || (places()[i].bar === 0 && ex.moving >= 0 ? shown().tracks[ex.moving][0].at : 0);
-export const chordOf = (l, i) => (inTwo || inChorale ? threeRules : three).chordAt(shown(), l, places()[i].bar, atOf(i));
+export const chordOf = (l, i) => (freeVoices || inChorale ? threeRules : three).chordAt(shown(), l, places()[i].bar, atOf(i));
 export function placeName(i) {
   const { at, length, voice } = places()[i];
   if (inChorale) return t(!barOf(i) ? 'upbeatVoice' : (at * 4) % 1 ? 'barVoiceBeatHalf' : 'barVoiceBeat', { bar: barOf(i), voice: voiceNames[voice], beat: Math.floor(at * 4) + 1 });
@@ -85,7 +86,8 @@ export function placeName(i) {
   if (mixed && i < LAST()) return t((at * 8) % 2 ? 'barBeatHalf' : 'barBeat', { bar: barOf(i), beat: Math.floor(at * 4) + 1 });
   return t(length === 1 ? 'bar' : length < 0.5 ? 'barNote' : at ? 'barSecond' : 'barFirst', { bar: barOf(i), note: at / length + 1 });
 }
-export const isGiven = (bar) => (inTwo ? imitation.isGiven(ex, places()[bar]) : Boolean(ex.given?.[bar])); // written by Fux, not by you
+export const isGiven = (bar) => (freeVoices ? imitation.isGiven(ex, places()[bar]) : Boolean(ex.given?.[bar])); // written by Fux, not by you
+export const isCopied = (i) => freeVoices && imitation.isCopied(ex, places()[i]); // in a canon, the voice that follows by itself
 export const isRest = (i) => Boolean(places()[i]?.rest);
 export const isFull = () => line().every((n, i) => n || isRest(i));
 // The lowest and highest note on offer, in three voices for the voice you are writing.
@@ -100,7 +102,7 @@ export const MODES = { practice: ['guided', 'practice'], test: ['test'] }[step] 
 export let mode = drill ? 'drill' : chosen.piece && MODES.includes(chosen.opens) ? chosen.opens : step === 'practice' ? chosen.opens ?? 'guided' : step === 'test' ? 'test' : settings.mode;
 export const setMode = (name) => (mode = name);
 
-export const florids = inTwo ? imitation : trio ? three5 : florid; // where lines with mixed lengths are stored and written
+export const florids = freeVoices ? imitation : trio ? three5 : florid; // where lines with mixed lengths are stored and written
 const LENGTH = mixed ? florids.cellsOf(ex) : fixedPlaces.length; // of a line as it is stored
 export const emptyLine = () => Array.from({ length: LENGTH }, (_, i) => ex.given?.[i] ?? null);
 // With mixed lengths a stored line is a row of eighth notes. Here it gets its notes and its places.

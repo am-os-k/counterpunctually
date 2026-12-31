@@ -9,7 +9,7 @@ import { ui, faulty, t, ruleLink, byId, noCloseText } from '../content.js';
 import { canKeep, addMelody, noClose } from '../mine.js';
 import { workOf, exercisesOf } from '../works.js';
 import {
-  drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, inTwo, isGiven, voiceNames, sideways, isFree,
+  drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, freeVoices, isGiven, isCopied, voiceNames, sideways, isFree,
   inChorale, openTest, check, shown, barOf, barName, act, chosen, line,
 } from './open.js';
 import { allowedNow, hasOwnNotes, lengthRemarks } from './line.js';
@@ -18,7 +18,7 @@ import { melodyParts } from './alone.js';
 import { twoParts } from './two.js';
 import { swapTask } from './swapping.js';
 import { trioParts } from './more.js';
-import { imitationTask, pairParts, recognised } from './pair.js';
+import { imitationTask, pairParts, recognised, copiedFrom } from './pair.js';
 import { askedFor, choraleParts } from './chorale.js';
 import { drillParts } from './drill.js';
 
@@ -51,16 +51,17 @@ function barParts(i) {
   const back = state.result && state.view === 'mine' ? backToResult() : null;
 
   if (!n) {
+    if (isCopied(i) && !isRest(i)) return [heading(''), el('p', '', copiedFrom(i)), hasOwnNotes() ? '' : el('p', '', imitationTask())];
     const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
     const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && slots[i].bar === ex.cantus.length - 2) || (mixed && slots[i - 1].at % 0.5 === 0)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
-    if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
+    if (isRest(i) && !freeVoices) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
+    return [heading(''), freeVoices && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
       ...(mixed && guided() && settings.hints && isFree(i) ? lengthRemarks().map((m) => markBox(m, 'weak')) : [])];
   }
   if (ex.melody) return melodyParts(i, heading, back);
-  if (inTwo) return pairParts(i, heading, back);
+  if (freeVoices) return pairParts(i, heading, back);
   if (inChorale) return choraleParts(i, heading, back);
   if (trio) return trioParts(i, heading, back);
   return twoParts(i, heading, back);
@@ -101,7 +102,7 @@ function resultParts() {
     const rule = ruleLink(m.id, chosen);
     return el('div', 'result', button, rule);
   };
-  const parts = [el('h2', count ? 'bad' : 'good', title), ...(!count && ownWork ? savedParts() : []), inTwo ? el('p', '', recognised(line())) : '', ...mistakes.map(row)];
+  const parts = [el('h2', count ? 'bad' : 'good', title), ...(!count && ownWork ? savedParts() : []), freeVoices ? el('p', '', recognised(line())) : '', ...mistakes.map(row)];
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {

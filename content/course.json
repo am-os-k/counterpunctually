@@ -457,7 +457,8 @@
      "species4-release",
      "species4-behind",
      "species4-ends",
-     "species4-free", "species4-rules"
+     "species4-free",
+     "species4-rules"
     ]
    },
    {
@@ -559,7 +560,8 @@
      "species5-mixing",
      "species5-eighths",
      "species5-release",
-     "species5-lines", "species5-rules"
+     "species5-lines",
+     "species5-rules"
     ]
    },
    {
@@ -661,7 +663,8 @@
      "trio-chords",
      "trio-motion",
      "trio-voices",
-     "trio-ends", "trio-rules"
+     "trio-ends",
+     "trio-rules"
     ]
    },
    {
@@ -776,7 +779,8 @@
     "items": [
      "trio2-chords",
      "trio2-beats",
-     "trio2-ends", "trio2-rules"
+     "trio2-ends",
+     "trio2-rules"
     ]
    },
    {
@@ -984,7 +988,8 @@
     "items": [
      "trio4-chords",
      "trio4-holding",
-     "trio4-ends", "trio4-rules"
+     "trio4-ends",
+     "trio4-rules"
     ]
    },
    {
@@ -1451,7 +1456,11 @@
       "quartet3-e-second-first",
       "quartet3-e-third-fourth"
      ],
-     "byBellermann": ["quartet3-fux-c-fourth", "quartet3-bellermann-f-first-third", "quartet3-bellermann-f-first-fourth"],
+     "byBellermann": [
+      "quartet3-fux-c-fourth",
+      "quartet3-bellermann-f-first-third",
+      "quartet3-bellermann-f-first-fourth"
+     ],
      "one": [
       "quartet3-one-e-second-first",
       "quartet3-one-d-fourth-second",
@@ -1543,7 +1552,10 @@
       "quartet4-d-first-second",
       "quartet4-d-second-first"
      ],
-     "byBellermann": ["quartet4-fux-e-second", "quartet4-bellermann-g-first-second"],
+     "byBellermann": [
+      "quartet4-fux-e-second",
+      "quartet4-bellermann-g-first-second"
+     ],
      "one": [
       "quartet4-one-d-first-second"
      ],
@@ -1636,7 +1648,9 @@
       "quartet5-d-first-second",
       "quartet5-d-second-first"
      ],
-     "byBellermann": ["quartet5-bellermann-d-second-fourth"],
+     "byBellermann": [
+      "quartet5-bellermann-d-second-fourth"
+     ],
      "one": [
       "quartet5-one-d-first-second"
      ],
@@ -1675,7 +1689,8 @@
      "imitation-intervals",
      "imitation-together",
      "imitation-lines",
-     "imitation-ends", "imitation-rules"
+     "imitation-ends",
+     "imitation-rules"
     ]
    },
    {
@@ -1789,7 +1804,8 @@
      "fugue2-answer",
      "fugue2-rounds",
      "fugue2-closes",
-     "fugue2-beethoven", "fugue2-rules"
+     "fugue2-beethoven",
+     "fugue2-rules"
     ]
    },
    {
@@ -1940,6 +1956,198 @@
   ]
  },
  {
+  "id": "fugue3",
+  "part": "imitation",
+  "soon": true,
+  "address": "fugues-in-three-voices",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "fugue3-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "fugue3-third",
+     "fugue3-closes",
+     "fugue3-return",
+     "fugue3-lines",
+     "fugue3-rules"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "fugue3-1",
+     "fugue3-2",
+     "fugue3-3",
+     "fugue3-4",
+     "fugue3-by-beethoven"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "fugue3-fux-d-1",
+     "fugue3-fux-g-1",
+     "fugue3-fux-f-3"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "fugue3-mixed-1",
+     "fugue3-fux-e-1",
+     "fugue3-fux-g-3"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "fugue3-more",
+    "groups": {
+     "voice": [
+      "fugue3-fux-d-2",
+      "fugue3-fux-d-3",
+      "fugue3-fux-e-2",
+      "fugue3-fux-e-3",
+      "fugue3-fux-f-1",
+      "fugue3-fux-f-2",
+      "fugue3-fux-g-2",
+      "fugue3-fux-a-1",
+      "fugue3-fux-a-2",
+      "fugue3-fux-a-3",
+      "fugue3-fux-c-1",
+      "fugue3-fux-c-2",
+      "fugue3-fux-c-3",
+      "fugue3-bellermann-d-1",
+      "fugue3-bellermann-d-2",
+      "fugue3-bellermann-d-3"
+     ],
+     "all": [
+      "fugue3-fux-d-1-all",
+      "fugue3-fux-d-2-all",
+      "fugue3-fux-d-3-all",
+      "fugue3-fux-e-1-all",
+      "fugue3-fux-e-2-all",
+      "fugue3-fux-e-3-all",
+      "fugue3-fux-f-1-all",
+      "fugue3-fux-f-2-all",
+      "fugue3-fux-f-3-all",
+      "fugue3-fux-g-1-all",
+      "fugue3-fux-g-2-all",
+      "fugue3-fux-g-3-all",
+      "fugue3-fux-a-1-all",
+      "fugue3-fux-a-2-all",
+      "fugue3-fux-a-3-all",
+      "fugue3-fux-c-1-all",
+      "fugue3-fux-c-2-all",
+      "fugue3-fux-c-3-all",
+      "fugue3-bellermann-d-1-all",
+      "fugue3-bellermann-d-2-all",
+      "fugue3-bellermann-d-3-all"
+     ],
+     "whole": [
+      "fugue3-fux-d-whole",
+      "fugue3-fux-e-whole",
+      "fugue3-fux-f-whole",
+      "fugue3-fux-g-whole",
+      "fugue3-fux-a-whole",
+      "fugue3-fux-c-whole",
+      "fugue3-bellermann-d-whole"
+     ],
+     "mistakes": [
+      "fugue3-5",
+      "fugue3-6",
+      "fugue3-7",
+      "fugue3-mixed-2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "fugue4",
+  "part": "imitation",
+  "soon": true,
+  "address": "fugues-in-four-voices",
+  "steps": [
+   {
+    "id": "ideas",
+    "items": [
+     "fugue4-ideas"
+    ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "fugue4-voices",
+     "fugue4-room",
+     "fugue4-full",
+     "fugue4-rules"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "fugue4-1",
+     "fugue4-2",
+     "fugue4-3",
+     "fugue4-4"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "fugue4-fux-d-1",
+     "fugue4-fux-e-1",
+     "fugue4-fux-f-3"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "fugue4-mixed-1",
+     "fugue4-fux-f-1",
+     "fugue4-fux-d-3"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "fugue4-more",
+    "groups": {
+     "voice": [
+      "fugue4-fux-d-2",
+      "fugue4-fux-e-2",
+      "fugue4-fux-e-3",
+      "fugue4-fux-f-2"
+     ],
+     "all": [
+      "fugue4-fux-d-1-all",
+      "fugue4-fux-d-2-all",
+      "fugue4-fux-d-3-all",
+      "fugue4-fux-e-1-all",
+      "fugue4-fux-e-2-all",
+      "fugue4-fux-e-3-all",
+      "fugue4-fux-f-1-all",
+      "fugue4-fux-f-2-all",
+      "fugue4-fux-f-3-all"
+     ],
+     "whole": [
+      "fugue4-fux-d-whole",
+      "fugue4-fux-e-whole",
+      "fugue4-fux-f-whole"
+     ],
+     "mistakes": [
+      "fugue4-5",
+      "fugue4-6"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "swap",
   "part": "imitation",
   "soon": true,
@@ -2032,6 +2240,69 @@
     "items": [
      "canon-ideas"
     ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "canon-copying",
+     "canon-returning",
+     "canon-hearing",
+     "canon-ending",
+     "canon-rules"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "canon-1",
+     "canon-2",
+     "canon-3",
+     "canon-4",
+     "canon-5"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "canon-bellermann-unison",
+     "canon-cherubini-join"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "canon-mixed-1",
+     "canon-fux-sixth"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "canon-more",
+    "groups": {
+     "write": [
+      "canon-bellermann-second-2",
+      "canon-bellermann-third-3",
+      "canon-bellermann-fifth-2",
+      "canon-bellermann-fifth-1",
+      "canon-bellermann-octave-1",
+      "canon-bellermann-sixth-2",
+      "canon-bellermann-seventh-1",
+      "canon-fux-second",
+      "canon-fux-seventh"
+     ],
+     "go": [
+      "canon-cherubini-fifth",
+      "canon-bellermann-second-open",
+      "canon-bellermann-long",
+      "canon-prout-fourth"
+     ],
+     "mistakes": [
+      "canon-6",
+      "canon-7",
+      "canon-8",
+      "canon-mixed-2"
+     ]
+    }
    }
   ]
  },

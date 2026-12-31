@@ -2,11 +2,12 @@
 
 import { interval, pretty } from '../music.js';
 import * as three from '../trio.js';
+import { lowestOf } from '../imitation.js';
 import { stopPlaying } from '../player.js';
 import { $ } from '../page.js';
 import {
   guided, state, isGiven, inRange, judge, mine, before, trio, chordOf, ex, under, placeName, finding, rangeAt, onStaff, line, isRest, places,
-  shownLine,
+  shownLine, freeVoices,
 } from './open.js';
 import { forGuided, lineFor, aboutNote } from './line.js';
 import { intervalName, moveName, whereTo, inBars, markText } from './parts.js';
@@ -28,7 +29,7 @@ function showTip(event, where) {
   const base = lineFor(where.bar);
   const verdict = judge(mine(), base, where.bar, n), remarks = verdict.weak.filter(aboutNote);
   const from = base[before(where.bar)];
-  const lowest = trio ? three.bassOf(chordOf(base.map((old, i) => (i === where.bar ? n : old)), where.bar)) : ex.cantus && under(where.bar);
+  const lowest = trio ? (freeVoices ? lowestOf : three.bassOf)(chordOf(base.map((old, i) => (i === where.bar ? n : old)), where.bar)) : ex.cantus && under(where.bar);
   const fits = lowest && lowest !== n ? intervalName(interval(lowest, n)) : from ? moveName(from, n) : '';
   score.hover(where.bar, n, !verdict.allowed ? 'bad' : remarks.length ? 'look' : 'good');
   tip.textContent = verdict.allowed

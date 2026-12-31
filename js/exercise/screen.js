@@ -7,12 +7,12 @@ import { $$, $, el } from '../page.js';
 import { t, ui, onward, bellermann } from '../content.js';
 import {
   inFour, switches, ex, narrow, finding, sideways, state, line, mode, heard, shown, chosen, drill, MODES, stepItems, stepAbout, guided,
-  mixed, isFree, tied, looking, LAST, repaired, passed, isFull, several, blocked, isRest, isGiven, trio, inChorale, piece, inTwo,
+  mixed, isFree, tied, looking, LAST, repaired, passed, isFull, several, blocked, isRest, isGiven, trio, inChorale, piece, freeVoices,
 } from './open.js';
 import { activeBar, hasOwnNotes, lengthHere, cellHere, tieHere, withDot } from './line.js';
 import { isMain } from './parts.js';
 import { swapTask } from './swapping.js';
-import { fugueTask } from './pair.js';
+import { fugueTask, canonTask } from './pair.js';
 import { drawScore, staffNames } from './picture.js';
 import { drawPanel } from './panel.js';
 
@@ -82,7 +82,7 @@ export function drawControls() {
   $$('[data-view=fux]').forEach((b) => (b.hidden = !(state.result || state.solved) || !ex.answer));
   $('[data-view=mine]').hidden = state.lost;
   // An upright phone has no room for this above the score, except for what to write, until the first note is there.
-  const task = drill ? '' : ex.swapped ? swapTask() : ex.plan ? fugueTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
+  const task = drill ? '' : ex.swapped ? swapTask() : ex.plan ? fugueTask() : ex.canon ? canonTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
   $('#mode-help').classList.toggle('task', first);
   $('#mode-help').textContent = narrow.matches && first ? task : [task || (stepItems[0] === chosen ? stepAbout : ''), t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''))].filter(Boolean).join(' ');
   $('#hints-label').hidden = !guided();
@@ -187,7 +187,7 @@ export function sourceOf(e) {
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
   if (drill?.list) return t('listedSource', drill);
   if (inChorale) return t(drill ? 'choraleDrillSource' : 'choraleSource', piece()) + (piece().from ? ' ' + t('movedFrom', { key: nameOfKey(piece().from) }) : '');
-  if (inTwo) return t((ex.correctedBy ? 'correctedSource' : drill ? 'imitationDrillSource' : 'answerBy') + (ex.book && !ex.correctedBy ? 'In' : ''), ex);
+  if (freeVoices) return t((ex.correctedBy ? 'correctedSource' : drill ? 'imitationDrillSource' : 'answerBy') + (ex.book && !ex.correctedBy ? 'In' : ''), ex);
   if (drill && ex.swap) return t(ex.book ? 'imitationDrillSourceIn' : 'imitationDrillSource', { answerBy: ex.answerBy, book: ex.book, page: ex.page });
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);

@@ -31,7 +31,7 @@ export const markText = (m) => {
   if (m.count !== undefined) values.count = m.count;
   if (m.first) Object.assign(values, { first: pretty(m.first), then: pretty(m.then) });
   Object.assign(values, lineWords(lineName(m.bar, m.voices?.[0])));
-  const id = ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : m.id;
+  const id = ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : ex.imitation && ex.names.length > 2 && words.marks[m.id + 'Many'] ? m.id + 'Many' : m.id; // with more than two voices it says which ones
   const { title, why } = words.marks[id];
   const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
   return { title: fill(title, values), why: fill(why, values) + hint, source: ruleSource(id) };

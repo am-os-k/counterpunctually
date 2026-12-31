@@ -7,6 +7,9 @@
 - In real music for three voices (Palestrina and Byrd) and four voices (Palestrina and Victoria).
 - Voice swapping: Ideas and Rules are rewritten, with why each rule holds.
 - In real music now also follows imitation (Bach’s Invention 1) and voice swapping (Invention 6).
+- Canon is a whole subject now: rules, mistakes, practice, test and further practice. You write the first voice, and the second copies it by itself.
+- New: simple fugues in three voices and in four voices, with fugues by Fux and Bellermann.
+- An example that is wider than the screen now opens where its wrong note is.
 - First species now has a piece of your own, with guidance in Practice and without it in Test: a cantus firmus, new or one you wrote before, and a second voice.
 - Your work, a new page, keeps the melodies and pieces you wrote, to play, name, continue or save.
 - Cantus firmus and first species have fewer exercises on the main path. The others are under Further practice.

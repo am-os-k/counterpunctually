@@ -55,7 +55,7 @@ const bassFirst = (i) => inChorale && places()[i].voice === 3; // as Bach taught
 // With two lines to write, you fill one bar in both before you go on. In a piece of your own you write one voice after the other,
 // the one in mixed notes first: see STEPS in trio5.js.
 export function emptyPlaces() {
-  const empty = [...line().keys()].filter((i) => !line()[i] && !isRest(i));
+  const empty = [...line().keys()].filter((i) => !line()[i] && !isRest(i) && !isGiven(i)); // the copy in a canon fills itself
   if (chosen.piece) return mixed && trio ? empty.sort((a, b) => (places()[b].voice === ex.moving) - (places()[a].voice === ex.moving)) : empty;
   return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || (places()[b].length === 1) - (places()[a].length === 1) || places()[a].at - places()[b].at || bassFirst(b) - bassFirst(a)) : empty; // the whole note first
 }

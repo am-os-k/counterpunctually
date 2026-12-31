@@ -9,7 +9,7 @@ import { settings } from '../settings.js';
 import { $, fill } from '../page.js';
 import { t, ui } from '../content.js';
 import {
-  shownLine, places, state, blocked, openTest, finding, drill, inChorale, barOf, guided, inTwo, isRest, shown, sideways, ex, varied, mixed,
+  shownLine, places, state, blocked, openTest, finding, drill, inChorale, barOf, guided, freeVoices, isRest, shown, sideways, ex, varied, mixed,
   tied, trio, rangeAt, wholeBar, isGiven, under, onStaff, repaired, act,
 } from './open.js';
 import { allowedNow, remarksOn, aboutNote, labelOf, nearby, momentHere } from './line.js';
@@ -32,8 +32,8 @@ export function drawScore() {
   const wrong = state.view === 'draft' || finding() ? drill.found : state.view === 'mine' ? state.result?.mistakes ?? [] : [];
   const wrongBars = new Set(wrong.flatMap((m) => (m.own ?? (m.inBars || inChorale ? m.places : /^trio(Beats|ThirdLeap|Near)$/.test(m.id) ? [m.from, m.bar] : m.places ? m.places.filter((i) => barOf(i) === barOf(m.bar)) : /Beats$/.test(m.id) ? [m.from, m.bar] : m.bar))));
   const editing = state.view === 'mine' && state.playing === null;
-  const showHints = guided() && settings.hints && editing && ((!l[state.selected] && !(inTwo && isRest(state.selected))) || bad);
-  const copy = inTwo && !hidden ? imitation.copied(shown(), l) : null; // the melody that both voices have
+  const showHints = guided() && settings.hints && editing && ((!l[state.selected] && !(freeVoices && isRest(state.selected))) || bad);
+  const copy = freeVoices && !hidden ? imitation.copied(shown(), l) : null; // the melody that both voices have
   const hints = showHints ? allowedNow().map((n) => ({ ...n, look: remarksOn(state.selected, n).some(aboutNote) })) : [];
 
   score.draw({
@@ -45,7 +45,7 @@ export function drawScore() {
     cantus: ex.cantus,
     names: staffNames(),
     line: l,
-    ...(trio ? (inTwo ? pairPicture : inChorale ? choralePicture : trioPicture)(l, hidden, bad ?? wrong, copy) : ex.swapped ? { range: rangeAt(0), ...swapped(l, hidden, bad ?? wrong) } : { range: rangeAt(0) }),
+    ...(trio ? (freeVoices ? pairPicture : inChorale ? choralePicture : trioPicture)(l, hidden, bad ?? wrong, copy) : ex.swapped ? { range: rangeAt(0), ...swapped(l, hidden, bad ?? wrong) } : { range: rangeAt(0) }),
     above: ex.above,
     clefs: ex.clefs,
     selected: state.playing === null ? state.selected : null,
@@ -88,7 +88,7 @@ export function staffNames() {
     const names = [line, cantus, swapped].map((name) => name.split('|'));
     return ex.above ? names : names.reverse();
   }
-  if (!drill || !ex.cantus || inTwo || inChorale) return null;
+  if (!drill || !ex.cantus || freeVoices || inChorale) return null;
   const { cantus, pupil, planted, corrected, yours, inTwoLines } = ui.staffNames;
   const master = ex.answerBy ?? 'Fux';
   const line = state.view === 'fux' ? (drill.lineBy ? corrected : master) : state.view === 'mine' && repaired() ? yours
