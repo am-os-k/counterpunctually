@@ -21,6 +21,21 @@ const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/own-1', 'first-species/
 // Addresses that lead somewhere else, and where.
 const MOVED = { 'cantus-firmus': '#cantus', 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas' };
 
+// Never longer than this: a test that hangs would use up the time of the whole job, and tests/twice.sh couldn't try again.
+setTimeout(() => { console.error('tests/live.mjs took too long'); process.exit(1); }, 4 * 60000).unref();
+
+// Waits until the copy on the device is complete. page.evaluate has no time limit of its own, and when the worker
+// fails to install, "ready" never comes. A reload makes the browser try again.
+async function copied(page) {
+  for (let tries = 1; tries <= 3; tries++) {
+    const ready = await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((done) => setTimeout(done, 20000, false))]));
+    if (ready) return;
+    console.log(`the offline copy isn't ready after try ${tries}`);
+    await page.reload();
+  }
+  assert.fail('the offline copy was never ready');
+}
+
 const browser = await openBrowser();
 for (const redirects of [true, false]) {
   const server = createServer((request, response) => {
@@ -68,7 +83,7 @@ for (const redirects of [true, false]) {
 
   // Then the copy on the device takes over, and everything works without the server.
   await page.goto(home);
-  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await copied(page);
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   server.closeAllConnections();
