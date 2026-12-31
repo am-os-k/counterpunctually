@@ -194,6 +194,13 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     playNotes(settings.sound, notesOf(timeOf(chosen)).filter((n) => !n.at).map(({ midi }) => ({ midi, at: 0, length: 1.3 }))).catch(() => {});
     if (answers) onPick(moment);
   }
+  // Takes the colours and intervals of an answer away again.
+  const unanswered = trio && { classes: [...trio.noteClass], rows: trio.rows };
+  function clear() {
+    Object.assign(trio, { noteClass: [...unanswered.classes], rows: unanswered.rows });
+    chosen = null;
+    draw();
+  }
   function answer(moments) {
     for (const { bar, at } of moments) places.forEach((s, i) => { if (s.bar === bar && s.at === at) trio.noteClass[i] = 'found'; });
     trio.rows = pairRows();
@@ -216,5 +223,5 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls, answer };
+  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls, answer, clear };
 }
