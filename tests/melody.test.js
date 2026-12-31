@@ -99,7 +99,7 @@ test('every mark of a melody has an explanation', () => {
 });
 
 test('files named in the pages exist', () => {
-  for (const page of ['index.html', 'exercise.html', 'lesson.html', 'quiz.html', 'source.html']) {
+  for (const page of ['index.html', 'exercise.html', 'lesson.html', 'quiz.html', 'source.html', 'about.html', 'how-it-works.html']) {
     const text = readFileSync(new URL('../' + page, import.meta.url), 'utf8');
     for (const [, path] of text.matchAll(/(?:src|href)="([^"]+\.(?:js|css|svg))"/g)) assert.ok(existsSync(new URL('../' + path, import.meta.url)), path);
   }

@@ -193,7 +193,7 @@ try {
   say('a visit counts once a day, without saying whose it is');
 
   await visitor.click('#help');
-  await visitor.click('#dialog label:has-text("Count this device")');
+  await visitor.click('#text label:has-text("Count this device")');
   await visitor.goto(home + '/exercise.html?exercise=own-2');
   await ready(visitor);
   await visitor.waitForTimeout(3500);

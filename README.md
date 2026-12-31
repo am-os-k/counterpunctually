@@ -49,7 +49,8 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/exercise/alone.js`, `two.js`, `swapping.js`, `more.js`, `pair.js`, `chorale.js` | what differs on the screen for each kind of exercise: a melody by itself, two voices, voices that can be swapped, three and four voices, imitation and fugue, harmony |
 | `js/exercise/picture.js`, `drill.js`, `panel.js`, `screen.js` | drawing: the score, the panel for finding mistakes, the panel for everything else, and the whole page with its buttons |
 | `js/exercise/playing.js`, `saving.js`, `writing.js`, `pointer.js` | doing: what you hear, what you save, everything that changes your line, and the mouse and finger on the score |
-| `js/course.js`, `js/lesson.js`, `js/source.js` | `index.html` (the whole path), `lesson.html` (ideas, examples, further practice), `source.html` (full translations) |
+| `js/course.js`, `js/lesson.js`, `js/source.js` | `index.html` (the whole course, in parts that open and close), `lesson.html` (ideas, examples, further practice), `source.html` (full translations) |
+| `js/textpage.js` | `about.html` and `how-it-works.html` |
 | `js/path.js` | the strip with the steps at the top of a page |
 | `js/page.js`, `js/content.js`, `js/example.js` | what the pages share |
 | `js/score.js` | draws the staves |
@@ -58,7 +59,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/settings.js` | what you have chosen for this device, such as the speed and the sound |
 | `js/sound.js`, `js/midi.js`, `js/keyboard.js` | sounds, MIDI, on-screen piano |
 | `content/en/` | every text the page shows, ready to be translated |
-| `content/course.json` | the order of subjects, steps, pages and exercises. Subjects with a `branch` stand beside the main path, and `betaOnly` keeps a subject out of the live version |
+| `content/course.json` | the order of subjects, steps, pages and exercises. Subjects with a `branch` stand beside the main path, and `part` says where a subject stands on the first page, `betaOnly` keeps it out of the live version, and `soon` shows it there as in the making |
 | `404.html`, `js/lost.js` | for an address that doesn't exist |
 | `content/exercises/` | the melodies and answers |
 | `js/store.js` | what you have done, kept in the browser, and backup files |

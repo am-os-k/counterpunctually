@@ -267,11 +267,14 @@ try {
     assert.ok(await page.isVisible('#more .menu'));
     await page.click('#title');
     assert.ok(!(await page.isVisible('#more .menu')));
+    const here = page.url();
     await page.click('#help');
-    await page.waitForSelector('#dialog[open]');
+    await page.waitForSelector('#text #notes li');
+    assert.match(page.url(), /how-it-works#notes$/);
     await shot('help');
-    await key('Escape');
-    assert.ok(!(await page.isVisible('#dialog')));
+    await page.click('#text .back');
+    await page.waitForURL(here);
+    await page.waitForSelector('#score svg');
   });
 
   await step('fifth species: notes of different lengths', async () => {

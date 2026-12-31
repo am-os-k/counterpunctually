@@ -1,6 +1,7 @@
 [
  {
   "id": "cantus",
+  "part": "cantus",
   "address": "cantus-firmus",
   "steps": [
    {
@@ -81,6 +82,7 @@
  },
  {
   "id": "species1",
+  "part": "two",
   "address": "first-species",
   "steps": [
    {
@@ -199,6 +201,7 @@
  },
  {
   "id": "species2",
+  "part": "two",
   "address": "second-species",
   "steps": [
    {
@@ -304,6 +307,7 @@
  },
  {
   "id": "species3",
+  "part": "two",
   "address": "third-species",
   "steps": [
    {
@@ -404,6 +408,7 @@
  },
  {
   "id": "species4",
+  "part": "two",
   "address": "fourth-species",
   "steps": [
    {
@@ -502,6 +507,7 @@
  },
  {
   "id": "species5",
+  "part": "two",
   "address": "fifth-species",
   "steps": [
    {
@@ -593,6 +599,8 @@
  },
  {
   "id": "trio1",
+  "part": "three",
+  "soon": true,
   "address": "three-voices-first-species",
   "steps": [
    {
@@ -705,6 +713,8 @@
  },
  {
   "id": "trio2",
+  "part": "three",
+  "soon": true,
   "address": "three-voices-second-species",
   "steps": [
    {
@@ -802,6 +812,8 @@
  },
  {
   "id": "trio3",
+  "part": "three",
+  "soon": true,
   "address": "three-voices-third-species",
   "steps": [
    {
@@ -891,6 +903,8 @@
  },
  {
   "id": "trio4",
+  "part": "three",
+  "soon": true,
   "address": "three-voices-fourth-species",
   "steps": [
    {
@@ -996,6 +1010,8 @@
  },
  {
   "id": "trio5",
+  "part": "three",
+  "soon": true,
   "address": "three-voices-fifth-species",
   "steps": [
    {
@@ -1083,6 +1099,8 @@
  },
  {
   "id": "quartet1",
+  "part": "four",
+  "soon": true,
   "address": "four-voices-first-species",
   "steps": [
    {
@@ -1182,6 +1200,8 @@
  },
  {
   "id": "quartet2",
+  "part": "four",
+  "soon": true,
   "address": "four-voices-second-species",
   "steps": [
    {
@@ -1265,6 +1285,8 @@
  },
  {
   "id": "quartet3",
+  "part": "four",
+  "soon": true,
   "address": "four-voices-third-species",
   "steps": [
    {
@@ -1354,6 +1376,8 @@
  },
  {
   "id": "quartet4",
+  "part": "four",
+  "soon": true,
   "address": "four-voices-fourth-species",
   "steps": [
    {
@@ -1433,6 +1457,8 @@
  },
  {
   "id": "quartet5",
+  "part": "four",
+  "soon": true,
   "address": "four-voices-fifth-species",
   "steps": [
    {
@@ -1512,6 +1538,8 @@
  },
  {
   "id": "imitation",
+  "part": "imitation",
+  "soon": true,
   "address": "imitation",
   "steps": [
    {
@@ -1618,6 +1646,8 @@
  },
  {
   "id": "fugue2",
+  "part": "imitation",
+  "soon": true,
   "address": "fugues-in-two-voices",
   "steps": [
    {
@@ -1784,6 +1814,8 @@
  },
  {
   "id": "swap",
+  "part": "imitation",
+  "soon": true,
   "address": "swapping-voices",
   "steps": [
    {
@@ -1846,10 +1878,14 @@
   ]
  },
  {
-  "id": "free"
+  "id": "free",
+  "part": "imitation",
+  "soon": true
  },
  {
   "id": "canon",
+  "part": "imitation",
+  "soon": true,
   "address": "canon",
   "steps": [
    {

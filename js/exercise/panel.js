@@ -3,8 +3,9 @@
 import { pretty } from '../music.js';
 import * as harmony from '../harmony.js';
 import { settings } from '../settings.js';
-import { $, el, addressOf } from '../page.js';
-import { faulty, t, ruleLink, byId } from '../content.js';
+import { $, el, link, addressOf, pageAddress } from '../page.js';
+import { allEntries } from '../store.js';
+import { ui, faulty, t, ruleLink, byId } from '../content.js';
 import { canKeep, addMelody } from '../mine.js';
 import {
   drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, inTwo, isGiven, voiceNames, sideways, isFree,
@@ -30,6 +31,13 @@ export function drawPanel() {
   panel.replaceChildren(...(note ? [el('p', 'soft', note)] : []), ...(state.result && state.showResult && state.view === 'mine' ? resultParts() : barParts(state.explain)));
 }
 
+// Until you have written a first note anywhere, an empty bar says how.
+function firstNote() {
+  const written = Object.entries(allEntries()).some(([key, { value }]) => key.startsWith('lines.') && value && Object.entries(value).some(([mode, notes]) => mode !== 'cuts' && notes.some(Boolean)));
+  if (written) return '';
+  return el('p', 'first-note', ui[matchMedia('(pointer: coarse)').matches ? 'firstNoteTouch' : 'firstNotePointer'], ' ', link(pageAddress('how-it-works') + '#notes', '', ui.moreOnNotes));
+}
+
 function barParts(i) {
   const l = shownLine(), slots = places();
   const n = l[i];
@@ -42,7 +50,7 @@ function barParts(i) {
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
+    return [heading(''), firstNote(), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
       ...(mixed && guided() && settings.hints && isFree(i) ? lengthRemarks().map((m) => markBox(m, 'weak')) : [])];
   }
   if (ex.melody) return melodyParts(i, heading, back);

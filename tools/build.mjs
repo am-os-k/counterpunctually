@@ -28,9 +28,12 @@ for (const name of APP) cpSync(join(ROOT, name), join(DIST, name), { recursive: 
 // ------------------------------------------------------------- addresses
 
 // The live version leaves out the subjects that are only in the beta ("betaOnly" in content/course.json).
+// Those marked "soon" stay on the first page as "in the making", without their steps.
 if (!channel) {
   const path = join(DIST, 'content/course.json');
-  writeFileSync(path, JSON.stringify(JSON.parse(readFileSync(path, 'utf8')).filter((subject) => !subject.betaOnly), null, 1));
+  const live = JSON.parse(readFileSync(path, 'utf8')).filter((subject) => !subject.betaOnly)
+    .map((subject) => (subject.soon ? { ...subject, steps: undefined } : subject));
+  writeFileSync(path, JSON.stringify(live, null, 1));
 }
 // Reads the course the way a page does.
 globalThis.fetch = async (path) => new Response(readFileSync(join(DIST, path)));

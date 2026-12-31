@@ -1,7 +1,7 @@
 // What every page needs: texts, storage, and the buttons at the top.
 
 import { store } from './store.js';
-import { countChoice, startMenu } from './menu.js';
+import { startMenu } from './menu.js';
 import { startApp, colourTop } from './install.js';
 import { CHANNEL, OWN_ADDRESSES } from './build.js';
 
@@ -60,6 +60,24 @@ export function openDialog(...content) {
   if (!$('#dialog').open) $('#dialog').showModal();
 }
 
+// The address of a page that isn't part of the course, such as "about".
+export const pageAddress = (name) => (OWN_ADDRESSES ? name : name + '.html');
+
+// The row at the top leaves when you scroll down and comes back when you scroll up. Exercises and questions keep it as it is.
+function hideOnScroll(header) {
+  if (document.body.classList.contains('exercise') || $('#quiz')) return;
+  header.classList.add('scrolls');
+  let last = 0;
+  addEventListener('scroll', () => {
+    // Never past the ends, where Safari lets the page bounce.
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+    if (y > header.offsetHeight && Math.abs(y - last) <= 4) return;
+    header.classList.toggle('away', y > header.offsetHeight && y > last && !$('#more').open);
+    last = y;
+  }, { passive: true });
+  header.addEventListener('focusin', () => header.classList.remove('away'));
+}
+
 // Fills in the words marked data-t, and makes the buttons at the top work.
 export async function startPage(ui, onTheme = () => {}) {
   if (CHANNEL === 'beta') document.documentElement.classList.add('beta'); // the public version stays plain
@@ -68,7 +86,9 @@ export async function startPage(ui, onTheme = () => {}) {
     node.setAttribute('aria-label', ui[node.dataset.label]);
     if (node.tagName === 'BUTTON') node.title = ui[node.dataset.label];
   });
-  $('#help').onclick = async () => openDialog(await loadHtml('help'), countChoice());
+  // From an exercise, "How it works" opens at the part about writing notes.
+  $('#help').onclick = () => location.assign(pageAddress('how-it-works') + (document.body.classList.contains('exercise') ? '#notes' : ''));
+  hideOnScroll($('header'));
   $('#theme').onclick = () => {
     const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
     document.documentElement.dataset.theme = dark ? 'light' : 'dark';

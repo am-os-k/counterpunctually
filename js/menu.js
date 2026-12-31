@@ -47,6 +47,7 @@ export async function startMenu() {
     item(words.progress, showProgress),
     item(words.install, () => location.assign(OWN_ADDRESSES ? 'install' : 'install.html')),
     item(words.feedback, showFeedback),
+    item(words.about, () => location.assign(OWN_ADDRESSES ? 'about' : 'about.html')),
   );
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
