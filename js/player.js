@@ -1,8 +1,8 @@
 // Plays a piece with a mark that moves along, and has the controls for the speed and the sound. Exercises, lessons and quizzes
 // all play through this. One piece plays at a time: what began before it stops. The notes themselves come from js/sound.js.
 
-import { $$ } from './page.js';
-import { t } from './content.js';
+import { $$, el } from './page.js';
+import { t, ui } from './content.js';
 import { settings, keep } from './settings.js';
 import { playNotes, silence, loadChosen, chooseSound, quarters } from './sound.js';
 
@@ -14,6 +14,29 @@ export function stopPlaying() {
   before?.timers.forEach(clearTimeout);
   silence();
   before?.stopped();
+}
+
+const icon = (shape) => {
+  const box = el('span', 'icon');
+  box.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">${shape}</svg>`;
+  return box;
+};
+
+export function stopButton(stop) {
+  stop.replaceChildren(icon('<path d="M3 3h10v10H3z"/>'));
+  stop.setAttribute('aria-label', ui.stop);
+  stop.title = ui.stop;
+  return stop;
+}
+
+// The play button and the stop button beside it. While something plays, the first one pauses, and after a pause it goes on.
+// state: "idle", "playing" or "paused". word: written beside the triangle before anything has played.
+export function showTransport(play, stop, state, word = '') {
+  const playing = state === 'playing', label = playing ? ui.pause : state === 'paused' ? ui.resume : ui.play;
+  play.replaceChildren(playing ? icon('<path d="M3.5 3h3.5v10H3.5zM9 3h3.5v10H9z"/>') : '▶', ...(word && state === 'idle' ? [el('span', 'word', ' ' + word)] : []));
+  play.setAttribute('aria-label', label);
+  play.title = label;
+  stop.hidden = state === 'idle';
 }
 
 // After a change of speed: the piece goes on from where it is.

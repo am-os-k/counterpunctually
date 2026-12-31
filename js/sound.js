@@ -8,7 +8,7 @@ export const quarters = (beats, chorale) => (chorale ? beats : beats * 2);
 // by one as they came, sometimes began at a wrong pitch and jumped to the right one on a Mac and an iPhone, although the browser had
 // been given the right ones.
 const RATE = 44100; // of the files in sounds/
-const LEAD = 0.05; // seconds of silence before the first note
+const LEAD = 0.02; // seconds of silence before the first note
 let opener; // opens the files in sounds/
 let speaker; // the player
 let playing = []; // what it plays: { name, midi, at, length }[]
@@ -19,7 +19,6 @@ let index; // the list of files, from sounds/sounds.json
 let unlocked = false;
 function wake() {
   if (!speaker) {
-    opener = new OfflineAudioContext(1, 1, RATE);
     speaker = new Audio();
     if (navigator.audioSession) navigator.audioSession.type = 'ambient'; // on an iPhone: obeys the silent switch, and other music goes on
   }
@@ -55,7 +54,15 @@ async function fetchOk(url) {
 
 export function loadInstrument(name) {
   wake();
+  return fetchInstrument(name);
+}
+
+// When a page with music opens, so that the first note doesn't have to wait for this. If it fails, the first click tries again.
+export const getReady = (name) => fetchInstrument(name).catch(() => {});
+
+function fetchInstrument(name) {
   instruments[name] ??= (async () => {
+    opener ??= new OfflineAudioContext(1, 1, RATE);
     index ??= await (await fetchOk('sounds/sounds.json')).json();
     return Promise.all(index[name].map(async ([file, midi, skip = 0]) => {
       const bytes = await (await fetchOk(`sounds/${name}/${file}`)).arrayBuffer();
@@ -86,6 +93,8 @@ async function begin(name, notes) {
 // itself. At the end everything goes through the compressor together, which keeps many loud notes from becoming too loud.
 const STRETCH = 4; // seconds
 async function mix(name, samples, notes) {
+  // A few notes, like the ones you click on, fit into one stretch. Then one pass is enough.
+  if (notes.every((n) => n.at + n.length < STRETCH)) return mixStretch(name, samples, notes, true);
   const stretches = Object.entries(Object.groupBy(notes, (n) => Math.floor(n.at / STRETCH)));
   const end = Math.max(0, ...notes.map((n) => n.at + n.length));
   const last = new OfflineAudioContext(1, Math.ceil((LEAD + end + 0.3) * RATE), RATE);
@@ -101,9 +110,12 @@ async function mix(name, samples, notes) {
   return (await last.startRendering()).getChannelData(0);
 }
 
-async function mixStretch(name, samples, notes) {
-  const end = Math.max(...notes.map((n) => n.at + n.length));
-  const mixer = new OfflineAudioContext(1, Math.ceil((LEAD + end + 0.2) * RATE), RATE);
+// squeeze: there is only this one, so it goes through the compressor here.
+async function mixStretch(name, samples, notes, squeeze = false) {
+  const end = Math.max(0, ...notes.map((n) => n.at + n.length));
+  const mixer = new OfflineAudioContext(1, Math.ceil((LEAD + end + (squeeze ? 0.3 : 0.2)) * RATE), RATE);
+  let out = mixer.destination;
+  if (squeeze) (out = mixer.createDynamicsCompressor()).connect(mixer.destination);
   for (const { midi, at, length } of notes) {
     const best = samples.reduce((a, b) => (Math.abs(b.midi - midi) < Math.abs(a.midi - midi) ? b : a));
     const source = mixer.createBufferSource(), volume = mixer.createGain(), begin = LEAD + at, over = begin + length;
@@ -113,7 +125,7 @@ async function mixStretch(name, samples, notes) {
     volume.gain.linearRampToValueAtTime(0.5, begin + (best.skipped ? RISE : STRING_RISE));
     volume.gain.setValueAtTime(0.5, over);
     volume.gain.linearRampToValueAtTime(0, over + dying(name));
-    source.connect(volume).connect(mixer.destination);
+    source.connect(volume).connect(out);
     source.start(begin, best.start);
   }
   return (await mixer.startRendering()).getChannelData(0);

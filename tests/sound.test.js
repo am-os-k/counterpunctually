@@ -56,7 +56,7 @@ test('a player that begins with a click may begin later too: a moment of silence
 
 test('stopping silences everything, also what is still to come', async () => {
   await playNotes('piano', [{ midi: 60, at: 0, length: 1 }, { midi: 62, at: 1, length: 1 }]);
-  assert.deepEqual(mixed.map((n) => Math.round(n.at * 100)), [5, 105]);
+  assert.deepEqual(mixed.map((n) => Math.round(n.at * 100)), [2, 102]);
   silence();
   assert.ok(player.paused);
 });
@@ -74,7 +74,7 @@ test('a note that waits for its instrument, or for the mixer, is not heard when 
     await Promise.all([first, second]);
     slow = null;
     assert.equal(player.begun.length, 1);
-    assert.equal(mixed[0].at, 0.55);
+    assert.equal(mixed[0].at, 0.52);
   }
 });
 
@@ -83,11 +83,11 @@ test('another instrument goes on at the same place, but not after the end or aft
   player.begun = [];
   player.currentTime = 0.7;
   await changeInstrument('organ');
-  assert.ok(Math.abs(player.begun[0].seconds - (2.35 - 0.7)) < 0.001, 'the rest of it');
+  assert.ok(Math.abs(player.begun[0].seconds - (2.32 - 0.7)) < 0.001, 'the rest of it');
   player.currentTime = 0.2; // of the rest
   await changeInstrument('recorder');
-  assert.ok(Math.abs(player.begun[1].seconds - (2.35 - 0.9)) < 0.001);
-  assert.deepEqual(mixed.map((n) => Math.round(n.at * 100)), [5, 105]);
+  assert.ok(Math.abs(player.begun[1].seconds - (2.32 - 0.9)) < 0.001);
+  assert.deepEqual(mixed.map((n) => Math.round(n.at * 100)), [2, 102]);
   await changeInstrument('recorder'); // it is that already
   silence();
   await changeInstrument('piano');

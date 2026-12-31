@@ -2,7 +2,7 @@
 :root {
   color-scheme: light;
   --page: #f6f4ef; --card: #fffefb; --ink: #23252b; --soft: #686b73; --edge: #dcd8ce; --staff: #a5a29a;
-  --accent: #2f5f9e; --on-accent: #ffffff; --good: #2c7a4b; --bad: #b8362e; --warn: #8a6414; --tint: #e9e5da;
+  --beta: #dc9a35; --accent: #2f5f9e; --on-accent: #ffffff; --good: #2c7a4b; --bad: #b8362e; --warn: #8a6414; --tint: #e9e5da;
   --pictogram: url('../icons/pictogram-light.svg');
 }
 :root[data-theme='dark'] {
@@ -70,7 +70,11 @@ input[type='checkbox'] { accent-color: var(--accent); width: 17px; height: 17px;
 #act { display: flex; gap: 6px; }
 #act .button { text-align: center; }
 #act:not(:has(> :not([hidden], #ahead:empty))) { display: none; }
-#play { min-width: 92px; }
+/* Play, and beside it stop while something plays or waits after a pause. Together they are as wide as play alone. */
+.playpair { display: inline-flex; gap: 4px; }
+.playpair button { flex: 1; min-width: 42px; }
+.transport .playpair { min-width: 92px; }
+.playpair .icon svg { display: block; width: 14px; height: 14px; margin-inline: auto; fill: currentColor; }
 .transport:has(#lengths:not([hidden])) { column-gap: 10px; }
 .transport:has(#lengths:not([hidden])) .tempo input { width: 80px; }
 #lengths button { padding: 3px 10px; }
@@ -114,7 +118,7 @@ a.button.main { background: var(--accent); border-color: var(--accent); color: v
 .example-side { display: grid; gap: 6px; justify-items: start; }
 .example-side [aria-pressed] { padding: 4px 8px; font-size: 0.85rem; }
 .example-side [aria-pressed='true'] { background: var(--tint); font-weight: 600; }
-.example-score { overflow-x: auto; overflow-y: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.example-score { overflow-x: auto; overflow-y: hidden; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .example-score:focus-visible { outline-offset: -2px; }
 .controls { display: flex; align-items: center; gap: 10px 18px; }
 .controls[hidden] { display: none; }
@@ -157,13 +161,13 @@ button.row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; width: 1
 
 /* Score */
 #score { overflow-x: auto; overflow-y: hidden; touch-action: pan-x; padding: 6px 0; user-select: none; -webkit-user-select: none; cursor: pointer; }
-#score svg, .example svg { display: block; margin-inline: auto; }
+#score svg, .example-score svg { display: block; margin-inline: auto; }
 .label { font-family: system-ui, sans-serif; stroke: none; }
 .selected-bar { fill: var(--tint); stroke: none; }
 .selected-note { fill: var(--accent); opacity: 0.14; stroke: none; }
 .selected-staff { fill: none; stroke: var(--accent); stroke-width: 1.2; }
 .playing-bar { fill: var(--accent); opacity: 0.18; stroke: none; }
-#score svg, .example svg { fill: var(--ink); stroke: var(--ink); }
+#score svg, .example-score svg { fill: var(--ink); stroke: var(--ink); }
 .vf-stave path { stroke: var(--staff); }
 :is(#score, .example-score) .play-here { cursor: pointer; stroke: none; pointer-events: all; }
 .play-here rect { fill: transparent; }
@@ -261,7 +265,7 @@ a { color: var(--accent); }
   #voices:has(button:nth-child(4)) button { padding-inline: 5px; }
   @media (max-width: 380px) {
     .transport:has(#voices button:nth-child(4)) { gap: 5px; }
-    .transport:has(#voices button:nth-child(4)) #play { padding-inline: 9px; }
+    .transport:has(#voices button:nth-child(4)) :is(#play, #stop) { padding-inline: 9px; }
     #voices:has(button:nth-child(4)) button { padding-inline: 2px; font-size: 0.8rem; }
     .transport:has(#voices button:nth-child(4)) #options summary { padding-inline: 5px; font-size: 0.8rem; }
   }
@@ -287,7 +291,8 @@ a { color: var(--accent); }
   .edit:has(#rest:not([hidden])) #lengths button { min-width: 28px; }
   .edit .spacer { min-width: 0; margin-left: -3px; }
   .menu #clear { width: 100%; margin: 4px 0 8px; }
-  #play { min-width: 0; flex-shrink: 0; }
+  .transport .playpair { min-width: 0; flex-shrink: 0; }
+  .playpair button { min-width: 34px; padding-inline: 8px; }
   .exercise #options { margin-inline-start: auto; }
   #play .word { display: none; }
   .edit #next, .edit #check { min-width: 54px; }
@@ -451,7 +456,7 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 }
 @media (max-width: 500px) {
   .four .transport { gap: 5px; flex-wrap: wrap; }
-  .four #play { flex-shrink: 0; padding-inline: 10px; }
+  .four :is(#play, #stop) { flex-shrink: 0; padding-inline: 10px; }
   .four #voices button { padding-inline: 4px; font-size: 0.85rem; }
 }
 @media (max-width: 430px) {
@@ -459,7 +464,7 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .four #options summary { padding-inline: 6px; font-size: 0.85rem; }
 }
 @media (max-width: 380px) {
-  .four #play { padding-inline: 7px; }
+  .four :is(#play, #stop) { padding-inline: 7px; }
   .four #voices button { padding-inline: 1px; font-size: 0.75rem; }
   .four #options summary { padding-inline: 4px; font-size: 0.8rem; }
 }
@@ -516,7 +521,8 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .transport button, #options summary { min-height: 34px; padding: 3px 9px; }
   .transport .segments { padding: 2px; }
   .transport .segments button { min-height: 30px; }
-  #play { min-width: 0; flex-shrink: 0; }
+  .transport .playpair { min-width: 0; flex-shrink: 0; }
+  .playpair button { min-width: 34px; }
   .exercise #options { margin-inline-start: auto; }
   #play .word { display: none; }
   .transport > .tempo { flex: 1 0 140px; min-width: 140px; max-width: 190px; }
@@ -563,8 +569,32 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .exercise .transport { gap: 3px; }
   .exercise .transport button, .exercise #options summary { padding-inline: 5px; }
   .exercise #voices button, .exercise #options summary { font-size: 0.9rem; }
-  .exercise #play { flex-shrink: 0; }
+  .exercise .playpair { flex-shrink: 0; }
   .exercise #tools { gap: 3px; }
   .exercise .edit { gap: 4px; }
   .exercise .edit #act :is(button, .button) { padding-inline: 2px; }
+}
+
+/* The beta looks like itself: an orange line along the top and a label beside the name. js/page.js sets the class. */
+.beta::before { content: ''; position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 4px; background: var(--beta); }
+.beta.ios-app::before { top: env(safe-area-inset-top); } /* below the clock and the camera */
+.beta a.app-name::after { content: 'BETA'; padding: 1px 7px; border-radius: 6px; background: var(--beta); color: #1c1b19; font-size: 0.75rem; letter-spacing: 0.03em; line-height: 1.5; }
+@media (max-width: 500px) { /* the row at the top is full already */
+  header { padding-inline: 10px; }
+  .beta a.app-name { gap: 5px; }
+  .beta a.app-name::after { padding-inline: 4px; border-radius: 4px; font-size: 0.62rem; }
+}
+/* Upright phone: the stop button must not take the room of the speed. */
+@media (max-width: 500px) {
+  .transport:has(#voices) { gap: 5px; }
+  .transport .playpair { gap: 3px; }
+  .transport .playpair button { min-width: 32px; padding-inline: 6px; }
+  #voices button { padding-inline: 5px; }
+  .transport #options summary { padding-inline: 7px; }
+}
+@media (max-width: 385px) {
+  .transport:has(#voices) { gap: 4px; }
+  .transport .playpair button { min-width: 29px; padding-inline: 4px; }
+  #voices button { padding-inline: 3px; font-size: 0.8rem; }
+  .transport #options summary { padding-inline: 5px; font-size: 0.8rem; }
 }

@@ -3,7 +3,7 @@
 import { store } from './store.js';
 import { countChoice, startMenu } from './menu.js';
 import { startApp, colourTop } from './install.js';
-import { OWN_ADDRESSES } from './build.js';
+import { CHANNEL, OWN_ADDRESSES } from './build.js';
 
 export const $ = (selector) => document.querySelector(selector);
 export const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -62,6 +62,7 @@ export function openDialog(...content) {
 
 // Fills in the words marked data-t, and makes the buttons at the top work.
 export async function startPage(ui, onTheme = () => {}) {
+  if (CHANNEL === 'beta') document.documentElement.classList.add('beta'); // the public version stays plain
   $$('[data-t]').forEach((node) => (node.textContent = ui[node.dataset.t]));
   $$('[data-label]').forEach((node) => {
     node.setAttribute('aria-label', ui[node.dataset.label]);

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.62.0 (31 December 2026)
+
+- While music plays, the play button turns into two: pause and stop. After a pause the mark stays, and the next play goes on from the last note that was sounding. Stop, then play begins at the beginning. Space pauses and goes on.
+- Phones: the small triangle above a selected note of your own played only that note in Safari's engine, because the score held on to the finger. It now plays from there. The triangle also has more room for a finger.
+- A selected note should sound sooner: the instrument is loaded when the page opens, a single note is mixed in one pass instead of two, and there is less silence before it. To be confirmed on a Mac and an iPhone.
+- "What is wrong": the answers about perfect intervals now name the unison too.
+- The beta has an orange line along the top and a BETA label beside the name. The public version has neither.
+
 ## 0.61.0 (28 December 2026)
 
 - Find the mistakes: a finished exercise now keeps your repaired line and the teacher's, to compare and play, also after you leave. "Do it again" starts it over. For exercises finished before this, only the teacher's line can be shown.

@@ -195,18 +195,22 @@ try {
     await shot('checked');
   });
 
-  await step('playing: the bar moves on, and Space stops it', async () => {
+  await step('playing: the bar moves on, and Space pauses it and goes on', async () => {
     await page.fill('#bpm', '160');
     await page.click('#play');
     const at = () => page.locator('.playing-bar').getAttribute('x');
     const first = await at();
     await heard();
     await page.waitForFunction((x) => { const bar = document.querySelector('.playing-bar'); return bar && bar.getAttribute('x') !== x; }, first);
+    await key(' '); // pause: the mark stays where it is
+    const held = await at();
+    await page.waitForTimeout(900);
+    assert.equal(await at(), held);
     await key(' ');
+    await page.waitForSelector('#play[aria-label=Pause]');
+    assert.equal(await at(), held, 'it goes on from there');
+    await page.click('#stop');
     assert.equal(await page.locator('.playing-bar').count(), 0);
-    await key(' ');
-    await page.waitForSelector('.playing-bar');
-    await key(' ');
   });
 
   await step('every instrument sounds', async () => {
@@ -532,7 +536,7 @@ try {
       await page.click('#play');
       await page.waitForSelector('.playing-bar');
       await heard();
-      await key(' ');
+      await page.click('#stop'); // so that the next one begins at the beginning
       return page.evaluate(() => window.strikes.length);
     };
     assert.deepEqual(await on(), ['Your line', 'Cantus firmus']);
@@ -730,7 +734,7 @@ try {
     await page.locator('.example button').first().click();
     await page.waitForSelector('.playing-bar');
     await heard();
-    await page.locator('.example button').first().click(); // stop
+    await page.locator('.example button').first().click(); // pause
     // The play button starts at the beginning, the triangle above a chosen bar plays from there. The speed stands beside it.
     await go('cantus-firmus/study');
     const score = page.locator('.example-score').first();
@@ -741,7 +745,7 @@ try {
     const playing = async () => Number(await score.locator('.playing-bar').getAttribute('x'));
     await page.locator('.example button').first().click();
     assert.ok(await playing() < chosen);
-    await page.locator('.example button').first().click(); // stop
+    await page.locator('.example button').first().click(); // pause
     await score.locator('.play-here').click();
     assert.equal(await playing(), chosen);
     const slider = page.locator('.example .tempo input').first();
@@ -749,7 +753,7 @@ try {
     await key('End');
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cc.settings')).bpm), 160);
     await page.waitForSelector('.playing-bar'); // it goes on
-    await page.locator('.example button').first().click(); // stop
+    await page.locator('.example button').first().click(); // pause
     await page.fill('.example .tempo input >> nth=0', '80');
     await page.evaluate(() => (window.strikes = []));
     await page.locator('.example button').first().click();
@@ -848,7 +852,7 @@ try {
     await shot('mine-finished');
     await page.click('#panel button:has-text("Write against this melody")');
     await page.waitForURL(home + 'first-species/melodies#own-melodies');
-    await page.waitForSelector('#own-melodies .example svg');
+    await page.waitForSelector('#own-melodies .example-score svg');
     await shot('mine-list');
     await page.click('#own-melodies a:has-text("Line above")');
     await page.waitForURL(home + 'exercise.html?exercise=' + id + '-above');

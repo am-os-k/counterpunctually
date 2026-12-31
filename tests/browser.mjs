@@ -209,6 +209,41 @@ try {
     await context.close();
   });
 
+  await step('pause and stop, also from the triangle above a note, and the look of the beta', async () => {
+    const { context, page } = await open(PHONE);
+    await page.goto(home + 'first-species/fux-d-above');
+    await ready(page);
+    assert.ok(await page.evaluate(() => document.documentElement.classList.contains('beta')));
+    for (const key of ['a', 'Enter', 'a', 'Enter', 'ArrowLeft']) await page.keyboard.press(key);
+    await page.waitForTimeout(300);
+    // Safari gives a click to whatever holds the pointer, so the score must not take hold of a finger on the triangle.
+    // (A finger is always held by what it touches, the triangle here. That is fine.)
+    await page.evaluate(() => { window.held = 0; document.querySelector('#score').addEventListener('gotpointercapture', (e) => (window.held += e.target.id === 'score')); });
+    await page.locator('#score .play-here').tap();
+    await page.waitForSelector('#stop:visible');
+    assert.equal(await page.evaluate(() => window.held), 0);
+    assert.equal(await page.getAttribute('#play', 'aria-label'), 'Pause');
+    await page.click('#play');
+    assert.equal(await page.getAttribute('#play', 'aria-label'), 'Go on');
+    assert.ok(await page.isVisible('#stop') && await page.isVisible('.playing-bar'), 'the mark stays after a pause');
+    await page.click('#play');
+    assert.equal(await page.getAttribute('#play', 'aria-label'), 'Pause');
+    await page.click('#stop');
+    assert.equal(await page.getAttribute('#play', 'aria-label'), 'Play');
+    assert.ok(!(await page.isVisible('#stop')) && !(await page.locator('.playing-bar').count()));
+    // An example in a lesson has the same two buttons.
+    await page.goto(home + 'cantus-firmus/ideas');
+    await ready(page);
+    const example = page.locator('.example').first(), play = example.locator('.playpair button').first();
+    await play.click();
+    await example.locator('button.stop:visible').waitFor();
+    await play.click();
+    assert.equal(await play.getAttribute('aria-label'), 'Go on');
+    await example.locator('button.stop').click();
+    assert.equal(await play.getAttribute('aria-label'), 'Play');
+    await context.close();
+  });
+
   const { context, page } = await open({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
   await step('works without internet after one visit', async () => {
     await page.goto(home);

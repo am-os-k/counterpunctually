@@ -67,7 +67,8 @@ box.addEventListener('pointerleave', () => {
 // Touch: a vertical drag on a note moves it. A tap is handled by "click" below.
 box.addEventListener('pointerdown', (event) => {
   finger = event.pointerType === 'touch';
-  if (event.pointerType === 'mouse' || state.view !== 'mine' || finding()) return;
+  // Not on the small triangle: Safari hands the click to whatever holds the pointer, and the triangle would never get it.
+  if (event.pointerType === 'mouse' || event.target.closest('.play-here') || state.view !== 'mine' || finding()) return;
   const { bar } = score.locate(event);
   const n = isGiven(bar) ? null : line()[bar];
   drag = n ? { bar, note: n, y: event.clientY, step: n.step, moved: false } : null;

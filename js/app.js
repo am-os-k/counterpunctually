@@ -1,6 +1,7 @@
 // The exercise page: connects the buttons, the keys and a MIDI keyboard to the parts in js/exercise/, and starts.
 
-import { stopPlaying, playAgain, speedControl, soundControl } from './player.js';
+import { stopPlaying, playAgain, speedControl, soundControl, stopButton } from './player.js';
+import { getReady } from './sound.js';
 import { keep, settings } from './settings.js';
 import { $$, $, startPage } from './page.js';
 import { t, ui, titleOf, titleOfPage } from './content.js';
@@ -12,7 +13,7 @@ import {
 } from './exercise/open.js';
 import { drawScore, score } from './exercise/picture.js';
 import { notify, showTop, draw, drawControls, placeTools, sourceOf, drawPlay, showStaves, placeSpeed } from './exercise/screen.js';
-import { togglePlaying, sound, startPlaying, playFrom } from './exercise/playing.js';
+import { togglePlaying, stopAll, sound, startPlaying, playFrom } from './exercise/playing.js';
 import { saveAs } from './exercise/saving.js';
 import {
   dropBlocked, openFirstEmpty, writeRest, setDot, setTie, setLength, alter, erase, undo, clear, next, sayHere, runCheck, revert, move,
@@ -67,6 +68,8 @@ $('#next').onclick = next;
 $('#check').onclick = () => (finding() ? sayHere() : looking() ? $('[data-view=mine]').click() : runCheck());
 $('#revert').onclick = revert;
 $('#play').onclick = togglePlaying;
+$('#stop').onclick = stopAll;
+stopButton($('#stop'));
 
 speedControl($('.tempo'), inChorale);
 soundControl($('#sound'), { chosen: () => state.playing === null && sound([state.explain]), failed: () => notify(t('soundFailed')) });
@@ -161,6 +164,7 @@ $('#midi').onchange = () => {
 // ----------------------------------------------------------------------- start
 
 await startPage(ui, () => drawScore());
+getReady(settings.sound); // so that the first note doesn't have to wait for it
 if ((ex.answerBy || drill?.lineBy) && !ex.versions) $('[data-view=fux]').textContent = ex.answerBy ?? t('drillCorrected');
 $('#title').textContent = titleOf(chosen);
 document.title = titleOfPage(chosen);

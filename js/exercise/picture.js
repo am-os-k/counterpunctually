@@ -13,6 +13,7 @@ import {
   tied, trio, rangeAt, wholeBar, isGiven, under, onStaff, repaired, act,
 } from './open.js';
 import { allowedNow, remarksOn, aboutNote, labelOf, nearby, momentHere } from './line.js';
+import { placeAt } from './playing.js';
 import { swapped } from './swapping.js';
 import { trioPicture } from './more.js';
 import { pairPicture } from './pair.js';
@@ -50,7 +51,7 @@ export function drawScore() {
     selected: state.playing === null ? state.selected : null,
     moment: state.playing === null ? momentHere() : null,
     wholeBar: wholeBar(),
-    playing: state.playing,
+    playing: state.playing ?? (state.paused && placeAt(state.paused.at)), // after a pause the mark stays
     noteClass: l.map((_, i) => (wrongBars.has(i) || (bad && i === state.selected) ? 'wrong' : copy?.own.includes(i) ? 'copy' : isGiven(i) ? 'given' : '')),
     hints,
     playLabel: t((momentHere() ?? slots[state.selected]).at ? 'playNote' : barOf(state.selected) ? 'playHere' : 'playUpbeat', { bar: barOf(state.selected) }),

@@ -12,9 +12,9 @@ import * as imitation from './imitation.js';
 import * as harmony from './harmony.js';
 import { withSwap, swapPicture } from './swap.js';
 import { Score } from './score.js';
-import { notesFrom, newPlaces, playNotes } from './sound.js';
+import { notesFrom, newPlaces, playNotes, getReady } from './sound.js';
 import { settings } from './settings.js';
-import { play as playPiece, playAgain, stopPlaying, speedControl, soundControl } from './player.js';
+import { play as playPiece, playAgain, stopPlaying, speedControl, soundControl, showTransport, stopButton } from './player.js';
 
 // The speed and the sound are the same everywhere, also in the exercises.
 const newSpeed = (hymn) => speedControl(el('label', 'tempo', Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2 }), el('output')), hymn);
@@ -44,8 +44,9 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   const { tracks, moving: h } = pair || hymn ? pair || hymn : three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
   const line = pair || hymn ? (pair || hymn).answer : three ? three.flat() : notes.map((n) => n && note(n)), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
-  const button = el('button', '', '▶');
-  button.setAttribute('aria-label', ui.play);
+  getReady(settings.sound);
+  const button = el('button', ''), stop = stopButton(el('button', 'stop'));
+  showTransport(button, stop, 'idle');
   // Two or four notes against one: slots is 2 or 4, or "rest" when a line in halves comes in after a rest.
   // "held" is the same as "rest", and there the same note again after a bar line is held over.
   // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
@@ -105,12 +106,15 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   }
   const score = new Score(box);
   let playing = null; // a place in the line
+  let paused = null; // the moment of a pause: the next play goes on from there
+  let pause; // of what plays now
   let chosen = null; // the moment that you clicked on: { bar, at, length }
   const controls = el('div', 'controls', newSpeed(hymn), newSounds());
   controls.hidden = true;
   // The mark that moves along follows the voice with the most notes.
   const timeOf = (slot) => (hymn ? harmony.timeOf(hymn, slot) : slot.bar + slot.at);
   const startOf = (i) => timeOf(places[i]);
+  const placeAt = (time) => lead.findLast((i) => startOf(i) <= time) ?? lead[0];
   const lead = pair || hymn ? newPlaces(places.length, startOf) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
 
   const draw = () => score.draw({
@@ -118,7 +122,8 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     range: [all[steps.indexOf(Math.min(...steps))], all[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(all), cantus: given && bestClef(given) },
-    playing, fit: true, moment: playing === null ? chosen : null,
+    playing: playing ?? (paused === null ? null : placeAt(paused)), // after a pause the mark stays
+    fit: true, moment: playing === null ? chosen : null,
     playLabel: chosen && t(chosen.at ? 'playNote' : numberOf(chosen.bar) ? 'playHere' : 'playUpbeat', { bar: numberOf(chosen.bar) }),
     noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
     labels: line.map((n, i) => (given && labels && n ? labelOf(i, n) : null)),
@@ -143,10 +148,16 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   function play(from = hymn ? hymn.begin : 0) {
     let now = from;
     stopPlaying();
+    paused = null;
+    pause = () => {
+      stopPlaying();
+      paused = now;
+      showTransport(button, stop, 'paused');
+      draw();
+    };
     controls.hidden = false;
-    playing = lead.findLast((i) => startOf(i) <= from) ?? lead[0];
-    button.textContent = '■';
-    button.setAttribute('aria-label', ui.stop);
+    playing = placeAt(from);
+    showTransport(button, stop, 'playing');
     draw();
     return playPiece({
       chorale: Boolean(hymn),
@@ -157,13 +168,18 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       again: () => play(now),
       stopped() {
         playing = null;
-        button.textContent = '▶';
-        button.setAttribute('aria-label', ui.play);
+        showTransport(button, stop, 'idle');
         if (box.isConnected) draw();
       },
     });
   }
-  button.onclick = () => (playing === null ? play() : stopPlaying());
+  button.onclick = () => (playing !== null ? pause() : play(paused ?? undefined));
+  stop.onclick = () => {
+    stopPlaying();
+    paused = null;
+    showTransport(button, stop, 'idle');
+    draw();
+  };
 
   // You hear what sounds at that moment in every voice, also the notes that began before it.
   function choose(moment) {
@@ -188,5 +204,5 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', button, turned, side), box, controls), draw, play, controls };
+  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls };
 }

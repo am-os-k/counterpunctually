@@ -215,7 +215,7 @@ function redo() {
   stopPlaying();
   restart(drill);
   lineWithMistakes();
-  Object.assign(state, { solved: false, lost: false, result: null, view: 'mine', undo: [], selected: 0, explain: 0, moment: null });
+  Object.assign(state, { paused: null, solved: false, lost: false, result: null, view: 'mine', undo: [], selected: 0, explain: 0, moment: null });
   draw();
   score.center(0);
 }

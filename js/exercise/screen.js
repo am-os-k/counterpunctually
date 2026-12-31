@@ -2,6 +2,7 @@
 
 import { roomAt } from '../rhythm.js';
 import { settings } from '../settings.js';
+import { showTransport } from '../player.js';
 import { $$, $, el } from '../page.js';
 import { t, ui, onward, bellermann } from '../content.js';
 import {
@@ -132,9 +133,7 @@ export function drawControls() {
 }
 
 export function drawPlay() {
-  const word = t(state.playing === null ? 'play' : 'stop');
-  $('#play').replaceChildren(state.playing === null ? '▶' : '■', el('span', 'word', ' ' + word));
-  $('#play').setAttribute('aria-label', word);
+  showTransport($('#play'), $('#stop'), state.playing !== null ? 'playing' : state.paused ? 'paused' : 'idle', t('play'));
 }
 
 export const notify = (text) => ($('#notice').textContent = text);

@@ -55,6 +55,8 @@
  "sharp": "Sharp",
  "play": "Play",
  "stop": "Stop",
+ "pause": "Pause",
+ "resume": "Go on",
  "both": "Both",
  "all": "All",
  "upper": "Upper",

@@ -338,7 +338,8 @@ export class Score {
     const x = this.at(slot) + (slot.at ? -4 : 12); // beside the number of the bar, or right over a later note
     const g = make('g', { class: 'play-here', role: 'button', 'aria-label': label });
     g.append(make('title', {}, label));
-    g.append(make('rect', { ...this.spanOf(slot), y: -4, height: 20 }));
+    const span = this.spanOf(slot); // a finger needs some room, also over a short note
+    g.append(make('rect', { x: span.x, width: Math.max(span.width, 36), y: -4, height: 24 }));
     g.append(make('path', { d: `M${x} 3 L${x + 8} 7.8 L${x} 12.6 Z` }));
     return g;
   }

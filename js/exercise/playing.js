@@ -61,14 +61,28 @@ function notesOf(start) {
     ...(ex.swapped && plays('swapped') ? sung(ex.move) : [])];
 }
 
+// The places that the mark goes to. It follows the line, in three voices the one with the most notes.
+// In imitation it goes to every new note of yours, in whichever voice.
+const marked = () => (inTwo || inChorale ? newPlaces(places().length, startOf) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving)));
+// Where the mark stands at a moment. It also stays on the score after a pause.
+export function placeAt(time) {
+  const track = marked();
+  return track.findLast((i) => startOf(i) <= time) ?? track[0];
+}
+
 // from: when to begin, in whole notes from the beginning of the first bar. loopFrom: where a loop goes back to.
 export function startPlaying(from = ex.begin ?? 0, loopFrom = from) {
   stopPlaying();
+  state.paused = null;
   let now = from;
-  // The mark that moves along follows the line. In three voices that is the one with the most notes.
-  // In imitation it goes to every new note of yours, in whichever voice.
-  const track = inTwo || inChorale ? newPlaces(places().length, startOf) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving));
-  state.playing = track.findLast((i) => startOf(i) <= from) ?? track[0];
+  pause = () => {
+    stopPlaying();
+    state.paused = { at: now, loopFrom };
+    drawScore();
+    drawPlay();
+  };
+  const track = marked();
+  state.playing = placeAt(from);
   drawPlay();
   notify(t('loading'));
   play({
@@ -87,4 +101,15 @@ export function startPlaying(from = ex.begin ?? 0, loopFrom = from) {
 
 export const playFrom = () => timeOf(momentHere() ?? places()[state.selected]);
 
-export const togglePlaying = () => (state.playing === null ? startPlaying() : stopPlaying());
+let pause; // of what plays now
+export function togglePlaying() {
+  if (state.playing !== null) return pause();
+  return state.paused ? startPlaying(state.paused.at, state.paused.loopFrom) : startPlaying();
+}
+// The next play begins at the beginning again.
+export function stopAll() {
+  stopPlaying();
+  state.paused = null;
+  drawScore();
+  drawPlay();
+}
