@@ -163,7 +163,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       chorale: Boolean(hymn),
       notes: () => notesOf(from),
       steps: lead.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
-      show(i) { playing = i; now = startOf(i); draw(); score.center(i); },
+      show(i) { playing = i; now = startOf(i); draw(); score.turnTo(i); },
       end: (hymn ? hymn.end : places.at(-1).bar + 1) - from,
       again: () => play(now),
       stopped() {
@@ -198,7 +198,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       const all = score.moments(), next = all[chosen ? all.findIndex((m) => timeOf(m) === timeOf(chosen)) + step : 0];
       if (!next) return;
       choose(next);
-      score.centerOn(next);
+      score.turnToMoment(next);
     } else if (event.key === ' ') event.shiftKey && chosen && playing === null ? playHere() : button.click();
     else return;
     event.preventDefault();

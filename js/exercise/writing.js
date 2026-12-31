@@ -39,7 +39,7 @@ export function select(bar, goingOn = false, moment = null) {
   state.moment = moment && { selected: state.selected, slot: moment };
   takeLength(goingOn);
   draw();
-  score.center(state.selected);
+  score.turnTo(state.selected);
   $('.score-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // on a phone it may have scrolled away
   if (looking()) $('#panel .here')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // there the score stays in view
 }
@@ -138,7 +138,7 @@ export function write(n, { bar = state.selected } = {}) {
     takeLength(true);
   }
   draw();
-  score.center(state.selected);
+  score.turnTo(state.selected);
   if (told && narrow.matches) showStaves(); // what to write has made room
   if (guided()) $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
@@ -195,7 +195,7 @@ export function clear() {
   state.view = 'mine';
   saveLines();
   draw();
-  score.center(state.selected);
+  score.turnTo(state.selected);
 }
 
 // Back to the line with the mistakes. Undo brings your repairs back.
@@ -217,7 +217,7 @@ function redo() {
   lineWithMistakes();
   Object.assign(state, { paused: null, solved: false, lost: false, result: null, view: 'mine', undo: [], selected: 0, explain: 0, moment: null });
   draw();
-  score.center(0);
+  score.turnTo(0);
 }
 
 export function shift(steps) {
@@ -329,5 +329,5 @@ export function openFirstEmpty() {
   state.selected = state.explain = emptyPlaces()[0] ?? 0;
   takeLength();
   draw();
-  score.center(state.selected);
+  score.turnTo(state.selected);
 }
