@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.64.0 (31 December 2026)
+
+- The first page is now in parts that open and close, each showing how far you are. The part you are working on is open, under a button that takes you to your next exercise.
+- The row at the top moves out of the way when you scroll down and comes back when you scroll up. Exercises keep it as it was.
+- “How it works” is now a page of its own, in short chapters, and “About this course” has one too. Until you have written your first note, an exercise says how.
+- The cantus firmus has a new optional step, In real music: two chants, Victimae paschali and Alma Redemptoris Mater, to hear, answer questions about and compare.
+- Four voices, first species: Ideas now tells you why, and Rules shows what follows from each idea, with new good and bad examples by Bellermann and Albrechtsberger.
+- More historical exercises under Further practice: Beethoven pieces to repair or to hear, more answers by Albrechtsberger, and many more by Bellermann, now also in four voices. A note says where an old teacher does something Fux doesn’t.
+
 ## 0.63.0 (31 December 2026)
 
 - Two samples under "Further practice". Four voices, second species: an exercise by Beethoven with its mistake, to find, repair and compare with Haydn's correction. Three voices, third species: write against a melody and compare with Albrechtsberger's answer. A note says where the old teacher does something that Fux doesn't.
