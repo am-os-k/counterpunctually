@@ -191,7 +191,7 @@ export class Score {
 
   // In a chorale the short notes of one beat share a beam. Call this before they are drawn, so that they lose their flags.
   beamed(drawn) {
-    if (!this.picture.clock) return [];
+    if (!this.picture.clock && !this.picture.measures) return [];
     const beats = Object.values(Object.groupBy(drawn.filter(({ slot }) => slot.length < 0.25), ({ slot }) => Math.floor(slot.at * 4)));
     return beats.filter((notes) => notes.length > 1).map((notes) => new window.VexFlow.Beam(notes.map((d) => d.vexNote), true));
   }
@@ -315,7 +315,7 @@ export class Score {
   middle(i) { return this.at(this.slots[i]); }
   // Against shorter notes a whole note stands at the beginning of its bar, right under or over the first one.
   // Where the lengths are mixed, all notes stand at the beginning of their time.
-  at({ bar, at, length }) { return this.picture.clock ? this.timeX(bar, at + 0.095) : this.left(bar) + (this.picture.measures ? 4 : 0) + (at + (length === 1 ? this.shortest : this.picture.mixed ? Math.min(length, this.shortest) : length) / 2) * this.bar; }
+  at({ bar, at, length }) { return this.picture.clock ? this.timeX(bar, at + 0.095) : this.left(bar) + (this.picture.measures ? (length < 0.25 ? -3 : 4) : 0) + (at + (length === 1 ? this.shortest : this.picture.mixed ? Math.min(length, this.shortest) : length) / 2) * this.bar; }
   // The staff that place i of the line is on.
   staffOf(i = 0) { return this.staves.findLast((s) => s.from <= i) ?? this.staves.find((s) => s.from !== undefined); }
   yOf(step, staff) { return staff.top + (TOP_LINE_STEP[staff.clef] - step) * 5; }
