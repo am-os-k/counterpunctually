@@ -24558,6 +24558,14 @@
           "5",
           "10"
          ],
+         "voices": {
+          "5": [
+           "third"
+          ],
+          "10": [
+           "first"
+          ]
+         },
          "why": "The lowest voice comes in at bar 5, a fifth lower, and the upper voice at bar 10, an octave above that. Each sings the same rising melody in the same rhythm. By the time the third voice begins, you know the tune and hear it at once."
         }
        ]
@@ -24573,6 +24581,11 @@
          "any": [
           "11"
          ],
+         "voices": [
+          "first",
+          "second",
+          "third"
+         ],
          "why": "The upper voice sings A and the middle one E. Against the lowest voice a fourth would be a dissonance. But the lowest voice sings C, and both notes agree with it: E is a third above it and A a sixth. You used this in first species for three voices."
         }
        ]
@@ -24587,6 +24600,10 @@
          "ask": "Which held dissonance prepares the end? Click it.",
          "any": [
           "59"
+         ],
+         "voices": [
+          "second",
+          "third"
          ],
          "why": "The middle voice holds its F while the lowest voice moves to C: a fourth above the lowest note. The G in the upper voice rubs against it too. The F steps down to E, after a small turn, and the chord is full. Remember this place: Byrd ends in the same way."
         }
@@ -24618,6 +24635,14 @@
           "2",
           "4"
          ],
+         "voices": {
+          "2": [
+           "third"
+          ],
+          "4": [
+           "second"
+          ]
+         },
          "why": "The lowest voice comes in after only one bar and the middle voice in bar 4. Palestrina waited four bars, and then five more. The lowest voice also stretches its first notes, but you still know the tune."
         }
        ]
@@ -24633,12 +24658,19 @@
          "any": [
           "13"
          ],
+         "voices": [
+          "first"
+         ],
          "why": "The middle voice ends bar 12 on a plain C, and the upper voice begins bar 13 with C sharp. That is a cross relation. The course calls it a mistake. English composers of Byrd’s time liked its sharp taste."
         },
         {
          "ask": "Now find a dissonance that comes by a leap instead of a step.",
          "any": [
           "13.75"
+         ],
+         "voices": [
+          "second",
+          "third"
          ],
          "why": "The middle voice leaps from E up to G, a seventh above the A in the lowest voice. In passing, a dissonance should come by step. But this leap belongs to the melody of “in nomine Domini”. The upper voice sang it in bar 9 and the lowest in bar 11, and there it made no dissonance. Byrd keeps the tune and accepts the clash."
         }
@@ -24655,12 +24687,19 @@
          "any": [
           "29.25"
          ],
+         "voices": [
+          "second"
+         ],
          "why": "The middle voice moves to F while the other two still sing E and C. The F comes a quarter note before its place, and then it is sung again. This is called an anticipation. Fux would let the note pass on by step."
         },
         {
          "ask": "The F is sung again and held. Click the first beat where it clashes with the upper voice.",
          "any": [
           "30"
+         ],
+         "voices": [
+          "first",
+          "second"
          ],
          "why": "The upper voice steps up to G and the F has to move: it steps down to E. These are the same notes as at Palestrina’s close, F held under G and over C. But Fux wants a held note to begin as a consonance, and this F was a fourth above the C from the start."
         }

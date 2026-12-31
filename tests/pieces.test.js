@@ -55,7 +55,8 @@ const afterIt = (notes, r) => notes.find((x) => x.start === r.end && x.n);
 const steps = (from, to) => (from && to ? to.n.step - from.n.step : null);
 
 // Each { bar, id, voices } is a place that departs from the rules of the two-voice and four-voice parts of the course.
-// A dissonance counts as treated when one of its two notes passes, or is held from a consonance and steps down. Fourths and
+// A dissonance counts as treated when one of its two notes passes, or is held from a consonance and steps down:
+// it is enough that the note was a consonance just before, as in js/imitation.js. Fourths and
 // diminished fifths between upper voices are free: what matters is how each of them stands to the lowest note.
 function departures(piece) {
   const sung = sungIn(piece), found = [];
@@ -88,7 +89,7 @@ function departures(piece) {
     const isNew = now.map((r) => r.start === time);
     if (clash(i, j, time) && isNew.some(Boolean)) {
       const passing = now.some((r, k) => isNew[k] && passes(sung[pair[k]], r));
-      const held = now.some((r, k) => !isNew[k] && !clash(i, j, r.start) && stepsDown(sung[pair[k]], r));
+      const held = now.some((r, k) => !isNew[k] && [r.start, time - EIGHTH / 2].some((before) => !clash(i, j, before)) && stepsDown(sung[pair[k]], r));
       if (!passing && !(held && time % HALF === 0)) add('dissonance', time, i, j);
     }
     if (!was.every(Boolean)) continue;
@@ -129,4 +130,24 @@ test('the questions about held dissonances and moving together in the four-voice
   const [together] = victoria.passages;
   const some = moments(victoria.piece, together.bars).find(([, m]) => new Set(placesAt(victoria.piece, m).map((i) => victoria.piece.slots[i].bar === m.bar && victoria.piece.slots[i].at === m.at)).size > 1);
   assert.equal(some[0], together.questions[0].any[0]);
+});
+
+test('in three voices Palestrina keeps the rules, and Byrd leaves them only where the page says so', () => {
+  const [palestrina, byrd] = pages['trio5-real'].pieces.map((work) => departures(readPiece(work.voices)));
+  assert.deepEqual(palestrina, []);
+  assert.deepEqual(byrd, [
+    { bar: 13, id: 'cross relation', voices: 'first second' },
+    { bar: 13, id: 'dissonance', voices: 'second third' }, // the leap to the seventh
+    { bar: 29, id: 'dissonance', voices: 'first second' }, // the F that comes early
+    { bar: 29, id: 'dissonance', voices: 'second third' },
+    { bar: 29, id: 'dissonance', voices: 'second third' }, // and is sung again, a fourth above the lowest voice
+  ]);
+});
+
+test('the voices in the three-voice pieces begin where the questions about the shared melody say', () => {
+  for (const { title, voices, passages: [{ questions: [{ all }] }] } of pages['trio5-real'].pieces) {
+    const piece = readPiece(voices);
+    const entries = piece.tracks.map((slots, v) => slots.find((_, k) => piece.answer[piece.starts[v] + k])).map((s) => `${s.bar + 1 + s.at}`);
+    assert.deepEqual(entries.sort((a, b) => a - b).slice(1), all, title);
+  }
 });
