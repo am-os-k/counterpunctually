@@ -248,30 +248,38 @@ const once = (marks) => marks.filter((m, i) => marks.findIndex((x) => x.id === m
 // it takes as they are. The ones after that it goes through again, together with what is still missing in the other voices.
 const memory = new WeakMap(); // what was worked out before, for each cantus
 // The looking can take very long, above all in four voices, and when a voice in whole notes is written before the one in mixed
-// notes. So it stops after a number of steps, and what is wrong with the notes as they are decides. What it misses then comes up
-// when the line gets that far. That is why the voice in mixed notes comes first: see emptyPlaces in exercise/line.js.
-const STEPS = 500000, STEPS_GAP = 20000, LOOKS = Array(4).fill(3000);
+// notes. So it stops after a number of steps, and a note without a known way gets a mark that says so. That is also why the voice in
+// mixed notes comes first: see emptyPlaces in exercise/line.js.
+const STEPS = 500000, LOOKS = Array(4).fill(3000);
+const WAYS = 400, ways = new WeakMap(); // the last ways that were found, for each cantus
 const TOO_LONG = Symbol('too long');
 function canFinish(ex, notes, whole, from) {
   const slow = ex.own.filter((v) => v !== ex.moving);
-  const gap = slow.some((v) => whole[v].some((n, bar) => n && bar && !whole[v][bar - 1]));
   const open = slow.filter((v) => whole[v].includes(null)).length, written = notes.at(-1)?.start === endOf(ex);
-  const all = gap ? STEPS_GAP : written || !open ? STEPS : STEPS / 5;
+  // A way that was found before often still holds, or nearly: it is tried first.
+  const found = ways.get(ex.cantus) ?? ways.set(ex.cantus, []).get(ex.cantus);
+  const same = (way) => notes.filter((r) => way.list.some((x) => x.start === r.start && x.n.name === r.n.name)).length + slow.reduce((sum, v) => sum + whole[v].filter((n, bar) => n && way.whole[v][bar]?.name === n.name).length, 0);
+  const hint = found.filter((way) => way.moving === ex.moving).map((way) => [same(way), way]).sort((a, b) => b[0] - a[0])[0]?.[1];
   // One wrong turn early on can cost all the steps. So first it takes a few short looks, each in another order.
-  for (const [look, steps] of [...LOOKS.entries(), [LOOKS.length, all]]) {
+  for (const [look, steps] of [...LOOKS.entries(), ...(written || !open ? [[LOOKS.length, STEPS]] : [])]) {
     try {
-      return findEnd(ex, notes, whole, from, steps, look);
+      const way = findEnd(ex, notes, whole, from, steps, look, look ? undefined : hint);
+      if (way) found.splice(0, found.length, { ...way, moving: ex.moving }, ...found.slice(0, WAYS - 1));
+      return Boolean(way);
     } catch (stop) {
       if (stop !== TOO_LONG) throw stop;
     }
   }
   return null; // not known
 }
-function findEnd(ex, notes, whole, from, steps, look) {
+// Gives the lines to the end, or false.
+function findEnd(ex, notes, whole, from, steps, look, hint) {
   let turn = look * 7919;
   const chance = () => (turn = (turn * 1103515245 + 12345) % 2 ** 31) / 2 ** 31;
   // The nearest notes first. After the first look not always.
   const byDistance = (list, n) => list.map((x) => [Math.abs(x.midi - n.midi) + (look ? 7 * chance() : 0), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+  const first = (list, is) => (hint ? [...list].sort((a, b) => is(b) - is(a)) : list); // what the hint has comes first
+  const hinted = (cell) => hint?.list.find((r) => r.start === cell);
   if (!memory.has(ex.cantus)) memory.set(ex.cantus, { known: new Map(), bars: new Map() });
   const { known, bars } = memory.get(ex.cantus);
   const end = endOf(ex), slow = ex.own.filter((v) => v !== ex.moving);
@@ -295,7 +303,8 @@ function findEnd(ex, notes, whole, from, steps, look) {
     if (empty === undefined) return yield whole;
     const near = whole[empty][bar - 1];
     const list = bar === lastBar(ex) ? closing(empty) : theirs[empty];
-    for (const n of near ? byDistance(list, near) : look ? byDistance(list, list[Math.floor(chance() * list.length)]) : list) {
+    const inOrder = near ? byDistance(list, near) : look ? byDistance(list, list[Math.floor(chance() * list.length)]) : list;
+    for (const n of first(inOrder, (x) => x.name === hint.whole[empty][bar]?.name)) {
       const next = whole.map((notes, v) => (v === empty ? notes.map((old, i) => (i === bar ? n : old)) : notes));
       if (goodBar(next, bar, null, null)) yield* wholes(next, cell);
     }
@@ -306,18 +315,19 @@ function findEnd(ex, notes, whole, from, steps, look) {
     if (!bars.has(key)) bars.set(key, fine(barLevel(ex, whole, bar, before, now)));
     return bars.get(key);
   }
-  const some = (list, test) => { for (const x of list) if (test(x)) return true; return false; };
+  const some = (list, test) => { for (const x of list) { const way = test(x); if (way) return way; } return false; };
   // Only a few lines lead into the close, and with quarter notes there are thousands that don't. So they are tried only
   // when the close is all that is left.
   const nearEnd = notes.length > 0 && notes.at(-1).end >= end - CELLS;
-  const ways = (list, last) => waysOn(ex, list).filter(({ length }) => length !== QUARTER || last.end % HALF || nearEnd || last.end < end - CELLS || ex.part);
+  const lengths = (list, last) => waysOn(ex, list).filter(({ length }) => length !== QUARTER || last.end % HALF || nearEnd || last.end < end - CELLS || ex.part);
   const goOn = (list, whole) => {
     const last = list.at(-1);
-    if (last.end > end) return last.start === end; // the last note is a new one, not one that is held
+    if (last.end > end) return last.start === end && { list, whole }; // the last note is a new one, not one that is held
     const early = barAt(list.at(-2)?.start ?? last.start), late = barAt(last.end - 1);
     const key = [nearEnd, list.slice(-3).map((r) => r.n.name + r.start).join(), last.end, slow.map((v) => whole[v].slice(early, late + 1).map((n) => n?.name).join()).join(';'), ahead(last.end), notes.slice(list.length).map((r) => r.n.name + r.end).join()].join('|');
     if (!known.has(key)) known.set(key, search(list, last, whole));
-    return known.get(key);
+    const way = known.get(key);
+    return way && { list: [...list.slice(0, -1), ...way.list.filter((r) => r.start >= last.start)], whole: whole.map((notes, v) => notes?.map((n, bar) => (bar <= late ? n : way.whole[v][bar]))) };
   };
   // The next note is there already. What the other voices still need in its bars is tried.
   const passes = (list, r, whole) => some(wholes(whole, list.length ? r.start : 0), (now) => some(wholes(now, barLineIn(r) ?? r.start), (then) => {
@@ -326,10 +336,12 @@ function findEnd(ex, notes, whole, from, steps, look) {
   }));
   const search = (list, last, whole) => {
     if (list.length < notes.length) return passes(list, notes[list.length], whole);
-    const near = byDistance(last.end === end ? closing(ex.moving) : mine, last.n);
-    return some(wholes(whole, last.end), (now) => ways(list, last).some(({ held, length }) => {
+    const before = hinted(last.start), next = hinted(last.end);
+    const near = first(byDistance(last.end === end ? closing(ex.moving) : mine, last.n), (n) => n.name === next?.n.name);
+    const on = first(lengths(list, last), ({ held, length }) => (held ? before?.end > last.end : next?.end - next?.start >= length));
+    return some(wholes(whole, last.end), (now) => some(on, ({ held, length }) => {
       if (held) return good(held, now) && goOn(held, now);
-      return near.some((n) => {
+      return some(near, (n) => {
         if (n.midi === last.n.midi && last.start % HALF !== QUARTER) return false; // that would only be a longer note
         const next = [...list, { n, start: last.end, end: last.end + length }];
         return good(next, now) && goOn(next, now);
@@ -339,9 +351,9 @@ function findEnd(ex, notes, whole, from, steps, look) {
   if (from) return goOn(notes.slice(0, from), whole);
   if (notes.length) return passes([], notes[0], whole);
   // Nothing is written in the moving voice yet: it comes in after a half rest.
-  return some(wholes(whole, 0), (now) => mine.some((n) => {
-    const first = [{ n, start: HALF, end: CELLS }];
-    return good(first, now) && goOn(first, now);
+  return some(wholes(whole, 0), (now) => some(first(mine, (n) => n.name === hinted(HALF)?.n.name), (n) => {
+    const list = [{ n, start: HALF, end: CELLS }];
+    return good(list, now) && goOn(list, now);
   }));
 }
 
@@ -362,14 +374,16 @@ export function judge(ex, line, i, n) {
   const isOpen = (m) => [m.bar, ...(m.places ?? [])].some((k) => now.slots[k] && whole.some((notes, v) => v !== ex.moving && !notes[now.slots[k].bar]));
   // It may be the notes around it that leave no way, also without this one. That shouldn't make every note look bad, so then only what
   // comes after them counts.
-  let ends = joined && !notes.some((r) => r.rests) && reasons.every(isOpen) ? canFinish(now, notes, whole, 0) : null;
+  const tried = joined && !notes.some((r) => r.rests) && reasons.every(isOpen);
+  let ends = tried ? canFinish(now, notes, whole, 0) : null;
   if (ends === false && !reasons.length && known.size) {
     const before = pieceOf(without.ex, without.line), wayBefore = canFinish(without.ex, before.notes, before.whole, 0);
     if (wayBefore === false) ends = canFinish(now, notes, whole, notes.length);
   }
   if (ends === false && !reasons.length) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
   if (ends) reasons.length = 0;
-  return { allowed: !reasons.length, reasons, weak: weak.filter((m) => isAbout(m, here)) };
+  const unsure = ends === null && tried && !reasons.length ? [{ id: 'notSure5', level: 'weak', bar: here, places: [here] }] : [];
+  return { allowed: !reasons.length, reasons, weak: [...unsure, ...weak.filter((m) => isAbout(m, here))] };
 }
 
 // The notes that may stand in this place.

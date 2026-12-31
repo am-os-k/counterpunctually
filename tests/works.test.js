@@ -127,6 +127,7 @@ function written(rules, ex) {
     for (const size of mixed ? [4, 2, 1] : [0]) {
       if (mixed) ex = { ...ex, size };
       open = rules.openAt ? rules.openAt(ex, line, i) : rules.openNotes(ex, line)[i];
+      if (rules === trio5) open = open.filter((n) => !rules.judge(ex, line, i, n).weak.some((m) => m.id === 'notSure5')); // that one isn't green
       if (open.length) break;
     }
     assert.ok(open.length, `${ex.id}, place ${i}: ${line.map((n) => n?.name ?? '.').join(' ')}`);
@@ -141,9 +142,8 @@ test('a piece of every kind can be finished, kept and shown, with every voice in
   let turn = 0;
   for (const [kind, rules] of Object.entries(RULES)) for (const position of placesFor(kind)) {
     const all = movesIn(kind) ? placesFor(kind).filter((name) => name !== position) : [undefined];
-    // The search for a way ahead takes long there, and with the free voice at the bottom it now and then ends in a dead end that it
-    // couldn't see. See STEPS in trio5.js.
-    for (const moving of kind === 'quartet5' ? [all.find((name) => name !== 'fourth')] : all) {
+    // The search for a way ahead takes long there, and longest with the free voice at the bottom.
+    for (const moving of kind === 'quartet5' ? [all.at(-1)] : all) {
       const cantus = melodies[placesFor(kind).length > 2 ? 1 + (turn++ % 3) : turn++ % 4];
       const w = { kind: Number(kind) || kind, item: 'species1-own', final: cantus.at(-1)[0], bars: cantus.length, position, moving, cantus, line: null };
       works.saveWork({ id: 'every', ...w });

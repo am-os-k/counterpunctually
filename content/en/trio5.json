@@ -8,6 +8,10 @@
    "title": "Leap after an eighth note",
    "why": "Eighth notes are a small ornament. Fux sometimes leaps to the first of two, a third down, but from there his lines always go on by step."
   },
+  "notSure5": {
+   "title": "The way on is not clear",
+   "why": "Nothing is wrong with this note. But with so many voices the app couldn't find a way from here to the end in a short time. There may be one, so you can still use it. From a green note there always is one."
+  },
   "trio5Close": {
    "title": "No held note at the close",
    "why": "In all of his answers Fux holds a note over into the last bar but one. The dissonance there makes the ear long for the end."
