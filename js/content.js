@@ -237,7 +237,7 @@ export function titleOf(e) {
   if (e.quiz) return lessons.quiz.titles[e.quiz] + (e.byEar ? ', ' + lessons.quiz.byEar : '');
   if (e.piece) {
     if (e.name && !e.next) return e.name;
-    return t(e.next ? 'pieceCantusTitle' : e.open ? 'pieceFreeTitle' : e.blank ? 'ownTitle' : e.voices ? 'pieceVoicesTitle' : 'pieceTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position], voice: [...ui.voiceNames, ...ui.fourVoiceNames][[...VOICES, ...FOUR].indexOf(e.firmus)] });
+    return t(e.next ? 'pieceCantusTitle' : e.kind === 'canon' ? 'pieceCanonTitle' : e.open && e.imitation ? (e.kind === 'imitation' ? 'pieceImitationTitle' : 'pieceFugueTitle') : e.open ? 'pieceFreeTitle' : e.blank ? 'ownTitle' : e.voices ? 'pieceVoicesTitle' : 'pieceTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position], voice: [...ui.voiceNames, ...ui.fourVoiceNames][[...VOICES, ...FOUR].indexOf(e.firmus)] });
   }
   if (e.list) return t('listedTitle', { by: e.lineBy, position: ui.positions[e.right.position] });
   if (e.changes) return t('drillTitle');

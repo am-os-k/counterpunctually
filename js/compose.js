@@ -52,7 +52,7 @@ export function composeSections(page, examples) {
 function imitative(kind, mode, isLater, begin) {
   const { after, at } = OPEN[kind];
   const leads = at && choice(ui.canonLeads, voicesOf(kind).map((name) => [name, t(name)]), voicesOf(kind)[0]);
-  const wait = at && choice(ui.canonAfter, after.map((cells) => [cells, ui.canonWaits[cells]]), 8);
+  const wait = at && choice(ui.canonAfter, after.map((cells) => [cells, ui.canonDelays[cells]]), 8);
   const far = at && choice(ui.canonAt, ui.canonSteps.map((name, steps) => [steps, name]), 4);
   const button = el('button', isLater ? '' : 'main', ui.pieceBegin);
   button.onclick = () => begin({ free: true, final: mode.list.value, ...(at && { leads: leads.list.value, after: Number(wait.list.value), at: (leads.list.value === 'upper' ? -1 : 1) * Number(far.list.value) || 0 }) });

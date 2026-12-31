@@ -33,6 +33,8 @@ Object.defineProperty(globalThis, 'localStorage', { value: new Proxy({
 globalThis.fetch = async (path) => new Response(readFileSync(new URL('../' + path, import.meta.url)));
 const { store, allEntries } = await import('../js/store.js');
 const works = await import('../js/works.js');
+const freeVoices = await import('../js/free-voices.js');
+const { OPEN } = await import('../js/open-piece.js');
 const { byId, stepOf, titleOf, subjects } = await import('../js/content.js');
 const { pictureOf } = await import('../js/work-picture.js');
 
@@ -112,7 +114,7 @@ const RULES = { 1: species1, 2: shorter, 3: shorter, 4: shorter, 5: florid, trio
 
 test('every species has a piece of your own with and without help, for every number of voices', () => {
   const kinds = (step) => subjects.flatMap((s) => s.steps.filter((x) => x.id === step).flatMap((x) => x.items.at(-1).compose?.kind ?? []));
-  assert.deepEqual(kinds('practice').map(String).sort(), Object.keys(RULES).sort());
+  assert.deepEqual(kinds('practice').map(String).sort(), [...Object.keys(RULES), ...Object.keys(OPEN)].sort());
   assert.deepEqual(kinds('test'), kinds('practice'));
 });
 
@@ -202,6 +204,27 @@ test('a piece without a cantus firmus of every kind can be kept, shown and opene
     else assert.deepEqual([shown.notes, shown.cantus], ex.moving === 1 ? [of(1), of(0)] : [of(0), of(1)], kind);
     works.saveWork({ ...kept, line: kept.line.slice(1) });
     assert.equal(works.workOf(id), undefined, 'not with a note missing');
+    works.removeWork({ id });
+  }
+});
+
+test('an imitation, a canon and a fugue can be kept, shown and opened again', () => {
+  for (const kind of Object.keys(OPEN)) {
+    const canon = kind === 'canon' && { leads: 'lower', after: 8, at: 7 }, title = { imitation: 'imitation', canon: 'canon' }[kind] ?? 'fugue';
+    const id = works.beginWork({ kind, item: 'imitation-own', final: 'D', free: true, ...canon }), [e] = works.exercisesOf(works.workOf(id));
+    const ex = freeVoices.makeExercise({ ...e, bars: 5, ended: true }), row = freeVoices.toRow(ex, ex.slots.map((s) => (s.rest ? null : note('D4'))));
+    assert.equal(row.length, placesFreely(kind, 5), kind);
+    works.finishPart(e, row.map((n) => n?.name ?? null), 'practice', cutsOf(row));
+    const kept = works.workOf(id), [again] = works.exercisesOf(kept), { imitated } = pictureOf(kept);
+    assert.ok(works.isFinished(kept) && kept.bars === 5, kind);
+    assert.equal(titleOf(again), `Your ${title} in Dorian`);
+    assert.equal(imitated.answer.length, imitated.slots.length);
+    assert.equal(imitated.voices.length, voicesOf(kind).length);
+    if (canon) assert.deepEqual([again.leads, again.after, again.at], ['lower', 8, 7]);
+    if (canon) for (const wrong of [{ after: 5 }, { at: 9 }, { leads: 'first' }]) {
+      works.saveWork({ ...kept, ...wrong });
+      assert.equal(works.workOf(id), undefined, JSON.stringify(wrong));
+    }
     works.removeWork({ id });
   }
 });

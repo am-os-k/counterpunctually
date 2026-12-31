@@ -996,6 +996,45 @@ try {
     }
   });
 
+  await step('an imitation, a canon and a fugue on empty staves', async () => {
+    const start = async (address, choose = () => {}) => {
+      await go(address);
+      await choose();
+      await page.click('.fields button:visible');
+      await page.waitForURL(/piece-p[a-z0-9]+$/);
+      await page.waitForSelector('#score svg');
+    };
+    const to = async (heading, arrow = 'ArrowRight') => {
+      for (let k = 0; k < 40 && !heading.test(await text('#panel h2')); k++) await key(arrow);
+      assert.match(await text('#panel h2'), heading);
+    };
+    await start('imitation/own-test');
+    assert.equal(await text('#title'), 'Your imitation in Dorian');
+    for (const name of ['A4', 'B4', 'C5', 'A4']) await piano(name);
+    await to(/Bar 2, lower voice, beat 1/);
+    await piano('D4');
+    await page.click('#end');
+    assert.match(await text('#notice'), /Still empty: 2/);
+    await page.reload();
+    await page.waitForSelector('#score svg');
+    await to(/Bar 1, lower/);
+    assert.match(await text('#panel'), /A rest in the lower voice/);
+    await start('canon/own', async () => {
+      await page.locator('.fields select').nth(2).selectOption({ label: 'Octave' });
+      await page.locator('.fields select').nth(3).selectOption({ label: 'Two bars' });
+    });
+    assert.equal(await text('#title'), 'Your canon in Dorian');
+    await page.click('[data-size="8"]');
+    await piano('D5');
+    await page.click('#next');
+    await to(/Bar 3, lower/);
+    assert.match(await text('#panel'), /copies what you wrote in bar 1|bar 1/);
+    await start('fugues-in-four-voices/own');
+    assert.equal(await text('#title'), 'Your fugue in Dorian');
+    assert.ok((await page.locator('#piano .allowed').count()) > 5);
+    await shot('free-fugue');
+  });
+
   await step('a piece from before, on a cantus firmus of its own, from the first note to "Your work"', async () => {
     const cantus = ['D4', 'E4', 'F4', 'G4', 'E4', 'F4', 'E4', 'D4'];
     const download = async (button) => { const [file] = await Promise.all([page.waitForEvent('download'), page.click(button)]); return file.suggestedFilename(); };

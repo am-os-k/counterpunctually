@@ -22,7 +22,7 @@ export function pairPicture(l, hidden, marks, copy) {
       const notes = own ? l.slice(from, from + now.tracks[voice].length) : ex.voices[voice];
       const usual = own ? rangeAt(from) : notes.filter(Boolean), steps = usual.map((n) => n.step);
       const low = Math.min(...steps), high = Math.max(...steps);
-      const middle = ex.open && candidates(ex, from).filter((n) => Math.abs(n.step - (low + high) / 2) <= 2); // without an answer, what lies well for this voice
+      const middle = ex.open && candidates(now, from).filter((n) => Math.abs(n.step - (low + high) / 2) <= 2); // without an answer, what lies well for this voice
       const answer = ex.open ? [...middle, ...notes.filter(Boolean)] : (own ? ex.answer.slice(ex.starts[voice], ex.starts[voice] + ex.tracks[voice].length) : notes).filter(Boolean);
       // Four staves, or three sideways on a phone, stand closer together, with room for the old teacher's notes and yours.
       const used = [...answer, ...notes.filter(Boolean)].map((n) => n.step);
