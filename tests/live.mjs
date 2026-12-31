@@ -53,13 +53,13 @@ for (const redirects of [true, false]) {
     await page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
     assert.notEqual(await page.evaluate(() => document.documentElement.dataset.item), 'not-found', address);
   };
-  const visit = async () => {
-    for (const path of PAGES) { await page.goto(home + path); await shows(path); }
+  const visit = async (pages) => {
+    for (const path of pages) { await page.goto(home + path); await shows(path); }
     for (const [from, to] of Object.entries(MOVED)) { await page.goto(home + from); await shows(to); }
     assert.deepEqual(problems.splice(0), []);
   };
 
-  await visit();
+  await visit(PAGES);
   console.log(`✓ pages and moved links, ${redirects ? 'with' : 'without'} the server's "/"`);
 
   await page.goto(home + 'no-such-page');
@@ -68,10 +68,13 @@ for (const redirects of [true, false]) {
 
   // Then the copy on the device takes over, and everything works without the server.
   await page.goto(home);
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   server.closeAllConnections();
   server.close();
-  await visit();
+  // The pictures of a source text are only kept once they have been looked at, so that page is left out.
+  await visit(PAGES.filter((path) => !path.startsWith('sources/')));
   console.log('✓ the same offline');
   await context.close();
 }
