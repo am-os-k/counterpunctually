@@ -1901,7 +1901,9 @@
     "items": [
      "swap-turning",
      "swap-fifth",
-     "swap-octave"
+     "swap-octave",
+     "swap-near",
+     "swap-rules"
     ]
    },
    {
@@ -1938,6 +1940,9 @@
     "groups": {
      "melodies": [
       "swap-melodies"
+     ],
+     "byAlbrechtsberger": [
+      "swap-albrechtsberger-c-above"
      ],
      "mistakes": [
       "swap-8",

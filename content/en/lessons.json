@@ -311,11 +311,14 @@
    "done": "You have finished double counterpoint at the octave. You can write a line that works on both sides of a melody, and you know why the fifth is the one to watch.",
    "steps": {
     "ideas": "What each interval turns into, and why only the fifth gives trouble.",
-    "examples": "Each piece in both versions. Most of them are by Fux, Albrechtsberger and Beethoven.",
+    "examples": "What follows from each idea: every rule in examples, most of them by Fux, Albrechtsberger and Beethoven.",
     "mistakes": "Put in by us, in pieces by Fux, Albrechtsberger and Beethoven. Say where it goes wrong and why, then repair it.",
     "practice": "You write one line that has to work both above the melody and below it.",
     "test": "On your own, without help.",
-    "more": "Your own line against any melody, and more mistakes."
+    "more": "Your own line against any melody, one more by Albrechtsberger, and more mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "figured1": {
@@ -20836,6 +20839,178 @@
   "swap-ideas": {
    "title": "The ideas",
    "html": "swap-ideas",
+   "ideas": [
+    {
+     "id": "two",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s theme is in the lower voice, in long notes. Above it comes a second melody.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 179. An octave higher than in the book.",
+       "voices": {
+        "upper": "r:h D5:h~ | D5:q C5:q A4:q B4:q | C5:q G4:q C5:h~ | C5:h B4:q A4:q",
+        "lower": "D4:w | F4:w | E4:w | D4:w"
+       },
+       "leads": "lower",
+       "part": true
+      },
+      {
+       "good": true,
+       "say": "Later in the fugue they have changed places. The theme is on top.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 179. An octave higher than in the book.",
+       "voices": {
+        "upper": "A4:w | C5:w | B4:w | A4:w",
+        "lower": "r:h A4:h~ | A4:q G4:q E4:q F4:q | G4:q D4:q G4:h~ | G4:h F4:q E4:q"
+       },
+       "leads": "upper",
+       "part": true
+      }
+     ]
+    },
+    {
+     "id": "fifth",
+     "marks": [
+      "imClash"
+     ],
+     "examples": [
+      {
+       "say": "Three fifths: on G in the first bar, on the second C in the second bar, and on B in the fourth.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 283",
+       "voices": {
+        "upper": "C5:h G4:h | A4:q B4:q C5:q A4:q | D5:h C5:h | B4:q C5:e D5:e E5:q B4:q | C5:w",
+        "lower": "C4:w | F4:w | D4:w | E4:h G#4:h | A4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The same with the upper line an octave lower, as he prints it. Now they are three bare fourths.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 283",
+       "voices": {
+        "upper": "C4:w | F4:w | D4:w | E4:h G#4:h | A4:w",
+        "lower": "C4:h G3:h | A3:q B3:q C4:q A3:q | D4:h C4:h | B3:q C4:e D4:e E4:q B3:q | C4:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "bars": [
+        1,
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "id": "thin",
+     "marks": [
+      "imClash"
+     ],
+     "examples": [
+      {
+       "say": "As it stands: a third, a fifth, an octave and a fifth, over two notes.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 285",
+       "voices": {
+        "upper": "E4:q G4:q A4:q E4:q | F4:w",
+        "lower": "C4:h A3:h | D4:w"
+       },
+       "leads": "lower",
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "Swapped: a fourth, a unison and a fourth in a row.",
+       "from": "After Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 285. An octave higher than in the book.",
+       "voices": {
+        "upper": "C5:h A4:h | D5:w",
+        "lower": "E4:q G4:q A4:q E4:q | F4:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "id": "near",
+     "marks": [],
+     "examples": [
+      {
+       "say": "His line is above the long notes, often more than an octave away. The grey line is the same, one octave lower. It is still above for most of the time.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 281–282, bars 4–7",
+       "signature": 1,
+       "cantus": [
+        "F#4",
+        "B4",
+        "A4",
+        "F#4"
+       ],
+       "rhythm": "qeeqq qqqq qqqee qqqq",
+       "start": 0,
+       "notes": [
+        "B5",
+        "A5",
+        "G5",
+        "A5",
+        "F#5",
+        "G5",
+        "B5",
+        "A5",
+        "G5",
+        "C6",
+        "B5",
+        "A5",
+        "B5",
+        "C6",
+        "D6",
+        "A5",
+        "F#5",
+        "D5"
+       ],
+       "final": "E",
+       "swap": 1
+      },
+      {
+       "say": "Now the grey line is two octaves lower, and all of it is below.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 281–282, bars 4–7",
+       "signature": 1,
+       "cantus": [
+        "F#4",
+        "B4",
+        "A4",
+        "F#4"
+       ],
+       "rhythm": "qeeqq qqqq qqqee qqqq",
+       "start": 0,
+       "notes": [
+        "B5",
+        "A5",
+        "G5",
+        "A5",
+        "F#5",
+        "G5",
+        "B5",
+        "A5",
+        "G5",
+        "C6",
+        "B5",
+        "A5",
+        "B5",
+        "C6",
+        "D6",
+        "A5",
+        "F#5",
+        "D5"
+       ],
+       "final": "E",
+       "swap": 2
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "You swap two voices at the octave. What does a third turn into?",
@@ -20865,7 +21040,7 @@
       "A dissonance"
      ],
      "right": 1,
-     "why": "A tenth becomes a third. To bring your line to the other side, you have to stay within an octave."
+     "why": "A tenth becomes a third. To bring your line to the other side, stay within an octave, or swap by two octaves."
     },
     {
      "ask": "Where can a fifth still stand?",
@@ -20890,7 +21065,7 @@
    ]
   },
   "swap-turning": {
-   "title": "One piece, two versions",
+   "title": "One piece gives you two",
    "intro": "In these examples the cantus firmus is in the middle. The line stands on one side as it was written, and in grey on the other side, an octave away. Press “Swapped” to hear that version.",
    "rules": [
     {
@@ -20978,6 +21153,50 @@
        "cantus": [
         "C4",
         "F4",
+        "E4",
+        "D4",
+        "C4"
+       ],
+       "swap": 1,
+       "final": "C"
+      }
+     ]
+    },
+    {
+     "rule": "Make the two voices different",
+     "id": "swap-differ",
+     "text": "Give one of them longer notes and the other shorter ones, and don’t let them begin together. Then you recognise each of them when they change places. With a cantus firmus this takes care of itself.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The given voice has only whole notes. Albrechtsberger lets his line enter after a rest, and it moves in quarters and eighths.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 277, bars 1–5",
+       "cantus": [
+        "C4",
+        "A3",
+        "D4",
+        "B3",
+        "C4"
+       ],
+       "rhythm": "qqq qqh qqqq qeeqq qqh",
+       "start": 2,
+       "notes": [
+        "C4",
+        "D4",
+        "E4",
+        "F4",
+        "C4",
+        "F4",
+        "F4",
+        "D4",
+        "E4",
+        "F4",
+        "G4",
+        "F4",
+        "E4",
+        "D4",
+        "G4",
         "E4",
         "D4",
         "C4"
@@ -21096,7 +21315,7 @@
    ]
   },
   "swap-fifth": {
-   "title": "The fifth",
+   "title": "The fifth is a fourth in disguise",
    "intro": "The fifth is a consonance on one side and a fourth on the other. Here is where it can stand.",
    "rules": [
     {
@@ -21262,6 +21481,17 @@
         "E4"
        ],
        "swap": 1
+      },
+      {
+       "good": true,
+       "say": "Albrechtsberger writes “good fifths” over this. The G in the first bar comes by step and goes on by step. In the next bar the second fifth is held over, and steps down.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 284",
+       "voices": {
+        "upper": "C5:q B4:q A4:q G4:q | F#4:h G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "E4:h C4:h~ | C4:h B3:q C4:q | D4:w | E4:w"
+       },
+       "leads": "upper",
+       "part": true
       }
      ]
     },
@@ -21341,8 +21571,8 @@
    ]
   },
   "swap-octave": {
-   "title": "The octave and the edges",
-   "intro": "The octave stays perfect, but it becomes a unison. And it is as far as you can go.",
+   "title": "The octave becomes thin",
+   "intro": "The octave stays perfect, but it becomes a unison, and that is thin.",
    "rules": [
     {
      "rule": "Don’t leap into the octave",
@@ -21428,72 +21658,6 @@
        "cantus": [
         "G4",
         "F4"
-       ],
-       "swap": 1
-      }
-     ]
-    },
-    {
-     "rule": "Stay within an octave",
-     "id": "swap-wide",
-     "text": "Otherwise the voices don’t change places. They only come closer.",
-     "marks": [
-      "swapWide"
-     ],
-     "examples": [
-      {
-       "say": "Fux goes beyond the octave to show what happens. It begins with a tenth.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 177",
-       "voices": {
-        "upper": "r:h E5:h~ | E5:h D5:q C5:q | B4:q D5:q E5:q F5:q | G5:h F5:h | E5:w",
-        "lower": "C4:w | D4:w~ | D4:h C4:h | B3:w | C4:w"
-       },
-       "leads": "upper",
-       "part": true
-      },
-      {
-       "say": "The same with the upper voice an octave lower. The tenth became a third, and the voice is still above. Only where they were within an octave do they cross.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 177",
-       "voices": {
-        "upper": "r:h E4:h~ | E4:h D4:q C4:q | B3:q D4:q E4:q F4:q | G4:h F4:h | E4:w",
-        "lower": "C4:w | D4:w~ | D4:h C4:h | B3:w | C4:w"
-       },
-       "leads": "upper",
-       "part": true
-      },
-      {
-       "good": false,
-       "say": "The E is a tenth above. After the swap it is still above the cantus firmus.",
-       "rhythm": "h hh",
-       "start": 4,
-       "notes": [
-        "C5",
-        "E5",
-        "C5"
-       ],
-       "cantus": [
-        "E4",
-        "C4"
-       ],
-       "swap": 1,
-       "bars": [],
-       "swapBars": [
-        2
-       ]
-      },
-      {
-       "good": true,
-       "say": "Now the line stays within the octave.",
-       "rhythm": "h hh",
-       "start": 4,
-       "notes": [
-        "C5",
-        "A4",
-        "E4"
-       ],
-       "cantus": [
-        "E4",
-        "C4"
        ],
        "swap": 1
       }
@@ -21625,11 +21789,127 @@
     }
    ]
   },
+  "swap-near": {
+   "title": "Close enough to pass",
+   "intro": "A voice that moves by an octave can only pass the other one if it was no more than an octave away.",
+   "rules": [
+    {
+     "rule": "Stay within an octave",
+     "id": "swap-wide",
+     "text": "Otherwise the voices don’t change places. They only come closer.",
+     "marks": [
+      "swapWide"
+     ],
+     "examples": [
+      {
+       "say": "Fux goes beyond the octave to show what happens. It begins with a tenth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 177",
+       "voices": {
+        "upper": "r:h E5:h~ | E5:h D5:q C5:q | B4:q D5:q E5:q F5:q | G5:h F5:h | E5:w",
+        "lower": "C4:w | D4:w~ | D4:h C4:h | B3:w | C4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "say": "The same with the upper voice an octave lower. The tenth became a third, and the voice is still above. Only where they were within an octave do they cross.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 177",
+       "voices": {
+        "upper": "r:h E4:h~ | E4:h D4:q C4:q | B3:q D4:q E4:q F4:q | G4:h F4:h | E4:w",
+        "lower": "C4:w | D4:w~ | D4:h C4:h | B3:w | C4:w"
+       },
+       "leads": "upper",
+       "part": true
+      },
+      {
+       "good": false,
+       "say": "The E is a tenth above. After the swap it is still above the cantus firmus.",
+       "rhythm": "h hh",
+       "start": 4,
+       "notes": [
+        "C5",
+        "E5",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4"
+       ],
+       "swap": 1,
+       "bars": [],
+       "swapBars": [
+        2
+       ]
+      },
+      {
+       "good": true,
+       "say": "Now the line stays within the octave.",
+       "rhythm": "h hh",
+       "start": 4,
+       "notes": [
+        "C5",
+        "A4",
+        "E4"
+       ],
+       "cantus": [
+        "E4",
+        "C4"
+       ],
+       "swap": 1
+      }
+     ]
+    },
+    {
+     "rule": "Or swap by two octaves",
+     "id": "swap-two",
+     "text": "If you need more room, one voice can move by two octaves, or each of them by one. Then the lines may be up to two octaves apart. Bach mostly does it this way. The fifth still becomes a fourth, so all the other rules stay the same.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "The end of the same exercise by Albrechtsberger. The line moves by two octaves and ends up below the long notes.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 281–282, bars 12–15",
+       "signature": 1,
+       "cantus": [
+        "G4",
+        "E4",
+        "F#4",
+        "E4"
+       ],
+       "rhythm": "qqqq qqh hh w",
+       "start": 0,
+       "notes": [
+        "F#5",
+        "C#5",
+        "D#5",
+        "E5",
+        "B4",
+        "E5",
+        "F#5",
+        "G5",
+        "F#5",
+        "E5",
+        "E5",
+        "D#5",
+        "E5"
+       ],
+       "swap": 2,
+       "final": "E"
+      }
+     ]
+    }
+   ]
+  },
+  "swap-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
+  },
   "swap-more": {
    "title": "Further practice",
    "intro": "The more melodies you try, the sooner you hear both versions at once.",
    "groups": {
     "melodies": "Your own line against any melody",
+    "byAlbrechtsberger": "With an answer by Albrechtsberger",
     "mistakes": "Find the mistakes"
    }
   },
