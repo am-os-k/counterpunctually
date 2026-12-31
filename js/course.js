@@ -2,7 +2,7 @@
 
 import { $, store, el, link, addressOf, pageAddress, loadHtml, startPage } from './page.js';
 import { works } from './works.js';
-import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, titleOf, stepOf, t } from './content.js';
+import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, titleOf, stepOf, counted, isFinished, finishedSubjects, REVIEW_NEEDS, t } from './content.js';
 
 const BETA = 'https://am-os-k.github.io/counterpunctually/';
 
@@ -22,7 +22,8 @@ const begin = link(addressOf(next), 'button main', started ? ui.continue : ui.st
 const where = el('span', 'soft', started ? t('youAreHere', { subject: stepOf(next).subject.title, step: stepOf(next).title, item: titleOf(next) }) : '');
 const intro = el('div', 'welcome', ...welcome.childNodes,
   el('p', '', link(pageAddress('about'), '', ui.about), ...(works().length ? [' · ', link(pageAddress('your-work'), '', ui.yourWork)] : [])),
-  el('p', 'where', begin, where));
+  el('p', 'where', begin, where),
+  finishedSubjects().length < REVIEW_NEEDS ? '' : el('p', 'where', link(pageAddress('review'), 'button', ui.review), el('span', 'soft', ui.reviewAbout)));
 
 function stepRow(step, i) {
   const items = step.page ? step.groups.flatMap((g) => g.items) : step.items;
@@ -33,10 +34,6 @@ function stepRow(step, i) {
     el('span', '', el('strong', '', step.title), el('span', 'soft', step.about)),
     el('span', 'soft count', count && !done ? t('countDone', { count, all: items.length }) : ''));
 }
-
-// Further practice is never finished, and "In real music" is optional, so neither counts.
-const counted = (subject) => subject.steps.filter((step) => !step.page && step.id !== 'real');
-const isFinished = (subject) => counted(subject).every(isStepDone);
 
 // How far you are: in words, and as a line that fills up.
 function progress(count, all, text) {

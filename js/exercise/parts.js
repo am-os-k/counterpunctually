@@ -2,41 +2,17 @@
 // or remark.
 
 import { pretty, interval } from '../music.js';
-import { raises } from '../species1.js';
 import * as harmony from '../harmony.js';
 import * as melody from '../melody.js';
 import { fill, el } from '../page.js';
-import { words, ui, t, ruleSource, ruleLink, onward } from '../content.js';
+import { textOfMark, withArticle, intervalName, listed, lineWords, chordWords } from '../marktext.js';
+import { words, ui, t, ruleLink, onward } from '../content.js';
 import { places, state, isGiven, ex, trio, voiceNames, barOf, guided, chosen, mode, blocked, several, isOpen } from './open.js';
 
-// "an augmented fourth", "an octave", but "a unison"
-export const withArticle = (text) => (/^(aug|oct|ele)/.test(text) ? 'an ' : 'a ') + text;
-// Between tune and bass it can be more than a twelfth. Then only what is left without the octaves counts.
-export const intervalName = (iv) => `${words.quality[iv.quality]} ${words.number[iv.number] ?? words.number[iv.simple === 1 ? 8 : iv.simple]}`;
-// "first, second and fourth"
-export const listed = (names) => [names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(ui.and);
+export { withArticle, intervalName, listed, lineWords, chordWords };
 // A line by an old teacher, or one with mistakes, isn't yours: then it is called by its place.
 const lineName = (i, voice = places()[i]?.voice) => isOpen ? t('lineOf', { voice: voiceNames[voice] }) : state.view === 'mine' && (i === null || !isGiven(i)) ? t('lineYours') : !ex.cantus ? t('lineAlone') : t('lineOf', { voice: trio ? voiceNames[voice] : ex.above ? ui.voiceNames[0] : ui.voiceNames[2] });
-export const lineWords = (line) => ({ line, Line: line[0].toUpperCase() + line.slice(1) });
-export const markText = (m) => {
-  const values = m.home ? { home: pretty(m.home) } : m.interval ? { interval: m.id === 'sameInterval' ? words.number[m.interval.number] : intervalName(m.interval) } : {};
-  if (m.voices) values.voices = listed(m.voices.map((v) => voiceNames[v]));
-  if (m.chord) Object.assign(values, chordWords(m.chord));
-  if (m.n) values.note = pretty(m.n);
-  if (m.sounds) values.notes = listed([...new Set(m.sounds.map(pretty))]);
-  if (m.asked) values.asked = pretty(m.asked);
-  if (m.number) values.number = words.number[m.number];
-  if (values.interval) values.anInterval = withArticle(values.interval);
-  if (m.wanted) values.wanted = [...m.wanted].join(ui.or);
-  if (m.count !== undefined) values.count = m.count;
-  if (m.first) Object.assign(values, { first: pretty(m.first), then: pretty(m.then) });
-  Object.assign(values, lineWords(lineName(m.bar, m.voices?.[0])));
-  const id = ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : ex.imitation && ex.names.length > 2 && words.marks[m.id + 'Many'] ? m.id + 'Many' : m.id; // with more than two voices it says which ones
-  const { title, why } = words.marks[id];
-  const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
-  const all = fill(why, values) + hint;
-  return { title: fill(title, values), why: isOpen ? all.replace(/the cantus( firmus)?/g, t('otherVoice')) : all, source: ruleSource(id) };
-};
+export const markText = (m) => textOfMark(m, { ex, line: lineName(m.bar, m.voices?.[0]), isOpen, voiceNames });
 
 // Where a mistake between two notes or two bars is.
 export const whereTo = (m) => (barOf(m.from) === barOf(m.bar) ? t('moveInside', { bar: barOf(m.bar) }) : t('moveInto', { from: barOf(m.from), to: barOf(m.bar) }));
@@ -76,9 +52,6 @@ export function whyBlocked(i) {
 // "up a third"
 export const moveName = (from, to) => (from.midi === to.midi ? t('moveSame') : t(to.midi > from.midi ? 'moveUp' : 'moveDown', { aLeap: withArticle(intervalName(interval(from, to))) }));
 
-// "♯6", "6 and 5"
-const signOf = ({ number, alter, alone }) => ({ 1: '♯', 0: '♮', '-1': '♭' }[alter] ?? '') + (alone ? '' : number);
-export const chordWords = ({ bass, word, notes }) => ({ bass: pretty(bass), figure: listed(harmony.figuresIn(word).map(signOf)), notes: listed(notes.map(({ n }) => pretty(n))) });
 
 export function moveText(from, to, i) {
   const leap = interval(from, to);

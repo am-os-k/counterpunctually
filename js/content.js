@@ -190,6 +190,12 @@ export const inOrder = steps.flatMap((step) => [...step.items, ...step.groups.fl
 
 export const isDone = (e) => store.get('done.' + e.id, false);
 export const isStepDone = (step) => !step.page && step.items.every(isDone);
+// A subject is finished when its steps are. Further practice is never finished, and "In real music" is optional, so neither counts.
+export const counted = (subject) => subject.steps.filter((step) => !step.page && step.id !== 'real');
+export const isFinished = (subject) => counted(subject).every(isStepDone);
+// The mixed review opens once this many are finished, on the main path.
+export const REVIEW_NEEDS = 2;
+export const finishedSubjects = () => subjects.filter((s) => !s.branch && s.steps.length > 0 && !s.unfinished && isFinished(s));
 
 export const titleOfPage = (e) => `${titleOf(e)} · ${stepOf(e).subject.title} · ${ui.appName}`;
 

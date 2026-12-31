@@ -132,6 +132,7 @@ a.button.main { background: var(--accent); border-color: var(--accent); color: v
 .quiz-panel .count { flex: none; font-weight: 400; font-size: 0.95rem; }
 .quiz-panel .reasons { margin-bottom: 14px; }
 #quiz { max-width: 720px; }
+.review #quiz { max-width: 1040px; } /* whole lines */
 button.right:disabled { opacity: 1; border-color: var(--good); color: var(--good); font-weight: 600; }
 button.missed:disabled { opacity: 1; border-color: var(--bad); color: var(--bad); }
 .exercise-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }

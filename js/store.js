@@ -5,6 +5,7 @@
 //   lines.<id>     the lines you wrote for an exercise, and under "cuts" what their names alone don't tell: see cutsOf in rhythm.js
 //   melody.<notes> a cantus firmus of your own that you use in the species (js/mine.js)
 //   work.<id>      a melody or piece of your own, from the first note to the last (js/works.js)
+//   review.<id>    how well you knew an idea in the mixed review, and review.round, the number of rounds (js/review.js)
 //   last           what you opened last
 //   settings       sound, speed, MIDI: these belong to the device and are not synced
 // 'cc.changed' remembers when each piece was last changed. That is all it takes to combine two devices:
@@ -65,6 +66,10 @@ function clean(key, value) {
   if (kind === 'done') return isId(id) && value === true ? true : undefined;
   if (kind === 'melody') return isMelody(id) && value === true ? true : undefined;
   if (kind === 'work') return isId(id) && isObject(value) ? value : undefined; // works.js looks at the rest
+  if (kind === 'review') {
+    if (id === 'round') return Number.isInteger(value) && value > 0 ? value : undefined;
+    return isObject(value) && Number.isInteger(value.level) && Number.isInteger(value.due) ? { level: value.level, due: value.due } : undefined;
+  }
   if (kind === 'last') return isId(value) ? value : undefined;
   if (kind === 'settings') return isObject(value) ? value : undefined;
   if (kind === 'lines') {
