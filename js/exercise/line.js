@@ -59,7 +59,7 @@ export function emptyPlaces() {
   const last = isEnded() ? Infinity : ex.cantus.length; // the last bar is there to show that it goes on
   // In an imitation a voice that hasn't come in yet waits until you say so.
   const isSilent = (i) => freeVoices && !line().some((n, k) => n && places()[k].voice === places()[i].voice);
-  if (isOpen) return empty.filter((i) => barOf(i) < last).sort((a, b) => isSilent(a) - isSilent(b) || startOf(a) - startOf(b) || (!freeVoices && (places()[a].voice === ex.moving) - (places()[b].voice === ex.moving)));
+  if (isOpen) return empty.filter((i) => barOf(i) < last).sort((a, b) => isSilent(a) - isSilent(b) || startOf(a) - startOf(b) || (freeVoices ? 0 : (places()[a].voice === ex.moving) - (places()[b].voice === ex.moving))); // 0, because Safari changes the order after a false
   if (chosen.piece) return mixed && trio ? empty.sort((a, b) => (places()[b].voice === ex.moving) - (places()[a].voice === ex.moving)) : empty;
   return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || (places()[b].length === 1) - (places()[a].length === 1) || places()[a].at - places()[b].at || bassFirst(b) - bassFirst(a)) : empty; // the whole note first
 }
