@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.63.0 (31 December 2026)
+
+- Two samples under "Further practice". Four voices, second species: an exercise by Beethoven with its mistake, to find, repair and compare with Haydn's correction. Three voices, third species: write against a melody and compare with Albrechtsberger's answer. A note says where the old teacher does something that Fux doesn't.
+
 ## 0.62.0 (31 December 2026)
 
 - While music plays, the play button turns into two: pause and stop. After a pause the mark stays, and the next play goes on from the last note that was sounding. Stop, then play begins at the beginning. Space pauses and goes on.
