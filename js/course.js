@@ -1,6 +1,7 @@
 // The first page: a Continue button, and the whole course in parts that open and close, with what you have done.
 
 import { $, store, el, link, addressOf, pageAddress, loadHtml, startPage } from './page.js';
+import { works } from './works.js';
 import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, titleOf, stepOf, t } from './content.js';
 
 const BETA = 'https://am-os-k.github.io/counterpunctually/';
@@ -20,7 +21,7 @@ const welcome = await loadHtml('welcome');
 const begin = link(addressOf(next), 'button main', started ? ui.continue : ui.start);
 const where = el('span', 'soft', started ? t('youAreHere', { subject: stepOf(next).subject.title, step: stepOf(next).title, item: titleOf(next) }) : '');
 const intro = el('div', 'welcome', ...welcome.childNodes,
-  el('p', '', link(pageAddress('about'), '', ui.about)),
+  el('p', '', link(pageAddress('about'), '', ui.about), ...(works().length ? [' · ', link(pageAddress('your-work'), '', ui.yourWork)] : [])),
   el('p', 'where', begin, where));
 
 function stepRow(step, i) {

@@ -150,10 +150,12 @@ export const rangeFor = ({ range, position }, cantus, answer) => range ?? (answe
 // ------------------------------------------- writing your own cantus firmus
 
 // data: { id, notes, blank }. "notes" is a melody by Fux, "blank" lists the bars left for you, or is "all".
+// Without notes nobody has written it before you. Then "home" is the home note, "bars" the number of bars, and "range" what is on offer.
 export function makeMelody(data) {
+  if (!data.notes) return { ...data, melody: true, answer: null, home: note(data.home), above: true };
   const answer = data.notes.map(note);
   const given = answer.map((n, i) => (data.blank !== 'all' && data.blank && !data.blank.includes(i + 1) ? n : null));
-  return { ...data, melody: true, answer, given, home: answer[0], above: true, range: rangeAround(answer) };
+  return { ...data, melody: true, bars: answer.length, answer, given, home: answer[0], above: true, range: rangeAround(answer) };
 }
 
 // B flat belongs to Dorian and Lydian only, the melodies on D and on F.
@@ -162,7 +164,7 @@ const mayBeFlat = (ex) => !ex.signature && [1, 3].includes(ex.home.step % 7);
 function noteMarks(ex, i, n) {
   const marks = [];
   const add = (id) => marks.push({ id, level: 'mistake', bar: i, home: ex.home });
-  const last = ex.answer.length - 1;
+  const last = ex.bars - 1;
   const outside = accidental(ex.signature, n);
   const isFlatB = mayBeFlat(ex) && n.alter === -1 && n.step % 7 === 6;
   if (outside && !isFlatB) add('sharpInMelody');
@@ -219,7 +221,7 @@ export function candidates(ex) {
 export function openNotes(ex, line) {
   const all = candidates(ex);
   return openPaths(
-    ex.answer.map((_, i) => (line[i] ? [line[i]] : all).filter((n) => ok(noteMarks(ex, i, n)))),
+    line.map((_, i) => (line[i] ? [line[i]] : all).filter((n) => ok(noteMarks(ex, i, n)))),
     (i, a, b) => ok(stepMarks(i, a, b)),
   );
 }

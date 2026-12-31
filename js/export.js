@@ -10,6 +10,9 @@
 
 import { keyAlter } from './music.js';
 
+// "My first piece!" -> "my-first-piece"
+export const fileName = (title) => title.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}\u0300-\u036f]+/gu, '-').replace(/^-|-$/g, '').normalize('NFC') || 'piece';
+
 const PROGRAMS = { piano: 1, organ: 20, harpsichord: 7, recorder: 75 }; // General MIDI, counted from 1
 const SOUNDS = { piano: 'keyboard.piano', organ: 'keyboard.organ.pipe', harpsichord: 'keyboard.harpsichord', recorder: 'wind.flutes.recorder' };
 

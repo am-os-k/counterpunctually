@@ -77,7 +77,7 @@ export function drawScore() {
     chosen: l[state.explain]?.midi,
     cantus: ex.cantus && under(state.selected)?.midi,
   });
-  revealKey($('#piano'), (l[state.explain] ?? (trio ? nearby(state.selected) : l[state.explain - 1] ?? ex.answer?.[0] ?? onStaff(under(0).step + (ex.above ? 4 : -4)))).midi);
+  revealKey($('#piano'), (l[state.explain] ?? (trio ? nearby(state.selected) : l[state.explain - 1] ?? ex.answer?.[0] ?? (ex.melody ? ex.home : null) ?? onStaff(under(0).step + (ex.above ? 4 : -4)))).midi);
 }
 
 // In "Find the mistakes": which staff has the cantus firmus, and whose line the others have. Imitations and chorales have none.

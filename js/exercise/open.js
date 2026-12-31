@@ -30,7 +30,7 @@ const here = inOrder.filter(isExercise);
 export const chosen = await openItem(isExercise, here.find((e) => e.id === store.get('last', '')) ?? here[0]);
 
 export const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
-export const ex = drill ? drill.ex : chosen.notes ? melody.makeMelody(chosen) : (chosen.figures ? harmony : chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
+export const ex = drill ? drill.ex : chosen.notes || chosen.blank ? melody.makeMelody(chosen) : (chosen.figures ? harmony : chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
 export const inFour = ex.names === three.FOUR;
 // Two voices that both have a rhythm of their own. For the screen that is a third kind of exercise in more voices.
 export const inTwo = Boolean(ex.imitation);
@@ -52,7 +52,7 @@ ex.clefs = { line: melody.bestClef(ex.answer?.filter(Boolean) ?? ex.range?.map(n
 // The places for notes. In first species that is one for each bar, so there "bar" can mean both.
 // With more notes in a bar, a "bar" in the state, in a mark and in these functions is a place in the line.
 export const mixed = ex.species === 5 || trio === 5; // here you choose the length of each note, so the places change with the line
-const fixedPlaces = ex.slots ?? (ex.cantus ?? ex.answer).map((_, bar) => ({ bar, at: 0, length: 1 }));
+const fixedPlaces = ex.slots ?? (ex.cantus ?? ex.answer ?? Array(ex.bars).fill(null)).map((_, bar) => ({ bar, at: 0, length: 1 }));
 export const several = fixedPlaces.some((s) => s.length < 1);
 export const rhythms = {}; // for each mode the places of its line, when they can change
 export const myPlaces = () => (mixed ? rhythms[mode] : fixedPlaces);
@@ -97,7 +97,7 @@ export const inRange = (n, i) => rangeAt(i)[0].step <= n.step && n.step <= range
 // Practice gives help, the test gives none. In further practice you choose.
 export const { id: step, about: stepAbout, items: stepItems } = stepOf(chosen);
 export const MODES = { practice: ['guided', 'practice'], test: ['test'] }[step] ?? ['guided', 'practice', 'test'];
-export let mode = drill ? 'drill' : step === 'practice' ? chosen.opens ?? 'guided' : step === 'test' ? 'test' : settings.mode;
+export let mode = drill ? 'drill' : chosen.piece && MODES.includes(chosen.opens) ? chosen.opens : step === 'practice' ? chosen.opens ?? 'guided' : step === 'test' ? 'test' : settings.mode;
 export const setMode = (name) => (mode = name);
 
 export const florids = inTwo ? imitation : trio ? three5 : florid; // where lines with mixed lengths are stored and written
@@ -119,7 +119,7 @@ const shapeOf = (slots, line) => JSON.stringify([slots, tiesOf(slots, line)]);
 const saved = store.get('lines.' + ex.id, {});
 export const lines = {}; // one separate line for each mode
 for (const mode of ['guided', 'practice', 'test']) {
-  const names = saved[mode];
+  const names = saved[mode] ?? chosen.written?.[mode]; // a piece from "Your work" brings its notes along
   unpack(mode, Array.isArray(names) && names.length === LENGTH ? waits(withCuts(fromNames(names), saved.cuts?.[mode])) : emptyLine());
 }
 // A drill starts afresh until you have repaired it. From then on your repair is kept.

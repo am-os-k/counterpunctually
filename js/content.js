@@ -4,9 +4,10 @@ import { load, link, el, fill, store, addressOf, pathHere, showsItem } from './p
 import { VOICES, FOUR } from './trio.js';
 import { read } from './imitation.js';
 import { answerOf, roundOf, wholeOf } from './fugue.js';
-import { interval } from './music.js';
+import { interval, pretty } from './music.js';
 import { practice, placesFor, placeOf, isAgainst } from './practice.js';
-import { myMelodies } from './mine.js';
+import { myMelodies, noClose } from './mine.js';
+import { works, workOf, exercisesOf } from './works.js';
 
 export const [ui, words, lessons, course, masters, speciesExercises, drills, tunes, intervals, bellermann, collection,
   words2, species2Fux, species2Drills, words3, species3Fux, species3Drills,
@@ -117,7 +118,8 @@ export const exercises = [...melodies, ...masters, ...intervals, ...speciesExerc
   ...chorales, ...figuredDrills, ...figured2Drills, ...middleDrills, ...bassDrills,
   ...Object.values(onMelodies).flat()];
 const pages = Object.entries(lessons.pages).map(([id, page]) => ({ id, reading: true, ...page }));
-const everything = [...pages, ...exercises];
+const pieces = works().flatMap(exercisesOf); // what you write yourself from the first note to the last
+const everything = [...pages, ...exercises, ...pieces];
 
 // The collection of melodies, for every subject. A page of studies gives each one its words.
 // A second page can use the same ones to write against: then the words stay away and the exercises are linked.
@@ -158,6 +160,12 @@ export const subjects = course.map((subject) => {
 });
 export const steps = subjects.flatMap((subject) => subject.steps);
 const placed = new Map(steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)].map((e) => [e, step])));
+// A piece belongs to the page where you began it. One from a newer version can come from a page that isn't here.
+for (const e of pieces) {
+  const step = placed.get(find(e.item));
+  if (step) placed.set(e, step);
+  e.address = 'exercise.html?exercise=' + e.id;
+}
 export const stepOf = (e) => placed.get(e);
 export const byId = (id) => { const e = find(id); return placed.has(e) ? e : undefined; }; // not what the course leaves out
 
@@ -189,8 +197,8 @@ export async function openItem(fits, other) {
   const old = [...new URLSearchParams(location.search).values()].map(byId).find(Boolean); // lesson.html?lesson=cantus-ideas
   const wanted = old ?? byAddress(pathHere());
   const item = wanted && fits(wanted) ? wanted : other;
-  store.set('last', item.id);
-  await showsItem(item.id, item.address);
+  store.set('last', item.item ?? item.id); // for a piece of your own, the page where you began it
+  await showsItem(item.item ?? item.id, item.address);
   return item;
 }
 
@@ -211,9 +219,16 @@ export function ruleLink(mark, e) {
 // A sentence from ui.json, with {names} filled in.
 export const t = (key, values) => fill(ui[key], values);
 
+// Why first species can't close against a melody of your own. clash: from noClose in mine.js.
+export const noCloseText = ({ note, raised }) => t('mineNoClose', { note: pretty(note), raised: pretty(raised) });
+
 export function titleOf(e) {
   if (e.reading) return e.title;
   if (e.quiz) return lessons.quiz.titles[e.quiz] + (e.byEar ? ', ' + lessons.quiz.byEar : '');
+  if (e.piece) {
+    if (e.name && !e.next) return e.name;
+    return t(e.next ? 'pieceCantusTitle' : e.blank ? 'ownTitle' : 'pieceTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position] });
+  }
   if (e.list) return t('listedTitle', { by: e.lineBy, position: ui.positions[e.right.position] });
   if (e.changes) return t('drillTitle');
   if (e.blank === 'all') return t('ownTitle', { mode: ui.modeNames[e.notes[0][0]] });
@@ -243,6 +258,14 @@ export function titleOf(e) {
 
 // What comes after this item, as a button. After the last step of a subject, a word about what you can do now.
 export function onward(e, className = 'button main') {
+  if (e.next) { // the cantus firmus of a piece of your own: then comes the other voice
+    const line = exercisesOf(workOf(e.piece)).find((other) => other.id === e.next);
+    if (!line || noClose(line)) return [];
+    const add = link('exercise.html?exercise=' + e.next, className, t('pieceSecond'));
+    add.dataset.short = t('pieceSecondShort');
+    return [add];
+  }
+  if (e.piece) return onward(find(e.item), className);
   const step = stepOf(e), { branch } = step.subject;
   const path = pathOf(branch), here = path.indexOf(e);
   const list = step.groups.find((g) => g.page && g.page !== e && g.items.includes(e))?.page;

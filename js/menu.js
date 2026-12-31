@@ -53,6 +53,7 @@ export async function startMenu() {
   addEventListener('cc-update', drawUpdate);
   menu.querySelector('.menu').replaceChildren(
     update,
+    item(words.work, () => location.assign(OWN_ADDRESSES ? 'your-work' : 'your-work.html')),
     item(words.whatsNew, async () => openDialog(...whatsNew(await loadHtml('whats-new'))),
       el('small', 'soft', fill(CHANNEL ? words.versionBeta : words.version, { version }))),
     SERVER ? item(words.sync, showSync, syncNote) : '',

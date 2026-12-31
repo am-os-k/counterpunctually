@@ -26,29 +26,24 @@
      "find-repeat",
      "ending-1",
      "leaps-1",
-     "leaps-2",
      "leaps-3",
-     "shape-2",
-     "shape-1",
-     "find-two"
+     "shape-1"
     ]
    },
    {
     "id": "practice",
     "items": [
      "home-3",
-     "leaps-4",
      "shape-3",
-     "own-1",
-     "own-2"
+     "own-1"
     ]
    },
    {
     "id": "test",
     "items": [
+     "find-two",
      "find-three",
-     "own-5",
-     "own-4"
+     "own-5"
     ]
    },
    {
@@ -66,12 +61,15 @@
       "cantus-study"
      ],
      "write": [
+      "own-2",
       "own-3",
+      "own-4",
       "own-6"
      ],
      "fill": [
       "home-4",
       "ending-2",
+      "leaps-4",
       "leaps-5",
       "shape-4",
       "ending-3"
@@ -79,6 +77,8 @@
      "mistakes": [
       "home-1",
       "home-2",
+      "leaps-2",
+      "shape-2",
       "find-outline",
       "find-chord",
       "find-down"
@@ -124,28 +124,23 @@
      "pupil-2",
      "pupil-3",
      "single-2",
-     "single-6",
-     "single-4",
-     "single-5",
-     "mixed-2"
+     "single-5"
     ]
    },
    {
     "id": "practice",
     "items": [
      "fux-d-above",
-     "fux-d-below",
-     "fux-e-above",
-     "fux-e-below"
+     "fux-e-below",
+     "species1-own"
     ]
    },
    {
     "id": "test",
     "items": [
-     "find-1",
      "mixed-1",
      "fux-g-above",
-     "fux-a-below"
+     "species1-own-test"
     ]
    },
    {
@@ -156,10 +151,13 @@
       "species1-melodies"
      ],
      "fux": [
+      "fux-d-below",
+      "fux-e-above",
       "fux-f-above",
       "fux-f-below",
       "fux-g-below",
-      "fux-a-above"
+      "fux-a-above",
+      "fux-a-below"
      ],
      "bellermann": [
       "bell-d-above",
@@ -182,11 +180,14 @@
      "ear": [
       "consonance-1",
       "consonance-3",
-      "motion-2"
+      "motion-2",
+      "find-1"
      ],
      "mistakes": [
       "single-1",
       "single-3",
+      "single-4",
+      "single-6",
       "single-7",
       "single-8",
       "single-9",
@@ -195,6 +196,7 @@
       "find-2",
       "find-3",
       "find-4",
+      "mixed-2",
       "mixed-3"
      ],
      "albrechtsberger": [
