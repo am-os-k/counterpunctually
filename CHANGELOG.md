@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.70.0 (31 December 2026)
+
+- Mixed review: once you have finished two subjects, the first page has a button for eight short questions from all of them. What you miss comes back sooner.
+- In real music for fugues: Bach’s Fugue in E minor (two voices), his Fugue in C minor (three voices) and Contrapunctus 1 (four voices).
+- Fugues in three and four voices: five more passages by Beethoven with his own mistakes, to find, repair and compare with Albrechtsberger’s corrections.
+
 ## 0.69.0 (31 December 2026)
 
 - Imitation, canon and fugues, in two, three and four voices, now each have a piece of your own in Practice and in Test.
