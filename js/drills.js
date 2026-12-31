@@ -28,6 +28,8 @@ import { touches, trueReasons, nearMiss } from './reasons.js';
 // In imitation "voices" has a voice as it is with the mistakes, in place of the one in the piece "from".
 // In a chorale the names say which note of the voice: "third 5" is the fifth note of that voice.
 // "right" is a whole short exercise of its own.
+// A "right" line by an old teacher may break a rule of ours that he let pass. What it breaks, in the same place, is no
+// mistake here.
 // "counts" lists remarks that count as mistakes in this drill.
 // "list" has the mistakes that an old teacher counts himself in his faulty "line", where "right" has his better one:
 // { reason, bars, notes }, both counted from 1. "notes" are the ones that make the mistake. "struck" lists the notes that are
@@ -52,12 +54,15 @@ export function makeDrill(data, exercises) {
   }
   if (data.list) return listedDrill(data, ex, draft.map((n, i) => (data.struck?.includes(i + 1) ? { ...n, again: true } : n)), slots, check);
   const allMarks = (line, slots) => check(ex.trio ? trio.withPlaces(ex, slots) : { ...ex, slots }, line);
+  const where = (m, slots) => `${m.id} ${m.bar === null ? '' : slots?.[m.bar]?.bar ?? m.bar}`;
+  const passed = new Set(data.right ? allMarks(ex.answer, ex.slots).mistakes.map((m) => where(m, ex.slots)) : []);
   const mistakesIn = (line, slots = ex.slots) => {
     const { mistakes, weak } = allMarks(line, slots);
-    return [...mistakes, ...weak.filter((m) => data.counts?.includes(m.id))];
+    return [...mistakes.filter((m) => !passed.has(where(m, slots))), ...weak.filter((m) => data.counts?.includes(m.id))];
   };
   const { mistakes, weak } = allMarks(draft, slots);
-  return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft, slots), marks: [...mistakes, ...weak], ...atStart() };
+  const marks = [...mistakes.filter((m) => !passed.has(where(m, slots))), ...weak];
+  return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft, slots), marks, ...atStart() };
 }
 
 const atStart = () => ({ found: [], asking: null, said: [], wrong: [], near: null, also: [], fine: null, missed: false, shown: false });

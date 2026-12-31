@@ -876,6 +876,9 @@
       "trio3-one-bellermann-c-upper",
       "trio3-one-bellermann-c-middle"
      ],
+     "byAlbrechtsberger": [
+      "trio3-albrechtsberger-c-lower"
+     ],
      "mistakes": [
       "trio3-9",
       "trio3-10",
@@ -1245,6 +1248,9 @@
      "one": [
       "quartet2-one-d-third-fourth",
       "quartet2-one-d-fourth-second"
+     ],
+     "beethoven": [
+      "quartet2-beethoven-h21"
      ],
      "mistakes": [
       "quartet2-9",

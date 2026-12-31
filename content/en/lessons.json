@@ -9873,6 +9873,7 @@
     "melodies": "Two voices with any melody",
     "answers": "With an answer by Fux or Bellermann",
     "one": "Add one voice",
+    "byAlbrechtsberger": "With an answer by Albrechtsberger",
     "mistakes": "Find the mistakes"
    }
   },
@@ -13311,6 +13312,7 @@
     "melodies": "Three voices with any melody",
     "answers": "More answers by Fux",
     "one": "Add one voice",
+    "beethoven": "Beethoven’s exercises, corrected by Haydn",
     "mistakes": "More mistakes"
    }
   },

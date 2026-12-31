@@ -62,7 +62,7 @@ export function drillParts() {
 
   if (state.view === 'draft') return [el('h2', '', t('drillWas')), state.lost ? el('p', 'soft', t('drillLost')) : '', ...found.map(explain), state.solved ? redo() : ''];
   if (passed()) {
-    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy || inTwo || inChorale ? 'drillCompareBy' : 'drillCompare')), redo(), ...farewell()];
+    return [el('h2', 'good', t(drill.shown ? 'drillDoneShown' : 'drillDone')), el('p', 'soft', t(drill.lineBy || inTwo || inChorale ? 'drillCompareBy' : 'drillCompare')), faulty.notes[drill.id] ? el('p', '', faulty.notes[drill.id]) : '', redo(), ...farewell()];
   }
   if (state.result) {
     const left = state.result.mistakes;

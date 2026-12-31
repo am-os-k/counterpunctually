@@ -124,5 +124,9 @@
    ],
    "better": "No rhythm stays for more than two bars. The eighth notes come in pairs, always on the second quarter, and held notes carry the line over many of the bar lines."
   }
- }
+ },
+ "notes": {
+  "quartet2-beethoven-h21": "Haydn mends the parallel fifths and lets two things pass that Fux wouldn’t. In bar 3 the B♭ turns back to the A it came from, which Nottebohm points out in the book. The piece also ends with a minor third.",
+  "trio3-albrechtsberger-c-lower": "In bar 8 Albrechtsberger leaps from D to F, a seventh above the given melody. Fux reaches a dissonance only by step, and so does the checker."
+}
 }

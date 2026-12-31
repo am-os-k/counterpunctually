@@ -24,8 +24,10 @@ export function drawPanel() {
   const panel = $('#panel');
   panel.scrollTop = 0; // sideways on a phone the panel scrolls by itself
   if (drill && state.view !== 'fux') return panel.replaceChildren(...drillParts());
+  // Where the old teacher does something that Fux doesn't, a note says so beside his line.
+  const note = state.view === 'fux' && faulty.notes[ex.id];
   if (drill?.list) return panel.replaceChildren(el('p', '', faulty.lines[drill.id].better), ...barParts(state.explain));
-  panel.replaceChildren(...(state.result && state.showResult && state.view === 'mine' ? resultParts() : barParts(state.explain)));
+  panel.replaceChildren(...(note ? [el('p', 'soft', note)] : []), ...(state.result && state.showResult && state.view === 'mine' ? resultParts() : barParts(state.explain)));
 }
 
 function barParts(i) {
