@@ -49,7 +49,7 @@ test('every subject goes through the same six steps, the species with questions 
     if (!subject.steps) continue;
     const ids = subject.steps.map((s) => s.id);
     if (ids.length > 1) {
-      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species5', 'trio5', 'quartet5', 'imitation', 'swap'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
+      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species5', 'trio5', 'quartet5', 'imitation', 'fugue3', 'swap'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
       assert.ok(text.done);
     } else assert.deepEqual(ids, ['ideas']);
     for (const step of subject.steps) {
@@ -323,6 +323,18 @@ test('the theme of the first Invention is coloured wherever it comes, upright or
   })]));
   assert.deepEqual(found, colour);
   assert.deepEqual(counts, { 1: 18, '-1': 19 }); // the page says so
+});
+test('the theme of the C minor fugue is coloured in its eight entries, and each goes the same way but for one note of the answer', () => {
+  const { voices, colour } = pages['fugue3-real'].pieces[0], piece = readPiece(voices);
+  const entries = piece.names.flatMap((name, v) => colour[name].map((span) => placesIn(piece, { [name]: [span] }).filter((i) => !piece.ties[i]).map((i) => piece.answer[i])));
+  const theme = placesIn(piece, { second: ['1.125-3'] }).filter((i) => !piece.ties[i]).map((i) => piece.answer[i]);
+  const shape = (notes) => notes.slice(1).map((n, k) => n.step - notes[k].step);
+  assert.equal(entries.length, 8);
+  for (const entry of entries) {
+    assert.equal(entry.length, theme.length);
+    const other = shape(entry).flatMap((step, k) => (step === shape(theme)[k] ? [] : [k]));
+    assert.ok(!other.length || other.join() === '2,3', other.join()); // the steps into and out of the fourth note
+  }
 });
 test('an example against a cantus firmus has as many notes as its rhythm asks for, also when it is only to listen to', () => {
   for (const [name, page] of Object.entries(pages)) for (const { examples } of [...(page.ideas ?? []), ...(page.rules ?? [])]) for (const { notes, cantus, rhythm, start } of examples) {

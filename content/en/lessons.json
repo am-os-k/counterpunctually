@@ -318,6 +318,7 @@
     "mistakes": "Four that we put into Fux’s fugues, and one passage by Beethoven with two mistakes of his own. Say where it goes wrong and why, then repair it.",
     "practice": "Let the third voice in twice, and then lead a fugue home.",
     "test": "On your own, without help.",
+    "real": "Optional. Bach’s Fugue in C minor from The Well-Tempered Clavier.",
     "more": "More passages, whole fugues and mistakes."
    },
    "names": {
@@ -28078,6 +28079,245 @@
    "compose": {
     "kind": "quartet5"
    }
+  },
+  "fugue3-real": {
+   "title": "In real music: Bach’s Fugue in C minor",
+   "intro": "In 1722, three years before Fux’s book came out, Johann Sebastian Bach put together 24 preludes and fugues, one for each major and minor key. He called the collection The Well-Tempered Clavier. The second fugue has three voices, and it is one of the most studied fugues there is.",
+   "pieces": [
+    {
+     "title": "Fugue no. 2 in C minor",
+     "about": "Listen to the whole fugue first. The middle voice begins alone with the theme, so learn it there. Then look at six places.",
+     "signature": -3,
+     "voices": {
+      "first": "r:w | r:w | r:e G5:s F#5:s G5:e C5:e Eb5:e G5:s F#5:s G5:e A5:e | D5:e G5:s F#5:s G5:e A5:e C5:s D5:s Eb5:q D5:s C5:s | Bb4:e Eb5:s D5:s Eb5:e G4:e Ab4:e F5:s Eb5:s F5:e A4:e | Bb4:e G5:s F5:s G5:e B4:e C5:e D5:s Eb5:s F5:q~ | F5:e Eb5:s D5:s C5:s Bb4:s Ab4:s G4:s F4:e Ab5:e G5:e F5:e | Eb5:e D5:e Eb5:e F5:e B4:e C5:e D5:e B4:e | C5:e G5:s F#5:s G5:e D5:e Eb5:q r:e E5:e | F5:e F5:s E5:s F5:e C5:e D5:q r:e D5:e | Eb5:e Eb5:s D5:s Eb5:e Bb4:e C5:e Eb5:s D5:s Eb5:e F5:e | Bb4:e Eb5:s D5:s Eb5:e F5:e Ab4:s Bb4:s C5:q Bb4:s Ab4:s | G4:s Eb4:s F4:s G4:s Ab4:s Bb4:s C5:s D5:s Eb5:s D5:s C5:s D5:s Eb5:s F5:s G5:s A5:s | Bb5:s F4:s G4:s Ab4:s Bb4:s C5:s D5:s E5:s F5:s Eb5:s D5:s Eb5:s F5:s G5:s A5:s B5:s | C6:e B5:s A5:s G5:s F5:s Eb5:s D5:s C5:e Eb5:e D5:e C5:e | Bb4:e A4:e Bb4:e C5:e F#4:e G4:e A4:e F#4:e | G4:e D5:s C5:s D5:e r:e r:e E5:s D5:s E5:e r:e | r:e F#5:s E5:s F#5:e r:e r:e G4:s F4:s G4:e r:e | r:e A4:s G4:s A4:e r:e r:e B4:s A4:s B4:e r:e | r:e C5:s B4:s C5:e G4:e Ab4:e C5:s B4:s C5:e D5:e | G4:e C5:s B4:s C5:e D5:e F4:s G4:s Ab4:q G4:s F4:s | Eb4:e C5:s B4:s C5:e G4:e Ab4:q r:e A4:e | Bb4:e Bb4:s^ A4:s Bb4:e F4:e G4:q r:e G4:e~ | G4:e Ab4:s Bb4:s C5:s B4:s C5:s Ab4:s F4:h~ | F4:e D5:s C5:s D5:e F4:e Eb4:e Eb5:s D5:s Eb5:e G4:e | F4:e F5:s Eb5:s F5:e Ab4:e G4:s F5:s Eb5:s D5:s C5:s B4:s A4:s G4:s | C5:e F5:e Eb5:e D5:e r:e Ab4:e G4:e F4:e | G4:e F4:s Eb4:s F4:e D4:e Ab4:e G4:e r:e A4:e | B4:e C5:e F4:s Eb4:s D4:s C4:s C4:e C5:s B4:s C5:e G4:e | Ab4:e C5:s B4:s C5:e D5:e G4:e C5:s B4:s C5:e D5:e | F4:s G4:s Ab4:q G4:s F4:s E4:h",
+      "second": "r:e C5:s B4:s C5:e G4:e Ab4:e C5:s B4:s C5:e D5:e | G4:e C5:s B4:s C5:e D5:e F4:s G4:s Ab4:q G4:s F4:s | Eb4:s C5:s B4:s A4:s G4:s F4:s Eb4:s D4:s C4:e Eb5:e D5:e C5:e | Bb4:e A4:e Bb4:e C5:e F#4:e G4:e A4:e F#4:e | G4:q r:s C4:s D4:s Eb4:s F4:s G4:s Ab4:e~ Ab4:s D4:s Eb4:s F4:s | G4:s A4:s Bb4:e~ Bb4:s Eb4:s F4:s G4:s Ab4:s G4:s F4:s Eb4:s D4:e C5:s B4:s | C5:q r:q r:e F5:e Eb5:e D5:e | r:e Ab4:e G4:e F4:e G4:e F4:s Eb4:s F4:e D4:e | G4:q r:e B4:e C5:e C5:s B4:s C5:e G4:e | Ab4:q r:e A4:e Bb4:e Bb4:s A4:s Bb4:e F4:e | G4:q r:e G4:e Ab4:e Ab4:e G4:e F4:e | r:e Ab3:e Bb3:e C4:e r:e Ab3:s G3:s Ab3:e F3:e | Bb3:e C4:e Bb3:e Ab3:e Bb3:e G3:e F3:e Eb3:e | F3:e Db4:e C4:e Bb3:e C4:e Ab3:e G3:e F3:e | G3:e G4:s F#4:s G4:e C4:e Eb4:e G4:s F#4:s G4:e A4:e | D4:e G4:s F#4:s G4:e A4:e C4:s D4:s Eb4:q D4:s C4:s | Bb3:e r:e r:s D4:s E4:s F#4:s G4:s A4:s Bb4:e~ Bb4:s E4:s F4:s G4:s | A4:s Bb4:s C5:e~ C5:s F#4:s G4:s A4:s Bb4:e Eb4:s D4:s Eb4:e G3:e | Ab3:e F4:s Eb4:s F4:e A3:e Bb3:e G4:s F4:s G4:e B3:e | C4:s F4:s Eb4:s D4:s C4:s Bb3:s Ab3:s G3:s F3:e Ab4:e G4:e F4:e | Eb4:e D4:e Eb4:e F4:e B3:e C4:e D4:e B3:e | C4:q r:e E4:e F4:e F4:s E4:s F4:e C4:e | D4:q r:e D4:e Eb4:e Eb4:s^ D4:s Eb4:e Bb3:e | C4:h~ C4:e D4:s Eb4:s F4:s Eb4:s F4:s D4:s | B3:e r:e r:e B3:e C4:e r:e r:e Eb4:e | D4:e r:e r:e F4:e~ F4:e r:e r:e F4:e | Eb4:e Ab4:e G4:e F4:e Eb4:e D4:e Eb4:e F4:e | B3:e C4:e D4:e B3:e~ B3:e C4:e r:e C4:e | F4:s D4:s Eb4:s C4:s~ C4:e B3:e C4:q r:e E4:e | F4:q r:e F4:e F4:e Eb4:s D4:s Eb4:e F4:e | D4:e r:e D4:e r:e C4:h",
+      "third": "r:w | r:w | r:w | r:w | r:w | r:w | r:e C4:s B3:s C4:e G3:e Ab3:e C4:s B3:s C4:e D4:e | G3:e C4:s B3:s C4:e D4:e F3:s G3:s Ab3:q G3:s F3:s | Eb3:s C4:s B3:s A3:s G3:s F3:s Eb3:s D3:s C3:s D3:s Eb3:s D3:s C3:s Bb2:s Ab2:s G2:s | F2:s Bb3:s Ab3:s G3:s F3:s Eb3:s D3:s C3:s Bb2:s C3:s D3:s C3:s Bb2:s Ab2:s G2:s F2:s | Eb2:s Ab3:s G3:s F3:s Eb3:s Db3:s C3:s Bb2:s Ab2:e C4:e Bb3:e Ab3:e | G3:e F3:e G3:e Ab3:e D3:e Eb3:e F3:e D3:e | Eb3:e Ab3:e G3:e F3:e G3:e Eb3:e D3:e C3:e | D3:e Bb3:e Ab3:e G3:e Ab3:e F3:e Eb3:e D3:e | Eb3:e r:e r:q r:e C3:e Bb2:e A2:e | r:e Eb3:e D3:e C3:e D3:e C3:s Bb2:s C3:e D3:e | G2:e Bb3:s A3:s Bb3:e D3:e Eb3:e C4:s Bb3:s C4:e E3:e | F3:e D4:s C4:s D4:e F#3:e G3:q r:s G2:s A2:s B2:s | C3:s D3:s Eb3:e~ Eb3:s A2:s Bb2:s C3:s D3:s Eb3:s F3:e~ F3:s B2:s C3:s D3:s | Eb3:e r:e r:e E3:e F3:e F2:e Eb2:e D2:e | r:e Ab2:e G2:e F2:e G2:e F2:s Eb2:s F2:e G2:e | C3:s D3:s Eb3:s D3:s C3:s Bb2:s Ab2:s G2:s F2:s Bb3:s Ab3:s G3:s F3:s Eb3:s D3:s C3:s | Bb2:s C3:s D3:s C3:s Bb2:s Ab2:s G2:s F2:s Eb2:s Ab3:s G3:s F3:s Eb3:s D3:s C3:s Bb2:s | Ab2:s Bb2:s C3:s Bb2:s Ab2:s G2:s F2:s Eb2:s D2:s G3:s F3:s Eb3:s D3:s C3:s B2:s A2:s | G2:q r:q r:s G2:s A2:s B2:s C3:s D3:s Eb3:s F3:s | G3:s F3:s Ab3:s G3:s F3:s Eb3:s D3:s C3:s B2:e C3:s B2:s C3:e G2:e | Ab2:e C3:s B2:s C3:e D3:e G2:e C3:s B2:s C3:e D3:e | F2:s G2:s Ab2:q G2:s F2:s Eb2:q r:e Eb3:e | D3:e C3:e G3:e G2:e C3:h~ | C3:w~ | C3:w"
+     },
+     "colour": {
+      "second": [
+       "1.125-3",
+       "15.125-17"
+      ],
+      "first": [
+       "3.125-5",
+       "11.125-13",
+       "20.125-22",
+       "29.625-31.5"
+      ],
+      "third": [
+       "7.125-9",
+       "26.625-28.5"
+      ]
+     },
+     "passages": [
+      {
+       "bars": [
+        1,
+        5
+       ],
+       "questions": [
+        {
+         "ask": "The theme is two bars long. Where does the upper voice answer it? Click its first note.",
+         "any": [
+          "3.125"
+         ],
+         "voices": {
+          "3.125": [
+           "first"
+          ]
+         },
+         "colour": {
+          "second": [
+           "1.125-3"
+          ],
+          "first": [
+           "3.125-5"
+          ]
+         },
+         "why": "In bar 3, a fifth higher. The theme begins on C, the first note of the key, and the answer on G, the fifth, as in the fugues you know."
+        },
+        {
+         "ask": "One note of the answer is not a fifth above the theme. Click it.",
+         "any": [
+          "3.375"
+         ],
+         "voices": [
+          "first"
+         ],
+         "why": "The theme goes from C down to G. An exact copy would go from G down to D, but Bach goes down to C. So a fourth is answered by a fifth, and together they fill the octave of C. That keeps the music at home, as Bellermann’s answer does on the page about theme and answer."
+        },
+        {
+         "ask": "While the upper voice answers, the middle one goes on with a second idea, a run down the scale. Click its first note.",
+         "any": [
+          "3.0625"
+         ],
+         "voices": [
+          "second"
+         ],
+         "why": "It starts right after the theme’s last note. Keep it in your ear, because it comes back with the theme again and again."
+        }
+       ]
+      },
+      {
+       "bars": [
+        5,
+        6
+       ],
+       "questions": [
+        {
+         "ask": "Now the whole theme is silent for two bars, but you still hear how it begins: two short notes and a longer one. Find the three places where the upper voice has them.",
+         "all": [
+          "5.125",
+          "5.625",
+          "6.125"
+         ],
+         "voices": [
+          "first"
+         ],
+         "why": "Each time a step higher. A stretch like this between two entries of the theme is called an episode. This one leads to the lowest voice."
+        }
+       ]
+      },
+      {
+       "bars": [
+        7,
+        9
+       ],
+       "questions": [
+        {
+         "ask": "The lowest voice enters with the theme. Which voice has the run down the scale now? Click its first note.",
+         "any": [
+          "7.125"
+         ],
+         "voices": [
+          "first"
+         ],
+         "why": "The upper one. In bar 3 the run was below the theme and here it is above, so the two ideas have changed places. Bach wrote them to work either way up, as you did when you swapped voices."
+        }
+       ]
+      },
+      {
+       "bars": [
+        11,
+        13
+       ],
+       "questions": [
+        {
+         "ask": "Here the theme is in E♭ major. Click the first note of the theme, and the first note of the run.",
+         "all": [
+          "11.125",
+          "11.0625"
+         ],
+         "voices": {
+          "11.125": [
+           "first"
+          ],
+          "11.0625": [
+           "third"
+          ]
+         },
+         "colour": {
+          "first": [
+           "11.125-13"
+          ]
+         },
+         "why": "The theme is on top and the run is at the bottom. In a major key the same melody sounds much brighter."
+        }
+       ]
+      },
+      {
+       "bars": [
+        15,
+        17
+       ],
+       "questions": [
+        {
+         "ask": "A theme in the middle is harder to hear. Click its first note.",
+         "any": [
+          "15.125"
+         ],
+         "voices": [
+          "second"
+         ],
+         "colour": {
+          "second": [
+           "15.125-17"
+          ]
+         },
+         "why": "The middle voice has the answer of bar 3, an octave lower, and the run goes along above it."
+        }
+       ]
+      },
+      {
+       "bars": [
+        26,
+        31
+       ],
+       "questions": [
+        {
+         "ask": "The theme comes twice more. Click the first note of each.",
+         "all": [
+          "26.625",
+          "29.625"
+         ],
+         "voices": {
+          "26.625": [
+           "third"
+          ],
+          "29.625": [
+           "first"
+          ]
+         },
+         "colour": {
+          "third": [
+           "26.625-28.5"
+          ],
+          "first": [
+           "29.625-31.5"
+          ]
+         },
+         "why": "In the lowest voice from the middle of bar 26, and on top from the middle of bar 29, over a long C in the bass. Such a held note is called a pedal point."
+        },
+        {
+         "ask": "The last chord is major, although the piece is in C minor. Click the note that makes it major.",
+         "any": [
+          "31.5"
+         ],
+         "voices": [
+          "first"
+         ],
+         "why": "The E natural in the upper voice. It is the last note of the theme, which had E♭ there before."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "closing": {
+    "title": "What is different?",
+    "text": [
+     "The theme and its answer are now coloured in the whole score above. In 31 bars they come eight times, and the run down the scale goes with six of them, sometimes above and sometimes below.",
+     "In the fugues by Fux one round follows another, and closes mark the way. In Bach’s fugue you hear longer episodes between the entries, built from the beginning of the theme and from scales. They move the music from key to key, and they make each return of the theme sound new.",
+     "Bach also writes in a key and not in a mode. His theme has an A♭ and a B natural, while a theme in Fux has no sharps or flats.",
+     "At the end Bach no longer keeps to three notes at a time. He adds notes to the last chords, as keyboard players often did."
+    ]
+   },
+   "sources": [
+    [
+     "Notes: Johann Sebastian Bach, Fugue 2 in C minor, BWV 847, from the edition by Knute Snortum, ",
+     {
+      "link": "bach-well-tempered-1",
+      "url": "https://github.com/ksnortum/bach-well-tempered-1"
+     },
+     ". Licence: ",
+     {
+      "link": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+     },
+     ". The notes on this page are under the same licence."
+    ],
+    "What we changed: near the end the edition prints lower octaves for the bass in small notes, and in a few chords one voice has two notes. We give one note for each voice. The trills are drawn but not played, and the marks for loudness and touch are left out."
+   ]
   }
  },
  "marks": {

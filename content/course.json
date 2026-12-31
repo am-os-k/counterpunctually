@@ -2010,6 +2010,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "fugue3-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "fugue3-more",
     "groups": {
