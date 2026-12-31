@@ -12,6 +12,9 @@
 //
 // With "canon" the second voice copies the first to the end, and you write only the first: see canon.js.
 //
+// With "open" it is a piece of your own: every voice is yours, and nothing is known but the length and where each voice comes in.
+// What the first voice sings alone is then the melody, or the theme, that the others take up. See open-piece.js.
+//
 // "part" is for a few bars by themselves: true for bars from the middle, "end" when the close is in them.
 // The app shows it as an exercise in more than one voice, so much here has the shape that trio5.js has: your notes are in one
 // row, voice after voice, and in a mark "bar", "from" and "places" are places in that row. A rest is an empty place that
@@ -24,7 +27,8 @@ import { motion, sameWay, perfectAgain } from './species1.js';
 import { CELLS, REST, cellOf, sizeOf, cellsIn, tiesOf, toGrid, placesOf, put, sizeFor } from './rhythm.js';
 import { rhythmMarks, waysOn } from './florid.js';
 import { withPlaces, inOrder, namesOf } from './trio.js';
-import { planCanon, withCopy, isCopy, isFixed, isSettled } from './canon.js';
+import { planCanon, moved, withCopy, isCopy, isFixed, isSettled } from './canon.js';
+import { asWritten, placesInOrder } from './open-piece.js';
 import { planOf, entryMarks, noteToCome, planMarks, themeNotes, isEntry } from './fugue.js';
 
 const HALF = 4, QUARTER = 2, EIGHTH = 1;
@@ -73,7 +77,7 @@ export function makeExercise(data) {
   const slots = own.flatMap((voice) => pieces[voice].slots.map((slot) => ({ ...slot, voice })));
   const after = sung[lead].filter((r) => r.n && r.start >= begins[lead]);
   const alone = plan ? after.slice(0, plan.need) : after.filter((r) => r.start < entry); // what the first voice sings by itself, or the whole theme
-  const theme = own.length > 1 && !data.whole ? alone.at(-1).end : 0;
+  const theme = own.length > 1 && !data.whole && !data.open ? alone.at(-1).end : 0;
   const order = [lead, 1 - lead];
   const canon = data.canon && planCanon({ ...data.canon, ...(data.whole && { from: 1, to: undefined }) }, order.map((v) => begins[v]), order.map((v) => sung[v].find((r) => r.n).n));
   const home = sung.at(-1).findLast((r) => r.n).n;
@@ -83,8 +87,8 @@ export function makeExercise(data) {
     final: data.final ?? home.name[0], cantus: Array(bars).fill(home),
     sung, voices: pieces.map(({ line }) => line), tracks: pieces.map((p) => p.slots), slots,
     starts: Object.fromEntries(own.map((voice) => [voice, slots.findIndex((s) => s.voice === voice)])),
-    ranges: Object.fromEntries(own.map((voice) => [voice, rangeAround(sung[voice].filter((r) => r.n).map((r) => r.n))])),
-    answer: own.flatMap((voice) => pieces[voice].line),
+    ranges: data.ranges ?? Object.fromEntries(own.map((voice) => [voice, rangeAround(sung[voice].filter((r) => r.n).map((r) => r.n))])),
+    answer: data.open ? undefined : own.flatMap((voice) => pieces[voice].line),
     // What you find there when you begin, as the row in which a line is stored.
     given: own.flatMap((voice) => grids[voice].map((n, cell) => (cell < begins[voice] || (voice === lead && (cell < theme || (canon && !data.whole && (cell < canon.from || cell >= canon.to)))) ? n : null))),
   };
@@ -153,8 +157,8 @@ export function imitationIn(ex, sung) {
 
 // The notes that belong to the copy, in both voices, as places in the line. "given" are the ones in a voice that isn't yours.
 // In a fugue it is the theme, each time that it comes.
-export function copied(ex, line) {
-  const sung = sungIn(ex, line), found = !ex.plan && imitationIn(ex, sung);
+export function copied(open, line) {
+  const sung = sungIn(open, line), ex = asWritten(open, sung), found = !ex.plan && imitationIn(ex, sung);
   if (!ex.plan && (!found || found.count < LEAST)) return { own: [], given: [[], []] };
   const parts = ex.plan ? themeNotes(ex, sung) : sung.map((notes) => notes.filter((r) => r.n).slice(0, found.count));
   const cells = parts.map((part) => (slot) => part.some((r) => r.start <= cellOf(slot) && cellOf(slot) < r.end));
@@ -177,6 +181,7 @@ function copyMarks(ex, sung) {
   if (ex.plan) return ex.plan.begins ? entryMarks(ex, sung) : [];
   if (ex.canon) return canonMarks(ex, sung);
   const found = imitationIn(ex, sung);
+  if (ex.unknown) return []; // nothing to copy yet
   const follow = 1 - ex.lead, notes = sung[follow].filter((r) => r.n);
   if (!found || found.count >= ex.aim || (!found.why && notes.at(-1).end <= endOf(ex))) return []; // enough, or it isn't finished yet
   const r = notes[found.count] ?? notes.at(-1);
@@ -366,8 +371,8 @@ function placed(ex, sung, { cell, back, next, all, ...mark }) {
   return { ...mark, bar, places: [...new Set([...here, ...others])], ...(all && { bars: all.flatMap(at) }), ...(back !== undefined && at(back).length && { from: placeAt(ex, ex.slots[bar].voice, back) }) };
 }
 
-export function check(ex, line) {
-  const sung = sungIn(ex, line);
+export function check(open, line) {
+  const sung = sungIn(open, line), ex = asWritten(open, sung);
   const marks = [...(ex.part && !ex.plan && !ex.canon ? [] : copyMarks(ex, sung)), ...pairMarks(ex, sung), ...sung.flatMap((notes, v) => notes.flatMap((r) => noteMarks(ex, sung, v, r))), ...lineMarks(ex, sung)];
   const full = ex.slots.every((s, i) => line[i] || s.rest);
   if (full && (!ex.part || ex.plan?.many)) marks.push(...wholeMarks(ex, sung));
@@ -401,25 +406,40 @@ function toCome(ex, sung, until = ex.need, v = 1 - ex.lead) {
 }
 const joined = (notes) => notes.every((r, k) => r.start === (k ? notes[k - 1].end : 0)); // nothing left empty in between
 // How long the next note of the copy is, when this is its place.
-export function lengthToCome(ex, line, i) {
-  const cell = cellOf(ex.slots[i]), { voice: v } = ex.slots[i];
-  if (v === ex.lead || (ex.plan && ex.plan.begins?.[v] === undefined)) return null;
-  const sung = sungIn(ex, line);
+export function lengthToCome(open, line, i) {
+  const cell = cellOf(open.slots[i]), { voice: v } = open.slots[i];
+  if (v === open.lead || (open.plan && open.plan.begins?.[v] === undefined)) return null;
+  const sung = sungIn(open, line), ex = asWritten(open, sung);
   sung[v] = sung[v].filter((r) => r.end <= cell);
   if (!joined(sung[v]) || sung[v].at(-1)?.end !== cell) return null;
   const [next] = toCome(ex, sung, ex.aim, v);
   return !next ? null : next.more > 0 ? next.more : next.length;
 }
 
-// Can the line still be finished after these notes? It looks for one way, with plain rhythms. Only when one voice is yours.
+// The second voice of a canon as it follows from these notes, with what is written after it goes free.
+const echoOf = (ex, list, notes) => [
+  ...(ex.entry ? [{ start: 0, end: ex.entry }] : []),
+  ...list.flatMap(({ n, start, end }) => {
+    const from = start + ex.canon.distance, to = Math.min(end + ex.canon.distance, ex.canon.free);
+    return from < to ? { ...(n && { n: moved(ex, n) }), start: from, end: to } : [];
+  }),
+  ...notes.filter((r) => r.start >= ex.canon.free),
+];
+export const emptyInOrder = (ex, line, empty) => placesInOrder(ex, sungIn(ex, line), empty);
+
+// Can the line still be finished after these notes? It looks for one way, with plain rhythms. Only for one voice: when
+// it is the only one of yours, or in a piece of your own, where you write one after the other.
 // Nearly always it finds one at once. After this many tries it stops looking, and the note may stay.
 const TRIES = 3000;
 const memory = new WeakMap(); // what was worked out before, for each exercise
 function canFinish(ex, sung) {
-  const [v] = ex.own, end = endOf(ex), all = candidates(ex, 0);
+  const [v] = ex.own, end = endOf(ex), all = candidates(ex, ex.slots.findIndex((s) => s.voice === v));
   if (!memory.has(ex.voices)) memory.set(ex.voices, new Map());
-  const known = memory.get(ex.voices);
-  const withMine = (list) => sung.map((notes, k) => (k === v ? list : notes));
+  const others = ex.open ? sung.map((notes, k) => (k === v ? k : notes.map((r) => (r.n?.name ?? 'r') + r.start + '-' + r.end).join())).join('|') + ex.need : '';
+  if (!memory.get(ex.voices).has(others)) memory.get(ex.voices).set(others, new Map());
+  const known = memory.get(ex.voices).get(others);
+  const echoes = ex.open && ex.canon && v === ex.lead;
+  const withMine = (list) => sung.map((notes, k) => (k === v ? list : echoes ? echoOf(ex, list, notes) : notes));
   const countOf = (list) => list.filter((r) => r.n && r.start >= ex.begins[v]).length; // the notes of the copy, and what follows
   let tries = 0;
   const good = (list) => {
@@ -427,12 +447,15 @@ function canFinish(ex, sung) {
     const now = withMine(list), from = list.at(-3)?.start ?? 0;
     return ![...(countOf(list) <= ex.need + 2 ? copyMarks(ex, now) : []), ...pairMarks(ex, now, from), ...list.slice(-2).flatMap((r) => noteMarks(ex, now, v, r))].some((m) => m.level === 'mistake');
   };
+  // In a canon the other voice still needs its close.
+  const canClose = (list) => { const now = withMine(list); return now[1 - v].at(-1)?.end > end || canFinish({ ...ex, own: [1 - v] }, now); };
   const goOn = (list) => {
     const last = list.at(-1);
     if (tries > TRIES) return true;
+    if (last.end > end && echoes) return (last.start === end || last.end === end + CELLS) && canClose(list);
     if (last.end > end) return last.start === end || last.end === end + CELLS; // a new note there, or one that is held into it
     const copying = v !== ex.lead && countOf(list) < ex.need && !(ex.plan && ex.plan.begins?.[v] === undefined);
-    const key = [copying ? list.map((r) => (r.n?.name ?? 'r') + r.start).join() : list.slice(-3).map((r) => (r.n?.name ?? 'r') + r.start).join(), last.end].join('|');
+    const key = [copying || echoes ? list.map((r) => (r.n?.name ?? 'r') + r.start).join() : list.slice(-3).map((r) => (r.n?.name ?? 'r') + r.start).join(), last.end].join('|');
     if (known.has(key)) return known.get(key);
     const found = search(list, last, copying);
     if (tries <= TRIES) known.set(key, found);
@@ -464,9 +487,9 @@ export function judge(ex, line, i, n) {
   const reasons = mistakes.filter(near);
   const { voice } = ex.slots[i];
   if (isEarly(ex, sungIn(now, written), voice, cellOf(ex.slots[i]), n)) reasons.push({ id: 'imSharp', level: 'mistake', bar: here, places: [here], voices: [voice] });
-  if (!reasons.length && ex.own.length === 1) {
-    const sung = sungIn(now, written), mine = sung[ex.own[0]], cell = cellOf(ex.slots[i]);
-    if (joined(mine) && mine.at(-1).start <= cell && cell < mine.at(-1).end && mine.at(-1).start < endOf(ex) && !ex.plan?.alone && !canFinish(now, sung)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
+  if (!reasons.length && (ex.own.length === 1 || ex.open)) {
+    const sung = sungIn(now, written), mine = sung[voice], cell = cellOf(ex.slots[i]);
+    if (joined(mine) && mine.at(-1).start <= cell && cell < mine.at(-1).end && mine.at(-1).start < endOf(ex) && !ex.plan?.alone && !canFinish(ex.open ? { ...asWritten(now, sung), own: [voice] } : now, sung)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
   }
   return { allowed: !reasons.length, reasons, weak: weak.filter(near) };
 }

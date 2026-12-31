@@ -97,7 +97,7 @@ export function partOf(piece, number, write) {
 
 // What makeExercise needs to know: where the voices enter, and both forms of the theme.
 export function planOf({ theme, answer, enters, ...more }, names = NAMES) {
-  const forms = [melodyOf(theme), melodyOf(answer)];
+  const forms = [theme, answer].map((text) => (text ? melodyOf(text) : [])); // in a piece of your own they come from what you write
   return { ...more, forms, begins: enters && names.map((name) => enters[name]), need: forms[0].length, many: names.length > 2 };
 }
 
@@ -164,17 +164,22 @@ function isBegun(plan, notes, cell) {
 const letterOf = (n) => n.name.slice(0, -1);
 
 // The entries that you write: every voice that follows.
-export const entryMarks = (ex, sung) => ex.own.filter((v) => v !== ex.lead && ex.plan.begins[v] !== undefined).flatMap((v) => entryOf(ex, sung, v));
+export const entryMarks = (ex, sung) => [...firstOf(ex, sung), ...ex.own.filter((v) => v !== ex.lead && ex.plan.begins[v] !== undefined).flatMap((v) => entryOf(ex, sung, v))];
+// The themes of the old teachers begin on the first note of the mode or on the fifth.
+const firstOf = ({ plan, lead, own }, sung) => (plan.open && own.includes(lead) && plan.forms[0].length && !plan.edges.includes(letterOf(plan.forms[0][0].n)) ? [{ id: 'fgFirst', level: 'weak', cell: sung[lead].find((r) => r.n).start, voices: [lead] }] : []);
 function entryOf(ex, sung, v) {
   const { plan } = ex, cell = plan.begins[v], notes = sung[v];
   const first = notes.find((r) => r.start === cell), add = (id, at) => [{ id, level: 'mistake', cell: at, voices: [v] }];
   if (!first?.n) return first ? add('fgStart', cell) : [];
+  if (plan.unknown) return []; // no theme yet
   const opening = plan.whole || plan.round === 1;
   // In the first round only the answer will do. Later any place where the theme keeps its tones and semitones.
   const forms = answersFor(ex, v), form = opening ? forms.find((k) => letterOf(first.n) === letterOf(plan.forms[k][0].n)) : undefined;
   if (opening && form === undefined) return add('fgStart', cell);
   const { count, why, tone, notes: own } = themeAt(plan, notes, cell, form);
   if (tone) return [{ id: 'fgTone', level: opening ? 'mistake' : 'weak', cell: tone.start, voices: [v] }];
+  const late = plan.late && form === 1 && v === plan.second && notes.find((r) => r.start === plan.late);
+  if (late) return [{ id: 'fgLate', level: 'weak', cell: late.start, voices: [v] }];
   if (count >= plan.need || !why) return [];
   const next = notes.find((r) => r.start === own.at(-1).end) ?? own.at(-1);
   return add(why === 'step' ? 'fgStep' : 'fgRhythm', next.start);
