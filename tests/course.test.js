@@ -176,16 +176,18 @@ for (const [name, page] of Object.entries(pages)) {
   }
 }
 
+// These are no rules. They tell what follows from the others.
+const NO_RULE = ['deadEnd', 'freeStuck', 'freeClose', 'notSure5'];
 test('every mark the checker can give leads to a page that explains it', () => {
   const explained = new Set(Object.values(pages).flatMap((page) => (page.rules ?? []).flatMap((rule) => rule.marks)));
-  const missing = [...Object.keys(marks), ...Object.keys(species.marks)].filter((id) => !explained.has(id) && !['deadEnd', 'octaveDownMelody', 'foreignNoteInKey'].includes(id) && !id.endsWith('Many'));
+  const missing = [...Object.keys(marks), ...Object.keys(species.marks)].filter((id) => !explained.has(id) && ![...NO_RULE, 'octaveDownMelody', 'foreignNoteInKey'].includes(id) && !id.endsWith('Many'));
   assert.deepEqual(missing, []);
 });
 
 test('every mark says whose rule it is, or that no author states it', () => {
   const { kinds, marks: sources } = read('content/en/rule-sources.json');
   const files = ['lessons', 'species1', 'species2', 'species3', 'species4', 'species5', 'trio', 'trio2', 'trio3', 'trio4', 'trio5', 'quartet', 'imitation', 'fugue2', 'fugue3', 'swap', 'canon', 'harmony'];
-  const all = files.flatMap((name) => Object.keys(read(`content/en/${name}.json`).marks)).filter((id) => id !== 'deadEnd' && !id.endsWith('Many')); // no rule, only what follows from the others
+  const all = files.flatMap((name) => Object.keys(read(`content/en/${name}.json`).marks)).filter((id) => !NO_RULE.includes(id) && !id.endsWith('Many'));
   assert.deepEqual(Object.keys(sources).sort(), all.sort());
   for (const [id, source] of Object.entries(sources)) assert.ok(kinds[source] || /p{1,2}\. \d/.test(source), id);
 });

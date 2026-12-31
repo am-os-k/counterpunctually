@@ -2464,7 +2464,8 @@
      "text": "A line above may begin with a unison, fifth or octave. A line below begins with a unison or octave, because a fifth below would point to another mode.",
      "marks": [
       "startAbove",
-      "startBelow"
+      "startBelow",
+      "freeStart"
      ],
      "examples": [
       {
@@ -2507,7 +2508,8 @@
      "id": "end",
      "text": "Both voices end on the home note.",
      "marks": [
-      "ending"
+      "ending",
+      "freeEnd"
      ],
      "examples": [
       {

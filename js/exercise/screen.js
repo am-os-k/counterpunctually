@@ -120,7 +120,7 @@ export function drawControls() {
   document.body.classList.toggle('listing', looking());
   if (looking()) document.body.style.setProperty('--score', $('.score-card').offsetHeight + 'px');
   $('#next').hidden = Boolean(ahead) || !guided();
-  $('#next').textContent = t(isFull() ? 'finish' : narrow.matches || innerWidth <= 700 ? 'nextShort' : several || ex.own?.length > 1 ? 'nextNote' : 'next');
+  $('#next').textContent = t(isFull() ? 'finish' : narrow.matches || sideways.matches || innerWidth <= 700 ? 'nextShort' : several || ex.own?.length > 1 ? 'nextNote' : 'next');
   $('#next').disabled = reading || Boolean(blocked()) || !(line()[state.selected] || isRest(state.selected));
   $('#rest').setAttribute('aria-pressed', isRest(state.selected) && !isGiven(state.selected));
   $('#rest').disabled = reading || !isFree(state.selected);
@@ -148,8 +148,15 @@ function placeAct() {
   const alone = finding() || looking(); // nothing to write, so no piano
   const [parent, before] = sideways.matches || (narrow.matches && !alone) ? [$('.edit'), null] : [$('.go'), $('#options')];
   if ($('#act').parentElement !== parent) parent.insertBefore($('#act'), before);
-  // Where a piece of your own ends stands above the score there, because that row is full.
+  // Where a piece of your own ends stands above the score there, because that row is full. Sideways it is beside Options, or in it.
   if (isOpen && narrow.matches) $('.over').append($('#ends'));
+  else if (isOpen && sideways.matches) {
+    const menu = $('#options .menu'), top = () => $('#options').offsetTop;
+    menu.prepend($('#ends'));
+    const usual = top();
+    $('#options').before($('#ends'));
+    if (top() > usual + 20) menu.prepend($('#ends')); // it would need a row of its own
+  }
   else $('#act').prepend($('#ends'));
   $('.input-bar').classList.toggle('bare', alone && !sideways.matches);
 }

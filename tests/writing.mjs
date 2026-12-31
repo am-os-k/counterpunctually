@@ -928,7 +928,7 @@ try {
       for (let k = 0; k < 60 && !new RegExp(`Bar ${bar}, ${voice}`).test(await text('#panel h2')); k++) await key('ArrowRight');
     };
     await go('first-species/own-test');
-    await page.evaluate(() => Object.keys(localStorage).filter((k) => /^cc\.(work|lines)\./.test(k)).forEach((k) => localStorage.removeItem(k)));
+    await page.evaluate(() => Object.keys(localStorage).filter((k) => /^cc\.(work|lines|melody)\./.test(k)).forEach((k) => localStorage.removeItem(k)));
     await go('first-species/own-test');
     await page.click('.ways button:has-text("Against")');
     assert.match(await text('#lesson'), /haven’t written a cantus firmus yet/);
