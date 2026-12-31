@@ -609,7 +609,7 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 .chant-score .play-here { stroke: none; pointer-events: all; }
 .chant-head { stroke: none; fill: var(--ink); }
 .chant-head.found { fill: var(--good); }
-.chant-head.repeat { fill: var(--bad); }
+.chant-head.repeat { fill: var(--accent); }
 .chant-head.playing { fill: var(--accent); }
 .chant-ledger { stroke: var(--ink); stroke-width: 1; }
 .chant-bar { stroke: var(--staff); stroke-width: 1; fill: none; }
