@@ -97,9 +97,9 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       const heights = each.flatMap((n, i) => (n ? stepAs(n.step, tracks[k][i].bar, clef, turn) : []));
       return { notes: each, slots: tracks[k], clef, turns: turn, low: Math.min(...heights), high: Math.max(...heights), from: free.starts[k] };
     }),
-    rows: piece ? pieceRows() : labels ? pairRows() : [], measures: piece.measures,
+    rows: piece ? pieceRows() : labels ? pairRows() : [], measures: piece ? piece.measures : undefined,
     noteClass: line.map((_, i) => (bad(i) ? 'wrong' : copy.includes(i) ? 'copy' : '')),
-    cantus: pair.cantus ?? [], moves: [],
+    cantus: pair ? pair.cantus : [], moves: [],
   } : three && {
     staves: three.map((each, k) => {
       const heights = each.map((n) => n.step);
