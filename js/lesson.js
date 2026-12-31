@@ -90,7 +90,7 @@ const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', .
 // Questions that you answer in the score above. With several for one score, they come one at a time: "Next question" takes the
 // colours away and puts the next one in the same place. What you have answered stays below it, and at the end all stand in order.
 function askInScore({ questions, after }, mark, finished, clear) {
-  let number = 0, wanted = null, said;
+  let number = 0, wanted = null, found, said;
   const now = el('div', ''), before = el('div', ''), node = el('div', '', now, before);
   const show = el('button', 'quiet', ui.showAnswer), on = el('button', '');
   show.onclick = () => answered();
@@ -110,6 +110,7 @@ function askInScore({ questions, after }, mark, finished, clear) {
       return finished();
     }
     wanted = new Set(question.all ?? question.any);
+    found = [];
     said = el('p', '');
     said.setAttribute('aria-live', 'polite');
     now.append(el('div', 'question', el('h3', '', question.ask), said, show));
@@ -132,11 +133,14 @@ function askInScore({ questions, after }, mark, finished, clear) {
   }
   function pick(place) {
     if (!wanted) return;
+    const { all } = questions[number];
+    if (found.includes(place)) return said.replaceChildren(el('span', 'soft', ui.foundAlready));
     if (!wanted.has(place)) return said.replaceChildren(el('span', 'bad', ui.notThatNote));
     wanted.delete(place);
-    if (questions[number].all && wanted.size) {
-      mark([place], false, questions[number]);
-      return said.replaceChildren(el('span', 'good', wanted.size > 1 ? ui.moreNotes : ui.oneMoreNote));
+    if (all && wanted.size) {
+      found.push(place);
+      mark([...found], false, questions[number]);
+      return said.replaceChildren(el('span', 'good', t('foundSome', { found: found.length, all: all.length })));
     }
     answered();
   }
@@ -183,7 +187,7 @@ function pieceSections(works, help) {
     const cut = (voice) => voice.split(' | ').slice(from - 1, to).join(' | ');
     const example = makeExample({
       voices: Object.fromEntries(Object.entries(work.voices).map(([name, voice]) => [name, cut(voice)])), leads: work.leads, signature: work.signature,
-      part: true, labels: false, asked: true, clefs: whole.clefs, turns: work.turns, firstBar: from,
+      part: true, excerpt: true, labels: false, asked: true, clefs: whole.clefs, turns: work.turns, firstBar: from,
       onPick: ({ bar, at }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`),
     });
     examples.push(example);
@@ -192,9 +196,8 @@ function pieceSections(works, help) {
       return { bar: Math.floor(bar) - from, at: late ?? bar % 1 };
     };
     const asked = askInScore(questions, (places, all, { voices, colour }) => {
-      if (!all) return;
-      example.answer(places.map(momentOf), places.map((place) => (Array.isArray(voices) ? voices : voices?.[place])));
-      if (colour) example.colour(colour);
+      example.answer(places.map(momentOf), places.map((place) => (Array.isArray(voices) ? voices : voices?.[place])), !all);
+      if (all && colour) example.colour(colour);
     }, () => {
       done();
       if (--open) return;

@@ -130,7 +130,7 @@ export function pairParts(i, heading, back) {
   const mistakes = guided() || state.result || state.view !== 'mine' ? marks.mistakes.filter(here) : [];
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
   if (!marks.mistakes.some(here)) {
-    const inCopy = voice !== asWritten(shown(), imitation.sungIn(shown(), l)).lead && imitation.copied(shown(), l).own.includes(i);
+    const inCopy = isCopied(i) || (voice !== asWritten(shown(), imitation.sungIn(shown(), l)).lead && imitation.copied(shown(), l).own.includes(i));
     parts.push(el('p', '', !others.length ? t(many ? 'singsAloneMany' : 'singsAlone') : clash ? t(tied(l, i) || !at ? 'heldPair' : 'passingPair', { anInterval: withArticle(intervalName(clash)) }) : many && chord.every(Boolean) ? fill(words.chord[chordKind(chord)], { notes: [...new Set([...chord].reverse().map(pretty))].join(', ') }) : !iv ? t('lowestHere') : t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] }),
       from && !tied(l, i) ? ' ' + moveText(from, n, i) : ''), inCopy ? el('p', 'copy', ex.canon ? copiedFrom(i) : t(ex.plan ? 'inTheme' : 'inCopy')) : '');
   }

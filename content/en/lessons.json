@@ -528,8 +528,8 @@
      ],
      "questions": [
       {
-       "ask": "Where is home? Click the home note.",
-       "any": [
+       "ask": "Where is home? Find all four places where the home note is sung.",
+       "all": [
         0,
         2,
         7,
@@ -600,8 +600,8 @@
      ],
      "questions": [
       {
-       "ask": "Where is home? Click the home note.",
-       "any": [
+       "ask": "Where is home? Find the home note all six times, high or low.",
+       "all": [
         0,
         6,
         7,
@@ -612,8 +612,8 @@
        "why": "On F, at both ends, but you wait much longer for the return."
       },
       {
-       "ask": "How does it climb? Click the highest note.",
-       "any": [
+       "ask": "How does it climb? Find the highest note. It comes twice.",
+       "all": [
         6,
         7
        ],
@@ -663,15 +663,15 @@
        ],
        "questions": [
         {
-         "ask": "Where do the voices clash in passing? Click any dissonance.",
-         "any": [
+         "ask": "Where do the voices clash in passing? Find all five dissonances.",
+         "all": [
           "9.75",
           "10.75",
           "11.25",
           "12.75",
           "13.75"
          ],
-         "why": "There are five, and you could have clicked any of them. All are quarter notes between the beats, reached by step and left by step in the same direction, as in third species."
+         "why": "All five are quarter notes between the beats, reached by step and left by step in the same direction, as in third species."
         }
        ]
       },

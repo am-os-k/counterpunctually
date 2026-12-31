@@ -71,7 +71,9 @@ export function makeExercise(data) {
   const plan = data.fugue && planOf(data.fugue, names);
   const begins = sung.map((notes, v) => plan?.begins?.[v] ?? notes.find((r) => r.n)?.start ?? 0); // where your part of each voice can begin
   const lead = data.leads ? names.indexOf(data.leads) : begins.indexOf(Math.min(...begins)), entry = begins.toSorted((a, b) => a - b)[1];
-  const grids = sung.map((notes) => gridOf(notes, bars));
+  // A few bars from the middle of a piece can end on a bar with several notes. It then stays as written, not one whole note.
+  const cutOff = data.excerpt && sung.some((notes) => notes.filter((r) => r.end > (bars - 1) * CELLS).length > 1);
+  const grids = sung.map((notes) => gridOf(notes, cutOff ? bars + 1 : bars).slice(0, cutOff ? bars * CELLS : undefined));
   const pieces = grids.map((grid, voice) => piecesOf(grid, begins[voice]));
   const own = (data.write ?? names).map((name) => names.indexOf(name)).sort();
   const slots = own.flatMap((voice) => pieces[voice].slots.map((slot) => ({ ...slot, voice })));
@@ -82,7 +84,7 @@ export function makeExercise(data) {
   const canon = data.canon && planCanon({ ...data.canon, ...(data.whole && { from: 1, to: undefined }) }, order.map((v) => begins[v]), order.map((v) => sung[v].find((r) => r.n).n));
   const home = sung.at(-1).findLast((r) => r.n).n;
   return {
-    signature: 0, ...data, trio: 5, imitation: true, names, own, moving: own[0], lead, entry, begins, theme, home,
+    signature: 0, ...data, ...(cutOff && { cutOff }), trio: 5, imitation: true, names, own, moving: own[0], lead, entry, begins, theme, home,
     ...(plan && { plan }), ...(canon && { canon }), need: plan?.need ?? alone.length, aim: plan?.need ?? Math.max(LEAST, alone.length),
     final: data.final ?? home.name[0], cantus: Array(bars).fill(home),
     sung, voices: pieces.map(({ line }) => line), tracks: pieces.map((p) => p.slots), slots,
@@ -555,7 +557,7 @@ export function rowsOf(ex, line, isWrong) {
   return ex.names.slice(0, -1).map((_, voice) => {
     // Where three or four voices move, only what begins in the voice above it or in the lowest one gets a label.
     const times = [...new Set((low > 1 ? [ex.tracks[voice], ex.tracks[low]] : ex.tracks).flatMap((slots) => slots.map(cellOf)))].sort((a, b) => a - b);
-    const slots = times.map((t, k) => ({ bar: Math.floor(t / CELLS), at: (t % CELLS) / CELLS, length: t === lastBar(ex) ? 1 : (times[k + 1] - t) / CELLS }));
+    const slots = times.map((t, k) => ({ bar: Math.floor(t / CELLS), at: (t % CELLS) / CELLS, length: t === lastBar(ex) && !ex.cutOff ? 1 : ((times[k + 1] ?? ex.cantus.length * CELLS) - t) / CELLS }));
     const pair = (chord) => [chord[voice], low > 1 ? lowestOf(chord) : chord[1]];
     return {
       slots,

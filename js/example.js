@@ -47,9 +47,9 @@ function newSounds() {
 // colour(spans) marks a melody that comes back, as in placesIn of js/pieces.js. clear() takes the colours away again.
 // Returns { node, draw, play, controls, answer, clear, score, clefs }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, clefs, turns, onPick = () => {} }) {
+export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, excerpt, clefs, turns, onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
-  const pair = imitated ?? (!figures && voices && typeof Object.values(voices)[0] === 'string' && (voices.upper !== undefined || fugue) && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(canon && { canon: { loose: true, ...canon } }), ...(fugue && { fugue }), ...(final && { final }) }));
+  const pair = imitated ?? (!figures && voices && typeof Object.values(voices)[0] === 'string' && (voices.upper !== undefined || fugue) && imitation.makeExercise({ voices, leads, signature, part, excerpt, whole: true, ...(canon && { canon: { loose: true, ...canon } }), ...(fugue && { fugue }), ...(final && { final }) }));
   const piece = !pair && typeof voices?.first === 'string' && !hymn && pieces.readPiece(voices);
   const quick = Boolean(hymn || (piece && piece.slots.some((s) => s.length < 0.125))); // the beat is a quarter note, not a half
   const free = pair || hymn || piece; // the voices have a rhythm of their own
@@ -229,15 +229,16 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     chosen = null;
     draw();
   }
-  function answer(moments, about = []) {
+  // partial: only some of what there is to find. Then the intervals of a whole passage in two voices wait.
+  function answer(moments, about = [], partial = false) {
     if (piece) {
       const found = moments.map((moment, k) => pieces.answerAt(piece, moment, about[k]));
       for (const i of found.flatMap((f) => f.places)) trio.noteClass[i] = 'found';
       trio.rows = pieceRows(found.map((f) => f.labels), moments.map((m) => ({ ...m, length: 0.25 })));
     } else for (const { bar, at } of moments) places.forEach((s, i) => { if (s.bar === bar && s.at === at) trio.noteClass[i] = 'found'; });
-    if (pair) trio.rows = pairRows();
+    if (pair && !partial) trio.rows = pairRows();
     draw();
-    score.turnToMoment({ ...moments[0], length: 0.25 });
+    score.turnToMoment({ ...(partial ? moments.at(-1) : moments[0]), length: 0.25 });
   }
   function colour(spans) {
     for (const i of pieces.placesIn(piece, spans, firstBar)) if (trio.noteClass[i] !== 'found') trio.noteClass[i] = 'copy';

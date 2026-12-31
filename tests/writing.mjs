@@ -1010,14 +1010,14 @@ try {
     };
     await start('imitation/own-test');
     assert.equal(await text('#title'), 'Your imitation in Dorian');
-    for (const name of ['A4', 'B4', 'C5', 'A4']) await piano(name);
+    for (const name of ['A4', 'B4', 'C5', 'A4', 'D5', 'C5']) await piano(name);
     await to(/Bar 2, lower voice, beat 1/);
     await piano('D4');
     await page.click('#end');
-    assert.match(await text('#notice'), /Still empty: 2/);
+    assert.match(await text('#notice'), /Still empty: 2, 3/);
     await page.reload();
     await page.waitForSelector('#score svg');
-    await to(/Bar 1, lower/);
+    await to(/Bar 1, lower/, 'ArrowLeft');
     assert.match(await text('#panel'), /A rest in the lower voice/);
     await start('canon/own', async () => {
       await page.locator('.fields select').nth(2).selectOption({ label: 'Octave' });
@@ -1028,7 +1028,7 @@ try {
     await piano('D5');
     await page.click('#next');
     await to(/Bar 3, lower/);
-    assert.match(await text('#panel'), /copies what you wrote in bar 1|bar 1/);
+    assert.match(await text('#panel'), /bar 1/);
     await start('fugues-in-four-voices/own');
     assert.equal(await text('#title'), 'Your fugue in Dorian');
     assert.ok((await page.locator('#piano .allowed').count()) > 5);

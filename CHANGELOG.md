@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.68.0 (31 December 2026)
+
+- Your own piece can now begin with empty staves in every species: you choose the mode and which voice has the faster notes, write in any order, and new bars come as you go. “End here” checks the whole piece.
+- You can still write it against a cantus firmus that you wrote before.
+- In fifth species with three and four voices, a note whose way to the end isn’t known is now yellow instead of green, and the slow spots are shorter.
+- In real music: where there are several notes to find, the page now says how many and counts them as you find them.
+- In the Lassus passages, the notes of the last bar were missing and are back.
+
 ## 0.67.0 (31 December 2026)
 
 - Every species, in two, three and four voices, now ends Practice and Test with a piece of your own, on a new cantus firmus or one you wrote before.
