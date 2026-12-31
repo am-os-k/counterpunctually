@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.65.0 (31 December 2026)
+
+- Fifth species has a new optional step, In real music: two pieces for two voices by Orlande de Lassus, to hear and look at.
+- Three voices, third and fifth species: Ideas now tells you why, and Rules shows what follows from each idea, with Albrechtsberger’s own good and bad examples.
+- Four voices, second to fifth species: Ideas now tells you why, and Rules shows what follows from each idea, with good and bad examples by Fux, Bellermann and Albrechtsberger.
+- When the score is wider than the screen, it now stays still and moves like turning a page.
+
 ## 0.64.0 (31 December 2026)
 
 - The first page is now in parts that open and close, each showing how far you are. The part you are working on is open, under a button that takes you to your next exercise.
