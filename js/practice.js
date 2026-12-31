@@ -8,6 +8,8 @@
 
 import { note, fromStep } from './music.js';
 import { TWO, VOICES, FOUR } from './trio.js';
+import { OPEN, namesOf } from './open-piece.js';
+import { cellsIn } from './rhythm.js';
 
 // The kinds of exercise, with the name that a page of melodies uses for them ("write") and the beginning of their ids.
 export const KINDS = {
@@ -68,11 +70,13 @@ export function lineTo(kind, notes, place, moving) {
   return { ...more, firmus: place, write: names.filter((name) => name !== place), voices: { [place]: forVoice(notes, place) }, ...(moving && { moving }) };
 }
 // A piece without a cantus firmus: every voice is yours. From second species on "moving" has more than one note in a bar.
-export const voicesOf = (kind) => KINDS[kind].names ?? TWO;
-export const speciesOf = (kind) => KINDS[kind].species ?? KINDS[kind].trio ?? 1;
-export const freely = (kind, moving) => ({ open: true, names: voicesOf(kind), trio: speciesOf(kind), rest: Boolean(KINDS[kind].rest), ...(moving && { moving }) });
-export const placesFreely = (kind, bars) => placesIn(kind, bars) + bars;
-export const movesIn = (kind) => Boolean(KINDS[kind].trio);
+// An imitation, a canon and a fugue have no cantus firmus at all, and all their voices have a rhythm of their own: see js/open-piece.js.
+export const isImitation = (kind) => Object.hasOwn(OPEN, kind);
+export const voicesOf = (kind) => (isImitation(kind) ? namesOf(kind) : KINDS[kind].names ?? TWO);
+export const speciesOf = (kind) => (isImitation(kind) ? 5 : KINDS[kind].species ?? KINDS[kind].trio ?? 1);
+export const freely = (kind, { moving, leads, after, at }) => (isImitation(kind) ? { open: true, imitation: true, kind, ...(leads && { leads, after, at }) } : { open: true, names: voicesOf(kind), trio: speciesOf(kind), rest: Boolean(KINDS[kind].rest), ...(moving && { moving }) });
+export const placesFreely = (kind, bars) => (isImitation(kind) ? voicesOf(kind).length * cellsIn(bars) : placesIn(kind, bars) + bars);
+export const movesIn = (kind) => Boolean(KINDS[kind]?.trio);
 // How many places a whole line of this kind has as it is stored: in fifth species one for each eighth note, and in more voices all of yours in a row.
 export function placesIn(kind, bars) {
   const { species, trio, names, rest } = KINDS[kind], each = { 2: 2, 3: 4, 4: 2, 5: 8 }[species ?? trio];

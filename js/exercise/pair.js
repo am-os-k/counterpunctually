@@ -4,11 +4,12 @@ import { pretty, interval } from '../music.js';
 import * as imitation from '../imitation.js';
 import { CLOSES, entriesIn, closesIn } from '../fugue.js';
 import * as melody from '../melody.js';
+import { asWritten } from '../open-piece.js';
 import { cellOf } from '../rhythm.js';
 import { chordKind } from '../trio.js';
 import { el, fill } from '../page.js';
 import { t, words, ui } from '../content.js';
-import { shown, ex, rangeAt, places, voiceNames, shownLine, before, openTest, isGiven, isCopied, under, chordOf, check, guided, state, tied, inFour, sideways } from './open.js';
+import { shown, ex, rangeAt, places, voiceNames, shownLine, before, openTest, isGiven, isCopied, under, chordOf, check, guided, state, tied, inFour, sideways, candidates } from './open.js';
 import { withArticle, lineWords, listed, intervalName, moveName, whyBlocked, markBox, moveText, remarksHere } from './parts.js';
 
 // The staves of an imitation, with the intervals between them. With more than two they are the ones above the lowest note.
@@ -20,8 +21,9 @@ export function pairPicture(l, hidden, marks, copy) {
       const from = now.starts[voice], own = from !== undefined;
       const notes = own ? l.slice(from, from + now.tracks[voice].length) : ex.voices[voice];
       const usual = own ? rangeAt(from) : notes.filter(Boolean), steps = usual.map((n) => n.step);
-      const answer = (own ? ex.answer?.slice(ex.starts[voice], ex.starts[voice] + ex.tracks[voice].length) : notes)?.filter(Boolean);
       const low = Math.min(...steps), high = Math.max(...steps);
+      const middle = ex.open && candidates(ex, from).filter((n) => Math.abs(n.step - (low + high) / 2) <= 2); // without an answer, what lies well for this voice
+      const answer = ex.open ? [...middle, ...notes.filter(Boolean)] : (own ? ex.answer.slice(ex.starts[voice], ex.starts[voice] + ex.tracks[voice].length) : notes).filter(Boolean);
       // Four staves, or three sideways on a phone, stand closer together, with room for the old teacher's notes and yours.
       const used = [...answer, ...notes.filter(Boolean)].map((n) => n.step);
       const room = inFour || (many && sideways.matches) ? [Math.min(...used), Math.max(...used)] : [low, high];
@@ -37,6 +39,7 @@ export function pairPicture(l, hidden, marks, copy) {
 const followAt = (iv, above) => (iv.semitones === 0 ? t('atUnison') : t(above ? 'atAbove' : 'atBelow', { number: withArticle(words.number[iv.number]) }));
 const barsLong = (cells) => t(cells === 8 ? 'oneBar' : cells % 8 ? 'someBarsHalf' : 'someBars', { count: Math.floor(cells / 8) });
 export function imitationTask() {
+  if (ex.open) return openTask();
   if (ex.plan) return fugueTask();
   if (ex.canon) return canonTask();
   const { interval: iv, above, delay, kind } = imitation.imitationIn(ex, ex.sung);
@@ -45,13 +48,17 @@ export function imitationTask() {
 }
 // What the checker recognises in the line: how the second voice follows the first.
 export function recognised(l) {
-  if (ex.plan) return fugueHeard(l);
+  const sung = imitation.sungIn(shown(), l), ex = asWritten(shown(), sung);
+  if (ex.plan) return fugueHeard(ex, sung);
   if (ex.canon) return '';
-  const found = imitation.imitationIn(shown(), imitation.sungIn(shown(), l));
+  const found = imitation.imitationIn(ex, sung);
   if (!found || found.count < 2) return '';
   const values = { follow: voiceNames[1 - ex.lead], at: followAt(found.interval, found.above), after: barsLong(found.delay), count: found.count, kind: ui.imitationKinds[found.kind] };
   return t(found.count < ex.aim && !found.why ? 'copySoFar' : 'copyFound', values) + (found.count >= imitation.LEAST ? ' ' + t(found.strict ? 'copyStrict' : 'copyFree') : '');
 }
+
+// A piece of your own: every staff is empty.
+const openTask = () => (ex.canon ? t('canonOpenTask', canonValues()) : t(ex.plan ? 'fugueOpenTask' : 'imitationOpenTask'));
 
 // In a canon you write the voice that leads, and the other one copies it by itself.
 const canonValues = () => {
@@ -59,6 +66,7 @@ const canonValues = () => {
   return { lead: voiceNames[ex.lead], follow: voiceNames[1 - ex.lead], at: followAt(iv, above), after: barsLong(delay) };
 };
 export function canonTask() {
+  if (ex.open) return openTask();
   const { free, from, to } = ex.canon, barAt = (cell) => cell / 8 + 1, end = ex.cantus.length;
   const values = { ...canonValues(), from: barAt(from), to: barAt(to) - 1, free: barAt(free), end };
   return [t('canonTask', values), t(to < Infinity ? 'canonJoin' : from ? 'canonGoOn' : 'canonOpening', values), free < Infinity ? t(values.free === end ? 'canonLast' : 'canonFree', values) : to < Infinity ? '' : t('canonOpen', values)].filter(Boolean).join(' ');
@@ -73,6 +81,7 @@ export function copiedFrom(i) {
 
 // The same for a fugue: where the theme comes in, and where the voices close.
 export function fugueTask() {
+  if (ex.open) return openTask();
   const { plan } = ex;
   if (plan.many) return partTask();
   const follow = 1 - ex.lead;
@@ -95,8 +104,8 @@ function partTask() {
   return `${t(all ? 'fuguePartAll' : plan.round === 1 ? 'fuguePartFirst' : 'fuguePartLater', values)} ${t(plan.last ? 'fuguePartEnd' : 'fuguePartStop', values)}`;
 }
 // Each time that the whole theme is heard, and in a whole fugue the closes too.
-function fugueHeard(l) {
-  const { plan } = ex, sung = imitation.sungIn(shown(), l), barAt = (cell) => Math.floor(cell / 8) + 1;
+function fugueHeard({ plan }, sung) {
+  const barAt = (cell) => Math.floor(cell / 8) + 1;
   const entries = entriesIn(plan, sung).map(({ voice, start }) => t('fugueEntry', { voice: voiceNames[voice], bar: barAt(start) }));
   if (!entries.length) return '';
   const closes = plan.whole ? closesIn(sung).map(({ cell, letter }) => t('fugueCloseIn', { note: letter, bar: barAt(cell) })) : [];
@@ -121,7 +130,7 @@ export function pairParts(i, heading, back) {
   const mistakes = guided() || state.result || state.view !== 'mine' ? marks.mistakes.filter(here) : [];
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
   if (!marks.mistakes.some(here)) {
-    const inCopy = voice !== ex.lead && imitation.copied(shown(), l).own.includes(i);
+    const inCopy = voice !== asWritten(shown(), imitation.sungIn(shown(), l)).lead && imitation.copied(shown(), l).own.includes(i);
     parts.push(el('p', '', !others.length ? t(many ? 'singsAloneMany' : 'singsAlone') : clash ? t(tied(l, i) || !at ? 'heldPair' : 'passingPair', { anInterval: withArticle(intervalName(clash)) }) : many && chord.every(Boolean) ? fill(words.chord[chordKind(chord)], { notes: [...new Set([...chord].reverse().map(pretty))].join(', ') }) : !iv ? t('lowestHere') : t('goodInterval', { anInterval: withArticle(intervalName(iv)), kind: words.kind[iv.kind] }),
       from && !tied(l, i) ? ' ' + moveText(from, n, i) : ''), inCopy ? el('p', 'copy', ex.canon ? copiedFrom(i) : t(ex.plan ? 'inTheme' : 'inCopy')) : '');
   }

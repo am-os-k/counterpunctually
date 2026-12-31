@@ -3,8 +3,10 @@
 import { note } from './music.js';
 import { cellOf, rhythmOf, tiesOf, withCuts, REST } from './rhythm.js';
 import { makeExercise as inTwoVoices, fromRow } from './florid.js';
-import { makeExercise as inMoreVoices } from './trio.js';
+import { makeExercise as inMoreVoices, withPlaces } from './trio.js';
 import { makeExercise as makeFree } from './free.js';
+import { makeExercise as makeImitation, fromRow as fromVoices } from './free-voices.js';
+import { isImitation } from './practice.js';
 import { fromRow as fromRows } from './trio5.js';
 import { exercisesOf } from './works.js';
 
@@ -25,6 +27,7 @@ function inTwo(w, e) {
 export function pictureOf(w) {
   if (w.kind === 'cantus') return { notes: w.cantus };
   const e = exercisesOf(w).at(-1);
+  if (isImitation(w.kind)) return imitated(w, e);
   if (w.free) return e.names.length === 2 ? inTwo(w, e) : inMore(w, e);
   if (e.voices) return inMore(w, e);
   const two = { cantus: e.cantus, below: w.position === 'below' };
@@ -33,6 +36,10 @@ export function pictureOf(w) {
   return { ...two, notes: line.map(nameOf), rhythm: rhythmOf(slots), start: cellOf(slots[0]), tied: tiesOf(slots, line) };
 }
 
+function imitated(w, e) {
+  const open = makeImitation({ ...e, bars: w.bars, ended: true }), { slots, line } = fromVoices(open, rowOf(w)), ex = withPlaces(open, slots);
+  return { imitated: { ...ex, answer: line, voices: ex.names.map((_, v) => line.slice(ex.starts[v], ex.starts[v] + ex.tracks[v].length)) }, voices: Object.fromEntries(ex.names.map((name) => [name, ''])) };
+}
 function inMore(w, e) {
   const ex = w.free ? makeFree({ ...e, bars: w.bars, ended: true }) : inMoreVoices(e), { slots, line } = e.trio === 5 ? fromRows(ex, rowOf(w)) : { slots: ex.slots, line: w.line.map(note) };
   const mine = (voice) => slots.flatMap((slot, i) => (slot.voice === voice ? i : [])), at = mine(ex.moving);

@@ -7,7 +7,7 @@ import * as melody from '../melody.js';
 import { cellOf, sizeOf, fitting, dotted } from '../rhythm.js';
 import {
   state, blocked, line, places, myPlaces, mixed, finding, isFree, isGiven, isRest, before, onStaff, rangeAt, guided, judge, mine,
-  candidates, isOpen, isEnded, inChorale, trio, barOf, ex, under, tied, shownLine, openAt, openNotes, check, chosen,
+  candidates, isOpen, isEnded, freeVoices, inChorale, trio, barOf, ex, under, tied, shownLine, openAt, openNotes, check, chosen,
 } from './open.js';
 
 // Your line as it will be when you write in this bar.
@@ -57,7 +57,9 @@ const bassFirst = (i) => inChorale && places()[i].voice === 3; // as Bach taught
 export function emptyPlaces() {
   const empty = [...line().keys()].filter((i) => !line()[i] && !isRest(i) && !isGiven(i)); // the copy in a canon fills itself
   const last = isEnded() ? Infinity : ex.cantus.length; // the last bar is there to show that it goes on
-  if (isOpen) return empty.filter((i) => barOf(i) < last).sort((a, b) => startOf(a) - startOf(b) || (places()[a].voice === ex.moving) - (places()[b].voice === ex.moving));
+  // In an imitation a voice that hasn't come in yet waits until you say so.
+  const isSilent = (i) => freeVoices && !line().some((n, k) => n && places()[k].voice === places()[i].voice);
+  if (isOpen) return empty.filter((i) => barOf(i) < last).sort((a, b) => isSilent(a) - isSilent(b) || startOf(a) - startOf(b) || (places()[a].voice === ex.moving) - (places()[b].voice === ex.moving));
   if (chosen.piece) return mixed && trio ? empty.sort((a, b) => (places()[b].voice === ex.moving) - (places()[a].voice === ex.moving)) : empty;
   return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || (places()[b].length === 1) - (places()[a].length === 1) || places()[a].at - places()[b].at || bassFirst(b) - bassFirst(a)) : empty; // the whole note first
 }

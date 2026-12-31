@@ -19563,7 +19563,9 @@
      "rule": "One voice begins alone",
      "id": "im-alone",
      "text": "The second voice waits in a rest until the melody has begun. It may wait one bar or several.",
-     "marks": [],
+     "marks": [
+      "imAlone"
+     ],
      "examples": [
       {
        "good": true,
@@ -20139,6 +20141,20 @@
    "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
    "list": true
   },
+  "imitation-own": {
+   "title": "A piece of your own",
+   "intro": "Here both voices are yours, and any of them can begin. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "imitation"
+   }
+  },
+  "imitation-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Here both voices are yours, and any of them can begin. Nothing is marked until you say that the piece is complete.",
+   "compose": {
+    "kind": "imitation"
+   }
+  },
   "imitation-real": {
    "title": "In real music: Bach’s first Invention",
    "intro": "Around 1720 Johann Sebastian Bach began to write short pieces for two voices, to teach his son and his pupils to play and to compose. He called them Inventions. The first one grows almost entirely out of imitation.",
@@ -20568,7 +20584,8 @@
      "id": "fg-answer",
      "text": "If the theme begins on the first note of the mode, the answer begins on the fifth. If the theme begins on the fifth, the answer begins on the first note.",
      "marks": [
-      "fgStart"
+      "fgStart",
+      "fgFirst"
      ],
      "examples": [
       {
@@ -20703,7 +20720,8 @@
      "id": "fg-fifth",
      "text": "The two leaps share the octave of the mode. If one voice leaps from the first note to the fifth, the other leaps from the fifth to the first note. The next notes then follow the theme again.",
      "marks": [
-      "fgStep"
+      "fgStep",
+      "fgLate"
      ],
      "examples": [
       {
@@ -21289,6 +21307,20 @@
    "title": "All the rules together",
    "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
    "list": true
+  },
+  "fugue2-own": {
+   "title": "A piece of your own",
+   "intro": "Here both voices are yours, with a theme of your own. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "fugue2"
+   }
+  },
+  "fugue2-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Here both voices are yours, with a theme of your own. Nothing is marked until you say that the piece is complete.",
+   "compose": {
+    "kind": "fugue2"
+   }
   },
   "fugue2-more": {
    "title": "Further practice",
@@ -22420,6 +22452,20 @@
    "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
    "list": true
   },
+  "fugue3-own": {
+   "title": "A piece of your own",
+   "intro": "Here all three voices are yours, with a theme of your own. A short fugue is enough: every voice sings the theme once, and then they close. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "fugue3"
+   }
+  },
+  "fugue3-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Here all three voices are yours, with a theme of your own. A short fugue is enough: every voice sings the theme once, and then they close. Nothing is marked until you say that the piece is complete.",
+   "compose": {
+    "kind": "fugue3"
+   }
+  },
   "fugue3-more": {
    "title": "Further practice",
    "intro": "“Practise the other modes by yourself”, says Fux. Every passage here has an answer by him or by Bellermann, and yours doesn’t have to look like it.",
@@ -23064,6 +23110,20 @@
    "title": "All the rules together",
    "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples, and what you learned with three voices still holds.",
    "list": true
+  },
+  "fugue4-own": {
+   "title": "A piece of your own",
+   "intro": "Here all four voices are yours, with a theme of your own. A short fugue is enough: every voice sings the theme once, and then they close. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "fugue4"
+   }
+  },
+  "fugue4-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Here all four voices are yours, with a theme of your own. A short fugue is enough: every voice sings the theme once, and then they close. Nothing is marked until you say that the piece is complete.",
+   "compose": {
+    "kind": "fugue4"
+   }
   },
   "fugue4-more": {
    "title": "Further practice",
@@ -26935,6 +26995,20 @@
    "title": "All the rules together",
    "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
    "list": true
+  },
+  "canon-own": {
+   "title": "A piece of your own",
+   "intro": "Here you write a whole canon. You choose who leads, and how the other voice follows. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "canon"
+   }
+  },
+  "canon-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Here you write a whole canon. You choose who leads, and how the other voice follows. Nothing is marked until you say that the piece is complete.",
+   "compose": {
+    "kind": "canon"
+   }
   },
   "canon-more": {
    "title": "Further practice",

@@ -75,6 +75,10 @@
   "imStill": {
    "title": "Both voices stand still",
    "why": "For more than a whole bar nothing new sounds. Let one voice move while the other holds."
+  },
+  "imAlone": {
+   "title": "Nobody sings alone",
+   "why": "One voice begins by itself, so that the listener learns the melody before another voice takes it up. Let this voice come in later."
   }
  },
  "reasons": {
@@ -88,7 +92,8 @@
   "imHidden": "Both voices go the same way into a perfect interval",
   "imClose": "A close without the major sixth or minor third",
   "imEnd": "The last interval is not a unison or octave",
-  "imTurn": "A dissonance that turns back"
+  "imTurn": "A dissonance that turns back",
+  "imAlone": "No voice begins alone"
  },
  "place": {},
  "teacher": {}

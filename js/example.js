@@ -39,6 +39,7 @@ function newSounds() {
 // tied: for each place whether its note is held over from the one before, when the rhythm alone doesn't say it.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // swap: the line also stands on the other side of the cantus, an octave away, and a button plays that version. "swapBars" has the notes that are red there.
+// imitated: an imitation of your own as js/work-picture.js makes it, in place of the voices.
 // firstBar: the number of the first bar, for a passage from the middle of a piece.
 // onPick(moment): told where you clicked, for a question about the music. In imitation, answer(moments) then colours the notes that begin or are held over there and shows the intervals.
 // With voices written as in js/pieces.js it is real music for three or more free voices. There answer(moments, voices) colours those voices
@@ -46,9 +47,9 @@ function newSounds() {
 // colour(spans) marks a melody that comes back, as in placesIn of js/pieces.js. clear() takes the colours away again.
 // Returns { node, draw, play, controls, answer, clear, score, clefs }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, asked, clefs, turns, onPick = () => {} }) {
+export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, clefs, turns, onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
-  const pair = !figures && voices && typeof Object.values(voices)[0] === 'string' && (voices.upper !== undefined || fugue) && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(canon && { canon: { loose: true, ...canon } }), ...(fugue && { fugue }), ...(final && { final }) });
+  const pair = imitated ?? (!figures && voices && typeof Object.values(voices)[0] === 'string' && (voices.upper !== undefined || fugue) && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(canon && { canon: { loose: true, ...canon } }), ...(fugue && { fugue }), ...(final && { final }) }));
   const piece = !pair && typeof voices?.first === 'string' && !hymn && pieces.readPiece(voices);
   const quick = Boolean(hymn || (piece && piece.slots.some((s) => s.length < 0.125))); // the beat is a quarter note, not a half
   const free = pair || hymn || piece; // the voices have a rhythm of their own

@@ -1714,7 +1714,8 @@
      "imitation-bellermann-fifth-2",
      "imitation-bellermann-fourth-2",
      "imitation-fux-seventh",
-     "imitation-fux-fifth"
+     "imitation-fux-fifth",
+     "imitation-own"
     ]
    },
    {
@@ -1723,7 +1724,8 @@
      "imitation-mixed-2",
      "imitation-mixed-3",
      "imitation-bellermann-second-2",
-     "imitation-fux-fourth-both"
+     "imitation-fux-fourth-both",
+     "imitation-own-test"
     ]
    },
    {
@@ -1830,7 +1832,8 @@
      "fugue2-theme-bellermann-c-7",
      "fugue2-fux-g-1",
      "fugue2-fux-g-2",
-     "fugue2-fux-g-3"
+     "fugue2-fux-g-3",
+     "fugue2-own"
     ]
    },
    {
@@ -1839,7 +1842,8 @@
      "fugue2-mixed-2",
      "fugue2-mixed-3",
      "fugue2-theme-bellermann-d-4",
-     "fugue2-fux-c-1"
+     "fugue2-fux-c-1",
+     "fugue2-own-test"
     ]
    },
    {
@@ -1992,7 +1996,8 @@
     "items": [
      "fugue3-fux-d-1",
      "fugue3-fux-g-1",
-     "fugue3-fux-f-3"
+     "fugue3-fux-f-3",
+     "fugue3-own"
     ]
    },
    {
@@ -2000,7 +2005,8 @@
     "items": [
      "fugue3-mixed-1",
      "fugue3-fux-e-1",
-     "fugue3-fux-g-3"
+     "fugue3-fux-g-3",
+     "fugue3-own-test"
     ]
    },
    {
@@ -2102,7 +2108,8 @@
     "items": [
      "fugue4-fux-d-1",
      "fugue4-fux-e-1",
-     "fugue4-fux-f-3"
+     "fugue4-fux-f-3",
+     "fugue4-own"
     ]
    },
    {
@@ -2110,7 +2117,8 @@
     "items": [
      "fugue4-mixed-1",
      "fugue4-fux-f-1",
-     "fugue4-fux-d-3"
+     "fugue4-fux-d-3",
+     "fugue4-own-test"
     ]
    },
    {
@@ -2265,14 +2273,16 @@
     "id": "practice",
     "items": [
      "canon-bellermann-unison",
-     "canon-cherubini-join"
+     "canon-cherubini-join",
+     "canon-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "canon-mixed-1",
-     "canon-fux-sixth"
+     "canon-fux-sixth",
+     "canon-own-test"
     ]
    },
    {

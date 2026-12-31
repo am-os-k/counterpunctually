@@ -13,6 +13,7 @@ import * as three5 from '../trio5.js';
 import * as four from '../quartet.js';
 import * as four2 from '../quartet2.js';
 import * as free from '../free.js';
+import * as freeVoiced from '../free-voices.js';
 import * as imitation from '../imitation.js';
 import * as harmony from '../harmony.js';
 import * as melody from '../melody.js';
@@ -32,7 +33,8 @@ export const chosen = await openItem(isExercise, here.find((e) => e.id === store
 
 export const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
 // A piece of your own without a cantus firmus grows while you write, and then this changes. See "A piece that grows" below.
-export let ex = drill ? drill.ex : chosen.open ? free.makeExercise(chosen) : chosen.notes || chosen.blank ? melody.makeMelody(chosen) : (chosen.figures ? harmony : chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
+const growing = chosen.imitation ? freeVoiced : free; // the rules for that
+export let ex = drill ? drill.ex : chosen.open ? growing.makeExercise(chosen) : chosen.notes || chosen.blank ? melody.makeMelody(chosen) : (chosen.figures ? harmony : chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
 export const inFour = ex.names === three.FOUR;
 // Imitation and fugues: two, three or four voices that all have a rhythm of their own. For the screen that is a third kind of exercise in more voices.
 export const freeVoices = Boolean(ex.imitation);
@@ -41,7 +43,7 @@ const onlyTwo = (freeVoices || isOpen) && ex.names.length === 2;
 // A line of a chorale over a figured bass. The voices have a note on each beat, and a bar has three or four of them.
 export const inChorale = Boolean(ex.harmony);
 export const voiceNames = inFour ? ui.fourVoiceNames : onlyTwo ? [ui.voiceNames[0], ui.voiceNames[2]] : ui.voiceNames;
-export const threeRules = isOpen ? free : freeVoices ? imitation : inChorale ? harmony : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
+export const threeRules = isOpen ? growing : freeVoices ? imitation : inChorale ? harmony : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
 // A melody by itself and each species have their own rules.
 export const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 // The note on this line or space, as the key signature has it.
@@ -120,7 +122,7 @@ export function unpack(mode, stored) {
 export const waits = (row, of = ex) => (mixed ? florids.waits(of, row) : row);
 export const pack = (mode, line) => (mixed ? florids.toRow(laid(rhythms[mode], exOf(mode)), line) : line);
 // The stored names, with ex.given in their places, become notes again.
-const fromNames = (names) => names.map((n, i) => ex.given?.[i] ?? (n === REST.name ? REST : n ? note(n) : null));
+const fromNames = (names) => names.map((n, i) => (isOpen ? null : ex.given?.[i]) ?? (n === REST.name ? REST : n ? note(n) : null));
 // Where the notes of a line begin and end, and which are held over.
 const shapeOf = (slots, line) => JSON.stringify([slots, tiesOf(slots, line)]);
 
@@ -131,9 +133,9 @@ const shapeOf = (slots, line) => JSON.stringify([slots, tiesOf(slots, line)]);
 const grown = {};
 const exOf = (mode) => grown[mode] ?? ex;
 export const isEnded = () => !isOpen || Boolean(ex.ended);
-export const barsWritten = () => free.written(laid(myPlaces()), line());
+export const barsWritten = () => growing.written(laid(myPlaces()), line());
 // The piece as it would be with this many bars, and as it is now.
-export const pieceWith = (bars, ended) => free.resized(laid(myPlaces()), line(), bars, ended);
+export const pieceWith = (bars, ended) => growing.resized(laid(myPlaces()), line(), bars, ended);
 export const pieceNow = () => ({ ex: laid(myPlaces()), line: line() });
 export function takePiece({ ex: next, line }) {
   const { voice, bar, at } = myPlaces()[Math.min(state.selected, myPlaces().length - 1)];
@@ -143,11 +145,14 @@ export function takePiece({ ex: next, line }) {
   const here = (last) => next.slots.findLastIndex((s) => s.voice === voice && (s.bar < last || (s.bar === last && s.at <= at)));
   state.selected = state.explain = Math.max(0, here(Math.min(bar, next.cantus.length - 1)));
 }
+export const barsNeeded = (count = 0) => (freeVoices ? freeVoiced.barsFor(ex, count) : free.barsFor(count));
+// In a canon the copy has to come in before the piece can end.
+export const shortest = () => (ex.canon ? freeVoiced.shortest(ex) : 3);
 export const setPiece = (before) => (ex = grown[mode] = before);
 // Two empty bars wait behind your last note. Only when you write in the last one of them a bar comes behind it first.
 export function keepRoom(writing = false) {
   if (isEnded() || state.view !== 'mine') return;
-  const bars = Math.max(free.barsFor(barsWritten()), myPlaces()[state.selected].bar + (writing ? 2 : 1));
+  const bars = Math.max(barsNeeded(barsWritten()), myPlaces()[state.selected].bar + (writing ? 2 : 1));
   if (bars !== ex.cantus.length) takePiece(pieceWith(bars, false));
 }
 
@@ -155,8 +160,8 @@ const saved = store.get('lines.' + ex.id, {});
 export const lines = {}; // one separate line for each mode
 for (const mode of ['guided', 'practice', 'test']) {
   const names = saved[mode] ?? chosen.written?.[mode], { cuts } = (saved[mode] ? saved : chosen.written) ?? {}; // a piece from "Your work" brings its notes along
-  const bars = isOpen && Array.isArray(names) && free.barsOf(ex, names.length);
-  if (isOpen) grown[mode] = free.makeExercise({ ...chosen, ...(bars && { bars, ended: Boolean(cuts?.ended?.[mode]) }) });
+  const bars = isOpen && Array.isArray(names) && growing.barsOf(ex, names.length);
+  if (isOpen) grown[mode] = growing.makeExercise({ ...chosen, ...(bars && { bars, ended: Boolean(cuts?.ended?.[mode]) }) });
   unpack(mode, Array.isArray(names) && (isOpen ? bars : names.length === LENGTH) ? waits(withCuts(fromNames(names), cuts?.[mode]), exOf(mode)) : emptyLine());
 }
 if (isOpen) ex = grown[mode];

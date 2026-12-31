@@ -39,6 +39,14 @@
   "fgTight": {
    "title": "The entries don’t come closer",
    "why": "After the first round, let the second voice come in sooner than it did there. Bellermann finds it good, but doesn’t ask for it."
+  },
+  "fgFirst": {
+   "title": "An unusual first note",
+   "why": "The themes by Fux and Bellermann in this course all begin on the first or the fifth note of the mode. That makes the mode clear at once, and it tells the next voice where to answer."
+  },
+  "fgLate": {
+   "title": "The answer changes late",
+   "why": "An answer may change from the fifth to the fourth, or back. In the themes by Fux and Bellermann in this course that happens within the first three notes, so that the rest of the theme stays the same."
   }
  },
  "reasons": {
@@ -48,7 +56,9 @@
   "fgRhythm": "The theme has lost its rhythm",
   "fgIdle": "A voice comes back from a rest without the theme",
   "fgClose": "The close is on the wrong note",
-  "imForeign": "A sharp or flat that doesn’t belong here"
+  "imForeign": "A sharp or flat that doesn’t belong here",
+  "fgFirst": "The theme begins on an unusual note",
+  "fgLate": "The answer changes too late"
  },
  "place": {},
  "teacher": {

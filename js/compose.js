@@ -4,7 +4,8 @@ import { el, link, addressOf } from './page.js';
 import { ui, t, mine, byId, titleOf, noCloseText } from './content.js';
 import { makeExample } from './example.js';
 import { noClose } from './mine.js';
-import { KINDS, placesFor, movesIn, lineTo, voicesOf, speciesOf } from './practice.js';
+import { KINDS, placesFor, movesIn, lineTo, voicesOf, speciesOf, isImitation } from './practice.js';
+import { OPEN } from './open-piece.js';
 import { works, isFinished, beginWork, exercisesOf, partToWrite, MODES } from './works.js';
 
 export const openPart = (w) => 'exercise.html?exercise=' + partToWrite(w);
@@ -24,6 +25,7 @@ export function composeSections(page, examples) {
   const going = here.length ? [el('h2', '', ui.pieceHere), el('div', 'exercise-buttons', ...here.map(row))] : [];
 
   const mode = choice(ui.pieceMode, MODES.map((final) => [final, ui.modeNames[final]]), 'D');
+  if (isImitation(kind)) return [...going, el('h2', '', ui.pieceNew), ...imitative(kind, mode, here.length, begin)];
   const faster = movesIn(kind) || speciesOf(kind) > 1 ? choice(ui.pieceMoving[speciesOf(kind)], voicesOf(kind).map((name) => [name, t(name)]), voicesOf(kind)[0]) : null;
   const button = el('button', here.length ? '' : 'main', ui.pieceBegin);
   button.onclick = () => begin({ free: true, final: mode.list.value, moving: faster?.list.value });
@@ -44,6 +46,17 @@ export function composeSections(page, examples) {
   };
   show(0);
   return [...going, el('h2', '', ui.pieceNew), el('div', 'segments ways', ...buttons), freely, against];
+}
+
+// An imitation or a fugue begins with empty staves and nothing else. Of a canon you say first who leads, and where and when the copy follows.
+function imitative(kind, mode, isLater, begin) {
+  const { after, at } = OPEN[kind];
+  const leads = at && choice(ui.canonLeads, voicesOf(kind).map((name) => [name, t(name)]), voicesOf(kind)[0]);
+  const wait = at && choice(ui.canonAfter, after.map((cells) => [cells, ui.canonWaits[cells]]), 8);
+  const far = at && choice(ui.canonAt, ui.canonSteps.map((name, steps) => [steps, name]), 4);
+  const button = el('button', isLater ? '' : 'main', ui.pieceBegin);
+  button.onclick = () => begin({ free: true, final: mode.list.value, ...(at && { leads: leads.list.value, after: Number(wait.list.value), at: (leads.list.value === 'upper' ? -1 : 1) * Number(far.list.value) || 0 }) });
+  return [el('p', '', at ? ui.pieceCanonHow : ui.pieceImitationHow), el('div', 'fields', mode.node, ...(at ? [leads.node, far.node, wait.node] : []), button)];
 }
 
 // Your melodies, each one once, with the voices to choose for them.

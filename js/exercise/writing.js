@@ -1,7 +1,6 @@
 // Everything that changes your line or goes to another place in it, and the answers you give in "Find the mistakes".
 
 import { fromStep, note, fromMidi } from '../music.js';
-import { LEAST } from '../free.js';
 import * as imitation from '../imitation.js';
 import * as harmony from '../harmony.js';
 import { sizeOf, dotted, roomAt, cellOf, REST } from '../rhythm.js';
@@ -15,7 +14,7 @@ import { copiedFrom } from './pair.js';
 import {
   state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, freeVoices, guided, mine,
   mixed, florids, unpack, waits, pack, asStored, saveLines, saveRepair, lineWithMistakes, passed, tied, finding, isGiven, isCopied, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
-  onStaff, check, chosen, act, isOpen, isEnded, keepRoom, pieceWith, pieceNow, takePiece, barsWritten, setPiece,
+  onStaff, check, chosen, act, isOpen, isEnded, keepRoom, pieceWith, pieceNow, takePiece, barsWritten, setPiece, barsNeeded, shortest,
 } from './open.js';
 import { cellHere, placeAt, canWrite, lengthHere, withDot, tieHere, endAt, emptyPlaces, startOf, hasOwnNotes, activeBar, nearby } from './line.js';
 import { score } from './picture.js';
@@ -220,7 +219,7 @@ export function undo() {
 export function clear() {
   if (!hasOwnNotes()) return;
   remember(); // so that Undo brings it back
-  if (isOpen) takePiece(pieceWith(LEAST, false));
+  if (isOpen) takePiece(pieceWith(barsNeeded(), false));
   unpack(mode, emptyLine());
   state.selected = state.explain = emptyPlaces()[0] ?? 0;
   state.result = null;
@@ -321,7 +320,7 @@ export function runCheck() {
 export function endHere() {
   if (blocked()) return;
   const before = pieceNow(), { selected } = state, bars = barsWritten();
-  if (bars < 3) return notify(t('endTooSoon'));
+  if (bars < shortest()) return notify(t('endTooSoon', { bars: shortest() }));
   remember();
   takePiece(pieceWith(bars, true));
   const empty = emptyPlaces();

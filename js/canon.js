@@ -18,7 +18,7 @@ export const planCanon = ({ free = Infinity, from = 1, to = Infinity, loose = fa
 });
 
 // The same note in the other voice. At the unison and the octave it is exact, and anywhere else it stays in the scale.
-const moved = (ex, { step, alter, on, again, held }) => ({
+export const moved = (ex, { step, alter, on, again, held }) => ({
   ...(ex.canon.steps % 7 ? inKey(ex.signature, step + ex.canon.steps) : fromStep(step + ex.canon.steps, alter)),
   ...(on && { on }), ...(again && { again }), ...(held && { held }),
 });

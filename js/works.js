@@ -3,9 +3,10 @@
 // Each is stored under "work.<id>":
 //   { kind, item, made, name, final, bars, position, moving, cantus, line, cuts, modes, finished }
 // kind: "cantus" for a melody by itself, or one of the KINDS in practice.js: 1 to 5 for the species in two voices, "trio" to
-// "trio5" in three, "quartet" to "quartet5" in four.
+// "trio5" in three, "quartet" to "quartet5" in four. "imitation", "canon" and "fugue2" to "fugue4" are the ones in js/open-piece.js.
 // item: the page or exercise of the course where it began. final: the last note of the mode. bars: how many.
 // free: true for a piece without a cantus firmus. Then the line has all voices, from the top down, and bars is known when it is finished.
+// leads, after, at: only for a canon: the voice that begins, how many eighth notes later the copy follows, and how many steps higher or lower.
 // position: the second voice is "above" or "below" the cantus firmus. In more voices it is the voice that has the cantus firmus,
 // and moving is the one with more than one note in a bar.
 // cantus, line: the notes as they were when they had no mistake, or null. The line has all the other voices, one after the other,
@@ -17,7 +18,8 @@
 
 import { store, allEntries } from './store.js';
 import { note } from './music.js';
-import { KINDS, placesFor, placesIn, movesIn, lineTo, voicesOf, speciesOf, freely, placesFreely } from './practice.js';
+import { KINDS, placesFor, placesIn, movesIn, lineTo, voicesOf, speciesOf, freely, placesFreely, isImitation } from './practice.js';
+import { OPEN } from './open-piece.js';
 
 const START = 'work.';
 const HOME = { D: 'D4', E: 'E4', F: 'F4', G: 'G3', A: 'A3', C: 'C4' }; // where a new melody has its home note
@@ -28,9 +30,11 @@ export const lengthsFor = (kind) => Array.from({ length: KINDS[kind].names ? 9 :
 const areNotes = (names, count) => Array.isArray(names) && names.length === count && names.every((name) => /^[A-G][#b]?\d$/.test(name));
 // Only what this version can show. A newer one may have more kinds: those stay stored and synced.
 const isWork = (w) => Boolean(w) && typeof w.item === 'string' && w.final in HOME && w.bars >= 3 && w.bars <= 99
-  && (w.cantus == null || areNotes(w.cantus, w.bars)) && (w.kind === 'cantus' || (Object.hasOwn(KINDS, w.kind) && w.kind !== 'swap' && isLine(w)));
-function isLine({ kind, bars, free, position, moving, line }) {
-  if (free) return (speciesOf(kind) === 1 || voicesOf(kind).includes(moving)) && (line == null || areNotes(asNotes(kind, line), placesFreely(kind, bars)));
+  && (w.cantus == null || areNotes(w.cantus, w.bars)) && (w.kind === 'cantus' || (typeof w.kind !== 'object' && ((isImitation(w.kind) && w.free) || (Object.hasOwn(KINDS, w.kind) && w.kind !== 'swap')) && isLine(w)));
+const isCanon = ({ kind, leads, after, at }) => voicesOf(kind).includes(leads) && OPEN[kind].after.includes(after) && Number.isInteger(at) && Math.abs(at) <= 7;
+function isLine(w) {
+  const { kind, bars, free, position, moving, line } = w;
+  if (free) return (isImitation(kind) ? !OPEN[kind].at || isCanon(w) : speciesOf(kind) === 1 || voicesOf(kind).includes(moving)) && (line == null || areNotes(asNotes(kind, line), placesFreely(kind, bars)));
   const places = placesFor(kind);
   if (!places.includes(position) || (movesIn(kind) && (!places.includes(moving) || moving === position))) return false;
   if (line == null) return true;
@@ -52,9 +56,9 @@ export const saveWork = ({ id, ...work }) => store.set(START + id, work);
 export const removeWork = ({ id }) => store.remove(START + id); // its lines stay, for when you put it back
 
 // A new piece. cantus: a melody that you wrote before, or nothing.
-export function beginWork({ kind, item, final, bars = 3, free, position, moving, cantus = null }) {
+export function beginWork({ kind, item, final, bars = 3, free, position, moving, leads, after, at, cantus = null }) {
   const made = Date.now(), id = 'p' + made.toString(36);
-  saveWork({ id, kind, item, made, final, bars, free, position, moving, cantus, line: null });
+  saveWork({ id, kind, item, made, final, bars, free, position, moving, leads, after, at, cantus, line: null });
   return id;
 }
 // The address of the voice that is still to be written, or of the last one.
@@ -73,7 +77,7 @@ export function exercisesOf(w) {
   const both = { mine: true, piece: w.id, item: w.item, final: w.final, name: w.name };
   const help = (voice) => ({ opens: w.modes?.[voice], written: w[voice] ? { [w.modes?.[voice] ?? 'guided']: w[voice], cuts: { [w.modes?.[voice] ?? 'guided']: voice === 'line' ? w.cuts : undefined, ...(w.free && { ended: { [w.modes?.[voice] ?? 'guided']: true } }) } } : undefined });
   const home = w.cantus?.at(-1) ?? HOME[w.final], id = 'piece-' + w.id;
-  if (w.free) return [{ ...both, id, ...freely(w.kind, w.moving), ...help('line') }];
+  if (w.free) return [{ ...both, id, ...freely(w.kind, w), ...help('line') }];
   return [
     { ...both, id: id + '-cantus', blank: 'all', home, bars: w.bars, range: rangeOf(home, w.cantus), ...help('cantus'), ...(w.kind !== 'cantus' && { next: id }) },
     ...(w.kind !== 'cantus' && w.cantus ? [{ ...both, id, ...lineTo(w.kind, w.cantus, w.position, w.moving), ...help('line') }] : []),
