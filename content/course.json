@@ -2067,7 +2067,8 @@
       "fugue3-5",
       "fugue3-6",
       "fugue3-7",
-      "fugue3-mixed-2"
+      "fugue3-mixed-2",
+      "fugue3-by-beethoven-2"
      ]
     }
    }
@@ -2100,7 +2101,8 @@
      "fugue4-1",
      "fugue4-2",
      "fugue4-3",
-     "fugue4-4"
+     "fugue4-4",
+     "fugue4-by-beethoven-1"
     ]
    },
    {
@@ -2149,7 +2151,10 @@
      ],
      "mistakes": [
       "fugue4-5",
-      "fugue4-6"
+      "fugue4-6",
+      "fugue4-by-beethoven-2",
+      "fugue4-by-beethoven-3",
+      "fugue4-by-beethoven-4"
      ]
     }
    }
