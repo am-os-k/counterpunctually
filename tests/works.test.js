@@ -126,8 +126,9 @@ function written(rules, ex) {
     let open = [];
     for (const size of mixed ? [4, 2, 1] : [0]) {
       if (mixed) ex = { ...ex, size };
-      open = rules.openAt ? rules.openAt(ex, line, i) : rules.openNotes(ex, line)[i];
-      if (rules === trio5) open = open.filter((n) => !rules.judge(ex, line, i, n).weak.some((m) => m.id === 'notSure5')); // that one isn't green
+      if (rules === trio5) { // only the green ones, not those with an unclear way on
+        open = rules.candidates(ex, i).filter((n) => { const { allowed, weak } = rules.judge(ex, line, i, n); return allowed && !weak.some((m) => m.id === 'notSure5'); });
+      } else open = rules.openAt ? rules.openAt(ex, line, i) : rules.openNotes(ex, line)[i];
       if (open.length) break;
     }
     assert.ok(open.length, `${ex.id}, place ${i}: ${line.map((n) => n?.name ?? '.').join(' ')}`);
