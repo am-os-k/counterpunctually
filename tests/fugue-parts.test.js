@@ -69,7 +69,9 @@ test('what Fux adds for more voices is found', () => {
 
 const PLACES = {
   'fugue3-1': 'fgStep 11', 'fugue3-2': 'imResolve 5', 'fugue3-3': 'fgRest 12', 'fugue3-4': 'fgLead 13', 'fugue3-5': 'imParallel 9', 'fugue3-6': 'fgIdle 10', 'fugue3-7': 'fgEnd 13',
-  'fugue3-by-beethoven': 'fgIdle 3, imParallel 4', 'fugue3-mixed-1': 'imParallel 12, fgStep 13', 'fugue3-mixed-2': 'fgStep 5, imResolve 8',
+  'fugue3-by-beethoven': 'fgIdle 3, imParallel 4',
+  'fugue3-by-beethoven-2': 'fgStep 5, fgStep 7',
+  'fugue4-by-beethoven-1': 'imClash 4, imParallel 5', 'fugue4-by-beethoven-2': 'tritoneLeap 3', 'fugue4-by-beethoven-3': 'imClash 2, tritoneLeap 2', 'fugue4-by-beethoven-4': 'imClash 3, imClash 3', 'fugue3-mixed-1': 'imParallel 12, fgStep 13', 'fugue3-mixed-2': 'fgStep 5, imResolve 8',
   'fugue4-1': 'fgStep 11', 'fugue4-2': 'fgIdle 5', 'fugue4-3': 'imResolve 12', 'fugue4-4': 'fgLead 13', 'fugue4-5': 'imParallel 2', 'fugue4-6': 'fgEnd 10', 'fugue4-mixed-1': 'imParallel 5, fgEnd 10',
 };
 test('each exercise with mistakes has the ones it should have, and the old teacher repairs them', () => {

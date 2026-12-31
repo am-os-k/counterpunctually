@@ -82,19 +82,23 @@ function claimed(claims = [], ex, draft, nameOf) {
 
 const atStart = () => ({ found: [], asking: null, said: [], wrong: [], near: null, also: [], fine: null, missed: false, shown: false });
 
-// Both voices can be repaired, whichever of them has the mistake.
+// All voices can be repaired, whichever of them has the mistake. What an old teacher does in his own better version,
+// in the same bar, is no mistake here either.
 function imitationDrill(data, source) {
   const piece = { ...source, id: data.id, write: undefined, whole: true, ...(source.canon && { canon: { ...source.canon, loose: data.loose } }) }; // in a canon the copy is only yours when the mistake is in it
   const right = imitation.makeExercise(piece);
   const { answer: draft, slots, ranges } = imitation.makeExercise({ ...piece, voices: { ...source.voices, ...data.voices } });
   const ex = { ...right, ranges: Object.fromEntries(right.own.map((v) => [v, rangeAround([...right.ranges[v], ...ranges[v]].map(note))])) };
   const allMarks = (line, now) => imitation.check(trio.withPlaces(ex, now), line);
+  const where = (m, now) => `${m.id} ${now[m.bar]?.bar}`;
+  const passed = new Set(data.right ? allMarks(right.answer, right.slots).mistakes.map((m) => where(m, right.slots)) : []);
+  const ours = (mistakes, now) => mistakes.filter((m) => !passed.has(where(m, now)));
   const mistakesIn = (line, now = slots) => {
     const { mistakes, weak } = allMarks(line, now);
-    return [...mistakes, ...weak.filter((m) => data.counts?.includes(m.id))];
+    return [...ours(mistakes, now), ...weak.filter((m) => data.counts?.includes(m.id))];
   };
   const { mistakes, weak } = allMarks(draft, slots);
-  return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft), marks: [...mistakes, ...weak], ...atStart() };
+  return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft), marks: [...ours(mistakes, slots), ...weak], ...atStart() };
 }
 
 // Bach's own version, in his rhythm, with other notes in the two middle voices, or in the ones that "write" lists.

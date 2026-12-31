@@ -47,6 +47,23 @@
   "fugue3-by-beethoven": {
    "fgIdle": "Nottebohm: after the rest in the upper voice the theme should follow. In Albrechtsberger’s version the upper voice doesn’t rest at all.",
    "imParallel": "Nottebohm: open octaves between the outer voices. Albrechtsberger gives the theme to the upper voice, and the lowest one answers."
+  },
+  "fugue3-by-beethoven-2": {
+   "fgStep": "Nottebohm: Beethoven holds the note before the last where the theme should go up a fourth, first in the middle voice and two bars later in the upper one. Albrechtsberger lets both leap, and makes open fifths between the lower voices as he does it."
+  },
+  "fugue4-by-beethoven-1": {
+   "imParallel": "Nottebohm: parallel fifths between the first and the fourth voice.",
+   "imClash": "Nottebohm: two fourths come in on the third beat, and neither is treated correctly. In Albrechtsberger’s version only one voice touches the fourth, passing by step."
+  },
+  "fugue4-by-beethoven-2": {
+   "tritoneLeap": "Nottebohm: the second voice leaps an augmented fourth. Albrechtsberger goes up to A first and comes down to the F sharp by step."
+  },
+  "fugue4-by-beethoven-3": {
+   "imClash": "Nottebohm: the third voice leaps away from a seventh, which may only go on by step. Albrechtsberger gives this voice a rest.",
+   "tritoneLeap": "The leap away from the seventh is also a tritone, F to B."
+  },
+  "fugue4-by-beethoven-4": {
+   "imClash": "Nottebohm: a seventh enters freely on the first beat. In strict writing that is forbidden. Albrechtsberger holds the B over from the bar before."
   }
  }
 }
