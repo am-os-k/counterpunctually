@@ -42,13 +42,13 @@ export const timeOf = (piece, { bar, at }) => piece.measures[bar] + at;
 export const placesAt = (piece, { bar, at }) => piece.tracks.map((slots, v) => piece.starts[v] + slots.findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at)));
 
 // The places to colour for an answer, and the intervals to show there.
-// voices: the ones that the question is about. With two, you see the interval between them, with one none, and else those above the lowest note.
+// voices: the ones that the question is about. With two, you see the interval between them, and with more those above the lowest one.
 export function answerAt(piece, moment, voices = null) {
   const sounding = placesAt(piece, moment), about = voices?.map((name) => piece.names.indexOf(name));
   const noteOf = (v) => piece.answer[sounding[v]];
   const places = about ? about.map((v) => sounding[v]) : sounding.filter((i) => piece.slots[i].bar === moment.bar && piece.slots[i].at === moment.at);
-  if (about?.length === 1) return { places, labels: [] };
-  const heard = (about?.length === 2 ? about : piece.names.map((_, v) => v)).filter(noteOf);
+  const heard = (about ?? []).filter(noteOf);
+  if (heard.length < 2) return { places: places.filter((i) => piece.answer[i]), labels: [] };
   const low = heard.reduce((a, b) => (noteOf(b).midi <= noteOf(a).midi ? b : a));
   const labels = heard.filter((v) => v !== low).map((v) => ({ row: Math.min(v, piece.names.length - 2), label: interval(noteOf(low), noteOf(v)) }));
   return { places: places.filter((i) => piece.answer[i]), labels };

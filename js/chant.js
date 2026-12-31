@@ -59,16 +59,25 @@ export function chantCard({ phrases, signature = 0 }, onPick = () => {}) {
     const widths = syllables.map((s) => Math.max((s.places.length - 1) * STEP + 14, pen.measureText(s.text).width + 4));
     const scale = Math.min(1.35, box.clientWidth / (head + Math.max(...widths) + 12));
     const room = box.clientWidth / scale;
-    // Lines break between syllables.
+    // Lines break between syllables. A phrase that doesn't fit on what is left of a line starts a new one, and a phrase that is
+    // longer than a line is shared out evenly, so that no word is left by itself at the end.
+    const phraseWidth = (p) => syllables.reduce((sum, s, i) => (s.phrase === p ? sum + widths[i] + APART : sum), -APART);
     const lines = [[]];
-    let x = head;
+    let x = head, from = head, share = Infinity; // "from": where this phrase began on this line
     syllables.forEach((s, i) => {
-      const gap = i && syllables[i - 1].phrase !== s.phrase ? BAR : 0;
-      if (lines.at(-1).length && x + gap + widths[i] > room - 4) {
+      const first = !i || syllables[i - 1].phrase !== s.phrase, gap = i && first ? BAR : 0;
+      let over = x + widths[i] > room - 4 || x - from + widths[i] / 2 > share;
+      if (first) {
+        const whole = phraseWidth(s.phrase), parts = Math.ceil(whole / (room - 4 - head));
+        share = parts > 1 ? whole / parts : Infinity;
+        over = x + gap + whole > room - 4;
+      }
+      if (lines.at(-1).length && over) {
         lines.push([]);
-        x = head;
+        x = from = head;
       }
       if (lines.at(-1).length) x += gap;
+      if (first) from = x;
       lines.at(-1).push({ ...s, x, width: widths[i], barBefore: gap && lines.at(-1).length });
       x += widths[i] + APART;
     });
@@ -196,5 +205,6 @@ export function chantCard({ phrases, signature = 0 }, onPick = () => {}) {
     notes,
     draw,
     mark(places, kind) { places.forEach((place) => marks.set(place, kind)); draw(); },
+    clear() { marks.clear(); chosen = null; draw(); },
   };
 }
