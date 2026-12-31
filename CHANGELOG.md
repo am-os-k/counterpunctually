@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.67.0 (31 December 2026)
+
+- Every species, in two, three and four voices, now ends Practice and Test with a piece of your own, on a new cantus firmus or one you wrote before.
+- Your work shows, plays, continues and saves all these pieces.
+- These subjects are shorter on the main path, with the other exercises under Further practice.
+- Practice and Test show as unfinished again, because your own piece is new in them.
+- Fifth species in three and four voices: the green notes could lead you to a dead end. This is repaired, except for a rare case in four voices.
+
 ## 0.66.0 (31 December 2026)
 
 - A wide score now moves a bar earlier and glides, with part of the previous bar still in view.
