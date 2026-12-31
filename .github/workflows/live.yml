@@ -1,0 +1,40 @@
+# The main site, https://counterpunctually.org, on bunny.net. It only changes when someone says so: by a push to the
+# branch "live", or with the button "Run workflow" on that branch. It is tested first. The settings it needs are secrets
+# of the environment "live" (see tools/publish.mjs).
+name: live
+on:
+  push:
+    branches: [live]
+  workflow_dispatch:
+concurrency:
+  group: live
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/tests
+  publish:
+    needs: tests
+    if: github.ref == 'refs/heads/live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: live
+      url: https://counterpunctually.org
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tools/build.mjs
+      - run: node tools/publish.mjs
+        env:
+          BUNNY_STORAGE_ZONE: ${{ secrets.BUNNY_STORAGE_ZONE }}
+          BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
+          BUNNY_STORAGE_HOST: ${{ secrets.BUNNY_STORAGE_HOST }}
+          BUNNY_PULL_ZONE_ID: ${{ secrets.BUNNY_PULL_ZONE_ID }}
+          BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}

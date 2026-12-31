@@ -34,7 +34,8 @@ export const isDrill = (e) => Boolean(e.changes || e.list);
 export const addressOf = (e) => (OWN_ADDRESSES ? e.address : (e.reading ? 'lesson.html?lesson=' : e.quiz ? 'quiz.html?quiz=' : isDrill(e) ? 'exercise.html?drill=' : 'exercise.html?exercise=') + e.id);
 
 // Where this page is in the app, like "cantus-firmus/ideas" or "lesson.html".
-export const pathHere = () => decodeURIComponent(location.pathname).slice(new URL('.', document.baseURI).pathname.length);
+// A "/" at the end makes no difference: the live server puts one behind a page's address.
+export const pathHere = () => decodeURIComponent(location.pathname).slice(new URL('.', document.baseURI).pathname.length).replace(/\/$/, '');
 
 // The page says what it shows. Older links, like lesson.html?lesson=cantus-ideas, move on to the page's own address.
 export async function showsItem(id, address) {

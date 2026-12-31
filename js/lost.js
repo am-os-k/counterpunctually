@@ -1,10 +1,18 @@
 // Shown for an address that doesn't exist (404.html). A page that has moved is found by the last part of its address.
 
 import { $, el, link, addressOf, pathHere, startPage } from './page.js';
+import { FOLDERS } from './build.js';
 import { ui, byAddress } from './content.js';
 
+// On the live server an address is a folder. Should it not add the "/" by itself, we do that here.
+async function isFolder() {
+  if (!FOLDERS || location.pathname.endsWith('/')) return false;
+  try { return (await fetch(location.pathname + '/', { method: 'HEAD' })).ok; } catch { return false; }
+}
+
 const item = byAddress(pathHere());
-if (item) location.replace(addressOf(item) + location.hash);
+if (await isFolder()) location.replace(location.pathname + '/' + location.search + location.hash);
+else if (item) location.replace(addressOf(item) + location.hash);
 else {
   document.documentElement.dataset.item = 'not-found';
   document.title = `${ui.notHere} · ${ui.appName}`;
