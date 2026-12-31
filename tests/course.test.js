@@ -25,7 +25,7 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/fugue2.json').marks, read('content/en/swap.json').marks, read('content/en/harmony.json').marks);
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/fugue2.json').marks, read('content/en/swap.json').marks, read('content/en/canon.json').marks, read('content/en/harmony.json').marks);
 globalThis.fetch = async (path) => new Response(readFileSync(url(path))); // reads the course the way a page does
 const { inOrder, exercises, linesAgainst, path, pathOf, stepOf } = await import('../js/content.js');
 
@@ -89,6 +89,7 @@ const COMES_ALONG = {
   'trio-pairs': ['trioAllSame'], 'trio-leaps': ['trioAllSame', 'trioHiddenBass'], 'trio-unison': ['trioAllSame'], 'trio4-with9': ['trioBare'], 'trio4-low': ['trio4Double'],
   'trio4-prepare': ['trioApart'], 'trio5-oblique': ['trioAllSame'], 'trio5-full': ['trioHiddenBass'], 'quartet-double': ['earlyLeadingNote'], 'quartet-end': ['quartetApart', 'quartetCrossing'],
   'swap-leap': ['swapOctave'], 'swap-fifth-beat': ['eighthsLeap', 'flatDown'], // as Fux wrote them
+  'cn-steps': ['imApart'], // Prout's voices are further apart
   'fb2-nine': ['hBigLeap'], // Bach's bass goes down an octave
 };
 const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside', 'imIdle']; // these say nothing about a few bars
@@ -102,7 +103,7 @@ function findings(example, rule) {
     const ex = harmony.makeExercise({ ...example, write: FOUR, whole: true });
     result = harmony.check(ex, ex.answer);
   } else if (typeof voices?.upper === 'string') {
-    const ex = imitation.makeExercise({ voices, leads, part, signature, whole: true, ...(example.fugue && { fugue: example.fugue }), ...(final && { final }) });
+    const ex = imitation.makeExercise({ voices, leads, part, signature, whole: true, ...(example.canon && { canon: { loose: true, ...example.canon } }), ...(example.fugue && { fugue: example.fugue }), ...(final && { final }) });
     result = imitation.check(ex, ex.answer);
   } else if (voices?.fourth) {
     const firmus = FOUR.find((name) => name !== moving && !divided?.[name]);
@@ -182,7 +183,7 @@ test('every mark the checker can give leads to a page that explains it', () => {
 
 test('every mark says whose rule it is, or that no author states it', () => {
   const { kinds, marks: sources } = read('content/en/rule-sources.json');
-  const files = ['lessons', 'species1', 'species2', 'species3', 'species4', 'species5', 'trio', 'trio2', 'trio3', 'trio4', 'trio5', 'quartet', 'imitation', 'fugue2', 'swap', 'harmony'];
+  const files = ['lessons', 'species1', 'species2', 'species3', 'species4', 'species5', 'trio', 'trio2', 'trio3', 'trio4', 'trio5', 'quartet', 'imitation', 'fugue2', 'swap', 'canon', 'harmony'];
   const all = files.flatMap((name) => Object.keys(read(`content/en/${name}.json`).marks)).filter((id) => id !== 'deadEnd'); // no rule, only what follows from the others
   assert.deepEqual(Object.keys(sources).sort(), all.sort());
   for (const [id, source] of Object.entries(sources)) assert.ok(kinds[source] || /p{1,2}\. \d/.test(source), id);

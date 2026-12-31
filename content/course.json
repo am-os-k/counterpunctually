@@ -2000,6 +2000,69 @@
     "items": [
      "canon-ideas"
     ]
+   },
+   {
+    "id": "examples",
+    "items": [
+     "canon-copying",
+     "canon-returning",
+     "canon-hearing",
+     "canon-ending",
+     "canon-rules"
+    ]
+   },
+   {
+    "id": "mistakes",
+    "items": [
+     "canon-1",
+     "canon-2",
+     "canon-3",
+     "canon-4",
+     "canon-5"
+    ]
+   },
+   {
+    "id": "practice",
+    "items": [
+     "canon-bellermann-unison",
+     "canon-cherubini-join"
+    ]
+   },
+   {
+    "id": "test",
+    "items": [
+     "canon-mixed-1",
+     "canon-fux-sixth"
+    ]
+   },
+   {
+    "id": "more",
+    "page": "canon-more",
+    "groups": {
+     "write": [
+      "canon-bellermann-second-2",
+      "canon-bellermann-third-3",
+      "canon-bellermann-fifth-2",
+      "canon-bellermann-fifth-1",
+      "canon-bellermann-octave-1",
+      "canon-bellermann-sixth-2",
+      "canon-bellermann-seventh-1",
+      "canon-fux-second",
+      "canon-fux-seventh"
+     ],
+     "go": [
+      "canon-cherubini-fifth",
+      "canon-bellermann-second-open",
+      "canon-bellermann-long",
+      "canon-prout-fourth"
+     ],
+     "mistakes": [
+      "canon-6",
+      "canon-7",
+      "canon-8",
+      "canon-mixed-2"
+     ]
+    }
    }
   ]
  },

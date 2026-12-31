@@ -86,6 +86,7 @@ export function placeName(i) {
   return t(length === 1 ? 'bar' : length < 0.5 ? 'barNote' : at ? 'barSecond' : 'barFirst', { bar: barOf(i), note: at / length + 1 });
 }
 export const isGiven = (bar) => (inTwo ? imitation.isGiven(ex, places()[bar]) : Boolean(ex.given?.[bar])); // written by Fux, not by you
+export const isCopied = (i) => inTwo && imitation.isCopied(ex, places()[i]); // in a canon, the voice that follows by itself
 export const isRest = (i) => Boolean(places()[i]?.rest);
 export const isFull = () => line().every((n, i) => n || isRest(i));
 // The lowest and highest note on offer, in three voices for the voice you are writing.

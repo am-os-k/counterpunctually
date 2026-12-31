@@ -8,7 +8,7 @@ import { allEntries } from '../store.js';
 import { ui, faulty, t, ruleLink, byId, noCloseText } from '../content.js';
 import { canKeep, addMelody, noClose } from '../mine.js';
 import {
-  drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, inTwo, isGiven, voiceNames, sideways, isFree,
+  drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, inTwo, isGiven, isCopied, voiceNames, sideways, isFree,
   inChorale, openTest, check, shown, barOf, barName, act, chosen, line,
 } from './open.js';
 import { allowedNow, hasOwnNotes, lengthRemarks } from './line.js';
@@ -17,7 +17,7 @@ import { melodyParts } from './alone.js';
 import { twoParts } from './two.js';
 import { swapTask } from './swapping.js';
 import { trioParts } from './more.js';
-import { imitationTask, pairParts, recognised } from './pair.js';
+import { imitationTask, pairParts, recognised, copiedFrom } from './pair.js';
 import { askedFor, choraleParts } from './chorale.js';
 import { drillParts } from './drill.js';
 
@@ -50,6 +50,7 @@ function barParts(i) {
   const back = state.result && state.view === 'mine' ? backToResult() : null;
 
   if (!n) {
+    if (isCopied(i) && !isRest(i)) return [heading(''), el('p', '', copiedFrom(i)), hasOwnNotes() ? '' : el('p', '', imitationTask())];
     const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
     const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && slots[i].bar === ex.cantus.length - 2) || (mixed && slots[i - 1].at % 0.5 === 0)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];

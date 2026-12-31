@@ -10,9 +10,10 @@ import { $, markPassed } from '../page.js';
 import { t } from '../content.js';
 import { finishPart, keepMelody } from '../works.js';
 import { drawPath } from '../path.js';
+import { copiedFrom } from './pair.js';
 import {
   state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, inTwo, guided, mine,
-  mixed, florids, unpack, waits, pack, saveLines, saveRepair, lineWithMistakes, passed, tied, finding, isGiven, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
+  mixed, florids, unpack, waits, pack, saveLines, saveRepair, lineWithMistakes, passed, tied, finding, isGiven, isCopied, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
   onStaff, check, chosen, act,
 } from './open.js';
 import { cellHere, placeAt, canWrite, lengthHere, withDot, tieHere, endAt, emptyPlaces, startOf, hasOwnNotes, activeBar, nearby } from './line.js';
@@ -29,13 +30,26 @@ function remember() {
 
 // A blocked note doesn't stay behind when you go somewhere else.
 export function dropBlocked() {
-  if (blocked()) lines.guided[state.selected] = null;
+  if (!blocked()) return;
+  lines.guided[state.selected] = null;
+  copyAgain();
+}
+// In a canon the other voice changes with yours, and so do the places. Returns where this place is now.
+function copyAgain(place = state.selected) {
+  if (!ex.canon) return place;
+  const cell = cellHere(place), { voice } = myPlaces()[place];
+  unpack(mode, pack(mode, line()));
+  return placeAt(cell, voice);
 }
 
 // moment: what you clicked on in a voice that isn't yours, when no note of yours begins there.
 export function select(bar, goingOn = false, moment = null) {
   if (drill) drill.asking = drill.fine = null;
-  if (bar !== state.selected) dropBlocked();
+  if (bar !== state.selected && blocked()) {
+    const to = ex.canon && myPlaces()[bar];
+    dropBlocked();
+    if (to) bar = placeAt(cellOf(to), to.voice);
+  }
   state.selected = state.explain = Math.max(0, Math.min(LAST(), bar));
   state.moment = moment && { selected: state.selected, slot: moment };
   takeLength(goingOn);
@@ -101,6 +115,7 @@ export function setTie() {
   remember();
   const { again, held, ...plain } = line()[i];
   line()[i] = { ...plain, [tied(line(), i) ? 'again' : 'held']: true };
+  state.selected = state.explain = copyAgain();
   state.result = null;
   saveLines();
   stopPlaying();
@@ -109,6 +124,7 @@ export function setTie() {
 
 export function write(n, { bar = state.selected } = {}) {
   if (state.view !== 'mine' || finding()) return;
+  if (isCopied(bar)) return notify(copiedFrom(bar));
   if (isGiven(bar)) return notify(t(!inTwo ? 'givenBar' : isRest(bar) ? 'givenRest' : 'givenStart', { bar: barOf(bar) }));
   const [low, high] = rangeAt(bar);
   if (!inRange(n, bar)) {
@@ -116,7 +132,11 @@ export function write(n, { bar = state.selected } = {}) {
     return;
   }
   notify('');
-  if (bar !== state.selected) dropBlocked();
+  if (bar !== state.selected && blocked()) {
+    const to = ex.canon && myPlaces()[bar];
+    dropBlocked();
+    if (to) bar = placeAt(cellOf(to), to.voice);
+  }
   state.selected = bar;
   state.moment = null;
   remember();
@@ -135,7 +155,7 @@ export function write(n, { bar = state.selected } = {}) {
     const empty = line().findIndex((note, i) => i > bar && !note);
     const after = free ? myPlaces().findIndex((slot) => slot.voice === voice && cellOf(slot) >= end) : Math.min(LAST(), bar + 1);
     // At the end of one voice it goes on with the other.
-    state.selected = ex.melody && empty > 0 ? empty : trio && (after === bar || places()[after].voice !== places()[bar].voice) ? emptyPlaces()[0] ?? after : after;
+    state.selected = ex.melody && empty > 0 ? empty : trio && (after === bar || places()[after].voice !== places()[bar].voice || isGiven(after)) ? emptyPlaces()[0] ?? after : after;
     takeLength(true);
   }
   draw();

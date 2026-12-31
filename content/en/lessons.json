@@ -384,8 +384,17 @@
   "canon": {
    "title": "Canon",
    "about": "Imitation that goes on from beginning to end.",
+   "done": "You have finished canon. You can write a melody that is good counterpoint to itself, bring it to a close, and lead it back to its beginning.",
    "steps": {
-    "ideas": "How one melody can be good counterpoint to itself."
+    "ideas": "How one melody can be good counterpoint to itself.",
+    "examples": "What follows from each idea, with canons by Albrechtsberger, Cherubini, Bellermann and Prout.",
+    "mistakes": "Put in by us, in canons made from pieces by Fux and Bellermann. Say where it goes wrong and why, then repair it.",
+    "practice": "You write the first voice, and the second copies it as you go.",
+    "test": "On your own, without help.",
+    "more": "More canons to write, longer ones to go on with, and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "modern": {
@@ -24514,6 +24523,117 @@
   "canon-ideas": {
    "title": "The ideas",
    "html": "canon-ideas",
+   "ideas": [
+    {
+     "id": "one",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Cherubini’s canon at the fifth below. Everything is coloured, because everything is the same melody.",
+       "from": "Cherubini, A Treatise on Counterpoint and Fugue, p. 46, bars 1–9",
+       "voices": {
+        "upper": "G4:h C5:h | A4:w | D5:q C5:q B4:q A4:q | B4:h G4:h | C5:h E5:h | A4:q B4:q C5:q A4:q | B4:h A4:q B4:q | G4:q A4:q B4:q G4:q | A4:w",
+        "lower": "r:w | C4:h F4:h | D4:w | G4:q F4:q E4:q D4:q | E4:h C4:h | F4:h A4:h | D4:q E4:q F4:q D4:q | E4:h D4:q E4:q | C4:w"
+       },
+       "leads": "upper",
+       "canon": {}
+      }
+     ]
+    },
+    {
+     "id": "back",
+     "marks": [
+      "imParallel"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The lower voice leads. Bellermann writes A and G in the second bar, and two bars later you hear them as B♭ and A.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 415, bars 1–5",
+       "voices": {
+        "upper": "r:w | r:w | D5:h. C5:q | Bb4:h A4:h | G4:w",
+        "lower": "C5:h. Bb4:q | A4:h G4:h | F4:w | G4:h F4:h | E4:w"
+       },
+       "leads": "lower",
+       "canon": {},
+       "signature": -1
+      },
+      {
+       "good": false,
+       "say": "We put C in place of that A. In the second bar nothing is wrong with it. In the fourth it returns as D, and the voices go in fifths.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 415, bars 1–5. Two notes changed.",
+       "voices": {
+        "upper": "r:w | r:w | D5:h. C5:q | D5:h A4:h | G4:w",
+        "lower": "C5:h. Bb4:q | C5:h G4:h | F4:w | G4:h F4:h | E4:w"
+       },
+       "leads": "lower",
+       "canon": {},
+       "signature": -1,
+       "bars": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "id": "apart",
+     "marks": [],
+     "examples": [
+      {
+       "say": "At the unison.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 381",
+       "voices": {
+        "upper": "F5:h Eb5:q Eb5:q | D5:q D5:q C5:h | Bb4:e F4:e Bb4:h A4:q | D5:q. D5:e C5:q C5:q | Bb4:h A4:q A4:q | G4:h F4:q F5:q | F5:q E5:q F5:h | r:w",
+        "lower": "r:w | F5:h Eb5:q Eb5:q | D5:q D5:q C5:h | Bb4:e F4:e Bb4:h A4:q | D5:q. D5:e C5:q C5:q | Bb4:h A4:q A4:q | G4:h F4:h | r:w"
+       },
+       "leads": "upper",
+       "signature": -2,
+       "canon": {}
+      },
+      {
+       "say": "The same melody at the octave. Only the opening is printed in the book, and we wrote out the rest from the first example.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 386",
+       "voices": {
+        "upper": "r:w | F5:h Eb5:q Eb5:q | D5:q D5:q C5:h | Bb4:e F4:e Bb4:h A4:q | D5:q. D5:e C5:q C5:q | Bb4:h A4:q A4:q | G4:h F4:h | r:w",
+        "lower": "F4:h Eb4:q Eb4:q | D4:q D4:q C4:h | Bb3:e F3:e Bb3:h A3:q | D4:q. D4:e C4:q C4:q | Bb3:h A3:q A3:q | G3:h F3:h | r:w | r:w"
+       },
+       "leads": "lower",
+       "signature": -2,
+       "canon": {}
+      }
+     ]
+    },
+    {
+     "id": "end",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From the eighth bar the notes are no longer coloured. There the copy stops, and both voices make the close.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 1–10",
+       "voices": {
+        "upper": "r:w | A4:w | C5:w~ | C5:h B4:h | A4:w~ | A4:h G4:h | A4:h B4:h | C5:q G4:q C5:h~ | C5:h B4:h | C5:w",
+        "lower": "D4:w | F4:w~ | F4:h E4:h | D4:w~ | D4:h C4:h | D4:h E4:h | F4:h G4:q F4:q | E4:h. D4:e C4:e | D4:w | C4:w"
+       },
+       "leads": "lower",
+       "canon": {
+        "free": 8
+       }
+      },
+      {
+       "say": "A canon by Kirnberger at the unison, in Albrechtsberger’s book. Here it goes round twice, and could go on.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), pp. 382–383",
+       "voices": {
+        "upper": "r:w | C4:h F4:h | E4:q C4:q A4:h | G4:h C4:q F4:q~ | F4:q E4:h D4:q | C4:h F4:h | E4:q C4:q A4:h | G4:h C4:q F4:q~ | F4:q E4:h D4:q | C4:w",
+        "lower": "C4:h F4:h | E4:q C4:q A4:h | G4:h C4:q F4:q~ | F4:q E4:h D4:q | C4:h F4:h | E4:q C4:q A4:h | G4:h C4:q F4:q~ | F4:q E4:h D4:q | C4:h F4:h | E4:w"
+       },
+       "leads": "lower",
+       "canon": {}
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "What makes a canon different from imitation?",
@@ -24556,6 +24676,465 @@
      "why": "Each voice has its own space, so you can tell them apart. At the unison they keep crossing."
     }
    ]
+  },
+  "canon-copying": {
+   "title": "One melody makes both voices",
+   "intro": "The second voice sings what the first one sang, and it doesn’t stop after a few notes. The notes of the canon are coloured in both voices.",
+   "rules": [
+    {
+     "rule": "Copy every step and leap",
+     "id": "cn-steps",
+     "text": "In imitation you may leave the melody when you like. In a canon the second voice follows note for note, until the canon ends.",
+     "marks": [
+      "caStep"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Prout’s canon at the eleventh below, which is a fourth and an octave. The lower voice repeats every note, one bar later.",
+       "from": "Prout, Double Counterpoint and Canon (1891), p. 165, bars 1–7",
+       "voices": {
+        "upper": "r:q F4:q A4:q G4:e F4:e | G4:h C5:h~ | C5:q Bb4:e A4:e Bb4:q G4:q | A4:h D5:h~ | D5:q C5:e Bb4:e C5:q F4:q | Bb4:h. A4:e G4:e | A4:w",
+        "lower": "r:w | r:q C3:q E3:q D3:e C3:e | D3:h G3:h~ | G3:q F3:e E3:e F3:q D3:q | E3:h A3:h~ | A3:q G3:e F3:e G3:q C3:q | F3:w"
+       },
+       "leads": "upper",
+       "canon": {},
+       "signature": -1
+      },
+      {
+       "good": false,
+       "say": "We changed one note in the lower voice. It leaps up a third there, where the upper voice went up a step.",
+       "from": "After Prout, Double Counterpoint and Canon (1891), p. 165, bars 1–7. One note changed.",
+       "voices": {
+        "upper": "r:q F4:q A4:q G4:e F4:e | G4:h C5:h~ | C5:q Bb4:e A4:e Bb4:q G4:q | A4:h D5:h~ | D5:q C5:e Bb4:e C5:q F4:q | Bb4:h. A4:e G4:e | A4:w",
+        "lower": "r:w | r:q C3:q E3:q D3:e C3:e | D3:h G3:h~ | G3:q F3:e E3:e F3:q D3:q | F3:h A3:h~ | A3:q G3:e F3:e G3:q C3:q | F3:w"
+       },
+       "leads": "upper",
+       "canon": {},
+       "signature": -1,
+       "bars": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Copy every length",
+     "id": "cn-rhythm",
+     "text": "Long notes stay long and short notes stay short. A canon may also return in notes twice as long or half as long, but Prout finds that such canons “are of little practical utility”.",
+     "marks": [
+      "caRhythm"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The two quarter notes come at the end of the bar, first above and then below.",
+       "from": "Cherubini, A Treatise on Counterpoint and Fugue, p. 46, bars 1–7",
+       "voices": {
+        "upper": "r:h G4:h | A4:h C5:h | B4:h A4:h | G4:h A4:q B4:q | C5:h B4:h | A4:h B4:q C5:q | D5:w",
+        "lower": "r:h r:h | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:h D4:q E4:q | F4:h E4:h | D4:w"
+       },
+       "leads": "upper",
+       "canon": {}
+      },
+      {
+       "good": false,
+       "say": "The lower voice has the same notes, but it has dotted the first one. The canon stumbles there.",
+       "from": "After Cherubini, A Treatise on Counterpoint and Fugue, p. 46, bars 1–7. The rhythm is changed.",
+       "voices": {
+        "upper": "r:h G4:h | A4:h C5:h | B4:h A4:h | G4:h A4:q B4:q | C5:h B4:h | A4:h B4:q C5:q | D5:w",
+        "lower": "r:h r:h | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:h. D4:e E4:e | F4:h E4:h | D4:w"
+       },
+       "leads": "upper",
+       "canon": {},
+       "bars": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Choose the interval and the distance, and keep them",
+     "id": "cn-plan",
+     "text": "Decide on both before you begin. Any interval will do. Prout finds it as easy to write a canon at the fourth or fifth as at the octave. The distance may be half a bar, one bar or more.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Albrechtsberger wrote one melody that works at eight intervals. This is the third below, after two bars.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 384",
+       "voices": {
+        "upper": "F5:h Eb5:q Eb5:q | D5:q D5:q C5:h | Bb4:e F4:e Bb4:h A4:q | D5:q. D5:e C5:q C5:q | Bb4:h A4:q A4:q | G4:h F4:h | r:w | r:w | r:w",
+        "lower": "r:w | r:w | D5:h C5:q C5:q | Bb4:q Bb4:q A4:h | G4:e D4:e G4:h F4:q | Bb4:q. Bb4:e A4:q A4:q | G4:h F4:q F4:q | Eb4:h D4:h | r:w"
+       },
+       "leads": "upper",
+       "signature": -2,
+       "canon": {}
+      },
+      {
+       "say": "The same melody at the seventh below, after half a bar.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 385",
+       "voices": {
+        "upper": "F5:h Eb5:q Eb5:q | D5:q D5:q C5:h | Bb4:e F4:e Bb4:h A4:q | D5:q. D5:e C5:q C5:q | Bb4:h A4:q A4:q | G4:h F4:h | r:w",
+        "lower": "r:h G4:h | F4:q F4:q Eb4:q Eb4:q | D4:h C4:e G3:e C4:q~ | C4:q Bb3:q Eb4:q. Eb4:e | D4:q D4:q C4:h | Bb3:q Bb3:q A3:h | G3:h r:h"
+       },
+       "leads": "upper",
+       "signature": -2,
+       "canon": {}
+      }
+     ]
+    },
+    {
+     "rule": "Stay in the scale",
+     "id": "cn-scale",
+     "text": "At the unison and the octave the copy is exact. Anywhere else, let whole tones and semitones change places. Prout warns that otherwise “the music will be in two keys at the same time”. Only at the fourth and the fifth is an exact copy possible, and even there you don’t need it.",
+     "marks": [
+      "imForeign"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "At the second below. F to E is a semitone in the upper voice, and it comes back as a whole tone, E to D.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 287, bars 1–5",
+       "voices": {
+        "upper": "D4:w | E4:h G4:h~ | G4:q F4:q D4:q E4:q | F4:q G4:q A4:q B4:q | C5:w",
+        "lower": "r:w | C4:w | D4:h F4:h~ | F4:q E4:q C4:q D4:q | E4:w"
+       },
+       "leads": "upper",
+       "canon": {
+        "free": 5
+       }
+      },
+      {
+       "good": false,
+       "say": "The E flat keeps the semitone. But it belongs to another key.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 287, bars 1–5. One note changed.",
+       "voices": {
+        "upper": "D4:w | E4:h G4:h~ | G4:q F4:q D4:q E4:q | F4:q G4:q A4:q B4:q | C5:w",
+        "lower": "r:w | C4:w | D4:h F4:h~ | F4:q Eb4:q C4:q D4:q | E4:w"
+       },
+       "leads": "upper",
+       "canon": {
+        "free": 5
+       },
+       "bars": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "canon-returning": {
+   "title": "What you write comes back",
+   "intro": "In a canon you hear each bar twice: first against what the other voice sings now, and later as the copy, against what you write then. It has to be right both times.",
+   "rules": [
+    {
+     "rule": "Write, copy, write again",
+     "id": "cn-method",
+     "text": "Bellermann and Prout work in the same way. Write the first voice up to the point where the second comes in. Copy that into the second voice. Then write a new counterpoint against it, copy that too, and so on. Never write far ahead.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Prout writes one bar in the bass and copies it an octave higher.",
+       "from": "Prout, Double Counterpoint and Canon (1891), p. 161",
+       "voices": {
+        "upper": "r:w | D4:q D5:q A4:q G4:q | r:w",
+        "lower": "D3:q D4:q A3:q G3:q | r:w | r:w"
+       },
+       "leads": "lower",
+       "signature": 2,
+       "canon": {}
+      },
+      {
+       "say": "Against this copy he writes a second bar in the bass, and copies that one too.",
+       "from": "Prout, Double Counterpoint and Canon (1891), p. 161",
+       "voices": {
+        "upper": "r:w | D4:q D5:q A4:q G4:q | F#4:h~ F#4:e G4:e E4:e F#4:e | r:w",
+        "lower": "D3:q D4:q A3:q G3:q | F#3:h~ F#3:e G3:e E3:e F#3:e | r:w | r:w"
+       },
+       "leads": "lower",
+       "signature": 2,
+       "canon": {}
+      },
+      {
+       "say": "And so on. This, he says, “could go on for a thousand bars”. His dissonances are freer than Fux would allow.",
+       "from": "Prout, Double Counterpoint and Canon (1891), p. 161",
+       "voices": {
+        "upper": "r:w | D4:q D5:q A4:q G4:q | F#4:h~ F#4:e G4:e E4:e F#4:e | D4:q C#4:e D4:e E4:q F#4:q | G4:h~ G4:e A4:e F#4:e G4:e | E4:q F#4:q E4:q D4:q | C#4:q D4:q E4:q F#4:e G4:e",
+        "lower": "D3:q D4:q A3:q G3:q | F#3:h~ F#3:e G3:e E3:e F#3:e | D3:q C#3:e D3:e E3:q F#3:q | G3:h~ G3:e A3:e F#3:e G3:e | E3:q F#3:q E3:q D3:q | C#3:q D3:q E3:q F#3:e G3:e | A3:q B3:q A3:e B3:e A3:e G3:e"
+       },
+       "leads": "lower",
+       "signature": 2,
+       "canon": {}
+      }
+     ]
+    },
+    {
+     "rule": "Listen for each note twice",
+     "id": "cn-clash",
+     "text": "A note can be right where you write it, and wrong when it returns. If a dissonance won’t go away, look for its cause one or more bars earlier, in the first voice.",
+     "marks": [
+      "imClash"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The upper voice begins its second bar with A. One bar later the lower voice sings it as D.",
+       "from": "Cherubini, A Treatise on Counterpoint and Fugue, p. 46, bars 1–5",
+       "voices": {
+        "upper": "r:h G4:h | A4:h C5:h | B4:h A4:h | G4:h A4:q B4:q | C5:w",
+        "lower": "r:h r:h | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:w"
+       },
+       "leads": "upper",
+       "canon": {}
+      },
+      {
+       "good": false,
+       "say": "With E the second bar still sounds right. But it returns as A, and that makes a second with the B above it.",
+       "from": "After Cherubini, A Treatise on Counterpoint and Fugue, p. 46, bars 1–5. Two notes changed.",
+       "voices": {
+        "upper": "r:h G4:h | E4:h C5:h | B4:h A4:h | G4:h A4:q B4:q | C5:w",
+        "lower": "r:h r:h | r:h C4:h | A3:h F4:h | E4:h D4:h | C4:w"
+       },
+       "leads": "upper",
+       "canon": {},
+       "bars": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "No fifths or octaves in the same direction",
+     "id": "cn-perfect",
+     "text": "Both voices sing the same steps, so they are easily drawn into the same movement. When it happens, change the first voice, either in this bar or where the copy comes from.",
+     "marks": [
+      "imParallel",
+      "imHidden"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "When one voice goes up in the seventh bar, the other goes down.",
+       "from": "Cherubini, A Treatise on Counterpoint and Fugue, p. 46, bars 1–8",
+       "voices": {
+        "upper": "r:h G4:h | A4:h C5:h | B4:h A4:h | G4:h A4:q B4:q | C5:h B4:h | A4:h B4:q C5:q | D5:h C5:h | B4:w",
+        "lower": "r:h r:h | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:h D4:q E4:q | F4:h E4:h | D4:h E4:q F4:q | G4:w"
+       },
+       "leads": "upper",
+       "canon": {}
+      },
+      {
+       "good": false,
+       "say": "The upper voice has G in place of B in the sixth bar. In the seventh it returns as C, and the voices go in octaves.",
+       "from": "After Cherubini, A Treatise on Counterpoint and Fugue, p. 46, bars 1–8. Two notes changed.",
+       "voices": {
+        "upper": "r:h G4:h | A4:h C5:h | B4:h A4:h | G4:h A4:q B4:q | C5:h B4:h | A4:h G4:q C5:q | D5:h C5:h | B4:w",
+        "lower": "r:h r:h | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:h D4:q E4:q | F4:h E4:h | D4:h C4:q F4:q | G4:w"
+       },
+       "leads": "upper",
+       "canon": {},
+       "bars": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Held notes step down, also in the copy",
+     "id": "cn-held",
+     "text": "A held note helps a canon, because it keeps the two voices apart. When it becomes a dissonance it has to step down, and so the next note is settled in both voices.",
+     "marks": [
+      "imResolve",
+      "imUnprepared"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The lower voice holds F and steps down to E. Then the upper voice holds C and steps down to B.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 288, bars 1–7",
+       "voices": {
+        "upper": "r:w | A4:w | C5:w~ | C5:h B4:h | A4:w~ | A4:h G4:h | A4:w",
+        "lower": "D4:w | F4:w~ | F4:h E4:h | D4:w~ | D4:h C4:h | D4:h E4:h | F4:w"
+       },
+       "leads": "lower",
+       "canon": {}
+      },
+      {
+       "good": false,
+       "say": "Now the lower voice holds A and leaps down. It isn’t a dissonance there. When the upper voice does the same with E, it is one, and it leaps away.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 288. Two notes changed.",
+       "voices": {
+        "upper": "r:w | A4:w | E5:w~ | E5:h B4:h | A4:w~ | A4:h G4:h | A4:w",
+        "lower": "D4:w | A4:w~ | A4:h E4:h | D4:w~ | D4:h C4:h | D4:h E4:h | F4:w"
+       },
+       "leads": "lower",
+       "canon": {},
+       "bars": [
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "canon-hearing": {
+   "title": "Let both voices be heard",
+   "intro": "A canon that nobody can follow is only a canon on paper. These three rules help the listener.",
+   "rules": [
+    {
+     "rule": "Give each voice its own room",
+     "id": "cn-room",
+     "text": "At the unison or the second the voices keep crossing, and it is hard to tell them apart. So Prout prefers the octave to the unison, the ninth to the second, and the tenth to the third. A round is different, because each voice sings a whole phrase before the next one comes in.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "At the second above. The voices are always in each other’s way.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 384",
+       "voices": {
+        "upper": "r:h G5:h | F5:q F5:q Eb5:q Eb5:q | D5:h C5:e G4:e C5:q~ | C5:q Bb4:q Eb5:q. Eb5:e | D5:q D5:q C5:h | Bb4:q Bb4:q A4:h | G4:h r:h",
+        "lower": "F5:h Eb5:q Eb5:q | D5:q D5:q C5:h | Bb4:e F4:e Bb4:h A4:q | D5:q. D5:e C5:q C5:q | Bb4:h A4:q A4:q | G4:h F4:h | r:w"
+       },
+       "leads": "lower",
+       "signature": -2,
+       "canon": {}
+      },
+      {
+       "say": "At the ninth below. It is the same melody, and now you can follow both.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 386",
+       "voices": {
+        "upper": "F5:h Eb5:q Eb5:q | D5:q D5:q C5:h | Bb4:e F4:e Bb4:h A4:q | D5:q. D5:e C5:q C5:q | Bb4:h A4:q A4:q | G4:h F4:h | r:w | r:w",
+        "lower": "r:w | r:h Eb4:h | D4:q D4:q C4:q C4:q | Bb3:h A3:e E3:e A3:q~ | A3:q G3:q C4:q. C4:e | Bb3:q Bb3:q A3:h | G3:q G3:q F3:h | E3:h r:h"
+       },
+       "leads": "upper",
+       "signature": -2,
+       "canon": {}
+      }
+     ]
+    },
+    {
+     "rule": "Don’t wait too long",
+     "id": "cn-soon",
+     "text": "The listener has to remember the melody until it comes back. If you wait too long, Prout says, the recollection “will probably have become blurred”. He advises two bars, or three at most, and many of the best canons take one bar or less.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Prout’s canon at the twelfth below, after one bar.",
+       "from": "Prout, Double Counterpoint and Canon (1891), p. 166",
+       "voices": {
+        "upper": "r:h. D5:e C5:e | B4:e C5:e A4:e B4:e G4:q B4:q | C5:q D5:q E5:e D5:e C5:e B4:e | A4:e B4:e G4:e A4:e F#4:q A4:q | B4:q C5:q D5:q C5:e B4:e | C5:e E5:e D5:e C5:e B4:q A4:e G4:e | A4:q B4:q C5:q D5:e E5:e | D5:q C5:e B4:e A4:q B4:e C5:e | D5:q E5:q F#5:e E5:e D5:e C5:e | B4:e C5:e A4:e B4:e G4:q B4:q | C5:q D5:q E5:q F#4:q | G4:w",
+        "lower": "r:w | r:h. G3:e F#3:e | E3:e F#3:e D3:e E3:e C3:q E3:q | F#3:q G3:q A3:e G3:e F#3:e E3:e | D3:e E3:e C3:e D3:e B2:q D3:q | E3:q F#3:q G3:q F#3:e E3:e | F#3:e A3:e G3:e F#3:e E3:q D3:e C3:e | D3:q E3:q F#3:q G3:e A3:e | G3:q F#3:e E3:e D3:q E3:e F#3:e | G3:q A3:q B3:e A3:e G3:e F#3:e | E3:e F#3:e D3:e E3:e C3:q D3:q | G2:w"
+       },
+       "leads": "upper",
+       "signature": 1,
+       "canon": {}
+      },
+      {
+       "good": true,
+       "say": "Bellermann waits four bars here. The notes are long and there are only four of them, so you can still remember them.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 415, bars 1–10",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | F4:w~ | F4:w | G4:w | Bb4:w~ | Bb4:h A4:q G4:q | A4:w",
+        "lower": "F4:w~ | F4:w | G4:w | Bb4:w~ | Bb4:h A4:q G4:q | A4:h D5:h~ | D5:q Bb4:q Eb5:h~ | Eb5:h D5:h | C5:w~ | C5:w"
+       },
+       "leads": "lower",
+       "canon": {},
+       "signature": -2
+      }
+     ]
+    },
+    {
+     "rule": "When one holds, the other moves",
+     "id": "cn-moving",
+     "text": "A canon has only one rhythm, but it doesn’t sound in both voices at the same moment. Give the first voice something quick where the copy is slow, and the other way round.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The dotted notes and the quarter notes take turns.",
+       "from": "Cherubini, A Treatise on Counterpoint and Fugue, p. 46, bars 8–11",
+       "voices": {
+        "upper": "B4:q C5:q D5:q E5:e F5:e | G5:h. F5:q | E5:q D5:q C5:q D5:e E5:e | F5:w",
+        "lower": "G4:h F4:h | E4:q F4:q G4:q A4:e B4:e | C5:h. B4:q | A4:w"
+       },
+       "part": true
+      }
+     ]
+    }
+   ]
+  },
+  "canon-ending": {
+   "title": "End it, or let it go round",
+   "intro": "Nothing in a canon tells you where to stop. There are two ways out.",
+   "rules": [
+    {
+     "rule": "Stop copying for the close",
+     "id": "cn-close",
+     "text": "In a finite canon the copy stops near the end, and a few free notes make the close. It is the close you know: a major sixth opens into the octave, or a minor third closes into the unison.",
+     "marks": [
+      "imClose",
+      "imEnd"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The copy ends in the second bar here. After that both voices are free.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 289, bars 5–9",
+       "voices": {
+        "upper": "G4:h C5:h~ | C5:q A4:q D5:h~ | D5:q C5:q B4:q A4:e G4:e | A4:w | G4:w",
+        "lower": "B3:q C4:e D4:e E4:q C4:q | F4:h. D4:q | E4:h G4:h~ | G4:h F#4:h | G4:w"
+       },
+       "part": "end"
+      },
+      {
+       "good": false,
+       "say": "Without the sharp nothing pulls the lower voice into its last note.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 289, bars 5–9. One note changed.",
+       "voices": {
+        "upper": "G4:h C5:h~ | C5:q A4:q D5:h~ | D5:q C5:q B4:q A4:e G4:e | A4:w | G4:w",
+        "lower": "B3:q C4:e D4:e E4:q C4:q | F4:h. D4:q | E4:h G4:h~ | G4:h F4:h | G4:w"
+       },
+       "part": "end",
+       "bars": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Or make the join",
+     "id": "cn-join",
+     "text": "An infinite canon leads back into its own beginning. Its last bars must be good counterpoint to what comes before them, and when they are copied they must fit the opening as well. If that won’t work going forward, begin at both ends and meet in the middle, “like the piercing of the Mont Cenis tunnel”.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Prout worked on this one from both ends. After eight bars the lower voice is back at the beginning, and the upper voice still has one bar to go. He chose eight bars so that they make “a complete musical sentence”, because a canon shouldn’t go “meandering aimlessly along”.",
+       "from": "Prout, Double Counterpoint and Canon (1891), p. 165",
+       "voices": {
+        "upper": "r:w | C5:h D5:q C5:q | Bb4:q C5:e Bb4:e A4:q Bb4:q | C5:q F4:q F5:q Eb5:q | D5:e Eb5:e C5:e D5:e Bb4:e G4:e A4:e Bb4:e | C5:q Bb4:q A4:q G4:q | F4:q. Eb4:e F4:e G4:e A4:e Bb4:e | C5:q Eb5:q D5:q C5:q | Bb4:q G4:q A4:q Bb4:q | C5:w",
+        "lower": "Bb3:h C4:q Bb3:q | A3:q Bb3:e A3:e G3:q A3:q | Bb3:q Eb3:q Eb4:q D4:q | C4:e D4:e Bb3:e C4:e A3:e F3:e G3:e A3:e | Bb3:q A3:q G3:q F3:q | Eb3:q. D3:e Eb3:e F3:e G3:e A3:e | Bb3:q D4:q C4:q Bb3:q | A3:q F3:q G3:q A3:q | Bb3:h C4:q Bb3:q | A3:w"
+       },
+       "leads": "lower",
+       "signature": -2,
+       "canon": {}
+      }
+     ]
+    }
+   ]
+  },
+  "canon-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
+  },
+  "canon-more": {
+   "title": "Further practice",
+   "intro": "Every canon here has been written before, by Fux, Bellermann, Cherubini or Prout. Yours doesn’t have to look like theirs.",
+   "groups": {
+    "write": "Write a short canon",
+    "go": "Go on with an old canon",
+    "mistakes": "Find the mistakes"
+   }
   },
   "cantus-rules": {
    "title": "All the rules together",

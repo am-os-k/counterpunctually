@@ -12,7 +12,7 @@ import {
 import { activeBar, hasOwnNotes, lengthHere, cellHere, tieHere, withDot } from './line.js';
 import { isMain } from './parts.js';
 import { swapTask } from './swapping.js';
-import { fugueTask } from './pair.js';
+import { fugueTask, canonTask } from './pair.js';
 import { drawScore, staffNames } from './picture.js';
 import { drawPanel } from './panel.js';
 
@@ -82,7 +82,7 @@ export function drawControls() {
   $$('[data-view=fux]').forEach((b) => (b.hidden = !(state.result || state.solved) || !ex.answer));
   $('[data-view=mine]').hidden = state.lost;
   // An upright phone has no room for this above the score, except for what to write, until the first note is there.
-  const task = drill ? '' : ex.swapped ? swapTask() : ex.plan ? fugueTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
+  const task = drill ? '' : ex.swapped ? swapTask() : ex.plan ? fugueTask() : ex.canon ? canonTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
   $('#mode-help').classList.toggle('task', first);
   $('#mode-help').textContent = narrow.matches && first ? task : [task || (stepItems[0] === chosen ? stepAbout : ''), t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''))].filter(Boolean).join(' ');
   $('#hints-label').hidden = !guided();

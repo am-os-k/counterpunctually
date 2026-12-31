@@ -1,0 +1,18 @@
+{
+ "marks": {
+  "caStep": {
+   "title": "The canon breaks off here",
+   "why": "The second voice takes another step or leap than the first. In a canon it has to follow note for note, until the free close."
+  },
+  "caRhythm": {
+   "title": "The canon loses its rhythm here",
+   "why": "A note is longer or shorter than in the first voice. In a canon the second voice keeps every length too, until the free close."
+  }
+ },
+ "reasons": {
+  "caStep": "The second voice leaves the melody of the canon",
+  "caRhythm": "The second voice changes the rhythm of the canon"
+ },
+ "place": {},
+ "teacher": {}
+}
