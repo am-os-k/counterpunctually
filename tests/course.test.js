@@ -41,14 +41,14 @@ test('an exercise says how it opens with a mode that exists', () => {
   for (const e of inOrder) assert.ok([undefined, 'guided', 'practice'].includes(e.opens) && typeof e.start !== 'string', e.id);
 });
 
-test('every subject goes through the same six steps, the species with questions in between, or only has the ideas so far, and everything has a name', () => {
+test('every subject goes through the same six steps, the species with questions in between and the cantus firmus with real music, or only has the ideas so far, and everything has a name', () => {
   for (const subject of course) {
     const text = subjects[subject.id];
     assert.ok(text.title && text.about);
     if (!subject.steps) continue;
     const ids = subject.steps.map((s) => s.id);
     if (ids.length > 1) {
-      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
+      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? subject.id === 'cantus' : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
       assert.ok(text.done);
     } else assert.deepEqual(ids, ['ideas']);
     for (const step of subject.steps) {
@@ -253,4 +253,14 @@ test('a side branch has a path of its own, and the main path goes on without it'
   assert.ok(path.length && path.every((e) => !stepOf(e).subject.branch));
   for (const id of Object.keys(branches)) assert.ok(pathOf(id).length && pathOf(id).every((e) => stepOf(e).subject.branch === id), id);
   assert.equal(inOrder.find((e) => e.id === 'figured-ideas').address, 'figured-bass/ideas');
+});
+
+test('every question about a chant can be answered with a note that the chant has', () => {
+  for (const page of Object.values(pages).filter((p) => p.chants)) for (const chant of page.chants) {
+    const notes = chant.phrases.flat().flatMap(([, names]) => names.split(' '));
+    for (const { ask, any, all, why } of chant.questions) {
+      assert.ok(why && (any ?? all).length, ask);
+      for (const place of any ?? all) assert.ok(notes[place], `${chant.title}: ${ask}`);
+    }
+  }
 });

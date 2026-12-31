@@ -52,6 +52,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "cantus-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "cantus-more",
     "groups": {

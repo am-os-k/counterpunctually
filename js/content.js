@@ -251,16 +251,21 @@ export function onward(e, className = 'button main') {
   const next = path[here + 1];
   const after = next && stepOf(next);
   if (after === step) return [link(addressOf(next), className, t('nextItem'))];
-  if (after && after.id !== 'more' && after.subject === step.subject) return [link(addressOf(next), className, t('nextStep', { step: after.title }))];
+  if (after && after.id !== 'more' && !after.optional && after.subject === step.subject) return [link(addressOf(next), className, t('nextStep', { step: after.title }))];
   if (!next && (step.subject.unfinished || branch)) return [link('./', className, t('toFirstPage'))];
   if (step.page || step.subject.unfinished) return next ? [link(addressOf(next), className, t('nextSubject', { title: after.subject.title }))] : [];
   // The test is done.
   const subject = steps.find((s) => s.id === 'ideas' && s.subject.branch === branch && steps.indexOf(s) > steps.indexOf(step))?.subject;
-  const finished = step.items.every(isDone);
+  // Then there can be an optional step, and after it further practice.
+  const extra = after?.optional && after.subject === step.subject ? after : null;
+  const tested = step.optional ? step.subject.steps[step.subject.steps.indexOf(step) - 1] : step;
+  const finished = tested.items.every(isDone);
+  const main = extra ? 'button' : className;
   return [
     finished ? el('p', 'finished', step.subject.done) : null,
-    subject ? link(addressOf(subject.steps[0].items[0]), className, t('nextSubject', { title: subject.title })) : null,
-    link(addressOf(next), subject ? 'button' : className, lessons.steps.more),
+    extra ? link(addressOf(next), className, t('nextStep', { step: extra.title })) : null,
+    subject ? link(addressOf(subject.steps[0].items[0]), main, t('nextSubject', { title: subject.title })) : null,
+    link(addressOf(extra ? byId(step.subject.steps.at(-1).page) : next), subject ? 'button' : main, lessons.steps.more),
     !subject && branch ? link('./', 'button', t('toFirstPage')) : null,
   ].filter(Boolean);
 }

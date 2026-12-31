@@ -10,6 +10,7 @@
     "mistakes": "Now listen for yourself. Say where a melody goes wrong and why, then repair it.",
     "practice": "Fill gaps in Fux’s melodies, then write your own.",
     "test": "On your own, without help.",
+    "real": "Optional. Two famous chants, to hear what you have learned at work.",
     "more": "More melodies, for as long as you like."
    },
    "names": {
@@ -377,9 +378,199 @@
   "mistakes": "Mistakes",
   "practice": "Practice",
   "test": "Test",
+  "real": "In real music",
   "more": "Further practice"
  },
  "pages": {
+  "cantus-real": {
+   "title": "In real music: two chants",
+   "intro": "You have learned to write a melody that leaves home, moves in waves and returns. Singers knew such melodies long before Fux. Here are two of the most famous.",
+   "chants": [
+    {
+     "title": "1. Victimae paschali laudes",
+     "translation": "“To the Paschal victim let Christians offer praise.”",
+     "about": "An Easter song, usually credited to Wipo of Burgundy, in the 11th century.",
+     "phrases": [
+      [
+       [
+        "Vi-",
+        "D4"
+       ],
+       [
+        "cti-",
+        "C4"
+       ],
+       [
+        "mae",
+        "D4"
+       ],
+       [
+        "pa-",
+        "F4"
+       ],
+       [
+        "scha-",
+        "G4"
+       ],
+       [
+        "li",
+        "F4"
+       ],
+       [
+        "lau-",
+        "E4"
+       ],
+       [
+        "des",
+        "D4"
+       ]
+      ],
+      [
+       [
+        "im-",
+        "A4"
+       ],
+       [
+        "mo-",
+        "G4"
+       ],
+       [
+        "lent",
+        "E4"
+       ],
+       [
+        "Chri-",
+        "G4"
+       ],
+       [
+        "sti-",
+        "F4"
+       ],
+       [
+        "a-",
+        "E4"
+       ],
+       [
+        "ni.",
+        "D4"
+       ]
+      ]
+     ],
+     "questions": [
+      {
+       "ask": "Where is home? Click the home note.",
+       "any": [
+        0,
+        2,
+        7,
+        14
+       ],
+       "why": "On D. Both phrases end there, and the last step comes down from E."
+      },
+      {
+       "ask": "Where is the highest note? Click it.",
+       "any": [
+        8
+       ],
+       "why": "On A, once, at the start of the second phrase."
+      },
+      {
+       "ask": "What happens after a leap? Click the two notes of the largest leap.",
+       "all": [
+        7,
+        8
+       ],
+       "why": "Within the phrases there is nothing larger than a third. The one large leap, D up to A, falls between them, and the melody then works its way back down."
+      }
+     ],
+     "after": "Both phrases end G F E D, the same four notes that close Fux’s own melody in D."
+    },
+    {
+     "title": "2. Alma Redemptoris Mater",
+     "translation": "“Loving Mother of the Redeemer.”",
+     "about": "A song to Mary, by tradition from the same century.",
+     "signature": -1,
+     "phrases": [
+      [
+       [
+        "Al-",
+        "F4 A4 Bb4 C5 C5 D5 F5 F5 E5 D5 C5 Bb4 C5 D5 C5 C5"
+       ],
+       [
+        "ma",
+        "A4 G4 A4"
+       ]
+      ],
+      [
+       [
+        "Re-",
+        "C5"
+       ],
+       [
+        "dem-",
+        "C5"
+       ],
+       [
+        "pto-",
+        "F4"
+       ],
+       [
+        "ris",
+        "G4 A4"
+       ],
+       [
+        "Ma-",
+        "Bb4 G4 F4"
+       ],
+       [
+        "ter,",
+        "F4"
+       ]
+      ]
+     ],
+     "questions": [
+      {
+       "ask": "Where is home? Click the home note.",
+       "any": [
+        0,
+        6,
+        7,
+        21,
+        26,
+        27
+       ],
+       "why": "On F, at both ends, but you wait much longer for the return."
+      },
+      {
+       "ask": "How does it climb? Click the highest note.",
+       "any": [
+        6,
+        7
+       ],
+       "why": "From F up to the F above, in one great wave, on the first syllable alone."
+      },
+      {
+       "ask": "What happens after its largest leap? Click the two notes of that leap.",
+       "all": [
+        20,
+        21
+       ],
+       "why": "It falls a fifth, from C to F, then climbs back by step. Bellermann asks for just that."
+      }
+     ]
+    }
+   ],
+   "closing": {
+    "title": "What is different?",
+    "text": [
+     "The first chant gives each syllable one note. The second spends sixteen on its first syllable. It also repeats notes (now marked in blue), which you were told to avoid. In your exercise every note is equally long, so a repeated one stops the line. A singer can lean on it and move on.",
+     "The ideas are the same in both: a home, a high point, and an answer to every leap. The rules help you practise them. These melodies show how far they can carry you."
+    ]
+   },
+   "sources": [
+    "Both melodies are the openings in the Solesmes version, from the transcription in GregoBase (CC0)."
+   ]
+  },
   "cantus-ideas": {
    "title": "The ideas",
    "html": "cantus-ideas",

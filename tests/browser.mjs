@@ -48,7 +48,7 @@ async function step(name, run) {
   console.log('✓ ' + name);
 }
 
-const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/leaps', 'first-species/more', 'first-species/consonance-2',
+const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/leaps', 'cantus-firmus/real', 'first-species/more', 'first-species/consonance-2',
   'first-species/fux-d-above', 'cantus-firmus/own-1', 'first-species/pupil-1', 'imitation/ideas', 'imitation/together', 'imitation/fux-fifth', 'imitation/mistake-1', 'fugues-in-two-voices/ideas', 'fugues-in-two-voices/rounds', 'fugues-in-two-voices/fux-g-2', 'fugues-in-two-voices/by-beethoven-1', 'swapping-voices/ideas', 'swapping-voices/fifth', 'swapping-voices/fux-d-above', 'swapping-voices/mistake-1', 'figured-bass/ideas', 'figured-bass/chords', 'figured-bass/chorale-248-5', 'figured-bass-sevenths/ideas', 'figured-bass-sevenths/held', 'figured-bass-sevenths/chorale-80-4', 'middle-voices/ideas', 'middle-voices/chords', 'middle-voices/chorale-204-1', 'your-own-bass/ideas', 'your-own-bass/versions', 'your-own-bass/alone-138-1', 'your-own-bass/chorale-37-1', 'four-voices-first-species/d-first', 'figured-bass/mistake-1', 'canon/ideas', 'sources/bellermann-melody', 'install', 'about', 'how-it-works'];
 // Older links, and what they lead to now.
 const MOVED = { 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas', 'lesson.html?lesson=cantus-leaps#sixths': 'cantus-firmus/leaps#sixths', 'quiz.html?quiz=consonance-2': 'first-species/consonance-2',
