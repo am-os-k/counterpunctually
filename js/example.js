@@ -35,9 +35,11 @@ function newSounds() {
 // only: ["first", "fourth"] for the tune and the bass by themselves.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // swap: the line also stands on the other side of the cantus, an octave away, and a button plays that version. "swapBars" has the notes that are red there.
-// Returns { node, draw, play, controls }. Call draw() once the node is on the page.
+// firstBar: the number of the first bar, for a passage from the middle of a piece.
+// onPick(moment): told where you clicked, for a question about the music. In imitation, answer(moments) then colours the notes that begin or are held over there and shows the intervals.
+// Returns { node, draw, play, controls, answer }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [] }) {
+export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(fugue && { fugue }), ...(final && { final }) });
   const names = voices && namesOf(voices), three = pair || hymn ? (pair || hymn).voices : names?.map((name) => voices[name].map(note));
@@ -59,12 +61,13 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   };
   const all = line.filter(Boolean), steps = all.map((n) => n.step);
   // In imitation only the notes of the mistake are red, not the whole bar.
-  const numberOf = (bar) => bar + (hymn?.begin ? 0 : 1); // an upbeat is bar 0
+  const numberOf = (bar) => bar + (hymn?.begin ? 0 : firstBar); // an upbeat is bar 0
   const faults = (pair || hymn) && ['mistakes', 'weak'].flatMap((level) => (pair ? imitation : harmony).check(pair || hymn, line)[level]).filter((m) => bars.includes(numberOf(places[m.bar].bar)));
   const bad = (i) => pair || hymn ? faults.some((m) => m.places.includes(i)) : bars.includes(places[i].bar + 1) && (wrong ?? names).includes(names[places[i].voice]);
   // The notes that sound together at this moment.
   const chordAt = (bar, at) => three.map((each, v) => each[tracks[v].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at))] ?? null);
   const copy = pair && (fugue || !part) ? imitation.copied(pair, line).own : []; // the melody that both voices have
+  function pairRows() { return imitation.rowsOf(pair, line, (cell) => faults.some((m) => m.interval && cell === places[m.bar].bar * 8 + places[m.bar].at * 8)); }
   const trio = hymn ? {
     staves: three.flatMap((each, k) => {
       if (!each.length) return [];
@@ -78,7 +81,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
       const notes = each.filter(Boolean), heights = notes.map((n) => n.step);
       return { notes: each, slots: tracks[k], clef: bestClef(notes), low: Math.min(...heights), high: Math.max(...heights), from: pair.starts[k] };
     }),
-    rows: labels ? imitation.rowsOf(pair, line, (cell) => faults.some((m) => m.interval && cell === places[m.bar].bar * 8 + places[m.bar].at * 8)) : [],
+    rows: labels ? pairRows() : [],
     noteClass: line.map((_, i) => (bad(i) ? 'wrong' : copy.includes(i) ? 'copy' : '')),
     cantus: pair.cantus, moves: [],
   } : three && {
@@ -118,7 +121,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   const lead = pair || hymn ? newPlaces(places.length, startOf) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
 
   const draw = () => score.draw({
-    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm || pair), tight: Boolean(fugue?.alone),
+    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm || pair), firstBar, tight: Boolean(fugue?.alone),
     range: [all[steps.indexOf(Math.min(...steps))], all[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(all), cantus: given && bestClef(given) },
@@ -182,12 +185,20 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   };
 
   // You hear what sounds at that moment in every voice, also the notes that began before it.
-  function choose(moment) {
+  // Arrows only move and sound. A click, or Enter, gives the moment as your answer.
+  function choose(moment, answers = true) {
     stopPlaying();
     chosen = moment;
     controls.hidden = false;
     draw();
     playNotes(settings.sound, notesOf(timeOf(chosen)).filter((n) => !n.at).map(({ midi }) => ({ midi, at: 0, length: 1.3 }))).catch(() => {});
+    if (answers) onPick(moment);
+  }
+  function answer(moments) {
+    for (const { bar, at } of moments) places.forEach((s, i) => { if (s.bar === bar && s.at === at) trio.noteClass[i] = 'found'; });
+    trio.rows = pairRows();
+    draw();
+    score.centerOn({ ...moments[0], length: 0.25 });
   }
   const playHere = () => play(timeOf(chosen));
   box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.momentAt(event)));
@@ -197,12 +208,13 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     if (step) {
       const all = score.moments(), next = all[chosen ? all.findIndex((m) => timeOf(m) === timeOf(chosen)) + step : 0];
       if (!next) return;
-      choose(next);
+      choose(next, false);
       score.centerOn(next);
-    } else if (event.key === ' ') event.shiftKey && chosen && playing === null ? playHere() : button.click();
+    } else if (event.key === 'Enter' && chosen) choose(chosen);
+    else if (event.key === ' ') event.shiftKey && chosen && playing === null ? playHere() : button.click();
     else return;
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls };
+  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls, answer };
 }

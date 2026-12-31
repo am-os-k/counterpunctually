@@ -96,6 +96,7 @@
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. In the others a mistake was put in. Say where it goes wrong and why, then repair it.",
     "practice": "Choose the length of each note yourself, against Fux’s melodies.",
     "test": "On your own, without help.",
+    "real": "Optional. Two complete pieces by Lassus, to hear free counterpoint at work.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -572,6 +573,131 @@
    },
    "sources": [
     "Both melodies are the openings in the Solesmes version, from the transcription in GregoBase (CC0)."
+   ]
+  },
+  "species5-real": {
+   "title": "In real music: two pieces by Lassus",
+   "intro": "So far one voice was always given, in whole notes. Here both voices are free. Orlande de Lassus published twelve such pieces in Munich in 1577, and students of counterpoint still learn from them.",
+   "duets": [
+    {
+     "title": "1. Oculus non vidit",
+     "translation": "“Eye has not seen, nor ear heard.”",
+     "about": "Words from Paul’s first letter to the Corinthians. Listen to the whole piece first. Then look at three places.",
+     "words": "Oculus non vidit, nec auris audivit, nec in cor hominis ascendit, quae praeparavit Deus his qui diligunt illum.",
+     "leads": "upper",
+     "voices": {
+      "upper": "E5:w~ | E5:h D5:h | C5:h A4:h | C5:h. D5:q | E5:w | A4:w | r:h A4:q B4:q | C5:q D5:q E5:q C5:q | F5:h D5:q E5:q | F5:q D5:q F5:h | E5:w | A4:w | A4:h. B4:q | C5:q B4:q C5:q D5:q | E5:w~ | E5:w | E5:w | r:h C5:h | F5:w | D5:h G5:h~ | G5:h F5:h | E5:w | A4:w | B4:w | C5:h. A4:q | D5:h. B4:q | E5:h. C5:q | F5:q E5:q E5:h~ | E5:q D5:e C5:e D5:h | E5:w~ | E5:w | r:h C5:h | C5:q D5:q E5:q F5:q | G5:h C5:h~ | C5:q B4:q A4:h | G4:w | A4:w | C5:w | B4:w | r:w | E5:w | r:h G5:h | D5:h. E5:q | F5:h D5:h | A4:h. B4:q | C5:q D5:q E5:h | C5:h. A4:q | F5:w | E5:h. F5:q | G5:w | r:h G5:h | D5:h. E5:q | F5:h D5:h | A4:q B4:q C5:q D5:q | E5:h A4:h~ | A4:q B4:q C5:q D5:q | E5:h. D5:q | C5:q D5:q E5:q F5:q | E5:q A4:q D5:h~ | D5:q C#5:e B4:e C#5:h | D5:w~ | D5:w",
+      "lower": "r:w | r:w | r:w | A4:w~ | A4:h G4:h | F4:h D4:h | F4:h. G4:q | A4:w | D4:w | r:h A3:q B3:q | C4:q D4:q E4:q C4:q | F4:h D4:q E4:q | F4:q D4:q F4:h | E4:h A3:q B3:q | C4:q D4:q E4:q F4:q | G4:h A4:h~ | A4:q G4:e F4:e G4:h | A4:w | r:h D4:h | G4:w | E4:h A4:h~ | A4:h G4:h | F4:h D4:h~ | D4:h E4:h~ | E4:h F4:h~ | F4:q D4:q G4:h~ | G4:q E4:q A4:h~ | A4:q G4:q G4:q F4:e E4:e | F4:w | E4:w | r:h C5:h | C5:q B4:q A4:q G4:q | F4:h C4:h~ | C4:q D4:q E4:h | F4:w | E4:h C4:h~ | C4:q A3:q F4:h~ | F4:q E4:q A4:h~ | A4:q G4:e F4:e G4:h | A4:w | r:w | E4:w | r:h G4:h | D4:h. E4:q | F4:h D4:h | A3:q B3:q C4:q D4:q | E4:h F4:h~ | F4:q D4:q A4:h~ | A4:q G4:q A4:h | E4:h C5:h | G4:h. A4:q | Bb4:h G4:h | D4:h. E4:q | F4:q G4:q A4:h~ | A4:q G4:q F4:q E4:q | D4:h A4:h~ | A4:q G4:q A4:q B4:q | A4:h. G4:e F4:e | G4:q F4:q F4:q E4:e D4:e | E4:w | D4:w~ | D4:w"
+     },
+     "passages": [
+      {
+       "bars": [
+        9,
+        13
+       ],
+       "questions": [
+        {
+         "ask": "Where do the voices clash in passing? Click any dissonance.",
+         "any": [
+          "9.75",
+          "10.75",
+          "11.25",
+          "12.75",
+          "13.75"
+         ],
+         "why": "There are five, and you could have clicked any of them. All are quarter notes between the beats, reached by step and left by step in the same direction, as in third species."
+        }
+       ]
+      },
+      {
+       "bars": [
+        27,
+        31
+       ],
+       "questions": [
+        {
+         "ask": "Where does a dissonance fall on the first beat of a bar? Click it.",
+         "any": [
+          "29"
+         ],
+         "why": "The upper voice holds its E over the bar line, and the F below turns it into a seventh. The E steps down to D, a sixth. Two quick notes decorate the release, as you did in fifth species."
+        }
+       ]
+      },
+      {
+       "bars": [
+        58,
+        62
+       ],
+       "questions": [
+        {
+         "ask": "How does it close? Click the held dissonance that prepares the end.",
+         "any": [
+          "60"
+         ],
+         "why": "The D is held while E comes in below: a seventh. It steps down to C sharp, a sixth, and both voices move by step into the octave on D. This is the close you have practised since the fourth species."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2. Beatus vir",
+     "translation": "“Blessed is the man who dwells in wisdom.”",
+     "about": "Words from the book of Sirach. This time the lower voice begins.",
+     "words": "Beatus vir qui in sapientia morabitur, et qui in iustitia meditabitur, et in sensu cogitabit circumspectionem Dei.",
+     "leads": "lower",
+     "voices": {
+      "upper": "r:w | r:w | A4:w~ | A4:w | Bb4:w | A4:w | D4:h A4:h~ | A4:h A4:h | C5:h. B4:q | A4:q G4:q A4:h | E4:h C5:h~ | C5:q B4:q A4:h | G4:h E4:h | G4:h. A4:q | B4:q G4:q C5:h~ | C5:h B4:h~ | B4:q A4:q A4:h~ | A4:h G#4:h | A4:w~ | A4:w | r:w | A4:w~ | A4:w | r:h A4:h | C5:h A4:h | E4:q F4:q G4:q A4:q | G4:h. F4:e E4:e | F4:h G4:h | A4:h G4:q A4:q | B4:q C5:q D5:h~ | D5:q C5:e B4:e A4:q B4:q | C5:h B4:h | A4:h. A4:q | G4:w | r:h A4:h~ | A4:h D4:h | A4:w | F4:h. E4:q | F4:q G4:q A4:h | E4:w | F#4:h G4:h~ | G4:q E4:q C5:h~ | C5:h A4:h | r:h A4:h | B4:h C5:h~ | C5:h Bb4:h | A4:w | G4:h A4:h~ | A4:q B4:q C5:q A4:q | B4:q C5:q D5:h~ | D5:q G4:q Bb4:h | A4:w | r:h F#4:h | G4:h A4:h~ | A4:h G4:h | F4:w | E4:h C5:h~ | C5:q B4:q A4:q G4:q | A4:q E4:q F4:q G4:q | A4:q F4:q G4:q A4:q | G4:q F4:q F4:q E4:e D4:e | E4:w | D4:w~ | D4:w~ | D4:w~ | D4:w",
+      "lower": "D4:w~ | D4:w | C#4:w | D4:w | G3:h D4:h~ | D4:h D4:h | F4:h. E4:q | D4:q C4:q D4:h | A3:h F4:h~ | F4:q E4:q D4:h | C4:h A3:h | C4:h. D4:q | E4:q C4:q G4:h | C4:q D4:q E4:q C4:q | D4:q E4:q A3:q B3:q | C4:q A3:q D4:q E4:q | D4:q C4:q C4:q B3:e A3:e | B3:h. B3:q | A3:w | r:w | F4:w~ | F4:w | r:h D4:h | F4:h D4:h | A3:q B3:q C4:q D4:q | C4:h. B3:e A3:e | B3:h C4:h | D4:h C4:h~ | C4:q D4:q E4:q F4:q | G4:h. F4:e E4:e | D4:q E4:q F4:h | E4:h G4:h~ | G4:q F4:q F4:h~ | F4:h E4:h | F4:w~ | F4:w | r:h D4:h~ | D4:h A3:h | D4:w | C4:h A3:h~ | A3:h B3:h | C4:h. A3:q | F4:w | D4:w | r:h E4:h | F4:h G4:h~ | G4:h F4:h | E4:h D4:q E4:q | F4:q D4:q E4:q F4:q | G4:h G3:q A3:q | B3:q C4:q D4:h~ | D4:q E4:q F4:h | D4:w | r:h C#4:h | D4:h E4:h~ | E4:h D4:h | C4:h A3:h | F4:h. E4:q | D4:q C4:q D4:q B3:q | C4:q D4:q E4:q F4:q | E4:q D4:q D4:h~ | D4:q C#4:e B3:e C#4:h | D4:w~ | D4:w~ | D4:w~ | D4:w"
+     },
+     "passages": [
+      {
+       "bars": [
+        5,
+        9
+       ],
+       "questions": [
+        {
+         "ask": "Where does the lower voice climb above the upper one? Click that moment.",
+         "any": [
+          "7"
+         ],
+         "why": "The upper voice drops to D while the lower one rises to F. Two equal voices share the same space, so they may cross for a moment. Each line stays easy to sing."
+        }
+       ]
+      },
+      {
+       "bars": [
+        32,
+        36
+       ],
+       "questions": [
+        {
+         "ask": "The lower voice is held into a dissonance twice in a row. Click both places.",
+         "all": [
+          "33",
+          "34"
+         ],
+         "why": "Each time it is a second, and each time the lower voice steps down to make a third. It is a short chain from fourth species."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "closing": {
+    "title": "What is different?",
+    "text": [
+     "No voice is given. The two take turns: while one holds a long note, the other moves. Rests let a voice breathe and come in again with new words. The other voice usually sings on, so the music rarely stops.",
+     "You will have noticed that one voice often begins with the melody the other has just sung. That is imitation, a subject of its own later in the course. These pieces are not canons: after a while each voice goes its own way.",
+     "The rules are the ones you know. We put both pieces through the checker you have been using, and it found no mistake in either."
+    ]
+   },
+   "sources": [
+    "Notes and words: Orlande de Lassus, Novae aliquot … ad duas voces cantiones, first printed in 1577, nos. 3 and 1, after the edition by Adam Berg, Munich 1590 (Bavarian State Library).",
+    "The bar lines are ours: the old print has none. So are the sharps on C just before the end of both pieces, and on G in bar 18 of the second. They aren’t in the print. Singers of the time added such sharps at a close.",
+    "The words and their translation stand above the score, because the notes here have no room for them."
    ]
   },
   "cantus-ideas": {

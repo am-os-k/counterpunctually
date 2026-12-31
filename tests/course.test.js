@@ -17,7 +17,7 @@ import { check as checkQuartet } from '../js/quartet.js';
 import { check as checkQuartet2 } from '../js/quartet2.js';
 import * as imitation from '../js/imitation.js';
 import * as harmony from '../js/harmony.js';
-import { note } from '../js/music.js';
+import { interval, note } from '../js/music.js';
 
 const url = (path) => new URL('../' + path, import.meta.url);
 const read = (path) => JSON.parse(readFileSync(url(path)));
@@ -41,14 +41,14 @@ test('an exercise says how it opens with a mode that exists', () => {
   for (const e of inOrder) assert.ok([undefined, 'guided', 'practice'].includes(e.opens) && typeof e.start !== 'string', e.id);
 });
 
-test('every subject goes through the same six steps, the species with questions in between and the cantus firmus with real music, or only has the ideas so far, and everything has a name', () => {
+test('every subject goes through the same six steps, the species with questions in between the cantus firmus and fifth species with real music, or only has the ideas so far, and everything has a name', () => {
   for (const subject of course) {
     const text = subjects[subject.id];
     assert.ok(text.title && text.about);
     if (!subject.steps) continue;
     const ids = subject.steps.map((s) => s.id);
     if (ids.length > 1) {
-      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? subject.id === 'cantus' : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
+      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species5'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
       assert.ok(text.done);
     } else assert.deepEqual(ids, ['ideas']);
     for (const step of subject.steps) {
@@ -263,4 +263,31 @@ test('every question about a chant can be answered with a note that the chant ha
       for (const place of any ?? all) assert.ok(notes[place], `${chant.title}: ${ask}`);
     }
   }
+});
+
+test('the pieces for two voices keep the rules of the course, and each question has its answer in the bars that are shown', () => {
+  for (const page of Object.values(pages).filter((p) => p.duets)) for (const { title, voices, leads, passages } of page.duets) {
+    const ex = imitation.makeExercise({ voices, leads, whole: true });
+    assert.deepEqual(imitation.check(ex, ex.answer).mistakes, [], title);
+    const begins = ex.slots.map((s) => String(s.bar + 1 + s.at));
+    for (const { bars: [from, to], questions } of passages) for (const { ask, any, all, why } of questions) {
+      assert.ok(why && (any ?? all).length, ask);
+      for (const place of any ?? all) assert.ok(begins.includes(place) && place >= from && place < to + 1, `${title}: ${ask}`);
+    }
+  }
+});
+test('the questions about dissonances in the pieces by Lassus have all the right answers, and no others', () => {
+  const [oculus, beatus] = pages['species5-real'].duets;
+  const clashes = ({ voices }, [from, to], wanted) => {
+    const [upper, lower] = [voices.upper, voices.lower].map(imitation.read);
+    const at = (notes, cell) => notes.find((r) => r.start <= cell && cell < r.end)?.n;
+    return [...new Set([...upper, ...lower].map((r) => r.start))].sort((a, b) => a - b)
+      .filter((cell) => cell >= (from - 1) * 8 && cell < to * 8 && wanted(cell) && at(upper, cell) && at(lower, cell) && interval(at(lower, cell), at(upper, cell)).kind === 'dissonant')
+      .map((cell) => String(1 + cell / 8));
+  };
+  const [passing, held, close] = oculus.passages, first = (cell) => cell % 8 === 0;
+  assert.deepEqual(clashes(oculus, passing.bars, () => true), passing.questions[0].any);
+  assert.deepEqual(clashes(oculus, held.bars, first), held.questions[0].any);
+  assert.deepEqual(clashes(oculus, close.bars, first), close.questions[0].any);
+  assert.deepEqual(clashes(beatus, beatus.passages[1].bars, first), beatus.passages[1].questions[0].all);
 });

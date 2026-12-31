@@ -42,6 +42,7 @@ export class Score {
   // names: whose line each staff has, from the top down, in one or two short lines each: ["Cantus", "firmus"]. They stand over the clef.
   // selected: the place in the line that you are in. moment: something else to play from, { bar, at, length }, also where only another voice
   // has a note. It has a mark of its own, and so has the selected note when the whole bar around it is marked (wholeBar).
+  // firstBar: the number of the first bar, when it is a passage from the middle of a piece.
   // tight: narrow bars, for a melody by itself in long notes.
   // mixed: the notes have different lengths, which can change while you write. Then every bar has room for four and a bit.
   draw(picture) {
@@ -143,7 +144,7 @@ export class Score {
     (picture.ties || []).forEach((tie, i) => tie && front.append(this.tie(this.slots[i - 1], this.slots[i], picture.line[i].step, this.staffOf(i))));
     for (const staff of this.staves) staff.ties?.forEach((tie, k) => tie && front.append(this.tie(staff.slots[k - 1], staff.slots[k], staff.notes[k].step, staff)));
     const upbeat = this.clock.begin > 0 ? 1 : 0; // that bar has no number
-    for (let i = upbeat; i < count; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + 1 - upbeat));
+    for (let i = upbeat; i < count; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + (picture.firstBar ?? 1) - upbeat));
     for (const { name, top, clef } of this.staves) name?.forEach((word, k) => front.append(make('text', { x: 3, y: top - OVER_CLEF[clef] - 11 * (name.length - 1 - k), class: 'label voice-name' }, word)));
     if (picture.pause) front.append(this.fermata());
     (picture.figures ?? []).forEach((f) => f.figures.forEach((figure, k) => front.append(this.figure(figure, this.at({ ...f, length: 0.25 }), this.figureY + 14 * k))));
@@ -167,11 +168,11 @@ export class Score {
     this.box.scrollLeft = scroll;
   }
 
-  // kind: "wrong", "given", or "copy" for a note of the melody that both voices share. sign: it needs a sharp, flat or natural.
+  // kind: "wrong", "given", or "copy" for a note of the melody that both voices share, "found" for the answer to a question. sign: it needs a sharp, flat or natural.
   makeNote(n, { slot, kind, sign, clef, colours, ink }) {
     const { StaveNote, Accidental, Dot } = window.VexFlow;
     const vexNote = new StaveNote({ keys: [vexKey(n)], duration: DURATION[slot.length], clef, autoStem: true });
-    const variable = { wrong: '--bad', given: '--soft', copy: '--accent' }[kind];
+    const variable = { wrong: '--bad', given: '--soft', copy: '--accent', found: '--good' }[kind];
     const own_colour = variable ? colours.getPropertyValue(variable).trim() : ink;
     vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
     vexNote.setLedgerLineStyle?.({ strokeStyle: ink });

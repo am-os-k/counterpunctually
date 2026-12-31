@@ -87,67 +87,101 @@ const further = ({ text, link: label, url }) => el('p', '', text, ' ', link(url,
 const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', ...head.map((c) => el('th', '', c)))),
   el('tbody', '', ...rows.map((row) => el('tr', '', ...row.map((c) => el('td', '', c))))));
 
-// Chants to hear, with questions that you answer by clicking a note. The answers come after the questions.
-// "any": one of these notes is right. "all": each of these has to be clicked.
+// Questions that you answer by clicking a note, one after the other. The explanation comes after the answer.
+// "any": one of these is right. "all": each of these has to be clicked. mark(places) shows the right ones in the score.
+function askInScore({ questions, after }, mark, finished) {
+  let number = 0, wanted = null;
+  const said = el('p', ''), node = el('div', '');
+  said.setAttribute('aria-live', 'polite');
+  const show = el('button', 'quiet', ui.showAnswer);
+  show.onclick = () => answered();
+  function next() {
+    const question = questions[number];
+    if (!question) {
+      node.append(after ? el('p', '', after) : '');
+      show.remove();
+      return finished();
+    }
+    wanted = new Set(question.all ?? question.any);
+    node.append(el('div', 'question', el('h3', '', question.ask)));
+    node.lastChild.append(said, show);
+    said.replaceChildren();
+  }
+  function answered() {
+    const question = questions[number];
+    mark(question.all ?? question.any, true);
+    said.replaceChildren();
+    node.lastChild.replaceChildren(el('h3', '', question.ask), el('p', '', question.why));
+    number++;
+    wanted = null;
+    next();
+  }
+  function pick(place) {
+    if (!wanted) return;
+    if (!wanted.has(place)) return said.replaceChildren(el('span', 'bad', ui.notThatNote));
+    wanted.delete(place);
+    if (questions[number].all && wanted.size) {
+      mark([place], false);
+      return said.replaceChildren(el('span', 'good', ui.oneMoreNote));
+    }
+    answered();
+  }
+  next();
+  return { node, pick };
+}
+
+const sourcesOf = () => el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', text)));
+const aboutPiece = ({ title, translation, about }) => [el('h2', '', title), el('p', '', el('em', '', translation), ' ', about)];
+const closingText = () => [el('h2', '', page.closing.title), ...page.closing.text.map((text) => el('p', '', text))];
+
+// Chants to hear, with questions. What they have in common and what not comes when all are answered.
 function chantSections() {
   let open = page.chants.length;
   const cards = [];
   const sections = page.chants.map((chant) => {
-    let number = 0, wanted = null;
-    const said = el('p', ''), asked = el('div', '');
-    said.setAttribute('aria-live', 'polite');
-    const card = chantCard(chant, pick);
+    const card = chantCard(chant, (place) => asked.pick(place));
     examples.push(card);
-    cards.push({ card, chant });
-    const show = el('button', 'quiet', ui.showAnswer);
-    show.onclick = () => answered();
-    function next() {
-      const question = chant.questions[number];
-      if (!question) {
-        asked.append(chant.after ? el('p', '', chant.after) : '');
-        show.remove();
-        if (!--open) close();
-        return;
-      }
-      wanted = new Set(question.all ?? question.any);
-      asked.append(el('div', 'question', el('h3', '', question.ask)));
-      asked.lastChild.append(said, show);
-      said.replaceChildren();
-    }
-    function answered() {
-      const question = chant.questions[number];
-      card.mark(question.all ?? question.any, 'found');
-      said.replaceChildren();
-      asked.lastChild.replaceChildren(el('h3', '', question.ask), el('p', '', question.why));
-      number++;
-      wanted = null;
-      next();
-    }
-    function pick(place) {
-      if (!wanted) return;
-      if (!wanted.has(place)) return said.replaceChildren(el('span', 'bad', ui.notThatNote));
-      const question = chant.questions[number];
-      wanted.delete(place);
-      if (question.all && wanted.size) {
-        card.mark([place], 'found');
-        return said.replaceChildren(el('span', 'good', ui.oneMoreNote));
-      }
-      answered();
-    }
-    next();
-    return el('section', 'rule', el('h2', '', chant.title), el('p', '', el('em', '', chant.translation), ' ', chant.about), card.node, asked);
+    cards.push(card);
+    const asked = askInScore(chant, (places) => card.mark(places, 'found'), () => { if (!--open) close(); });
+    return el('section', 'rule', ...aboutPiece(chant), card.node, asked.node);
   });
 
   const closing = el('div', '');
   function close() {
     // Where a note is sung twice in a row.
-    for (const { card } of cards) card.mark(card.notes.flatMap((n, i) => (n.midi === card.notes[i - 1]?.midi ? [i - 1, i] : [])), 'repeat');
-    closing.replaceChildren(el('h2', '', page.closing.title), ...page.closing.text.map((text) => el('p', '', text)));
-    markPassed(page.id);
-    drawPath(page);
+    for (const card of cards) card.mark(card.notes.flatMap((n, i) => (n.midi === card.notes[i - 1]?.midi ? [i - 1, i] : [])), 'repeat');
+    closing.replaceChildren(...closingText());
+    finish();
   }
-  const sources = el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', text)));
-  return [el('p', 'soft', ui.chantHelp), ...sections, closing, sources];
+  return [el('p', 'soft', ui.chantHelp), ...sections, closing, sourcesOf()];
+}
+
+// Whole pieces for two voices to hear, and a few bars of each to look at closely, with a question. The answers are moments:
+// "29" is the beginning of bar 29, and "7.5" the middle of bar 7. The intervals appear with the answer.
+function duetSections() {
+  let open = page.duets.reduce((sum, duet) => sum + duet.passages.length, 0);
+  const closing = el('div', '');
+  const passage = (duet, { bars: [from, to], ...questions }) => {
+    const cut = (voice) => voice.split(' | ').slice(from - 1, to).join(' | ');
+    const example = makeExample({
+      voices: { upper: cut(duet.voices.upper), lower: cut(duet.voices.lower) }, leads: duet.leads, part: true, labels: false, firstBar: from,
+      onPick: ({ bar, at }) => asked.pick(String(from + bar + at)),
+    });
+    examples.push(example);
+    const momentOf = (place) => ({ bar: Math.floor(place) - from, at: place % 1 });
+    const asked = askInScore(questions, (places, all) => { if (all) example.answer(places.map(momentOf)); }, () => {
+      if (--open) return;
+      closing.replaceChildren(...closingText());
+      finish();
+    });
+    return el('div', 'passage', el('p', 'soft', t('barsFrom', { from, to })), example.node, asked.node);
+  };
+  const sections = page.duets.map((duet) => {
+    const whole = makeExample({ voices: duet.voices, leads: duet.leads, part: true, labels: false });
+    examples.push(whole);
+    return el('section', 'rule', ...aboutPiece(duet), el('p', 'soft', duet.words), whole.node, ...duet.passages.map((p) => passage(duet, p)));
+  });
+  return [el('p', 'soft', ui.duetHelp), ...sections, closing, sourcesOf()];
 }
 
 // One question: wrong answers can be tried again, and the right one brings the explanation.
@@ -206,7 +240,7 @@ text?.querySelectorAll('[data-page]').forEach((a) => (a.href = addressOf(byId(a.
 const reasons = page.rules && step.subject.steps[0].items.find((e) => e.ideas);
 const next = el('div', 'onward', ...onward(page));
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
-if (page.rules || page.list || page.studies || page.faulty || page.chants) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
+if (page.rules || page.list || page.studies || page.faulty || page.chants || page.duets) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
   el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
   reasons ? el('p', '', link(`${addressOf(reasons)}#${page.id}`, '', ui.whyThese)) : '',
@@ -221,6 +255,7 @@ $('#lesson').replaceChildren(
   ...(page.faulty ?? []).map(faultySection),
   page.further ? further(page.further) : '',
   ...(page.chants ? chantSections() : []),
+  ...(page.duets ? duetSections() : []),
   ...(page.questions ? [questions()] : []),
   ...(page.groups ? groups() : []),
   next,
