@@ -244,12 +244,15 @@
    "done": "You have finished fourth species in four voices. You can find the chord around a held note, and you know when a whole note has to give way.",
    "steps": {
     "ideas": "What the other voices do while one is late.",
-    "examples": "The chord around a held note, a whole note that is divided, and what Fux would improve.",
+    "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Albrechtsberger and Bellermann.",
     "ear": "Name the suspension when there are four voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the held voice to two of Fux’s, and then write three voices yourself.",
     "test": "On your own, without help.",
     "more": "More melodies, answers and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "quartet5": {
@@ -16630,132 +16633,63 @@
   "quartet4-ideas": {
    "title": "The ideas",
    "html": "quartet4-ideas",
-   "questions": [
+   "ideas": [
     {
-     "ask": "Which chord belongs around a held note?",
-     "answers": [
-      "A chord with as many dissonances as possible",
-      "The chord you would write if nothing were held",
-      "Only fifths and octaves"
-     ],
-     "right": 1,
-     "why": "A held note is a late note, and “changes nothing as far as the consonances are concerned”."
-    },
-    {
-     "ask": "What goes wrong when a held seventh has a fifth beside it?",
-     "answers": [
-      "The seventh steps down to a note that clashes with the fifth",
-      "The seventh can’t be prepared",
-      "There is no third"
-     ],
-     "right": 0,
-     "why": "The seventh becomes a sixth, and a sixth and a fifth can’t stand together here."
-    },
-    {
-     "ask": "What does Fux do then?",
-     "answers": [
-      "He leaves out the held note",
-      "He lets the clash stand",
-      "He divides the whole note with the fifth into two halves"
-     ],
-     "right": 2,
-     "why": "Joseph objects that this species doesn’t allow it. “So it is, where it can be done,” says Aloysius."
-    },
-    {
-     "ask": "Two middle voices go from a fifth into a fourth in the same direction. Is that a fault?",
-     "answers": [
-      "Yes, a fourth is perfect",
-      "No, between middle voices a fourth counts for nothing, or as an imperfect consonance",
-      "Only in the last bar"
-     ],
-     "right": 1,
-     "why": "So it is as if you went from a perfect consonance to an imperfect one."
-    }
-   ]
-  },
-  "quartet4-chords": {
-   "title": "The chord around a held note",
-   "intro": "You hold one voice back. The three others go on as if nothing had happened.",
-   "rules": [
-    {
-     "rule": "Take the delay away",
-     "id": "quartet4-delay",
-     "text": "Write the chord first, and hold one of its notes back. Fux shows three such places twice, once with the held note and once without.",
+     "id": "late",
      "marks": [],
      "examples": [
       {
-       "good": true,
-       "say": "Four bars of his first example. D and C are held over in turn. D becomes a fourth, and C a ninth.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5",
+       "say": "“With the ligature taken away”, writes Fux above it. A plain chord on D.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 132",
        "voices": {
         "first": [
-         "A4",
-         "D5",
-         "D5",
-         "C5",
-         "C5",
-         "B4",
-         "B4"
+         "E5",
+         "D5"
         ],
         "second": [
-         "F4",
-         "E4",
-         "D4",
-         "G4"
+         "G4",
+         "F4"
         ],
         "third": [
-         "A3",
-         "A3",
-         "D3",
-         "D4"
+         "C4",
+         "A3"
         ],
         "fourth": [
-         "D3",
-         "A2",
-         "B2",
-         "G2"
+         "C3",
+         "D3"
+        ]
+       }
+      },
+      {
+       "say": "With the held note. Everything else is the same.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 132",
+       "voices": {
+        "first": [
+         "E5",
+         "E5",
+         "D5"
+        ],
+        "second": [
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "C4",
+         "A3"
+        ],
+        "fourth": [
+         "C3",
+         "D3"
         ]
        },
        "trio": 4,
-       "moving": "first"
-      },
-      {
-       "good": true,
-       "say": "The same bars without the delay. The three other voices haven’t changed.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5. Without the delay.",
-       "voices": {
-        "first": [
-         "D5",
-         "C5",
-         "B4",
-         "B4"
-        ],
-        "second": [
-         "F4",
-         "E4",
-         "D4",
-         "G4"
-        ],
-        "third": [
-         "A3",
-         "A3",
-         "D3",
-         "D4"
-        ],
-        "fourth": [
-         "D3",
-         "A2",
-         "B2",
-         "G2"
-        ]
-       }
+       "moving": "first",
+       "rhythm": "h hh"
       }
      ]
     },
     {
-     "rule": "A seventh and a fifth",
-     "id": "quartet4-seventh",
-     "text": "The seventh steps down to the sixth, and there it meets the fifth. Give the other voice the octave, or divide its whole note so that it gets out of the way.",
+     "id": "stand",
      "marks": [
       "resolution4"
      ],
@@ -16836,38 +16770,122 @@
      ]
     },
     {
-     "rule": "Divide only when you must",
-     "id": "quartet4-divide",
-     "text": "Whole notes should stay whole as long as they can. In two of his four examples Fux divides one of them now and then. In the exercises the divided voice is given.",
+     "id": "twice",
      "marks": [],
      "examples": [
       {
-       "good": true,
-       "say": "From the example with the melody at the bottom. The second voice moves in halves twice here.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 134, bars 6–11",
+       "say": "A good ninth. F is there twice, in the two middle voices.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 137",
        "voices": {
         "first": [
-         "F5",
-         "C5",
-         "Bb4",
+         "E5",
+         "E5",
+         "D5"
+        ],
+        "second": [
+         "E4",
+         "F4"
+        ],
+        "third": [
+         "G3",
+         "F3"
+        ],
+        "fourth": [
+         "C3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "rhythm": "h hh"
+      },
+      {
+       "say": "“Bad.” Again the middle note of the chord is there twice. This time it is a B, over G.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 137",
+       "voices": {
+        "first": [
          "A4",
-         "G4",
-         "F#4"
+         "B4"
         ],
         "second": [
          "A4",
-         "E4",
-         "C4",
-         "G4",
-         "C4",
-         "D4",
-         "E4",
-         "A3"
+         "A4",
+         "G4"
         ],
         "third": [
          "D4",
+         "B3"
+        ],
+        "fourth": [
+         "F3",
+         "G3"
+        ]
+       },
+       "trio": 4,
+       "moving": "second",
+       "rhythm": "h hh",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first",
+        "third"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "home",
+     "marks": [],
+     "examples": [
+      {
+       "say": "The last five bars without the delays.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 134, bars 7–11, without the held notes",
+       "voices": {
+        "first": [
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "second": [
+         "A3",
+         "E4",
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "third": [
          "C4",
          "C4",
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "F3",
+         "C3",
+         "D3",
+         "A2",
+         "D3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "As Fux wrote them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 134, bars 7–11",
+       "voices": {
+        "first": [
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "second": [
+         "A3",
          "F4",
          "F4",
          "E4",
@@ -16877,30 +16895,149 @@
          "C#4",
          "D4"
         ],
+        "third": [
+         "C4",
+         "C4",
+         "A3",
+         "A3",
+         "A3"
+        ],
         "fourth": [
          "F3",
-         "A3",
-         "G3",
-         "F3",
-         "E3",
+         "C3",
+         "D3",
+         "A2",
          "D3"
         ]
        },
        "trio": 4,
-       "moving": "third",
-       "divided": {
-        "second": "w hh w hh w w"
-       },
-       "final": "D"
+       "moving": "second"
       }
      ]
     }
+   ],
+   "questions": [
+    {
+     "ask": "Which chord belongs around a held note?",
+     "answers": [
+      "A chord with as many dissonances as possible",
+      "The chord you would write if nothing were held",
+      "Only fifths and octaves"
+     ],
+     "right": 1,
+     "why": "A held note is a late note, and “changes nothing as far as the consonances are concerned”."
+    },
+    {
+     "ask": "What goes wrong when a held seventh has a fifth beside it?",
+     "answers": [
+      "The seventh steps down to a note that clashes with the fifth",
+      "The seventh can’t be prepared",
+      "There is no third"
+     ],
+     "right": 0,
+     "why": "The seventh becomes a sixth, and a sixth and a fifth can’t stand together here."
+    },
+    {
+     "ask": "What does Fux do then?",
+     "answers": [
+      "He leaves out the held note",
+      "He lets the clash stand",
+      "He divides the whole note with the fifth into two halves"
+     ],
+     "right": 2,
+     "why": "Joseph objects that this species doesn’t allow it. “So it is, where it can be done,” says Aloysius."
+    },
+    {
+     "ask": "Two middle voices go from a fifth into a fourth in the same direction. Is that a fault?",
+     "answers": [
+      "Yes, a fourth is perfect",
+      "No, between middle voices a fourth counts for nothing, or as an imperfect consonance",
+      "Only in the last bar"
+     ],
+     "right": 1,
+     "why": "So it is as if you went from a perfect consonance to an imperfect one."
+    }
    ]
   },
-  "quartet4-holding": {
-   "title": "Hold and let go",
-   "intro": "Prepare, hold, step down. That doesn’t change, however many voices there are.",
+  "quartet4-chords": {
+   "title": "A held note is only late",
+   "intro": "You hold one voice back. The three others go on as if nothing had happened.",
    "rules": [
+    {
+     "rule": "Take the delay away",
+     "id": "quartet4-delay",
+     "text": "Write the chord first, and hold one of its notes back. Fux shows three such places twice, once with the held note and once without.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Four bars of his first example. D and C are held over in turn. D becomes a fourth, and C a ninth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5",
+       "voices": {
+        "first": [
+         "A4",
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "D3",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "B2",
+         "G2"
+        ]
+       },
+       "trio": 4,
+       "moving": "first"
+      },
+      {
+       "good": true,
+       "say": "The same bars without the delay. The three other voices haven’t changed.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5. Without the delay.",
+       "voices": {
+        "first": [
+         "D5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "D3",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "B2",
+         "G2"
+        ]
+       }
+      }
+     ]
+    },
     {
      "rule": "A dissonance is always held",
      "id": "quartet4-prepare",
@@ -17005,7 +17142,7 @@
     {
      "rule": "A held note can’t hide octaves",
      "id": "quartet4-hide",
-     "text": "Take the delay away and listen. If two octaves follow each other then, they are still there behind the held note.",
+     "text": "A held note only delays. So take the delay away, and listen from second half to second half. If you hear two octaves there, they are still there behind the held note.",
      "marks": [
       "heldParallel4"
      ],
@@ -17013,28 +17150,34 @@
       {
        "good": false,
        "say": "D over D, a ninth, and then C over C.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5. One note changed.",
        "voices": {
         "first": [
          "A4",
          "D5",
          "D5",
          "C5",
-         "D5"
+         "C5",
+         "B4",
+         "B4"
         ],
         "second": [
          "F4",
          "E4",
-         "D4"
+         "D4",
+         "G4"
         ],
         "third": [
-         "F3",
-         "G3",
-         "B3"
+         "A3",
+         "A3",
+         "D3",
+         "D4"
         ],
         "fourth": [
          "D3",
          "C3",
-         "G3"
+         "B2",
+         "G2"
         ]
        },
        "trio": 4,
@@ -17047,6 +17190,505 @@
         "first",
         "fourth"
        ]
+      }
+     ]
+    }
+   ]
+  },
+  "quartet4-holding": {
+   "title": "Three whole notes last the whole bar",
+   "intro": "The held note moves in the middle of the bar, and the others don’t. They have to fit both halves.",
+   "rules": [
+    {
+     "rule": "A seventh and a fifth",
+     "id": "quartet4-seventh",
+     "text": "The seventh steps down to the sixth, and there it meets the fifth. Give the other voice the octave, or divide its whole note so that it gets out of the way.",
+     "marks": [
+      "resolution4"
+     ],
+     "examples": [
+      {
+       "say": "“Bad.” D is held over E, with B beside it. When D steps down to C, C and B clash.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 138",
+       "voices": {
+        "first": [
+         "D4",
+         "D5",
+         "D5",
+         "C5"
+        ],
+        "second": [
+         "A4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "B3"
+        ],
+        "fourth": [
+         "F3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "rhythm": "hh hh",
+       "start": 0,
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first",
+        "third"
+       ]
+      },
+      {
+       "say": "A “licence”. The third voice goes up to C, together with the first.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 138",
+       "voices": {
+        "first": [
+         "D4",
+         "D5",
+         "D5",
+         "C5"
+        ],
+        "second": [
+         "A4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "B3",
+         "C4"
+        ],
+        "fourth": [
+         "F3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "rhythm": "hh hh",
+       "start": 0,
+       "divided": {
+        "third": "w hh"
+       }
+      },
+      {
+       "say": "With the octave there is no trouble. The third voice has D over D, and keeps its whole note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 132",
+       "voices": {
+        "first": [
+         "C5",
+         "C5",
+         "B4"
+        ],
+        "second": [
+         "G4",
+         "F4"
+        ],
+        "third": [
+         "E4",
+         "D4"
+        ],
+        "fourth": [
+         "C3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "rhythm": "h hh"
+      }
+     ]
+    },
+    {
+     "rule": "Look at the second half too",
+     "id": "quartet4-sixth",
+     "text": "A held note may be a consonance, and then it is free to move. But the others are still there when it does. Albrechtsberger warns of a sixth that is there twice: if one of them steps down to the fifth, it clashes with the other. He lets it pass when the fifth is diminished, because that is less harsh. The checker is stricter and marks both.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "“Bad.” F is held over A, and goes down to E. The second voice still has its F.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 140",
+       "voices": {
+        "first": [
+         "F5",
+         "E5",
+         "E5",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "G4"
+        ],
+        "third": [
+         "C4",
+         "G3"
+        ],
+        "fourth": [
+         "A2",
+         "B2"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "rhythm": "hh hh",
+       "start": 0,
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "first",
+        "second"
+       ]
+      },
+      {
+       "say": "“Will do.” Now it is E and D over G♯, and the fifth is diminished.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 140",
+       "voices": {
+        "first": [
+         "E5",
+         "D5",
+         "D5",
+         "C5"
+        ],
+        "second": [
+         "E4",
+         "E4"
+        ],
+        "third": [
+         "B3",
+         "A3"
+        ],
+        "fourth": [
+         "G#3",
+         "A3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "rhythm": "hh hh",
+       "start": 0
+      }
+     ]
+    },
+    {
+     "rule": "Divide only when you must",
+     "id": "quartet4-divide",
+     "text": "Whole notes should stay whole as long as they can. In two of his four examples Fux divides one of them now and then. In the exercises the divided voice is given.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "From the example with the melody at the bottom. The second voice moves in halves twice here.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 134, bars 6–11",
+       "voices": {
+        "first": [
+         "F5",
+         "C5",
+         "Bb4",
+         "A4",
+         "G4",
+         "F#4"
+        ],
+        "second": [
+         "A4",
+         "E4",
+         "C4",
+         "G4",
+         "C4",
+         "D4",
+         "E4",
+         "A3"
+        ],
+        "third": [
+         "D4",
+         "C4",
+         "C4",
+         "F4",
+         "F4",
+         "E4",
+         "E4",
+         "D4",
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "fourth": [
+         "F3",
+         "A3",
+         "G3",
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "third",
+       "divided": {
+        "second": "w hh w hh w w"
+       },
+       "final": "D"
+      }
+     ]
+    }
+   ]
+  },
+  "quartet4-full": {
+   "title": "Which note is there twice?",
+   "intro": "With four voices one note of the chord is always doubled, and sometimes another one is missing.",
+   "rules": [
+    {
+     "rule": "What is missing in the chord",
+     "id": "quartet4-missing",
+     "text": "A complete chord has a third, a fifth and an octave. Fux points out where his own examples lack one of them, and what he would rather have doubled. Such faults “of no great moment” may be conceded to a species this strict.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The middle one of these bars is the sixth of the example. On the downbeat its fifth is missing.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 5–7",
+       "voices": {
+        "first": [
+         "B4",
+         "D5",
+         "D5",
+         "A4",
+         "A4"
+        ],
+        "second": [
+         "G4",
+         "F4",
+         "A4"
+        ],
+        "third": [
+         "D4",
+         "D4",
+         "C4"
+        ],
+        "fourth": [
+         "G2",
+         "D3",
+         "F3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first"
+      },
+      {
+       "good": true,
+       "say": "The fourth of these bars is the fifth of his last example. The held F stands below two G’s. Fux goes over this bar and asks what else those voices could have had.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 135, bars 2–7",
+       "voices": {
+        "first": [
+         "A4",
+         "C5",
+         "B4",
+         "D5",
+         "B4",
+         "C5",
+         "A4",
+         "D5"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4",
+         "G4",
+         "F4",
+         "A4"
+        ],
+        "third": [
+         "D3",
+         "E3",
+         "A3",
+         "G3",
+         "A3",
+         "F3"
+        ],
+        "fourth": [
+         "D3",
+         "A3",
+         "A3",
+         "G3",
+         "G3",
+         "F3",
+         "F3",
+         "E3",
+         "E3",
+         "D3",
+         "D3"
+        ]
+       },
+       "trio": 4,
+       "moving": "fourth",
+       "divided": {
+        "first": "w hh w hh w w"
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Don’t double the note that is still to come",
+     "id": "quartet4-wait",
+     "text": "If another voice already has the note that the held one will step down to, nobody waits for it any more. Schenker keeps this rule with four voices too. The octave of the lowest voice is an exception: a ninth always steps down to it.",
+     "marks": [
+      "trio4Double"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "B is held over the bar line and will step down to A. The second voice is there already.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 265, bars 7–10. One note changed.",
+       "voices": {
+        "first": [
+         "C5",
+         "B4",
+         "B4",
+         "A4",
+         "A4",
+         "B4",
+         "G#4"
+        ],
+        "second": [
+         "G4",
+         "A4",
+         "F4",
+         "E4"
+        ],
+        "third": [
+         "E4",
+         "C4",
+         "D4",
+         "B3"
+        ],
+        "fourth": [
+         "E3",
+         "A3",
+         "D3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first",
+        "second"
+       ],
+       "final": "E"
+      },
+      {
+       "good": true,
+       "say": "Bellermann gives the second voice an E.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 265, bars 7–10",
+       "voices": {
+        "first": [
+         "C5",
+         "B4",
+         "B4",
+         "A4",
+         "A4",
+         "B4",
+         "G#4"
+        ],
+        "second": [
+         "G4",
+         "E4",
+         "F4",
+         "E4"
+        ],
+        "third": [
+         "E4",
+         "C4",
+         "D4",
+         "B3"
+        ],
+        "fourth": [
+         "E3",
+         "A3",
+         "D3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "first",
+       "final": "E"
+      }
+     ]
+    },
+    {
+     "rule": "Don’t double a leading note, or a diminished fifth",
+     "id": "quartet4-double",
+     "text": "Both pull in one direction, and two voices can’t follow without making octaves. Nearly every other note may be there twice. Albrechtsberger even does it often with the third or the sixth, “for the sake of good and easy singing”.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "“Bad.” When the lowest voice steps down to E, both B♭’s are a diminished fifth above it.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 139",
+       "voices": {
+        "first": [
+         "A4",
+         "Bb4"
+        ],
+        "second": [
+         "F4",
+         "G4"
+        ],
+        "third": [
+         "C4",
+         "Bb3"
+        ],
+        "fourth": [
+         "F2",
+         "F3",
+         "F3",
+         "E3"
+        ]
+       },
+       "trio": 4,
+       "moving": "fourth",
+       "rhythm": "hh hh",
+       "start": 0,
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "first",
+        "third",
+        "fourth"
+       ]
+      },
+      {
+       "say": "Without a mark. Here C is there twice, and it is a perfect fifth above F.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 139",
+       "voices": {
+        "first": [
+         "Bb4",
+         "C5"
+        ],
+        "second": [
+         "G4",
+         "A4"
+        ],
+        "third": [
+         "D4",
+         "C4"
+        ],
+        "fourth": [
+         "G2",
+         "G3",
+         "G3",
+         "F3"
+        ]
+       },
+       "trio": 4,
+       "moving": "fourth",
+       "rhythm": "hh hh",
+       "start": 0
       }
      ]
     },
@@ -17097,8 +17739,8 @@
    ]
   },
   "quartet4-ends": {
-   "title": "Beginning, end, and small faults",
-   "intro": "This is the strictest species with four voices, and Fux finds something to improve in his own examples.",
+   "title": "Late to begin, late to arrive",
+   "intro": "The held voice begins after the others. At the close the last delay leads home.",
    "rules": [
     {
      "rule": "Begin late, end with a held note",
@@ -17192,98 +17834,13 @@
        "final": "D"
       }
      ]
-    },
-    {
-     "rule": "What is missing in the chord",
-     "id": "quartet4-missing",
-     "text": "A complete chord has a third, a fifth and an octave. Fux points out where his own examples lack one of them, and what he would rather have doubled. Such faults “of no great moment” may be conceded to a species this strict.",
-     "marks": [],
-     "examples": [
-      {
-       "good": true,
-       "say": "The middle one of these bars is the sixth of the example. On the downbeat its fifth is missing.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 5–7",
-       "voices": {
-        "first": [
-         "B4",
-         "D5",
-         "D5",
-         "A4",
-         "A4"
-        ],
-        "second": [
-         "G4",
-         "F4",
-         "A4"
-        ],
-        "third": [
-         "D4",
-         "D4",
-         "C4"
-        ],
-        "fourth": [
-         "G2",
-         "D3",
-         "F3"
-        ]
-       },
-       "trio": 4,
-       "moving": "first"
-      },
-      {
-       "good": true,
-       "say": "The fourth of these bars is the fifth of his last example. The held F stands below two G’s. Fux goes over this bar and asks what else those voices could have had.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 135, bars 2–7",
-       "voices": {
-        "first": [
-         "A4",
-         "C5",
-         "B4",
-         "D5",
-         "B4",
-         "C5",
-         "A4",
-         "D5"
-        ],
-        "second": [
-         "F4",
-         "E4",
-         "D4",
-         "G4",
-         "F4",
-         "A4"
-        ],
-        "third": [
-         "D3",
-         "E3",
-         "A3",
-         "G3",
-         "A3",
-         "F3"
-        ],
-        "fourth": [
-         "D3",
-         "A3",
-         "A3",
-         "G3",
-         "G3",
-         "F3",
-         "F3",
-         "E3",
-         "E3",
-         "D3",
-         "D3"
-        ]
-       },
-       "trio": 4,
-       "moving": "fourth",
-       "divided": {
-        "first": "w hh w hh w w"
-       }
-      }
-     ]
     }
    ]
+  },
+  "quartet4-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "quartet4-more": {
    "title": "Further practice",

@@ -1450,7 +1450,9 @@
     "items": [
      "quartet4-chords",
      "quartet4-holding",
-     "quartet4-ends"
+     "quartet4-full",
+     "quartet4-ends",
+     "quartet4-rules"
     ]
    },
    {
