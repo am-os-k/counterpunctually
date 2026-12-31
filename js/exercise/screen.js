@@ -7,7 +7,7 @@ import { $$, $, el } from '../page.js';
 import { t, ui, onward, bellermann } from '../content.js';
 import {
   inFour, switches, ex, narrow, finding, sideways, state, line, mode, heard, shown, chosen, drill, MODES, stepItems, stepAbout, guided,
-  mixed, isFree, tied, looking, LAST, repaired, passed, isFull, several, blocked, isRest, isGiven, trio, inChorale, piece, inTwo,
+  mixed, isFree, tied, looking, LAST, repaired, passed, isFull, several, blocked, isRest, isGiven, trio, inChorale, piece, freeVoices,
 } from './open.js';
 import { activeBar, hasOwnNotes, lengthHere, cellHere, tieHere, withDot } from './line.js';
 import { isMain } from './parts.js';
@@ -187,7 +187,7 @@ export function sourceOf(e) {
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
   if (drill?.list) return t('listedSource', drill);
   if (inChorale) return t(drill ? 'choraleDrillSource' : 'choraleSource', piece()) + (piece().from ? ' ' + t('movedFrom', { key: nameOfKey(piece().from) }) : '');
-  if (inTwo) return t((ex.correctedBy ? 'correctedSource' : drill ? 'imitationDrillSource' : 'answerBy') + (ex.book && !ex.correctedBy ? 'In' : ''), ex);
+  if (freeVoices) return t((ex.correctedBy ? 'correctedSource' : drill ? 'imitationDrillSource' : 'answerBy') + (ex.book && !ex.correctedBy ? 'In' : ''), ex);
   if (drill && ex.swap) return t(ex.book ? 'imitationDrillSourceIn' : 'imitationDrillSource', { answerBy: ex.answerBy, book: ex.book, page: ex.page });
   if (e.answerBy) return t(e.book ? 'answerByIn' : 'answerBy', e);
   if (drill?.lineBy) return t('drillBy', drill);

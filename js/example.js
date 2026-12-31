@@ -30,6 +30,7 @@ function newSounds() {
 // trio, moving: the species, and the voice with more than one note in a bar.
 // divided: the rhythm of other voices that don't only have whole notes. held: the ones of them that hold notes over the bar line.
 // In imitation the voices are written as in js/imitation.js. part: a few bars from the middle or the end, without the copy.
+// With three or four of them: { upper, middle, lower } or { first, second, third, fourth }.
 // fugue: its theme and answer, and for a round what js/fugue.js wants to know. final: the last note of the mode.
 // With figures it is a line of a chorale, as in js/harmony.js: voices, figures, key, time and upbeat.
 // only: ["first", "fourth"] for the tune and the bass by themselves.
@@ -41,7 +42,7 @@ function newSounds() {
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
 export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
-  const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(fugue && { fugue }), ...(final && { final }) });
+  const pair = !figures && voices && typeof Object.values(voices)[0] === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(fugue && { fugue }), ...(final && { final }) });
   const names = voices && namesOf(voices), three = pair || hymn ? (pair || hymn).voices : names?.map((name) => voices[name].map(note));
   const { tracks, moving: h } = pair || hymn ? pair || hymn : three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
   const line = pair || hymn ? (pair || hymn).answer : three ? three.flat() : notes.map((n) => n && note(n)), given = cantus && cantus.map(note);
@@ -67,7 +68,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   // The notes that sound together at this moment.
   const chordAt = (bar, at) => three.map((each, v) => each[tracks[v].findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at))] ?? null);
   const copy = pair && (fugue || !part) ? imitation.copied(pair, line).own : []; // the melody that both voices have
-  function pairRows() { return imitation.rowsOf(pair, line, (cell) => faults.some((m) => m.interval && cell === places[m.bar].bar * 8 + places[m.bar].at * 8)); }
+  function pairRows() { return imitation.rowsOf(pair, line, (cell, kind, voice = 0) => faults.some((m) => m.interval && (three.length < 3 || m.voices.includes(voice)) && cell === places[m.bar].bar * 8 + places[m.bar].at * 8)); }
   const trio = hymn ? {
     staves: three.flatMap((each, k) => {
       if (!each.length) return [];
@@ -140,6 +141,16 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     ...trio,
     ...picture,
   });
+
+  // A mistake that would be out of view is brought into view when the example is first drawn.
+  let shown = false;
+  const drawFirst = () => {
+    draw();
+    if (shown || !pair || !box.clientWidth) return;
+    shown = true;
+    const wrongOnes = faults.flatMap((m) => m.places);
+    if (wrongOnes.length) score.reveal(places[Math.max(...wrongOnes)].bar);
+  };
 
   // Everything from a moment to the end.
   const notesOf = (from) => [
@@ -216,5 +227,5 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls, answer };
+  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw: drawFirst, play, controls, answer };
 }

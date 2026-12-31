@@ -69,7 +69,7 @@ export class Score {
       this.scale = Math.min(this.scale, Math.max(0.85, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
     }
     if (this.staves.length > 3 && !picture.fit && this.box.clientWidth >= 700) { // four staves have the explanation beside them, so there is less room
-      minBar = picture.clock ? 160 : 46;
+      minBar = picture.clock ? 160 : picture.free ? 130 : 46;
       this.scale = Math.min(1.2, Math.max(0.9, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
     } else if (this.staves.length > 3 && !picture.fit) this.scale = 1; // on a phone all four should be in view
     if (picture.fitHeight) { // on a phone held sideways the staves have to fit in the height that is left
@@ -421,6 +421,11 @@ export class Score {
     to = Math.max(0, Math.min(to, this.box.scrollWidth - view));
     if (Math.abs(to - this.box.scrollLeft) >= 1) this.scroll(to);
     else this.aim = null;
+  }
+  // Brings a bar into view at once, at the right edge, so that you also see what comes before it.
+  reveal(bar) {
+    const end = (this.left(bar) + this.widthOf(bar)) * this.scale + 8 * this.scale;
+    if (end > this.box.scrollLeft + this.box.clientWidth) this.box.scrollLeft = end - this.box.clientWidth;
   }
   scroll(to) {
     this.aim = to;

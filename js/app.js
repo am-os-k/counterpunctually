@@ -8,7 +8,7 @@ import { t, ui, titleOf, titleOfPage } from './content.js';
 import { drawPath } from './path.js';
 import { midiInputs, pickInput, listenTo, midiSupported, connectMidi } from './midi.js';
 import {
-  mode, setMode, step, state, places, varied, ex, looking, LAST, inTwo, heard, switches, finding, inChorale, trio, mixed, guided, drill,
+  mode, setMode, step, state, places, varied, ex, looking, LAST, freeVoices, heard, switches, finding, inChorale, trio, mixed, guided, drill,
   narrow, sideways, chosen,
 } from './exercise/open.js';
 import { drawScore, score } from './exercise/picture.js';
@@ -48,7 +48,7 @@ $$('#views button').forEach((b) => (b.onclick = () => {
 }));
 $$('#voices button').forEach((b) => (b.onclick = () => {
   state.playVoice = b.dataset.voice;
-  if (inTwo) { heard.clear(); ex.names.forEach((voice) => ['both', voice].includes(state.playVoice) && heard.add(voice)); }
+  if (freeVoices && !switches) { heard.clear(); ex.names.forEach((voice) => ['both', voice].includes(state.playVoice) && heard.add(voice)); }
   else if (switches && state.playVoice === 'both') switches.forEach((voice) => heard.add(voice));
   else if (switches && !heard.delete(state.playVoice)) heard.add(state.playVoice);
   if (switches && !heard.size) switches.forEach((voice) => heard.add(voice)); // silence is no choice

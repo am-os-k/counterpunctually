@@ -516,6 +516,31 @@ try {
     await shot('fugue-beethoven');
   });
 
+  await step('fugue in three voices: bring in the third one', async () => {
+    await go('fugues-in-three-voices/fux-g-1');
+    assert.match(await text('#mode-help'), /You write the upper voice, which comes in with it in bar 8/);
+    assert.deepEqual(await page.locator('#voices button').allTextContents(), ['All', 'Upper', 'Middle', 'Lower']);
+    await page.click('[data-mode=practice]');
+    for (const [length, ...names] of [[1, 'D5'], [2, 'B4', 'E5'], [1, 'C5'], [2, 'B4', 'C5', 'D5', 'E5'], [4, 'E5', 'D5'], [2, 'C5'], [1, 'C5']]) {
+      await key(String(length));
+      for (const name of names) await piano(name);
+    }
+    await shot('fugue-three');
+    await page.click('#check');
+    await page.waitForSelector('#panel h2.good');
+    assert.match(await text('#panel'), /the lower voice from bar 4 and the upper voice from bar 8/);
+  });
+
+  await step('fugues in three and four voices: find what is wrong', async () => {
+    for (const [address, reasons, says] of [['three-voices/by-beethoven', ['without the theme', 'Parallel fifths'], /after the rest in the upper voice the theme should follow/], ['four-voices/mistake-1', ['wrong step or leap'], /takes another step or leap/]]) {
+      await go('fugues-in-' + address);
+      for (let i = 0; i < 80 && !(await page.isVisible('.reasons button')); i++) { await key('Enter'); if (!(await page.isVisible('.reasons button'))) await key('ArrowRight'); }
+      for (const reason of reasons) await page.click(`.reasons button:has-text("${reason}")`);
+      await page.waitForFunction((source) => new RegExp(source).test(document.querySelector('#panel').textContent), says.source);
+      await shot('fugue-' + address.replace('/', '-'));
+    }
+  });
+
   await step('swapping the voices: a third stave that follows, with a sound of its own', async () => {
     await go('swapping-voices/by-albrechtsberger-c-above');
     assert.equal((await page.locator('#score .voice-name').allTextContents()).join(' '), 'Your line Cantus firmus Swapped');

@@ -6,7 +6,7 @@ import { stopPlaying, play } from '../player.js';
 import { settings } from '../settings.js';
 import { $ } from '../page.js';
 import { t } from '../content.js';
-import { trio, chordOf, shownLine, ex, under, shown, piece, heard, tied, inTwo, inChorale, threeRules, places, state } from './open.js';
+import { trio, chordOf, shownLine, ex, under, shown, piece, heard, tied, freeVoices, inChorale, threeRules, places, state } from './open.js';
 import { timeOf, startOf, momentHere } from './line.js';
 import { drawScore, score } from './picture.js';
 import { notify, drawPlay } from './screen.js';
@@ -14,7 +14,7 @@ import { notify, drawPlay } from './screen.js';
 // What sounds in every voice at the moment you clicked on, also the notes that began before it.
 export function soundMoment() {
   const { bar, at } = momentHere(), l = shownLine();
-  if (trio) return soundChord((inTwo || inChorale ? threeRules : three).chordAt(shown(), l, bar, at));
+  if (trio) return soundChord((freeVoices || inChorale ? threeRules : three).chordAt(shown(), l, bar, at));
   // With one line of yours it is a moment before that line comes in, or a bar of the cantus.
   const own = places().findLastIndex((s) => timeOf(s) <= timeOf({ bar, at }));
   soundChord([l[own], ex.cantus?.[bar]]);
@@ -50,7 +50,7 @@ function notesOf(start) {
     return piece().voices.flatMap((given, voice) => {
       if (!heard.has(ex.names[voice])) return [];
       const from = starts[voice], own = from !== undefined;
-      const ties = own ? tracks[voice].map((_, i) => tied(l, from + i)) : inTwo || inChorale ? threeRules.givenTies(shown(), voice) : [];
+      const ties = own ? tracks[voice].map((_, i) => tied(l, from + i)) : freeVoices || inChorale ? threeRules.givenTies(shown(), voice) : [];
       return notesFrom(start, own ? tracks[voice].map((_, i) => l[from + i]) : given, tracks[voice], ties, timeOf);
     });
   }
@@ -63,7 +63,7 @@ function notesOf(start) {
 
 // The places that the mark goes to. It follows the line, in three voices the one with the most notes.
 // In imitation it goes to every new note of yours, in whichever voice.
-const marked = () => (inTwo || inChorale ? newPlaces(places().length, startOf) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving)));
+const marked = () => (freeVoices || inChorale ? newPlaces(places().length, startOf) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving)));
 // Where the mark stands at a moment. It also stays on the score after a pause.
 export function placeAt(time) {
   const track = marked();

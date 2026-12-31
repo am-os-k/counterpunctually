@@ -1,0 +1,52 @@
+{
+ "marks": {
+  "fgRest": {
+   "title": "A close, and nobody comes in",
+   "why": "The voices make a full close here, and the music comes to rest before its end. In the middle of a fugue that is only good when a voice enters with the theme at that moment. Or let the lowest voice go to another note."
+  },
+  "fgBare": {
+   "title": "The new voice is easy to miss",
+   "why": "When this voice comes in, the voices make only octaves and fifths. Fux wants a full chord here, or better still a dissonance that is held over, so that the entry counts."
+  },
+  "fgLead": {
+   "title": "Nothing leads into the last note",
+   "why": "Before the end one voice should go up a half step into the last note of the mode. Here no voice does. In some modes that note needs a sharp."
+  },
+  "fgEnd": {
+   "title": "The last chord",
+   "why": "Above the lowest note the last chord can have an octave, a fifth and a major third. Another note, or a minor third, doesn’t give full rest."
+  },
+  "imParallelMany": {
+   "title": "Parallel fifths, octaves or unisons",
+   "why": "The {voices} voices move in the same direction from one {interval} to the next. For a moment you hear one voice less."
+  },
+  "imHiddenMany": {
+   "title": "The same direction into a perfect interval",
+   "why": "The {voices} voices move in the same direction into {anInterval}. With more voices it is often hard to avoid, and between the outer voices you hear it best."
+  },
+  "imClashMany": {
+   "title": "Dissonance without preparation",
+   "why": "The {voices} voices make {anInterval} here, a dissonance. It has to pass by step between two consonances, away from the first beat, or be held over from a consonance and then step down."
+  },
+  "imApartMany": {
+   "title": "Far apart",
+   "why": "The {voices} voices are {anInterval} apart. Voices that lie next to each other sound best within an octave or a little more."
+  },
+  "imStillMany": {
+   "title": "All voices stand still",
+   "why": "For more than a whole bar nothing new sounds. Let one voice move while the others hold."
+  }
+ },
+ "reasons": {
+  "fgRest": "A full close in the middle, and no voice comes in",
+  "fgLead": "No half step leads up into the last note",
+  "fgEnd": "The last chord doesn’t give rest"
+ },
+ "place": {},
+ "teacher": {
+  "fugue3-by-beethoven": {
+   "fgIdle": "Nottebohm: after the rest in the upper voice the theme should follow. In Albrechtsberger’s version the upper voice doesn’t rest at all.",
+   "imParallel": "Nottebohm: open octaves between the outer voices. Albrechtsberger gives the theme to the upper voice, and the lowest one answers."
+  }
+ }
+}

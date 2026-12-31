@@ -1,4 +1,4 @@
-// Simple fugues in two voices: what the rules of imitation don't know yet.
+// Simple fugues in two, three and four voices: what the rules of imitation don't know yet.
 //
 // A fugue is an imitation (see imitation.js) in which one theme comes back in several rounds. A piece in
 // content/exercises/fugue2.json has its "theme" and its "answer", the "voices", and its "rounds": the bar in which each voice
@@ -9,11 +9,12 @@
 // have the right ones, and a later entry with others gets a remark. The first note may be shorter or longer, and after the
 // first round the others may too: Fux does it himself in the second round in G, and he praises it for the last one (p. 149).
 // "sung" is what imitation.js makes of both voices: { n, start, end } in eighth notes, and a rest has no n.
-// The words are in content/en/fugue2.json.
+// With three or four voices the rounds run into each other, so there an exercise is a part of the piece: see partOf. What Fux says about
+// them is on pp. 154-173. The words are in content/en/fugue2.json and fugue3.json.
 
 import { note, interval } from './music.js';
 
-const CELLS = 8, NAMES = ['upper', 'lower'];
+const CELLS = 8, HALF = 4, NAMES = ['upper', 'lower'];
 const LETTERS = { w: 8, h: 4, q: 2, e: 1 };
 
 // Where a round may close: Fux pp. 146-151, and Bellermann pp. 328 and 332 for Phrygian and Mixolydian.
@@ -76,14 +77,28 @@ export function roundOf(piece, number, write) {
 }
 // The whole piece. The theme is given, and the rest is yours.
 export function wholeOf(piece) {
-  const { rounds, theme, answer, ...about } = piece, { enters } = rounds[0];
-  return { ...about, id: `${piece.id}-whole`, of: piece.id, leads: enters.upper < enters.lower ? 'upper' : 'lower', fugue: { theme, answer, whole: true, enters: { upper: cellOf(enters.upper), lower: cellOf(enters.lower) }, bars: [1, rounds.at(-1).close] } };
+  const { rounds, parts, theme, answer, ...about } = piece, { enters } = (rounds ?? parts)[0], first = Object.keys(enters).reduce((a, b) => (enters[b] < enters[a] ? b : a));
+  return { ...about, id: `${piece.id}-whole`, of: piece.id, leads: first, fugue: { theme, answer, whole: true, enters: Object.fromEntries(Object.entries(enters).map(([name, bar]) => [name, cellOf(bar)])), bars: [1, barsOf(Object.values(piece.voices)[0]).length] } };
+}
+
+// A part of a piece in three or four voices. "enters" says in which bar each voice brings the theme, and "write" which voice is yours.
+// Before the last bar of the piece it stops where the next part begins, and that isn't an end: every voice gets a whole note there.
+export function partOf(piece, number, write) {
+  const { parts, theme, answer, voices, ...about } = piece, { bars: [first, close], enters, write: own } = parts[number - 1];
+  const last = number === parts.length, all = write === 'all';
+  const cut = (voice) => { const bars = barsOf(voice).slice(first - 1, close); return [...bars.slice(0, -1), last ? bars.at(-1) : bars.at(-1).split(/[: ]/)[0] + ':w'].join(' | '); };
+  const cells = Object.fromEntries(Object.entries(enters).map(([name, bar]) => [name, cellOf(bar - first + 1)]));
+  const leads = Object.keys(cells).reduce((a, b) => (cells[b] < cells[a] ? b : a));
+  return {
+    ...about, id: `${piece.id}-${number}${all ? '-all' : ''}`, of: piece.id, voices: Object.fromEntries(Object.entries(voices).map(([name, voice]) => [name, cut(voice)])), leads,
+    ...(!all && { write: [own] }), ...(!last && { part: true }), fugue: { theme, answer, round: number, last, enters: cells, bars: [first, close] },
+  };
 }
 
 // What makeExercise needs to know: where the voices enter, and both forms of the theme.
-export function planOf({ theme, answer, enters, ...more }) {
+export function planOf({ theme, answer, enters, ...more }, names = NAMES) {
   const forms = [melodyOf(theme), melodyOf(answer)];
-  return { ...more, forms, begins: enters && NAMES.map((name) => enters[name]), need: forms[0].length };
+  return { ...more, forms, begins: enters && names.map((name) => enters[name]), need: forms[0].length, many: names.length > 2 };
 }
 
 const midis = (form, k) => form[k].n.midi - form[0].n.midi;
@@ -116,13 +131,13 @@ function compare(form, here, free) {
   return end();
 }
 
-// Every time the theme is heard: { voice, form, start, notes, tone }. Other lengths only count once both voices have had it.
+// Every time the theme is heard: { voice, form, start, notes, tone }. Other lengths only count once every voice has had it.
 export function entriesIn(plan, sung) {
   const starts = sung.flatMap((notes, voice) => notes.flatMap((r) => (r.n ? { voice, start: r.start } : []))).sort((a, b) => a.start - b.start);
   const all = [];
   for (const { voice, start } of starts) {
     if (all.some((e) => e.voice === voice && e.notes.some((r) => r.start === start))) continue; // inside another one
-    const same = themeAt({ ...plan, round: 0 }, sung[voice], start), late = plan.round ? isFree(plan) : all.length >= 2;
+    const same = themeAt({ ...plan, round: 0 }, sung[voice], start), late = plan.round ? isFree(plan) : all.length >= sung.length;
     const found = same.count === plan.need ? same : late ? themeAt({ ...plan, round: 2 }, sung[voice], start) : same;
     if (found.count === plan.need && isLongEnough(plan, found)) all.push({ voice, start, ...found });
   }
@@ -135,7 +150,7 @@ const isLongEnough = ({ forms }, { form, notes }) => notes.slice(1, -1).every((r
 export function themeNotes(ex, sung) {
   const all = entriesIn(ex.plan, sung).map(({ voice, notes }) => ({ voice, notes }));
   ex.plan.begins?.forEach((cell, voice) => { const { count, notes } = themeAt(ex.plan, sung[voice], cell); if (count > 2) all.push({ voice, notes }); });
-  return NAMES.map((_, v) => all.filter((e) => e.voice === v).flatMap((e) => e.notes));
+  return sung.map((_, v) => all.filter((e) => e.voice === v).flatMap((e) => e.notes));
 }
 
 // Is this the place where a voice brings the theme? A big leap may lead there, in place of a rest (p. 146).
@@ -148,60 +163,73 @@ function isBegun(plan, notes, cell) {
 
 const letterOf = (n) => n.name.slice(0, -1);
 
-// The entry that you write: the voice that follows.
-export function entryMarks(ex, sung) {
-  const v = 1 - ex.lead, { plan } = ex, cell = plan.begins[v], notes = sung[v];
+// The entries that you write: every voice that follows.
+export const entryMarks = (ex, sung) => ex.own.filter((v) => v !== ex.lead && ex.plan.begins[v] !== undefined).flatMap((v) => entryOf(ex, sung, v));
+function entryOf(ex, sung, v) {
+  const { plan } = ex, cell = plan.begins[v], notes = sung[v];
   const first = notes.find((r) => r.start === cell), add = (id, at) => [{ id, level: 'mistake', cell: at, voices: [v] }];
   if (!first?.n) return first ? add('fgStart', cell) : [];
   const opening = plan.whole || plan.round === 1;
   // In the first round only the answer will do. Later any place where the theme keeps its tones and semitones.
-  if (opening && letterOf(first.n) !== letterOf(plan.forms[1][0].n)) return add('fgStart', cell);
-  const { count, why, tone, notes: own } = themeAt(plan, notes, cell, opening ? 1 : undefined);
+  const forms = answersFor(ex, v), form = opening ? forms.find((k) => letterOf(first.n) === letterOf(plan.forms[k][0].n)) : undefined;
+  if (opening && form === undefined) return add('fgStart', cell);
+  const { count, why, tone, notes: own } = themeAt(plan, notes, cell, form);
   if (tone) return [{ id: 'fgTone', level: opening ? 'mistake' : 'weak', cell: tone.start, voices: [v] }];
   if (count >= plan.need || !why) return [];
   const next = notes.find((r) => r.start === own.at(-1).end) ?? own.at(-1);
   return add(why === 'step' ? 'fgStep' : 'fgRhythm', next.start);
 }
-// The next note of the theme for the voice that follows, as toCome in imitation.js gives it.
-export function noteToCome(ex, notes) {
-  const cell = ex.plan.begins[1 - ex.lead], opening = ex.plan.whole || ex.plan.round === 1, free = isFree(ex.plan);
+// The second voice sings the answer. The ones after it take up either form (Fux, p. 155).
+const answersFor = ({ plan, lead }, v) => (plan.begins.some((cell, other) => other !== lead && other !== v && cell < plan.begins[v]) ? [0, 1] : [1]);
+// The next note of the theme for voice v, as toCome in imitation.js gives it.
+export function noteToCome(ex, notes, v) {
+  const cell = ex.plan.begins[v], opening = ex.plan.whole || ex.plan.round === 1, free = isFree(ex.plan);
   const mine = notes.filter((r) => r.start >= cell), size = (r) => r.end - r.start;
   if (!mine.length) return notes.at(-1)?.end === cell || !cell ? [{ length: size(ex.plan.forms[1][0]) }] : [];
   return ex.plan.forms.flatMap((form, k) => {
-    if (opening && !k) return [];
+    if (opening && !answersFor(ex, v).includes(k)) return [];
+    if (opening && letterOf(mine[0].n ?? form[0].n) !== letterOf(form[0].n)) return [];
     const { count, why } = themeAt(ex.plan, notes, cell, k), last = mine.at(-1);
     if (count !== mine.length || why || count >= form.length) return [];
     const wants = form[count].start - form[count - 1].start, length = size(form[count]), step = mine[0].n.step + stepsIn(form, count);
     const more = !free && (count > 1 || size(last) < wants) ? wants - size(last) : 0;
-    return (free ? [length, length / 2, length * 1.5] : [length]).filter((l) => Number.isInteger(l) && l <= CELLS * 1.5).map((l) => ({ step, length: l, more }));
+    const sizes = (l) => (free ? [l, l / 2, l * 1.5] : [l]).filter((x) => Number.isInteger(x) && x <= CELLS * 1.5);
+    const holds = free && ex.plan.many ? sizes(wants).map((l) => l - size(last)).filter((l) => l > 0) : []; // the note before may still grow
+    return [more, ...holds].flatMap((m) => sizes(length).map((l) => ({ step, length: l, more: m })));
   });
 }
 
-// Where both voices close by step into a unison or an octave: [{ cell, letter }].
+// Where two voices close by step into a unison or an octave: [{ cell, letter, voices }].
 export function closesIn(sung) {
   const at = (notes, cell) => notes.find((r) => r.n && r.start <= cell && cell < r.end);
-  return sung[0].filter((r) => r.n && r.start && r.start % CELLS === 0).flatMap((r) => {
-    const now = [r, sung[1].find((o) => o.n && o.start === r.start)], was = sung.map((notes) => at(notes, r.start - 1));
-    if (!now[1] || !was[0] || !was[1] || interval(now[0].n, now[1].n).simple !== 1) return [];
+  const pairs = sung.flatMap((_, b) => sung.slice(0, b).map((_, a) => [a, b])), found = [];
+  for (const [a, b] of pairs) for (const r of sung[a]) {
+    if (!r.n || !r.start || r.start % CELLS || found.some((c) => c.cell === r.start)) continue;
+    const now = [r, sung[b].find((o) => o.n && o.start === r.start)], was = [a, b].map((v) => at(sung[v], r.start - 1));
+    if (!now[1] || !was[0] || !was[1] || interval(now[0].n, now[1].n).simple !== 1) continue;
     const { quality, simple } = interval(was[0].n, was[1].n);
     const right = (quality === 'M' && simple === 6) || (quality === 'm' && simple === 3);
-    return right && now.every((o, v) => Math.abs(o.n.step - was[v].n.step) === 1) ? [{ cell: r.start, letter: letterOf(now[1].n) }] : [];
-  });
+    if (right && now.every((o, k) => Math.abs(o.n.step - was[k].n.step) === 1)) found.push({ cell: r.start, letter: letterOf(now[1].n), voices: [a, b] });
+  }
+  return found.sort((x, y) => x.cell - y.cell);
 }
+const lowestAt = (sung, cell) => sung.flatMap((notes) => notes.find((r) => r.n && r.start <= cell && cell < r.end) ?? []).reduce((a, b) => (a && a.n.midi <= b.n.midi ? a : b), null);
 
 // The remarks on the finished round or piece.
 export function planMarks(ex, sung) {
-  const { plan } = ex, marks = [], end = (ex.cantus.length - 1) * CELLS;
-  const all = entriesIn(plan, sung), closes = closesIn(sung).filter((c) => c.cell < end).map((c) => c.letter);
-  const add = (id, level, cell, voices = [0, 1], more = {}) => marks.push({ id, level, cell, voices, ...more });
-  // A voice that comes back from a rest brings the theme (Fux, p. 161).
+  const { plan } = ex, marks = [], end = (ex.cantus.length - 1) * CELLS, everyone = sung.map((_, v) => v);
+  const all = entriesIn(plan, sung), closed = closesIn(sung).filter((c) => c.cell < end), closes = closed.map((c) => c.letter);
+  const add = (id, level, cell, voices = everyone, more = {}) => marks.push({ id, level, cell, voices, ...more });
+  // A voice that comes back from a rest brings the theme (Fux, p. 161). With more voices he sometimes stops after its first notes, or sings one note before it.
   sung.forEach((notes, v) => notes.forEach((r, k) => {
-    if (!r.n && k && notes[k + 1] && !all.some((e) => e.voice === v && e.start === r.end)) add('fgIdle', 'mistake', r.end, [v]);
+    if (ex.part && r.end >= end - CELLS) return; // the part stops before you can tell
+    if (!r.n && k && notes[k + 1] && !all.some((e) => e.voice === v && e.start >= r.end && e.start <= r.end + (plan.many ? HALF : 0)) && !(plan.many && themeAt({ ...plan, round: 2 }, notes, r.end).count > Math.max(2, plan.need / 2))) add('fgIdle', 'mistake', r.end, [v]);
   }));
-  const wanted = plan.last || plan.whole ? ex.final : CLOSES[plan.round - 1]?.[ex.final];
-  const last = sung[1].findLast((r) => r.n);
-  if (wanted && last && !wanted.includes(letterOf(last.n))) add('fgClose', 'mistake', end, [0, 1], { wanted });
-  if (!plan.whole) return marks;
+  if (plan.many) manyMarks(ex, sung, all, closed, add);
+  const wanted = plan.many && !plan.last && !plan.whole ? null : plan.last || plan.whole ? ex.final : CLOSES[plan.round - 1]?.[ex.final];
+  const last = sung.at(-1).findLast((r) => r.n);
+  if (wanted && last && !wanted.includes(letterOf(last.n))) add('fgClose', 'mistake', end, everyone, { wanted });
+  if (!plan.whole || plan.many) return marks;
   // Without a rest the theme should begin with a leap (p. 146).
   for (const { voice, start, tone } of all) {
     if (tone && start !== plan.begins[1 - ex.lead]) add('fgTone', 'weak', tone.start, [voice]);
@@ -213,4 +241,35 @@ export function planMarks(ex, sung) {
   const waits = all.flatMap((e, i) => (all[i + 1] && all[i + 1].voice !== e.voice ? all[i + 1].start - e.start : []));
   if (all.length > 3 && Math.min(...waits.slice(1)) >= waits[0]) add('fgTight', 'weak', end);
   return marks;
+}
+// Does this close come to rest? One voice held its note over as a dissonance and went down to the half step below, and the chord
+// stands on the note of the close.
+function isFull(sung, { cell, letter, voices }) {
+  const low = lowestAt(sung, cell).n, at = (v, time) => sung[v].find((r) => r.n && r.start <= time && time < r.end)?.n;
+  if (letterOf(low) !== letter || !sung.every((_, v) => !at(v, cell) || [1, 3, 5].includes(interval(low, at(v, cell)).simple))) return false;
+  return voices.some((v) => at(v, cell).midi - at(v, cell - 1).midi === 1 && [HALF + 1, CELLS + 1].some((back) => at(v, cell - back)?.midi === at(v, cell).midi));
+}
+
+// What Fux adds for three and four voices.
+function manyMarks(ex, sung, all, closed, add) {
+  const { plan } = ex, end = (ex.cantus.length - 1) * CELLS;
+  // A full close gives rest, so before the end it needs a voice that comes in with the theme or is still singing it (p. 157). When the lowest voice goes
+  // elsewhere the close is only feigned (p. 155).
+  for (const close of closed) {
+    const { cell } = close;
+    if (!isFull(sung, close)) continue;
+    if (!all.some((e) => e.start <= cell + CELLS && e.notes.at(-1).end >= cell)) add('fgRest', 'mistake', cell);
+  }
+  // Every voice after the second comes in where the chord is full, or with a dissonance (p. 155).
+  if (plan.round === 1) plan.begins.forEach((cell, v) => {
+    if (plan.begins.filter((other) => other < cell).length < 2) return;
+    const chord = sung.flatMap((notes) => notes.find((r) => r.n && r.start <= cell && cell < r.end)?.n ?? []), low = lowestAt(sung, cell).n;
+    if (chord.every((n) => [1, 5].includes(interval(low, n).simple))) add('fgBare', 'weak', cell, [v]);
+  });
+  if (ex.part) return;
+  // At the end a half step leads up into the last note. The mode on E has a close of its own (p. 161).
+  const low = lowestAt(sung, end).n, home = (n) => n && letterOf(n) === ex.final;
+  if (!home(low)) return; // that is another mistake
+  if (ex.final !== 'E' && !sung.some((notes) => { const r = notes.find((o) => o.start === end), p = notes.find((o) => o.end === end); return home(r?.n) && p?.n && r.n.midi - p.n.midi === 1; })) add('fgLead', 'mistake', end);
+  if (sung.some((notes) => { const n = notes.find((r) => r.start === end)?.n; return n && ![1, 5].includes(interval(low, n).simple) && !((n.midi - low.midi) % 12 === 4); })) add('fgEnd', 'mistake', end);
 }

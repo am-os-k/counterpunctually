@@ -1,4 +1,4 @@
-// The rules of imitation: two voices without a cantus firmus, both in a rhythm of their own. The second one follows the first.
+// The rules of imitation: voices without a cantus firmus, each in a rhythm of its own. The second one follows the first.
 //
 // An exercise has both voices of a piece by an old teacher, as "voices": { upper, lower }. Each is written bar by bar:
 // "r:w | A4:h. G4:q | F4:h~ | F4:h E4:h | F4:w". The letters are w, h, q and e for a whole, half, quarter and eighth note,
@@ -7,6 +7,8 @@
 // sings alone are given.
 //
 // With "fugue" it is a round of a fugue, or a whole one: see fugue.js. A round can begin with bars that are given in both voices.
+// A fugue can also have three or four voices, with the names that trio.js gives them. Then a dissonance is judged for each two
+// voices, and between two that both lie above the lowest a fourth or a diminished fifth is free.
 //
 // "part" is for a few bars by themselves: true for bars from the middle, "end" when the close is in them.
 // The app shows it as an exercise in more than one voice, so much here has the shape that trio5.js has: your notes are in one
@@ -19,12 +21,13 @@ import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.
 import { motion, sameWay, perfectAgain } from './species1.js';
 import { CELLS, REST, cellOf, sizeOf, cellsIn, tiesOf, toGrid, placesOf, put, sizeFor } from './rhythm.js';
 import { rhythmMarks, waysOn } from './florid.js';
-import { withPlaces, inOrder } from './trio.js';
+import { withPlaces, inOrder, namesOf } from './trio.js';
 import { planOf, entryMarks, noteToCome, planMarks, themeNotes, isEntry } from './fugue.js';
 
 const HALF = 4, QUARTER = 2, EIGHTH = 1;
 export const LEAST = 4; // the shortest imitation by Fux or Bellermann has four notes
-const NAMES = ['upper', 'lower'];
+const TWO = ['upper', 'lower'];
+export const namesIn = (voices) => (Object.keys(voices).length === 2 ? TWO : namesOf(voices));
 const LETTERS = { w: 8, h: 4, q: 2, e: 1 };
 export { REST };
 
@@ -56,21 +59,21 @@ function gridOf(notes, bars) {
 }
 
 export function makeExercise(data) {
-  const sung = NAMES.map((name) => read(data.voices[name]));
+  const names = namesIn(data.voices), sung = names.map((name) => read(data.voices[name]));
   const bars = Math.ceil(Math.max(...sung.map((notes) => notes.at(-1).end)) / CELLS);
-  const plan = data.fugue && planOf(data.fugue);
-  const begins = plan?.begins ?? sung.map((notes) => notes.find((r) => r.n).start); // where your part of each voice can begin
-  const lead = data.leads ? NAMES.indexOf(data.leads) : begins[0] <= begins[1] ? 0 : 1, entry = begins[1 - lead];
+  const plan = data.fugue && planOf(data.fugue, names);
+  const begins = sung.map((notes, v) => plan?.begins?.[v] ?? notes.find((r) => r.n)?.start ?? 0); // where your part of each voice can begin
+  const lead = data.leads ? names.indexOf(data.leads) : begins.indexOf(Math.min(...begins)), entry = begins.toSorted((a, b) => a - b)[1];
   const grids = sung.map((notes) => gridOf(notes, bars));
   const pieces = grids.map((grid, voice) => piecesOf(grid, begins[voice]));
-  const own = (data.write ?? NAMES).map((name) => NAMES.indexOf(name)).sort();
+  const own = (data.write ?? names).map((name) => names.indexOf(name)).sort();
   const slots = own.flatMap((voice) => pieces[voice].slots.map((slot) => ({ ...slot, voice })));
   const after = sung[lead].filter((r) => r.n && r.start >= begins[lead]);
   const alone = plan ? after.slice(0, plan.need) : after.filter((r) => r.start < entry); // what the first voice sings by itself, or the whole theme
   const theme = own.length > 1 && !data.whole ? alone.at(-1).end : 0;
-  const home = sung[1].findLast((r) => r.n).n;
+  const home = sung.at(-1).findLast((r) => r.n).n;
   return {
-    signature: 0, ...data, trio: 5, imitation: true, names: NAMES, own, moving: own[0], lead, entry, begins, theme, home,
+    signature: 0, ...data, trio: 5, imitation: true, names, own, moving: own[0], lead, entry, begins, theme, home,
     ...(plan && { plan }), need: plan?.need ?? alone.length, aim: plan?.need ?? Math.max(LEAST, alone.length),
     final: data.final ?? home.name[0], cantus: Array(bars).fill(home),
     sung, voices: pieces.map(({ line }) => line), tracks: pieces.map((p) => p.slots), slots,
@@ -87,8 +90,8 @@ const endOf = (ex) => (ex.cantus.length - 1) * CELLS; // where the last bar begi
 const size = (r) => r.end - r.start;
 const lineOf = (ex, line, v) => (ex.own.includes(v) ? line.slice(ex.starts[v], ex.starts[v] + ex.tracks[v].length) : ex.voices[v]);
 
-// The notes and rests of both voices. An empty place is a gap.
-export const sungIn = (ex, line) => NAMES.map((_, v) => {
+// The notes and rests of all voices. An empty place is a gap.
+export const sungIn = (ex, line) => ex.names.map((_, v) => {
   const notes = [], mine = lineOf(ex, line, v), ties = tiesOf(ex.tracks[v], mine);
   ex.tracks[v].forEach((slot, i) => {
     if (!mine[i] && !slot.rest) return;
@@ -190,52 +193,63 @@ function resolves(notes, r) {
   return last === null || steps(r, last) === -1;
 }
 
-// "from" leaves out what came before that time.
+// "from" leaves out what came before that time. Two voices that aren't yours have no marks.
 function pairMarks(ex, sung, from = 0) {
-  const marks = [], end = endOf(ex);
-  const add = (id, level, cell, more = {}) => marks.push({ id, level, cell, voices: [0, 1], ...more });
+  const marks = [], end = endOf(ex), many = sung.length > 2;
   const times = [...new Set(sung.flatMap((notes) => notes.map((r) => r.start)))].filter((t) => t >= from).sort((a, b) => a - b);
-  for (const t of times) {
-    const now = sung.map((notes) => heardAt(notes, t));
+  const heard = new Map(), at = (t) => heard.get(t) ?? heard.set(t, sung.map((notes) => heardAt(notes, t))).get(t);
+  const pairs = sung.flatMap((_, b) => sung.slice(0, b).map((_, a) => [a, b])).filter((pair) => pair.some((v) => ex.own.includes(v)));
+  // Do these two clash? Above the lowest voice a fourth and a diminished fifth are free.
+  const clashAt = (t, [a, b]) => {
+    const now = at(t), iv = now[a] && now[b] && interval(now[a].n, now[b].n);
+    return iv?.kind === 'dissonant' && !(many && [4, 5].includes(iv.simple) && now.some((r) => r && r.n.midi < Math.min(now[a].n.midi, now[b].n.midi)));
+  };
+  for (const t of times) for (const pair of pairs) {
+    const add = (id, level, cell, more = {}) => marks.push({ id, level, cell, voices: pair, ...more });
+    const now = pair.map((v) => at(t)[v]);
     if (!now[0] || !now[1]) continue;
     const iv = interval(now[0].n, now[1].n), isNew = now.map((r) => r.start === t), last = t === end && ex.part !== true;
-    if (iv.kind === 'dissonant') {
-      const ways = now.map((r, v) => isNew[v] && passes(sung[v], r));
-      if (last) add('imEnd', 'mistake', t, { interval: iv });
+    if (!isNew[0] && !isNew[1]) continue;
+    if (clashAt(t, pair)) {
+      const ways = now.map((r, k) => isNew[k] && passes(sung[pair[k]], r));
+      if (last) add(many ? 'fgEnd' : 'imEnd', 'mistake', t, { interval: iv });
       else if (ways.includes(true));
       else if (isNew[0] && isNew[1]) add(ways.includes('back') ? 'imTurn' : 'imClash', ways.includes('back') ? 'weak' : 'mistake', t, { interval: iv });
       else {
-        const holds = isNew[0] ? 1 : 0, held = now[holds];
+        const k = isNew[0] ? 1 : 0, holds = pair[k], held = now[k];
         // It was a consonance before, when it began or at least just now.
-        const prepared = [held.start, t - 1].some((cell) => { const other = heardAt(sung[1 - holds], cell); return !other || interval(held.n, other.n).kind !== 'dissonant'; }), down = resolves(sung[holds], held);
+        // A fourth prepares itself when it comes by step while the lowest voice stays (Fux, p. 106; Bellermann, p. 220).
+        const itself = many && iv.simple === 4 && Math.abs(steps(beforeIt(sung[holds], held), held)) === 1 && at(t - 1)[pair[1 - k]]?.n.step % 7 === now[1 - k].n.step % 7;
+        const prepared = itself || [held.start, t - 1].some((cell) => !clashAt(cell, pair)), down = resolves(sung[holds], held);
         if (t % HALF === 0 && prepared && down);
         else if (ways.includes('back')) add('imTurn', 'weak', t, { interval: iv });
         else if (t % CELLS === 0 && !down) add('imResolve', 'mistake', t, { interval: iv, voices: [holds], next: held.end });
         else if (t % CELLS === 0 && !prepared) add('imUnprepared', 'mistake', t, { interval: iv, voices: [holds] });
         else add('imClash', 'mistake', t, { interval: iv });
       }
-    } else if (last && iv.simple !== 1) add('imEnd', 'mistake', t, { interval: iv });
-    else if (iv.number > 13) add('imApart', 'weak', t, { interval: iv });
+    } else if (last && !many && iv.simple !== 1) add('imEnd', 'mistake', t, { interval: iv });
+    else if (iv.number > 13 && (!many || (pair[1] === pair[0] + 1 && pair[1] < sung.length - 1))) add('imApart', 'weak', t, { interval: iv });
 
-    const was = sung.map((notes) => heardAt(notes, t - 1));
+    const was = pair.map((v) => at(t - 1)[v]);
     if (!was[0] || !was[1]) continue;
     // A cross relation: neither Fux nor Bellermann writes one in these pieces.
     const cross = isNew[0] && isNew[1] && [0, 1].find((v) => contradicts(was[v].n, now[1 - v].n));
-    if (typeof cross === 'number') add('crossRelation', 'mistake', t, { back: t - 1, first: was[cross].n, then: now[1 - cross].n });
+    if (typeof cross === 'number') add('crossRelation', sung.length > 3 ? 'weak' : 'mistake', t, { back: t - 1, first: was[cross].n, then: now[1 - cross].n });
     const old = interval(was[0].n, was[1].n);
     if (iv.kind === 'perfect' && isNew[0] && isNew[1]) {
       const same = perfectAgain(old, iv);
-      if (sameWay(motion(was[0].n, now[0].n, was[1].n, now[1].n))) add(same ? 'imParallel' : 'imHidden', 'mistake', t, { interval: iv, back: t - 1 });
+      // With more voices the same direction into a perfect interval can't always be avoided (Fux, p. 82).
+      if (sameWay(motion(was[0].n, now[0].n, was[1].n, now[1].n))) add(same ? 'imParallel' : 'imHidden', same || !many ? 'mistake' : 'weak', t, { interval: iv, back: t - 1 });
     }
     // Under both notes of a bar line lies the same perfect interval, with only small notes in between.
-    const bar = sung.map((notes) => heardAt(notes, t - CELLS));
-    if (t % CELLS === 0 && iv.kind === 'perfect' && isNew[0] && isNew[1] && bar[0]?.start === t - CELLS && bar[1]?.start === t - CELLS && !marks.some((m) => m.cell === t)) {
+    const bar = pair.map((v) => at(t - CELLS)[v]);
+    if (t % CELLS === 0 && iv.kind === 'perfect' && isNew[0] && isNew[1] && bar[0]?.start === t - CELLS && bar[1]?.start === t - CELLS && !marks.some((m) => m.cell === t && String(m.voices) === String(pair))) {
       const first = interval(bar[0].n, bar[1].n);
       if (perfectAgain(first, iv) && sameWay(motion(bar[0].n, now[0].n, bar[1].n, now[1].n))) add('imBeats', 'weak', t, { interval: iv, back: t - CELLS });
     }
-    if (last) {
+    if (last && !many) {
       const right = old.quality === 'M' ? old.simple === 6 : old.quality === 'm' && old.simple === 3;
-      if (iv.simple === 1 && !(right && sung.every((notes, v) => Math.abs(was[v].n.step - now[v].n.step) === 1))) add('imClose', 'mistake', t - 1, { interval: old });
+      if (iv.simple === 1 && !(right && now.every((r, v) => Math.abs(was[v].n.step - r.n.step) === 1))) add('imClose', 'mistake', t - 1, { interval: old });
     }
   }
   return marks;
@@ -274,7 +288,8 @@ function noteMarks(ex, sung, v, r) {
   }
   const leap = leapMark(p.n, r.n);
   if (leap && ex.plan && leap.interval.number <= 8 && isEntry(ex, sung, v, r.start)) return marks;
-  if (leap) add(leap.id, leap.level, { interval: leap.interval, back: p.end - 1 });
+  // With more voices Fux leaps a diminished fourth, up from a leading note.
+  if (leap) add(leap.id, ex.plan?.many && leap.id === 'awkwardLeap' && leap.interval.simple === 4 && leap.interval.quality === 'd' ? 'weak' : leap.level, { interval: leap.interval, back: p.end - 1 });
   else if (Math.abs(steps(p, r)) > 1 && (size(p) === EIGHTH || size(r) === EIGHTH)) add('eighthsLeap', 'weak', { back: p.end - 1 });
   return marks;
 }
@@ -309,8 +324,8 @@ function wholeMarks(ex, sung) {
     });
   });
   if (ex.plan) marks.push(...planMarks(ex, sung));
-  const times = [...new Set(sung.flatMap((notes) => notes.filter((r) => r.n).map((r) => r.start)))].filter((t) => t >= ex.entry).sort((a, b) => a - b);
-  times.forEach((t, i) => i && t - times[i - 1] > CELLS && marks.push({ id: 'imStill', level: 'weak', cell: times[i - 1], voices: [0, 1] }));
+  const times = [...new Set(sung.flatMap((notes) => notes.filter((r) => r.n).map((r) => r.start)))].filter((t) => t >= ex.entry).sort((a, b) => a - b), all = sung.map((_, v) => v);
+  times.forEach((t, i) => i && t - times[i - 1] > CELLS && marks.push({ id: 'imStill', level: 'weak', cell: times[i - 1], voices: all }));
   return marks;
 }
 
@@ -332,7 +347,7 @@ export function check(ex, line) {
   const sung = sungIn(ex, line);
   const marks = [...(ex.part && !ex.plan ? [] : copyMarks(ex, sung)), ...pairMarks(ex, sung), ...sung.flatMap((notes, v) => notes.flatMap((r) => noteMarks(ex, sung, v, r))), ...lineMarks(ex, sung)];
   const full = ex.slots.every((s, i) => line[i] || s.rest);
-  if (full && !ex.part) marks.push(...wholeMarks(ex, sung));
+  if (full && (!ex.part || ex.plan?.many)) marks.push(...wholeMarks(ex, sung));
   return inOrder(ex, sortMarks(marks.map((m) => placed(ex, sung, m)).filter(Boolean), full));
 }
 
@@ -351,8 +366,8 @@ export function candidates(ex, i = 0) {
 
 // The note that comes next in the copy: { steps, length } for each way to follow the first voice that is still open,
 // or nothing when enough has been copied.
-function toCome(ex, sung, until = ex.need) {
-  if (ex.plan) return noteToCome(ex, sung[1 - ex.lead]);
+function toCome(ex, sung, until = ex.need, v = 1 - ex.lead) {
+  if (ex.plan) return noteToCome(ex, sung[v], v);
   const first = sung[ex.lead].filter((r) => r.n), mine = sung[1 - ex.lead], count = mine.filter((r) => r.n).length;
   if (!count) return first[0] ? [{ length: size(first[0]) }] : [];
   if (count >= until || !first[count]) return [];
@@ -364,12 +379,12 @@ function toCome(ex, sung, until = ex.need) {
 const joined = (notes) => notes.every((r, k) => r.start === (k ? notes[k - 1].end : 0)); // nothing left empty in between
 // How long the next note of the copy is, when this is its place.
 export function lengthToCome(ex, line, i) {
-  const cell = cellOf(ex.slots[i]), v = 1 - ex.lead;
-  if (ex.slots[i].voice !== v) return null;
+  const cell = cellOf(ex.slots[i]), { voice: v } = ex.slots[i];
+  if (v === ex.lead || (ex.plan && ex.plan.begins?.[v] === undefined)) return null;
   const sung = sungIn(ex, line);
   sung[v] = sung[v].filter((r) => r.end <= cell);
   if (!joined(sung[v]) || sung[v].at(-1)?.end !== cell) return null;
-  const [next] = toCome(ex, sung, ex.aim);
+  const [next] = toCome(ex, sung, ex.aim, v);
   return !next ? null : next.more > 0 ? next.more : next.length;
 }
 
@@ -392,8 +407,8 @@ function canFinish(ex, sung) {
   const goOn = (list) => {
     const last = list.at(-1);
     if (tries > TRIES) return true;
-    if (last.end > end) return last.start === end;
-    const copying = v !== ex.lead && countOf(list) < ex.need;
+    if (last.end > end) return last.start === end || last.end === end + CELLS; // a new note there, or one that is held into it
+    const copying = v !== ex.lead && countOf(list) < ex.need && !(ex.plan && ex.plan.begins?.[v] === undefined);
     const key = [copying ? list.map((r) => (r.n?.name ?? 'r') + r.start).join() : list.slice(-3).map((r) => (r.n?.name ?? 'r') + r.start).join(), last.end].join('|');
     if (known.has(key)) return known.get(key);
     const found = search(list, last, copying);
@@ -402,15 +417,16 @@ function canFinish(ex, sung) {
   };
   const search = (list, last, copying) => {
     const add = (n, length) => { if (isEarly(ex, sung, v, last.end, n)) return false; const next = [...list, { n, start: last.end, end: last.end + length }]; return good(next) && goOn(next); };
-    if (last.end === end) return all.some((n) => add(n, CELLS));
+    if (last.end === end) { const held = [...list.slice(0, -1), { ...last, end: end + CELLS }]; return all.some((n) => add(n, CELLS)) || (ex.plan?.many && Boolean(last.n) && good(held)); }
     if (copying) {
-      return toCome(ex, withMine(list)).some(({ step, length, more }) => {
+      return toCome(ex, withMine(list), ex.need, v).some(({ step, length, more }) => {
         if (more > 0) { const held = [...list.slice(0, -1), { ...last, end: last.end + more }]; if (good(held) && goOn(held)) return true; if (countOf(list) > 1) return false; }
         return all.some((n) => n.step === step && add(n, length));
       });
     }
     const near = last.n ? [...all].sort((a, b) => Math.abs(a.midi - last.n.midi) - Math.abs(b.midi - last.n.midi)) : all;
-    return waysOn(ex, list).some(({ held, length }) => (held ? Boolean(last.n) && good(held) && goOn(held) : near.some((n) => n.midi !== last.n?.midi && add(n, length))));
+    const long = ex.plan?.many && last.end % CELLS === 0 && last.end - last.start === CELLS ? [{ held: [...list.slice(0, -1), { ...last, end: last.end + CELLS }] }] : [];
+    return [...waysOn(ex, list, ex.plan?.many), ...long].some(({ held, length }) => (held ? Boolean(last.n) && good(held) && goOn(held) : near.some((n) => n.midi !== last.n?.midi && add(n, length))));
   };
   return goOn(sung[v]);
 }
@@ -432,10 +448,12 @@ export function judge(ex, line, i, n) {
 export const openAt = (ex, line, i) => candidates(ex, i).filter((n) => judge(ex, line, i, n).allowed);
 
 // The notes that sound together at this moment, or null for a rest.
-export const chordAt = (ex, line, bar, at = 0) => NAMES.map((_, v) => {
+export const chordAt = (ex, line, bar, at = 0) => ex.names.map((_, v) => {
   const cell = (bar + at) * CELLS, i = ex.tracks[v].findIndex((s) => cellOf(s) <= cell && cell < cellOf(s) + sizeOf(s));
   return lineOf(ex, line, v)[i] ?? null;
 });
+// The lowest of them, when some voices may be silent.
+export const lowestOf = (chord) => chord.filter(Boolean).reduce((a, b) => (a && a.midi < b.midi ? a : b), null);
 export const isHeld = (ex, line, i) => tiesOf(ex.slots.filter((s) => s.voice === ex.slots[i].voice), lineOf(ex, line, ex.slots[i].voice))[i - ex.starts[ex.slots[i].voice]];
 
 // ------------------------------------------------------- for the score
@@ -443,24 +461,30 @@ export const isHeld = (ex, line, i) => tiesOf(ex.slots.filter((s) => s.voice ===
 // What is held in a voice that isn't yours.
 export const givenTies = (ex, v) => tiesOf(ex.tracks[v], ex.voices[v]);
 
-// The intervals between the staves at every new note, and how both voices come into each bar.
+// The intervals between the staves at every new note, and how the voices come into each bar. With more than two voices there is
+// a row under each voice but the last, with its interval above the lowest note that sounds.
 export function rowsOf(ex, line, isWrong) {
-  const times = [...new Set(ex.tracks.flatMap((slots) => slots.map(cellOf)))].sort((a, b) => a - b);
-  const slots = times.map((t, k) => ({ bar: Math.floor(t / CELLS), at: (t % CELLS) / CELLS, length: t === endOf(ex) ? 1 : (times[k + 1] - t) / CELLS }));
-  return [{
-    slots,
-    labels: slots.map(({ bar, at }, k) => {
-      const [a, b] = chordAt(ex, line, bar, at);
-      if (!a || !b || (times[k] % 2 && !isWrong(times[k]))) return null; // the second of two eighth notes has no room for one
-      const iv = interval(a, b);
-      return iv.kind === 'dissonant' && !isWrong(times[k]) ? { ...iv, kind: 'passing' } : iv;
-    }),
-    motions: ex.cantus.map((_, bar) => {
-      const [from, to] = [bar ? chordAt(ex, line, bar - 1, 0.99) : [], chordAt(ex, line, bar)];
-      if (![...from, ...to].every(Boolean) || !bar) return null;
-      return { upper: Math.sign(to[0].midi - from[0].midi), lower: Math.sign(to[1].midi - from[1].midi), wrong: isWrong(bar * CELLS, /Parallel|Hidden/) };
-    }),
-  }];
+  const low = ex.names.length - 1;
+  return ex.names.slice(0, -1).map((_, voice) => {
+    // Where three or four voices move, only what begins in the voice above it or in the lowest one gets a label.
+    const times = [...new Set((low > 1 ? [ex.tracks[voice], ex.tracks[low]] : ex.tracks).flatMap((slots) => slots.map(cellOf)))].sort((a, b) => a - b);
+    const slots = times.map((t, k) => ({ bar: Math.floor(t / CELLS), at: (t % CELLS) / CELLS, length: t === endOf(ex) ? 1 : (times[k + 1] - t) / CELLS }));
+    const pair = (chord) => [chord[voice], low > 1 ? lowestOf(chord) : chord[1]];
+    return {
+      slots,
+      labels: slots.map(({ bar, at }, k) => {
+        const [a, b] = pair(chordAt(ex, line, bar, at)), wrong = isWrong(times[k], undefined, voice);
+        if (!a || !b || a === b || (times[k] % 2 && !wrong)) return null; // the second of two eighth notes has no room for one
+        const iv = interval(a, b);
+        return iv.kind === 'dissonant' && !wrong ? { ...iv, kind: 'passing' } : iv;
+      }),
+      motions: ex.cantus.map((_, bar) => {
+        const [from, to] = [bar ? chordAt(ex, line, bar - 1, 0.99) : [], chordAt(ex, line, bar)];
+        if (!bar || ![from, to].every((chord) => chord[voice] && chord[low])) return null;
+        return { upper: Math.sign(to[voice].midi - from[voice].midi), lower: Math.sign(to[low].midi - from[low].midi), wrong: isWrong(bar * CELLS, /Parallel|Hidden/, voice) };
+      }),
+    };
+  });
 }
 
 // ------------------------------------- the line as it is stored, and writing in it
