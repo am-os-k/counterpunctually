@@ -8,6 +8,7 @@ const SVG = 'http://www.w3.org/2000/svg';
 const CLEF_WIDTH = 46; // and more when there is a key signature
 const KEYS = { '-3': 'Eb', '-2': 'Bb', '-1': 'F', 1: 'G', 2: 'D', 3: 'A' }; // the major key with that signature
 const MIN_BAR = 58;
+const GLIDE = 450; // milliseconds that a move of the score takes
 const DURATION = { 1: 'w', 0.75: 'hd', 0.5: 'h', 0.375: 'qd', 0.25: 'q', 0.1875: '8d', 0.125: '8', 0.0625: '16' };
 const DOTTED = [0.75, 0.375, 0.1875];
 const TOP_LINE_STEP = { treble: 38, bass: 26 }; // F5 and A3
@@ -26,9 +27,8 @@ const vexKey = (n) => `${n.name[0].toLowerCase()}${n.name.slice(1, -1)}/${n.name
 export class Score {
   constructor(box) {
     this.box = box;
-    this.aim = null; // where a page turn is going
+    this.aim = null; // where the score is gliding to
     for (const type of ['pointerdown', 'wheel', 'touchstart']) box.addEventListener(type, () => (this.aim = null), { passive: true }); // you take over
-    box.addEventListener('scroll', () => Math.abs(box.scrollLeft - this.aim) < 1 && (this.aim = null), { passive: true });
   }
 
   // Without a cantus it draws one staff, with the names of the leaps (moves[]) under it.
@@ -169,7 +169,6 @@ export class Score {
       motions.forEach((m, i) => m && front.append(this.arrows(picture.rows ? this.left(i) : this.slotLeft(i), y, m)));
     });
     this.box.scrollLeft = scroll;
-    if (this.aim !== null) this.scroll(this.aim); // drawing again stops a page turn halfway
   }
 
   // kind: "wrong", "given", or "copy" for a note of the melody that both voices share, "found" for the answer to a question. sign: it needs a sharp, flat or natural.
@@ -400,30 +399,51 @@ export class Score {
     });
   }
 
-  // When the score is wider than the screen it moves as you turn a page: it stays still until you get to a bar that
-  // isn't wholly in view, and then that bar goes to the left edge. Going back, it goes to the right edge.
+  // When the score is wider than the screen it stays still until you get to the last bar that is wholly in view. That bar
+  // then goes to the left, with about half of the bar before it still showing. Going back, the score moves only when you
+  // get to a bar that isn't wholly in view, which then goes to the right, with half of the bar after it.
   turnTo(i) { this.turnToMoment(this.slots[i]); }
   turnToMoment(slot) {
     const view = this.box.clientWidth, from = this.aim ?? this.box.scrollLeft, edge = 8 * this.scale; // the arrows on a bar line stay in view
-    const barStart = (bar) => (bar ? this.left(bar) * this.scale - edge : 0);
-    const start = barStart(slot.bar), end = (this.left(slot.bar) + this.widthOf(slot.bar)) * this.scale + edge;
+    const { bar } = slot, last = this.slots.at(-1).bar, onward = bar > this.seen;
+    this.seen = bar;
+    const lo = (b) => (b ? this.left(b) * this.scale : 0), hi = (b) => (this.left(b) + this.widthOf(b)) * this.scale;
+    const inView = (b) => lo(b) >= from - 1 && hi(b) <= from + view + 1;
     let to = from;
-    if (end - start <= view) {
-      if (start < from - 1) { // back: as many of the bars before it as fit
-        let first = slot.bar;
-        while (first && end - barStart(first - 1) <= view) first--;
-        to = barStart(first);
-      } else if (end > from + view + 1) to = start;
-    } else { // a bar wider than the screen is turned through from note to note
-      const left = this.timeX(slot.bar, slot.at) * this.scale - edge, right = left + Math.min(slot.length * this.bar * this.scale, view / 2) + edge;
-      if (from < start - 1 || from + view > end + 1 || left < from - 1 || right > from + view + 1) to = right <= start + view ? start : Math.min(left, end - view);
+    if (hi(bar) - lo(bar) + 2 * edge <= view) {
+      // How much of a neighbouring bar shows: half of it, or what there is room for.
+      const peek = (b) => Math.max(edge, Math.min((this.widthOf(b) * this.scale) / 2, view - (hi(bar) - lo(bar)) - edge));
+      const off = !inView(bar);
+      if ((onward && (off || (bar < last && !inView(bar + 1)))) || (off && hi(bar) > from + view + 1)) {
+        to = bar ? lo(bar) - peek(bar - 1) : 0;
+        if (!off && to - from < view / 5) to = from; // not worth moving for
+      } else if (off) to = hi(bar) + (bar < last ? peek(bar + 1) : edge) - view;
+    } else { // a bar wider than the screen is followed from note to note
+      const start = bar ? lo(bar) - edge : 0, end = hi(bar) + edge;
+      const left = this.timeX(bar, slot.at) * this.scale - edge, right = left + Math.min(slot.length * this.bar * this.scale, view / 2) + edge;
+      if (from < start - 1 || from + view > end + 1 || left < from - 1 || right > from + view + 1) {
+        if (left < from - 1 && !onward) to = Math.max(start, right - (view * 3) / 4);
+        else to = right <= start + view ? start : Math.min(left - view / 4, end - view);
+      }
     }
-    to = Math.max(0, Math.min(to, this.box.scrollWidth - view));
-    if (Math.abs(to - this.box.scrollLeft) >= 1) this.scroll(to);
-    else this.aim = null;
+    this.glide(Math.max(0, Math.min(to, this.box.scrollWidth - view)));
   }
-  scroll(to) {
+  // Moves there in a moment, or jumps if you have switched animations off. It goes on when the score is drawn again.
+  glide(to) {
+    if (to === this.aim) return;
+    const from = this.box.scrollLeft;
+    this.aim = null;
+    if (Math.abs(to - from) < 1) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void (this.box.scrollLeft = to);
     this.aim = to;
-    this.box.scrollTo({ left: to, behavior: 'smooth' });
+    let begun;
+    const step = (now) => {
+      if (this.aim !== to) return; // you took over, or it is going somewhere else
+      const done = Math.min(1, (now - (begun ??= now)) / GLIDE);
+      this.box.scrollLeft = from + (to - from) * (1 - Math.cos(Math.PI * done)) / 2;
+      if (done < 1) requestAnimationFrame(step);
+      else this.aim = null;
+    };
+    requestAnimationFrame(step);
   }
 }
