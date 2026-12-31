@@ -7,6 +7,7 @@ import { $, el, link, addressOf, pageAddress } from '../page.js';
 import { allEntries } from '../store.js';
 import { ui, faulty, t, ruleLink, byId, noCloseText } from '../content.js';
 import { canKeep, addMelody, noClose } from '../mine.js';
+import { workOf, exercisesOf } from '../works.js';
 import {
   drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, inTwo, isGiven, voiceNames, sideways, isFree,
   inChorale, openTest, check, shown, barOf, barName, act, chosen, line,
@@ -113,8 +114,8 @@ function resultParts() {
 
 // What you wrote from the first note to the last is kept in "Your work".
 function savedParts() {
-  if (chosen.next) { // the cantus firmus of a piece: the button for the second voice stands beside Options, when there can be one
-    const clash = noClose({ final: chosen.final, cantus: line().map((n) => n.name) });
+  if (chosen.next) { // the cantus firmus of a piece: the button for the other voices stands beside Options, when there can be one
+    const clash = noClose(exercisesOf(workOf(chosen.piece))[1]);
     return clash ? [el('p', '', noCloseText(clash))] : [];
   }
   return [el('p', '', t('pieceSaved'), link(pageAddress('your-work'), '', t('yourWork')), '.'), ...(chosen.blank ? offerMelody() : [])];

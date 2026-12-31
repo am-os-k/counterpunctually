@@ -8,8 +8,10 @@ import { fileName, toMidi, toMusicXml } from './export.js';
 import { quarters } from './sound.js';
 import { settings } from './settings.js';
 import { note } from './music.js';
-import { bestClef, makeMelody, check, ok } from './melody.js';
+import { makeMelody, check, ok } from './melody.js';
 import { openPart } from './compose.js';
+import { placesFor } from './practice.js';
+import { pictureOf } from './work-picture.js';
 import { works, saveWork, removeWork, isFinished, exercisesOf, takeEarlier } from './works.js';
 
 await document.fonts.ready;
@@ -23,21 +25,18 @@ const usualName = (w) => titleOf({ ...exercisesOf(w).at(-1), name: undefined });
 const subjectOf = (w) => stepOf(byId(w.item))?.subject.title; // not when it comes from a newer version
 const about = (w) => el('p', 'soft', [subjectOf(w), dayOf(w.finished ?? w.made)].filter(Boolean).join(' · '));
 
-// The voices from the top down, each with its notes.
-function voicesOf(w) {
-  const cantus = { name: ui.staffNames.cantus.replace('|', ' '), names: w.cantus };
+// The names of the voices, from the top down.
+function namesOf(w) {
+  const cantus = ui.staffNames.cantus.replace('|', ' ');
   if (w.kind === 'cantus') return [cantus];
-  const line = { name: ui.yourLine, names: w.line };
-  return w.position === 'above' ? [line, cantus] : [cantus, line];
+  if (['above', 'below'].includes(w.position)) return w.position === 'above' ? [ui.yourLine, cantus] : [cantus, ui.yourLine];
+  return placesFor(w.kind).map((name) => (name === w.position ? cantus : t(name)));
 }
-function save(w, kind) {
-  const title = w.name || usualName(w);
+function save(w, example, kind) {
+  const title = w.name || usualName(w), names = namesOf(w), { begin, end, span } = example.score.clock;
   const piece = {
-    title, about: '', signature: 0, begin: 0, end: w.bars, span: 1, bpm: quarters(settings.bpm), sound: settings.sound,
-    parts: voicesOf(w).map(({ name, names }) => {
-      const notes = names.map(note);
-      return { name, clef: bestClef(notes), notes: notes.map((n, bar) => ({ n, start: bar, length: 1 })) };
-    }),
+    title, about: '', signature: 0, begin, end, span, bpm: quarters(settings.bpm), sound: settings.sound,
+    parts: example.score.voices().map((voice, k) => ({ ...voice, name: names[k] })),
   };
   return giveFile(kind === 'midi' ? new File([toMidi(piece)], fileName(title) + '.mid', { type: 'audio/midi' })
     : new File([toMusicXml(piece)], fileName(title) + '.musicxml', { type: 'application/vnd.recordare.musicxml+xml' }));
@@ -60,7 +59,7 @@ function removable(w, node, redraw = () => {}) {
 }
 
 function finishedCard(w) {
-  const example = makeExample(w.kind === 'cantus' ? { notes: w.cantus } : { notes: w.line, cantus: w.cantus, below: w.position === 'below' });
+  const example = makeExample(pictureOf(w));
   examples.push(example);
   // The name is a text field that looks like a heading.
   const name = Object.assign(el('input', 'work-name'), { type: 'text', maxLength: 80, value: w.name || usualName(w) });
@@ -78,7 +77,7 @@ function finishedCard(w) {
   node.append(el('div', 'work-buttons',
     known ? link(openPart(w), 'button', ui.workEdit) : null,
     known && w.kind !== 'cantus' ? link(`exercise.html?exercise=piece-${w.id}-cantus`, 'button', ui.workCantus) : null,
-    el('span', 'saves', el('span', 'soft', ui.saveAs + ' '), button(ui.saveScore, () => save(w, 'score')), ' ', button(ui.saveMidi, () => save(w, 'midi'))),
+    el('span', 'saves', el('span', 'soft', ui.saveAs + ' '), button(ui.saveScore, () => save(w, example, 'score')), ' ', button(ui.saveMidi, () => save(w, example, 'midi'))),
     card.remove));
   return card.node;
 }

@@ -120,7 +120,7 @@ const saved = store.get('lines.' + ex.id, {});
 export const lines = {}; // one separate line for each mode
 for (const mode of ['guided', 'practice', 'test']) {
   const names = saved[mode] ?? chosen.written?.[mode]; // a piece from "Your work" brings its notes along
-  unpack(mode, Array.isArray(names) && names.length === LENGTH ? waits(withCuts(fromNames(names), saved.cuts?.[mode])) : emptyLine());
+  unpack(mode, Array.isArray(names) && names.length === LENGTH ? waits(withCuts(fromNames(names), (saved[mode] ? saved : chosen.written).cuts?.[mode])) : emptyLine());
 }
 // A drill starts afresh until you have repaired it. From then on your repair is kept.
 const kept = Boolean(drill) && Array.isArray(saved.drill) && saved.drill.length === LENGTH;
@@ -136,6 +136,11 @@ export function saveLines() {
 }
 export const saveRepair = () => storeLines(['drill']);
 function storeLines(modes) {
+  const { cuts, ...names } = asStored(modes);
+  store.set('lines.' + ex.id, Object.keys(cuts).length ? { ...names, cuts } : names);
+}
+// The names of the notes in these modes, and how mixed lengths are divided.
+export function asStored(modes) {
   const names = {}, cuts = {};
   const refused = blocked();
   for (const each of modes) {
@@ -146,7 +151,7 @@ function storeLines(modes) {
     const plain = florids.fromRow(ex, waits(fromNames(names[each])));
     if (shapeOf(plain.slots, plain.line) !== shapeOf(rhythms[each], kept)) cuts[each] = cutsOf(row);
   }
-  store.set('lines.' + ex.id, Object.keys(cuts).length ? { ...names, cuts } : names);
+  return { ...names, cuts };
 }
 
 // ------------------------------------------------------------ what is going on

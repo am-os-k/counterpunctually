@@ -43,8 +43,8 @@
     "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Hear a passing note go by, in lines by Fux and others.",
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. Say where it goes wrong and why, then repair it.",
-    "practice": "Write two notes against each note of Fux’s melodies.",
-    "test": "On your own, without help.",
+    "practice": "Write two notes against each note of Fux’s melodies, and then a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -60,8 +60,8 @@
     "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Name the figures and dissonances in the quarter notes, in lines by Fux and others.",
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
-    "practice": "Write four notes against each note of Fux’s melodies.",
-    "test": "On your own, without help.",
+    "practice": "Write four notes against each note of Fux’s melodies, and then a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -77,8 +77,8 @@
     "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Name the held notes and suspensions, in lines by Fux and others.",
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
-    "practice": "Hold notes over the bar line against Fux’s melodies.",
-    "test": "On your own, without help.",
+    "practice": "Hold notes over the bar line against Fux’s melodies, and then a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -94,8 +94,8 @@
     "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Name the rhythm, and how a held note is released, in lines by Fux and others.",
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. In the others a mistake was put in. Say where it goes wrong and why, then repair it.",
-    "practice": "Choose the length of each note yourself, against Fux’s melodies.",
-    "test": "On your own, without help.",
+    "practice": "Choose the length of each note yourself, against Fux’s melodies, and then a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "real": "Optional. Two complete pieces by Lassus, to hear free counterpoint at work.",
     "more": "More melodies and mistakes."
    },
@@ -112,8 +112,8 @@
     "examples": "What follows from each idea: every rule in a good and a bad example. Many of them are by Fux and his pupil.",
     "ear": "Name the chord, and how the outer voices move, in pieces by Fux and others.",
     "mistakes": "Fux made up the first three himself: in his book they are proposals by the pupil Joseph. Say where it goes wrong and why, then repair it.",
-    "practice": "First add one voice to two of Fux’s, and then write two yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add one voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -129,8 +129,8 @@
     "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Hear a passing note between two other voices.",
     "mistakes": "Now a mistake can also be in the weak half of a bar.",
-    "practice": "First add the moving voice to two of Fux’s, and then write two voices yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add the moving voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -146,8 +146,8 @@
     "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Bellermann and Albrechtsberger.",
     "ear": "Follow the quarter notes between two other voices.",
     "mistakes": "The mistake can be in any of the four notes of a bar.",
-    "practice": "First add the quick voice, and then write two voices yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add the quick voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -163,8 +163,8 @@
     "examples": "What follows from each idea: every rule in a good and a bad example.",
     "ear": "Name the suspension when there are three voices.",
     "mistakes": "Listen to the first half of each bar.",
-    "practice": "First add the held voice, and then write two voices yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add the held voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -180,8 +180,8 @@
     "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Albrechtsberger.",
     "ear": "Name the rhythm, and how a held note is released, with three voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
-    "practice": "First add the free voice, and then write two voices yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add the free voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "real": "Optional. The same words by Palestrina and by Byrd, to hear three free voices at work.",
     "more": "More melodies, answers and mistakes."
    },
@@ -198,8 +198,8 @@
     "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Bellermann and Albrechtsberger.",
     "ear": "Name the chord, and how the outer voices move, with four voices.",
     "mistakes": "One is Beethoven’s own, found by his teacher Haydn. The others were put in by us, in Fux’s answers. Say where it goes wrong and why, then repair it.",
-    "practice": "First add one voice to three of Fux’s, then two, and then write three yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add one voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -215,8 +215,8 @@
     "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Albrechtsberger.",
     "ear": "Hear a passing note against three other voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
-    "practice": "First add the moving voice to two of Fux’s, and then write three voices yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add the moving voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -232,8 +232,8 @@
     "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Albrechtsberger.",
     "ear": "Follow the quarter notes against three other voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
-    "practice": "First add the quick voice to two of Fux’s, and then write three voices yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add the quick voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -249,8 +249,8 @@
     "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Albrechtsberger and Bellermann.",
     "ear": "Name the suspension when there are four voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
-    "practice": "First add the held voice to two of Fux’s, and then write three voices yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add the held voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -266,8 +266,8 @@
     "examples": "What follows from each idea: every rule, with good and bad examples, and Fux’s example with all the species at once.",
     "ear": "Name the rhythm and the suspension with four voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
-    "practice": "First add the free voice to two of Fux’s, and then write three voices yourself.",
-    "test": "On your own, without help.",
+    "practice": "First add the free voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "real": "Optional. Palestrina and Victoria, to hear four free voices at work.",
     "more": "More melodies, answers and mistakes."
    },
@@ -3038,13 +3038,12 @@
    "title": "A piece of your own",
    "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it. The green and yellow notes help you with both.",
    "compose": {
-    "kind": 1,
-    "earlier": true
+    "kind": 1
    }
   },
   "species1-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, and then a second voice to it. Nothing is marked until you press Check.",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it. Nothing is marked until you press Check.",
    "compose": {
     "kind": 1
    }
@@ -5722,6 +5721,7 @@
    "intro": "The modes of G, A and C Fux leaves to Joseph for “private study”. You find them, and all the others, under “Write against any melody”.",
    "groups": {
     "melodies": "Your own line against any melody",
+    "fux": "More melodies by Fux",
     "masters": "With an answer by Bellermann, Beethoven or Fétis",
     "mistakes": "Find the mistakes",
     "albrechtsberger": "Faulty lines by Albrechtsberger, 1790"
@@ -6627,6 +6627,7 @@
    "intro": "“You will never exercise yourself enough” in this species, says Fux.",
    "groups": {
     "melodies": "Your own line against any melody",
+    "fux": "More melodies by Fux",
     "masters": "With an answer by Bellermann, Beethoven, Albrechtsberger or Fétis",
     "mistakes": "Find the mistakes"
    }
@@ -25419,6 +25420,202 @@
     "The bar lines are ours, or the editor’s: the old prints have none. A bar here is one whole note long.",
     "The words and their translation stand above the score, because the notes here have no room for them."
    ]
+  },
+  "species2-own": {
+   "title": "A piece of your own",
+   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it, with two notes in each bar. The green and yellow notes help you with both.",
+   "compose": {
+    "kind": 2
+   }
+  },
+  "species2-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it, with two notes in each bar. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": 2
+   }
+  },
+  "species3-own": {
+   "title": "A piece of your own",
+   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it, with four notes in each bar. The green and yellow notes help you with both.",
+   "compose": {
+    "kind": 3
+   }
+  },
+  "species3-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it, with four notes in each bar. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": 3
+   }
+  },
+  "species4-own": {
+   "title": "A piece of your own",
+   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it, with notes held over the bar line. The green and yellow notes help you with both.",
+   "compose": {
+    "kind": 4
+   }
+  },
+  "species4-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it, with notes held over the bar line. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": 4
+   }
+  },
+  "species5-own": {
+   "title": "A piece of your own",
+   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it, in a rhythm of your own. The green and yellow notes help you with both.",
+   "compose": {
+    "kind": 5
+   }
+  },
+  "species5-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it, in a rhythm of your own. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": 5
+   }
+  },
+  "trio1-own": {
+   "title": "A piece of your own",
+   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "trio"
+   }
+  },
+  "trio1-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "trio"
+   }
+  },
+  "trio2-own": {
+   "title": "A piece of your own",
+   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. One of them has two notes in each bar. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "trio2"
+   }
+  },
+  "trio2-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. One of them has two notes in each bar. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "trio2"
+   }
+  },
+  "trio3-own": {
+   "title": "A piece of your own",
+   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. One of them has four notes in each bar. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "trio3"
+   }
+  },
+  "trio3-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. One of them has four notes in each bar. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "trio3"
+   }
+  },
+  "trio4-own": {
+   "title": "A piece of your own",
+   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. One of them holds its notes over the bar line. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "trio4"
+   }
+  },
+  "trio4-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. One of them holds its notes over the bar line. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "trio4"
+   }
+  },
+  "trio5-own": {
+   "title": "A piece of your own",
+   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. One of them has a rhythm of its own. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "trio5"
+   }
+  },
+  "trio5-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. One of them has a rhythm of its own. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "trio5"
+   }
+  },
+  "quartet1-own": {
+   "title": "A piece of your own",
+   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "quartet"
+   }
+  },
+  "quartet1-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "quartet"
+   }
+  },
+  "quartet2-own": {
+   "title": "A piece of your own",
+   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. One of them has two notes in each bar. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "quartet2"
+   }
+  },
+  "quartet2-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. One of them has two notes in each bar. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "quartet2"
+   }
+  },
+  "quartet3-own": {
+   "title": "A piece of your own",
+   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. One of them has four notes in each bar. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "quartet3"
+   }
+  },
+  "quartet3-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. One of them has four notes in each bar. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "quartet3"
+   }
+  },
+  "quartet4-own": {
+   "title": "A piece of your own",
+   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. One of them holds its notes over the bar line. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "quartet4"
+   }
+  },
+  "quartet4-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. One of them holds its notes over the bar line. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "quartet4"
+   }
+  },
+  "quartet5-own": {
+   "title": "A piece of your own",
+   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. One of them has a rhythm of its own. A short piece is enough. The green and yellow notes help you all the way.",
+   "compose": {
+    "kind": "quartet5"
+   }
+  },
+  "quartet5-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. One of them has a rhythm of its own. A short piece is enough. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": "quartet5"
+   }
   }
  },
  "marks": {

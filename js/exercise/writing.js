@@ -12,7 +12,7 @@ import { finishPart, keepMelody } from '../works.js';
 import { drawPath } from '../path.js';
 import {
   state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, inTwo, guided, mine,
-  mixed, florids, unpack, waits, pack, saveLines, saveRepair, lineWithMistakes, passed, tied, finding, isGiven, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
+  mixed, florids, unpack, waits, pack, asStored, saveLines, saveRepair, lineWithMistakes, passed, tied, finding, isGiven, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
   onStaff, check, chosen, act,
 } from './open.js';
 import { cellHere, placeAt, canWrite, lengthHere, withDot, tieHere, endAt, emptyPlaces, startOf, hasOwnNotes, activeBar, nearby } from './line.js';
@@ -264,7 +264,7 @@ export function next() {
   if (blocked()) return;
   const empty = emptyPlaces();
   if (guided() && !empty.length) return runCheck();
-  const later = (i) => (trio ? barOf(i) >= barOf(state.selected) : i > state.selected);
+  const later = (i) => (chosen.piece && trio ? i > state.selected && places()[i].voice === places()[state.selected].voice : trio ? barOf(i) >= barOf(state.selected) : i > state.selected);
   const after = line()[state.selected] || isRest(state.selected) ? empty.find(later) ?? empty[0] : undefined;
   select(after ?? (state.selected + 1) % (LAST() + 1));
 }
@@ -286,9 +286,11 @@ export function runCheck() {
 }
 
 function tick() {
-  const names = () => line().map((n) => n.name); // only for a line without rests
-  if (chosen.piece) finishPart(chosen, names(), mode);
-  else if (chosen.blank === 'all') keepMelody(chosen.id, names(), mode);
+  if (chosen.piece || chosen.blank === 'all') {
+    const { [mode]: names, cuts } = asStored([mode]);
+    if (chosen.piece) finishPart(chosen, names, mode, cuts[mode]);
+    else keepMelody(chosen.id, names, mode);
+  }
   if (!chosen.next) markPassed(chosen.item ?? ex.id);
   drawPath(chosen);
 }

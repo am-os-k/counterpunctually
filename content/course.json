@@ -241,30 +241,25 @@
     "items": [
      "second-pupil",
      "second-1",
-     "second-2",
      "second-3",
      "second-4",
-     "second-5",
-     "second-6",
-     "second-mixed-1"
+     "second-6"
     ]
    },
    {
     "id": "practice",
     "items": [
      "fux2-d-above",
-     "fux2-d-below",
-     "fux2-e-above",
-     "fux2-e-below"
+     "fux2-e-below",
+     "species2-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "second-mixed-2",
-     "second-mixed-3",
      "fux2-g-above",
-     "fux2-a-below"
+     "species2-own-test"
     ]
    },
    {
@@ -275,6 +270,9 @@
       "species2-melodies"
      ],
      "fux": [
+      "fux2-d-below",
+      "fux2-e-above",
+      "fux2-a-below",
       "fux2-f-above",
       "fux2-f-below",
       "fux2-g-below",
@@ -309,6 +307,10 @@
       "second-by-bellermann-c-below-1"
      ],
      "mistakes": [
+      "second-2",
+      "second-5",
+      "second-mixed-1",
+      "second-mixed-3",
       "second-beethoven",
       "second-7",
       "second-8",
@@ -360,32 +362,26 @@
     "id": "mistakes",
     "items": [
      "third-1",
-     "third-2",
      "third-3",
      "third-4",
      "third-5",
-     "third-6",
-     "third-mixed-1"
+     "third-6"
     ]
    },
    {
     "id": "practice",
     "items": [
      "fux3-d-above",
-     "fux3-d-below",
-     "fux3-e-above",
      "fux3-e-below",
-     "third-fux-g-above",
-     "third-fux-g-below"
+     "species3-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "third-mixed-2",
-     "third-mixed-3",
      "fux3-f-above",
-     "fux3-f-below"
+     "species3-own-test"
     ]
    },
    {
@@ -394,6 +390,13 @@
     "groups": {
      "melodies": [
       "species3-melodies"
+     ],
+     "fux": [
+      "fux3-d-below",
+      "fux3-e-above",
+      "third-fux-g-above",
+      "third-fux-g-below",
+      "fux3-f-below"
      ],
      "masters": [
       "third-fux-a-below",
@@ -416,6 +419,9 @@
       "third-bellermann-c6-above"
      ],
      "mistakes": [
+      "third-2",
+      "third-mixed-1",
+      "third-mixed-3",
       "third-7",
       "third-8",
       "third-9",
@@ -468,29 +474,23 @@
      "fourth-2",
      "fourth-3",
      "fourth-4",
-     "fourth-5",
-     "fourth-6",
-     "fourth-mixed-1"
+     "fourth-5"
     ]
    },
    {
     "id": "practice",
     "items": [
      "fux4-d-above",
-     "fux4-d-below",
-     "fux4-e-above",
      "fux4-e-below",
-     "fourth-fux-g-above",
-     "fourth-fux-g-below"
+     "species4-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "fourth-mixed-2",
-     "fourth-mixed-3",
      "fux4-f-above",
-     "fux4-f-below"
+     "species4-own-test"
     ]
    },
    {
@@ -499,6 +499,13 @@
     "groups": {
      "melodies": [
       "species4-melodies"
+     ],
+     "fux": [
+      "fux4-d-below",
+      "fux4-e-above",
+      "fourth-fux-g-above",
+      "fourth-fux-g-below",
+      "fux4-f-below"
      ],
      "masters": [
       "fourth-fux-a-above",
@@ -519,6 +526,9 @@
       "fourth-by-fetis-c-below"
      ],
      "mistakes": [
+      "fourth-6",
+      "fourth-mixed-1",
+      "fourth-mixed-3",
       "fourth-beethoven",
       "fourth-7",
       "fourth-8",
@@ -566,27 +576,23 @@
      "fifth-1",
      "fifth-2",
      "fifth-3",
-     "fifth-4",
-     "fifth-5",
-     "fifth-mixed-1"
+     "fifth-4"
     ]
    },
    {
     "id": "practice",
     "items": [
      "fux5-d-above",
-     "fux5-d-below",
-     "fux5-e-above",
-     "fux5-e-below"
+     "fux5-e-below",
+     "species5-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "fifth-mixed-2",
-     "fifth-mixed-3",
      "fux5-f-above",
-     "fux5-f-below"
+     "species5-own-test"
     ]
    },
    {
@@ -604,6 +610,9 @@
       "species5-melodies"
      ],
      "fux": [
+      "fux5-d-below",
+      "fux5-e-above",
+      "fux5-f-below",
       "fux5-g-above",
       "fux5-g-below",
       "fux5-a-above",
@@ -616,6 +625,9 @@
       "fifth-by-fetis-c-below-2"
      ],
      "mistakes": [
+      "fifth-5",
+      "fifth-mixed-1",
+      "fifth-mixed-3",
       "fifth-6",
       "fifth-7",
       "fifth-8",
@@ -666,31 +678,23 @@
      "trio-pupil-2",
      "trio-pupil-3",
      "trio-1",
-     "trio-2",
-     "trio-3",
-     "trio-4",
-     "trio-5",
-     "trio-6",
-     "trio-mixed-1"
+     "trio-3"
     ]
    },
    {
     "id": "practice",
     "items": [
      "trio-one-d-middle",
-     "trio-one-d-lower",
      "trio-d-lower",
-     "trio-d-middle",
-     "trio-d-upper"
+     "trio1-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "trio-mixed-2",
-     "trio-mixed-3",
-     "trio-f-lower",
-     "trio-f-upper"
+     "trio-f-upper",
+     "trio1-own-test"
     ]
    },
    {
@@ -711,6 +715,9 @@
       "trio-fetis-c-middle"
      ],
      "fux": [
+      "trio-d-middle",
+      "trio-d-upper",
+      "trio-f-lower",
       "trio-e-upper",
       "trio-e-middle",
       "trio-e-lower",
@@ -724,6 +731,7 @@
       "trio-c-middle"
      ],
      "one": [
+      "trio-one-d-lower",
       "trio-one-d-upper",
       "trio-one-e-lower",
       "trio-one-e-upper",
@@ -733,6 +741,12 @@
       "trio-one-c-lower"
      ],
      "mistakes": [
+      "trio-2",
+      "trio-4",
+      "trio-5",
+      "trio-6",
+      "trio-mixed-1",
+      "trio-mixed-3",
       "trio-7",
       "trio-8",
       "trio-9",
@@ -775,34 +789,27 @@
    {
     "id": "mistakes",
     "items": [
-     "trio2-1",
      "trio2-2",
      "trio2-3",
-     "trio2-4",
      "trio2-5",
      "trio2-6",
-     "trio2-7",
-     "trio2-8",
-     "trio2-mixed-1"
+     "trio2-8"
     ]
    },
    {
     "id": "practice",
     "items": [
      "trio2-one-d-middle",
-     "trio2-one-d-upper",
-     "trio2-d-middle",
      "trio2-d-upper",
-     "trio2-d-lower"
+     "trio2-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "trio2-mixed-2",
-     "trio2-mixed-3",
-     "trio2-f-middle",
-     "trio2-f-lower"
+     "trio2-f-lower",
+     "trio2-own-test"
     ]
    },
    {
@@ -818,12 +825,16 @@
       "trio2-albrechtsberger-c-upper"
      ],
      "fux": [
+      "trio2-d-middle",
+      "trio2-d-lower",
+      "trio2-f-middle",
       "trio2-e-upper",
       "trio2-e-middle",
       "trio2-e-lower",
       "trio2-f-upper"
      ],
      "one": [
+      "trio2-one-d-upper",
       "trio2-one-d-lower",
       "trio2-one-e-upper",
       "trio2-one-e-middle",
@@ -833,6 +844,11 @@
       "trio2-one-f-lower"
      ],
      "mistakes": [
+      "trio2-1",
+      "trio2-4",
+      "trio2-7",
+      "trio2-mixed-1",
+      "trio2-mixed-3",
       "trio2-9",
       "trio2-10",
       "trio2-11",
@@ -877,34 +893,26 @@
     "id": "mistakes",
     "items": [
      "trio3-1",
-     "trio3-2",
      "trio3-3",
      "trio3-4",
      "trio3-5",
-     "trio3-6",
-     "trio3-7",
-     "trio3-8",
-     "trio3-mixed-1"
+     "trio3-7"
     ]
    },
    {
     "id": "practice",
     "items": [
      "trio3-one-d-upper-1",
-     "trio3-one-d-middle",
-     "trio3-one-bellermann-c-lower",
-     "trio3-d-upper-1",
-     "trio3-bellermann-c-middle",
-     "trio3-d-lower"
+     "trio3-d-lower",
+     "trio3-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "trio3-mixed-2",
-     "trio3-mixed-3",
      "trio3-d-middle",
-     "trio3-bellermann-c-upper"
+     "trio3-own-test"
     ]
    },
    {
@@ -915,10 +923,15 @@
       "trio3-melodies"
      ],
      "answers": [
+      "trio3-d-upper-1",
+      "trio3-bellermann-c-middle",
+      "trio3-bellermann-c-upper",
       "trio3-d-upper-2",
       "trio3-bellermann-c-lower"
      ],
      "one": [
+      "trio3-one-d-middle",
+      "trio3-one-bellermann-c-lower",
       "trio3-one-d-upper-2",
       "trio3-one-d-lower",
       "trio3-one-bellermann-c-upper",
@@ -940,6 +953,11 @@
       "trio3-haydn"
      ],
      "mistakes": [
+      "trio3-2",
+      "trio3-6",
+      "trio3-8",
+      "trio3-mixed-1",
+      "trio3-mixed-3",
       "trio3-9",
       "trio3-10",
       "trio3-11",
@@ -980,34 +998,26 @@
     "id": "mistakes",
     "items": [
      "trio4-1",
-     "trio4-2",
      "trio4-3",
      "trio4-4",
-     "trio4-5",
      "trio4-6",
-     "trio4-7",
-     "trio4-8",
-     "trio4-mixed-1"
+     "trio4-8"
     ]
    },
    {
     "id": "practice",
     "items": [
      "trio4-one-d-upper",
-     "trio4-one-e-middle",
-     "trio4-one-bellermann-c-lower",
-     "trio4-d-upper",
      "trio4-bellermann-d-middle",
-     "trio4-bellermann-c-lower"
+     "trio4-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "trio4-mixed-2",
-     "trio4-mixed-3",
      "trio4-e-lower",
-     "trio4-bellermann-c-middle"
+     "trio4-own-test"
     ]
    },
    {
@@ -1018,6 +1028,9 @@
       "trio4-melodies"
      ],
      "answers": [
+      "trio4-d-upper",
+      "trio4-bellermann-c-lower",
+      "trio4-bellermann-c-middle",
       "trio4-d-middle",
       "trio4-d-lower",
       "trio4-e-upper",
@@ -1031,6 +1044,8 @@
       "trio4-bellermann-c-upper"
      ],
      "one": [
+      "trio4-one-e-middle",
+      "trio4-one-bellermann-c-lower",
       "trio4-one-d-middle",
       "trio4-one-d-lower",
       "trio4-one-e-upper",
@@ -1046,6 +1061,11 @@
       "trio4-one-bellermann-c-middle"
      ],
      "mistakes": [
+      "trio4-2",
+      "trio4-5",
+      "trio4-7",
+      "trio4-mixed-1",
+      "trio4-mixed-3",
       "trio4-9",
       "trio4-10",
       "trio4-11",
@@ -1092,31 +1112,23 @@
      "trio5-2",
      "trio5-3",
      "trio5-4",
-     "trio5-5",
-     "trio5-6",
-     "trio5-7",
-     "trio5-8",
-     "trio5-mixed-1"
+     "trio5-6"
     ]
    },
    {
     "id": "practice",
     "items": [
      "trio5-one-d-middle",
-     "trio5-one-d-lower",
-     "trio5-one-e-upper",
      "trio5-d-upper",
-     "trio5-e-upper",
-     "trio5-albrechtsberger-c-middle"
+     "trio5-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "trio5-mixed-2",
-     "trio5-mixed-3",
-     "trio5-d-lower",
-     "trio5-e-lower"
+     "trio5-e-lower",
+     "trio5-own-test"
     ]
    },
    {
@@ -1134,22 +1146,32 @@
       "trio5-melodies"
      ],
      "answers": [
+      "trio5-e-upper",
+      "trio5-d-lower",
       "trio5-d-middle",
       "trio5-e-middle",
       "trio5-albrechtsberger-e-middle"
      ],
      "one": [
+      "trio5-one-d-lower",
+      "trio5-one-e-upper",
       "trio5-one-d-upper",
       "trio5-one-e-middle",
       "trio5-one-e-lower"
      ],
      "byAlbrechtsberger": [
+      "trio5-albrechtsberger-c-middle",
       "trio5-albrechtsberger-c-lower",
       "trio5-albrechtsberger-c-upper",
       "trio5-albrechtsberger-e-lower",
       "trio5-albrechtsberger-e-upper"
      ],
      "mistakes": [
+      "trio5-5",
+      "trio5-7",
+      "trio5-8",
+      "trio5-mixed-1",
+      "trio5-mixed-3",
       "trio5-9",
       "trio5-10",
       "trio5-11",
@@ -1196,31 +1218,23 @@
      "quartet-2",
      "quartet-3",
      "quartet-4",
-     "quartet-5",
-     "quartet-beethoven",
-     "quartet-6",
-     "quartet-7",
-     "quartet-mixed-1"
+     "quartet-beethoven"
     ]
    },
    {
     "id": "practice",
     "items": [
      "quartet-one-d-second",
-     "quartet-one-f-fourth",
-     "quartet-two-d-first",
-     "quartet-two-e-first",
      "quartet-d-third",
-     "quartet-f-first"
+     "quartet1-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "quartet-mixed-2",
-     "quartet-mixed-3",
      "quartet-e-second",
-     "quartet-d-fourth"
+     "quartet1-own-test"
     ]
    },
    {
@@ -1231,6 +1245,8 @@
       "quartet-melodies"
      ],
      "answers": [
+      "quartet-f-first",
+      "quartet-d-fourth",
       "quartet-d-first",
       "quartet-d-second",
       "quartet-e-first",
@@ -1243,6 +1259,9 @@
       "quartet-cherubini-c-third"
      ],
      "one": [
+      "quartet-one-f-fourth",
+      "quartet-two-d-first",
+      "quartet-two-e-first",
       "quartet-one-d-fourth",
       "quartet-one-e-second",
       "quartet-one-e-third",
@@ -1252,6 +1271,11 @@
       "quartet-two-f-third"
      ],
      "mistakes": [
+      "quartet-5",
+      "quartet-6",
+      "quartet-7",
+      "quartet-mixed-1",
+      "quartet-mixed-3",
       "quartet-8",
       "quartet-9",
       "quartet-10",
@@ -1297,27 +1321,23 @@
      "quartet2-2",
      "quartet2-3",
      "quartet2-4",
-     "quartet2-5",
-     "quartet2-6",
-     "quartet2-7",
-     "quartet2-8",
-     "quartet2-mixed-1"
+     "quartet2-5"
     ]
    },
    {
     "id": "practice",
     "items": [
      "quartet2-one-d-first-third",
-     "quartet2-one-d-second-first",
-     "quartet2-d-third-fourth"
+     "quartet2-d-third-fourth",
+     "quartet2-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "quartet2-mixed-2",
-     "quartet2-mixed-3",
-     "quartet2-d-fourth-second"
+     "quartet2-d-fourth-second",
+     "quartet2-own-test"
     ]
    },
    {
@@ -1332,6 +1352,7 @@
       "quartet2-d-second-first"
      ],
      "one": [
+      "quartet2-one-d-second-first",
       "quartet2-one-d-third-fourth",
       "quartet2-one-d-fourth-second"
      ],
@@ -1345,6 +1366,11 @@
       "quartet2-haydn"
      ],
      "mistakes": [
+      "quartet2-6",
+      "quartet2-7",
+      "quartet2-8",
+      "quartet2-mixed-1",
+      "quartet2-mixed-3",
       "quartet2-9",
       "quartet2-10",
       "quartet2-11",
@@ -1390,30 +1416,24 @@
      "quartet3-1",
      "quartet3-2",
      "quartet3-3",
-     "quartet3-4",
      "quartet3-5",
-     "quartet3-6",
-     "quartet3-7",
-     "quartet3-8",
-     "quartet3-mixed-1"
+     "quartet3-8"
     ]
    },
    {
     "id": "practice",
     "items": [
      "quartet3-one-d-second-first",
-     "quartet3-one-e-second-first",
-     "quartet3-d-fourth-second",
-     "quartet3-e-first-second"
+     "quartet3-e-first-second",
+     "quartet3-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "quartet3-mixed-2",
-     "quartet3-mixed-3",
      "quartet3-d-second-fourth",
-     "quartet3-e-second-third"
+     "quartet3-own-test"
     ]
    },
    {
@@ -1424,6 +1444,8 @@
       "quartet3-melodies"
      ],
      "answers": [
+      "quartet3-d-fourth-second",
+      "quartet3-e-second-third",
       "quartet3-d-second-first",
       "quartet3-d-second-third",
       "quartet3-e-second-first",
@@ -1431,6 +1453,7 @@
      ],
      "byBellermann": ["quartet3-fux-c-fourth", "quartet3-bellermann-f-first-third", "quartet3-bellermann-f-first-fourth"],
      "one": [
+      "quartet3-one-e-second-first",
       "quartet3-one-d-fourth-second",
       "quartet3-one-d-second-third",
       "quartet3-one-d-second-fourth",
@@ -1439,6 +1462,11 @@
       "quartet3-one-e-third-fourth"
      ],
      "mistakes": [
+      "quartet3-4",
+      "quartet3-6",
+      "quartet3-7",
+      "quartet3-mixed-1",
+      "quartet3-mixed-3",
       "quartet3-9",
       "quartet3-10",
       "quartet3-11",
@@ -1482,14 +1510,10 @@
     "id": "mistakes",
     "items": [
      "quartet4-1",
-     "quartet4-2",
      "quartet4-3",
      "quartet4-4",
      "quartet4-5",
-     "quartet4-6",
-     "quartet4-7",
-     "quartet4-8",
-     "quartet4-mixed-1"
+     "quartet4-6"
     ]
    },
    {
@@ -1497,15 +1521,15 @@
     "items": [
      "quartet4-one-d-second-first",
      "quartet4-d-fourth-third",
-     "quartet4-d-first-second"
+     "quartet4-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "quartet4-mixed-2",
-     "quartet4-mixed-3",
-     "quartet4-d-second-fourth"
+     "quartet4-d-second-fourth",
+     "quartet4-own-test"
     ]
    },
    {
@@ -1516,6 +1540,7 @@
       "quartet4-melodies"
      ],
      "answers": [
+      "quartet4-d-first-second",
       "quartet4-d-second-first"
      ],
      "byBellermann": ["quartet4-fux-e-second", "quartet4-bellermann-g-first-second"],
@@ -1523,6 +1548,11 @@
       "quartet4-one-d-first-second"
      ],
      "mistakes": [
+      "quartet4-2",
+      "quartet4-7",
+      "quartet4-8",
+      "quartet4-mixed-1",
+      "quartet4-mixed-3",
       "quartet4-9",
       "quartet4-10",
       "quartet4-11",
@@ -1569,11 +1599,7 @@
      "quartet5-2",
      "quartet5-3",
      "quartet5-4",
-     "quartet5-5",
-     "quartet5-6",
-     "quartet5-7",
-     "quartet5-8",
-     "quartet5-mixed-1"
+     "quartet5-6"
     ]
    },
    {
@@ -1581,15 +1607,15 @@
     "items": [
      "quartet5-one-d-second-first",
      "quartet5-d-fourth-third",
-     "quartet5-d-first-second"
+     "quartet5-own"
     ]
    },
    {
     "id": "test",
     "items": [
      "quartet5-mixed-2",
-     "quartet5-mixed-3",
-     "quartet5-d-second-fourth"
+     "quartet5-d-second-fourth",
+     "quartet5-own-test"
     ]
    },
    {
@@ -1607,6 +1633,7 @@
       "quartet5-melodies"
      ],
      "answers": [
+      "quartet5-d-first-second",
       "quartet5-d-second-first"
      ],
      "byBellermann": ["quartet5-bellermann-d-second-fourth"],
@@ -1614,6 +1641,11 @@
       "quartet5-one-d-first-second"
      ],
      "mistakes": [
+      "quartet5-5",
+      "quartet5-7",
+      "quartet5-8",
+      "quartet5-mixed-1",
+      "quartet5-mixed-3",
       "quartet5-9",
       "quartet5-10",
       "quartet5-11",

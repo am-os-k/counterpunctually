@@ -433,6 +433,7 @@ try {
   await step('practice with a line that begins after a rest', async () => {
     for (const name of ['one-d-first-third', 'one-d-second-first']) {
       await go('four-voices-second-species/' + name);
+      await page.click('[data-mode=guided]');
       await page.locator('#piano .key.allowed').first().click();
       assert.ok((await saved('quartet2-' + name, 'guided')).some(Boolean), name);
     }
@@ -952,6 +953,48 @@ try {
     await page.click('.work a:has-text("Continue editing")');
     await page.waitForSelector('#score svg');
     assert.equal(await text('#title'), 'My first piece');
+  });
+
+  await step('a piece of your own in three voices, on a cantus firmus from before, one voice after the other', async () => {
+    const cantus = ['D4', 'E4', 'F4', 'G4', 'F4', 'E4', 'D4'];
+    for (const [path, moving, places] of [['three-voices-second-species', 'middle', 19], ['three-voices-fifth-species', 'lower', 0]]) {
+      await go(path + '/own');
+      await page.evaluate((notes) => {
+        Object.keys(localStorage).filter((k) => k.startsWith('cc.work.')).forEach((k) => localStorage.removeItem(k));
+        localStorage.setItem('cc.work.before', JSON.stringify({ kind: 'cantus', item: 'own-1', made: 1, finished: 1, final: 'D', bars: 7, cantus: notes }));
+      }, cantus);
+      await go(path + '/own-test');
+      await page.waitForSelector('.example button:has-text("Use this one")');
+      await go(path + '/own');
+      const [firmus, other] = [page.locator('.fields select').nth(0), page.locator('.fields select').nth(1)];
+      await firmus.selectOption('upper'); // the other one had that voice, so they change places
+      assert.equal(await other.inputValue(), 'lower');
+      await other.selectOption(moving);
+      await page.click('.example button:has-text("Use this one")');
+      await page.waitForURL(/piece-p[a-z0-9]+$/);
+      await page.waitForSelector('#score svg');
+      assert.equal(await text('#title'), 'Your piece in Dorian, cantus firmus in the upper voice');
+      const voices = [];
+      for (let k = 0; k < 40 && !(await page.isVisible('#panel h2.good')); k++) {
+        // In fifth species a half note doesn't fit everywhere, and then the panel says so.
+        for (const size of [2, 1, 4]) if (!(await page.locator('#piano .allowed').count())) await page.click(`[data-size='${size}']`);
+        const green = page.locator('#piano .allowed'), key = green.nth(Math.floor((await green.count()) / 2)), black = (await key.getAttribute('class')).includes('black');
+        await key.click({ position: { x: 8, y: black ? 20 : 80 } });
+        voices.push((await text('#panel h2')).match(/upper|middle|lower/)[0]);
+        await page.click('#next');
+      }
+      assert.ok(await page.isVisible('#panel h2.good'), path);
+      if (places) assert.equal(voices.length, places);
+      assert.equal(voices.filter((v, i) => v !== voices[i - 1]).length, 2, 'one voice after the other: ' + voices);
+      if (!places) assert.equal(voices[0], moving);
+      await shot('piece-' + path);
+      await page.click('#panel a:has-text("Your work")');
+      await page.waitForSelector('.work .example-score svg');
+      const [file] = await Promise.all([page.waitForEvent('download'), page.click('.work button:has-text("Score")')]);
+      const xml = readFileSync(await file.path(), 'utf8');
+      assert.deepEqual([...xml.matchAll(/<part-name>(.*?)</g)].map((m) => m[1]), ['Cantus firmus', 'Middle', 'Lower']);
+      assert.equal(xml.match(/<measure /g).length, 21);
+    }
   });
 
   await step('the dark theme', async () => {

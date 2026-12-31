@@ -227,7 +227,7 @@ export function titleOf(e) {
   if (e.quiz) return lessons.quiz.titles[e.quiz] + (e.byEar ? ', ' + lessons.quiz.byEar : '');
   if (e.piece) {
     if (e.name && !e.next) return e.name;
-    return t(e.next ? 'pieceCantusTitle' : e.blank ? 'ownTitle' : 'pieceTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position] });
+    return t(e.next ? 'pieceCantusTitle' : e.blank ? 'ownTitle' : e.voices ? 'pieceVoicesTitle' : 'pieceTitle', { mode: ui.modeNames[e.final], position: ui.positions[e.position], voice: [...ui.voiceNames, ...ui.fourVoiceNames][[...VOICES, ...FOUR].indexOf(e.firmus)] });
   }
   if (e.list) return t('listedTitle', { by: e.lineBy, position: ui.positions[e.right.position] });
   if (e.changes) return t('drillTitle');
@@ -258,11 +258,11 @@ export function titleOf(e) {
 
 // What comes after this item, as a button. After the last step of a subject, a word about what you can do now.
 export function onward(e, className = 'button main') {
-  if (e.next) { // the cantus firmus of a piece of your own: then comes the other voice
+  if (e.next) { // the cantus firmus of a piece of your own: then come the other voices
     const line = exercisesOf(workOf(e.piece)).find((other) => other.id === e.next);
     if (!line || noClose(line)) return [];
-    const add = link('exercise.html?exercise=' + e.next, className, t('pieceSecond'));
-    add.dataset.short = t('pieceSecondShort');
+    const add = link('exercise.html?exercise=' + e.next, className, t(line.voices ? 'pieceOthers' : 'pieceSecond'));
+    add.dataset.short = t(line.voices ? 'pieceOthers' : 'pieceSecondShort');
     return [add];
   }
   if (e.piece) return onward(find(e.item), className);

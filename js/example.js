@@ -34,6 +34,7 @@ function newSounds() {
 // fugue: its theme and answer, and for a round what js/fugue.js wants to know. final: the last note of the mode.
 // With figures it is a line of a chorale, as in js/harmony.js: voices, figures, key, time and upbeat.
 // only: ["first", "fourth"] for the tune and the bass by themselves.
+// tied: for each place whether its note is held over from the one before, when the rhythm alone doesn't say it.
 // struck: the notes that are played again where the rhythm would hold them, counted from 1.
 // swap: the line also stands on the other side of the cantus, an octave away, and a button plays that version. "swapBars" has the notes that are red there.
 // firstBar: the number of the first bar, for a passage from the middle of a piece.
@@ -41,15 +42,15 @@ function newSounds() {
 // With voices written as in js/pieces.js it is real music for three or more free voices. There answer(moments, voices) colours those voices
 // only, a list for each moment, and shows the intervals at that moment. asked: such a passage has room for them from the start. clefs: those of the whole piece, for a passage. turns: { second: { 9: "treble" } }, the bars where a voice changes its clef.
 // colour(spans) marks a melody that comes back, as in placesIn of js/pieces.js. clear() takes the colours away again.
-// Returns { node, draw, play, controls, answer, clear, clefs }. Call draw() once the node is on the page.
+// Returns { node, draw, play, controls, answer, clear, score, clefs }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, asked, clefs, turns, onPick = () => {} }) {
+export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, asked, clefs, turns, onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(fugue && { fugue }), ...(final && { final }) });
   const piece = typeof voices?.first === 'string' && !hymn && pieces.readPiece(voices);
   const quick = Boolean(hymn || (piece && piece.slots.some((s) => s.length < 0.125))); // the beat is a quarter note, not a half
   const free = pair || hymn || piece; // the voices have a rhythm of their own
-  const names = piece ? piece.names : voices && namesOf(voices), three = free ? free.voices : names?.map((name) => voices[name].map(note));
+  const names = piece ? piece.names : voices && namesOf(voices), three = free ? free.voices : names?.map((name) => voices[name].map((n) => n && note(n)));
   const { tracks, moving: h } = free ? free : three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
   const line = free ? free.answer : three ? three.flat() : notes.map((n) => n && note(n)), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
@@ -61,7 +62,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
   const places = hymn || piece ? free.slots : rhythm && !three ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : three ? tracks.flatMap((slots, voice) => slots.map((slot) => ({ ...slot, voice }))) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
   const under = (i) => given[places[i].bar];
-  const ties = piece ? piece.ties : hymn ? places.map((s) => Boolean(s.tied)) : pair ? line.map((_, i) => imitation.isHeld(pair, line, i)) : rhythm ? tiesOf(places, line).map((tie, i) => tie && !struck.includes(i + 1) && (!three || places[i].voice === h || held.includes(names[places[i].voice]))) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i));
+  const ties = tied ?? (piece ? piece.ties : hymn ? places.map((s) => Boolean(s.tied)) : pair ? line.map((_, i) => imitation.isHeld(pair, line, i)) : rhythm ? tiesOf(places, line).map((tie, i) => tie && !struck.includes(i + 1) && (!three || places[i].voice === h || held.includes(names[places[i].voice]))) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i)));
   const labelOf = (i, n) => {
     const iv = interval(under(i), n);
     return (places[i].at || ties[i]) && iv.kind === 'dissonant' && !bars.includes(i + 1) ? { ...iv, kind: 'passing' } : iv;
@@ -100,8 +101,8 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     cantus: pair.cantus ?? [], moves: [],
   } : three && {
     staves: three.map((each, k) => {
-      const heights = each.map((n) => n.step);
-      return { notes: each, slots: tracks[k], clef: bestClef(each), low: Math.min(...heights), high: Math.max(...heights), from: places.findIndex((s) => s.voice === k) };
+      const notes = each.filter(Boolean), heights = notes.map((n) => n.step); // a rest has no note
+      return { notes: each, slots: tracks[k], clef: bestClef(notes), low: Math.min(...heights), high: Math.max(...heights), from: places.findIndex((s) => s.voice === k) };
     }),
     rows: labels ? rowsOf(tracks, h, chordAt, (voice, bar) => bars.includes(bar + 1) && [names.at(-1), names[voice]].every((name) => (wrong ?? names).includes(name)), (voice, bar) => bars.includes(bar + 1)) : [],
     noteClass: line.map((_, i) => (bad(i) ? 'wrong' : '')),
@@ -245,5 +246,5 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls, answer, colour, clear, clefs: trio?.staves?.map((s) => s.clef) };
+  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls, answer, colour, clear, score, clefs: trio?.staves?.map((s) => s.clef) };
 }

@@ -1,29 +1,40 @@
 // "Your work": the melodies and pieces that you wrote yourself, from the first note to the last.
 //
 // Each is stored under "work.<id>":
-//   { kind, item, made, name, final, bars, position, cantus, line, modes, finished }
-// kind: "cantus" for a melody by itself, or 1 for first species. A new kind goes into KINDS, and into exercisesOf.
+//   { kind, item, made, name, final, bars, position, moving, cantus, line, cuts, modes, finished }
+// kind: "cantus" for a melody by itself, or one of the KINDS in practice.js: 1 to 5 for the species in two voices, "trio" to
+// "trio5" in three, "quartet" to "quartet5" in four.
 // item: the page or exercise of the course where it began. final: the last note of the mode. bars: how many.
-// position: the second voice is "above" or "below" the cantus firmus.
-// cantus, line: the notes of each voice as they were when they had no mistake, or null. What you change after that is under
+// position: the second voice is "above" or "below" the cantus firmus. In more voices it is the voice that has the cantus firmus,
+// and moving is the one with more than one note in a bar.
+// cantus, line: the notes as they were when they had no mistake, or null. The line has all the other voices, one after the other,
+// as in every exercise: see js/trio.js, and js/rhythm.js for fifth species and cuts. What you change after that is under
 // "lines." like in every exercise, and comes here when it is right again.
-// modes: with or without help, for each voice. made, finished: when, in milliseconds.
+// modes: with or without help, for the cantus and the line. made, finished: when, in milliseconds.
 //
-// The app opens a piece as an exercise like any other: "piece-<id>-cantus" for the melody and "piece-<id>" for the second voice.
+// The app opens a piece as an exercise like any other: "piece-<id>-cantus" for the melody and "piece-<id>" for the other voices.
 
 import { store, allEntries } from './store.js';
 import { note } from './music.js';
+import { KINDS, placesFor, placesIn, movesIn, lineTo } from './practice.js';
 
 const START = 'work.';
-const KINDS = ['cantus', 1];
 const HOME = { D: 'D4', E: 'E4', F: 'F4', G: 'G3', A: 'A3', C: 'C4' }; // where a new melody has its home note
 export const MODES = Object.keys(HOME);
-export const LENGTHS = [8, 9, 10, 11, 12, 13, 14];
+// How long a new piece can be. With three or four voices a short one is enough.
+export const lengthsFor = (kind) => Array.from({ length: KINDS[kind].names ? 9 : 7 }, (_, i) => i + (KINDS[kind].names ? 6 : 8));
 
 const areNotes = (names, count) => Array.isArray(names) && names.length === count && names.every((name) => /^[A-G][#b]?\d$/.test(name));
 // Only what this version can show. A newer one may have more kinds: those stay stored and synced.
-const isWork = (w) => Boolean(w) && KINDS.includes(w.kind) && typeof w.item === 'string' && w.final in HOME && w.bars >= 3 && w.bars <= 99
-  && (w.kind === 'cantus' || ['above', 'below'].includes(w.position)) && [w.cantus, w.line].every((names) => names == null || areNotes(names, w.bars));
+const isWork = (w) => Boolean(w) && typeof w.item === 'string' && w.final in HOME && w.bars >= 3 && w.bars <= 99
+  && (w.cantus == null || areNotes(w.cantus, w.bars)) && (w.kind === 'cantus' || (Object.hasOwn(KINDS, w.kind) && w.kind !== 'swap' && isLine(w)));
+function isLine({ kind, bars, position, moving, line }) {
+  const places = placesFor(kind), { species, trio } = KINDS[kind];
+  if (!places.includes(position) || (movesIn(kind) && (!places.includes(moving) || moving === position))) return false;
+  if (line == null) return true;
+  // Only in fifth species there can be rests ("r"), and nothing before the line comes in.
+  return areNotes((species ?? trio) === 5 && Array.isArray(line) ? line.map((name) => (name === null || name === 'r' ? 'C4' : name)) : line, placesIn(kind, bars));
+}
 
 export const isFinished = (w) => Boolean(w.kind === 'cantus' ? w.cantus : w.cantus && w.line);
 const timeOf = (w) => w.finished ?? w.made ?? 0;
@@ -38,9 +49,9 @@ export const saveWork = ({ id, ...work }) => store.set(START + id, work);
 export const removeWork = ({ id }) => store.remove(START + id); // its lines stay, for when you put it back
 
 // A new piece. cantus: a melody that you wrote before, or nothing.
-export function beginWork({ kind, item, final, bars, position, cantus = null }) {
+export function beginWork({ kind, item, final, bars, position, moving, cantus = null }) {
   const made = Date.now(), id = 'p' + made.toString(36);
-  saveWork({ id, kind, item, made, final, bars, position, cantus, line: null });
+  saveWork({ id, kind, item, made, final, bars, position, moving, cantus, line: null });
   return id;
 }
 // The address of the voice that is still to be written, or of the last one.
@@ -57,11 +68,11 @@ function rangeOf(home, notes) {
 
 export function exercisesOf(w) {
   const both = { mine: true, piece: w.id, item: w.item, final: w.final, name: w.name };
-  const help = (voice) => ({ opens: w.modes?.[voice], written: w[voice] ? { [w.modes?.[voice] ?? 'guided']: w[voice] } : undefined });
+  const help = (voice) => ({ opens: w.modes?.[voice], written: w[voice] ? { [w.modes?.[voice] ?? 'guided']: w[voice], cuts: { [w.modes?.[voice] ?? 'guided']: voice === 'line' ? w.cuts : undefined } } : undefined });
   const home = w.cantus?.at(-1) ?? HOME[w.final], id = 'piece-' + w.id;
   return [
     { ...both, id: id + '-cantus', blank: 'all', home, bars: w.bars, range: rangeOf(home, w.cantus), ...help('cantus'), ...(w.kind !== 'cantus' && { next: id }) },
-    ...(w.kind === 1 && w.cantus ? [{ ...both, id, position: w.position, cantus: w.cantus, ...help('line') }] : []),
+    ...(w.kind !== 'cantus' && w.cantus ? [{ ...both, id, ...lineTo(w.kind, w.cantus, w.position, w.moving), ...help('line') }] : []),
   ];
 }
 
@@ -69,11 +80,12 @@ export function exercisesOf(w) {
 
 const same = (a, b) => a?.length === b?.length && a.every((name, i) => name === b[i]);
 
-// One voice of a piece has no mistakes. With another cantus firmus the second voice has to be checked again.
-export function finishPart(e, names, mode) {
+// The cantus firmus or the other voices of a piece have no mistakes. With another cantus firmus the others have to be checked again.
+// cuts: how a line of fifth species is divided, when its notes alone don't tell.
+export function finishPart(e, names, mode, cuts) {
   const w = workOf(e.piece), voice = e.blank ? 'cantus' : 'line';
-  if (!w || same(w[voice], names)) return;
-  const news = { ...w, [voice]: names, ...(voice === 'cantus' && { line: null }), modes: { ...w.modes, [voice]: mode } };
+  if (!w || (same(w[voice], names) && (voice === 'cantus' || w.cuts === cuts))) return;
+  const news = { ...w, [voice]: names, ...(voice === 'cantus' ? { line: null, cuts: undefined } : { cuts }), modes: { ...w.modes, [voice]: mode } };
   saveWork({ ...news, ...(isFinished(news) && { finished: Date.now() }) });
 }
 

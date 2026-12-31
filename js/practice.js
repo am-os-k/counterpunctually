@@ -10,7 +10,7 @@ import { note, fromStep } from './music.js';
 import { VOICES, FOUR } from './trio.js';
 
 // The kinds of exercise, with the name that a page of melodies uses for them ("write") and the beginning of their ids.
-const KINDS = {
+export const KINDS = {
   1: { start: '' },
   2: { start: 'second-', species: 2, rest: true },
   3: { start: 'third-', species: 3 },
@@ -53,14 +53,23 @@ export const placesFor = (kind) => KINDS[kind].names ?? ['above', 'below'];
 
 // The exercises of one kind, for every melody in every place where no old teacher has an answer. "known" are his.
 export function practice(kind, melodies, known) {
-  const { start, names, ...more } = KINDS[kind];
+  const { start, names, trio } = KINDS[kind];
   return melodies.flatMap((melody, number) => placesFor(kind).flatMap((place, i) => {
     if (known.some((e) => placeOf(e) === place && isAgainst(melody, e))) return [];
     const { notes, moving = {}, id: of, ...about } = melody;
-    const made = { id: `${start}${of}-${place}`, of, ...more, ...about };
-    if (!names) return [{ ...made, position: place, cantus: forLine(notes, place) }];
-    const write = names.filter((name) => name !== place);
-    return [{ ...made, firmus: place, write, voices: { [place]: forVoice(notes, place) },
-      ...(more.trio && { moving: moving[`${kind}-${place}`] ?? write[((melody.turn ?? number) + i) % write.length] }) }];
+    const write = names?.filter((name) => name !== place);
+    return [{ id: `${start}${of}-${place}`, of, ...about, ...lineTo(kind, notes, place, trio && (moving[`${kind}-${place}`] ?? write[((melody.turn ?? number) + i) % write.length])) }];
   }));
+}
+// What there is to write against this melody in this place. moving: the voice with more than one note in a bar, if there is one.
+export function lineTo(kind, notes, place, moving) {
+  const { start, names, ...more } = KINDS[kind];
+  if (!names) return { ...more, position: place, cantus: forLine(notes, place) };
+  return { ...more, firmus: place, write: names.filter((name) => name !== place), voices: { [place]: forVoice(notes, place) }, ...(moving && { moving }) };
+}
+export const movesIn = (kind) => Boolean(KINDS[kind].trio);
+// How many places a whole line of this kind has as it is stored: in fifth species one for each eighth note, and in more voices all of yours in a row.
+export function placesIn(kind, bars) {
+  const { species, trio, names, rest } = KINDS[kind], each = { 2: 2, 3: 4, 4: 2, 5: 8 }[species ?? trio];
+  return (each ? each * (bars - 1) + (rest ? 0 : 1) : bars) + (names ? (names.length - 2) * bars : 0);
 }

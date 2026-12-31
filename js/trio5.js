@@ -244,24 +244,34 @@ const closeIsHeld = (ex, notes) => notes.some((r) => barLineIn(r) === endOf(ex) 
 // The same thing can come up from two sides.
 const once = (marks) => marks.filter((m, i) => marks.findIndex((x) => x.id === m.id && x.bar === m.bar && String(x.voices) === String(m.voices)) === i);
 
-// Can the lines still be finished after these notes? It looks for one way, with plain rhythms.
+// Can the lines still be finished after these notes? It looks for one way, with plain rhythms. from: the number of notes that
+// it takes as they are. The ones after that it goes through again, together with what is still missing in the other voices.
 const memory = new WeakMap(); // what was worked out before, for each cantus
-// With a note far ahead of an empty place there can be no end to the looking. So it stops after a number of steps, and the
-// note may stand. Without a gap no dead end was seen that took more than 125,000 steps. With a gap it stops sooner: what
-// it misses there comes up when the line gets that far.
-const STEPS = 150000, STEPS_GAP = 20000;
+// The looking can take very long, above all in four voices, and when a voice in whole notes is written before the one in mixed
+// notes. So it stops after a number of steps, and what is wrong with the notes as they are decides. What it misses then comes up
+// when the line gets that far. That is why the voice in mixed notes comes first: see emptyPlaces in exercise/line.js.
+const STEPS = 500000, STEPS_GAP = 20000, LOOKS = Array(4).fill(3000);
 const TOO_LONG = Symbol('too long');
-function canFinish(ex, notes, whole) {
-  try {
-    return findEnd(ex, notes, whole);
-  } catch (stop) {
-    if (stop !== TOO_LONG) throw stop;
-    return true;
+function canFinish(ex, notes, whole, from) {
+  const slow = ex.own.filter((v) => v !== ex.moving);
+  const gap = slow.some((v) => whole[v].some((n, bar) => n && bar && !whole[v][bar - 1]));
+  const open = slow.filter((v) => whole[v].includes(null)).length, written = notes.at(-1)?.start === endOf(ex);
+  const all = gap ? STEPS_GAP : written || !open ? STEPS : STEPS / 5;
+  // One wrong turn early on can cost all the steps. So first it takes a few short looks, each in another order.
+  for (const [look, steps] of [...LOOKS.entries(), [LOOKS.length, all]]) {
+    try {
+      return findEnd(ex, notes, whole, from, steps, look);
+    } catch (stop) {
+      if (stop !== TOO_LONG) throw stop;
+    }
   }
+  return null; // not known
 }
-function findEnd(ex, notes, whole) {
-  const gap = ex.own.some((v) => v !== ex.moving && whole[v].some((n, bar) => n && bar && !whole[v][bar - 1]));
-  let steps = gap ? STEPS_GAP : STEPS;
+function findEnd(ex, notes, whole, from, steps, look) {
+  let turn = look * 7919;
+  const chance = () => (turn = (turn * 1103515245 + 12345) % 2 ** 31) / 2 ** 31;
+  // The nearest notes first. After the first look not always.
+  const byDistance = (list, n) => list.map((x) => [Math.abs(x.midi - n.midi) + (look ? 7 * chance() : 0), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
   if (!memory.has(ex.cantus)) memory.set(ex.cantus, { known: new Map(), bars: new Map() });
   const { known, bars } = memory.get(ex.cantus);
   const end = endOf(ex), slow = ex.own.filter((v) => v !== ex.moving);
@@ -285,7 +295,7 @@ function findEnd(ex, notes, whole) {
     if (empty === undefined) return yield whole;
     const near = whole[empty][bar - 1];
     const list = bar === lastBar(ex) ? closing(empty) : theirs[empty];
-    for (const n of near ? [...list].sort((a, b) => Math.abs(a.midi - near.midi) - Math.abs(b.midi - near.midi)) : list) {
+    for (const n of near ? byDistance(list, near) : look ? byDistance(list, list[Math.floor(chance() * list.length)]) : list) {
       const next = whole.map((notes, v) => (v === empty ? notes.map((old, i) => (i === bar ? n : old)) : notes));
       if (goodBar(next, bar, null, null)) yield* wholes(next, cell);
     }
@@ -304,12 +314,19 @@ function findEnd(ex, notes, whole) {
   const goOn = (list, whole) => {
     const last = list.at(-1);
     if (last.end > end) return last.start === end; // the last note is a new one, not one that is held
-    const key = [nearEnd, list.slice(-3).map((r) => r.n.name + r.start).join(), last.end, slow.map((v) => whole[v][barAt(last.end - 1)]?.name).join(), ahead(last.end)].join('|');
+    const early = barAt(list.at(-2)?.start ?? last.start), late = barAt(last.end - 1);
+    const key = [nearEnd, list.slice(-3).map((r) => r.n.name + r.start).join(), last.end, slow.map((v) => whole[v].slice(early, late + 1).map((n) => n?.name).join()).join(';'), ahead(last.end), notes.slice(list.length).map((r) => r.n.name + r.end).join()].join('|');
     if (!known.has(key)) known.set(key, search(list, last, whole));
     return known.get(key);
   };
+  // The next note is there already. What the other voices still need in its bars is tried.
+  const passes = (list, r, whole) => some(wholes(whole, list.length ? r.start : 0), (now) => some(wholes(now, barLineIn(r) ?? r.start), (then) => {
+    const next = [...list, r];
+    return good(next, then) && goOn(next, then);
+  }));
   const search = (list, last, whole) => {
-    const near = [...(last.end === end ? closing(ex.moving) : mine)].sort((a, b) => Math.abs(a.midi - last.n.midi) - Math.abs(b.midi - last.n.midi));
+    if (list.length < notes.length) return passes(list, notes[list.length], whole);
+    const near = byDistance(last.end === end ? closing(ex.moving) : mine, last.n);
     return some(wholes(whole, last.end), (now) => ways(list, last).some(({ held, length }) => {
       if (held) return good(held, now) && goOn(held, now);
       return near.some((n) => {
@@ -319,7 +336,8 @@ function findEnd(ex, notes, whole) {
       });
     }));
   };
-  if (notes.length) return goOn(notes, whole);
+  if (from) return goOn(notes.slice(0, from), whole);
+  if (notes.length) return passes([], notes[0], whole);
   // Nothing is written in the moving voice yet: it comes in after a half rest.
   return some(wholes(whole, 0), (now) => mine.some((n) => {
     const first = [{ n, start: HALF, end: CELLS }];
@@ -338,11 +356,19 @@ export function judge(ex, line, i, n) {
   const near = (m) => m.places?.includes(here) || (m.level === 'mistake' && (m.from === here || !known.has(nameOf(now.slots)(m))));
   const reasons = mistakes.filter(near);
   const { notes, whole } = pieceOf(now, written);
-  // The way ahead only counts while the moving voice goes from the beginning up to here, without a gap.
-  const own = ex.slots[i].voice === ex.moving, cell = cellOf(ex.slots[i]);
+  // The way ahead only counts while the moving voice goes on from the beginning without a gap.
   const joined = notes.every((r, k) => (k ? r.start === notes[k - 1].end : r.start <= HALF));
-  const atEnd = !notes.length || (own ? notes.at(-1).start <= cell && cell < notes.at(-1).end : notes.at(-1).end <= cell + CELLS);
-  if (!reasons.length && joined && atEnd && !notes.at(-1)?.rests && notes.at(-1)?.start !== endOf(ex) && !canFinish(now, notes, whole)) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
+  // What sounds wrong while a voice is missing can still come right, for instance when that voice goes below the others.
+  const isOpen = (m) => [m.bar, ...(m.places ?? [])].some((k) => now.slots[k] && whole.some((notes, v) => v !== ex.moving && !notes[now.slots[k].bar]));
+  // It may be the notes around it that leave no way, also without this one. That shouldn't make every note look bad, so then only what
+  // comes after them counts.
+  let ends = joined && !notes.some((r) => r.rests) && reasons.every(isOpen) ? canFinish(now, notes, whole, 0) : null;
+  if (ends === false && !reasons.length && known.size) {
+    const before = pieceOf(without.ex, without.line), wayBefore = canFinish(without.ex, before.notes, before.whole, 0);
+    if (wayBefore === false) ends = canFinish(now, notes, whole, notes.length);
+  }
+  if (ends === false && !reasons.length) reasons.push({ id: 'deadEnd', level: 'mistake', bar: here, places: [here] });
+  if (ends) reasons.length = 0;
   return { allowed: !reasons.length, reasons, weak: weak.filter((m) => isAbout(m, here)) };
 }
 
