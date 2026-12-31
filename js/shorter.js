@@ -7,6 +7,7 @@
 // In fourth species a note is held over by writing the same note again after the bar line. The two halves
 // are then one long note: see isTie.
 
+import { slotsFrom } from './rhythm.js';
 import { note, inKey, fromStep, interval, accidental, keyAlter } from './music.js';
 import { leapMark, shapeMarks, sortMarks, ok, judgeWith, rangeFor } from './melody.js';
 import { motion, sameWay, perfectAgain, isRaisedLeadingNote, raises, crossMarks, candidates as firstCandidates } from './species1.js';
@@ -24,7 +25,7 @@ export function slotsOf(bars, rest, count = 2) {
 export function makeExercise(data) {
   const cantus = data.cantus.map(note);
   const answer = data.answer?.map(note) ?? null;
-  return { signature: 0, ...data, cantus, answer, slots: slotsOf(cantus.length, data.rest, data.species === 3 ? 4 : 2), above: data.position === 'above', range: rangeFor(data, cantus, answer) };
+  return { signature: 0, ...data, cantus, answer, slots: data.rhythm ? slotsFrom(data.rhythm, data.start) : slotsOf(cantus.length, data.rest, data.species === 3 ? 4 : 2), above: data.position === 'above', range: rangeFor(data, cantus, answer) };
 }
 
 const under = (ex, i) => ex.cantus[ex.slots[i].bar];

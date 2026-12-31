@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 
 const file = (path) => new URL('../' + path, import.meta.url);
 globalThis.fetch = async (path) => new Response(readFileSync(file(path))); // reads the course the way a page does
-const { exercises, answered, subjects, stepOf, titleOf } = await import('../js/content.js');
+const { exercises, heard: answered, subjects, stepOf, titleOf } = await import('../js/content.js');
 const { KINDS, findAll, makeHeard, pieceOf, pairsOf } = await import('../js/listen.js');
 const { slotsFrom, tiesOf } = await import('../js/rhythm.js');
 const { note, interval } = await import('../js/music.js');

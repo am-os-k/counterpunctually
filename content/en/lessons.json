@@ -380,6 +380,8 @@
   "more": "Further practice"
  },
  "pages": {
+  "trio3-haydn": {"title": "Haydn corrects Beethoven", "intro": "Around 1793 the young Beethoven worked through these exercises with Haydn. Here are two where the change is one to hear rather than to find. Nottebohm printed them in Beethovens Studien (1873).", "studies": [{"title": "A cadence too early (p. 28)", "text": "Haydn takes out the close in the first bars. Fux himself makes such closes in the middle of a piece, says Nottebohm, while other teachers don’t allow them.", "items": [{"name": "Beethoven", "say": "Bars 2 and 3 sound like an ending.", "voices": {"upper": ["D4", "G4", "F4", "E4", "A4", "E4", "F#4", "G4", "A4", "B4", "G4", "A4", "G4", "E4", "G4", "A4", "B4", "C5", "D5", "C5", "G4", "C5", "B4", "A4", "G4", "F4", "A4", "G4", "A4", "E4", "F#4", "G4", "D4", "E4", "F#4", "G4", "A4", "B4", "C5", "D5", "A4", "D5", "C5", "B4"], "middle": ["G3", "C4", "B3", "E4", "D4", "G4", "C4", "E4", "D4", "B3", "A3", "G3"], "lower": ["G3", "A3", "G3", "C3", "F3", "E3", "F3", "C3", "B2", "E3", "F#3", "G3"]}, "trio": 3, "moving": "upper"}, {"name": "Haydn’s version", "say": "The bass has C and E there, and the line goes on.", "voices": {"upper": ["D4", "G4", "F4", "E4", "A4", "E4", "F#4", "G4", "A4", "B4", "G4", "A4", "G4", "E4", "G4", "A4", "B4", "C5", "D5", "C5", "G4", "C5", "B4", "A4", "G4", "F4", "A4", "G4", "A4", "E4", "F#4", "G4", "D4", "E4", "F#4", "G4", "A4", "B4", "C5", "D5", "A4", "D5", "C5", "B4"], "middle": ["G3", "C4", "B3", "E4", "D4", "G4", "C4", "E4", "D4", "B3", "A3", "G3"], "lower": ["G3", "C3", "E3", "C3", "F3", "E3", "F3", "C3", "B2", "E3", "F#3", "G3"]}, "trio": 3, "moving": "upper"}]}, {"title": "A change to the given melody (p. 29)", "text": "Bars 5 and 6 make a cadence, and Haydn changes a note of the given melody to avoid it. He leaves the leap from a fourth in bar 8 as it is.", "items": [{"name": "Beethoven", "say": "A cadence in the middle.", "voices": {"upper": ["G4", "G4", "G4", "G4", "F#4", "B4", "C5", "C5", "D5", "G4", "C5", "B4"], "middle": ["D4", "G4", "F4", "E4", "D4", "C4", "E4", "D4", "C4", "B3", "D4", "B3", "A3", "G3", "B3", "D4", "A3", "D4", "C4", "B3", "D4", "G4", "F4", "E4", "C4", "A3", "B3", "C4", "E3", "A3", "G3", "F#3", "D3", "E3", "F#3", "G3", "A3", "B3", "D4", "C4", "A3", "E3", "F#3", "G3"], "lower": ["G2", "C3", "B2", "E3", "D3", "G3", "C3", "E3", "D3", "B2", "A2", "G2"]}, "trio": 3, "moving": "middle"}, {"name": "Haydn’s version", "say": "The lowest voice, the given one, has A in bar 7.", "voices": {"upper": ["G4", "G4", "G4", "G4", "F#4", "B4", "C5", "C5", "D5", "G4", "C5", "B4"], "middle": ["D4", "G4", "F4", "E4", "D4", "C4", "E4", "D4", "C4", "B3", "D4", "B3", "A3", "G3", "B3", "D4", "A3", "D4", "C4", "B3", "D4", "G4", "F4", "E4", "C4", "A3", "B3", "C4", "E3", "A3", "G3", "F#3", "D3", "E3", "F#3", "G3", "A3", "B3", "D4", "C4", "A3", "E3", "F#3", "G3"], "lower": ["G2", "C3", "B2", "E3", "D3", "G3", "A3", "E3", "D3", "B2", "A2", "G2"]}, "trio": 3, "moving": "middle"}]}]},
+  "quartet2-haydn": {"title": "Haydn corrects Beethoven", "intro": "Around 1793 the young Beethoven worked through these exercises with Haydn. Here are two where the change is one to hear rather than to find. Nottebohm printed them in Beethovens Studien (1873).", "studies": [{"title": "The key (p. 32)", "text": "The F in the bass of bar 7 hurts the key, says Nottebohm. Haydn changes two notes. Fux’s rules don’t object to the F, and Haydn’s version has leaps of a major sixth.", "items": [{"name": "Beethoven", "say": "Listen to the bass in bar 7.", "voices": {"first": ["G4", "E4", "F#4", "G4", "B4", "A4", "G4", "F#4", "D5", "C5", "B4", "A4", "C5", "A4", "G4", "F#4", "A4", "B4", "C5", "D5", "C5", "B4"], "second": ["G3", "C4", "B3", "E4", "D4", "G4", "C4", "E4", "D4", "B3", "A3", "G3"], "third": ["B3", "A3", "G3", "C4", "A3", "G3", "A3", "C4", "A3", "G3", "F#3", "G3"], "fourth": ["G2", "A2", "E3", "C3", "D3", "E3", "F3", "C3", "D3", "G3", "D3", "G2"]}, "trio": 2, "moving": "first"}, {"name": "Haydn’s version", "say": "Two other notes in bar 7.", "voices": {"first": ["G4", "E4", "F#4", "G4", "B4", "A4", "G4", "F#4", "D5", "C5", "B4", "A4", "C5", "A4", "G4", "F#4", "A4", "B4", "C5", "D5", "C5", "B4"], "second": ["G3", "C4", "B3", "E4", "D4", "G4", "C4", "E4", "D4", "B3", "A3", "G3"], "third": ["B3", "A3", "G3", "C4", "A3", "G3", "E4", "C4", "A3", "G3", "F#3", "G3"], "fourth": ["G2", "A2", "E3", "C3", "D3", "E3", "A3", "C3", "D3", "G3", "D3", "G2"]}, "trio": 2, "moving": "first"}]}, {"title": "Open fifths (p. 32)", "text": "Beethoven’s outer voices move in parallel fifths. To mend them Haydn changes a note of the given melody, which a pupil may not do.", "items": [{"name": "Beethoven", "say": "Listen to the outer voices in bars 6 and 7.", "voices": {"first": ["B4", "E5", "D5", "C5", "D5", "D5", "G4", "C5", "A4", "G4", "C5", "B4"], "second": ["G4", "E4", "F4", "G4", "F4", "E4", "G4", "F4", "A4", "G4", "F4", "E4", "D4", "C4", "G4", "F#4", "E4", "D4", "G4", "E4", "F#4", "G4"], "third": ["D4", "G3", "G3", "G3", "A3", "B3", "C4", "G3", "D4", "D4", "C4", "D4"], "fourth": ["G2", "C3", "B2", "E3", "D3", "G3", "C3", "E3", "D3", "B2", "A2", "G2"]}, "trio": 2, "moving": "second"}, {"name": "Haydn’s version", "say": "The fifths are gone.", "voices": {"first": ["B4", "E5", "D5", "C5", "D5", "D5", "C5", "C5", "A4", "G4", "C5", "B4"], "second": ["G4", "E4", "F4", "G4", "F4", "E4", "G4", "F4", "A4", "G4", "F4", "E4", "D4", "C4", "G4", "F#4", "E4", "D4", "G4", "E4", "F#4", "G4"], "third": ["D4", "G3", "G3", "G3", "A3", "B3", "C4", "G3", "D4", "D4", "C4", "D4"], "fourth": ["G2", "C3", "B2", "E3", "D3", "G3", "A3", "E3", "D3", "B2", "A2", "G2"]}, "trio": 2, "moving": "second"}]}]},
   "cantus-ideas": {
    "title": "The ideas",
    "html": "cantus-ideas",
@@ -9870,6 +9872,8 @@
    "title": "Further practice",
    "intro": "“I commend them to you, to be worked out in private study at home,” says Fux about the modes that he leaves open.",
    "groups": {
+    "haydn": "Haydn’s corrections to hear",
+    "beethoven": "Beethoven’s exercises, corrected by his teachers",
     "melodies": "Two voices with any melody",
     "answers": "With an answer by Fux or Bellermann",
     "one": "Add one voice",
@@ -11642,6 +11646,7 @@
    "title": "Further practice",
    "intro": "Practise the other four modes in private “with equal diligence”, says Fux, and you will know this species completely.",
    "groups": {
+    "byAlbrechtsberger": "With an answer by Albrechtsberger",
     "melodies": "Two voices with any melody",
     "answers": "With an answer by Fux or Albrechtsberger",
     "one": "Add the free voice",
@@ -13309,6 +13314,7 @@
    "title": "Further practice",
    "intro": "Aloysius leaves “the remaining examples of the modes” to be studied at home.",
    "groups": {
+    "haydn": "Haydn’s corrections to hear",
     "melodies": "Three voices with any melody",
     "answers": "More answers by Fux",
     "one": "Add one voice",
@@ -13906,6 +13912,7 @@
    "title": "Further practice",
    "intro": "Joseph finishes the remaining modes at home. Here are more of Fux’s examples, and more melodies.",
    "groups": {
+    "byBellermann": "With an answer by Bellermann",
     "melodies": "Three voices with any melody",
     "answers": "More answers by Fux",
     "one": "Add one voice",
@@ -14580,6 +14587,7 @@
    "title": "Further practice",
    "intro": "“I have set a pattern before your eyes,” says Aloysius, and leaves the rest to you.",
    "groups": {
+    "byBellermann": "With an answer by Bellermann",
     "melodies": "Three voices with any melody",
     "answers": "More answers by Fux",
     "one": "Add one voice",
@@ -15225,6 +15233,7 @@
    "title": "Further practice",
    "intro": "Aloysius asks for “at least one year or two” of this, always with new melodies. Here are some.",
    "groups": {
+    "byBellermann": "With an answer by Bellermann",
     "melodies": "Three voices with any melody",
     "answers": "More answers by Fux",
     "one": "Add one voice",

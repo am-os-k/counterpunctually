@@ -20,7 +20,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   faulty, faultyLines, historicalDrills,
   quartetWords, quartetFux, quartetMasters, quartetOne, quartetDrills,
   quartet2Fux, quartet2One, quartet2Drills,
-  quartet3Fux, quartet3One, quartet3Drills,
+  quartetBellermann, quartet3Fux, quartet3One, quartet3Drills,
   quartet4Fux, quartet4One, quartet4Drills,
   quartet5Fux, quartet5One, quartet5Drills,
   imitationWords, imitations, imitationDrills,
@@ -41,7 +41,7 @@ export const [ui, words, lessons, course, masters, speciesExercises, drills, tun
   'en/albrechtsberger', 'exercises/albrechtsberger', 'exercises/historical-drills',
   'en/quartet', 'exercises/quartet-fux', 'exercises/quartet-masters', 'exercises/quartet-one', 'exercises/quartet-drills',
   'exercises/quartet2-fux', 'exercises/quartet2-one', 'exercises/quartet2-drills',
-  'exercises/quartet3-fux', 'exercises/quartet3-one', 'exercises/quartet3-drills',
+  'exercises/quartet-bellermann', 'exercises/quartet3-fux', 'exercises/quartet3-one', 'exercises/quartet3-drills',
   'exercises/quartet4-fux', 'exercises/quartet4-one', 'exercises/quartet4-drills',
   'exercises/quartet5-fux', 'exercises/quartet5-one', 'exercises/quartet5-drills',
   'en/imitation', 'exercises/imitation', 'exercises/imitation-drills',
@@ -64,14 +64,17 @@ export const ruleSource = (id) => ruleSources.kinds[ruleSources.marks[id]] ?? ru
 
 // The exercises with a whole answer by an old teacher, for each kind of exercise (see practice.js).
 const against = (kind, list) => list.filter((e) => (e.species ?? e.trio ?? 1) === kind);
+const fourBy = (species) => quartetBellermann.filter((e) => e.trio === species); // Bellermann's own in four voices
 export const answered = {
   1: [...speciesExercises, ...against(1, masters)], 2: [...species2Fux, ...against(2, masters)], 3: [...species3Fux, ...against(3, masters)],
   4: [...species4Fux, ...against(4, masters)], 5: [...species5Fux, ...against(5, masters)],
   swap: swaps,
   trio: [...trioFux, ...against(1, trioMasters)], trio2: [...trio2Fux, ...against(2, trioMasters)], trio3: [...trio3Fux, ...trio3Bellermann, ...against(3, trioMasters)],
   trio4: [...trio4Fux, ...trio4Bellermann, ...against(4, trioMasters)], trio5: [...trio5Fux, ...against(5, trioMasters)],
-  quartet: [...quartetFux, ...quartetMasters], quartet2: quartet2Fux, quartet3: quartet3Fux, quartet4: quartet4Fux, quartet5: quartet5Fux,
+  quartet: [...quartetFux, ...quartetMasters], quartet2: quartet2Fux, quartet3: [...quartet3Fux, ...fourBy(3)], quartet4: [...quartet4Fux, ...fourBy(4)], quartet5: [...quartet5Fux, ...fourBy(5)],
 };
+// The ones that questions can be made from: they break no rule, and in two voices the second and third species ones have the usual lengths.
+export const heard = Object.fromEntries(Object.entries(answered).map(([kind, list]) => [kind, list.filter((e) => !e.keeps && !(e.rhythm && (e.species === 2 || e.species === 3)))]));
 // What there is to write against each melody of the collection where they have none. Bellermann gives five of his melodies without one.
 // Your own melodies come after them, in the same way.
 export const mine = myMelodies();
@@ -107,6 +110,7 @@ export const exercises = [...melodies, ...masters, ...intervals, ...speciesExerc
   ...quartet3Fux, ...quartet3One, ...quartet3Drills,
   ...quartet4Fux, ...quartet4One, ...quartet4Drills,
   ...quartet5Fux, ...quartet5One, ...quartet5Drills,
+  ...quartetBellermann,
   ...imitated, ...imitationDrills,
   ...fugal, ...fugueDrills,
   ...swaps, ...swapDrills,

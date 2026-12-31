@@ -1,7 +1,7 @@
 // The page that asks the questions of quiz.js and listen.js, one at a time.
 
 import { $, $$, store, el, fill, markPassed, startPage } from './page.js';
-import { ui, words, lessons, intervals, speciesExercises, answered, t, titleOf, titleOfPage, openItem, stepOf, onward } from './content.js';
+import { ui, words, lessons, intervals, speciesExercises, heard, t, titleOf, titleOfPage, openItem, stepOf, onward } from './content.js';
 import { drawPath } from './path.js';
 import { makeQuestions, problemOf, CHOICES } from './quiz.js';
 import { makeHeard, pairsOf, KINDS } from './listen.js';
@@ -18,7 +18,7 @@ const text = lessons.quiz;
 
 // With "from" the questions are bars by the old teachers, from that kind of exercise.
 const choices = quiz.answers ?? (KINDS[quiz.quiz] ?? { answers: CHOICES[quiz.quiz] }).answers;
-const newQuestions = () => (quiz.from ? makeHeard(quiz, answered[quiz.from]) : makeQuestions(quiz, speciesExercises));
+const newQuestions = () => (quiz.from ? makeHeard(quiz, heard[quiz.from]) : makeQuestions(quiz, speciesExercises));
 let left = newQuestions(); // the first one is on the screen
 let given = null; // your answer, until you go on
 let example;
