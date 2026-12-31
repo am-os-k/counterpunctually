@@ -1,7 +1,7 @@
 // Spot the mistake: a finished line with mistakes in it.
 // You find the bar, say what is wrong, and then repair the line.
 
-import { note } from './music.js';
+import { note, interval } from './music.js';
 import * as species1 from './species1.js';
 import * as shorter from './shorter.js';
 import * as florid from './florid.js';
@@ -56,13 +56,28 @@ export function makeDrill(data, exercises) {
   const allMarks = (line, slots) => check(ex.trio ? trio.withPlaces(ex, slots) : { ...ex, slots }, line);
   const where = (m, slots) => `${m.id} ${m.bar === null ? '' : slots?.[m.bar]?.bar ?? m.bar}`;
   const passed = new Set(data.right ? allMarks(ex.answer, ex.slots).mistakes.map((m) => where(m, ex.slots)) : []);
+  const claims = claimed(data.claims, ex, draft, nameOf);
   const mistakesIn = (line, slots = ex.slots) => {
     const { mistakes, weak } = allMarks(line, slots);
-    return [...mistakes.filter((m) => !passed.has(where(m, slots))), ...weak.filter((m) => data.counts?.includes(m.id))];
+    return [...claims.filter((m) => m.places.every((i) => line[i]?.name === draft[i].name)), ...mistakes.filter((m) => !passed.has(where(m, slots))), ...weak.filter((m) => data.counts?.includes(m.id))];
   };
   const { mistakes, weak } = allMarks(draft, slots);
-  const marks = [...mistakes.filter((m) => !passed.has(where(m, slots))), ...weak];
+  const marks = [...claims, ...mistakes.filter((m) => !passed.has(where(m, slots))), ...weak];
   return { ...data, ex, draft, slots, mistakesIn, mistakes: mistakesIn(draft, slots), marks, ...atStart() };
+}
+
+// Mistakes that the old teacher found and our rules let through: { id, voices, notes }. The notes are yours, the ones that
+// make it. It is gone once one of them has changed. "voices" are the two, and the last note names the bar where they arrive.
+function claimed(claims = [], ex, draft, nameOf) {
+  const names = [...draft.keys()].map(nameOf);
+  return claims.map(({ id, voices, notes }) => {
+    const places = notes.map((name) => names.indexOf(name)), bar = ex.slots[places.at(-1)].bar;
+    const [upper, lower] = voices.map((name) => {
+      const voice = ex.names.indexOf(name);
+      return ex.own.includes(voice) ? draft[names.indexOf(`${name} ${bar + 1}`)] : ex.voices[voice][bar];
+    });
+    return { id, level: 'mistake', places, bars: places, from: places[0], bar: places.at(-1), voices: voices.map((v) => ex.names.indexOf(v)), interval: interval(lower, upper) };
+  });
 }
 
 const atStart = () => ({ found: [], asking: null, said: [], wrong: [], near: null, also: [], fine: null, missed: false, shown: false });

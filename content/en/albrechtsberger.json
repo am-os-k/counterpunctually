@@ -126,7 +126,32 @@
   }
  },
  "notes": {
+  "trio3-albrechtsberger-c-upper": "In bars 6 and 7 the lower voice has dissonances next to each other, which Fux never does. It also leaps a major sixth in bar 9, and in bar 10 it leaps from a dissonance.",
+  "trio3-albrechtsberger-c-middle": "The upper voice leaps a major sixth in bar 2, which Fux avoids, and in bar 10 it leaps to a dissonance.",
+  "trio3-albrechtsberger-e-lower": "Three things here are not as Fux has them: two dissonances next to each other in bar 7, a G♯ outside the mode in bar 10, and a minor third in the last chord.",
+  "trio3-albrechtsberger-e-middle": "Albrechtsberger moves freely into neighbouring keys. He uses C♯ in bars 3 to 5, leaps a major sixth into bar 8, has two dissonances next to each other in bar 11, and goes to the end with a hidden fifth and an awkward leap in bars 13 and 14.",
+  "trio3-albrechtsberger-e-upper": "The middle voice leaps a major sixth into bar 2 and a diminished fifth in bar 11, both of which Fux avoids. There is also a hidden fifth from bar 13 to bar 14.",
+  "trio5-albrechtsberger-c-lower": "He leaps a major sixth into bar 7. In bar 9 the upper voice repeats its G where Fux would hold it over, and the middle voice has two half notes, a licence he allows himself.",
+  "trio5-albrechtsberger-c-upper": "The middle voice leaps a major sixth in bar 5, which Fux avoids.",
+  "trio5-albrechtsberger-e-lower": "The middle voice leaps a major sixth twice in bar 7 and twice in bar 13, once from a dissonance. He also uses a G♯ outside the mode in bar 10 and ends with a minor third.",
+  "trio5-albrechtsberger-e-upper": "He treats dissonances more freely than Fux: two in a row in bars 4 and 6, held notes that don’t step straight down in bars 5 and 10, one held over from a dissonance in bar 11. The last chord has a minor third.",
+  "trio3-beethoven-h14": "Haydn puts a cambiata where Beethoven leapt from a dissonance. Nottebohm points out what he let pass: the fourth on the second quarter of bar 7, and a close with no leading note.",
+  "trio3-beethoven-a12": "Albrechtsberger mends the hidden fifths and the bare bar near the end. His version keeps a few things that Fux wouldn’t: notes outside the mode in bars 2 and 10, a leap with a dissonance in bar 4, and a minor third in the last chord.",
+  "quartet2-beethoven-h22": "Haydn removes the hidden fifths at the end. Nottebohm notes that the change brings in a free seventh, which is forbidden.",
+  "quartet2-beethoven-h23": "Nottebohm takes the parallels for a slip of Beethoven’s pen. Haydn lets one dissonance in bar 10 pass.",
+  "quartet2-beethoven-h26": "Haydn mends the hidden octaves. Nottebohm points out that the open fifths in bars 9 and 10, between the second voice and the lowest, are neither marked nor changed.",
+  "second-by-bellermann-d-above-4": "Bar 10 has fifths or octaves on two first halves in a row, the “battuta”. Fux keeps them further apart.",
+  "second-by-bellermann-d-above-6": "Into bar 7 there is a hidden fifth or octave from one first half to the next, which Fux would keep apart with a larger leap. Bar 8 has fifths or octaves on two first halves in a row, the “battuta”. Fux keeps them further apart.",
+  "second-by-bellermann-d-below-2": "Into bar 5 there is a hidden fifth or octave from one first half to the next, which Fux would keep apart with a larger leap.",
+  "second-by-bellermann-d-below-5": "Into bar 5 there is a hidden fifth or octave from one first half to the next, which Fux would keep apart with a larger leap.",
+  "second-by-bellermann-e-below-1": "Into bar 6 there is a hidden fifth or octave from one first half to the next, which Fux would keep apart with a larger leap.",
+  "third-by-bellermann-d-above-4": "In bar 8 and 9 Bellermann begins a cambiata on the fourth quarter and so leaps away from a dissonance. He allows that (p. 163), Fux doesn’t do it, and the checker doesn’t either.",
+  "third-by-bellermann-d-above-5": "In bar 1 and 8 Bellermann begins a cambiata on the fourth quarter and so leaps away from a dissonance. He allows that (p. 163), Fux doesn’t do it, and the checker doesn’t either.",
+  "third-fux-a-above": "In bar 1 and 5 and 9 Bellermann begins a cambiata on the fourth quarter and so leaps away from a dissonance. He allows that (p. 163), Fux doesn’t do it, and the checker doesn’t either.",
+  "third-bellermann-c6-above": "In bar 8 Bellermann begins a cambiata on the fourth quarter and so leaps away from a dissonance. He allows that (p. 163), Fux doesn’t do it, and the checker doesn’t either.",
   "quartet2-beethoven-h21": "Haydn mends the parallel fifths and lets two things pass that Fux wouldn’t. In bar 3 the B♭ turns back to the A it came from, which Nottebohm points out in the book. The piece also ends with a minor third.",
-  "trio3-albrechtsberger-c-lower": "In bar 8 Albrechtsberger leaps from D to F, a seventh above the given melody. Fux reaches a dissonance only by step, and so does the checker."
+  "trio3-albrechtsberger-c-lower": "In bar 8 Albrechtsberger leaps from D to F, a seventh above the given melody. Fux reaches a dissonance only by step, and so does the checker.",
+    "quartet3-fux-c-fourth": "Printed without a name, and none of Fux's four-voice examples is in this mode, so it is taken here as Bellermann's own. In bar 10 two quarters in a row are dissonant (the A and the B), where Fux allows one between two consonances.",
+    "quartet3-bellermann-f-first-third": "Printed without a name, and taken here as Bellermann's own. In bar 11 the quarters sound against the alto's held F (a fourth with the C, a clash with the G) and leap from one to the other, which Fux would not write."
 }
 }
