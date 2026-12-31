@@ -54,7 +54,7 @@ export function forGuided(bar, n) {
 const bassFirst = (i) => inChorale && places()[i].voice === 3; // as Bach taught it
 // With two lines to write, you fill one bar in both before you go on.
 export function emptyPlaces() {
-  const empty = [...line().keys()].filter((i) => !line()[i] && !isRest(i));
+  const empty = [...line().keys()].filter((i) => !line()[i] && !isRest(i) && !isGiven(i)); // the copy in a canon fills itself
   return trio ? empty.sort((a, b) => barOf(a) - barOf(b) || (places()[b].length === 1) - (places()[a].length === 1) || places()[a].at - places()[b].at || bassFirst(b) - bassFirst(a)) : empty; // the whole note first
 }
 // When a place comes, in whole notes from the beginning of the first bar.

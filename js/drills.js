@@ -84,7 +84,7 @@ const atStart = () => ({ found: [], asking: null, said: [], wrong: [], near: nul
 
 // Both voices can be repaired, whichever of them has the mistake.
 function imitationDrill(data, source) {
-  const piece = { ...source, id: data.id, write: undefined, whole: true };
+  const piece = { ...source, id: data.id, write: undefined, whole: true, ...(source.canon && { canon: { ...source.canon, loose: data.loose } }) }; // in a canon the copy is only yours when the mistake is in it
   const right = imitation.makeExercise(piece);
   const { answer: draft, slots, ranges } = imitation.makeExercise({ ...piece, voices: { ...source.voices, ...data.voices } });
   const ex = { ...right, ranges: Object.fromEntries(right.own.map((v) => [v, rangeAround([...right.ranges[v], ...ranges[v]].map(note))])) };

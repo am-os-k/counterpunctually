@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, simple fugues in two voices, and voices that change places (double counterpoint at the octave). An optional side branch, still a work in progress, is about harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. The cantus firmus ends with an optional look at two famous chants (the melodies from GregoBase, CC0). The species have short questions as well, by ear from second species on. Canon has only its ideas so far.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, simple fugues in two voices, canon in two voices, and voices that change places (double counterpoint at the octave). An optional side branch, still a work in progress, is about harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. The cantus firmus ends with an optional look at two famous chants (the melodies from GregoBase, CC0). The species have short questions as well, by ear from second species on.
 
 ## Start it
 
@@ -37,6 +37,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/harmony.js` | figured bass: the chord that each figure asks for, and the rules for the voices above it |
 | `js/florid.js`, `js/rhythm.js` | the rules of fifth species, and its note lengths. How notes and rests are entered is described in [docs/note-entry.md](docs/note-entry.md) |
 | `js/fugue.js` | simple fugues in two voices: the theme and its answer, the rounds and their closes. Imitation (`js/imitation.js`) does the rest |
+| `js/canon.js` | canon in two voices: the second voice copies the first by itself, until the free close |
 | `js/swap.js` | voices that can be swapped: the other version of a line, and the rules for both |
 | `js/practice.js`, `js/mine.js` | the exercises without an answer: any melody, and the ones you wrote yourself, in every species |
 | `js/drills.js` | spot the mistake |
