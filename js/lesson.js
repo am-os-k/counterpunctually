@@ -117,7 +117,7 @@ function askInScore({ questions, after }, mark, finished, clear) {
   }
   function answered() {
     const question = questions[number];
-    mark(question.all ?? question.any, true);
+    mark(question.all ?? question.any, true, question);
     wanted = null;
     said.replaceChildren(question.why);
     show.remove();
@@ -135,7 +135,7 @@ function askInScore({ questions, after }, mark, finished, clear) {
     if (!wanted.has(place)) return said.replaceChildren(el('span', 'bad', ui.notThatNote));
     wanted.delete(place);
     if (questions[number].all && wanted.size) {
-      mark([place], false);
+      mark([place], false, questions[number]);
       return said.replaceChildren(el('span', 'good', ui.oneMoreNote));
     }
     answered();
