@@ -12,13 +12,13 @@ import * as imitation from './imitation.js';
 import * as harmony from './harmony.js';
 import * as pieces from './pieces.js';
 import { withSwap, swapPicture } from './swap.js';
-import { Score } from './score.js';
+import { Score, clefIn, stepAs } from './score.js';
 import { notesFrom, newPlaces, playNotes, getReady } from './sound.js';
 import { settings } from './settings.js';
 import { play as playPiece, playAgain, stopPlaying, speedControl, soundControl, showTransport, stopButton } from './player.js';
 
 // The speed and the sound are the same everywhere, also in the exercises.
-const newSpeed = (hymn) => speedControl(el('label', 'tempo', Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2 }), el('output')), hymn);
+const newSpeed = (quick) => speedControl(el('label', 'tempo', Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2 }), el('output')), quick);
 function newSounds() {
   const list = el('select', 'sound', ...['piano', 'organ', 'harpsichord', 'recorder'].map((name) => new Option(ui[name], name)));
   list.setAttribute('aria-label', ui.sound);
@@ -39,13 +39,15 @@ function newSounds() {
 // firstBar: the number of the first bar, for a passage from the middle of a piece.
 // onPick(moment): told where you clicked, for a question about the music. In imitation, answer(moments) then colours the notes that begin or are held over there and shows the intervals.
 // With voices written as in js/pieces.js it is real music for three or more free voices. There answer(moments, voices) colours those voices
-// only, a list for each moment, and shows the intervals at that moment. asked: such a passage has room for them from the start. clefs: those of the whole piece, for a passage. clear() takes the colours away again.
+// only, a list for each moment, and shows the intervals at that moment. asked: such a passage has room for them from the start. clefs: those of the whole piece, for a passage. turns: { second: { 9: "treble" } }, the bars where a voice changes its clef.
+// colour(spans) marks a melody that comes back, as in placesIn of js/pieces.js. clear() takes the colours away again.
 // Returns { node, draw, play, controls, answer, clear, clefs }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, asked, clefs, onPick = () => {} }) {
+export function makeExample({ notes, slots, rhythm, start, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, asked, clefs, turns, onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = typeof voices?.upper === 'string' && imitation.makeExercise({ voices, leads, signature, part, whole: true, ...(fugue && { fugue }), ...(final && { final }) });
   const piece = typeof voices?.first === 'string' && !hymn && pieces.readPiece(voices);
+  const quick = Boolean(hymn || (piece && piece.slots.some((s) => s.length < 0.125))); // the beat is a quarter note, not a half
   const free = pair || hymn || piece; // the voices have a rhythm of their own
   const names = piece ? piece.names : voices && namesOf(voices), three = free ? free.voices : names?.map((name) => voices[name].map(note));
   const { tracks, moving: h } = free ? free : three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
@@ -77,6 +79,8 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   function pieceRows(labels = [], slots = []) {
     return asked ? names.slice(1).map((_, row) => ({ slots, labels: labels.map((all) => all.find((l) => l.row === row)?.label ?? null), motions: [] })) : [];
   }
+  // The bars of a passage are counted from 0 here.
+  const turnsOf = (name) => turns?.[name] && Object.fromEntries(Object.entries(turns[name]).map(([bar, clef]) => [bar - firstBar, clef]).filter(([bar]) => bar > 0 && bar < piece.measures.length - 1));
   const trio = hymn ? {
     staves: three.flatMap((each, k) => {
       if (!each.length) return [];
@@ -87,8 +91,9 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     noteClass: line.map((_, i) => (bad(i) ? 'wrong' : '')),
   } : pair || piece ? {
     staves: three.map((each, k) => {
-      const notes = each.filter(Boolean), heights = notes.map((n) => n.step);
-      return { notes: each, slots: tracks[k], clef: clefs?.[k] ?? bestClef(notes), low: Math.min(...heights), high: Math.max(...heights), from: free.starts[k] };
+      const notes = each.filter(Boolean), clef = clefIn(firstBar, clefs?.[k] ?? bestClef(notes), turns?.[names[k]]), turn = turnsOf(names?.[k]);
+      const heights = each.flatMap((n, i) => (n ? stepAs(n.step, tracks[k][i].bar, clef, turn) : []));
+      return { notes: each, slots: tracks[k], clef, turns: turn, low: Math.min(...heights), high: Math.max(...heights), from: free.starts[k] };
     }),
     rows: piece ? pieceRows() : labels ? pairRows() : [], measures: piece.measures,
     noteClass: line.map((_, i) => (bad(i) ? 'wrong' : copy.includes(i) ? 'copy' : '')),
@@ -121,7 +126,7 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
   let paused = null; // the moment of a pause: the next play goes on from there
   let pause; // of what plays now
   let chosen = null; // the moment that you clicked on: { bar, at, length }
-  const controls = el('div', 'controls', newSpeed(hymn), newSounds());
+  const controls = el('div', 'controls', newSpeed(quick), newSounds());
   controls.hidden = true;
   // The mark that moves along follows the voice with the most notes.
   const timeOf = (slot) => (piece ? pieces.timeOf(piece, slot) : hymn ? harmony.timeOf(hymn, slot) : slot.bar + slot.at);
@@ -172,10 +177,10 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     showTransport(button, stop, 'playing');
     draw();
     return playPiece({
-      chorale: Boolean(hymn),
+      chorale: quick,
       notes: () => notesOf(from),
       steps: lead.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
-      show(i) { playing = i; now = startOf(i); draw(); score.turnTo(i); },
+      show(i) { playing = i; now = startOf(i); if (!score.follow(i)) draw(); score.turnTo(i); },
       end: (piece ? piece.measures.at(-1) : hymn ? hymn.end : places.at(-1).bar + 1) - from,
       again: () => play(now),
       stopped() {
@@ -220,6 +225,10 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     draw();
     score.turnToMoment({ ...moments[0], length: 0.25 });
   }
+  function colour(spans) {
+    for (const i of pieces.placesIn(piece, spans, firstBar)) if (trio.noteClass[i] !== 'found') trio.noteClass[i] = 'copy';
+    draw();
+  }
   const playHere = () => play(timeOf(chosen));
   box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.momentAt(event)));
   box.tabIndex = 0;
@@ -236,5 +245,5 @@ export function makeExample({ notes, slots, rhythm, start, struck = [], signatur
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls, answer, clear, clefs: trio?.staves?.map((s) => s.clef) };
+  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw, play, controls, answer, colour, clear, clefs: trio?.staves?.map((s) => s.clef) };
 }

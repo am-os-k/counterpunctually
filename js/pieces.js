@@ -2,10 +2,11 @@
 //
 // Each voice is written bar by bar, as in js/imitation.js: "r:w | A4:h. G4:q | F4:h~ | F4:w". What you write is what you see.
 // A bar is as long as the notes in it, so three half notes make a bar of triple time. "w." fills one.
+// "s" is a sixteenth and "t" a thirty-second note. "^" behind the length is a short trill and "_" a mordent. They are drawn, not played.
 
 import { note, interval } from './music.js';
 
-const LENGTHS = { w: 1, h: 0.5, q: 0.25, e: 0.125 };
+const LENGTHS = { w: 1, h: 0.5, q: 0.25, e: 0.125, s: 0.0625, t: 0.03125 };
 
 // { first: "...", second: "..." } from the top down -> everything js/example.js wants to know. Notes and rests of all voices stand
 // in one row, voice after voice: "answer" has the notes, null for a rest, "slots" their places and "ties" which are held over from the one before.
@@ -19,9 +20,9 @@ export function readPiece(written) {
     written[name].split('|').forEach((words, bar) => {
       let at = 0;
       for (const word of words.trim().split(/\s+/)) {
-        const [, pitch, letter, dot, tie] = /^([A-G][#b]?\d|r):([whqe])(\.?)(~?)$/.exec(word);
+        const [, pitch, letter, dot, sign, tie] = /^([A-G](?:##|[#b]?)\d|r):([whqest])(\.?)([\^_]?)(~?)$/.exec(word);
         const length = LENGTHS[letter] * (dot ? 1.5 : 1);
-        slots.push({ bar, at, length, voice, ...(pitch === 'r' && { rest: true }) });
+        slots.push({ bar, at, length, voice, ...(pitch === 'r' && { rest: true }), ...(sign && { sign }) });
         line.push(pitch === 'r' ? null : note(pitch));
         ties.push(held);
         held = Boolean(tie);
@@ -40,6 +41,16 @@ export const timeOf = (piece, { bar, at }) => piece.measures[bar] + at;
 
 // The place in the row of what each voice does at this moment, a rest too.
 export const placesAt = (piece, { bar, at }) => piece.tracks.map((slots, v) => piece.starts[v] + slots.findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at)));
+
+// The places of a melody that comes back: { first: ["1.0625-1.5"] } has the notes that begin there, up to and with the last moment.
+// Moments are written as on the page, with 1 for the first bar. from: the bar that the score begins with.
+export const placesIn = (piece, spans, from = 1) => Object.entries(spans).flatMap(([name, list]) => {
+  const v = piece.names.indexOf(name);
+  return list.flatMap((span) => {
+    const [begin, end = begin] = span.split('-').map(Number);
+    return piece.tracks[v].flatMap((s, k) => (s.bar + from + s.at >= begin && s.bar + from + s.at <= end && piece.voices[v][k] ? [piece.starts[v] + k] : []));
+  });
+});
 
 // The places to colour for an answer, and the intervals to show there.
 // voices: the ones that the question is about. With two, you see the interval between them, and with more those above the lowest one.

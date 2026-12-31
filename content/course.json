@@ -1680,6 +1680,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "imitation-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "imitation-more",
     "groups": {
@@ -1917,7 +1924,9 @@
     "items": [
      "swap-turning",
      "swap-fifth",
-     "swap-octave"
+     "swap-octave",
+     "swap-near",
+     "swap-rules"
     ]
    },
    {
@@ -1949,11 +1958,21 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "swap-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "swap-more",
     "groups": {
      "melodies": [
       "swap-melodies"
+     ],
+     "byAlbrechtsberger": [
+      "swap-albrechtsberger-c-above"
      ],
      "mistakes": [
       "swap-8",
