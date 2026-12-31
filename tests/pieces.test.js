@@ -1,0 +1,132 @@
+// The real music for three or more free voices: can it be read, does each question have its answer, and does the music
+// really keep the rules where the page says so?
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { readPiece, placesAt, timeOf, answerAt } from '../js/pieces.js';
+import { contradicts, interval } from '../js/music.js';
+import { leapMark } from '../js/melody.js';
+import { motion, perfectAgain, sameWay } from '../js/species1.js';
+
+const { pages } = JSON.parse(readFileSync(new URL('../content/en/lessons.json', import.meta.url)));
+const works = Object.entries(pages).flatMap(([id, page]) => (page.pieces ?? []).map((work) => ({ id, ...work })));
+
+// "7.5" is the middle of bar 7, "7+1" the third half note of a bar in triple time.
+const momentOf = (place) => {
+  const [bar, late] = place.split('+').map(Number);
+  return { bar: Math.floor(bar) - 1, at: late ?? bar % 1 };
+};
+
+test('each question about a piece has its answer where something begins, in the bars that are shown', () => {
+  for (const { id, title, voices, passages } of works) {
+    const piece = readPiece(voices);
+    for (const { bars: [from, to], questions } of passages) for (const { ask, any, all, why, voices: about } of questions) {
+      assert.ok(why && (any ?? all).length, `${id}: ${ask}`);
+      for (const place of any ?? all) {
+        const { bar, at } = momentOf(place), names = Array.isArray(about) ? about : about?.[place];
+        assert.ok(bar + 1 >= from && bar + 1 <= to && piece.slots.some((s) => s.bar === bar && s.at === at), `${title}: ${ask}`);
+        assert.ok(!names || names.every((name) => piece.names.includes(name)), `${title}: ${ask}`);
+        assert.ok(answerAt(piece, { bar, at }, names).places.length, `${title}: ${ask}`);
+      }
+    }
+  }
+});
+
+// ------------------------------------------------------- the rules, for any number of free voices
+
+const WHOLE = 1, HALF = 0.5, QUARTER = 0.25, EIGHTH = 0.125;
+
+// Every voice as whole notes and rests, with everything that is held: { n, start, end }.
+function sungIn(piece) {
+  return piece.tracks.map((slots, v) => {
+    const notes = [];
+    slots.forEach((slot, k) => {
+      const i = piece.starts[v] + k, start = timeOf(piece, slot), end = start + slot.length;
+      if (piece.ties[i]) notes.at(-1).end = end;
+      else notes.push({ n: piece.answer[i], start, end });
+    });
+    return notes;
+  });
+}
+const heardAt = (notes, time) => notes.find((r) => r.n && r.start <= time && time < r.end) ?? null;
+const beforeIt = (notes, r) => notes.find((x) => x.end === r.start && x.n);
+const afterIt = (notes, r) => notes.find((x) => x.start === r.end && x.n);
+const steps = (from, to) => (from && to ? to.n.step - from.n.step : null);
+
+// Each { bar, id, voices } is a place that departs from the rules of the two-voice and four-voice parts of the course.
+// A dissonance counts as treated when one of its two notes passes, or is held from a consonance and steps down. Fourths and
+// diminished fifths between upper voices are free: what matters is how each of them stands to the lowest note.
+function departures(piece) {
+  const sung = sungIn(piece), found = [];
+  const barAt = (time) => piece.measures.findLastIndex((begin) => begin <= time);
+  const add = (id, time, ...voices) => found.push({ bar: barAt(time) + 1, id, voices: voices.map((v) => piece.names[v]).join(' ') });
+  const passes = (notes, r) => {
+    const into = steps(beforeIt(notes, r), r), out = steps(r, afterIt(notes, r)), size = r.end - r.start;
+    if (piece.measures.includes(r.start) || Math.abs(into) !== 1 || size > HALF) return false;
+    return Math.abs(out) === 1 || (into === -1 && out === -2 && size === QUARTER); // the last is the cambiata
+  };
+  const stepsDown = (notes, r) => {
+    let next = afterIt(notes, r);
+    for (let left = QUARTER; next && left >= 0; next = afterIt(notes, next)) {
+      if (steps(r, next) === -1) return true;
+      left -= next.end - next.start;
+    }
+    return false;
+  };
+  const times = [...new Set(sung.flatMap((notes) => notes.map((r) => r.start)))].sort((a, b) => a - b);
+  const clash = (i, j, time) => {
+    const all = sung.map((notes) => heardAt(notes, time)), [a, b] = [all[i], all[j]];
+    if (!a || !b) return false;
+    const low = all.filter(Boolean).reduce((x, y) => (y.n.midi < x.n.midi ? y : x)), iv = interval(a.n, b.n);
+    if (iv.kind !== 'dissonant') return false;
+    return !([4, 5].includes(iv.simple) && a !== low && b !== low);
+  };
+  for (const time of times) for (let i = 0; i < sung.length; i++) for (let j = i + 1; j < sung.length; j++) {
+    const pair = [i, j], now = pair.map((v) => heardAt(sung[v], time)), was = pair.map((v) => heardAt(sung[v], time - EIGHTH / 2));
+    if (!now.every(Boolean)) continue;
+    const isNew = now.map((r) => r.start === time);
+    if (clash(i, j, time) && isNew.some(Boolean)) {
+      const passing = now.some((r, k) => isNew[k] && passes(sung[pair[k]], r));
+      const held = now.some((r, k) => !isNew[k] && !clash(i, j, r.start) && stepsDown(sung[pair[k]], r));
+      if (!passing && !(held && time % HALF === 0)) add('dissonance', time, i, j);
+    }
+    if (!was.every(Boolean)) continue;
+    if (pair.some((_, k) => isNew[1 - k] && was[k].end >= time && contradicts(was[k].n, now[1 - k].n))) add('cross relation', time, i, j);
+    if (!isNew.every(Boolean)) continue;
+    const from = interval(was[0].n, was[1].n), to = interval(now[0].n, now[1].n);
+    if (to.kind === 'perfect' && perfectAgain(from, to) && sameWay(motion(was[0].n, now[0].n, was[1].n, now[1].n))) add('parallel', time, i, j);
+  }
+  sung.forEach((notes, v) => notes.forEach((r) => {
+    const before = r.n && beforeIt(notes, r);
+    if (before && before.n.midi !== r.n.midi && leapMark(before.n, r.n)?.level === 'mistake') add('leap', r.start, v);
+  }));
+  return found;
+}
+
+test('Palestrina keeps the rules, and Victoria leaves them only where the page says so', () => {
+  const [palestrina, victoria] = pages['quartet5-real'].pieces.map((work) => departures(readPiece(work.voices)));
+  assert.deepEqual(palestrina, []);
+  assert.deepEqual(victoria, [
+    { bar: 20, id: 'dissonance', voices: 'first third' }, // a note that comes early
+    { bar: 28, id: 'cross relation', voices: 'first second' },
+    { bar: 47, id: 'dissonance', voices: 'first fourth' }, // the fourth above the bass
+  ]);
+});
+
+test('the questions about held dissonances and moving together in the four-voice pieces have all the right answers, and no others', () => {
+  const [palestrina, victoria] = pages['quartet5-real'].pieces.map(({ voices, passages }) => ({ piece: readPiece(voices), passages }));
+  const moments = (piece, [from, to]) => [...new Map(piece.slots.filter((s) => s.bar + 1 >= from && s.bar + 1 <= to).map(({ bar, at }) => [`${bar + 1 + at}`, { bar, at }])).entries()].sort((a, b) => a[0] - b[0]);
+  const heldAgainstBass = (piece, bars) => moments(piece, bars).filter(([, m]) => {
+    const now = placesAt(piece, m), bass = piece.answer[now[3]];
+    return bass && now.slice(0, 3).some((i) => piece.answer[i] && piece.ties[i] && piece.slots[i].at === m.at && piece.slots[i].bar === m.bar && interval(bass, piece.answer[i]).kind === 'dissonant');
+  }).map(([place]) => place);
+  const [entries, held, chain] = palestrina.passages;
+  const full = (place) => placesAt(palestrina.piece, place).every((i) => palestrina.piece.answer[i]);
+  assert.equal(moments(palestrina.piece, [1, entries.bars[1]]).find(([, m]) => full(m))[0], entries.questions[0].any[0]);
+  assert.deepEqual(heldAgainstBass(palestrina.piece, held.bars), held.questions[0].any);
+  assert.deepEqual(heldAgainstBass(palestrina.piece, chain.bars), chain.questions[0].all);
+  const [together] = victoria.passages;
+  const some = moments(victoria.piece, together.bars).find(([, m]) => new Set(placesAt(victoria.piece, m).map((i) => victoria.piece.slots[i].bar === m.bar && victoria.piece.slots[i].at === m.at)).size > 1);
+  assert.equal(some[0], together.questions[0].any[0]);
+});

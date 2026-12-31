@@ -1584,6 +1584,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "quartet5-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "quartet5-more",
     "groups": {

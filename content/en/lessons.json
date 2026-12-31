@@ -267,6 +267,7 @@
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the free voice to two of Fux’s, and then write three voices yourself.",
     "test": "On your own, without help.",
+    "real": "Optional. Palestrina and Victoria, to hear four free voices at work.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -715,6 +716,179 @@
    "sources": [
     "Notes and words: Orlande de Lassus, Novae aliquot … ad duas voces cantiones, first printed in 1577, nos. 3 and 1, after the edition by Adam Berg, Munich 1590 (Bavarian State Library).",
     "The bar lines are ours: the old print has none. So are the sharps on C just before the end of both pieces, and on G in bar 18 of the second. They aren’t in the print. Singers of the time added such sharps at a close.",
+    "The words and their translation stand above the score, because the notes here have no room for them."
+   ]
+  },
+  "quartet5-real": {
+   "title": "In real music: Palestrina and Victoria",
+   "intro": "Here four voices are free. The first piece keeps the rules you know. The second goes a step beyond them in a few places.",
+   "pieces": [
+    {
+     "title": "1. Palestrina: Sicut cervus, the opening",
+     "translation": "“As a deer longs for springs of water.”",
+     "about": "The first words of Psalm 42, in a motet printed in 1604. Follow the first melody as it goes from voice to voice.",
+     "words": "Sicut cervus desiderat ad fontes aquarum.",
+     "signature": -1,
+     "voices": {
+      "first": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | F4:w~ | F4:w | F4:w | G4:w | F4:h C4:h | F4:h. G4:q | A4:h A4:h | Bb4:w | A4:h G4:h | A4:h C5:h~ | C5:q Bb4:q A4:h~ | A4:h G4:h | A4:w | C5:h. Bb4:q | A4:q G4:q A4:h~ | A4:q G4:q F4:h~ | F4:h E4:h | F4:w~ | F4:w | r:w | r:w | r:w | F4:w~ | F4:w | F4:w | G4:w | F4:h C4:h | F4:h. G4:q | A4:h A4:h | Bb4:w | A4:h F4:q G4:q | A4:q Bb4:q C5:q A4:q | Bb4:w | A4:h G4:h~ | G4:q F4:q F4:h~ | F4:h E4:q D4:q | E4:w | F4:w~ | F4:w",
+      "second": "r:w | r:w | r:w | r:w | C4:w~ | C4:w | C4:w | D4:w | C4:h A3:h | D4:h. C4:q | D4:h E4:h | F4:w | C4:w | C4:h D4:h~ | D4:q C4:q D4:q E4:q | F4:h E4:h | F4:w | E4:w | r:w | r:w | F4:w~ | F4:w | F4:w | G4:w | F4:h F3:h | A3:h. Bb3:q | C4:h D4:h~ | D4:q C4:q Bb3:h~ | Bb3:q A3:q A3:h | D4:w | C4:h C4:h | F3:w | C4:w~ | C4:h A3:h | A3:h. Bb3:q | C4:h C4:h | D4:w | C4:w | F4:w | F4:w~ | F4:h E4:h | D4:w | C4:w~ | C4:w | A3:w~ | A3:w",
+      "third": "F3:w~ | F3:w | F3:w | G3:w | F3:h C3:h | F3:h. G3:q | A3:h A3:h | Bb3:w | A3:h F3:h | Bb3:h. A3:q | Bb3:h C4:h | A3:w~ | A3:w | r:w | r:w | C4:w~ | C4:w | C4:w | D4:w | C4:h F3:h | A3:h. Bb3:q | C4:h C4:h | D4:w | C4:w | A3:h. Bb3:q | C4:h F3:h | A3:w | Bb3:h. C4:q | D4:h C4:h~ | C4:q Bb3:q Bb3:h~ | Bb3:h A3:q G3:q | A3:h F3:h~ | F3:h E3:h | F3:w~ | F3:w | r:w | r:h F3:h | A3:h. Bb3:q | C4:h C4:h | D4:w | C4:h. Bb3:q | A3:h Bb3:h | G3:w~ | G3:w | F3:w~ | F3:w",
+      "fourth": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | F3:w~ | F3:w | F3:w | G3:w | F3:h C3:h | F3:h. G3:q | A3:h A3:h | Bb3:w | A3:h A3:h | F3:w | F3:w | r:w | r:w | F3:w~ | F3:w | F3:w | G3:w | F3:w | Bb2:w | F3:h. E3:q | D3:h D3:h | C3:w | F2:w | r:h F3:h | F3:h F3:h | Bb2:q C3:q D3:q E3:q | F3:w | F3:w | Bb2:w | C3:h C3:h | D3:h Bb2:h | C3:w~ | C3:w | r:w | r:w"
+     },
+     "passages": [
+      {
+       "bars": [
+        9,
+        13
+       ],
+       "questions": [
+        {
+         "ask": "Where do all four voices sound together for the first time? Click that moment.",
+         "any": [
+          "12"
+         ],
+         "why": "In bar 12, when the bass comes in. The voices enter one by one with the same melody: tenor, alto, soprano, bass. Two bars later the tenor falls silent. Even with four voices, it is rare that all of them sing for long."
+        }
+       ]
+      },
+      {
+       "bars": [
+        17,
+        20
+       ],
+       "questions": [
+        {
+         "ask": "Where is a note held into a dissonance with the bass? Click that moment.",
+         "any": [
+          "19"
+         ],
+         "voices": [
+          "first",
+          "fourth"
+         ],
+         "why": "The soprano holds its A over the bar line. The bass moves to B flat, and the A becomes a seventh. It steps down to G, a sixth. This is fourth species, inside a texture where all voices move."
+        }
+       ]
+      },
+      {
+       "bars": [
+        28,
+        32
+       ],
+       "questions": [
+        {
+         "ask": "On the first beat of three bars in a row, a held note clashes with the bass. Click all three places.",
+         "all": [
+          "29",
+          "30",
+          "31"
+         ],
+         "voices": {
+          "29": [
+           "second",
+           "fourth"
+          ],
+          "30": [
+           "third",
+           "fourth"
+          ],
+          "31": [
+           "third",
+           "fourth"
+          ]
+         },
+         "why": "A fourth, a ninth and a fourth. First the alto is held, then the tenor twice. Each time the held note steps down, and a new one is ready to be held. In four voices the suspension can move from one voice to another."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2. Victoria: O magnum mysterium, the ending",
+     "translation": "“O blessed Virgin, whose womb was worthy to bear the Lord Jesus Christ. Alleluia.”",
+     "about": "From a Christmas motet that Tomás Luis de Victoria published in 1572. After Palestrina’s web of melodies, listen for the moments when all four voices sing the words together. At “Alleluia”, in bar 27, the music changes to three beats in a bar.",
+     "words": "O beata Virgo, cujus viscera meruerunt portare Dominum Jesum Christum. Alleluia.",
+     "signature": -1,
+     "voices": {
+      "first": "F#4:w~ | F#4:h F#4:h | F#4:w | G4:w | F#4:h. G4:q | A4:h Bb4:h~ | Bb4:q A4:q A4:h~ | A4:q G4:q G4:h | A4:h F#4:h~ | F#4:h F#4:h | G4:h. G4:q | G4:w | r:h G4:h~ | G4:q A4:q Bb4:q G4:q | A4:h D5:h | C5:w | Bb4:h D5:h | C5:h A4:h | Bb4:h. A4:q | G4:q F4:q F4:q E4:e D4:e | E4:h E4:h | D4:h A4:h~ | A4:h F4:h~ | F4:h Bb4:h~ | Bb4:q A4:q G4:h~ | G4:h F#4:h | G4:w Bb4:h | A4:w F#4:h | G4:h. F4:q G4:q A4:q | Bb4:h A4:w | Bb4:w G4:h | F4:w D4:h | E4:h. D4:q E4:q F4:q | G4:w F#4:h | G4:w. | r:w C5:h | Bb4:h. A4:q Bb4:q G4:q | A4:h F4:q G4:q A4:q Bb4:q | C5:w C5:h | Bb4:h D5:w | D5:w~ | D5:w | r:h D5:h | D5:q C5:q Bb4:q A4:q | G4:h C5:h~ | C5:q Bb4:q A4:q G4:q | F#4:h G4:h~ | G4:h F#4:h | G4:w~ | G4:w~ | G4:w~ | G4:w~ | G4:w~ | G4:w~ | G4:w~ | G4:w",
+      "second": "D4:w~ | D4:h D4:h | D4:w | D4:w | D4:w~ | D4:w~ | D4:w~ | D4:w | D4:w | r:h D4:h~ | D4:h D4:h | Eb4:h. Eb4:q | D4:h G3:q A3:q | Bb3:q C4:q D4:q E4:q | F4:h F4:h | F4:w | D4:h D4:h | E4:h F#4:h | G4:h. F4:q | E4:q D4:q D4:h~ | D4:h C#4:h | D4:h F4:h~ | F4:q E4:q D4:q C4:q | D4:w | Bb3:h C4:h | D4:w | D4:w G4:h | F4:w D4:h | E4:h. D4:q E4:q F4:q | G4:w F#4:h | G4:w D4:h | D4:w A3:h | C4:w C4:h | D4:h D4:w | D4:w Bb3:h | G3:w F#3:h | G3:w G4:h | F4:w D4:h | E4:h. D4:q E4:q F4:q | G4:w F#4:h | G4:w | r:h D4:h | D4:q C4:q Bb3:q A3:q | G3:h G4:h~ | G4:q F4:q Eb4:q D4:q | C4:h Eb4:h | D4:w | r:h A3:h | Bb3:h. C4:q | D4:h Eb4:h~ | Eb4:h D4:h | C4:h. D4:q | Eb4:w | D4:w~ | D4:w~ | D4:w",
+      "third": "A3:w~ | A3:h A3:h | A3:w | Bb3:w | A3:w~ | A3:h G3:h | A3:w | Bb3:w | A3:h A3:h~ | A3:h A3:h | B3:h. B3:q | C4:h G3:q A3:q | Bb3:q C4:q D4:h~ | D4:h Bb3:h | C4:h Bb3:h~ | Bb3:h A3:h | Bb3:h Bb3:h | C4:h D4:h | G3:w~ | G3:h Bb3:h | A3:w~ | A3:w | F3:w~ | F3:w | G3:w | A3:w | G3:w G3:h | D4:w D4:h | C4:w C4:h | G3:h D4:w | G3:w Bb3:h | A3:w F3:h | G3:h. F3:q G3:q A3:q | Bb3:h A3:w | G3:w D3:h | E3:h C3:w | D3:w Bb3:h | A3:w F3:h | G3:w G3:h | G3:h A3:w | G3:h Bb3:h | A3:q G3:q F3:q E3:q | D3:h G3:q A3:q | Bb3:q C4:q D4:q Bb3:q | C4:h. D4:q | Eb4:q D4:q C4:q Bb3:q | A3:h G3:h | A3:h D4:h | D4:q C4:q Bb3:q A3:q | G3:h Bb3:h | C4:h D4:h | Eb4:h. D4:q | C4:w~ | C4:h B3:q A3:q | B3:w~ | B3:w",
+      "fourth": "D3:w~ | D3:h D3:h | D3:w | G2:w | D3:h. E3:q | F#3:h G3:h~ | G3:q F#3:q F#3:h | G3:w | D3:h D3:h~ | D3:h D3:h | G3:h. G3:q | C3:w | G3:w~ | G3:h G3:h | F3:h Bb2:h | F3:w | Bb2:w | r:w | r:w | r:w | r:w | D3:w~ | D3:w | Bb2:w | Eb3:w | D3:w | G2:w r:h | r:w. | r:w. | r:w. | r:w G2:h | D3:w D3:h | C3:w C3:h | G2:h D3:w | G2:w G2:h | C3:h A2:w | G2:w G2:h | D3:w D3:h | C3:w C3:h | Eb3:h D3:w | G2:h G3:h | F3:q E3:q D3:q C3:q | Bb2:q A2:q G2:q F2:q | G2:w | C3:w~ | C3:w | D3:w~ | D3:w | G2:h G3:h | G3:q F3:q Eb3:q D3:q | C3:h B2:h | C3:w~ | C3:w | G2:w~ | G2:w~ | G2:w"
+     },
+     "passages": [
+      {
+       "bars": [
+        1,
+        5
+       ],
+       "questions": [
+        {
+         "ask": "At first all voices move together. Where do some of them move on while others hold their note? Click the first such moment.",
+         "any": [
+          "5.75"
+         ],
+         "why": "Until there it is first species for four voices, and every word is clear. Then soprano and bass move on in passing, while alto and tenor hold their notes."
+        }
+       ]
+      },
+      {
+       "bars": [
+        27,
+        28
+       ],
+       "questions": [
+        {
+         "ask": "One note comes in two forms, natural in one voice and sharp in another. Click both.",
+         "all": [
+          "28",
+          "28+1"
+         ],
+         "voices": {
+          "28": [
+           "second"
+          ],
+          "28+1": [
+           "first"
+          ]
+         },
+         "why": "The alto has F, and right after it the soprano has F sharp. This is a cross relation, which you were taught to avoid. Victoria accepts it: the soprano needs the F sharp to lead up to G, and the chord turns from minor to major."
+        }
+       ]
+      },
+      {
+       "bars": [
+        46,
+        49
+       ],
+       "questions": [
+        {
+         "ask": "Where does the soprano begin a fourth above the bass? Click that moment.",
+         "any": [
+          "47.5"
+         ],
+         "voices": [
+          "first",
+          "fourth"
+         ],
+         "why": "Fux allows a fourth above the bass in passing, or as a note held over from a consonance. (The label says P11: a fourth and an octave.) Here the soprano sings it as a new note and stays on it. It does so gently: the bass is already lying there, the G comes by step on the weak beat, is held over the bar line, and then steps down to F sharp. Composers of the time did this so often at a close that it has a name, the consonant fourth."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "closing": {
+    "title": "What is different?",
+    "text": [
+     "Palestrina gives each voice the same melody at its own time, so your ear follows lines. Victoria often lets all voices speak at once, so your ear follows chords. Both prepare and resolve their dissonances with care.",
+     "We tested both pieces with those rules. In the Palestrina we found no mistake. In the Victoria we found three places that go beyond them: the two you have just looked at, and bar 20, where the soprano sings its F a moment early, before the harmony is ready for it.",
+     "Fux wrote his book more than a hundred years after these pieces, and named Palestrina as his model. The rules came from music like this, and not the other way round."
+    ]
+   },
+   "sources": [
+    "Sicut cervus: read from the edition of Palestrina’s works by Breitkopf & Härtel (1871), pp. 188–190. Soprano, alto and tenor were compared with the print of 1604, where the bass book is missing. The motet goes on from here. To make an ending, we made the last notes of alto and tenor longer.",
+    "O magnum mysterium: from the Mutopia Project’s score by Jeff Covey and Patrick Horgan, licensed CC BY-SA 4.0, and compared with the print of 1572. We put it back at the pitch of that print and changed the way it is written: the note values and the bar lines are ours.",
+    "The old prints have no bar lines. The F sharp of the alto in bar 36 isn’t in the print either. The sharps in bars 28, 47 and 48 are.",
     "The words and their translation stand above the score, because the notes here have no room for them."
    ]
   },

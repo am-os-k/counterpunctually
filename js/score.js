@@ -213,6 +213,7 @@ export class Score {
   // The rests of a bar. The time before the line comes in has no place of its own. Rests that follow each other become one.
   rests(slots, bar) {
     const alone = slots.filter((s) => s.rest && s.bar === bar), before = bar === 0 ? slots[0].at : 0;
+    if (this.picture.measures) return alone; // written as they should be seen
     if (this.picture.clock) { // here a rest stays on its own beat
       let at = 0;
       const opening = [1, 0.5, 0.25, 0.125].flatMap((length) => (at + length <= before ? [{ bar, at: (at += length) - length, length }] : []));
@@ -230,12 +231,13 @@ export class Score {
   }
 
   drawRest({ stave, clef, context, ink, length, slot }) {
+    const whole = length >= 1; // it also fills a bar of triple time
     // It stands on the middle line, but a whole rest hangs from the line above that.
     const [middle, above] = clef === 'bass' ? ['d/3', 'f/3'] : ['b/4', 'd/5'];
-    const rest = new window.VexFlow.StaveNote({ keys: [length === 1 ? above : middle], duration: DURATION[length] + 'r', clef });
+    const rest = new window.VexFlow.StaveNote({ keys: [whole ? above : middle], duration: DURATION[whole ? 1 : length] + 'r', clef });
     rest.setStyle({ fillStyle: ink, strokeStyle: ink });
-    if (DOTTED.includes(length)) window.VexFlow.Dot.buildAndAttach([rest]);
-    this.place(rest, stave, (length === 1 ? this.timeX(slot.bar, slot.at) + this.bar / 2 : this.at(slot)) - 6, context);
+    if (!whole && DOTTED.includes(length)) window.VexFlow.Dot.buildAndAttach([rest]);
+    this.place(rest, stave, (whole ? this.timeX(slot.bar, slot.at) + (length * this.bar) / 2 : this.at(slot)) - 6, context);
   }
 
   // VexFlow would space the notes itself. Here each one gets its own place.
