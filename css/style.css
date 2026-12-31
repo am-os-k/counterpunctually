@@ -69,6 +69,9 @@ input[type='checkbox'] { accent-color: var(--accent); width: 17px; height: 17px;
 .go { display: flex; align-items: center; gap: 12px; margin-left: auto; justify-content: flex-end; }
 #act { display: flex; gap: 6px; }
 #act .button { text-align: center; }
+#ends { display: flex; gap: 6px; }
+#ends[hidden] { display: none; }
+.over #ends { margin-left: auto; padding: 0 8px; }
 #act:not(:has(> :not([hidden], #ahead:empty))) { display: none; }
 /* Play, and beside it stop while something plays or waits after a pause. Together they are as wide as play alone. */
 .playpair { display: inline-flex; gap: 4px; }

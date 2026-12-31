@@ -1,11 +1,11 @@
-// The page where a piece of your own begins: go on with one, write a new cantus firmus, or take one that you wrote before.
+// The page where a piece of your own begins: go on with one, begin with empty staves, or take a cantus firmus that you wrote before.
 
-import { el, link } from './page.js';
-import { ui, t, mine, titleOf, noCloseText } from './content.js';
+import { el, link, addressOf } from './page.js';
+import { ui, t, mine, byId, titleOf, noCloseText } from './content.js';
 import { makeExample } from './example.js';
 import { noClose } from './mine.js';
-import { KINDS, placesFor, movesIn, lineTo } from './practice.js';
-import { works, isFinished, beginWork, exercisesOf, partToWrite, MODES, lengthsFor } from './works.js';
+import { KINDS, placesFor, movesIn, lineTo, voicesOf, speciesOf } from './practice.js';
+import { works, isFinished, beginWork, exercisesOf, partToWrite, MODES } from './works.js';
 
 export const openPart = (w) => 'exercise.html?exercise=' + partToWrite(w);
 
@@ -16,12 +16,41 @@ function choice(label, values, chosen) {
 }
 
 export function composeSections(page, examples) {
-  const { kind } = page.compose, many = placesFor(kind).length > 2;
+  const { kind } = page.compose;
   const all = works(), here = all.filter((w) => w.item === page.id);
   const begin = (data) => location.assign('exercise.html?exercise=' + partToWrite({ ...data, kind, id: beginWork({ ...data, kind, item: page.id }) }));
 
   const row = (w) => link(openPart(w), 'button', titleOf(exercisesOf(w).at(-1)), isFinished(w) ? el('span', 'good', ' ✓') : null);
   const going = here.length ? [el('h2', '', ui.pieceHere), el('div', 'exercise-buttons', ...here.map(row))] : [];
+
+  const mode = choice(ui.pieceMode, MODES.map((final) => [final, ui.modeNames[final]]), 'D');
+  const faster = movesIn(kind) || speciesOf(kind) > 1 ? choice(ui.pieceMoving[speciesOf(kind)], voicesOf(kind).map((name) => [name, t(name)]), voicesOf(kind)[0]) : null;
+  const button = el('button', here.length ? '' : 'main', ui.pieceBegin);
+  button.onclick = () => begin({ free: true, final: mode.list.value, moving: faster?.list.value });
+  const freely = el('div', '', el('p', '', ui.pieceFreelyHow), el('div', 'fields', mode.node, faster?.node, button));
+  const against = el('div', '', ...againstEarlier(kind, all, examples, begin));
+
+  // The two ways to begin, one at a time.
+  const ways = [[ui.pieceFreely, freely], [ui.pieceAgainst, against]];
+  const buttons = ways.map(([text], k) => {
+    const node = el('button', '', text);
+    node.onclick = () => show(k);
+    return node;
+  });
+  const show = (k) => {
+    ways.forEach(([, part], i) => { part.hidden = i !== k; });
+    buttons.forEach((node, i) => node.setAttribute('aria-pressed', i === k));
+    if (k) examples.forEach((example) => example.draw()); // they had no width before
+  };
+  show(0);
+  return [...going, el('h2', '', ui.pieceNew), el('div', 'segments ways', ...buttons), freely, against];
+}
+
+// Your melodies, each one once, with the voices to choose for them.
+function againstEarlier(kind, all, examples, begin) {
+  const many = placesFor(kind).length > 2;
+  const melodies = new Map([...all.map((w) => w.cantus).filter(Boolean), ...mine.map((m) => m.notes)].map((notes) => [notes.join(), notes]));
+  if (!melodies.size) return [el('p', '', ui.pieceNoneEarlier, ' ', link(addressOf(byId('own-1')), '', ui.pieceWriteOne))];
 
   // With three or four voices you first say where the cantus firmus goes, and which voice has more than one note in a bar.
   const voices = (names) => names.map((name) => [name, t(name)]);
@@ -38,17 +67,8 @@ export function composeSections(page, examples) {
     });
   }
   const placed = () => ({ position: firmus.list.value, moving: moving ? moving.list.value : undefined });
-  const where = many ? [el('h2', '', ui.pieceVoices), el('div', 'fields', firmus.node, moving ? moving.node : null)] : [];
+  const where = many ? [el('div', 'fields', firmus.node, moving ? moving.node : null)] : [];
 
-  const mode = choice(ui.pieceMode, MODES.map((final) => [final, ui.modeNames[final]]), 'D');
-  const bars = choice(ui.pieceBars, lengthsFor(kind).map((n) => [n, n]), many ? 7 : 10);
-  const position = !many && choice(ui.piecePosition, [['above', ui.pieceAbove], ['below', ui.pieceBelow]], 'above');
-  const button = el('button', here.length ? '' : 'main', ui.pieceBegin);
-  button.onclick = () => begin({ final: mode.list.value, bars: Number(bars.list.value), ...(many ? placed() : { position: position.list.value }) });
-  const fresh = [el('h2', '', ui.pieceNew), el('div', 'fields', mode.node, bars.node, many ? null : position.node, button)];
-
-  // Your melodies, each one once.
-  const melodies = new Map([...all.map((w) => w.cantus).filter(Boolean), ...mine.map((m) => m.notes)].map((notes) => [notes.join(), notes]));
   const card = (notes) => {
     const final = notes.at(-1)[0], clash = noClose({ final, ...lineTo(kind, notes, placesFor(kind)[0]) });
     const example = makeExample({ notes });
@@ -62,6 +82,5 @@ export function composeSections(page, examples) {
     examples.push(example);
     return example.node;
   };
-  const before = melodies.size ? [el('section', 'rule', el('h2', '', ui.pieceEarlier), ...[...melodies.values()].map(card))] : [];
-  return [...going, ...where, ...fresh, ...before];
+  return [...where, el('section', 'rule', ...[...melodies.values()].map(card))];
 }

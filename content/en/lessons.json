@@ -3077,14 +3077,14 @@
   },
   "species1-own": {
    "title": "A piece of your own",
-   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it. The green and yellow notes help you with both.",
+   "intro": "Here both voices are yours. The green and yellow notes help you all the way.",
    "compose": {
     "kind": 1
    }
   },
   "species1-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it. Nothing is marked until you press Check.",
+   "intro": "Here both voices are yours. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": 1
    }
@@ -27808,196 +27808,196 @@
   },
   "species2-own": {
    "title": "A piece of your own",
-   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it, with two notes in each bar. The green and yellow notes help you with both.",
+   "intro": "Here both voices are yours. One voice has two notes in each bar, and you choose which. The green and yellow notes help you all the way.",
    "compose": {
     "kind": 2
    }
   },
   "species2-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it, with two notes in each bar. Nothing is marked until you press Check.",
+   "intro": "Here both voices are yours. One voice has two notes in each bar, and you choose which. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": 2
    }
   },
   "species3-own": {
    "title": "A piece of your own",
-   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it, with four notes in each bar. The green and yellow notes help you with both.",
+   "intro": "Here both voices are yours. One voice has four notes in each bar, and you choose which. The green and yellow notes help you all the way.",
    "compose": {
     "kind": 3
    }
   },
   "species3-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it, with four notes in each bar. Nothing is marked until you press Check.",
+   "intro": "Here both voices are yours. One voice has four notes in each bar, and you choose which. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": 3
    }
   },
   "species4-own": {
    "title": "A piece of your own",
-   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it, with notes held over the bar line. The green and yellow notes help you with both.",
+   "intro": "Here both voices are yours. One voice holds its notes over the bar line, and you choose which. The green and yellow notes help you all the way.",
    "compose": {
     "kind": 4
    }
   },
   "species4-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it, with notes held over the bar line. Nothing is marked until you press Check.",
+   "intro": "Here both voices are yours. One voice holds its notes over the bar line, and you choose which. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": 4
    }
   },
   "species5-own": {
    "title": "A piece of your own",
-   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it, in a rhythm of your own. The green and yellow notes help you with both.",
+   "intro": "Here both voices are yours. One voice has a rhythm of its own, and you choose which. The green and yellow notes help you all the way.",
    "compose": {
     "kind": 5
    }
   },
   "species5-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add a second voice to it, in a rhythm of your own. Nothing is marked until you press Check.",
+   "intro": "Here both voices are yours. One voice has a rhythm of its own, and you choose which. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": 5
    }
   },
   "trio1-own": {
    "title": "A piece of your own",
-   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all three voices are yours. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "trio"
    }
   },
   "trio1-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all three voices are yours. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "trio"
    }
   },
   "trio2-own": {
    "title": "A piece of your own",
-   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. One of them has two notes in each bar. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all three voices are yours. One voice has two notes in each bar, and you choose which. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "trio2"
    }
   },
   "trio2-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. One of them has two notes in each bar. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all three voices are yours. One voice has two notes in each bar, and you choose which. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "trio2"
    }
   },
   "trio3-own": {
    "title": "A piece of your own",
-   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. One of them has four notes in each bar. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all three voices are yours. One voice has four notes in each bar, and you choose which. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "trio3"
    }
   },
   "trio3-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. One of them has four notes in each bar. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all three voices are yours. One voice has four notes in each bar, and you choose which. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "trio3"
    }
   },
   "trio4-own": {
    "title": "A piece of your own",
-   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. One of them holds its notes over the bar line. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all three voices are yours. One voice holds its notes over the bar line, and you choose which. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "trio4"
    }
   },
   "trio4-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. One of them holds its notes over the bar line. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all three voices are yours. One voice holds its notes over the bar line, and you choose which. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "trio4"
    }
   },
   "trio5-own": {
    "title": "A piece of your own",
-   "intro": "Here all three voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other two, one after the other. One of them has a rhythm of its own. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all three voices are yours. One voice has a rhythm of its own, and you choose which. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "trio5"
    }
   },
   "trio5-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other two voices. One of them has a rhythm of its own. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all three voices are yours. One voice has a rhythm of its own, and you choose which. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "trio5"
    }
   },
   "quartet1-own": {
    "title": "A piece of your own",
-   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all four voices are yours. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "quartet"
    }
   },
   "quartet1-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all four voices are yours. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "quartet"
    }
   },
   "quartet2-own": {
    "title": "A piece of your own",
-   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. One of them has two notes in each bar. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all four voices are yours. One voice has two notes in each bar, and you choose which. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "quartet2"
    }
   },
   "quartet2-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. One of them has two notes in each bar. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all four voices are yours. One voice has two notes in each bar, and you choose which. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "quartet2"
    }
   },
   "quartet3-own": {
    "title": "A piece of your own",
-   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. One of them has four notes in each bar. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all four voices are yours. One voice has four notes in each bar, and you choose which. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "quartet3"
    }
   },
   "quartet3-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. One of them has four notes in each bar. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all four voices are yours. One voice has four notes in each bar, and you choose which. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "quartet3"
    }
   },
   "quartet4-own": {
    "title": "A piece of your own",
-   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. One of them holds its notes over the bar line. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all four voices are yours. One voice holds its notes over the bar line, and you choose which. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "quartet4"
    }
   },
   "quartet4-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. One of them holds its notes over the bar line. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all four voices are yours. One voice holds its notes over the bar line, and you choose which. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "quartet4"
    }
   },
   "quartet5-own": {
    "title": "A piece of your own",
-   "intro": "Here all four voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add the other three, one after the other. One of them has a rhythm of its own. A short piece is enough. The green and yellow notes help you all the way.",
+   "intro": "Here all four voices are yours. One voice has a rhythm of its own, and you choose which. A short piece is enough. The green and yellow notes help you all the way.",
    "compose": {
     "kind": "quartet5"
    }
   },
   "quartet5-own-test": {
    "title": "A piece of your own, without help",
-   "intro": "Write a cantus firmus, or take one that you wrote before. Then add the other three voices. One of them has a rhythm of its own. A short piece is enough. Nothing is marked until you press Check.",
+   "intro": "Here all four voices are yours. One voice has a rhythm of its own, and you choose which. A short piece is enough. Nothing is marked until you say that the piece is complete.",
    "compose": {
     "kind": "quartet5"
    }

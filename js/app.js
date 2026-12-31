@@ -8,7 +8,7 @@ import { t, ui, titleOf, titleOfPage } from './content.js';
 import { drawPath } from './path.js';
 import { midiInputs, pickInput, listenTo, midiSupported, connectMidi } from './midi.js';
 import {
-  mode, setMode, step, state, places, varied, ex, looking, LAST, freeVoices, heard, switches, finding, inChorale, trio, mixed, guided, drill,
+  mode, setMode, step, state, places, varied, ex, looking, LAST, isOpen, freeVoices, heard, switches, finding, inChorale, trio, mixed, guided, drill,
   narrow, sideways, chosen,
 } from './exercise/open.js';
 import { drawScore, score } from './exercise/picture.js';
@@ -16,7 +16,7 @@ import { notify, showTop, draw, drawControls, placeTools, sourceOf, drawPlay, sh
 import { togglePlaying, stopAll, sound, startPlaying, playFrom } from './exercise/playing.js';
 import { saveAs } from './exercise/saving.js';
 import {
-  dropBlocked, openFirstEmpty, writeRest, setDot, setTie, setLength, alter, erase, undo, clear, next, sayHere, runCheck, revert, move,
+  dropBlocked, openFirstEmpty, writeRest, setDot, setTie, setLength, alter, erase, undo, clear, next, sayHere, runCheck, endHere, goOn, revert, move,
   shift, selectVoice, writeLetter, writeMidi,
 } from './exercise/writing.js';
 import { box } from './exercise/pointer.js';
@@ -48,7 +48,7 @@ $$('#views button').forEach((b) => (b.onclick = () => {
 }));
 $$('#voices button').forEach((b) => (b.onclick = () => {
   state.playVoice = b.dataset.voice;
-  if (freeVoices && !switches) { heard.clear(); ex.names.forEach((voice) => ['both', voice].includes(state.playVoice) && heard.add(voice)); }
+  if ((freeVoices || isOpen) && !switches) { heard.clear(); ex.names.forEach((voice) => ['both', voice].includes(state.playVoice) && heard.add(voice)); }
   else if (switches && state.playVoice === 'both') switches.forEach((voice) => heard.add(voice));
   else if (switches && !heard.delete(state.playVoice)) heard.add(state.playVoice);
   if (switches && !heard.size) switches.forEach((voice) => heard.add(voice)); // silence is no choice
@@ -65,6 +65,8 @@ $('#undo').onclick = undo;
 $('#clear').onclick = () => { clear(); $('#options').open = false; };
 $$('[data-save]').forEach((b) => (b.onclick = () => { $('#options').open = false; saveAs(b.dataset.save); }));
 $('#next').onclick = next;
+$('#end').onclick = endHere;
+$('#go-on').onclick = goOn;
 $('#check').onclick = () => (finding() ? sayHere() : looking() ? $('[data-view=mine]').click() : runCheck());
 $('#revert').onclick = revert;
 $('#play').onclick = togglePlaying;

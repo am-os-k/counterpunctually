@@ -1,6 +1,7 @@
 // Everything that changes your line or goes to another place in it, and the answers you give in "Find the mistakes".
 
 import { fromStep, note, fromMidi } from '../music.js';
+import { LEAST } from '../free.js';
 import * as imitation from '../imitation.js';
 import * as harmony from '../harmony.js';
 import { sizeOf, dotted, roomAt, cellOf, REST } from '../rhythm.js';
@@ -14,7 +15,7 @@ import { copiedFrom } from './pair.js';
 import {
   state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, freeVoices, guided, mine,
   mixed, florids, unpack, waits, pack, asStored, saveLines, saveRepair, lineWithMistakes, passed, tied, finding, isGiven, isCopied, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
-  onStaff, check, chosen, act,
+  onStaff, check, chosen, act, isOpen, isEnded, keepRoom, pieceWith, pieceNow, takePiece, barsWritten, setPiece,
 } from './open.js';
 import { cellHere, placeAt, canWrite, lengthHere, withDot, tieHere, endAt, emptyPlaces, startOf, hasOwnNotes, activeBar, nearby } from './line.js';
 import { score } from './picture.js';
@@ -23,8 +24,14 @@ import { sound } from './playing.js';
 
 // ------------------------------------------------------------------- your line
 
+// A piece that grows has the right number of bars again after each change.
+function redraw() {
+  keepRoom();
+  draw();
+}
+
 function remember() {
-  state.undo.push({ mode, line: [...line()], places: rhythms[mode], selected: state.selected });
+  state.undo.push({ mode, ex, line: [...line()], places: rhythms[mode], selected: state.selected });
   if (state.undo.length > 200) state.undo.shift();
 }
 
@@ -53,7 +60,7 @@ export function select(bar, goingOn = false, moment = null) {
   state.selected = state.explain = Math.max(0, Math.min(LAST(), bar));
   state.moment = moment && { selected: state.selected, slot: moment };
   takeLength(goingOn);
-  draw();
+  redraw();
   score.turnTo(state.selected);
   $('.score-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // on a phone it may have scrolled away
   if (looking()) $('#panel .here')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // there the score stays in view
@@ -106,7 +113,7 @@ export function setLength(size) {
     saveLines();
     stopPlaying();
   }
-  draw();
+  redraw();
 }
 export const setDot = () => canWrite() && setLength(withDot());
 export function setTie() {
@@ -119,7 +126,7 @@ export function setTie() {
   state.result = null;
   saveLines();
   stopPlaying();
-  draw();
+  redraw();
 }
 
 export function write(n, { bar = state.selected } = {}) {
@@ -139,6 +146,8 @@ export function write(n, { bar = state.selected } = {}) {
   }
   state.selected = bar;
   state.moment = null;
+  keepRoom(true);
+  bar = state.selected; // the same place, when bars were added
   remember();
   const told = Boolean($('#mode-help.task'));
   const free = isFree(bar), { voice } = myPlaces()[bar];
@@ -158,7 +167,7 @@ export function write(n, { bar = state.selected } = {}) {
     state.selected = ex.melody && empty > 0 ? empty : trio && (after === bar || places()[after].voice !== places()[bar].voice || isGiven(after)) ? emptyPlaces()[0] ?? after : after;
     takeLength(true);
   }
-  draw();
+  redraw();
   score.turnTo(state.selected);
   if (told && narrow.matches) showStaves(); // what to write has made room
   if (guided()) $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -189,7 +198,7 @@ export function erase() {
   state.result = null;
   state.selected = state.explain = bar;
   saveLines();
-  draw();
+  redraw();
 }
 
 export function undo() {
@@ -199,10 +208,11 @@ export function undo() {
     if (before.mode !== mode) continue;
     lines[mode] = before.line;
     rhythms[mode] = before.places;
+    if (isOpen) setPiece(before.ex);
     state.selected = state.explain = before.selected;
     state.result = null;
     saveLines();
-    draw();
+    redraw();
     return;
   }
 }
@@ -210,12 +220,13 @@ export function undo() {
 export function clear() {
   if (!hasOwnNotes()) return;
   remember(); // so that Undo brings it back
+  if (isOpen) takePiece(pieceWith(LEAST, false));
   unpack(mode, emptyLine());
   state.selected = state.explain = emptyPlaces()[0] ?? 0;
   state.result = null;
   state.view = 'mine';
   saveLines();
-  draw();
+  redraw();
   score.turnTo(state.selected);
 }
 
@@ -228,7 +239,7 @@ export function revert() {
   state.selected = state.explain = Math.min(state.selected, LAST());
   state.result = null;
   saveLines();
-  draw();
+  redraw();
 }
 
 // A finished drill from the beginning. Your earlier repair is kept until you finish again.
@@ -237,7 +248,7 @@ function redo() {
   restart(drill);
   lineWithMistakes();
   Object.assign(state, { paused: null, solved: false, lost: false, result: null, view: 'mine', undo: [], selected: 0, explain: 0, moment: null });
-  draw();
+  redraw();
   score.turnTo(0);
 }
 
@@ -284,13 +295,14 @@ export function next() {
   if (blocked()) return;
   const empty = emptyPlaces();
   if (guided() && !empty.length) return runCheck();
-  const later = (i) => (chosen.piece && trio ? i > state.selected && places()[i].voice === places()[state.selected].voice : trio ? barOf(i) >= barOf(state.selected) : i > state.selected);
+  const later = (i) => ((chosen.piece || isOpen) && trio ? i > state.selected && places()[i].voice === places()[state.selected].voice : trio ? barOf(i) >= barOf(state.selected) : i > state.selected);
   const after = line()[state.selected] || isRest(state.selected) ? empty.find(later) ?? empty[0] : undefined;
   select(after ?? (state.selected + 1) % (LAST() + 1));
 }
 
 export function runCheck() {
   if (blocked()) return;
+  if (!isEnded()) return endHere();
   const empty = new Set(emptyPlaces().map(barOf));
   if (empty.size) return notify(t('fillFirst', { bars: [...empty].sort((a, b) => a - b).join(', ') }));
   notify('');
@@ -301,8 +313,37 @@ export function runCheck() {
     saveRepair();
   }
   if (!state.result.mistakes.length && !drill?.shown) tick();
-  draw();
+  redraw();
   $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// You say where a piece without a cantus firmus ends: at the last bar with a note. There every voice has one long note.
+export function endHere() {
+  if (blocked()) return;
+  const before = pieceNow(), { selected } = state, bars = barsWritten();
+  if (bars < 3) return notify(t('endTooSoon'));
+  remember();
+  takePiece(pieceWith(bars, true));
+  const empty = emptyPlaces();
+  if (empty.length) {
+    state.undo.pop();
+    const { voice, bar } = places()[empty[0]], missing = [...new Set(empty.map(barOf))].sort((a, b) => a - b).join(', ');
+    takePiece(before);
+    state.selected = state.explain = Math.max(0, emptyPlaces().find((i) => places()[i].voice === voice && places()[i].bar === bar) ?? selected);
+    redraw();
+    return notify(t('endFillFirst', { bars: missing }));
+  }
+  saveLines();
+  runCheck();
+}
+export function goOn() {
+  remember();
+  takePiece(pieceWith(barsWritten() + 2, false));
+  state.result = null;
+  state.selected = state.explain = emptyPlaces()[0] ?? 0;
+  saveLines();
+  redraw();
+  score.turnTo(state.selected);
 }
 
 function tick() {
@@ -354,6 +395,6 @@ Object.assign(act, { select, sound, writeMidi, sayReason, giveUp, showMistake, r
 export function openFirstEmpty() {
   state.selected = state.explain = emptyPlaces()[0] ?? 0;
   takeLength();
-  draw();
+  redraw();
   score.turnTo(state.selected);
 }

@@ -142,7 +142,7 @@ export class Score {
         if (i === 0) stave.addClef(clef);
         if (turns?.[i + 1]) stave.addEndClef(turns[i + 1], 'small');
         if (i === 0 && signature) stave.addKeySignature(KEYS[signature]);
-        if (i === count - 1) stave.setEndBarType(picture.clock ? 2 : 3);
+        if (i === count - 1) stave.setEndBarType(picture.goesOn ? 1 : picture.clock ? 2 : 3);
         stave.setContext(context).draw();
         const drawn = [], signs = {}; // the last sign on each line or space of this bar
         for (const [k, slot] of slots.entries()) if (slot.bar === i) {

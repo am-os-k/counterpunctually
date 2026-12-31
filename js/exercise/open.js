@@ -12,6 +12,7 @@ import * as three4 from '../trio4.js';
 import * as three5 from '../trio5.js';
 import * as four from '../quartet.js';
 import * as four2 from '../quartet2.js';
+import * as free from '../free.js';
 import * as imitation from '../imitation.js';
 import * as harmony from '../harmony.js';
 import * as melody from '../melody.js';
@@ -30,15 +31,17 @@ const here = inOrder.filter(isExercise);
 export const chosen = await openItem(isExercise, here.find((e) => e.id === store.get('last', '')) ?? here[0]);
 
 export const drill = isDrill(chosen) ? makeDrill(chosen, byFux) : null;
-export const ex = drill ? drill.ex : chosen.notes || chosen.blank ? melody.makeMelody(chosen) : (chosen.figures ? harmony : chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
+// A piece of your own without a cantus firmus grows while you write, and then this changes. See "A piece that grows" below.
+export let ex = drill ? drill.ex : chosen.open ? free.makeExercise(chosen) : chosen.notes || chosen.blank ? melody.makeMelody(chosen) : (chosen.figures ? harmony : chosen.imitation ? imitation : chosen.voices ? three : chosen.species === 5 ? florid : chosen.species >= 2 ? shorter : species1).makeExercise(chosen);
 export const inFour = ex.names === three.FOUR;
 // Imitation and fugues: two, three or four voices that all have a rhythm of their own. For the screen that is a third kind of exercise in more voices.
 export const freeVoices = Boolean(ex.imitation);
-const onlyTwo = freeVoices && ex.names.length === 2;
+export const isOpen = Boolean(ex.open);
+const onlyTwo = (freeVoices || isOpen) && ex.names.length === 2;
 // A line of a chorale over a figured bass. The voices have a note on each beat, and a bar has three or four of them.
 export const inChorale = Boolean(ex.harmony);
 export const voiceNames = inFour ? ui.fourVoiceNames : onlyTwo ? [ui.voiceNames[0], ui.voiceNames[2]] : ui.voiceNames;
-export const threeRules = freeVoices ? imitation : inChorale ? harmony : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
+export const threeRules = isOpen ? free : freeVoices ? imitation : inChorale ? harmony : [...(inFour ? [four, four2] : [three, three2]), three3, three4, three5][ex.trio - 1];
 // A melody by itself and each species have their own rules.
 export const { check, judge, openNotes, openAt, candidates } = ex.melody ? melody : ex.trio ? threeRules : ex.species === 5 ? florid : ex.species >= 2 ? shorter : species1;
 // The note on this line or space, as the key signature has it.
@@ -56,7 +59,7 @@ export const mixed = ex.species === 5 || trio === 5; // here you choose the leng
 const fixedPlaces = ex.slots ?? (ex.cantus ?? ex.answer ?? Array(ex.bars).fill(null)).map((_, bar) => ({ bar, at: 0, length: 1 }));
 export const several = fixedPlaces.some((s) => s.length < 1);
 export const rhythms = {}; // for each mode the places of its line, when they can change
-export const myPlaces = () => (mixed ? rhythms[mode] : fixedPlaces);
+export const myPlaces = () => (mixed ? rhythms[mode] : isOpen ? ex.slots : fixedPlaces);
 export const varied = mixed || Boolean(ex.answerSlots); // the lines you can look at don't all have the same places
 // The version by Bach that you look at, when there are several, or your own exercise.
 export const piece = () => (ex.versions && state.view === 'fux' ? ex.versions[state.version] : ex);
@@ -64,11 +67,11 @@ export const places = () => (piece() !== ex ? piece().slots : varied && state.vi
 export const LAST = () => places().length - 1;
 export const barOf = (i) => places()[i].bar + (ex.begin ? 0 : 1); // the number printed above the score. An upbeat is bar 0
 export const barName = (bar) => t(bar ? 'bar' : 'upbeat', { bar });
-export const under = (i) => (inChorale ? chordOf(shownLine(), i)[3] : freeVoices ? (onlyTwo ? chordOf(shownLine(), i)[1 - places()[i].voice] : imitation.lowestOf(chordOf(shownLine(), i))) : ex.cantus[places()[i].bar]);
+export const under = (i) => (isOpen && !onlyTwo ? three.bassOf(chordOf(shownLine(), i)) : inChorale ? chordOf(shownLine(), i)[3] : onlyTwo ? chordOf(shownLine(), i)[1 - places()[i].voice] : freeVoices ? imitation.lowestOf(chordOf(shownLine(), i)) : ex.cantus[places()[i].bar]);
 // The place of the note before this one in the same voice. The first note of a voice has none.
 export const before = (i) => (trio && Object.values(shown().starts).includes(i) ? -1 : i - 1);
 // The exercise as the rules want it: with the places as they are now, and the length of the note you will write.
-const laid = (slots) => (trio ? three.withPlaces(ex, slots) : { ...ex, slots });
+const laid = (slots, of = ex) => (trio ? three.withPlaces(of, slots) : { ...of, slots });
 export const mine = () => (mixed ? { ...laid(myPlaces()), size: state.size } : ex);
 export const shown = () => (piece() !== ex ? piece() : varied ? laid(places()) : ex);
 // Can you choose how long the note in this place is? Not in the last bar, and in three voices only in the voice that moves.
@@ -100,30 +103,63 @@ export const inRange = (n, i) => rangeAt(i)[0].step <= n.step && n.step <= range
 export const { id: step, about: stepAbout, items: stepItems } = stepOf(chosen);
 export const MODES = { practice: ['guided', 'practice'], test: ['test'] }[step] ?? ['guided', 'practice', 'test'];
 export let mode = drill ? 'drill' : chosen.piece && MODES.includes(chosen.opens) ? chosen.opens : step === 'practice' ? chosen.opens ?? 'guided' : step === 'test' ? 'test' : settings.mode;
-export const setMode = (name) => (mode = name);
+export function setMode(name) {
+  mode = name;
+  if (isOpen) ex = grown[mode];
+}
 
 export const florids = freeVoices ? imitation : trio ? three5 : florid; // where lines with mixed lengths are stored and written
 const LENGTH = mixed ? florids.cellsOf(ex) : fixedPlaces.length; // of a line as it is stored
-export const emptyLine = () => Array.from({ length: LENGTH }, (_, i) => ex.given?.[i] ?? null);
+export const emptyLine = () => Array.from({ length: isOpen && !mixed ? ex.slots.length : LENGTH }, (_, i) => ex.given?.[i] ?? null);
 // With mixed lengths a stored line is a row of eighth notes. Here it gets its notes and its places.
 export function unpack(mode, stored) {
   if (!mixed) return (lines[mode] = stored);
-  ({ slots: rhythms[mode], line: lines[mode] } = florids.fromRow(ex, stored));
+  ({ slots: rhythms[mode], line: lines[mode] } = florids.fromRow(exOf(mode), stored));
 }
 // A line that comes in later than its first place has rests until then.
-export const waits = (row) => (mixed ? florids.waits(ex, row) : row);
-export const pack = (mode, line) => (mixed ? florids.toRow(laid(rhythms[mode]), line) : line);
+export const waits = (row, of = ex) => (mixed ? florids.waits(of, row) : row);
+export const pack = (mode, line) => (mixed ? florids.toRow(laid(rhythms[mode], exOf(mode)), line) : line);
 // The stored names, with ex.given in their places, become notes again.
 const fromNames = (names) => names.map((n, i) => ex.given?.[i] ?? (n === REST.name ? REST : n ? note(n) : null));
 // Where the notes of a line begin and end, and which are held over.
 const shapeOf = (slots, line) => JSON.stringify([slots, tiesOf(slots, line)]);
 
+// ---------------------------------------------------------- a piece that grows
+
+// Without a cantus firmus each mode has a piece of its own length, so "ex" is the one of this mode. "ended" is stored among the cuts,
+// because everything beside them is taken for notes.
+const grown = {};
+const exOf = (mode) => grown[mode] ?? ex;
+export const isEnded = () => !isOpen || Boolean(ex.ended);
+export const barsWritten = () => free.written(laid(myPlaces()), line());
+// The piece as it would be with this many bars, and as it is now.
+export const pieceWith = (bars, ended) => free.resized(laid(myPlaces()), line(), bars, ended);
+export const pieceNow = () => ({ ex: laid(myPlaces()), line: line() });
+export function takePiece({ ex: next, line }) {
+  const { voice, bar, at } = myPlaces()[Math.min(state.selected, myPlaces().length - 1)];
+  ex = grown[mode] = next;
+  if (mixed) rhythms[mode] = next.slots;
+  lines[mode] = line;
+  const here = (last) => next.slots.findLastIndex((s) => s.voice === voice && (s.bar < last || (s.bar === last && s.at <= at)));
+  state.selected = state.explain = Math.max(0, here(Math.min(bar, next.cantus.length - 1)));
+}
+export const setPiece = (before) => (ex = grown[mode] = before);
+// Two empty bars wait behind your last note. Only when you write in the last one of them a bar comes behind it first.
+export function keepRoom(writing = false) {
+  if (isEnded() || state.view !== 'mine') return;
+  const bars = Math.max(free.barsFor(barsWritten()), myPlaces()[state.selected].bar + (writing ? 2 : 1));
+  if (bars !== ex.cantus.length) takePiece(pieceWith(bars, false));
+}
+
 const saved = store.get('lines.' + ex.id, {});
 export const lines = {}; // one separate line for each mode
 for (const mode of ['guided', 'practice', 'test']) {
-  const names = saved[mode] ?? chosen.written?.[mode]; // a piece from "Your work" brings its notes along
-  unpack(mode, Array.isArray(names) && names.length === LENGTH ? waits(withCuts(fromNames(names), (saved[mode] ? saved : chosen.written).cuts?.[mode])) : emptyLine());
+  const names = saved[mode] ?? chosen.written?.[mode], { cuts } = (saved[mode] ? saved : chosen.written) ?? {}; // a piece from "Your work" brings its notes along
+  const bars = isOpen && Array.isArray(names) && free.barsOf(ex, names.length);
+  if (isOpen) grown[mode] = free.makeExercise({ ...chosen, ...(bars && { bars, ended: Boolean(cuts?.ended?.[mode]) }) });
+  unpack(mode, Array.isArray(names) && (isOpen ? bars : names.length === LENGTH) ? waits(withCuts(fromNames(names), cuts?.[mode]), exOf(mode)) : emptyLine());
 }
+if (isOpen) ex = grown[mode];
 // A drill starts afresh until you have repaired it. From then on your repair is kept.
 const kept = Boolean(drill) && Array.isArray(saved.drill) && saved.drill.length === LENGTH;
 export function lineWithMistakes() {
@@ -148,9 +184,10 @@ export function asStored(modes) {
   for (const each of modes) {
     const kept = lines[each].map((n, i) => (n && !(each === mode && i === state.selected && refused) ? n : null)), row = pack(each, kept);
     names[each] = row.map((n) => n?.name ?? null);
+    if (grown[each]?.ended) cuts.ended = { ...cuts.ended, [each]: true };
     if (!mixed) continue;
     // Only when the names alone would give other notes, for instance two quarters of the same pitch in place of a half.
-    const plain = florids.fromRow(ex, waits(fromNames(names[each])));
+    const plain = florids.fromRow(exOf(each), waits(fromNames(names[each]), exOf(each)));
     if (shapeOf(plain.slots, plain.line) !== shapeOf(rhythms[each], kept)) cuts[each] = cutsOf(row);
   }
   return { ...names, cuts };

@@ -6,7 +6,7 @@ import { stopPlaying, play } from '../player.js';
 import { settings } from '../settings.js';
 import { $ } from '../page.js';
 import { t } from '../content.js';
-import { trio, chordOf, shownLine, ex, under, shown, piece, heard, tied, freeVoices, inChorale, threeRules, places, state } from './open.js';
+import { trio, chordOf, shownLine, ex, under, shown, piece, heard, tied, freeVoices, inChorale, threeRules, places, state, isEnded, barsWritten } from './open.js';
 import { timeOf, startOf, momentHere } from './line.js';
 import { drawScore, score } from './picture.js';
 import { notify, drawPlay } from './screen.js';
@@ -81,7 +81,7 @@ export function startPlaying(from = ex.begin ?? 0, loopFrom = from) {
     drawScore();
     drawPlay();
   };
-  const track = marked();
+  const track = marked().filter((i) => isEnded() || places()[i].bar < Math.max(from + 1, barsWritten()));
   state.playing = placeAt(from);
   drawPlay();
   notify(t('loading'));
@@ -90,7 +90,7 @@ export function startPlaying(from = ex.begin ?? 0, loopFrom = from) {
     notes: () => notesOf(from),
     steps: track.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
     show(i) { state.playing = i; now = startOf(i); drawScore(); score.turnTo(i); },
-    end: (ex.end ?? places().at(-1).bar + 1) - from,
+    end: Math.max(from + 1, isEnded() ? ex.end ?? places().at(-1).bar + 1 : barsWritten()) - from,
     ended: () => ($('#loop').checked ? startPlaying(loopFrom) : stopPlaying()),
     again: () => startPlaying(now, loopFrom),
     loaded: () => notify(''),

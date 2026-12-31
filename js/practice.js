@@ -7,7 +7,7 @@
 // place of the melody in content/exercises/melodies.json, so new melodies come at the end of that list.
 
 import { note, fromStep } from './music.js';
-import { VOICES, FOUR } from './trio.js';
+import { TWO, VOICES, FOUR } from './trio.js';
 
 // The kinds of exercise, with the name that a page of melodies uses for them ("write") and the beginning of their ids.
 export const KINDS = {
@@ -67,6 +67,11 @@ export function lineTo(kind, notes, place, moving) {
   if (!names) return { ...more, position: place, cantus: forLine(notes, place) };
   return { ...more, firmus: place, write: names.filter((name) => name !== place), voices: { [place]: forVoice(notes, place) }, ...(moving && { moving }) };
 }
+// A piece without a cantus firmus: every voice is yours. From second species on "moving" has more than one note in a bar.
+export const voicesOf = (kind) => KINDS[kind].names ?? TWO;
+export const speciesOf = (kind) => KINDS[kind].species ?? KINDS[kind].trio ?? 1;
+export const freely = (kind, moving) => ({ open: true, names: voicesOf(kind), trio: speciesOf(kind), rest: Boolean(KINDS[kind].rest), ...(moving && { moving }) });
+export const placesFreely = (kind, bars) => placesIn(kind, bars) + bars;
 export const movesIn = (kind) => Boolean(KINDS[kind].trio);
 // How many places a whole line of this kind has as it is stored: in fifth species one for each eighth note, and in more voices all of yours in a row.
 export function placesIn(kind, bars) {

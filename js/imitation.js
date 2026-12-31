@@ -23,13 +23,12 @@ import { leapMark, shapeMarks, sortMarks, rangeAround, isAbout } from './melody.
 import { motion, sameWay, perfectAgain } from './species1.js';
 import { CELLS, REST, cellOf, sizeOf, cellsIn, tiesOf, toGrid, placesOf, put, sizeFor } from './rhythm.js';
 import { rhythmMarks, waysOn } from './florid.js';
-import { withPlaces, inOrder, namesOf } from './trio.js';
+import { withPlaces, inOrder, namesOf, TWO } from './trio.js';
 import { planCanon, withCopy, isCopy, isFixed, isSettled } from './canon.js';
 import { planOf, entryMarks, noteToCome, planMarks, themeNotes, isEntry } from './fugue.js';
 
 const HALF = 4, QUARTER = 2, EIGHTH = 1;
 export const LEAST = 4; // the shortest imitation by Fux or Bellermann has four notes
-const TWO = ['upper', 'lower'];
 export const namesIn = (voices) => (Object.keys(voices).length === 2 ? TWO : namesOf(voices));
 const LETTERS = { w: 8, h: 4, q: 2, e: 1 };
 export { REST };

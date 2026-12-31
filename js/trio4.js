@@ -106,7 +106,7 @@ function turnMarks(ex, k, A, B, C) {
       if (b.midi === c.midi) {
         // The fourth that prepares itself: it comes by step while the lowest voice stays (Fux, p. 106; Bellermann, p. 220).
         const [low, next] = [bassOf(B), bassOf(C)];
-        if (!(onlyFourth(ex, k - 1, B) && Math.abs(into) === 1 && low !== b && low.midi === next.midi)) add('unprepared4', 'mistake', [here - 1, here], { ...more, from: here - 1 });
+        if (low && next && !(onlyFourth(ex, k - 1, B) && Math.abs(into) === 1 && low !== b && low.midi === next.midi)) add('unprepared4', 'mistake', [here - 1, here], { ...more, from: here - 1 });
       } else if (Math.abs(into) !== 1 || Math.abs(out) !== 1) add('trioPassLeap', 'mistake', [here - 1, here - 2, here], { ...more, from: here - 2 });
       else if (into !== out) add('trioPassBack', 'mistake', [here - 1, here - 2, here], { ...more, from: here - 2 });
     }

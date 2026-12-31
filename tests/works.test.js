@@ -7,6 +7,7 @@ import * as melody from '../js/melody.js';
 import * as species1 from '../js/species1.js';
 import * as shorter from '../js/shorter.js';
 import * as florid from '../js/florid.js';
+import * as free from '../js/free.js';
 import * as trio from '../js/trio.js';
 import * as trio2 from '../js/trio2.js';
 import * as trio3 from '../js/trio3.js';
@@ -16,7 +17,7 @@ import * as quartet from '../js/quartet.js';
 import * as quartet2 from '../js/quartet2.js';
 import { cutsOf, withCuts, REST } from '../js/rhythm.js';
 import { noClose } from '../js/mine.js';
-import { placesFor, movesIn, placesIn } from '../js/practice.js';
+import { placesFor, movesIn, placesIn, voicesOf, speciesOf, placesFreely } from '../js/practice.js';
 import { note } from '../js/music.js';
 
 const D = ['D4', 'F4', 'E4', 'D4', 'G4', 'F4', 'A4', 'G4', 'F4', 'E4', 'D4'];
@@ -178,4 +179,29 @@ test('rests and repeated notes of fifth species come back as they were written',
   works.saveWork({ ...kept, line: kept.line.with(9, '<b>') });
   assert.equal(works.workOf('rests'), undefined);
   works.removeWork({ id: 'rests' });
+});
+
+test('a piece without a cantus firmus of every kind can be kept, shown and opened again', () => {
+  const D3 = { upper: 'A4', middle: 'F4', lower: 'D3', first: 'A4', second: 'F4', third: 'A3', fourth: 'D3' };
+  for (const kind of Object.keys(RULES)) for (const moving of speciesOf(kind) > 1 ? voicesOf(kind) : [undefined]) {
+    const id = works.beginWork({ kind: Number(kind) || kind, item: 'species1-own', final: 'D', free: true, moving }), begun = works.workOf(id);
+    assert.equal(works.partToWrite(begun), 'piece-' + id);
+    assert.ok(!works.isFinished(begun));
+    const [e] = works.exercisesOf(begun), ex = free.makeExercise({ ...e, bars: 5, ended: true });
+    const line = ex.slots.map((s) => note(voicesOf(kind).length === 2 && s.voice ? 'D4' : D3[ex.names[s.voice]]));
+    const row = ex.trio === 5 ? trio5.toRow(ex, line) : line;
+    assert.equal(row.length, placesFreely(kind, 5), kind);
+    works.finishPart(e, row.map((n) => n?.name ?? null), 'practice', cutsOf(row));
+    const kept = works.workOf(id), [again] = works.exercisesOf(kept), shown = pictureOf(kept);
+    assert.ok(works.isFinished(kept) && kept.bars === 5, kind);
+    assert.equal(titleOf(again), 'Your piece in Dorian');
+    assert.equal(free.barsOf(ex, again.written.practice.length), 5);
+    assert.ok(again.written.cuts.ended.practice);
+    const names = line.map((n) => n.name), of = (voice) => names.filter((_, i) => ex.slots[i].voice === voice);
+    if (shown.voices) assert.deepEqual(ex.names.flatMap((name) => shown.voices[name]), names, kind);
+    else assert.deepEqual([shown.notes, shown.cantus], ex.moving === 1 ? [of(1), of(0)] : [of(0), of(1)], kind);
+    works.saveWork({ ...kept, line: kept.line.slice(1) });
+    assert.equal(works.workOf(id), undefined, 'not with a note missing');
+    works.removeWork({ id });
+  }
 });

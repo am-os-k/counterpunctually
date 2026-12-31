@@ -10,7 +10,7 @@ import { $, fill } from '../page.js';
 import { t, ui } from '../content.js';
 import {
   shownLine, places, state, blocked, openTest, finding, drill, inChorale, barOf, guided, freeVoices, isRest, shown, sideways, ex, varied, mixed,
-  tied, trio, rangeAt, wholeBar, isGiven, under, onStaff, repaired, act,
+  tied, trio, rangeAt, isEnded, wholeBar, isGiven, under, onStaff, repaired, act,
 } from './open.js';
 import { allowedNow, remarksOn, aboutNote, labelOf, nearby, momentHere } from './line.js';
 import { placeAt } from './playing.js';
@@ -37,6 +37,7 @@ export function drawScore() {
   const hints = showHints ? allowedNow().map((n) => ({ ...n, look: remarksOn(state.selected, n).some(aboutNote) })) : [];
 
   score.draw({
+    goesOn: !isEnded(),
     fitHeight: sideways.matches,
     signature: ex.signature,
     slots: varied ? slots : ex.slots,

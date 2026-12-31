@@ -10,12 +10,13 @@ import { canKeep, addMelody, noClose } from '../mine.js';
 import { workOf, exercisesOf } from '../works.js';
 import {
   drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, freeVoices, isGiven, isCopied, voiceNames, sideways, isFree,
-  inChorale, openTest, check, shown, barOf, barName, act, chosen, line,
+  inChorale, isOpen, isEnded, openTest, check, shown, barOf, barName, act, chosen, line,
 } from './open.js';
 import { allowedNow, hasOwnNotes, lengthRemarks } from './line.js';
 import { markBox, remarksHere, markText, farewell } from './parts.js';
 import { melodyParts } from './alone.js';
 import { twoParts } from './two.js';
+import { freeParts } from './free-two.js';
 import { swapTask } from './swapping.js';
 import { trioParts } from './more.js';
 import { imitationTask, pairParts, recognised, copiedFrom } from './pair.js';
@@ -52,17 +53,18 @@ function barParts(i) {
 
   if (!n) {
     if (isCopied(i) && !isRest(i)) return [heading(''), el('p', '', copiedFrom(i)), hasOwnNotes() ? '' : el('p', '', imitationTask())];
-    const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : 'emptyTest';
-    const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && slots[i].bar === ex.cantus.length - 2) || (mixed && slots[i - 1].at % 0.5 === 0)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
+    const key = guided() ? (settings.hints ? 'emptyGuided' : 'emptyGuidedNoHints') : mode === 'practice' ? 'emptyPractice' : isEnded() ? 'emptyTest' : 'emptyTestOpen';
+    const holding = trio ? ex.moving === slots[i].voice && slots[i].bar && slots[i].length < 1 && !slots[i].at && l[i - 1] && (ex.trio === 4 || (ex.trio === 2 && isEnded() && ex.names.length > 2 && slots[i].bar === ex.cantus.length - 2) || (mixed && slots[i - 1].at % 0.5 === 0)) : ex.species >= 4 && slots[i].at === 0 && i < LAST() && l[i - 1] && slots[i - 1].at % 0.5 === 0;
     if (isRest(i) && !freeVoices) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
-    const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), freeVoices && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
+    const none = (mixed || isOpen) && guided() && settings.hints && !allowedNow().length;
+    return [heading(''), freeVoices && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? (isFree(i) ? 'noneAtLength' : 'noneHere') : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
       ...(mixed && guided() && settings.hints && isFree(i) ? lengthRemarks().map((m) => markBox(m, 'weak')) : [])];
   }
   if (ex.melody) return melodyParts(i, heading, back);
   if (freeVoices) return pairParts(i, heading, back);
   if (inChorale) return choraleParts(i, heading, back);
+  if (isOpen && ex.names.length === 2) return freeParts(i, heading, back);
   if (trio) return trioParts(i, heading, back);
   return twoParts(i, heading, back);
 }

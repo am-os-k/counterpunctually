@@ -17,6 +17,7 @@ import { motion, sameWay, perfectAgain, raises, isRaisedLeadingNote } from './sp
 import { slotsOf } from './shorter.js';
 import { slotsFrom, plainRhythm, tiesOf } from './rhythm.js';
 
+export const TWO = ['upper', 'lower']; // both yours, in js/free.js and js/imitation.js
 export const VOICES = ['upper', 'middle', 'lower'];
 export const FOUR = ['first', 'second', 'third', 'fourth'];
 export const namesOf = (voices) => (FOUR.some((name) => name in voices) ? FOUR : VOICES);

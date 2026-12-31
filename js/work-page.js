@@ -10,7 +10,7 @@ import { settings } from './settings.js';
 import { note } from './music.js';
 import { makeMelody, check, ok } from './melody.js';
 import { openPart } from './compose.js';
-import { placesFor } from './practice.js';
+import { placesFor, voicesOf } from './practice.js';
 import { pictureOf } from './work-picture.js';
 import { works, saveWork, removeWork, isFinished, exercisesOf, takeEarlier } from './works.js';
 
@@ -29,6 +29,7 @@ const about = (w) => el('p', 'soft', [subjectOf(w), dayOf(w.finished ?? w.made)]
 function namesOf(w) {
   const cantus = ui.staffNames.cantus.replace('|', ' ');
   if (w.kind === 'cantus') return [cantus];
+  if (w.free) return voicesOf(w.kind).map((name) => t(name));
   if (['above', 'below'].includes(w.position)) return w.position === 'above' ? [ui.yourLine, cantus] : [cantus, ui.yourLine];
   return placesFor(w.kind).map((name) => (name === w.position ? cantus : t(name)));
 }
@@ -76,7 +77,7 @@ function finishedCard(w) {
   const known = Boolean(byId(w.item));
   node.append(el('div', 'work-buttons',
     known ? link(openPart(w), 'button', ui.workEdit) : null,
-    known && w.kind !== 'cantus' ? link(`exercise.html?exercise=piece-${w.id}-cantus`, 'button', ui.workCantus) : null,
+    known && w.kind !== 'cantus' && !w.free ? link(`exercise.html?exercise=piece-${w.id}-cantus`, 'button', ui.workCantus) : null,
     el('span', 'saves', el('span', 'soft', ui.saveAs + ' '), button(ui.saveScore, () => save(w, example, 'score')), ' ', button(ui.saveMidi, () => save(w, example, 'midi'))),
     card.remove));
   return card.node;

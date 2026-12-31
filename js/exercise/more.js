@@ -8,7 +8,7 @@ import * as melody from '../melody.js';
 import { el, fill } from '../page.js';
 import { t, words } from '../content.js';
 import {
-  shown, barOf, ex, rangeAt, inFour, sideways, places, shownLine, before, openTest, chordOf, check, guided, state, trio, tied, threeRules,
+  isOpen, isEnded, shown, barOf, ex, rangeAt, inFour, sideways, places, shownLine, before, openTest, chordOf, check, guided, state, trio, tied, threeRules,
 } from './open.js';
 import { intervalName, moveName, whyBlocked, markBox, moveText, remarksHere } from './parts.js';
 
@@ -21,7 +21,7 @@ export function trioPicture(l, hidden, marks) {
       const from = starts[voice] ?? -1;
       const notes = from < 0 ? given : l.slice(from, from + tracks[voice].length);
       const offered = from < 0 ? given : rangeAt(from);
-      const usual = given ?? offered; // without an answer, what is on offer
+      const usual = given ?? (isOpen && ex.names.length === 2 ? [ex.home, ...notes.filter(Boolean)] : offered); // without an answer, what is on offer
       const steps = usual.map((n) => n.step);
       const clef = melody.bestClef(usual);
       const [low, high] = [Math.min(...offered.map((n) => n.step)), Math.max(...offered.map((n) => n.step))];
@@ -32,8 +32,8 @@ export function trioPicture(l, hidden, marks) {
     }),
     // Sideways four staves would get too small to read with the intervals between them. The panel names them too.
     rows: hidden || (inFour && sideways.matches) ? [] : three.rowsOf(tracks, ex.moving, (bar, at) => three.chordAt(shown(), l, bar, at),
-      (voice, bar) => marks.some((m) => /Parallel|Hidden/.test(m.id) && here(m, bar, voice) && m.voices.includes(ex.names.length - 1)),
-      (voice, bar, at) => marks.some((m) => /Fourth|[dD]issonance|Clash|Pass|Resolve|[hH]eld4|prepared4|resolution[45]|Seventh/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
+      (voice, bar) => marks.some((m) => /Parallel|Hidden|[pP]erfect|Beats/.test(m.id) && here(m, bar, voice) && m.voices.includes(ex.names.length - 1)),
+      (voice, bar, at) => marks.some((m) => /[fF]ourth|[dD]issonance|Clash|Pass|Resolve|[hH]eld4|prepared4|resolution[45]|Seventh/.test(m.id) && here(m, bar, voice) && places()[m.bar].at === at)),
   };
 }
 
@@ -55,7 +55,7 @@ export function trioParts(i, heading, back) {
   parts.push(...mistakes.map((m) => markBox(m, 'mistake')));
   if (!marks.mistakes.some(here)) {
     const notes = [...new Set([...chord].reverse().filter(Boolean).map(pretty))].join(', ');
-    const place = bar === 0 ? 'trioFirst' : bar === ex.cantus.length - 1 ? 'trioLast' : bar === ex.cantus.length - 2 ? 'trioClose' : null;
+    const place = bar === 0 ? 'trioFirst' : !isEnded() ? null : bar === ex.cantus.length - 1 ? 'trioLast' : bar === ex.cantus.length - 2 ? 'trioClose' : null;
     const special = ex.moving < 0 || !full ? null : trio === 5 && voice === ex.moving ? mixedPlace(l, i, chord, from) : ex.trio === 4 && voice === ex.moving ? heldPlace(l, i, chord) : bar === ex.cantus.length - 2 && tied(l, three.placeOf(shown(), ex.moving, bar)) && !at ? 'trioSuspension' : voice === ex.moving && at && threeRules.isPassing(ex, bar, chord, at) ? (ex.trio === 2 ? 'trioPassing' : at === 0.25 && from?.step - n.step === 1 ? 'trio3Cambiata' : 'trio3Passing') : null;
     parts.push(el('p', '', special ? words.place[special] : full ? fill(words.chord[three.chordKind(chord)], { notes }) : words.chord.open, full && !special && place ? ' ' + words.place[place] : ''));
     if (from && !tied(l, i)) parts.push(el('p', '', moveText(from, n, i)));

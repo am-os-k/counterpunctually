@@ -923,16 +923,87 @@ try {
     await shot('mine-no-close');
   });
 
-  await step('a piece that is all your own, from the first note to "Your work"', async () => {
+  await step('a piece that you write freely: it grows, and you say where it ends', async () => {
+    const staff = async (bar, voice) => {
+      for (let k = 0; k < 60 && !new RegExp(`Bar ${bar}, ${voice}`).test(await text('#panel h2')); k++) await key('ArrowRight');
+    };
+    await go('first-species/own-test');
+    await page.evaluate(() => Object.keys(localStorage).filter((k) => /^cc\.(work|lines)\./.test(k)).forEach((k) => localStorage.removeItem(k)));
+    await go('first-species/own-test');
+    await page.click('.ways button:has-text("Against")');
+    assert.match(await text('#lesson'), /haven’t written a cantus firmus yet/);
+    await page.click('.ways button:has-text("Freely")');
+    await shot('free-begin');
+    await page.click('.fields button:visible');
+    await page.waitForURL(/piece-p[a-z0-9]+$/);
+    await page.waitForSelector('#score svg');
+    assert.equal(await text('#title'), 'Your piece in Dorian');
+    assert.ok(await page.isDisabled('#end'));
+    for (const name of ['A4', 'F4', 'G4', 'A4', 'E4', 'D4']) await piano(name);
+    assert.match(await text('#panel h2'), /^\s*Bar 7, upper/);
+    await page.click('#end');
+    assert.match(await text('#notice'), /Still empty: 1, 2, 3, 4, 5, 6\./);
+    assert.match(await text('#panel h2'), /Bar 1, lower/);
+    for (const name of ['D4', 'D4', 'E4', 'D4', 'C#4']) await piano(name);
+    await page.reload();
+    await page.waitForSelector('#score svg');
+    await page.click('#end');
+    assert.match(await text('#notice'), /Still empty: 6\./);
+    await piano('E4');
+    await page.click('#end');
+    await page.waitForSelector('#panel h2.bad');
+    assert.match(await text('#panel'), /Raised note must rise/);
+    assert.ok(!(await page.isVisible('#end')));
+    await page.click('#go-on');
+    assert.ok(await page.isVisible('#end'));
+    await staff(6, 'lower');
+    await piano('D4');
+    await page.click('#end');
+    await page.waitForSelector('#panel h2.good');
+    await shot('free-done');
+    assert.equal(await page.evaluate(() => localStorage.getItem('cc.done.species1-own-test')), 'true');
+    await page.click('#panel a:has-text("Your work")');
+    await page.waitForSelector('.work .example-score svg');
+    assert.equal(await page.inputValue('.work-name'), 'Your piece in Dorian');
+    await shot('free-work');
+    await page.click('.work a:has-text("Continue editing")');
+    await page.waitForSelector('#score svg');
+    assert.ok(await page.isVisible('#go-on'), 'it is still ended');
+  });
+
+  await step('a free piece in every species and for every number of voices', async () => {
+    for (const voices of ['', 'three-voices-', 'four-voices-']) for (const species of ['second', 'third', 'fourth', 'fifth']) {
+      await go(`${voices}${species}-species/own`);
+      await page.locator('.fields:visible select').nth(1).selectOption({ index: 1 });
+      await page.click('.fields button:visible');
+      await page.waitForURL(/piece-p[a-z0-9]+$/);
+      await page.waitForSelector('#score svg');
+      for (let k = 0; k < 7; k++) {
+        const green = page.locator('#piano .allowed'), one = green.nth(Math.floor((await green.count()) / 2)), black = (await one.getAttribute('class')).includes('black');
+        await one.click({ position: { x: 8, y: black ? 20 : 80 } });
+        await page.click('#next');
+      }
+      await key('v'); // on to the next voice, in the same bar
+      const heading = await text('#panel h2');
+      await key('ArrowLeft');
+      await key('ArrowRight');
+      assert.equal(await text('#panel h2'), heading);
+      const stored = () => page.evaluate(() => Object.entries(localStorage).filter(([k]) => k.startsWith('cc.lines.piece-')).flatMap(([, v]) => Object.values(JSON.parse(v)).flatMap((names) => [names].flat().filter((n) => typeof n === 'string'))).join());
+      const before = await stored();
+      await page.click('#clear');
+      await page.click('#undo');
+      assert.equal(await stored(), before, voices + species);
+    }
+  });
+
+  await step('a piece from before, on a cantus firmus of its own, from the first note to "Your work"', async () => {
     const cantus = ['D4', 'E4', 'F4', 'G4', 'E4', 'F4', 'E4', 'D4'];
     const download = async (button) => { const [file] = await Promise.all([page.waitForEvent('download'), page.click(button)]); return file.suggestedFilename(); };
     await go('your-work');
     await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('cc.work.')).forEach((k) => localStorage.removeItem(k)));
-    await go('first-species/own');
-    await shot('piece-begin');
-    await page.selectOption('.fields label:nth-child(2) select', '8');
-    await page.click('.fields button');
-    await page.waitForURL(/piece-p[a-z0-9]+-cantus$/);
+    // Until 0.67 such a piece began with a new cantus firmus.
+    await page.evaluate(() => localStorage.setItem('cc.work.pold', JSON.stringify({ kind: 1, item: 'species1-own', made: 1, final: 'D', bars: 8, position: 'above', cantus: null, line: null })));
+    await go('exercise.html?exercise=piece-pold-cantus');
     await page.waitForSelector('#score svg');
     assert.equal(await text('#title'), 'Your cantus firmus, Dorian');
     await page.click('[data-mode=practice]');
@@ -989,9 +1060,11 @@ try {
         localStorage.setItem('cc.work.before', JSON.stringify({ kind: 'cantus', item: 'own-1', made: 1, finished: 1, final: 'D', bars: 7, cantus: notes }));
       }, cantus);
       await go(path + '/own-test');
+      await page.click('.ways button:has-text("Against")');
       await page.waitForSelector('.example button:has-text("Use this one")');
       await go(path + '/own');
-      const [firmus, other] = [page.locator('.fields select').nth(0), page.locator('.fields select').nth(1)];
+      await page.click('.ways button:has-text("Against")');
+      const [firmus, other] = [page.locator('.fields:visible select').nth(0), page.locator('.fields:visible select').nth(1)];
       await firmus.selectOption('upper'); // the other one had that voice, so they change places
       assert.equal(await other.inputValue(), 'lower');
       await other.selectOption(moving);

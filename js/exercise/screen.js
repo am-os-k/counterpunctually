@@ -7,7 +7,7 @@ import { $$, $, el } from '../page.js';
 import { t, ui, onward, bellermann } from '../content.js';
 import {
   inFour, switches, ex, narrow, finding, sideways, state, line, mode, heard, shown, chosen, drill, MODES, stepItems, stepAbout, guided,
-  mixed, isFree, tied, looking, LAST, repaired, passed, isFull, several, blocked, isRest, isGiven, trio, inChorale, piece, freeVoices,
+  mixed, isFree, tied, looking, LAST, repaired, passed, isFull, several, blocked, isRest, isGiven, trio, inChorale, piece, freeVoices, isOpen, isEnded, barsWritten,
 } from './open.js';
 import { activeBar, hasOwnNotes, lengthHere, cellHere, tieHere, withDot } from './line.js';
 import { isMain } from './parts.js';
@@ -84,7 +84,7 @@ export function drawControls() {
   // An upright phone has no room for this above the score, except for what to write, until the first note is there.
   const task = drill ? '' : ex.swapped ? swapTask() : ex.plan ? fugueTask() : ex.canon ? canonTask() : '', first = Boolean(task) && !reading && !hasOwnNotes();
   $('#mode-help').classList.toggle('task', first);
-  $('#mode-help').textContent = narrow.matches && first ? task : [task || (stepItems[0] === chosen ? stepAbout : ''), t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : ''))].filter(Boolean).join(' ');
+  $('#mode-help').textContent = narrow.matches && first ? task : [task || (stepItems[0] === chosen ? stepAbout : ''), isEnded() ? t(mode + 'Help' + (ex.melody && mode === 'practice' ? 'Melody' : '')) : t('openHelp')].filter(Boolean).join(' ');
   $('#hints-label').hidden = !guided();
   $('#lengths').hidden = !mixed || finding();
   if (mixed && !reading) {
@@ -108,7 +108,11 @@ export function drawControls() {
     ahead.textContent = ahead.dataset.short ?? t('nextItem');
   }
   $('#ahead').replaceChildren(ahead ?? '');
-  $('#check').hidden = Boolean(ahead) || guided() || Boolean(drill?.asking);
+  $('#ends').hidden = !isOpen;
+  $('#end').hidden = isEnded();
+  $('#end').disabled = Boolean(blocked()) || barsWritten() < 3;
+  $('#go-on').hidden = !isOpen || !isEnded();
+  $('#check').hidden = Boolean(ahead) || !isEnded() || guided() || Boolean(drill?.asking);
   $('#check').textContent = t(finding() ? 'drillHere' : looking() ? 'listedCorrect' : drill ? 'drillCheck' : 'check');
   $('#check').disabled = reading && !looking();
   $('#check').classList.toggle('main', isFull());
@@ -144,6 +148,9 @@ function placeAct() {
   const alone = finding() || looking(); // nothing to write, so no piano
   const [parent, before] = sideways.matches || (narrow.matches && !alone) ? [$('.edit'), null] : [$('.go'), $('#options')];
   if ($('#act').parentElement !== parent) parent.insertBefore($('#act'), before);
+  // Where a piece of your own ends stands above the score there, because that row is full.
+  if (isOpen && narrow.matches) $('.over').append($('#ends'));
+  else $('#act').prepend($('#ends'));
   $('.input-bar').classList.toggle('bare', alone && !sideways.matches);
 }
 
@@ -184,6 +191,7 @@ export function showTop(open) {
 // "Bb major" -> "B♭ major"
 const nameOfKey = (key) => key.replace(/^([A-G])b/, '$1♭').replace('#', '♯');
 export function sourceOf(e) {
+  if (isOpen) return '';
   if (ex.melody) return e.blank === 'all' ? '' : t('melodySource');
   if (drill?.list) return t('listedSource', drill);
   if (inChorale) return t(drill ? 'choraleDrillSource' : 'choraleSource', piece()) + (piece().from ? ' ' + t('movedFrom', { key: nameOfKey(piece().from) }) : '');

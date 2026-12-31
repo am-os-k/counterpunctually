@@ -71,6 +71,10 @@
   "fourth": "The two voices form a fourth",
   "startAbove": "Wrong interval to begin with",
   "startBelow": "Wrong interval to begin with",
+  "freeStart": "It doesn’t begin at home",
+  "freeEnd": "It doesn’t end at home",
+  "freeClose": "Only right near the end",
+  "freeStuck": "No good note is left beside it",
   "ending": "Wrong interval to end with",
   "closeAbove": "Wrong interval just before the end",
   "closeBelow": "Wrong interval just before the end",
@@ -116,6 +120,22 @@
   "startBelow": {
    "title": "Opening",
    "why": "This opens with {anInterval}. A line below the cantus begins with a unison or octave, so that the home note is the lowest."
+  },
+  "freeStart": {
+   "title": "Opening",
+   "why": "The lower voice begins with the home note, {note}, so that the ear knows the mode from the first bar."
+  },
+  "freeEnd": {
+   "title": "Ending",
+   "why": "Both voices end on the home note, {note}."
+  },
+  "freeClose": {
+   "title": "Only right near the end",
+   "why": "This note belongs to an ending: it is right when the piece ends in this bar or in the next one."
+  },
+  "freeStuck": {
+   "title": "No good note is left beside it",
+   "why": "With this note, no note fits in one of the empty places next to it. Choose another one here, or change a note that is already there."
   },
   "ending": {
    "title": "Ending",
