@@ -2,3 +2,4 @@
 export const BUILD = 'dev';
 export const CHANNEL = '';
 export const OWN_ADDRESSES = false; // online each page has its own address, like cantus-firmus/ideas
+export const FOLDERS = false; // in the live version each address is a folder, and its server may show it with a "/" behind it

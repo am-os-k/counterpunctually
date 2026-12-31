@@ -83,7 +83,8 @@ async function showPage(path) {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  const wanted = decodeURIComponent(new URL(request.url).pathname.slice(new URL(self.registration.scope).pathname.length)) || 'index.html';
+  // Without the "/" that the live server puts behind a page's address.
+  const wanted = decodeURIComponent(new URL(request.url).pathname.slice(new URL(self.registration.scope).pathname.length)).replace(/\/$/, '') || 'index.html';
   const page = Object.hasOwn(PAGES, wanted) ? PAGES[wanted] : null;
   if (page?.startsWith('#')) return event.respondWith(Response.redirect(address(page)));
   if (page) return event.respondWith(showPage(page));
