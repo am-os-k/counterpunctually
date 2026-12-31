@@ -1263,7 +1263,9 @@
     "items": [
      "quartet2-chords",
      "quartet2-beats",
-     "quartet2-ends"
+     "quartet2-need",
+     "quartet2-ends",
+     "quartet2-rules"
     ]
    },
    {
