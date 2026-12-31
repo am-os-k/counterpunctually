@@ -142,12 +142,15 @@
    "done": "You have finished third species in three voices. You can keep a quick line moving through full chords, and you hear every note of it against two others.",
    "steps": {
     "ideas": "How a quick line fits between two slow ones.",
-    "examples": "A chord that fills up on the way, dissonances against two voices, and the close.",
+    "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Bellermann and Albrechtsberger.",
     "ear": "Follow the quarter notes between two other voices.",
     "mistakes": "The mistake can be in any of the four notes of a bar.",
     "practice": "First add the quick voice, and then write two voices yourself.",
     "test": "On your own, without help.",
     "more": "More melodies, answers and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "trio4": {
@@ -173,12 +176,15 @@
    "done": "You have finished fifth species in three voices, and with it Fux’s whole course for three. One voice can sing freely in your hands while the other two keep the harmony full.",
    "steps": {
     "ideas": "How a free voice and a full harmony help each other.",
-    "examples": "Held notes and small notes between two other voices, almost all by Fux.",
+    "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Albrechtsberger.",
     "ear": "Name the rhythm, and how a held note is released, with three voices.",
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the free voice, and then write two voices yourself.",
     "test": "On your own, without help.",
     "more": "More melodies, answers and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "quartet1": {
@@ -9475,6 +9481,288 @@
   "trio3-ideas": {
    "title": "The ideas",
    "html": "trio3-ideas",
+   "ideas": [
+    {
+     "id": "fill",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Only the first quarter note of each bar. All three chords are missing a note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 1–3, without the other quarter notes",
+       "voices": {
+        "upper": [
+         "D4",
+         "A4",
+         "E4"
+        ],
+        "middle": [
+         "A3",
+         "A3",
+         "C#4"
+        ],
+        "lower": [
+         "D3",
+         "F3",
+         "E3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "As Fux wrote it. F, C and G arrive on the third beat of their bars.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 1–4",
+       "voices": {
+        "upper": [
+         "D4",
+         "E4",
+         "F4",
+         "G4",
+         "A4",
+         "A3",
+         "C4",
+         "D4",
+         "E4",
+         "F4",
+         "G4",
+         "E4",
+         "F4"
+        ],
+        "middle": [
+         "A3",
+         "A3",
+         "C#4",
+         "D4"
+        ],
+        "lower": [
+         "D3",
+         "F3",
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      }
+     ]
+    },
+    {
+     "id": "listeners",
+     "marks": [
+      "trio3Leap"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Albrechtsberger writes “good” under this close.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 94",
+       "voices": {
+        "upper": [
+         "B4",
+         "G4",
+         "A4",
+         "B4",
+         "C5"
+        ],
+        "middle": [
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "G3",
+         "C3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "The same five notes in the upper voice, and now “bad”. He puts a 4 over the G.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 94",
+       "voices": {
+        "upper": [
+         "B4",
+         "G4",
+         "A4",
+         "B4",
+         "C5"
+        ],
+        "middle": [
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper",
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "through",
+     "marks": [
+      "trio3Near"
+     ],
+     "examples": [
+      {
+       "say": "One step down in the upper voice, from C to B.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 3–4, without three of the quarter notes",
+       "voices": {
+        "upper": [
+         "C5",
+         "B4"
+        ],
+        "middle": [
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "C3",
+         "G3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "Fux makes a cambiata of it. The line still goes from C to B.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 3–4",
+       "voices": {
+        "upper": [
+         "C5",
+         "B4",
+         "G4",
+         "A4",
+         "B4"
+        ],
+        "middle": [
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "C3",
+         "G3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      },
+      {
+       "good": false,
+       "say": "“Bad.” Albrechtsberger puts an 8 over the D and another over the last C.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 94",
+       "voices": {
+        "upper": [
+         "B4",
+         "C5",
+         "D5",
+         "B4",
+         "C5"
+        ],
+        "middle": [
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper",
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "“Good.” The same notes in another order.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 94",
+       "voices": {
+        "upper": [
+         "B4",
+         "D5",
+         "C5",
+         "B4",
+         "C5"
+        ],
+        "middle": [
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "C3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      }
+     ]
+    },
+    {
+     "id": "home",
+     "marks": [],
+     "examples": [
+      {
+       "say": "The close as in first species.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 10–11, without three of the quarter notes",
+       "voices": {
+        "upper": [
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "C#4",
+         "D4"
+        ],
+        "lower": [
+         "A3",
+         "D3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "With all the quarter notes. C♯ comes first and last, and the line moves around it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 10–11",
+       "voices": {
+        "upper": [
+         "E4",
+         "D4"
+        ],
+        "middle": [
+         "C#4",
+         "A3",
+         "B3",
+         "C#4",
+         "D4"
+        ],
+        "lower": [
+         "A3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "middle"
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "The first quarter note gives no full chord. When should it come, according to Fux?",
@@ -9529,35 +9817,35 @@
    ]
   },
   "trio3-chords": {
-   "title": "A chord that fills up",
+   "title": "The chord may fill up on the way",
    "intro": "Four notes in a bar give you more than one chance to complete the chord.",
    "rules": [
     {
      "rule": "By the third note at the latest",
      "id": "trio3-full",
-     "text": "Look for a full chord on the first beat. If you can’t have it there, bring the missing note with the second or third quarter.",
+     "text": "Look for a full chord on the first beat. If you can’t have it there, bring the missing note with the second or third quarter. After that it is too late: the ear has already heard the bar as empty.",
      "marks": [],
      "examples": [
       {
        "good": true,
-       "say": "From Fux’s first example. The second bar begins with only C and E. The third note, G, completes the triad.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 2–4",
+       "say": "The second bar begins with only C and E. The third note, G, completes the triad.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 2–4",
        "voices": {
         "upper": [
-         "A4",
-         "F4",
-         "A4",
-         "B4",
-         "C5",
-         "B4",
-         "G4",
-         "A4",
-         "B4"
-        ],
-        "middle": [
          "F4",
          "E4",
          "D4"
+        ],
+        "middle": [
+         "A3",
+         "F3",
+         "A3",
+         "B3",
+         "C4",
+         "E3",
+         "G3",
+         "A3",
+         "B3"
         ],
         "lower": [
          "D3",
@@ -9566,7 +9854,7 @@
         ]
        },
        "trio": 3,
-       "moving": "upper"
+       "moving": "middle"
       },
       {
        "good": true,
@@ -9605,51 +9893,52 @@
       {
        "good": true,
        "say": "E is a third above the lowest voice and a sixth above the middle one.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 8–9",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 7–8",
        "voices": {
         "upper": [
-         "E5",
-         "D5",
          "C5",
-         "B4",
-         "A4"
+         "E5"
         ],
         "middle": [
-         "G4",
-         "F4"
+         "A4",
+         "G4"
         ],
         "lower": [
-         "C3",
-         "D3"
+         "F3",
+         "G3",
+         "A3",
+         "B3",
+         "C4"
         ]
        },
        "trio": 3,
-       "moving": "upper"
+       "moving": "lower"
       },
       {
        "good": false,
-       "say": "The D agrees with G, a fifth below it. With the E above it is a second.",
+       "say": "A agrees with C, a sixth below it. With the G in the middle it is a second.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 101, bars 7–8. One note changed.",
        "voices": {
         "upper": [
-         "E4",
-         "D4"
+         "C5",
+         "A4"
         ],
         "middle": [
-         "D4",
-         "B3",
-         "G3",
-         "A3",
-         "B3"
+         "A4",
+         "G4"
         ],
         "lower": [
+         "F3",
          "G3",
-         "G3"
+         "A3",
+         "B3",
+         "C4"
         ]
        },
        "trio": 3,
-       "moving": "middle",
+       "moving": "lower",
        "bars": [
-        1
+        2
        ],
        "wrong": [
         "upper",
@@ -9661,13 +9950,13 @@
    ]
   },
   "trio3-between": {
-   "title": "Dissonances against two voices",
-   "intro": "The rules are the ones you know. There are only two voices to listen to now.",
+   "title": "Every note has two listeners",
+   "intro": "The rules for dissonances are the ones you know. There are only two voices to listen to now.",
    "rules": [
     {
      "rule": "Pass by step",
      "id": "trio3-pass",
-     "text": "The second, third or fourth note may be a dissonance. Step to it and step on, to a consonance.",
+     "text": "The second, third or fourth note may be a dissonance with one of the other voices, or with both. Step to it and step on, to a consonance. Even Beethoven leapt away from one, and Haydn put it right. You can repair that bar yourself in Further practice.",
      "marks": [
       "trio3Leap",
       "trio3Row"
@@ -9675,23 +9964,23 @@
      "examples": [
       {
        "good": true,
-       "say": "The beginning of Fux’s second example. E passes between D and F, and G leads on to A.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 1–2",
+       "say": "C is a fourth above G. The line steps to it and goes on up to D.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 4–5",
        "voices": {
         "upper": [
-         "D4",
-         "E4",
-         "F4",
-         "G4",
-         "A4"
+         "B4",
+         "C5",
+         "D5",
+         "B4",
+         "E5"
         ],
         "middle": [
-         "A3",
-         "A3"
+         "D4",
+         "G4"
         ],
         "lower": [
-         "D3",
-         "F3"
+         "G3",
+         "E3"
         ]
        },
        "trio": 3,
@@ -9729,35 +10018,129 @@
       },
       {
        "good": false,
-       "say": "Two dissonances in a row: B clashes with the A in the middle, and C with the low D.",
+       "say": "D clashes with the E on top, the next note with the A in the middle, and F with the E again. For three notes the chord is gone.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 211, bars 4–5. One note changed.",
        "voices": {
         "upper": [
-         "A4",
-         "B4",
-         "C5",
-         "D5",
-         "C5"
+         "E5",
+         "E5"
         ],
         "middle": [
-         "A3",
-         "A3"
+         "A4",
+         "E4"
         ],
         "lower": [
+         "C3",
          "D3",
-         "F3"
+         "E3",
+         "F3",
+         "G3"
         ]
        },
        "trio": 3,
-       "moving": "upper",
+       "moving": "lower",
        "bars": [
         1
        ],
        "wrong": [
-        "upper"
+        "lower"
        ]
+      },
+      {
+       "say": "Albrechtsberger is less strict in the lowest voice. In the first bar here G is a fourth below the C, and F is a seventh below the E. The checker would mark it.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 95, bars 6–8",
+       "voices": {
+        "upper": [
+         "E4",
+         "F4",
+         "G4"
+        ],
+        "middle": [
+         "C4",
+         "D4",
+         "B3"
+        ],
+        "lower": [
+         "A3",
+         "G3",
+         "F3",
+         "E3",
+         "D3",
+         "C3",
+         "B2",
+         "A2",
+         "G2"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower"
       }
      ]
     },
+    {
+     "rule": "A quick visit next door",
+     "id": "trio3-back",
+     "text": "A dissonance that steps back to where it came from is easy to write, and in two voices Bellermann doesn’t allow it. Schenker does allow it with three, and finds that the note below mostly sounds better than the one above. The checker lets it pass and asks you to look again.",
+     "marks": [
+      "trio3Back"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The close of Fux’s third example. G is a step below A, and the line returns.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 10–11",
+       "voices": {
+        "upper": [
+         "C#5",
+         "D5"
+        ],
+        "middle": [
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "A3",
+         "G3",
+         "A3",
+         "A2",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower"
+      },
+      {
+       "good": true,
+       "say": "Albrechtsberger’s “well-known running bass cadence” begins in the same way: G, F and G again.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 95",
+       "voices": {
+        "upper": [
+         "D5",
+         "C5"
+        ],
+        "middle": [
+         "G4",
+         "E4"
+        ],
+        "lower": [
+         "G3",
+         "F3",
+         "G3",
+         "G2",
+         "C3"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower"
+      }
+     ]
+    }
+   ]
+  },
+  "trio3-through": {
+   "title": "The ear hears through the quick notes",
+   "intro": "The ear passes over small notes and connects the larger ones. That helps some lines and harms others.",
+   "rules": [
     {
      "rule": "The cambiata",
      "id": "trio3-cambiata",
@@ -9769,23 +10152,23 @@
      "examples": [
       {
        "good": true,
-       "say": "B is the dissonance, and after the leap to G the line steps up to A.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 3–4",
+       "say": "Albrechtsberger ends with it. C is the dissonance, and after the leap to A the line steps up to B.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 94",
        "voices": {
         "upper": [
+         "D5",
          "C5",
-         "B4",
-         "G4",
          "A4",
-         "B4"
+         "B4",
+         "C5"
         ],
         "middle": [
-         "E4",
-         "D4"
+         "F4",
+         "E4"
         ],
         "lower": [
-         "C3",
-         "G3"
+         "D3",
+         "C3"
         ]
        },
        "trio": 3,
@@ -9854,60 +10237,93 @@
      ]
     },
     {
-     "rule": "A quick visit next door",
-     "id": "trio3-back",
-     "text": "A dissonance that steps back to where it came from is easy to write, and in two voices Bellermann doesn’t allow it. Fux does it here once, in the lowest voice at a close. The checker lets it pass and asks you to look again.",
+     "rule": "From the last note to the next first one",
+     "id": "trio3-bars",
+     "text": "Here the voices move together, so the rules of first species count again. Look at every pair of voices: no parallel fifths or octaves.",
      "marks": [
-      "trio3Back"
+      "trioParallel"
      ],
      "examples": [
       {
-       "good": true,
-       "say": "The close of Fux’s third example. G is a step below A, and the line returns.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 10–11",
+       "good": false,
+       "say": "G is a fifth above the lowest voice, and so is A.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 100, bars 8–9. One note changed.",
        "voices": {
         "upper": [
-         "C#5",
-         "D5"
+         "E5",
+         "D5",
+         "C5",
+         "G4",
+         "A4"
         ],
         "middle": [
-         "E4",
-         "D4"
+         "G4",
+         "F4"
         ],
         "lower": [
-         "A3",
-         "G3",
-         "A3",
-         "A2",
+         "C3",
          "D3"
         ]
        },
        "trio": 3,
-       "moving": "lower"
+       "moving": "upper",
+       "bars": [
+        1,
+        2
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux steps down through B. Now a seventh in passing leads to the fifth, against the movement of the lowest voice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 8–9",
+       "voices": {
+        "upper": [
+         "E5",
+         "D5",
+         "C5",
+         "B4",
+         "A4"
+        ],
+        "middle": [
+         "G4",
+         "F4"
+        ],
+        "lower": [
+         "C3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
       }
      ]
     },
     {
      "rule": "Not too close together",
      "id": "trio3-near",
-     "text": "Fifths or octaves on the third note of a bar and the first of the next one are still easy to hear. It isn’t forbidden, but often there is a better way.",
+     "text": "Fifths or octaves on the third note of a bar and the first of the next one are still easy to hear. Fux doesn’t speak about it, but Albrechtsberger calls such closes “bad”. The checker asks you to look again.",
      "marks": [
       "trio3Near"
      ],
      "examples": [
       {
        "good": false,
-       "say": "A over D, one short note, and then G over C: two fifths.",
+       "say": "“Bad.” D over D, one short note, and then C over C.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 94",
        "voices": {
         "upper": [
-         "F4",
-         "G4",
          "A4",
-         "F4",
-         "G4"
+         "F5",
+         "D5",
+         "B4",
+         "C5"
         ],
         "middle": [
-         "D4",
+         "F4",
          "E4"
         ],
         "lower": [
@@ -9928,17 +10344,18 @@
       },
       {
        "good": true,
-       "say": "Here the A comes earlier, and the line walks down before it turns.",
+       "say": "“Good.” The high D comes earlier, and two other notes follow before the C.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 94",
        "voices": {
         "upper": [
-         "F4",
+         "D4",
+         "D5",
          "A4",
-         "G4",
-         "F4",
-         "G4"
+         "B4",
+         "C5"
         ],
         "middle": [
-         "D4",
+         "F4",
          "E4"
         ],
         "lower": [
@@ -9950,17 +10367,93 @@
        "moving": "upper"
       }
      ]
+    },
+    {
+     "rule": "From first beat to first beat",
+     "id": "trio3-downbeats",
+     "text": "Three notes between them are enough, so two bars may begin with the same perfect interval. Schenker would still avoid it where you can. He makes an exception for the cambiata, because you can’t always have that figure without it.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Both bars begin with an octave, E over E and D over D. A cambiata lies between them.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 100, bars 5–6",
+       "voices": {
+        "upper": [
+         "E5",
+         "D5",
+         "B4",
+         "C#5",
+         "D5"
+        ],
+        "middle": [
+         "G4",
+         "F4"
+        ],
+        "lower": [
+         "E3",
+         "D3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
+      }
+     ]
+    },
+    {
+     "rule": "Change the figure",
+     "id": "trio3-figure",
+     "text": "With a full harmony it is tempting to let one figure run through every chord. Bellermann warns against that in two voices already: the result is dull. The checker doesn’t mark this, so listen for it yourself.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The lowest voice runs up, turns, and then leaps down and up again. No two bars are the same.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 101, bars 2–5",
+       "voices": {
+        "upper": [
+         "A4",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "lower": [
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "A3",
+         "G3",
+         "E3",
+         "F3",
+         "G3",
+         "D3",
+         "G3",
+         "F3",
+         "E3"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower"
+      }
+     ]
     }
    ]
   },
   "trio3-ends": {
-   "title": "Beginning and end",
-   "intro": "Both ends of the exercise are simple, and Fux and Bellermann agree about them.",
+   "title": "The last run leads home",
+   "intro": "Both ends of the exercise are simple, and the old teachers agree about them.",
    "rules": [
     {
      "rule": "Begin at once, or after a rest",
      "id": "trio3-start",
-     "text": "Fux begins straight away with all three voices, or with a quarter rest when the lowest voice moves.",
+     "text": "Fux begins straight away, or with a quarter rest when the lowest voice moves. Bellermann starts all three of his examples after a rest. Albrechtsberger adds that the moving voice may begin on any note of the chord, also on the third, if the other voice has the fifth or the octave.",
      "marks": [],
      "examples": [
       {
@@ -9991,13 +10484,36 @@
        },
        "trio": 3,
        "moving": "lower"
+      },
+      {
+       "good": true,
+       "say": "Bellermann, after a rest. For one short moment the melody stands alone with the middle voice.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 212, bars 1–2",
+       "voices": {
+        "upper": [
+         "C4",
+         "E4",
+         "F4",
+         "G4"
+        ],
+        "middle": [
+         "G3",
+         "G3"
+        ],
+        "lower": [
+         "C3",
+         "E3"
+        ]
+       },
+       "trio": 3,
+       "moving": "upper"
       }
      ]
     },
     {
      "rule": "Around the leading note",
      "id": "trio3-close",
-     "text": "In the last bar but one the line may touch the leading note early and circle around it. The last quarter note still has to lead home.",
+     "text": "In the last bar but one the line may touch the leading note early and move around it. The leading note “must run around” in this voice, says Albrechtsberger. The last quarter note still has to lead home.",
      "marks": [
       "trioClose"
      ],
@@ -10055,10 +10571,39 @@
        "wrong": [
         "upper"
        ]
+      },
+      {
+       "say": "“Good.” The same in the lowest voice. B leaves for G and comes back by step.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 94",
+       "voices": {
+        "upper": [
+         "D5",
+         "C5"
+        ],
+        "middle": [
+         "G4",
+         "E4"
+        ],
+        "lower": [
+         "B2",
+         "G2",
+         "A2",
+         "B2",
+         "C3"
+        ]
+       },
+       "trio": 3,
+       "moving": "lower",
+       "final": "C"
       }
      ]
     }
    ]
+  },
+  "trio3-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "trio3-more": {
    "title": "Further practice",
@@ -11108,6 +11653,305 @@
   "trio5-ideas": {
    "title": "The ideas",
    "html": "trio5-ideas",
+   "ideas": [
+    {
+     "id": "under",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Plain held notes, as in fourth species.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 7–9, without the small notes",
+       "voices": {
+        "upper": [
+         "C5",
+         "F5",
+         "F5",
+         "E5",
+         "E5"
+        ],
+        "middle": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "lower": [
+         "F3",
+         "C4",
+         "D4"
+        ]
+       },
+       "trio": 4,
+       "moving": "upper"
+      },
+      {
+       "good": true,
+       "say": "As Fux wrote it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 7–9",
+       "voices": {
+        "upper": [
+         "C5",
+         "F4",
+         "F5",
+         "F5",
+         "E5",
+         "D5",
+         "E5",
+         "E5"
+        ],
+        "middle": [
+         "A4",
+         "G4",
+         "F4"
+        ],
+        "lower": [
+         "F3",
+         "C4",
+         "D4"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqh qeeh h",
+       "start": 0
+      }
+     ]
+    },
+    {
+     "id": "onward",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The two bars that Schenker means, the second and third here. No single note is wrong.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 2–5",
+       "voices": {
+        "upper": [
+         "C4",
+         "D4",
+         "C4",
+         "A3"
+        ],
+        "middle": [
+         "A3",
+         "G3",
+         "F3",
+         "D3",
+         "E3",
+         "F3",
+         "G3",
+         "A3",
+         "F3",
+         "G3",
+         "A3",
+         "B3",
+         "C4",
+         "B3"
+        ],
+        "lower": [
+         "F3",
+         "D3",
+         "F3",
+         "F3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "dq qeeqq qeeqq dq",
+       "start": 0
+      },
+      {
+       "good": true,
+       "say": "Seven bars from the first answer. Only one rhythm comes twice in a row.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 2–8",
+       "voices": {
+        "upper": [
+         "A4",
+         "F4",
+         "A4",
+         "B4",
+         "C5",
+         "G4",
+         "C5",
+         "C5",
+         "B4",
+         "A4",
+         "B4",
+         "B4",
+         "G4",
+         "B4",
+         "C#5",
+         "D5",
+         "F5",
+         "E5",
+         "D5",
+         "C5",
+         "F4",
+         "F5",
+         "F5",
+         "E5",
+         "D5",
+         "E5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4",
+         "G4",
+         "F4",
+         "A4",
+         "G4"
+        ],
+        "lower": [
+         "D4",
+         "C4",
+         "G3",
+         "E3",
+         "D3",
+         "F3",
+         "C4"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqqq qqh qeeh qqqq qqqq qqh qeeh",
+       "start": 0
+      }
+     ]
+    },
+    {
+     "id": "hold",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Whole notes in all three voices. Everybody arrives together.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 7–10, without the shorter notes",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "C4",
+         "E4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "F3",
+         "C3",
+         "D3",
+         "A3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "The same bars by Fux. The middle voice comes late every time, and the other two have already moved.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 7–10",
+       "voices": {
+        "upper": [
+         "A4",
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "D4",
+         "C4",
+         "F4",
+         "F4",
+         "E4",
+         "D4",
+         "E4",
+         "E4",
+         "A3",
+         "D4",
+         "D4",
+         "C#4"
+        ],
+        "lower": [
+         "F3",
+         "C3",
+         "D3",
+         "A3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "qqh qeeh qqh hh",
+       "start": 0
+      }
+     ]
+    },
+    {
+     "id": "begin",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux waits half a bar, and enters with a held note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 1–3",
+       "voices": {
+        "upper": [
+         "A4",
+         "A4",
+         "F4",
+         "A4",
+         "B4",
+         "C5"
+        ],
+        "middle": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
+         "D4",
+         "C4"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "h qqqq h"
+      },
+      {
+       "say": "Albrechtsberger does open with quarter notes once, after a short rest. Schenker would not approve.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 112",
+       "voices": {
+        "upper": [
+         "G4",
+         "A4",
+         "B4",
+         "C5",
+         "D5",
+         "E5",
+         "F#5",
+         "G5"
+        ],
+        "middle": [
+         "E4",
+         "A4",
+         "G4"
+        ],
+        "lower": [
+         "E3",
+         "C3",
+         "B2"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqq qqqq q",
+       "start": 2,
+       "signature": 1,
+       "final": "E"
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "What is new in this lesson, according to Fux?",
@@ -11162,7 +12006,7 @@
    ]
   },
   "trio5-line": {
-   "title": "One free voice",
+   "title": "Something simple lies underneath",
    "intro": "The free voice does everything you know from two voices. Now it has to agree with two others.",
    "rules": [
     {
@@ -11356,105 +12200,303 @@
      ]
     },
     {
-     "rule": "Change the rhythm",
-     "id": "trio5-change",
-     "text": "“Not the monotony,” Schenker writes beside one of Fux’s own answers. Two bars there have the same rhythm and the same figure.",
-     "marks": [],
+     "rule": "Small notes agree with both",
+     "id": "trio5-both",
+     "text": "A quarter note that clashes with one of the others needs steps on both sides, even when it agrees with the third.",
+     "marks": [
+      "trio3Leap"
+     ],
      "examples": [
       {
        "good": true,
-       "say": "The two bars that Schenker means, the second and third here. No single note is wrong.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 2–5",
+       "say": "Fux, in the lowest voice. Each quarter note either fits both others or passes by step.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 1–3",
        "voices": {
         "upper": [
-         "C4",
-         "D4",
-         "C4",
-         "A3"
+         "A4",
+         "A4",
+         "C5"
         ],
         "middle": [
-         "A3",
-         "G3",
-         "F3",
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "lower": [
+         "D3",
          "D3",
          "E3",
          "F3",
          "G3",
          "A3",
-         "F3",
-         "G3",
-         "A3",
-         "B3",
-         "C4",
-         "B3"
-        ],
-        "lower": [
-         "F3",
-         "D3",
-         "F3",
-         "F3"
+         "E3",
+         "A3"
         ]
        },
        "trio": 5,
-       "moving": "middle",
-       "rhythm": "dq qeeqq qeeqq dq",
-       "start": 0
+       "moving": "lower",
+       "rhythm": "h qqqq qqh"
       },
       {
-       "good": true,
-       "say": "Seven bars from the first answer. Only one rhythm comes twice in a row.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 2–8",
+       "good": false,
+       "say": "C agrees with the F in the middle. With the D in the lowest voice it is a seventh, and the line leaps there and back.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 112, bars 2–4. One note changed.",
        "voices": {
         "upper": [
          "A4",
-         "F4",
+         "C5",
          "A4",
          "B4",
          "C5",
          "G4",
          "C5",
-         "C5",
-         "B4",
-         "A4",
-         "B4",
-         "B4",
-         "G4",
-         "B4",
-         "C#5",
-         "D5",
-         "F5",
-         "E5",
-         "D5",
-         "C5",
-         "F4",
-         "F5",
-         "F5",
-         "E5",
-         "D5",
-         "E5"
+         "C5"
         ],
         "middle": [
          "F4",
          "E4",
-         "D4",
-         "G4",
-         "F4",
-         "A4",
-         "G4"
+         "D4"
         ],
         "lower": [
          "D4",
          "C4",
-         "G3",
-         "E3",
-         "D3",
+         "G3"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqqq qqh h",
+       "start": 0,
+       "bars": [
+        1
+       ],
+       "wrong": [
+        "upper",
+        "lower"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "trio5-flow": {
+   "title": "The line keeps going",
+   "intro": "A good free line never lets you guess what comes next, and never quite comes to rest.",
+   "rules": [
+    {
+     "rule": "Hold only as long as you prepared",
+     "id": "trio5-held",
+     "text": "“Always faulty, and against good singing”: that is how Albrechtsberger describes a held note that lasts longer after the bar line than before it. So begin it with a half note, and hold it for a half note or a quarter note. Albrechtsberger also holds a quarter note into another quarter. Fux doesn’t, and the exercises here follow him.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "“Good.” A half note before the bar line and a half note after it, as in fourth species.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 109",
+       "notes": [
+        "C5",
+        "G4",
+        "C5",
+        "C5",
+        "B4"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "rhythm": "qqh hh",
+       "start": 0
+      }
+     ]
+    },
+    {
+     "rule": "Don’t stop on a half note",
+     "id": "trio5-onward",
+     "text": "Two quarter notes and a half note at the end of a bar make a small cut in the line. So hold the half note over, or go on in quarter notes. Albrechtsberger asks for this after a held note with eighths too.",
+     "marks": [
+      "limping"
+     ],
+     "examples": [
+      {
+       "good": false,
+       "say": "The line comes to a stop on C, and has to start again on D.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 112, bars 2–4. One note changed.",
+       "voices": {
+        "upper": [
+         "A4",
+         "F4",
+         "A4",
+         "B4",
+         "C5",
+         "G4",
+         "C5",
+         "D5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D4",
+         "C4",
+         "G3"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqqq qqh h",
+       "start": 0,
+       "bars": [
+        2
+       ],
+       "wrong": [
+        "upper"
+       ]
+      },
+      {
+       "good": true,
+       "say": "Fux holds the C, and it pulls the line into the next bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 2–4",
+       "voices": {
+        "upper": [
+         "A4",
+         "F4",
+         "A4",
+         "B4",
+         "C5",
+         "G4",
+         "C5",
+         "C5"
+        ],
+        "middle": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "lower": [
+         "D4",
+         "C4",
+         "G3"
+        ]
+       },
+       "trio": 5,
+       "moving": "upper",
+       "rhythm": "qqqq qqh h",
+       "start": 0
+      },
+      {
+       "say": "“Good.” After the two eighth notes the line goes on in quarters.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 109",
+       "notes": [
+        "G4",
+        "C4",
+        "C5",
+        "C5",
+        "B4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "D4"
+       ],
+       "rhythm": "qqh qeeqq",
+       "start": 0
+      }
+     ]
+    },
+    {
+     "rule": "Change the rhythm",
+     "id": "trio5-change",
+     "text": "“Not the monotony,” Schenker writes beside one of Fux’s own answers. Albrechtsberger says that the line shouldn’t “roam about in one species for too long”. He prefers the fourth, mostly with a short held note. The checker doesn’t mark this, so listen for it yourself.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Seven bars, and no two neighbours have the same rhythm.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 2–8",
+       "voices": {
+        "upper": [
+         "E5",
+         "D5",
+         "C5",
+         "B4",
+         "A4",
+         "G4",
+         "F4",
+         "E4",
+         "A4",
+         "A4",
+         "B4",
+         "C5",
+         "C5",
+         "F5",
+         "F5",
+         "E5",
+         "D5",
+         "E5",
+         "D5",
+         "C5",
+         "G4",
+         "C5"
+        ],
+        "middle": [
+         "C4",
+         "D4",
+         "C4",
+         "A3",
+         "A4",
+         "G4",
+         "E4"
+        ],
+        "lower": [
+         "A3",
          "F3",
+         "A3",
+         "F3",
+         "F3",
+         "C4",
          "C4"
         ]
        },
        "trio": 5,
        "moving": "upper",
-       "rhythm": "qqqq qqh qeeh qqqq qqqq qqh qeeh",
+       "rhythm": "qqqq hqq hh qqh hh qeeqq qqh",
+       "start": 0
+      },
+      {
+       "say": "Albrechtsberger doesn’t always follow his own advice. The second bar here is the first one again, a step higher.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 111, bars 9–11",
+       "voices": {
+        "upper": [
+         "A4",
+         "B4",
+         "C5"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "C4",
+         "D4",
+         "E4",
+         "F4",
+         "E4",
+         "D4",
+         "E4",
+         "F4",
+         "G4"
+        ],
+        "lower": [
+         "C3",
+         "D3",
+         "E3"
+        ]
+       },
+       "trio": 5,
+       "moving": "middle",
+       "rhythm": "qqqee qqqee q",
        "start": 0
       }
      ]
@@ -11462,83 +12504,81 @@
    ]
   },
   "trio5-others": {
-   "title": "The two others",
-   "intro": "They have only whole notes, but they decide how free the third one can be.",
+   "title": "Hold one, move two",
+   "intro": "The other voices have only whole notes, but they decide how free the third one can be.",
    "rules": [
     {
      "rule": "One holds while the others move",
      "id": "trio5-oblique",
-     "text": "Hold a note over the bar line and let the other two change. Then two voices never arrive together, and parallels have no chance. That is the oblique motion Fux recommends for almost every bar.",
+     "text": "Hold a note over the bar line and let the other two change. Then the held voice never arrives together with them, and parallels have no chance. That is the oblique motion Fux recommends for almost every bar.",
      "marks": [
       "trioParallel"
      ],
      "examples": [
       {
        "good": true,
-       "say": "Every bar here begins with a held note, the first one too. Fux does this four times in a row.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 112, bars 7–10",
+       "say": "The lowest voice this time. All three bars begin with a held note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 7–9",
        "voices": {
         "upper": [
-         "A4",
-         "G4",
-         "F4",
-         "E4"
+         "C5",
+         "C5",
+         "A4"
         ],
         "middle": [
-         "D4",
-         "C4",
-         "F4",
-         "F4",
-         "E4",
-         "D4",
-         "E4",
-         "E4",
-         "A3",
-         "D4",
-         "D4",
-         "C#4"
+         "A4",
+         "G4",
+         "F4"
         ],
         "lower": [
          "F3",
          "C3",
-         "D3",
-         "A3"
+         "F3",
+         "F3",
+         "E3",
+         "E3",
+         "A2",
+         "D3"
         ]
        },
        "trio": 5,
-       "moving": "middle",
-       "rhythm": "qqh qeeh qqh hh",
+       "moving": "lower",
+       "rhythm": "qqh hh qqh",
        "start": 0
       },
       {
        "good": false,
-       "say": "Without the held notes, the voices arrive together, and here that makes two octaves.",
+       "say": "Nothing is held into the third bar, so the voices arrive together: F over F, and then A over A.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 113, bars 2–4. One note changed.",
        "voices": {
         "upper": [
-         "A4",
-         "B4",
-         "C5",
+         "E5",
          "D5",
          "C5",
          "B4",
          "A4",
-         "G4"
+         "G4",
+         "F4",
+         "A4"
         ],
         "middle": [
-         "F4",
-         "E4"
-        ],
-        "lower": [
+         "C4",
          "D4",
          "C4"
+        ],
+        "lower": [
+         "A3",
+         "F3",
+         "A3"
         ]
        },
        "trio": 5,
        "moving": "upper",
-       "rhythm": "qqqq qqqq",
+       "rhythm": "qqqq hqq h",
        "start": 0,
        "bars": [
-        2
+        2,
+        3
        ],
        "wrong": [
         "upper",
@@ -11591,32 +12631,34 @@
       },
       {
        "good": false,
-       "say": "The line has movement but no harmony. In the second bar there is never a third.",
+       "say": "The second bar has only C and G, from beginning to end.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 113, bars 7–9. One note changed.",
        "voices": {
         "upper": [
-         "E5",
          "F5",
          "E5",
          "D5",
          "E5",
-         "A4",
-         "B4",
+         "D5",
+         "C5",
+         "G4",
+         "C5",
          "C5"
         ],
         "middle": [
-         "F4",
-         "E4",
-         "A4"
+         "G4",
+         "G4",
+         "F4"
         ],
         "lower": [
-         "D3",
-         "A2",
-         "F2"
+         "C4",
+         "C4",
+         "D4"
         ]
        },
        "trio": 5,
        "moving": "upper",
-       "rhythm": "qqqq hqq h",
+       "rhythm": "qeeqq qqh h",
        "start": 0,
        "bars": [
         2
@@ -11628,82 +12670,11 @@
        ]
       }
      ]
-    },
-    {
-     "rule": "Small notes agree with both",
-     "id": "trio5-both",
-     "text": "A quarter note that clashes with one of the others needs steps on both sides, even when it agrees with the third.",
-     "marks": [
-      "trio3Leap"
-     ],
-     "examples": [
-      {
-       "good": true,
-       "say": "Fux, in the lowest voice. Each quarter note either fits both others or passes by step.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 113, bars 1–3",
-       "voices": {
-        "upper": [
-         "A4",
-         "A4",
-         "C5"
-        ],
-        "middle": [
-         "D4",
-         "F4",
-         "E4"
-        ],
-        "lower": [
-         "D3",
-         "D3",
-         "E3",
-         "F3",
-         "G3",
-         "A3",
-         "E3",
-         "A3"
-        ]
-       },
-       "trio": 5,
-       "moving": "lower",
-       "rhythm": "h qqqq qqh"
-      },
-      {
-       "good": false,
-       "say": "G fits C in the lowest voice, but it clashes with the A in the middle, and the line leaps away from it.",
-       "voices": {
-        "upper": [
-         "E5",
-         "G5",
-         "C5",
-         "D5"
-        ],
-        "middle": [
-         "A4",
-         "A4"
-        ],
-        "lower": [
-         "C4",
-         "F4"
-        ]
-       },
-       "trio": 5,
-       "moving": "upper",
-       "rhythm": "hqq h",
-       "start": 0,
-       "bars": [
-        1
-       ],
-       "wrong": [
-        "upper",
-        "middle"
-       ]
-      }
-     ]
     }
    ]
   },
   "trio5-ends": {
-   "title": "Beginning and end",
+   "title": "The beginning shows how to count",
    "intro": "The free voice begins late and ends with a held note, as you know it.",
    "rules": [
     {
@@ -11765,7 +12736,7 @@
     {
      "rule": "End as in fourth species",
      "id": "trio5-close",
-     "text": "Hold the note into the last bar but one, and step down. In all six answers Fux does this.",
+     "text": "Hold the note into the last bar but one, and step down. In all six answers Fux does this, and Albrechtsberger lists the ways: a fourth or a seventh above, a second below.",
      "marks": [
       "trio5Close"
      ],
@@ -11829,10 +12800,45 @@
        "rhythm": "qqh hqq w",
        "start": 0,
        "final": "E"
+      },
+      {
+       "good": true,
+       "say": "The second in the lowest voice, by Albrechtsberger. C is held under D, and steps down to B.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 110, bars 12–14",
+       "voices": {
+        "upper": [
+         "G4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "E4",
+         "D4",
+         "C4"
+        ],
+        "lower": [
+         "C3",
+         "G2",
+         "C3",
+         "C3",
+         "B2",
+         "C3"
+        ]
+       },
+       "trio": 5,
+       "moving": "lower",
+       "rhythm": "qqh hh w",
+       "start": 0,
+       "final": "C"
       }
      ]
     }
    ]
+  },
+  "trio5-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "trio5-more": {
    "title": "Further practice",

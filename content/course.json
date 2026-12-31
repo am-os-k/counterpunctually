@@ -852,7 +852,9 @@
     "items": [
      "trio3-chords",
      "trio3-between",
-     "trio3-ends"
+     "trio3-through",
+     "trio3-ends",
+     "trio3-rules"
     ]
    },
    {
@@ -1061,8 +1063,10 @@
     "id": "examples",
     "items": [
      "trio5-line",
+     "trio5-flow",
      "trio5-others",
-     "trio5-ends"
+     "trio5-ends",
+     "trio5-rules"
     ]
    },
    {
