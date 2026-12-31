@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.69.0 (31 December 2026)
+
+- Imitation, canon and fugues, in two, three and four voices, now each have a piece of your own in Practice and in Test.
+- In imitation and fugue you begin with empty staves: the voice that sings first leads, and another voice comes in where you write its first note.
+- For a canon you choose who begins, at which interval and after how long the copy follows, and the copy writes itself.
+- Finished pieces are in Your work.
+
 ## 0.68.0 (31 December 2026)
 
 - Your own piece can now begin with empty staves in every species: you choose the mode and which voice has the faster notes, write in any order, and new bars come as you go. “End here” checks the whole piece.
