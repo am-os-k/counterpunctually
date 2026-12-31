@@ -3,6 +3,7 @@
  "updateAbout": "A new version is ready. Your work is saved.",
  "moreWithUpdate": "More, a new version is ready",
  "whatsNew": "What's new",
+ "earlier": "All earlier updates",
  "version": "Version {version}",
  "versionBeta": "Version {version}, beta",
  "sync": "Sync between devices",

@@ -19,6 +19,18 @@ function button(text, onclick, className = '') {
   return node;
 }
 
+// The newest version is open. The three before it are folded, each with a few words on what it is about (data-about), and
+// everything older is behind one line.
+function whatsNew(text) {
+  const versions = [...text.querySelectorAll('h3')].map((heading) => ({ heading, list: heading.nextElementSibling }));
+  const [newest, ...before] = versions;
+  const folded = before.slice(0, 3).map(({ heading, list }) =>
+    el('details', 'version', el('summary', '', el('strong', '', heading.textContent), el('span', 'soft', heading.dataset.about ?? '')), list));
+  const older = before.slice(3).flatMap(({ heading, list }) => [heading, list]);
+  return [text.querySelector('h2'), newest.heading, newest.list, ...folded,
+    older.length ? el('details', 'older', el('summary', '', words.earlier), ...older) : ''];
+}
+
 export async function startMenu() {
   words = await load('content/en/menu.json');
   version = (await (await fetch('VERSION')).text()).trim();
@@ -41,7 +53,7 @@ export async function startMenu() {
   addEventListener('cc-update', drawUpdate);
   menu.querySelector('.menu').replaceChildren(
     update,
-    item(words.whatsNew, async () => openDialog(await loadHtml('whats-new')),
+    item(words.whatsNew, async () => openDialog(...whatsNew(await loadHtml('whats-new'))),
       el('small', 'soft', fill(CHANNEL ? words.versionBeta : words.version, { version }))),
     SERVER ? item(words.sync, showSync, syncNote) : '',
     item(words.progress, showProgress),

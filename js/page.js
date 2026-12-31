@@ -57,7 +57,22 @@ export async function loadHtml(name) {
 
 export function openDialog(...content) {
   $('#dialog-body').replaceChildren(...content);
-  if (!$('#dialog').open) $('#dialog').showModal();
+  const dialog = $('#dialog');
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  // Ready to type or press, as far as the window has something for that. Else the focus stays on Close.
+  $('#dialog-body').querySelector('button, input:not([type=file], .unseen), textarea')?.focus();
+}
+
+// Besides its button and Esc, a click or tap beside a window closes it.
+function closeBeside(dialog) {
+  const beside = (e) => {
+    const box = dialog.getBoundingClientRect();
+    return e.target === dialog && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom);
+  };
+  let began = false; // selecting text and letting go outside is not a click beside the window
+  dialog.addEventListener('pointerdown', (e) => (began = beside(e)));
+  dialog.addEventListener('click', (e) => began && beside(e) && dialog.close());
 }
 
 // The address of a page that isn't part of the course, such as "about".
@@ -89,6 +104,7 @@ export async function startPage(ui, onTheme = () => {}) {
   // From an exercise, "How it works" opens at the part about writing notes.
   $('#help').onclick = () => location.assign(pageAddress('how-it-works') + (document.body.classList.contains('exercise') ? '#notes' : ''));
   hideOnScroll($('header'));
+  closeBeside($('#dialog'));
   $('#theme').onclick = () => {
     const dark = getComputedStyle(document.documentElement).colorScheme.includes('dark');
     document.documentElement.dataset.theme = dark ? 'light' : 'dark';

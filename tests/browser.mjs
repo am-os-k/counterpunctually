@@ -121,6 +121,28 @@ try {
     await context.close();
   });
 
+  await step("what's new shows the newest version, and closes beside the window", async () => {
+    for (const options of [{ viewport: { width: 1280, height: 800 } }, PHONE]) {
+      const { context, page } = await open(options);
+      await page.goto(home);
+      await ready(page);
+      await menu(page, "What's new");
+      await page.waitForSelector('#dialog[open] details.older');
+      assert.equal(await page.locator('#dialog details.version').count(), 3);
+      assert.equal(await page.locator('#dialog details[open]').count(), 0);
+      assert.equal(await page.locator('#dialog-body > ul').count(), 1);
+      await page.click('#dialog details.older > summary');
+      await page.evaluate(() => (document.querySelector('#dialog').scrollTop = 1e6));
+      const [close, box] = [await page.locator('#dialog form button').boundingBox(), await page.locator('#dialog').boundingBox()];
+      assert.ok(close.y >= box.y && close.y + close.height < box.y + 70, 'Close stays at the top');
+      await page.mouse.click(box.x + 40, box.y + 200); // inside
+      assert.ok(await page.isVisible('#dialog'));
+      await page.mouse.click(5, 5);
+      await page.waitForSelector('#dialog', { state: 'hidden' });
+      await context.close();
+    }
+  });
+
   await step('an exercise fits on a phone held sideways', async () => {
     for (const [width, height] of [[844, 390], [844, 320], [667, 325]]) {
       const { context, page } = await open({ ...PHONE, viewport: { width, height } });

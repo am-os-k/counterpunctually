@@ -11,7 +11,9 @@ test('the version is the same everywhere, and says what is new', () => {
   assert.match(version, /^\d+\.\d+\.\d+$/);
   assert.equal(JSON.parse(read('package.json')).version, version);
   assert.equal(/^## (\S+)/m.exec(read('CHANGELOG.md'))[1], version);
-  assert.equal(/<h3>([\d.]+)/.exec(read('content/en/whats-new.html'))[1], version);
+  assert.equal(/<h3[^>]*>([\d.]+)/.exec(read('content/en/whats-new.html'))[1], version);
+  // The few words that stand beside the version once it is folded.
+  assert.match(read('content/en/whats-new.html'), /<h2>What's new<\/h2>\s*<h3 data-about="[^"]+">/);
 });
 
 test('ids that people have progress under never disappear, and new ones are listed', async () => {
