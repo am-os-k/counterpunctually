@@ -897,6 +897,63 @@ try {
     await shot('mine-no-close');
   });
 
+  await step('a piece that is all your own, from the first note to "Your work"', async () => {
+    const cantus = ['D4', 'E4', 'F4', 'G4', 'E4', 'F4', 'E4', 'D4'];
+    const download = async (button) => { const [file] = await Promise.all([page.waitForEvent('download'), page.click(button)]); return file.suggestedFilename(); };
+    await go('your-work');
+    await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('cc.work.')).forEach((k) => localStorage.removeItem(k)));
+    await go('first-species/own');
+    await shot('piece-begin');
+    await page.selectOption('.fields label:nth-child(2) select', '8');
+    await page.click('.fields button');
+    await page.waitForURL(/piece-p[a-z0-9]+-cantus$/);
+    await page.waitForSelector('#score svg');
+    assert.equal(await text('#title'), 'Your cantus firmus, Dorian');
+    await page.click('[data-mode=practice]');
+    for (const name of [...cantus.slice(0, 5), 'C4', 'E4', 'D4']) await piano(name);
+    await page.click('#check');
+    assert.match(await text('#panel'), /needs C♯, and your melody has C/);
+    assert.equal(await page.locator('#ahead a').count(), 0);
+    await key('ArrowRight');
+    for (let bar = await selected(); bar > 6; bar--) await key('ArrowLeft');
+    await piano('F4');
+    await page.click('#check');
+    await shot('piece-cantus');
+    await page.click('#ahead a:has-text("Second voice")');
+    await page.waitForURL(/piece-p[a-z0-9]+$/);
+    await page.waitForSelector('#score svg');
+    await shot('piece-second');
+    await go('your-work');
+    assert.match(await text('#lesson'), /Not finished yet/);
+    await page.click('.work a:text-is("Continue")');
+    await page.waitForSelector('#score svg');
+    for (let bar = 0; bar < cantus.length; bar++) {
+      const green = page.locator('#piano .allowed').first(), black = (await green.getAttribute('class')).includes('black');
+      await green.click({ position: { x: 8, y: black ? 20 : 80 } });
+      await page.click('#next');
+    }
+    await page.waitForSelector('#panel h2.good');
+    await shot('piece-done');
+    assert.equal(await page.evaluate(() => localStorage.getItem('cc.done.species1-own')), 'true');
+    await page.click('#panel a:has-text("Your work")');
+    await page.waitForSelector('.work .example-score svg');
+    await page.fill('.work-name', 'My first piece');
+    await key('Enter');
+    assert.equal(await download('.work button:has-text("Score")'), 'my-first-piece.musicxml');
+    assert.equal(await download('.work button:has-text("MIDI")'), 'my-first-piece.mid');
+    await page.click('.work .playpair button');
+    await heard();
+    await page.click('.work button:has-text("Remove")');
+    assert.ok(!(await page.isVisible('.work-name')));
+    await page.click('button:has-text("Put it back")');
+    await go('your-work');
+    assert.equal(await page.inputValue('.work-name'), 'My first piece');
+    await shot('your-work');
+    await page.click('.work a:has-text("Continue editing")');
+    await page.waitForSelector('#score svg');
+    assert.equal(await text('#title'), 'My first piece');
+  });
+
   await step('the dark theme', async () => {
     await page.click('#theme');
     await go('first-species/fux-d-above');

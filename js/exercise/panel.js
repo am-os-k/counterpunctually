@@ -5,8 +5,8 @@ import * as harmony from '../harmony.js';
 import { settings } from '../settings.js';
 import { $, el, link, addressOf, pageAddress } from '../page.js';
 import { allEntries } from '../store.js';
-import { ui, faulty, t, ruleLink, byId } from '../content.js';
-import { canKeep, addMelody } from '../mine.js';
+import { ui, faulty, t, ruleLink, byId, noCloseText } from '../content.js';
+import { canKeep, addMelody, noClose } from '../mine.js';
 import {
   drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, inTwo, isGiven, voiceNames, sideways, isFree,
   inChorale, openTest, check, shown, barOf, barName, act, chosen, line,
@@ -84,7 +84,7 @@ function backToResult() {
 }
 
 function resultParts() {
-  const { mistakes, weak } = state.result;
+  const { mistakes, weak } = state.result, ownWork = chosen.piece || chosen.blank === 'all';
   const count = mistakes.length;
   const title = count === 0 ? t(mode === 'test' ? 'resultPassTest' : 'resultPass') : count === 1 ? t('resultFailOne') : t('resultFail', { count });
   const row = (m) => {
@@ -100,15 +100,24 @@ function resultParts() {
     const rule = ruleLink(m.id, chosen);
     return el('div', 'result', button, rule);
   };
-  const parts = [el('h2', count ? 'bad' : 'good', title), ...(!count && chosen.blank === 'all' ? offerMelody() : []), inTwo ? el('p', '', recognised(line())) : '', ...mistakes.map(row)];
+  const parts = [el('h2', count ? 'bad' : 'good', title), ...(!count && ownWork ? savedParts() : []), inTwo ? el('p', '', recognised(line())) : '', ...mistakes.map(row)];
   if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
   else if (!count) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
-    parts.push(el('p', 'soft', t(!ex.answer ? 'noAnswer' : ex.versions ? 'answersCompare' : chosen.answerBy ? 'answerCompare' : 'resultCompare', { ...chosen, count: ex.versions?.length })));
+    if (!chosen.next) parts.push(el('p', 'soft', t(chosen.piece ? 'pieceNoAnswer' : !ex.answer ? 'noAnswer' : ex.versions ? 'answersCompare' : chosen.answerBy ? 'answerCompare' : 'resultCompare', { ...chosen, count: ex.versions?.length })));
     if (inChorale && !ex.versions) parts.push(el('p', 'soft', t('sameAsBach', { same: harmony.sameAsAnswer(ex, line()), all: line().length })));
     parts.push(...farewell());
   }
   return parts;
+}
+
+// What you wrote from the first note to the last is kept in "Your work".
+function savedParts() {
+  if (chosen.next) { // the cantus firmus of a piece: the button for the second voice stands beside Options, when there can be one
+    const clash = noClose({ final: chosen.final, cantus: line().map((n) => n.name) });
+    return clash ? [el('p', '', noCloseText(clash))] : [];
+  }
+  return [el('p', '', t('pieceSaved'), link(pageAddress('your-work'), '', t('yourWork')), '.'), ...(chosen.blank ? offerMelody() : [])];
 }
 
 // A finished melody of your own can be the cantus firmus in every species. It is kept as it is now.

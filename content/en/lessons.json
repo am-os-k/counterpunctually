@@ -26,8 +26,8 @@
     "examples": "What follows from each idea: every rule in a good and a bad example.",
     "questions": "Short questions, to check that you recognise the intervals and motions.",
     "mistakes": "Fux made up the first three himself: in his book the pupil Joseph makes these mistakes. Say where it goes wrong and why, then repair it.",
-    "practice": "Write a second voice above and below Fux’s melodies.",
-    "test": "On your own, without help.",
+    "practice": "Write a second voice above and below Fux’s melodies, and then a piece that is all your own.",
+    "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, mistakes and listening."
    },
    "names": {
@@ -2852,6 +2852,21 @@
     "write": "Write a whole melody",
     "fill": "Fill the gaps",
     "mistakes": "Find the mistakes"
+   }
+  },
+  "species1-own": {
+   "title": "A piece of your own",
+   "intro": "Here both voices are yours. First comes a cantus firmus: write a new one, or take one that you wrote before. Then you add a second voice to it. The green and yellow notes help you with both.",
+   "compose": {
+    "kind": 1,
+    "earlier": true
+   }
+  },
+  "species1-own-test": {
+   "title": "A piece of your own, without help",
+   "intro": "Write a cantus firmus, and then a second voice to it. Nothing is marked until you press Check.",
+   "compose": {
+    "kind": 1
    }
   },
   "species1-more": {

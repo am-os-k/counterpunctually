@@ -8,6 +8,7 @@ import { guessBar, guessReason, showAll, showNext, restart } from '../drills.js'
 import { stopPlaying } from '../player.js';
 import { $, markPassed } from '../page.js';
 import { t } from '../content.js';
+import { finishPart, keepMelody } from '../works.js';
 import { drawPath } from '../path.js';
 import {
   state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, inTwo, guided, mine,
@@ -285,7 +286,10 @@ export function runCheck() {
 }
 
 function tick() {
-  markPassed(ex.id);
+  const names = () => line().map((n) => n.name); // only for a line without rests
+  if (chosen.piece) finishPart(chosen, names(), mode);
+  else if (chosen.blank === 'all') keepMelody(chosen.id, names(), mode);
+  if (!chosen.next) markPassed(chosen.item ?? ex.id);
   drawPath(chosen);
 }
 

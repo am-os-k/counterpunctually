@@ -3,7 +3,8 @@
 import { $, el, link, addressOf } from './page.js';
 import { ui, byId, stepOf, isDone, isStepDone, titleOf, t } from './content.js';
 
-export function drawPath(here) {
+export function drawPath(open) {
+  const here = open.piece ? byId(open.item) : open; // a piece of your own belongs to the page where you began it
   const step = stepOf(here);
   const subject = step.subject;
   const steps = subject.steps.map((s, i) => {

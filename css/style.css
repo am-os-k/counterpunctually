@@ -396,6 +396,15 @@ th:last-child, td:last-child { padding-right: 0; }
 .example .say { grid-column: 1 / -1; padding: 0 14px 12px 0; margin: 0 !important; }
 .example .say:has(+ .from) { padding-bottom: 2px; }
 .example .from { grid-column: 1 / -1; padding: 0 14px 12px 0; margin: 0 !important; color: var(--soft); font-size: 0.85rem; }
+/* A piece of your own, and "Your work" */
+.fields { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 8px; }
+.fields label { display: grid; gap: 2px; }
+.fields :is(button, select) { min-height: 38px; }
+.work { margin: 26px 0; }
+.work > p { margin: 0 !important; }
+.work-name { width: 100%; margin: 0 0 0 -7px; padding: 2px 6px; font: inherit; font-size: 1.15rem; font-weight: 600; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; }
+.work-name:hover { border-color: var(--edge); }
+.work-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
 .questions { padding: 18px 20px; margin-top: 34px; }
 .question { margin-top: 20px; }
 .question h3 { font-size: 1rem; margin: 0 0 8px; }

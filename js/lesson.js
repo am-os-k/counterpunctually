@@ -1,13 +1,13 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, t } from './content.js';
+import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 import { chantCard } from './chant.js';
 import { stopPlaying } from './player.js';
 import { addMelody, noClose, removeMelody } from './mine.js';
-import { pretty } from './music.js';
+import { composeSections } from './compose.js';
 
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
@@ -55,7 +55,7 @@ function ownCard(data) {
   back.onclick = () => { addMelody(data.notes); show(true); example.draw(); remove.focus(); };
   example.node.append(
     el('p', 'say write', el('strong', '', ui.modeNames[data.final]), ...(clash ? [] : lines.map(lineButton)), remove),
-    clash ? el('p', 'say', t('mineNoClose', { note: pretty(clash.note), raised: pretty(clash.raised) })) : '');
+    clash ? el('p', 'say', noCloseText(clash)) : '');
   examples.push(example);
   return el('div', '', example.node, gone);
 }
@@ -238,7 +238,7 @@ text?.querySelectorAll('[data-example]').forEach((place) => {
 text?.querySelectorAll('[data-page]').forEach((a) => (a.href = addressOf(byId(a.dataset.page))));
 // Where rules follow from an idea, the page leads back to it.
 const reasons = page.rules && step.subject.steps[0].items.find((e) => e.ideas);
-const next = el('div', 'onward', ...onward(page));
+const next = el('div', 'onward', ...onward(page, page.compose ? 'button' : undefined)); // there the main button begins a piece
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
 if (page.rules || page.list || page.studies || page.faulty || page.chants || page.duets) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
@@ -250,6 +250,7 @@ $('#lesson').replaceChildren(
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
   ...(page.list ? step.items.filter((e) => e.rules).map(listSection) : []),
+  ...(page.compose ? composeSections(page, examples) : []),
   page.write ? ownSection() : '',
   ...studiesOf(page).map(studySection),
   ...(page.faulty ?? []).map(faultySection),
