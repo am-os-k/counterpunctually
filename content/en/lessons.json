@@ -182,6 +182,7 @@
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the free voice, and then write two voices yourself.",
     "test": "On your own, without help.",
+    "real": "Optional. The same words by Palestrina and by Byrd, to hear three free voices at work.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -24527,6 +24528,160 @@
       }
      ]
     }
+   ]
+  },
+  "trio5-real": {
+   "title": "In real music: the same words by Palestrina and Byrd",
+   "intro": "In the exercises two voices kept to whole notes. Here all three are free. Two of the most famous composers of their time set the same line of the Mass, in Rome and in England, within a few years of each other. Palestrina keeps the rules you have learned. Byrd bends them in a few places.",
+   "pieces": [
+    {
+     "title": "1. Palestrina: Benedictus",
+     "translation": "“Blessed is he who comes in the name of the Lord.”",
+     "about": "From the Missa Aeterna Christi munera, printed in 1590. Listen to the whole piece first. Then look at three places.",
+     "words": "Benedictus qui venit in nomine Domini.",
+     "signature": -1,
+     "voices": {
+      "first": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | F4:w | A4:w | Bb4:w | C5:w | D5:h. C5:e Bb4:e | A4:h Bb4:h | C5:h. Bb4:q | A4:h G4:h~ | G4:q E4:q A4:h~ | A4:q G4:q F4:h~ | F4:h E4:h | F4:q G4:q A4:q Bb4:q | C5:h. A4:q | Bb4:q C5:q D5:h~ | D5:h C5:q Bb4:q | A4:w | r:w | F4:w | A4:w | Bb4:w | C5:h D5:h~ | D5:h C5:q Bb4:q | A4:h Bb4:h | C5:h. Bb4:e A4:e | G4:q A4:q Bb4:h | A4:h G4:q F4:q | G4:w~ | G4:w | r:w | r:w | r:w | r:w | r:w | r:w | r:h G4:h | G4:h G4:h | A4:w | F4:h E4:h | D4:q E4:q F4:q G4:q | A4:q Bb4:q C5:h | D5:h. C5:q | Bb4:h A4:h | G4:w | C4:w | r:h C5:h | C5:h C5:h | D5:w | Bb4:h. A4:q | Bb4:q A4:q G4:q F4:q | G4:w | A4:h. A4:q | G4:w~ | G4:w",
+      "second": "C4:w | E4:w | F4:w | G4:w | A4:h. G4:e F4:e | E4:h F4:h | G4:h F4:h~ | F4:h E4:h | F4:h A4:h~ | A4:q G4:q F4:h | E4:h F4:h | G4:h. F4:q | E4:q D4:q E4:h | D4:w~ | D4:w | r:w | C4:w | E4:w | F4:w | G4:w | A4:h. G4:e F4:e | E4:h F4:h | G4:h. F4:e E4:e | D4:h E4:h | F4:h. E4:e D4:e | C4:h E4:h | D4:q E4:q F4:q D4:q | E4:h F4:h~ | F4:h E4:q D4:q | C4:h F4:h~ | F4:h E4:h | F4:h D4:h | C4:w~ | C4:h Bb3:h | D4:w | C4:w | r:h G4:h | G4:h G4:h | A4:h. G4:q | F4:q E4:q F4:h | D4:h F4:h | E4:h D4:q C4:q | D4:q E4:q F4:h~ | F4:h E4:q D4:q | E4:h C4:h | C4:h C4:h | D4:h C4:q D4:e E4:e | F4:w~ | F4:h E4:h | F4:w | r:w | r:h G4:h | G4:h G4:h | A4:w | F4:h. E4:q | D4:q C4:q Bb3:q A3:q | G3:h G4:h~ | G4:h F4:h~ | F4:q E4:e D4:e E4:h | F4:h. F4:q | E4:w~ | E4:w",
+      "third": "r:w | r:w | r:w | r:w | F3:w | A3:w | Bb3:w | C4:w | D4:h. C4:e Bb3:e | A3:h Bb3:h | C4:h D4:h | G3:w | r:h A3:h | Bb3:q C4:q D4:q E4:q | F4:h D4:h | E4:h F4:h~ | F4:h E4:h | C4:w | D4:w | C4:w | F3:w | r:w | r:w | r:w | F3:w | A3:w | Bb3:w | C4:h D4:h~ | D4:h C4:q Bb3:q | A3:h Bb3:h | G3:w | F3:h G3:h | A3:q Bb3:q C4:q D4:q | E4:q F4:q G4:h~ | G4:q F4:q F4:h~ | F4:h E4:q D4:q | E4:w~ | E4:h C4:h | C4:h C4:h | D4:w | Bb3:h A3:h | G3:h. A3:q | Bb3:q A3:q A3:q G3:e F3:e | G3:w | C4:w | F3:w | r:h A3:h | D4:w | D4:h C4:h | Bb3:q A3:q Bb3:q C4:q | D4:q E4:q F4:h~ | F4:h E4:q D4:q | E4:h E4:h | F4:w | r:h F4:h | F4:h F4:h | G4:w | Eb4:h D4:h | C4:w | F3:w | C4:w~ | C4:w"
+     },
+     "passages": [
+      {
+       "bars": [
+        1,
+        12
+       ],
+       "questions": [
+        {
+         "ask": "The middle voice begins alone. Click the two moments where another voice comes in with the same melody.",
+         "all": [
+          "5",
+          "10"
+         ],
+         "why": "The lowest voice comes in at bar 5, a fifth lower, and the upper voice at bar 10, an octave above that. Each sings the same rising melody in the same rhythm. By the time the third voice begins, you know the tune and hear it at once."
+        }
+       ]
+      },
+      {
+       "bars": [
+        10,
+        13
+       ],
+       "questions": [
+        {
+         "ask": "On the first beat of one bar the upper two voices stand a fourth apart. Click it.",
+         "any": [
+          "11"
+         ],
+         "why": "The upper voice sings A and the middle one E. Against the lowest voice a fourth would be a dissonance. But the lowest voice sings C, and both notes agree with it: E is a third above it and A a sixth. You used this in first species for three voices."
+        }
+       ]
+      },
+      {
+       "bars": [
+        57,
+        62
+       ],
+       "questions": [
+        {
+         "ask": "Which held dissonance prepares the end? Click it.",
+         "any": [
+          "59"
+         ],
+         "why": "The middle voice holds its F while the lowest voice moves to C: a fourth above the lowest note. The G in the upper voice rubs against it too. The F steps down to E, after a small turn, and the chord is full. Remember this place: Byrd ends in the same way."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2. Byrd: Benedictus",
+     "translation": "“Blessed is he who comes in the name of the Lord. Hosanna in the highest.”",
+     "about": "From the Mass for Three Voices, printed about 1593. Byrd was a Catholic in Protestant England, and the book came out without a title page. The piece takes about a minute. Listen to all of it first.",
+     "words": "Benedictus qui venit in nomine Domini. Osanna in excelsis.",
+     "signature": -1,
+     "voices": {
+      "first": "F4:w~ | F4:h C4:h | F4:q G4:q A4:h~ | A4:h G4:h | A4:w | Bb4:w | A4:w | r:h D4:h | A4:h. C5:q | Bb4:h A4:h~ | A4:h A4:h | D4:q F4:h E4:q | C#4:h r:q E4:q | A4:h. C5:q | Bb4:h A4:h~ | A4:h G4:h | E4:w | r:h F4:h | D4:h C4:h | F4:h G4:h | A4:w | G4:h G4:h | E4:h C4:h | r:h C5:h | Bb4:h G4:h | A4:h. Bb4:q | C5:w | C4:h r:h | E4:h F4:h | G4:w | A4:w~ | A4:w",
+      "second": "r:w | r:w | r:w | C4:w~ | C4:h F3:h | Bb3:q C4:q D4:h~ | D4:h C4:h | D4:h F4:h~ | F4:h E4:h | D4:w | C4:w | r:h C4:h | E4:h. G4:q | F4:h E4:h~ | E4:q D4:q D4:h~ | D4:q C#4:q E4:q D4:q | C#4:q B3:q C#4:h | D4:h r:q D4:q | Bb3:h A3:h | D4:h E4:h | F4:w | E4:w | r:h G4:h | E4:h C4:h | D4:h E4:h | F4:w | C4:h E4:h~ | E4:q F4:q G4:h~ | G4:q F4:q F4:h~ | F4:h E4:h | F4:w~ | F4:w",
+      "third": "r:w | F3:w~ | F3:w | C3:w | F3:q G3:q A3:h | G3:w | F3:w | Bb3:w | A3:w | r:h D3:h | A3:h. C4:q | Bb3:h A3:h~ | A3:h A3:h | D3:h C3:h | D3:h. F3:q | E3:w | A3:h. A3:q | D3:w | r:h F3:h | D3:h C3:h | F3:h A3:h | C4:w | C3:w~ | C3:w | r:h C4:h | A3:h F3:h | A3:w~ | A3:h Bb3:h | C4:w~ | C4:w | F3:w~ | F3:w"
+     },
+     "passages": [
+      {
+       "bars": [
+        1,
+        6
+       ],
+       "questions": [
+        {
+         "ask": "Here the upper voice begins. Click the two moments where another voice takes up its melody.",
+         "all": [
+          "2",
+          "4"
+         ],
+         "why": "The lowest voice comes in after only one bar and the middle voice in bar 4. Palestrina waited four bars, and then five more. The lowest voice also stretches its first notes, but you still know the tune."
+        }
+       ]
+      },
+      {
+       "bars": [
+        11,
+        14
+       ],
+       "questions": [
+        {
+         "ask": "One voice has just sung C. Then another sings C sharp. Click the C sharp.",
+         "any": [
+          "13"
+         ],
+         "why": "The middle voice ends bar 12 on a plain C, and the upper voice begins bar 13 with C sharp. That is a cross relation. The course calls it a mistake. English composers of Byrd’s time liked its sharp taste."
+        },
+        {
+         "ask": "Now find a dissonance that comes by a leap instead of a step.",
+         "any": [
+          "13.75"
+         ],
+         "why": "The middle voice leaps from E up to G, a seventh above the A in the lowest voice. In passing, a dissonance should come by step. But this leap belongs to the melody of “in nomine Domini”. The upper voice sang it in bar 9 and the lowest in bar 11, and there it made no dissonance. Byrd keeps the tune and accepts the clash."
+        }
+       ]
+      },
+      {
+       "bars": [
+        28,
+        32
+       ],
+       "questions": [
+        {
+         "ask": "Near the end one voice sings its next note a little too early. Click that note.",
+         "any": [
+          "29.25"
+         ],
+         "why": "The middle voice moves to F while the other two still sing E and C. The F comes a quarter note before its place, and then it is sung again. This is called an anticipation. Fux would let the note pass on by step."
+        },
+        {
+         "ask": "The F is sung again and held. Click the first beat where it clashes with the upper voice.",
+         "any": [
+          "30"
+         ],
+         "why": "The upper voice steps up to G and the F has to move: it steps down to E. These are the same notes as at Palestrina’s close, F held under G and over C. But Fux wants a held note to begin as a consonance, and this F was a fourth above the C from the start."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "closing": {
+    "title": "What is different?",
+    "text": [
+     "Both pieces are built in the same way. Each part of the text has its own melody, and the voices pass it on. While one voice rests, the other two go on, so all three sound together only about two thirds of the time. That keeps three free voices clear.",
+     "We tested every pair of voices with the rules of this course, and with what Fux allows in three voices. In Palestrina we found no mistake. In Byrd we found the places you have just looked at: the cross relation, the leap to a seventh, and the early F with the held note that follows it.",
+     "None of these is careless. Each has a reason you can hear: a tune that stays the same, or a close with more pull. Learn the rule first, and you will hear when a composer steps over it."
+    ]
+   },
+   "sources": [
+    "Palestrina: Missa Aeterna Christi munera, first printed in 1590, after the edition by Stephan Lück in Sammlung ausgezeichneter Kompositionen für die Kirche, Regensburg 1907. That edition halves the note lengths; here they have their original length. We left out its marks for loudness and speed. The flat on E in bar 58 is in that edition; we haven’t seen the print of 1590.",
+    "Byrd: Mass for Three Voices, printed in London about 1593, read from the original part books (archive.org). All sharps are in the print.",
+    "The bar lines are ours, or the editor’s: the old prints have none. A bar here is one whole note long.",
+    "The words and their translation stand above the score, because the notes here have no room for them."
    ]
   }
  },

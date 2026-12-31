@@ -1118,6 +1118,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "trio5-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "trio5-more",
     "groups": {
