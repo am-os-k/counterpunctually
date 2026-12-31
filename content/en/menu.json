@@ -8,6 +8,7 @@
  "sync": "Sync between devices",
  "progress": "Save or restore progress",
  "install": "Install as an app",
+ "about": "About this course",
  "feedback": "Send feedback",
  "syncPage": {
   "off": "Off",

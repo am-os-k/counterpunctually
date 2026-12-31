@@ -324,16 +324,53 @@ a { color: var(--accent); }
 .items .group { padding-left: 0; margin-right: 6px; }
 
 /* The first page */
-.welcome { max-width: 640px; margin: 18px 0 26px; }
+.welcome { max-width: 640px; margin: 18px 0 22px; }
 .welcome h1 { font-size: 1.6rem; margin-bottom: 14px; }
-.welcome details { margin-top: 14px; }
-.welcome details h1 { font-size: 1.2rem; margin-top: 12px; }
-.where { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.where { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
 summary { cursor: pointer; }
+/* Parts and their subjects open and close. The mark on the right shows which way. */
+.part summary { display: flex; align-items: center; gap: 12px; list-style: none; }
+.part summary::-webkit-details-marker { display: none; }
+.part summary > :first-child { flex: 1; min-width: 0; }
+.part summary::after { content: ''; flex: none; width: 7px; height: 7px; margin-right: 3px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.part details[open] > summary::after, details.part[open] > summary::after { transform: rotate(225deg); }
+.part summary strong { display: block; font-weight: 600; }
+.part summary > span:first-child > .soft { display: block; }
+.part h2 { margin: 0; }
+details.part { padding-block: 0; }
+details.part > summary { min-height: 58px; padding-block: 10px; }
+details.part[open] { padding-bottom: 10px; }
+.subject { border-top: 1px solid var(--edge); }
+.subject > summary { padding-block: 10px; }
+.subject > .step:first-of-type { margin-top: -2px; }
+.subject[open] { padding-bottom: 8px; }
+.progress { display: grid; flex: none; justify-items: end; gap: 4px; font-size: 0.85rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.progress.done { color: var(--good); }
+.meter { display: block; width: 84px; height: 4px; border-radius: 2px; background: var(--tint); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--good); }
+.later { margin: 0; padding: 10px 0; border-top: 1px solid var(--edge); }
+#course > .later { border: 0; padding-inline: 20px; }
+.soon { padding-block: 14px; }
+.soon h2 { margin-bottom: 4px; }
+.soon p { margin: 0; }
 .step { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: start; padding: 9px 8px; margin: 0 -8px; border-radius: 7px; color: inherit; text-decoration: none; }
 .step:hover { background: var(--tint); }
 .step strong { display: block; font-weight: 600; }
 .step .count { font-size: 0.9rem; }
+
+/* Pages with text only: About, and How it works */
+#text { max-width: 720px; line-height: 1.6; }
+#text h2 { margin: 26px 0 8px; font-size: 1.2rem; }
+#text ul { padding-left: 22px; margin: 0 0 12px; }
+#text li { margin-bottom: 5px; }
+#text .chapters { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+#text section { scroll-margin-top: 8px; }
+.first-note { border-left: 3px solid var(--accent); padding-left: 9px; }
+
+/* The row at the top, where it leaves on the way down (js/page.js) */
+header.scrolls { position: sticky; top: 0; z-index: 10; background: var(--page); transition: transform 0.2s; }
+header.scrolls.away { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { header.scrolls { transition: none; } }
 
 /* Pages to read */
 #lesson, #source-text { max-width: 720px; }
