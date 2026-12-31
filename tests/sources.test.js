@@ -84,7 +84,7 @@ test('the notes of an example are in the bars that it names, with as many change
 });
 
 test('a source has the same form everywhere', () => {
-  for (const { place, from } of examples) if (from !== undefined) assert.match(from, /\((1725|1901|1873|1890)\), pp?\. \d/, place);
+  for (const { place, from } of examples) if (from !== undefined) assert.match(from, /\((1725|1901|1873|1890|1790)\), pp?\. \d/, place);
 });
 
 test('the rules have other music than the ideas they follow from', () => {

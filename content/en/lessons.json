@@ -185,13 +185,16 @@
    "about": "Three more voices with a melody, one note against each note.",
    "done": "You have finished first species in four voices. You can keep every chord complete, choose which note to double, and lead four voices without getting two of them stuck together.",
    "steps": {
-    "ideas": "What a fourth voice is for, and where each note of a chord belongs.",
-    "examples": "Hear each rule in a good and a bad example. Most of them are by Fux.",
+    "ideas": "What a fourth voice is for, and how to choose its notes.",
+    "examples": "What follows from each idea: every rule, with good and bad examples. Most of them are by Fux, others by Bellermann and Albrechtsberger.",
     "ear": "Name the chord, and how the outer voices move, with four voices.",
     "mistakes": "One is Beethoven’s own, found by his teacher Haydn. The others were put in by us, in Fux’s answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add one voice to three of Fux’s, then two, and then write three yourself.",
     "test": "On your own, without help.",
     "more": "More melodies, answers and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
    }
   },
   "quartet2": {
@@ -11656,6 +11659,234 @@
   "quartet-ideas": {
    "title": "The ideas",
    "html": "quartet-ideas",
+   "ideas": [
+    {
+     "id": "repeat",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Four bars by Fux, with one of the four voices left out. Every chord is complete.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 118, bars 4–7, without the third voice",
+       "voices": {
+        "upper": [
+         "D4",
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "middle": [
+         "F3",
+         "Bb3",
+         "A3",
+         "C4"
+        ],
+        "lower": [
+         "Bb2",
+         "G2",
+         "D3",
+         "A2"
+        ]
+       }
+      },
+      {
+       "say": "The same with all four voices. The third voice sings D, G, F and A, and each of them is already there.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 118, bars 4–7",
+       "voices": {
+        "first": [
+         "D4",
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "second": [
+         "F3",
+         "Bb3",
+         "A3",
+         "C4"
+        ],
+        "third": [
+         "D3",
+         "G3",
+         "F3",
+         "A3"
+        ],
+        "fourth": [
+         "Bb2",
+         "G2",
+         "D3",
+         "A2"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "covered",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Only the highest and the lowest voice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 117, bars 9–11, the outer voices",
+       "notes": [
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "cantus": [
+        "D3",
+        "A2",
+        "D3"
+       ]
+      },
+      {
+       "say": "All four voices.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 117, bars 9–11",
+       "voices": {
+        "first": [
+         "F4",
+         "E4",
+         "D4"
+        ],
+        "second": [
+         "D4",
+         "C#4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "D3"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "order",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Joseph’s order: the third comes first.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 116",
+       "voices": {
+        "first": [
+         "C4"
+        ],
+        "second": [
+         "G3"
+        ],
+        "third": [
+         "E3"
+        ],
+        "fourth": [
+         "C3"
+        ]
+       }
+      },
+      {
+       "say": "The natural order: first the fifth, then the octave, and the third on top.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 116",
+       "voices": {
+        "first": [
+         "E4"
+        ],
+        "second": [
+         "C4"
+        ],
+        "third": [
+         "G3"
+        ],
+        "fourth": [
+         "C3"
+        ]
+       }
+      },
+      {
+       "say": "The given melody is in the third voice: D, F, E.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 118, bars 1–3",
+       "voices": {
+        "first": [
+         "F4",
+         "D4",
+         "C4"
+        ],
+        "second": [
+         "A3",
+         "A3",
+         "A3"
+        ],
+        "third": [
+         "D3",
+         "F3",
+         "E3"
+        ],
+        "fourth": [
+         "D3",
+         "D3",
+         "A2"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "home",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Bellermann writes “bad” beside it. The second voice goes from F to G♯.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 243",
+       "voices": {
+        "first": [
+         "D5",
+         "E5"
+        ],
+        "second": [
+         "F4",
+         "G#4"
+        ],
+        "third": [
+         "A3",
+         "B3"
+        ],
+        "fourth": [
+         "F3",
+         "E3"
+        ]
+       },
+       "final": "E"
+      },
+      {
+       "say": "His own way. All four voices move by step.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 242",
+       "voices": {
+        "first": [
+         "A4",
+         "G#4"
+        ],
+        "second": [
+         "D4",
+         "E4"
+        ],
+        "third": [
+         "A3",
+         "B3"
+        ],
+        "fourth": [
+         "F3",
+         "E3"
+        ]
+       },
+       "final": "E"
+      }
+     ]
+    }
+   ],
    "questions": [
     {
      "ask": "What does the fourth voice add to the chord?",
@@ -11688,14 +11919,14 @@
      "why": "Low down beside the lowest note a third sounds “confused and dim”."
     },
     {
-     "ask": "Two middle voices are a fourth apart. Is that allowed?",
+     "ask": "In the Phrygian close the lowest voice has F and steps down to E. Why should no other voice double that F?",
      "answers": [
-      "No, a fourth is a dissonance",
-      "Yes, as long as both fit the lowest note",
-      "Only in the last bar"
+      "F sounds too dark",
+      "The second F has no good way to go on",
+      "F is a dissonance there"
      ],
      "right": 1,
-     "why": "Consonance is measured from the lowest voice. Between the others anything may happen, except absurdities such as two fifths or octaves in a row."
+     "why": "It can’t step down too, because that gives parallel octaves. Upwards it would have to go to G♯, which Bellermann calls “altogether bad and unusable”."
     },
     {
      "ask": "What does “as far as possible” mean in Fux’s rule about motion?",
@@ -11710,13 +11941,13 @@
    ]
   },
   "quartet-chords": {
-   "title": "Complete chords",
+   "title": "The fourth voice repeats a note",
    "intro": "The numbers give the interval of each voice with the lowest one, as Fux prints them.",
    "rules": [
     {
      "rule": "A complete chord in every bar",
      "id": "quartet-full",
-     "text": "With four voices there is no excuse for a missing third, except in the first or last bar. In Fux’s answers 99 of the 100 bars in between have three different notes.",
+     "text": "Bellermann allows a missing third only in the first and the last bar. In Fux’s answers 99 of the 100 bars in between have three different notes.",
      "marks": [
       "quartetNoThird",
       "quartetThin"
@@ -11724,28 +11955,28 @@
      "examples": [
       {
        "good": true,
-       "say": "The beginning of Fux’s first example. Each bar has its third and its fifth, and one note twice.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 1–3",
+       "say": "Three bars by Fux. Each has its third and its fifth, and one note twice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 117, bars 5–7",
        "voices": {
         "first": [
+         "G4",
          "F4",
-         "A4",
-         "C5"
+         "A4"
         ],
         "second": [
+         "B3",
          "D4",
-         "F4",
-         "E4"
+         "C4"
         ],
         "third": [
+         "G3",
          "A3",
-         "F3",
-         "G3"
+         "A3"
         ],
         "fourth": [
+         "E3",
          "D3",
-         "D3",
-         "C3"
+         "F3"
         ]
        }
       },
@@ -11781,28 +12012,54 @@
       },
       {
        "good": true,
-       "say": "Here the lowest voice has the third of the chord. It sounds just as full, with a third and a sixth above it.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 5–7",
+       "say": "In the second and third bar there is a sixth in place of the fifth. The third is still there, and the chord is just as full.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 121, bars 8–10",
        "voices": {
         "first": [
-         "B4",
-         "D5",
-         "C5"
+         "C5",
+         "C5",
+         "A4"
         ],
         "second": [
          "G4",
          "F4",
-         "A4"
+         "F4"
         ],
         "third": [
-         "G3",
-         "A3",
-         "A3"
+         "E4",
+         "C4",
+         "D4"
         ],
         "fourth": [
-         "E3",
-         "D3",
+         "C4",
+         "A3",
          "F3"
+        ]
+       }
+      },
+      {
+       "say": "The one bar out of a hundred. In the second bar Fux has only D and F, each of them twice. The checker would point at it, but not call it a mistake.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 120, bars 3–5",
+       "voices": {
+        "first": [
+         "F4",
+         "F4",
+         "F4"
+        ],
+        "second": [
+         "C4",
+         "D4",
+         "D4"
+        ],
+        "third": [
+         "A3",
+         "F3",
+         "D3"
+        ],
+        "fourth": [
+         "F3",
+         "D3",
+         "Bb2"
         ]
        }
       }
@@ -11811,30 +12068,53 @@
     {
      "rule": "Double the lowest note, or else the third",
      "id": "quartet-double",
-     "text": "Fux first doubles the lowest note at the octave. When that leads to parallels he takes the third, and more rarely the sixth. In his answers the lowest note is there twice in 64 of 100 bars, and the third in 33. Never double a raised note: both would have to go up to the same place.",
+     "text": "Double the lowest note first. When that leads to a faulty step take the third, and more rarely the sixth. In Fux’s answers the lowest note is there twice in 64 of 100 bars, and the third in 33. Never double a raised note: both would have to go up to the same place.",
      "marks": [
       "quartetRaisedTwice"
      ],
      "examples": [
       {
        "good": true,
-       "say": "The lowest note comes twice in the first bar, the third in the second.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 1–2",
+       "say": "The third, C, comes twice in the first bar, and the lowest note twice in the second.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 119, bars 8–9",
        "voices": {
         "first": [
-         "F4",
+         "C5",
          "A4"
         ],
         "second": [
-         "D4",
+         "E4",
          "F4"
         ],
         "third": [
-         "A3",
-         "F3"
+         "C4",
+         "D4"
         ],
         "fourth": [
-         "D3",
+         "A3",
+         "D3"
+        ]
+       }
+      },
+      {
+       "good": true,
+       "say": "The lowest voice steps down to the home note. Here Bellermann finds it best to double the third, G.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 242",
+       "voices": {
+        "first": [
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "G4",
+         "F#4"
+        ],
+        "third": [
+         "G3",
+         "A3"
+        ],
+        "fourth": [
+         "E3",
          "D3"
         ]
        }
@@ -11906,31 +12186,32 @@
       },
       {
        "good": false,
-       "say": "Now the second voice makes a fourth with the lowest one.",
+       "say": "In the first bar the second voice makes a fourth with the lowest one.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 119, bars 7–9. One note changed.",
        "voices": {
         "first": [
-         "D4",
+         "C5",
+         "C5",
+         "A4"
+        ],
+        "second": [
+         "A4",
          "E4",
          "F4"
         ],
-        "second": [
-         "A3",
-         "C4",
-         "A3"
-        ],
         "third": [
-         "F3",
-         "G3",
-         "F3"
+         "E4",
+         "C4",
+         "D4"
         ],
         "fourth": [
-         "D3",
-         "G2",
+         "E3",
+         "A3",
          "D3"
         ]
        },
        "bars": [
-        2
+        1
        ],
        "wrong": [
         "second",
@@ -11968,95 +12249,12 @@
        ]
       }
      ]
-    },
-    {
-     "rule": "The fifth low, the third high",
-     "id": "quartet-order",
-     "text": "This is the natural order of a chord: first the fifth, then the octave, and the third on top. Low down a third sounds dim. A single one can hardly be avoided, but the checker points at three in a row.",
-     "marks": [
-      "quartetDark"
-     ],
-     "examples": [
-      {
-       "good": true,
-       "say": "Fux’s own illustration of the natural order.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 116",
-       "voices": {
-        "first": [
-         "E4"
-        ],
-        "second": [
-         "C4"
-        ],
-        "third": [
-         "G3"
-        ],
-        "fourth": [
-         "C3"
-        ]
-       }
-      },
-      {
-       "good": true,
-       "say": "The order that Joseph expected from the keys of a keyboard. As one chord it isn’t wrong, but listen how dark the third sounds down there.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 116",
-       "voices": {
-        "first": [
-         "C4"
-        ],
-        "second": [
-         "G3"
-        ],
-        "third": [
-         "E3"
-        ],
-        "fourth": [
-         "C3"
-        ]
-       }
-      },
-      {
-       "good": false,
-       "say": "Three low thirds in a row.",
-       "voices": {
-        "first": [
-         "E4",
-         "D4",
-         "E4"
-        ],
-        "second": [
-         "G3",
-         "B3",
-         "C4"
-        ],
-        "third": [
-         "E3",
-         "F3",
-         "E3"
-        ],
-        "fourth": [
-         "C3",
-         "D3",
-         "C3"
-        ]
-       },
-       "bars": [
-        1,
-        2,
-        3
-       ],
-       "wrong": [
-        "third",
-        "fourth"
-       ]
-      }
-     ]
     }
    ]
   },
   "quartet-motion": {
-   "title": "Six pairs of voices",
-   "intro": "Three voices made three duets. Four voices make six, and you have to look at all of them in every bar.",
+   "title": "Four voices are six duets",
+   "intro": "Look at all six pairs in every bar. The two outer voices come first, because you hear them best.",
    "rules": [
     {
      "rule": "No parallels in any pair",
@@ -12121,30 +12319,35 @@
       },
       {
        "good": false,
-       "say": "The middle voices move from one octave to the next.",
+       "say": "Each voice goes well with the lowest one. But the first and the third move from one octave to the next.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 120, bars 1–3. One note changed.",
        "voices": {
         "first": [
-         "E4",
-         "E4"
+         "F4",
+         "G4",
+         "A4"
         ],
         "second": [
          "C4",
-         "B3"
+         "C4",
+         "C4"
         ],
         "third": [
-         "C3",
-         "B2"
+         "F3",
+         "G3",
+         "F3"
         ],
         "fourth": [
-         "A2",
-         "G2"
+         "F3",
+         "E3",
+         "F3"
         ]
        },
        "bars": [
         2
        ],
        "wrong": [
-        "second",
+        "first",
         "third"
        ]
       }
@@ -12153,7 +12356,7 @@
     {
      "rule": "Hidden fifths and octaves, as far as possible",
      "id": "quartet-hidden",
-     "text": "Moving the same way into a fifth or octave is sometimes necessary now. Fux does it 30 times in his eleven answers. When the lowest voice takes part, it is the one that leaps, and the other voice moves a third at most. So the checker never calls it a mistake. It asks you to look again when the lowest voice doesn’t leap, when the outer voices do it, because they are heard best, and when both voices leap.",
+     "text": "Fux goes the same way into a fifth or octave 30 times in his eleven answers. When the lowest voice takes part, it is the one that leaps, and the other voice moves a third at most. So the checker never calls it a mistake. It asks you to look again when the lowest voice doesn’t leap, when both voices leap, or when the outer voices do it without a step.",
      "marks": [
       "quartetHidden",
       "quartetHiddenExcused",
@@ -12212,6 +12415,73 @@
          "E3"
         ]
        }
+      },
+      {
+       "good": true,
+       "say": "The second voice and the lowest one both go up into an octave. The lowest one leaps a fourth, the other takes a small step, and the chord is full.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 124, bars 8–9",
+       "voices": {
+        "first": [
+         "G4",
+         "A4"
+        ],
+        "second": [
+         "E4",
+         "F4"
+        ],
+        "third": [
+         "C4",
+         "C4"
+        ],
+        "fourth": [
+         "C3",
+         "F3"
+        ]
+       }
+      },
+      {
+       "say": "Albrechtsberger writes “bad” here. The middle voices go from a false fifth into a real one, and the highest voice goes up along with them.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 123",
+       "voices": {
+        "first": [
+         "D5",
+         "E5"
+        ],
+        "second": [
+         "F4",
+         "G4"
+        ],
+        "third": [
+         "B3",
+         "C4"
+        ],
+        "fourth": [
+         "D3",
+         "C3"
+        ]
+       }
+      },
+      {
+       "say": "The middle voices do just the same, but now he writes “good”. The highest voice comes down against them. The checker leaves both to your ear.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 123",
+       "voices": {
+        "first": [
+         "F5",
+         "E5"
+        ],
+        "second": [
+         "F4",
+         "G4"
+        ],
+        "third": [
+         "B3",
+         "C4"
+        ],
+        "fourth": [
+         "D3",
+         "C3"
+        ]
+       }
       }
      ]
     },
@@ -12225,64 +12495,67 @@
      "examples": [
       {
        "good": false,
-       "say": "All four voices go up.",
+       "say": "All four voices go down into the third bar.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 119, bars 7–9. One note changed.",
        "voices": {
         "first": [
-         "E4",
-         "F4"
+         "E5",
+         "E5",
+         "D5"
         ],
         "second": [
-         "C4",
-         "D4"
+         "C5",
+         "C5",
+         "A4"
         ],
         "third": [
-         "A3",
-         "B3"
+         "G4",
+         "A4",
+         "F4"
         ],
         "fourth": [
-         "A2",
+         "E3",
+         "A3",
          "D3"
         ]
        },
        "bars": [
-        2
+        3
        ]
       },
       {
        "good": true,
-       "say": "The lowest voice climbs. One voice comes down to meet it, and the two others wait.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 118, bars 7–8",
+       "say": "In Fux’s own version the third voice goes up while the others come down.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 119, bars 7–9",
        "voices": {
         "first": [
-         "E4",
-         "E4"
+         "E5",
+         "E5",
+         "D5"
         ],
         "second": [
-         "C4",
-         "C4"
+         "C5",
+         "C5",
+         "A4"
         ],
         "third": [
-         "A3",
-         "G3"
+         "G4",
+         "E4",
+         "F4"
         ],
         "fourth": [
-         "A2",
-         "C3"
+         "E3",
+         "A3",
+         "D3"
         ]
        }
       }
      ]
-    }
-   ]
-  },
-  "quartet-voices": {
-   "title": "Four singers",
-   "intro": "The top voice is heard most, and its line has to be the best. But each of the four should still have something to sing.",
-   "rules": [
+    },
     {
-     "rule": "No forbidden leaps, also in the middle",
+     "rule": "Each voice can still be sung",
      "id": "quartet-leaps",
-     "text": "The middle voices move little. In the lowest one you may leap more often, but only by intervals that can be sung.",
+     "text": "The middle voices often have little to do. The lowest one leaps more, but only by intervals that a singer can find.",
      "marks": [
       "quartetSixthDown",
       "quartetChromatic"
@@ -12317,30 +12590,114 @@
       },
       {
        "good": false,
-       "say": "The second voice falls a minor sixth. It can be sung, but Fux doesn’t write it in these answers.",
+       "say": "Now the lowest voice falls a minor sixth, from G to B. It can be sung, but Fux doesn’t write it in these answers.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 115, bars 3–5. One note changed.",
        "voices": {
         "first": [
-         "E4",
-         "C4"
+         "C5",
+         "B4",
+         "B4"
         ],
         "second": [
-         "C4",
-         "E3"
+         "E4",
+         "D4",
+         "G4"
         ],
         "third": [
-         "A3",
-         "E3"
+         "G3",
+         "G3",
+         "G3"
         ],
         "fourth": [
-         "A2",
-         "A2"
+         "C3",
+         "G3",
+         "B2"
         ]
        },
        "bars": [
-        2
+        3
        ],
        "wrong": [
-        "second"
+        "fourth"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "quartet-voices": {
+   "title": "Leave room at the bottom",
+   "intro": "Look one or two bars ahead before you settle on a chord. The best place for a note is often decided by where it goes next.",
+   "rules": [
+    {
+     "rule": "The fifth low, the third high",
+     "id": "quartet-order",
+     "text": "This is the natural order of a chord: first the fifth, then the octave, and the third on top. Often the next bar makes it impossible. A single low third can hardly be avoided, but the checker points at three in a row.",
+     "marks": [
+      "quartetDark"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end of an example by Fux. Above the lowest note come first a fifth, then an octave, then a tenth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 120, bars 10–12",
+       "voices": {
+        "first": [
+         "F4",
+         "G4",
+         "F4"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "F4"
+        ],
+        "third": [
+         "A3",
+         "C4",
+         "A3"
+        ],
+        "fourth": [
+         "D3",
+         "C3",
+         "F2"
+        ]
+       }
+      },
+      {
+       "good": false,
+       "say": "Three low thirds in a row.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 117, bars 1–3. One note changed.",
+       "voices": {
+        "first": [
+         "D4",
+         "F4",
+         "E4"
+        ],
+        "second": [
+         "A3",
+         "A3",
+         "C4"
+        ],
+        "third": [
+         "F3",
+         "F3",
+         "G3"
+        ],
+        "fourth": [
+         "D3",
+         "D3",
+         "E3"
+        ]
+       },
+       "bars": [
+        1,
+        2,
+        3
+       ],
+       "wrong": [
+        "third",
+        "fourth"
        ]
       }
      ]
@@ -12382,28 +12739,32 @@
       },
       {
        "good": false,
-       "say": "There is a hole between the second voice and the third.",
+       "say": "In the third bar there is a hole between the second voice and the third.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 119, bars 3–5. One note changed.",
        "voices": {
         "first": [
-         "E5",
-         "D5"
+         "A4",
+         "C5",
+         "C5"
         ],
         "second": [
-         "C5",
-         "B4"
+         "F4",
+         "G4",
+         "A4"
         ],
         "third": [
-         "G3",
-         "G3"
+         "D4",
+         "C4",
+         "F3"
         ],
         "fourth": [
-         "C3",
-         "G2"
+         "D3",
+         "E3",
+         "F3"
         ]
        },
        "bars": [
-        1,
-        2
+        3
        ],
        "wrong": [
         "second",
@@ -12483,8 +12844,8 @@
    ]
   },
   "quartet-ends": {
-   "title": "Beginning and ending",
-   "intro": "Only the first and the last bar may do without a complete chord.",
+   "title": "Every note needs a way home",
+   "intro": "Only the first and the last bar may do without a complete chord. The bar before the last needs the most thought.",
    "rules": [
     {
      "rule": "The home note is the lowest",
@@ -12561,23 +12922,23 @@
      "examples": [
       {
        "good": true,
-       "say": "The close of Fux’s first example. The first voice steps up from C♯, and the melody steps down.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 115, bars 9–11",
+       "say": "The melody is in the third voice and steps down from E. The first voice steps up from C♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 118, bars 9–11",
        "voices": {
         "first": [
-         "D5",
-         "C#5",
-         "D5"
-        ],
-        "second": [
-         "F4",
-         "E4",
+         "D4",
+         "C#4",
          "D4"
         ],
-        "third": [
+        "second": [
          "A3",
          "A3",
          "A3"
+        ],
+        "third": [
+         "F3",
+         "E3",
+         "D3"
         ],
         "fourth": [
          "D3",
@@ -12590,22 +12951,22 @@
       {
        "good": false,
        "say": "The C is not raised, so nothing pulls towards D.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 115, bars 9–11. One note changed.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 118, bars 9–11. One note changed.",
        "voices": {
         "first": [
-         "D5",
-         "C5",
-         "D5"
-        ],
-        "second": [
-         "F4",
-         "E4",
+         "D4",
+         "C4",
          "D4"
         ],
-        "third": [
+        "second": [
          "A3",
          "A3",
          "A3"
+        ],
+        "third": [
+         "F3",
+         "E3",
+         "D3"
         ],
         "fourth": [
          "D3",
@@ -12613,10 +12974,118 @@
          "D3"
         ]
        },
-       "final": "D",
        "bars": [
         2
-       ]
+       ],
+       "final": "D"
+      }
+     ]
+    },
+    {
+     "rule": "The leading note goes up",
+     "id": "quartet-rise",
+     "text": "The note a half step below the home note wants to rise. In all of Fux’s answers it does, also in a middle voice. The checker doesn’t look at this, so listen for it yourself.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Albrechtsberger writes “bad” here. The F♯ is in the second voice, and it falls to D.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 126",
+       "voices": {
+        "first": [
+         "A4",
+         "G4"
+        ],
+        "second": [
+         "F#4",
+         "D4"
+        ],
+        "third": [
+         "D4",
+         "B3"
+        ],
+        "fourth": [
+         "D3",
+         "G2"
+        ]
+       },
+       "final": "G"
+      },
+      {
+       "say": "“Good.” Now it rises to G.",
+       "from": "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p. 126",
+       "voices": {
+        "first": [
+         "A4",
+         "G4"
+        ],
+        "second": [
+         "F#4",
+         "G4"
+        ],
+        "third": [
+         "D4",
+         "B3"
+        ],
+        "fourth": [
+         "D3",
+         "G2"
+        ]
+       },
+       "final": "G"
+      }
+     ]
+    },
+    {
+     "rule": "Take care when you double the note that steps down",
+     "id": "quartet-down",
+     "text": "If the lowest voice steps down to the home note, a second voice on the same note needs another way. Bellermann sends it up to the third of the last chord. In Phrygian that doesn’t work, so there he doesn’t double it at all.",
+     "marks": [],
+     "examples": [
+      {
+       "say": "Dorian. E is doubled. The lowest voice goes down to D, and the third voice goes up to F. He calls this kind of close perfectly good, though not very common in older music. With F the last chord is minor, which Fux avoids.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 243",
+       "voices": {
+        "first": [
+         "C#5",
+         "D5"
+        ],
+        "second": [
+         "G4",
+         "A4"
+        ],
+        "third": [
+         "E4",
+         "F4"
+        ],
+        "fourth": [
+         "E3",
+         "D3"
+        ]
+       },
+       "final": "D"
+      },
+      {
+       "say": "Phrygian. F is doubled, and the third voice leaps down to B, a false fifth. Bellermann writes “bad”. Later masters such as Bach and Handel did use it.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 244",
+       "voices": {
+        "first": [
+         "D5",
+         "E5"
+        ],
+        "second": [
+         "A4",
+         "G#4"
+        ],
+        "third": [
+         "F4",
+         "B3"
+        ],
+        "fourth": [
+         "F3",
+         "E3"
+        ]
+       },
+       "final": "E"
       }
      ]
     },
@@ -12694,6 +13163,11 @@
      ]
     }
    ]
+  },
+  "quartet-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
   },
   "quartet-more": {
    "title": "Further practice",
