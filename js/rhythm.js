@@ -77,7 +77,8 @@ export const restSizes = (from, to) => usual(from, to, REST);
 // wall: a cell where they don't, because what stands before it is given.
 export function fromGrid(grid, start = CELLS / 2, wall = -1) {
   const slots = [], line = [];
-  const last = grid.length - 1;
+  const full = grid.length % CELLS === 0; // otherwise the last bar is one whole note, in one cell
+  const last = full ? grid.length : grid.length - 1;
   const add = (cell, size) => { slots.push(slotAt(cell, size)); line.push(bare(grid[cell]) === grid[cell] ? grid[cell] : (({ on, ...n }) => n)(grid[cell])); };
   for (let from = start; from < last;) {
     const barEnd = barEndAfter(from), n = grid[from];
@@ -92,7 +93,7 @@ export function fromGrid(grid, start = CELLS / 2, wall = -1) {
       from += size;
     }
   }
-  add(last, CELLS);
+  if (!full) add(last, CELLS);
   return { slots, line };
 }
 

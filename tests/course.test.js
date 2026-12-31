@@ -291,7 +291,7 @@ test('the questions about dissonances in the pieces by Lassus have all the right
       .map((cell) => String(1 + cell / 8));
   };
   const [passing, held, close] = oculus.passages, first = (cell) => cell % 8 === 0;
-  assert.deepEqual(clashes(oculus, passing.bars, () => true), passing.questions[0].any);
+  assert.deepEqual(clashes(oculus, passing.bars, () => true), passing.questions[0].all);
   assert.deepEqual(clashes(oculus, held.bars, first), held.questions[0].any);
   assert.deepEqual(clashes(oculus, close.bars, first), close.questions[0].any);
   assert.deepEqual(clashes(beatus, beatus.passages[1].bars, first), beatus.passages[1].questions[0].all);
@@ -330,5 +330,15 @@ test('an example against a cantus firmus has as many notes as its rhythm asks fo
     const slots = slotsFrom(rhythm, start);
     assert.equal(slots.length, notes.length, `${name}: ${notes.join(' ')}`);
     assert.ok(slots.at(-1).bar < cantus.length, `${name}: ${notes.join(' ')}`);
+  }
+});
+
+test('in a few bars of a piece every note is shown, and so every place that a question asks for can be clicked', () => {
+  for (const [id, page] of Object.entries(pages)) for (const work of [...(page.duets ?? []), ...(page.pieces ?? [])]) for (const { bars: [from, to], questions } of work.passages) {
+    const voices = Object.fromEntries(Object.entries(work.voices).map(([name, voice]) => [name, voice.split(' | ').slice(from - 1, to).join(' | ')]));
+    const ex = page.duets ? imitation.makeExercise({ voices, leads: work.leads, part: true, excerpt: true, whole: true }) : readPiece(voices);
+    const slots = ex.slots ?? ex.tracks.flat();
+    const shown = new Set(slots.map((s) => (s.at < 1 ? String(from + s.bar + s.at) : `${from + s.bar}+${s.at}`)));
+    for (const { ask, any, all } of questions) for (const place of any ?? all) assert.ok(shown.has(place), `${id}, bars ${from} to ${to}: ${ask} ${place}`);
   }
 });
