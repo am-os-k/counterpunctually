@@ -30,7 +30,7 @@ import { rhythmMarks, waysOn } from './florid.js';
 import { withPlaces, inOrder, namesOf, TWO } from './trio.js';
 import { planCanon, moved, withCopy, isCopy, isFixed, isSettled } from './canon.js';
 import { asWritten } from './open-piece.js';
-import { planOf, entryMarks, noteToCome, planMarks, themeNotes, isEntry } from './fugue.js';
+import { planOf, entryMarks, noteToCome, planMarks, themeNotes, isEntry, isHeardAt } from './fugue.js';
 
 const HALF = 4, QUARTER = 2, EIGHTH = 1;
 export const LEAST = 4; // the shortest imitation by Fux or Bellermann has four notes
@@ -315,7 +315,11 @@ function noteMarks(ex, sung, v, r) {
     return marks;
   }
   const leap = leapMark(p.n, r.n);
-  if (leap && ex.plan && leap.interval.number <= 8 && isEntry(ex, sung, v, r.start)) return marks;
+  if (leap && ex.plan && leap.id !== 'chromaticStep' && leap.interval.number <= 8 && isEntry(ex, sung, v, r.start)) {
+    // In a fugue of your own only you know whether the theme begins here. As long as it can't be heard yet, that is worth a remark.
+    if (ex.plan.open && !isHeardAt(ex, sung, v, r.start)) add('fgMaybe', 'weak', { interval: leap.interval, back: p.end - 1 });
+    return marks;
+  }
   // With more voices Fux leaps a diminished fourth, up from a leading note.
   if (leap) add(leap.id, ex.plan?.many && leap.id === 'awkwardLeap' && leap.interval.simple === 4 && leap.interval.quality === 'd' ? 'weak' : leap.level, { interval: leap.interval, back: p.end - 1 });
   else if (Math.abs(steps(p, r)) > 1 && (size(p) === EIGHTH || size(r) === EIGHTH)) add('eighthsLeap', 'weak', { back: p.end - 1 });

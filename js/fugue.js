@@ -155,6 +155,7 @@ export function themeNotes(ex, sung) {
 
 // Is this the place where a voice brings the theme? A big leap may lead there, in place of a rest (p. 146).
 export const isEntry = (ex, sung, voice, cell) => ex.plan.begins?.[voice] === cell || ((!ex.plan.round || ex.plan.open) && (entriesIn(ex.plan, sung).some((e) => e.voice === voice && e.start === cell) || isBegun(ex.plan, sung[voice], cell)));
+export const isHeardAt = (ex, sung, voice, cell) => ex.plan.begins?.[voice] === cell || entriesIn(ex.plan, sung).some((e) => e.voice === voice && e.start === cell);
 // While you write, the last few notes may be the beginning of the theme.
 function isBegun(plan, notes, cell) {
   const { count, why } = themeAt({ ...plan, round: 2 }, notes, cell), from = notes.findIndex((r) => r.start === cell);

@@ -20892,7 +20892,8 @@
      "id": "fg-second",
      "text": "The lower voice begins again after the close, but now on A. It leaps an octave down to get there, in place of a rest. The upper voice enters two bars later, before the theme is over. The close is on F, the third of the mode.",
      "marks": [
-      "fgLeap"
+      "fgLeap",
+      "fgMaybe"
      ],
      "examples": [
       {

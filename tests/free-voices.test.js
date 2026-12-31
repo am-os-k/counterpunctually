@@ -93,3 +93,12 @@ test('the length of a stored row tells how many bars there are', () => {
     assert.equal(voices.barsOf(ex, voices.toRow(ex, line).length), bars);
   }
 });
+
+test('a forbidden leap in a fugue gets a remark where the theme could begin, and a chromatic step is never right', () => {
+  let now = begin({ kind: 'fugue2', final: 'D', bars: 8 });
+  for (const [k, name] of ['D4', 'F4', 'E4'].entries()) now = put(now, 1, 8 * k, note(name), 8);
+  for (const [k, name] of ['A4', 'C5', 'B4'].entries()) now = put(now, 0, 24 + 8 * k, note(name), 8);
+  const verdict = (name) => voices.judge({ ...now.ex, size: 8 }, now.line, placeAt(now.ex, 0, 48), note(name));
+  assert.ok(ids(verdict('Bb4').reasons).includes('chromaticStep'));
+  assert.ok(ids(verdict('F4').weak).includes('fgMaybe')); // a tritone down
+});

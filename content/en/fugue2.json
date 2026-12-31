@@ -47,6 +47,10 @@
   "fgLate": {
    "title": "The answer changes late",
    "why": "An answer may change from the fifth to the fourth, or back. In the themes by Fux and Bellermann in this course that happens within the first three notes, so that the rest of the theme stays the same."
+  },
+  "fgMaybe": {
+   "title": "Only right if the theme begins here",
+   "why": "A leap like this is only allowed where a voice begins the theme. If it does so here, go on with the theme. If not, choose another note."
   }
  },
  "reasons": {
@@ -58,7 +62,8 @@
   "fgClose": "The close is on the wrong note",
   "imForeign": "A sharp or flat that doesn’t belong here",
   "fgFirst": "The theme begins on an unusual note",
-  "fgLate": "The answer changes too late"
+  "fgLate": "The answer changes too late",
+  "fgMaybe": "A leap that is only right where the theme begins"
  },
  "place": {},
  "teacher": {
