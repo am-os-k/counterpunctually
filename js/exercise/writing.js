@@ -12,7 +12,7 @@ import { finishPart, keepMelody } from '../works.js';
 import { drawPath } from '../path.js';
 import { copiedFrom } from './pair.js';
 import {
-  state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, inTwo, guided, mine,
+  state, mode, line, rhythms, blocked, lines, places, trio, drill, LAST, looking, isFree, isRest, myPlaces, freeVoices, guided, mine,
   mixed, florids, unpack, waits, pack, saveLines, saveRepair, lineWithMistakes, passed, tied, finding, isGiven, isCopied, barOf, rangeAt, inRange, inChorale, ex, narrow, emptyLine, under,
   onStaff, check, chosen, act,
 } from './open.js';
@@ -71,7 +71,7 @@ function takeLength(goingOn = false) {
   if (!isFree(i) || (goingOn && isRest(i))) return;
   if (line()[i] || isRest(i)) state.size = sizeOf(myPlaces()[i]);
   // As long as you copy the other voice, the length of the next note is known.
-  else if (inTwo && guided()) {
+  else if (freeVoices && guided()) {
     const copied = imitation.lengthToCome(mine(), line(), i);
     if (copied) state.size = [...LENGTHS, dotted(4), dotted(2)].includes(copied) ? copied : LENGTHS.find((size) => size <= copied);
   }
@@ -125,7 +125,7 @@ export function setTie() {
 export function write(n, { bar = state.selected } = {}) {
   if (state.view !== 'mine' || finding()) return;
   if (isCopied(bar)) return notify(copiedFrom(bar));
-  if (isGiven(bar)) return notify(t(!inTwo ? 'givenBar' : isRest(bar) ? 'givenRest' : 'givenStart', { bar: barOf(bar) }));
+  if (isGiven(bar)) return notify(t(!freeVoices ? 'givenBar' : isRest(bar) ? 'givenRest' : 'givenStart', { bar: barOf(bar) }));
   const [low, high] = rangeAt(bar);
   if (!inRange(n, bar)) {
     notify(t('outOfRange', { note: n.name.replace('#', '♯').replace('b', '♭'), low: low.name, high: high.name }));
@@ -143,7 +143,7 @@ export function write(n, { bar = state.selected } = {}) {
   const told = Boolean($('#mode-help.task'));
   const free = isFree(bar), { voice } = myPlaces()[bar];
   bar = state.selected = state.explain = putNote(n, bar);
-  if (mixed && !inTwo) bar = state.selected = state.explain = restUntil(bar);
+  if (mixed && !freeVoices) bar = state.selected = state.explain = restUntil(bar);
   const end = free && endAt(bar);
   state.result = null;
   saveLines();
@@ -323,7 +323,7 @@ export function sayHere() {
 function sayReason(id) {
   guessReason(drill, id);
   if (openList()) select(state.selected);
-  else if (inTwo && !finding()) select(drill.found.at(-1).bar); // the voice to repair
+  else if (freeVoices && !finding()) select(drill.found.at(-1).bar); // the voice to repair
   else drawAndShowPanel();
 }
 

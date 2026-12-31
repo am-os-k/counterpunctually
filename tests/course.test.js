@@ -25,7 +25,7 @@ const read = (path) => JSON.parse(readFileSync(url(path)));
 const course = read('content/course.json');
 const { subjects, steps: stepNames, pages, marks } = read('content/en/lessons.json');
 const species = read('content/en/species1.json');
-Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/fugue2.json').marks, read('content/en/swap.json').marks, read('content/en/canon.json').marks, read('content/en/harmony.json').marks);
+Object.assign(species.marks, read('content/en/species2.json').marks, read('content/en/species3.json').marks, read('content/en/species4.json').marks, read('content/en/species5.json').marks, read('content/en/trio.json').marks, read('content/en/trio2.json').marks, read('content/en/trio3.json').marks, read('content/en/trio4.json').marks, read('content/en/trio5.json').marks, read('content/en/quartet.json').marks, read('content/en/imitation.json').marks, read('content/en/fugue2.json').marks, read('content/en/fugue3.json').marks, read('content/en/swap.json').marks, read('content/en/canon.json').marks, read('content/en/harmony.json').marks);
 globalThis.fetch = async (path) => new Response(readFileSync(url(path))); // reads the course the way a page does
 const { inOrder, exercises, linesAgainst, path, pathOf, stepOf } = await import('../js/content.js');
 
@@ -88,6 +88,7 @@ const COMES_ALONG = {
   leaps: ['leapNotTurned', 'wideRange'], beats: ['perfectRow'], closein: ['farApart'], 'trio2-close': ['trioTwice'], 'trio3-close': ['leadingNoteUp', 'trio3Back', 'trioTwice'],
   'trio-pairs': ['trioAllSame'], 'trio-leaps': ['trioAllSame', 'trioHiddenBass'], 'trio-unison': ['trioAllSame'], 'trio4-with9': ['trioBare'], 'trio4-low': ['trio4Double'],
   'trio4-prepare': ['trioApart'], 'trio5-oblique': ['trioAllSame'], 'trio5-full': ['trioHiddenBass'], 'quartet-double': ['earlyLeadingNote'], 'quartet-end': ['quartetApart', 'quartetCrossing'],
+  'fg3-after': ['eighthsLeap', 'imTurn'], 'fg3-full': ['imHidden', 'imTurn'], 'fg3-lead': ['imBeats', 'imSharp', 'imTurn', 'imHidden'], 'fg3-end': ['imHidden', 'imSharp', 'imTurn'], 'fg4-pairs': ['eighthsLeap', 'fgBare'], 'fg4-theme': ['eighthsLeap', 'imHidden'], 'fg4-end': ['leapNotTurned', 'imHidden'],
   'swap-leap': ['swapOctave'], 'swap-fifth-beat': ['eighthsLeap', 'flatDown'], // as Fux wrote them
   'cn-steps': ['imApart'], // Prout's voices are further apart
   'fb2-nine': ['hBigLeap'], // Bach's bass goes down an octave
@@ -95,14 +96,14 @@ const COMES_ALONG = {
 const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside', 'imIdle']; // these say nothing about a few bars
 const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'melodyCloseLeap', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',
   'trioStart', 'trioEnd', 'trioMinorEnd', 'trioRaisedEnd', 'trioClose', 'quartetStart', 'quartetEnd', 'quartetMinorEnd', 'quartetClose', 'quartetUnison', 'quartetNoThird', 'quartetThin', 'imEnd', 'imClose'];
-const isImitation = (example) => typeof example.voices?.upper === 'string';
+const isImitation = (example) => !example.figures && typeof Object.values(example.voices ?? {})[0] === 'string';
 function findings(example, rule) {
   const { notes, cantus, below, slots, rhythm, start, voices, trio, moving, divided, final, leads, part, signature } = example;
   let result;
   if (example.figures) {
     const ex = harmony.makeExercise({ ...example, write: FOUR, whole: true });
     result = harmony.check(ex, ex.answer);
-  } else if (typeof voices?.upper === 'string') {
+  } else if (isImitation(example)) {
     const ex = imitation.makeExercise({ voices, leads, part, signature, whole: true, ...(example.canon && { canon: { loose: true, ...example.canon } }), ...(example.fugue && { fugue: example.fugue }), ...(final && { final }) });
     result = imitation.check(ex, ex.answer);
   } else if (voices?.fourth) {
@@ -146,10 +147,10 @@ for (const [name, page] of Object.entries(pages)) {
         if (example.good === undefined) continue; // only to listen to
         if (rule.id === 'quartet5-all') continue; // three voices with shorter notes, and the checker knows only one
         const { mistakes, weak } = findings(example, rule);
-        const notes = isImitation(example) ? example.voices.upper.split(' | ') : example.figures ? example.voices.first.split(' | ') : example.notes ?? example.voices[example.moving === 'lower' ? 'middle' : 'lower'] ?? example.voices[FOUR.find((name) => name !== example.moving && !example.divided?.[name])];
+        const notes = isImitation(example) ? Object.values(example.voices)[0].split(' | ') : example.figures ? example.voices.first.split(' | ') : example.notes ?? example.voices[example.moving === 'lower' ? 'middle' : 'lower'] ?? example.voices[FOUR.find((name) => name !== example.moving && !example.divided?.[name])];
         const shown = `${notes.join(' ')}: ${[...mistakes, ...weak]}`;
-        for (const bar of example.bars ?? []) assert.ok(bar <= notes.length);
-        if (isImitation(example)) assert.equal(example.voices.lower.split(' | ').length, notes.length);
+        for (const bar of example.bars ?? []) assert.ok(bar - (example.firstBar ?? 1) < notes.length);
+        if (isImitation(example)) for (const voice of Object.values(example.voices)) assert.equal(voice.split(' | ').length, notes.length);
         else if (example.figures) for (const voice of FOUR) assert.equal(example.voices[voice].split(' | ').length, notes.length);
         else if (example.voices && example.rhythm) {
           const places = slotsFrom(example.rhythm, example.start);
@@ -177,14 +178,14 @@ for (const [name, page] of Object.entries(pages)) {
 
 test('every mark the checker can give leads to a page that explains it', () => {
   const explained = new Set(Object.values(pages).flatMap((page) => (page.rules ?? []).flatMap((rule) => rule.marks)));
-  const missing = [...Object.keys(marks), ...Object.keys(species.marks)].filter((id) => !explained.has(id) && !['deadEnd', 'octaveDownMelody', 'foreignNoteInKey'].includes(id));
+  const missing = [...Object.keys(marks), ...Object.keys(species.marks)].filter((id) => !explained.has(id) && !['deadEnd', 'octaveDownMelody', 'foreignNoteInKey'].includes(id) && !id.endsWith('Many'));
   assert.deepEqual(missing, []);
 });
 
 test('every mark says whose rule it is, or that no author states it', () => {
   const { kinds, marks: sources } = read('content/en/rule-sources.json');
-  const files = ['lessons', 'species1', 'species2', 'species3', 'species4', 'species5', 'trio', 'trio2', 'trio3', 'trio4', 'trio5', 'quartet', 'imitation', 'fugue2', 'swap', 'canon', 'harmony'];
-  const all = files.flatMap((name) => Object.keys(read(`content/en/${name}.json`).marks)).filter((id) => id !== 'deadEnd'); // no rule, only what follows from the others
+  const files = ['lessons', 'species1', 'species2', 'species3', 'species4', 'species5', 'trio', 'trio2', 'trio3', 'trio4', 'trio5', 'quartet', 'imitation', 'fugue2', 'fugue3', 'swap', 'canon', 'harmony'];
+  const all = files.flatMap((name) => Object.keys(read(`content/en/${name}.json`).marks)).filter((id) => id !== 'deadEnd' && !id.endsWith('Many')); // no rule, only what follows from the others
   assert.deepEqual(Object.keys(sources).sort(), all.sort());
   for (const [id, source] of Object.entries(sources)) assert.ok(kinds[source] || /p{1,2}\. \d/.test(source), id);
 });
