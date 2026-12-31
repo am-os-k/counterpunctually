@@ -29,7 +29,7 @@ const whole = (line) => line.map((name, bar) => ({ at: bar * PART, length: PART,
 
 function voicesOf({ voices, notes, answer, cantus, below, position, rhythm, start, enters, slots, species, trio, moving, divided }) {
   if (voices) {
-    if (typeof voices.lower === 'string') return [written(voices.upper), written(voices.lower)];
+    if (typeof Object.values(voices)[0] === 'string') return Object.values(voices).map(written);
     const names = namesOf(voices);
     const { tracks } = tracksOf({ voices, trio, moving, rhythm, start, divided });
     return names.map((name, i) => placed(tracks[i], voices[name]));

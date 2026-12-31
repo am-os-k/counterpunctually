@@ -305,6 +305,38 @@
     "examples": "Rules"
    }
   },
+  "fugue3": {
+   "title": "Simple fugues in three voices",
+   "about": "A third voice joins, and the voices take turns with the theme.",
+   "done": "You have finished simple fugues in three voices. You can let a third voice in at the right moment, keep the music going through its closes, and bring a silent voice back with the theme.",
+   "steps": {
+    "ideas": "What a third voice changes: when it enters, why a close is not yet an end, and what a rest is for.",
+    "examples": "What follows from each idea, with passages from all six fugues by Fux and one by Bellermann.",
+    "mistakes": "Four that we put into Fux’s fugues, and one passage by Beethoven with two mistakes of his own. Say where it goes wrong and why, then repair it.",
+    "practice": "Let the third voice in twice, and then lead a fugue home.",
+    "test": "On your own, without help.",
+    "more": "More passages, whole fugues and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
+   }
+  },
+  "fugue4": {
+   "title": "Simple fugues in four voices",
+   "about": "Two pairs of voices share a theme, and take turns to rest.",
+   "done": "You have finished simple fugues in four voices. You can bring in two pairs of voices, keep room between them, and save the full sound for the end.",
+   "steps": {
+    "ideas": "How the voices enter in pairs, why they need room, and when all four sing.",
+    "examples": "What follows from each idea, with passages from Fux’s three fugues.",
+    "mistakes": "Put in by us, in Fux’s own fugues. Say where it goes wrong and why, then repair it.",
+    "practice": "Bring in the last voice twice, and then lead a fugue home.",
+    "test": "On your own, without help.",
+    "more": "More passages, whole fugues and mistakes."
+   },
+   "names": {
+    "examples": "Rules"
+   }
+  },
   "swap": {
    "title": "Swapping the voices",
    "about": "Double counterpoint: a line that sounds good above the melody and below it.",
@@ -20838,6 +20870,1780 @@
     "themes": "Answer a theme",
     "rounds": "Write one voice of a round",
     "both": "Write both voices of a round",
+    "whole": "Write a whole fugue",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "fugue3-ideas": {
+   "title": "The ideas",
+   "html": "fugue3-ideas",
+   "ideas": [
+    {
+     "id": "third",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The middle voice begins, the lower one answers, and in bar 8 the upper voice comes in with the theme. It completes a full chord: D, G and B follow each other within a bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 165, bars 1–12",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | D5:w | B4:h E5:h | C5:w | B4:h. C5:q | D5:w",
+        "middle": "D4:w | B3:h E4:h | C4:w | B3:h D4:h~ | D4:q C4:q C4:h~ | C4:h D4:h | E4:q F4:q G4:h~ | G4:h F#4:h | G4:w | r:w | r:w | G4:w",
+        "lower": "r:w | r:w | r:w | G3:w | E3:h A3:h | F3:w | E3:h E4:h | D4:w | G3:h C4:q B3:q | A3:q E3:q A3:h~ | A3:h G3:q A3:q | B3:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "G",
+       "fugue": {
+        "theme": "D4:w B3:h E4:h C4:w B3:h",
+        "answer": "G3:w E3:h A3:h F3:w E3:h",
+        "round": 1,
+        "enters": {
+         "middle": 0,
+         "lower": 24,
+         "upper": 56
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "Here the lowest voice waits longest. It enters in bar 7, under A and F, and suddenly the harmony has a floor.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 159, bars 1–10",
+       "voices": {
+        "upper": "r:w | r:w | r:w | A4:w | C5:w | B4:w | A4:h Bb4:h | A4:h D5:h~ | D5:h C#5:h | D5:w",
+        "middle": "D4:w | F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q E4:q A4:h~ | A4:h. G4:q | F4:h E4:q D4:q | C4:q D4:e E4:e F4:q D4:q | G4:w | F4:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | D3:w | F3:w | E3:w | D3:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 1,
+        "enters": {
+         "middle": 0,
+         "upper": 24,
+         "lower": 48
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "rest",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "In bar 11 the two lower voices close on G. But the upper voice came in with the theme one bar before, and you go on listening.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 338, bars 7–14",
+       "voices": {
+        "upper": "r:w | r:w | r:w | A4:w | B4:w | A4:h D5:h~ | D5:h C5:h | B4:w",
+        "middle": "F4:q E4:q F4:q D4:q | E4:h. F4:q | G4:q D4:q G4:h~ | G4:h F#4:h | G4:h D4:q E4:q | F4:q E4:q D4:q E4:q | F4:q G4:q A4:h~ | A4:w",
+        "lower": "A3:h D4:h~ | D4:h C4:h | B3:h. C4:q | D4:w | G3:w | r:w | r:w | r:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w E4:w D4:h G4:w F4:h E4:h",
+        "answer": "A3:w B3:w A3:h D4:w C4:h B3:h",
+        "round": 2,
+        "enters": {
+         "upper": 24
+        }
+       },
+       "firstBar": 7
+      },
+      {
+       "say": "We let the upper voice wait until bar 14. Now the close brings the music to rest, much too early.",
+       "from": "After Bellermann, Der Contrapunkt (1901), p. 338",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | B4:w",
+        "middle": "F4:q E4:q F4:q D4:q | E4:h. F4:q | G4:q D4:q G4:h~ | G4:h F#4:h | G4:h D4:q E4:q | F4:q E4:q D4:q E4:q | F4:q G4:q A4:h~ | A4:w",
+        "lower": "A3:h D4:h~ | D4:h C4:h | B3:h. C4:q | D4:w | G3:w | r:w | r:w | r:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w E4:w D4:h G4:w F4:h E4:h",
+        "answer": "A3:w B3:w A3:h D4:w C4:h B3:h",
+        "round": 2,
+        "enters": {
+         "upper": 24
+        }
+       },
+       "firstBar": 7
+      }
+     ]
+    },
+    {
+     "id": "return",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The middle voice is silent for three bars. In bar 17 it returns, and it brings the theme.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 159, bars 13–20",
+       "voices": {
+        "upper": "F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q B4:q C5:h~ | C5:h B4:h | A4:h D5:h~ | D5:h C5:h | B4:w",
+        "middle": "A3:w | r:w | r:w | r:w | D4:w | F4:w | E4:w | D4:w",
+        "lower": "A3:h D3:h | G3:h A3:h | Bb3:h A3:q G3:q | F3:q G3:q A3:q G3:q | F3:h G3:h | D3:w | A3:w | r:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "enters": {
+         "middle": 32
+        }
+       },
+       "firstBar": 13
+      },
+      {
+       "say": "The same place, but now the voice returns with something else. It sounds pleasant, and you wonder why it was silent.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 159, bars 13–20. One note changed.",
+       "voices": {
+        "upper": "F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q B4:q C5:h~ | C5:h B4:h | A4:h D5:h~ | D5:h C5:h | B4:w",
+        "middle": "A3:w | r:w | r:w | r:w | D4:w | A4:w | E4:w | D4:w",
+        "lower": "A3:h D3:h | G3:h A3:h | Bb3:h A3:q G3:q | F3:q G3:q A3:q G3:q | F3:h G3:h | D3:w | A3:w | r:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "enters": {
+         "middle": 32
+        }
+       },
+       "firstBar": 13
+      }
+     ]
+    },
+    {
+     "id": "relieve",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s whole fugue in the mode on C. The theme is coloured each time it comes. Count how often all three voices sing, and how often only two.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 167, bars 1–30",
+       "voices": {
+        "upper": "G4:w | A4:h C5:h | B4:h A4:h | G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:h B4:h | A4:w | G4:w~ | G4:w | r:w | C4:w | D4:h F4:h | E4:h. D4:q | C4:q D4:q E4:q F4:q | G4:h A4:h | B4:h. A4:e G4:e | A4:q B4:q C5:q D5:q | E5:q D5:q C5:q B4:q | A4:w | r:h G4:h | A4:h C5:h | B4:h A4:h | G4:h A4:q B4:q | C5:q B4:q G4:q A4:q | B4:h C5:h | D5:h C5:h~ | C5:h B4:h | C5:w",
+        "middle": "r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:h. E4:q | F4:h E4:h | D4:h. C4:q | B3:h. A3:q | G3:q A3:e B3:e C4:q B3:q | A3:q B3:q C4:h~ | C4:h B3:h | C4:h r:q G3:q | A3:h C4:h | B3:h A3:h | G3:q D4:q G4:h~ | G4:h F#4:h | G4:w | r:w | r:w | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q F4:q | G4:h F4:h~ | F4:h E4:h | D4:w | C4:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | G3:w | A3:h C4:h | B3:h A3:h | G3:h F3:h | E3:w | F3:h E3:h | D3:w | C3:w | r:w | r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h. D4:q | C4:h B3:q A3:q | G3:h D4:h | r:h G3:h | A3:h C4:h | B3:h A3:h | G3:w~ | G3:w | C3:w"
+       },
+       "leads": "upper",
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "whole": true,
+        "enters": {
+         "upper": 0,
+         "middle": 24,
+         "lower": 56
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "When does the third voice come in?",
+     "answers": [
+      "As soon as the second voice has begun",
+      "When both other voices have sung the theme",
+      "Only after the first close"
+     ],
+     "right": 1,
+     "why": "It may come at once then, or after a few free bars. Until that moment you write a fugue in two voices."
+    },
+    {
+     "ask": "What does Fux call the more elegant way for the third voice to enter?",
+     "answers": [
+      "Together with a held dissonance",
+      "In unison with another voice",
+      "After a bar of silence in all voices"
+     ],
+     "right": 0,
+     "why": "A full chord is good, and a dissonance that was prepared is better still. Both make the entry count."
+    },
+    {
+     "ask": "Two voices make a full close in the middle of the fugue. What do you need?",
+     "answers": [
+      "A longer last note",
+      "The third voice, silent",
+      "A voice that comes in with the theme"
+     ],
+     "right": 2,
+     "why": "A full close says that something is over. A voice that enters in it takes the rest away."
+    },
+    {
+     "ask": "A voice returns after three bars of rest. What does it sing?",
+     "answers": [
+      "The theme",
+      "Whatever makes a full chord",
+      "A long note"
+     ],
+     "right": 0,
+     "why": "“Friend, how did you come in here without a wedding garment?” Fux would ask any other voice."
+    },
+    {
+     "ask": "Do all three voices have to sing all the time?",
+     "answers": [
+      "Yes, or the harmony is empty",
+      "No, they take turns",
+      "Only in the first round"
+     ],
+     "right": 1,
+     "why": "A rest gives the other voices room, and it prepares the next entry."
+    }
+   ]
+  },
+  "fugue3-third": {
+   "title": "The third voice waits for its moment",
+   "intro": "Everything you know about fugues in two voices still holds until the third voice enters. These rules are about that moment. The theme is coloured.",
+   "rules": [
+    {
+     "rule": "Both voices first",
+     "id": "fg3-after",
+     "text": "The third voice waits until the other two have sung the theme. It may enter at once then, or after a few free bars. Fux mostly gives it the note on which the first voice began.",
+     "marks": [
+      "fgStart"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The upper voice begins on B and the middle one answers on E. In bar 8, after one free bar, the lowest voice enters on E as well. In this mode Fux prefers that note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 161, bars 1–11",
+       "voices": {
+        "upper": "B4:w | C5:h E5:h | D5:h. C5:q | B4:q G4:q C5:h~ | C5:q A4:e B4:e C5:h~ | C5:h B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w | r:w | r:w",
+        "middle": "r:w | r:w | r:w | E4:w | F4:h A4:h | G4:h. F4:q | E4:q D4:q C4:q B3:e A3:e | B3:w | r:w | B3:w | C4:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | E3:w | F3:h A3:h | G3:h. F3:q | E3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 1,
+        "enters": {
+         "upper": 0,
+         "middle": 24,
+         "lower": 56
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "A longer theme, so everything takes longer. The upper voice sings alone for five bars, the middle voice enters on A, and in bar 11 the lowest voice begins on E, like the first.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 166, bars 1–16",
+       "voices": {
+        "upper": "E4:w | F4:w | E4:h A4:h~ | A4:h G4:h | F4:w | E4:h C4:q D4:q | E4:q F4:q G4:h~ | G4:h F4:q E4:q | F4:w | E4:h A4:h~ | A4:h G#4:h | A4:w | r:w | r:w | A3:w | C4:w",
+        "middle": "r:w | r:w | r:w | r:w | r:w | A3:w | C4:w | B3:h E4:h~ | E4:h D4:h | C4:h B3:q A3:q | B3:w | A3:q B3:q C4:q D4:q | E4:h D4:q C4:q | B3:h. C#4:q | D4:h C4:q D4:q | E4:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | E3:w | F3:w | E3:h A3:h~ | A3:h G3:h | F3:w | E3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "A",
+       "fugue": {
+        "theme": "E4:w F4:w E4:h A4:w G4:h F4:w E4:h",
+        "answer": "A3:w C4:w B3:h E4:w D4:h C4:h B3:q",
+        "round": 1,
+        "enters": {
+         "upper": 0,
+         "middle": 40,
+         "lower": 80
+        }
+       }
+      },
+      {
+       "good": false,
+       "say": "We let the lowest voice begin on G. In the first round only the first and the fifth note of the mode will do, so that the mode is clear.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 161, bars 1–11. One note changed.",
+       "voices": {
+        "upper": "B4:w | C5:h E5:h | D5:h. C5:q | B4:q G4:q C5:h~ | C5:q A4:e B4:e C5:h~ | C5:h B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w | r:w | r:w",
+        "middle": "r:w | r:w | r:w | E4:w | F4:h A4:h | G4:h. F4:q | E4:q D4:q C4:q B3:e A3:e | B3:w | r:w | B3:w | C4:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | G3:w | F3:h A3:h | G3:h. F3:q | E3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 1,
+        "enters": {
+         "upper": 0,
+         "middle": 24,
+         "lower": 56
+        }
+       },
+       "bars": [
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A full chord, or a held dissonance",
+     "id": "fg3-full",
+     "text": "“So that it doesn’t enter in vain”, says Fux, the third voice should make a full triad when it comes in. More elegant still is a dissonance that was held over. If it only doubles a note, nobody notices that there are three voices now.",
+     "marks": [
+      "fgBare"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "A full triad. In bar 7 the lowest voice puts D under F and A.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 159, bars 4–10",
+       "voices": {
+        "upper": "A4:w | C5:w | B4:w | A4:h Bb4:h | A4:h D5:h~ | D5:h C#5:h | D5:w",
+        "middle": "D4:q E4:q F4:q G4:q | A4:q E4:q A4:h~ | A4:h. G4:q | F4:h E4:q D4:q | C4:q D4:e E4:e F4:q D4:q | G4:w | F4:w",
+        "lower": "r:w | r:w | r:w | D3:w | F3:w | E3:w | D3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "enters": {
+         "upper": 0,
+         "lower": 24
+        }
+       },
+       "firstBar": 4
+      },
+      {
+       "good": true,
+       "say": "A held dissonance. In bar 8 the upper voice holds its A while the lowest voice enters on E. The A has to give way, and steps down to G♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 161, bars 5–10",
+       "voices": {
+        "upper": "C5:q A4:e B4:e C5:h~ | C5:h B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w | r:w",
+        "middle": "F4:h A4:h | G4:h. F4:q | E4:q D4:q C4:q B3:e A3:e | B3:w | r:w | B3:w",
+        "lower": "r:w | r:w | r:w | E3:w | F3:h A3:h | G3:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 2,
+        "enters": {
+         "lower": 24
+        }
+       },
+       "firstBar": 5
+      },
+      {
+       "good": false,
+       "say": "We changed one note. In bar 7 the voices make only D and A.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 159, bars 1–10. One note changed.",
+       "voices": {
+        "upper": "r:w | r:w | r:w | A4:w | C5:w | B4:w | A4:h Bb4:h | A4:h D5:h~ | D5:h C#5:h | D5:w",
+        "middle": "D4:w | F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q E4:q A4:h~ | A4:h. G4:q | D4:h E4:q D4:q | C4:q D4:e E4:e F4:q D4:q | G4:w | F4:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | D3:w | F3:w | E3:w | D3:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 1,
+        "enters": {
+         "middle": 0,
+         "upper": 24,
+         "lower": 48
+        }
+       },
+       "bars": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The theme stays whole",
+     "id": "fg3-theme",
+     "text": "The third voice sings the theme or the answer, with all its steps and its rhythm. In the first round the listener is still learning it.",
+     "marks": [
+      "fgStep",
+      "fgTone",
+      "fgRhythm"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "In bar 8 the lowest voice begins the theme on G, exactly as the upper voice sang it at the start.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 167, bars 4–13",
+       "voices": {
+        "upper": "G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:h B4:h | A4:w | G4:w~ | G4:w | r:w | C4:w",
+        "middle": "C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:h. E4:q | F4:h E4:h | D4:h. C4:q | B3:h. A3:q | G3:q A3:e B3:e C4:q B3:q | A3:w",
+        "lower": "r:w | r:w | r:w | r:w | G3:w | A3:h C4:h | B3:h A3:h | G3:h F3:h | E3:w | F3:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "round": 2,
+        "enters": {
+         "middle": 0,
+         "lower": 32,
+         "upper": 72
+        }
+       },
+       "firstBar": 4
+      },
+      {
+       "good": false,
+       "say": "One leap is larger now, and the theme is hard to recognise.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 167, bars 4–13. One note changed.",
+       "voices": {
+        "upper": "G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:h B4:h | A4:w | G4:w~ | G4:w | r:w | C4:w",
+        "middle": "C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:h. E4:q | F4:h E4:h | D4:h. C4:q | B3:h. A3:q | G3:q A3:e B3:e C4:q B3:q | A3:w",
+        "lower": "r:w | r:w | r:w | r:w | G3:w | A3:h D4:h | B3:h A3:h | G3:h F3:h | E3:w | F3:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "round": 2,
+        "enters": {
+         "middle": 0,
+         "lower": 32,
+         "upper": 72
+        }
+       },
+       "firstBar": 4,
+       "bars": [
+        9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fugue3-closes": {
+   "title": "A close is not yet the end",
+   "intro": "With two voices each round had its close. With three the rounds run into each other, and a close in the middle needs care.",
+   "rules": [
+    {
+     "rule": "Let the theme come in",
+     "id": "fg3-rest",
+     "text": "A full close has a held dissonance that steps down, and then a voice that goes up a half step into the octave. The listener takes it as an ending. So make one in the middle only where a voice comes in with the theme, or is still singing it. Then it is even an ornament.",
+     "marks": [
+      "fgRest"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bar 27 is a full close on F. In the same moment the lowest voice begins the theme on D, and nobody comes to rest.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 159, bars 24–30",
+       "voices": {
+        "upper": "C5:h. Bb4:q | A4:h. G4:e F4:e | G4:w | F4:w | r:w | D4:w | F4:w",
+        "middle": "E4:q F4:q G4:h~ | G4:q F4:q F4:h~ | F4:h E4:h | F4:w | A3:h C4:h~ | C4:h B3:h | A3:w",
+        "lower": "C4:w | r:w | r:w | D3:h F3:h~ | F3:h E3:h | D3:h G3:h | F3:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "enters": {
+         "lower": 24,
+         "middle": 32,
+         "upper": 40
+        }
+       },
+       "firstBar": 24
+      },
+      {
+       "good": true,
+       "say": "Bars 8 and 9. The middle voice closes from F♯ into G, while the upper voice has just come in above it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 165, bars 6–12",
+       "voices": {
+        "upper": "r:w | r:w | D5:w | B4:h E5:h | C5:w | B4:h. C5:q | D5:w",
+        "middle": "C4:h D4:h | E4:q F4:q G4:h~ | G4:h F#4:h | G4:w | r:w | r:w | G4:w",
+        "lower": "F3:w | E3:h E4:h | D4:w | G3:h C4:q B3:q | A3:q E3:q A3:h~ | A3:h G3:q A3:q | B3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "G",
+       "fugue": {
+        "theme": "D4:w B3:h E4:h C4:w B3:h",
+        "answer": "G3:w E3:h A3:h F3:w E3:h",
+        "round": 2,
+        "enters": {
+         "upper": 16
+        }
+       },
+       "firstBar": 6
+      },
+      {
+       "good": false,
+       "say": "All three voices close on C in bar 14. We changed the next note of the middle voice, so that it no longer sings the theme. Nobody comes in, and the music has to start again.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 163, bars 12–20. One note changed.",
+       "voices": {
+        "upper": "D4:h C4:h~ | C4:h B3:h | C4:w | r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w",
+        "middle": "G3:w | r:h F3:h | E3:h F3:h | E3:w | F3:q G3:q A3:q B3:q | C4:h B3:h~ | B3:q A3:q A3:h | G#3:h A3:h~ | A3:w",
+        "lower": "B2:h C3:h | D3:w | C3:h B2:q A2:q | G2:q A2:q B2:q C3:q | D3:q E3:q F3:q E3:e D3:e | E3:h. D3:q | C3:h. D3:q | E3:h D3:q C3:q | B2:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "enters": {
+         "middle": 12,
+         "upper": 48
+        }
+       },
+       "firstBar": 12,
+       "bars": [
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Or lead the ear astray",
+     "id": "fg3-feigned",
+     "text": "There is another way. The two voices close, but the lowest one goes to an unexpected note. Fux calls this a feigned close, and gives the Italian name inganno, “deception”. The other way he shows is to keep the third minor, so that nothing leads up.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "In bar 12 the upper voice goes from A over G♯ back to A. You expect A in the bass as well, but it sings F.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 166, bars 8–16",
+       "voices": {
+        "upper": "G4:h F4:q E4:q | F4:w | E4:h A4:h~ | A4:h G#4:h | A4:w | r:w | r:w | A3:w | C4:w",
+        "middle": "B3:h E4:h~ | E4:h D4:h | C4:h B3:q A3:q | B3:w | A3:q B3:q C4:q D4:q | E4:h D4:q C4:q | B3:h. C#4:q | D4:h C4:q D4:q | E4:w",
+        "lower": "r:w | r:w | r:w | E3:w | F3:w | E3:h A3:h~ | A3:h G3:h | F3:w | E3:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "A",
+       "fugue": {
+        "theme": "E4:w F4:w E4:h A4:w G4:h F4:w E4:h",
+        "answer": "A3:w C4:w B3:h E4:w D4:h C4:h B3:q",
+        "round": 2,
+        "enters": {
+         "lower": 24
+        }
+       },
+       "firstBar": 8
+      },
+      {
+       "good": true,
+       "say": "In bar 9 the lower voices could close on G. The upper one steps back down, and the music runs on into the next entry.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 338, bars 1–10",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | A4:w",
+        "middle": "D4:w | E4:w | D4:h G4:h~ | G4:h F4:h | E4:h C4:h | D4:h. E4:q | F4:q E4:q F4:q D4:q | E4:h. F4:q | G4:q D4:q G4:h~ | G4:w",
+        "lower": "r:w | r:w | r:w | r:w | A3:w | B3:w | A3:h D4:h~ | D4:h C4:h | B3:h. C4:q | D4:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w E4:w D4:h G4:w F4:h E4:h",
+        "answer": "A3:w B3:w A3:h D4:w C4:h B3:h",
+        "round": 1,
+        "enters": {
+         "middle": 0,
+         "lower": 32,
+         "upper": 72
+        }
+       }
+      }
+     ]
+    },
+    {
+     "rule": "Lead home at the end",
+     "id": "fg3-lead",
+     "text": "The last note of the mode is reached from a half step below, in one of the voices. Where the mode has a whole tone there, raise the note.",
+     "marks": [
+      "fgLead"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The middle voice sings C♯ and goes up to D. The two notes before it hold back the close for a bar.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 159, bars 28–33",
+       "voices": {
+        "upper": "r:w | D4:w | F4:w | E4:w~ | E4:w | D4:w",
+        "middle": "A3:h C4:h~ | C4:h B3:h | A3:h D4:h~ | D4:h C#4:q B3:q | C#4:w | D4:w",
+        "lower": "F3:h E3:h | D3:h G3:h | F3:h E3:q D3:q | A3:w~ | A3:w | D3:w"
+       },
+       "leads": "middle",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "last": true,
+        "enters": {
+         "middle": 0,
+         "upper": 8
+        }
+       },
+       "firstBar": 28
+      },
+      {
+       "good": true,
+       "say": "F♯ in the middle voice, twice.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 165, bars 32–36",
+       "voices": {
+        "upper": "B4:h E5:h | C5:w | B4:h. A4:e G4:e | A4:w | G4:w",
+        "middle": "G4:q F4:q E4:h~ | E4:h A4:h~ | A4:q F#4:q G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "E4:q D4:q C4:q B3:q | A3:h. B3:e C4:e | D4:w | D3:w | G3:w"
+       },
+       "leads": "upper",
+       "final": "G",
+       "fugue": {
+        "theme": "D4:w B3:h E4:h C4:w B3:h",
+        "answer": "G3:w E3:h A3:h F3:w E3:h",
+        "round": 2,
+        "last": true,
+        "enters": {}
+       },
+       "firstBar": 32
+      },
+      {
+       "good": false,
+       "say": "The same ending with C in place of C♯. It stops, but it doesn’t arrive.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 159, bars 28–33. One note changed.",
+       "voices": {
+        "upper": "r:w | D4:w | F4:w | E4:w~ | E4:w | D4:w",
+        "middle": "A3:h C4:h~ | C4:h B3:h | A3:h D4:h~ | D4:h C#4:q B3:q | C4:w | D4:w",
+        "lower": "F3:h E3:h | D3:h G3:h | F3:h E3:q D3:q | A3:w~ | A3:w | D3:w"
+       },
+       "leads": "middle",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "last": true,
+        "enters": {
+         "middle": 0,
+         "upper": 8
+        }
+       },
+       "firstBar": 28,
+       "bars": [
+        33
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "End on a full, firm chord",
+     "id": "fg3-end",
+     "text": "The lowest voice ends on the first note of the mode. Above it only the octave, the fifth and the major third may stand. The mode on E has no note that leads up to its last one from below, so its close is different: the lowest voice stays on E, and above it G becomes G♯.",
+     "marks": [
+      "fgEnd",
+      "fgClose"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The end in the mode on E. The lowest voice holds E for the last two bars, and the upper one plays around its G♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 161, bars 32–35",
+       "voices": {
+        "upper": "C5:h B4:h~ | B4:q A4:q A4:h~ | A4:h G#4:q F#4:q | G#4:w",
+        "middle": "E4:h. D4:q | C4:w | B3:w~ | B3:w",
+        "lower": "E3:w | A3:w | E3:w~ | E3:w"
+       },
+       "leads": "upper",
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 2,
+        "last": true,
+        "enters": {}
+       },
+       "firstBar": 32
+      },
+      {
+       "good": true,
+       "say": "In the mode on C all three voices end on C.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 167, bars 26–30",
+       "voices": {
+        "upper": "C5:q B4:q G4:q A4:q | B4:h C5:h | D5:h C5:h~ | C5:h B4:h | C5:w",
+        "middle": "C4:q D4:q E4:q F4:q | G4:h F4:h~ | F4:h E4:h | D4:w | C4:w",
+        "lower": "A3:h C4:h | B3:h A3:h | G3:w~ | G3:w | C3:w"
+       },
+       "leads": "upper",
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "round": 2,
+        "last": true,
+        "enters": {}
+       },
+       "firstBar": 26
+      },
+      {
+       "good": false,
+       "say": "With G in place of G♯ the last chord has a minor third. Fux doesn’t end on it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 161, bars 32–35. One note changed.",
+       "voices": {
+        "upper": "C5:h B4:h~ | B4:q A4:q A4:h~ | A4:h G#4:q F#4:q | G4:w",
+        "middle": "E4:h. D4:q | C4:w | B3:w~ | B3:w",
+        "lower": "E3:w | A3:w | E3:w~ | E3:w"
+       },
+       "leads": "upper",
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 2,
+        "last": true,
+        "enters": {}
+       },
+       "firstBar": 32,
+       "bars": [
+        35
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fugue3-return": {
+   "title": "A rest promises the theme",
+   "intro": "With three voices a voice can be silent for some bars without anyone missing it. That is useful, if you plan for it.",
+   "rules": [
+    {
+     "rule": "Rest only before the theme",
+     "id": "fg3-idle",
+     "text": "Never write a rest unless the theme follows, says Fux. If you want a voice to return with something new, the others have to take it up as well.",
+     "marks": [
+      "fgIdle"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The upper voice rests, and in bar 18 it is back with the theme.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 163, bars 14–22",
+       "voices": {
+        "upper": "C4:w | r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w | C4:q D4:q E4:h~ | E4:w",
+        "middle": "E3:h F3:h | G3:w | F3:q G3:q A3:q B3:q | C4:h B3:h~ | B3:q A3:q A3:h | G#3:h A3:h~ | A3:h G#3:h | A3:q B3:q C4:q D4:q | E4:w",
+        "lower": "C3:h B2:q A2:q | G2:q A2:q B2:q C3:q | D3:q E3:q F3:q E3:e D3:e | E3:h. D3:q | C3:h. D3:q | E3:h D3:q C3:q | B2:w | A2:h. B2:q | C3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "enters": {
+         "upper": 32
+        }
+       },
+       "firstBar": 14
+      },
+      {
+       "good": true,
+       "say": "All three voices return within three bars. The middle one waits only for a bar and a half.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 167, bars 20–27",
+       "voices": {
+        "upper": "E5:q D5:q C5:q B4:q | A4:w | r:h G4:h | A4:h C5:h | B4:h A4:h | G4:h A4:q B4:q | C5:q B4:q G4:q A4:q | B4:w",
+        "middle": "G4:w | r:w | r:w | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q F4:q | G4:w",
+        "lower": "C4:w | D4:h F4:h | E4:h. D4:q | C4:h B3:q A3:q | G3:h D4:h | r:h G3:h | A3:h C4:h | B3:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "round": 2,
+        "enters": {
+         "lower": 0,
+         "upper": 20,
+         "middle": 28
+        }
+       },
+       "firstBar": 20
+      },
+      {
+       "good": false,
+       "say": "The upper voice returns in bar 22, but it sings something else.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 167, bars 20–27. One note changed.",
+       "voices": {
+        "upper": "E5:q D5:q C5:q B4:q | A4:w | r:h G4:h | A4:h G4:h | B4:h A4:h | G4:h A4:q B4:q | C5:q B4:q G4:q A4:q | B4:w",
+        "middle": "G4:w | r:w | r:w | r:h C4:h | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q F4:q | G4:w",
+        "lower": "C4:w | D4:h F4:h | E4:h. D4:q | C4:h B3:q A3:q | G3:h D4:h | r:h G3:h | A3:h C4:h | B3:w"
+       },
+       "leads": "lower",
+       "part": true,
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "round": 2,
+        "enters": {
+         "lower": 0,
+         "middle": 28
+        }
+       },
+       "firstBar": 20,
+       "bars": [
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Make room for the next entry",
+     "id": "fg3-room",
+     "text": "Rest the voice that will enter next, and where two voices come close, rest one of them. In his first fugue Fux silences the middle voice for three bars, he explains, because it was too near the upper one, and because its turn was coming.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The middle voice ends the theme, up in the space of the upper voice. After bar 13 it is silent, and in bar 17 it returns with new force.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 159, bars 11–19",
+       "voices": {
+        "upper": "r:w | D4:w | F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q B4:q C5:h~ | C5:h B4:h | A4:h D5:h~ | D5:w",
+        "middle": "C4:w | B3:w | A3:w | r:w | r:w | r:w | D4:w | F4:w | E4:w",
+        "lower": "A3:q E3:q A3:h~ | A3:h G#3:h | A3:h D3:h | G3:h A3:h | Bb3:h A3:q G3:q | F3:q G3:q A3:q G3:q | F3:h G3:h | D3:w | A3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "enters": {
+         "upper": 8,
+         "middle": 48
+        }
+       },
+       "firstBar": 11
+      },
+      {
+       "good": true,
+       "say": "The lowest voice makes room for the other two, and then for its own entry in bar 27.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 161, bars 17–27",
+       "voices": {
+        "upper": "F4:q G4:q A4:h~ | A4:h G4:h | F4:h. G4:q | A4:w~ | A4:w | r:w | r:w | B4:w | C5:h E5:h | D5:h. C5:q | B4:w",
+        "middle": "r:w | r:w | r:w | E4:w | F4:h A4:h | G4:h. F4:q | E4:w | r:w | E4:w | F4:h A4:h | G4:w",
+        "lower": "D4:h. C4:q | B3:h E4:h~ | E4:h D4:h~ | D4:h C#4:h | D4:h. C4:q | B3:q G3:q A3:q B3:q | C4:q B3:q A3:h~ | A3:h G#3:h | A3:w | r:w | B3:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 2,
+        "enters": {
+         "middle": 24,
+         "upper": 56,
+         "lower": 80
+        }
+       },
+       "firstBar": 17
+      }
+     ]
+    },
+    {
+     "rule": "Closer at the end",
+     "id": "fg3-close",
+     "text": "Try before you begin how close together the theme can enter, and keep that place for the end. It is an ornament, says Bellermann, not a duty. The notes may become shorter or longer, so that the voices can enter bar after bar.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Three entries in three bars: the lowest voice in bar 27, the middle one in bar 28, the upper one in bar 29.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 159, bars 24–33",
+       "voices": {
+        "upper": "C5:h. Bb4:q | A4:h. G4:e F4:e | G4:w | F4:w | r:w | D4:w | F4:w | E4:w~ | E4:w | D4:w",
+        "middle": "E4:q F4:q G4:h~ | G4:q F4:q F4:h~ | F4:h E4:h | F4:w | A3:h C4:h~ | C4:h B3:h | A3:h D4:h~ | D4:h C#4:q B3:q | C#4:w | D4:w",
+        "lower": "C4:w | r:w | r:w | D3:h F3:h~ | F3:h E3:h | D3:h G3:h | F3:h E3:q D3:q | A3:w~ | A3:w | D3:w"
+       },
+       "leads": "lower",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "last": true,
+        "enters": {
+         "lower": 24,
+         "middle": 32,
+         "upper": 40
+        }
+       },
+       "firstBar": 24
+      },
+      {
+       "good": true,
+       "say": "Again one bar after the other: bars 28, 29 and 31.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 165, bars 27–36",
+       "voices": {
+        "upper": "D5:w | r:w | r:w | r:w | D5:w | B4:h E5:h | C5:w | B4:h. A4:e G4:e | A4:w | G4:w",
+        "middle": "D4:w | r:w | G4:w | E4:h A4:h | F4:h E4:q D4:q | G4:q F4:q E4:h~ | E4:h A4:h~ | A4:q F#4:q G4:h~ | G4:h F#4:h | G4:w",
+        "lower": "D3:w | D4:w | B3:h E4:h | C4:h B3:q A3:q | D4:h B3:h | E4:q D4:q C4:q B3:q | A3:h. B3:e C4:e | D4:w | D3:w | G3:w"
+       },
+       "leads": "lower",
+       "final": "G",
+       "fugue": {
+        "theme": "D4:w B3:h E4:h C4:w B3:h",
+        "answer": "G3:w E3:h A3:h F3:w E3:h",
+        "round": 2,
+        "last": true,
+        "enters": {
+         "lower": 8,
+         "middle": 16,
+         "upper": 32
+        }
+       },
+       "firstBar": 27
+      }
+     ]
+    }
+   ]
+  },
+  "fugue3-lines": {
+   "title": "Three lines that you can tell apart",
+   "intro": "The theme makes the plan. What lies between the entries is florid counterpoint in three voices, and here you use all that you know from the species.",
+   "rules": [
+    {
+     "rule": "Hold notes over the bar line",
+     "id": "fg3-hold",
+     "text": "Fux’s last advice in this lesson is to use many held notes. They let each voice move at another moment, so the ear can follow all of them.",
+     "marks": [
+      "imParallel",
+      "imHidden"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Look at the bar lines. At almost every one, one of the voices holds its note.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 166, bars 28–36",
+       "voices": {
+        "upper": "F4:w | E4:h A4:h~ | A4:h G4:h | F4:w | E4:h. D4:q | C4:h D4:h | E4:h F4:q E4:q | D4:h E4:h~ | E4:w",
+        "middle": "r:h A3:h | C4:w | B3:h E4:h~ | E4:h D4:h | C4:h B3:h | A3:q C4:q B3:q A3:q | B3:h C4:h | B3:w | A3:w",
+        "lower": "r:w | r:w | r:w | r:w | E3:w | F3:w | E3:h A3:h~ | A3:h G3:h | F3:w"
+       },
+       "leads": "middle",
+       "part": true,
+       "final": "A",
+       "fugue": {
+        "theme": "E4:w F4:w E4:h A4:w G4:h F4:w E4:h",
+        "answer": "A3:w C4:w B3:h E4:w D4:h C4:h B3:q",
+        "round": 2,
+        "enters": {
+         "middle": 4,
+         "lower": 32
+        }
+       },
+       "firstBar": 28
+      },
+      {
+       "good": false,
+       "say": "We changed bar 9, and the two upper voices go from a fifth to another fifth. For a moment you hear one voice less.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 167, bars 1–13. One note changed.",
+       "voices": {
+        "upper": "G4:w | A4:h C5:h | B4:h A4:h | G4:h A4:q G4:q | F4:q G4:q A4:q B4:q | C5:h D5:h | E5:q D5:q C5:h~ | C5:h B4:h | C5:w | G4:w~ | G4:w | r:w | C4:w",
+        "middle": "r:w | r:w | r:w | C4:w | D4:h F4:h | E4:h D4:h | C4:q D4:q E4:q C4:q | D4:h. E4:q | F4:h E4:h | D4:h. C4:q | B3:h. A3:q | G3:q A3:e B3:e C4:q B3:q | A3:w",
+        "lower": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | G3:w | A3:h C4:h | B3:h A3:h | G3:h F3:h | E3:w | F3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "C",
+       "fugue": {
+        "theme": "G4:w A4:h C5:h B4:h A4:h G4:h",
+        "answer": "C4:w D4:h F4:h E4:h D4:h C4:q",
+        "round": 1,
+        "enters": {
+         "upper": 0,
+         "middle": 24,
+         "lower": 56
+        }
+       },
+       "bars": [
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "A held dissonance steps down",
+     "id": "fg3-release",
+     "text": "This hasn’t changed since fourth species. With three voices the note that is held can be a dissonance with either of the others, and it has to step down in any case.",
+     "marks": [
+      "imResolve",
+      "imUnprepared",
+      "imClash"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "In bar 13 the upper voice holds D and steps down to C. In bar 14 the middle voice does the same.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 338, bars 9–15",
+       "voices": {
+        "upper": "r:w | A4:w | B4:w | A4:h D5:h~ | D5:h C5:h | B4:w | A4:w",
+        "middle": "G4:q D4:q G4:h~ | G4:h F#4:h | G4:h D4:q E4:q | F4:q E4:q D4:q E4:q | F4:q G4:q A4:h~ | A4:h G4:h~ | G4:w",
+        "lower": "B3:h. C4:q | D4:w | G3:w | r:w | r:w | r:w | D3:w"
+       },
+       "leads": "upper",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w E4:w D4:h G4:w F4:h E4:h",
+        "answer": "A3:w B3:w A3:h D4:w C4:h B3:h",
+        "round": 2,
+        "enters": {
+         "upper": 8
+        }
+       },
+       "firstBar": 9
+      },
+      {
+       "good": false,
+       "say": "In bar 33 the upper voice holds F over the lowest voice, and leaps away from it.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 163, bars 31–35. One note changed.",
+       "voices": {
+        "upper": "D4:h E4:h | F4:q C4:q F4:h~ | F4:h G4:q D4:q | E4:w | F4:w",
+        "middle": "Bb3:q D4:q C4:q Bb3:q | A3:q G3:q A3:q Bb3:e A3:e | G3:w~ | G3:w | A3:w",
+        "lower": "G3:w | F3:q E3:q D3:q C3:q | Bb2:w | C3:w | F2:w"
+       },
+       "leads": "upper",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "last": true,
+        "enters": {}
+       },
+       "firstBar": 31,
+       "bars": [
+        33
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Take turns",
+     "id": "fg3-turns",
+     "text": "The voices relieve each other. One leads, one accompanies, and one waits. If all three are busy from the beginning to the end, no entry stands out.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Bellermann’s own fugue in the mode on D. The middle voice rests for three bars and brings the theme in bar 18, the lower one in bar 15. Only at the end do all three sing together for longer.",
+       "from": "Bellermann, Der Contrapunkt (1901), p. 338, bars 1–42",
+       "voices": {
+        "upper": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | A4:w | B4:w | A4:h D5:h~ | D5:h C5:h | B4:w | A4:w | G4:h. A4:q | Bb4:h. A4:q | G4:h A4:h~ | A4:h G#4:h | A4:w | r:w | D4:w | E4:w | D4:h G4:h~ | G4:h F4:h | E4:h C5:h~ | C5:q B4:q A4:q G4:e F4:e | G4:h. A4:q | Bb4:q A4:q D5:h~ | D5:h C#5:h | D5:w | r:w | A4:w | B4:w | A4:h D5:h~ | D5:h C5:q B4:q | C5:q B4:q A4:h~ | A4:q G4:q G4:h~ | G4:h F4:h | E4:w~ | E4:w | D4:w",
+        "middle": "D4:w | E4:w | D4:h G4:h~ | G4:h F4:h | E4:h C4:h | D4:h. E4:q | F4:q E4:q F4:q D4:q | E4:h. F4:q | G4:q D4:q G4:h~ | G4:h F#4:h | G4:h D4:q E4:q | F4:q E4:q D4:q E4:q | F4:q G4:q A4:h~ | A4:h G4:h~ | G4:h F4:h | E4:q D4:q B3:q C#4:q | D4:w | r:h A3:h | B3:w | A3:h D4:h~ | D4:h C4:h | B3:h. A3:q | G3:h C4:h~ | C4:h B3:h | C4:w~ | C4:w | r:w | r:w | D4:w | E4:w | D4:h G4:h~ | G4:h F4:h | E4:h. F4:q | G4:q D4:q G4:h~ | G4:q F4:q F4:q E4:e D4:e | E4:w | A4:q G4:q F4:q E4:q | D4:h E4:q D4:q | C#4:h D4:h~ | D4:h C#4:q B3:q | C#4:w | D4:w",
+        "lower": "r:w | r:w | r:w | r:w | A3:w | B3:w | A3:h D4:h~ | D4:h C4:h | B3:h. C4:q | D4:w | G3:w | r:w | r:w | r:w | D3:w | E3:w | D3:h G3:h~ | G3:h F3:q E3:q | D3:h E3:h | F3:q E3:q D3:q E3:q | F3:q G3:q A3:h~ | A3:h G3:q F3:q | E3:h C3:h | G3:w | A3:h. B3:q | C4:q B3:q A3:q G3:q | F3:h F4:h~ | F4:h E4:h | F4:w | r:h A3:h | B3:w | A3:h D4:h~ | D4:h C4:h | B3:h. C4:q | D4:h D3:h | A3:h. G3:q | F3:w | Bb3:h G3:h | A3:w~ | A3:w~ | A3:w | D3:w"
+       },
+       "leads": "middle",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w E4:w D4:h G4:w F4:h E4:h",
+        "answer": "A3:w B3:w A3:h D4:w C4:h B3:h",
+        "whole": true,
+        "enters": {
+         "middle": 0,
+         "lower": 32,
+         "upper": 72
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "fugue3-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
+   "list": true
+  },
+  "fugue3-more": {
+   "title": "Further practice",
+   "intro": "“Practise the other modes by yourself”, says Fux. Every passage here has an answer by him or by Bellermann, and yours doesn’t have to look like it.",
+   "groups": {
+    "voice": "Write one voice of a passage",
+    "all": "Write all three voices of a passage",
+    "whole": "Write a whole fugue",
+    "mistakes": "Find the mistakes"
+   }
+  },
+  "fugue4-ideas": {
+   "title": "The ideas",
+   "html": "fugue4-ideas",
+   "ideas": [
+    {
+     "id": "pairs",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The theme climbs from the lowest voice to the highest. The entries are on F, C, F and C.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 172, bars 1–14",
+       "voices": {
+        "first": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:h C5:h | B4:h C5:h | D5:w | C5:w~ | C5:w | r:w | r:w",
+        "second": "r:w | r:w | r:w | r:w | r:w | F4:w | E4:h F4:h | G4:w | F4:h E4:h | F4:q A4:q G4:q F4:q | E4:h F4:h~ | F4:h E4:h | D4:h C4:h~ | C4:w",
+        "third": "r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w | C4:h D4:h | E4:h D4:q C4:q | D4:h C4:h~ | C4:h Bb3:h~ | Bb3:h A3:h | G3:w | r:w | F3:w",
+        "fourth": "F3:w | E3:h F3:h | G3:w | F3:h E3:q F3:q | G3:h C3:h~ | C3:h B2:h | C3:w | r:w | r:w | r:w | C3:w~ | C3:w | B2:h C3:h | D3:w"
+       },
+       "leads": "fourth",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 1,
+        "enters": {
+         "fourth": 0,
+         "third": 24,
+         "second": 40,
+         "first": 60
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "room",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Four voices, but look at how many rests there are. Only in bar 21 do all four sing.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 169, bars 14–22",
+       "voices": {
+        "first": "E4:w | D4:h G4:h~ | G4:h F4:q G4:q | A4:h. B4:q | C5:q B4:q C5:h~ | C5:h Bb4:h | A4:w | G4:w | r:w",
+        "second": "C4:w | B3:w | A3:h D4:h~ | D4:q E4:q F4:h~ | F4:q G4:q A4:q G4:q | F4:h. E4:e D4:e | C4:q A3:q C4:q D4:q | E4:q C4:e D4:e E4:q F4:q | G4:w",
+        "third": "A3:q G3:q E3:q F3:q | G3:w | D3:w | r:w | r:w | D3:w | F3:w | E3:w | D3:w",
+        "fourth": "r:w | r:w | r:w | r:w | r:w | r:w | r:h A2:h | C3:w | B2:w"
+       },
+       "leads": "third",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "enters": {
+         "third": 40,
+         "fourth": 52
+        }
+       },
+       "firstBar": 14
+      }
+     ]
+    },
+    {
+     "id": "full",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s whole fugue in the mode on E. The rests grow fewer towards the end, and from bar 26 all four voices stay together.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 171, bars 1–33",
+       "voices": {
+        "first": "B4:w | C5:h E5:h | D5:h. C5:q | B4:h C5:h~ | C5:q A4:e B4:e C5:h~ | C5:h B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w | r:w | E4:w | F4:h A4:h | G4:h. F4:q | E4:h A4:h~ | A4:h G#4:h | A4:w | r:w | r:w | r:w | r:w | r:w | B4:w | C5:h E5:h | D5:h. C5:q | B4:h C5:q D5:q | G4:w | A4:w | D4:h D5:h~ | D5:h C5:h | B4:q A4:q B4:h~ | B4:h A4:h~ | A4:h G#4:q F#4:q | G#4:w",
+        "second": "r:w | r:w | r:w | E4:w | F4:h A4:h | G4:h. F4:q | E4:q D4:q C4:q B3:e A3:e | B3:w | A3:h B3:q C4:q | D4:w | G3:w | r:w | r:w | r:w | B3:w | C4:h E4:h | D4:h. C4:q | B3:q C4:q D4:h~ | D4:h C4:h | B3:h A3:h | B3:h C4:q D4:q | E4:w | r:h E4:h | F4:h A4:h | G4:h. F4:q | E4:q F4:q G4:h~ | G4:h F#4:h | G4:h D4:h | E4:w~ | E4:w~ | E4:w | E4:w~ | E4:w",
+        "third": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | B3:w | C4:h E4:h | D4:h. C4:q | B3:q C4:q D4:h~ | D4:h C4:q D4:q | E4:w | r:h E3:h | F3:h A3:h | G3:h. F3:q | E3:q F3:q G3:h~ | G3:h F#3:h | G#3:h A3:h~ | A3:h G#3:h | A3:w | r:w | B3:w | C4:h E4:h | D4:h. C4:q | B3:h A3:h | G#3:h A3:h~ | A3:h G#3:h | C4:w | B3:w~ | B3:w",
+        "fourth": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | E3:w | F3:h A3:h | G3:h. F3:q | E3:h D3:q C3:q | D3:h F3:h | G3:w | A3:w | E3:w | A2:w | r:w | B2:w | C3:h E3:h | D3:h. C3:q | B2:h A2:h | E3:w | r:w | r:w | r:w | E3:w | F3:h A3:h | G3:h. F3:q | E3:w~ | E3:w | A2:w | E3:w~ | E3:w"
+       },
+       "leads": "first",
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "whole": true,
+        "enters": {
+         "first": 0,
+         "second": 24,
+         "fourth": 56,
+         "third": 72
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Which voice does the tenor usually follow with its entry?",
+     "answers": [
+      "The soprano",
+      "The bass",
+      "The alto"
+     ],
+     "right": 0,
+     "why": "It sings the same notes an octave lower. In the same way the bass follows the alto."
+    },
+    {
+     "ask": "Fux compares crowded voices to something. What is it?",
+     "answers": [
+      "A choir without a leader",
+      "A person who tries to push through a dense crowd",
+      "A house with too many doors"
+     ],
+     "right": 1,
+     "why": "A voice that is hemmed in between two others can’t move freely."
+    },
+    {
+     "ask": "What helps, if a voice has no room left?",
+     "answers": [
+      "Let it cross the others",
+      "Shorten the theme",
+      "Let a voice rest until it can return with the theme"
+     ],
+     "right": 2,
+     "why": "Or change the plan. Better still, says Fux, is to see it coming."
+    },
+    {
+     "ask": "Where in a fugue do all four voices mostly sing together?",
+     "answers": [
+      "Near the end",
+      "At the beginning",
+      "In every bar"
+     ],
+     "right": 0,
+     "why": "Joseph notices it, and Aloysius agrees: the harmony doesn’t have to be full all the time."
+    }
+   ]
+  },
+  "fugue4-voices": {
+   "title": "Two pairs of voices",
+   "intro": "The third and the fourth voice repeat what the first two did. The theme is coloured.",
+   "rules": [
+    {
+     "rule": "The fourth voice completes the second pair",
+     "id": "fg4-pairs",
+     "text": "In most fugues the tenor takes up the theme as the soprano had it, and the bass as the alto had it. So the first note of the mode and the fifth take turns, and the mode stays clear.",
+     "marks": [
+      "fgStart"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The second voice begins on D and the first answers on A. In bar 7 the fourth voice begins on D as well, and in bar 10 the third on A.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 169, bars 1–15",
+       "voices": {
+        "first": "r:w | r:w | r:w | A4:w | C5:w | B4:w | A4:h Bb4:h | A4:h D5:h~ | D5:h C#5:h | D5:w | r:w | D4:w | F4:w | E4:w | D4:w",
+        "second": "D4:w | F4:w | E4:w | D4:q E4:q F4:q G4:q | A4:q E4:q A4:h~ | A4:h G4:h~ | G4:q F4:q F4:q E4:e D4:e | C4:q D4:e E4:e F4:q D4:q | G4:w | F4:w | E4:w | r:w | r:h A3:h | C4:w | B3:w",
+        "third": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | A3:w | C4:w | B3:w | A3:h D3:h | A3:q G3:q E3:q F3:q | G3:w",
+        "fourth": "r:w | r:w | r:w | r:w | r:w | r:w | D3:w | F3:w | E3:w | D3:q E3:q F3:q G3:q | A3:q E3:q A3:h~ | A3:h G#3:h | A3:w | r:w | r:w"
+       },
+       "leads": "second",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 1,
+        "enters": {
+         "second": 0,
+         "first": 24,
+         "fourth": 48,
+         "third": 72
+        }
+       }
+      },
+      {
+       "good": true,
+       "say": "The first voice begins on B, and the second on E. The fourth voice enters on E, and the third on B.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 171, bars 1–13",
+       "voices": {
+        "first": "B4:w | C5:h E5:h | D5:h. C5:q | B4:h C5:h~ | C5:q A4:e B4:e C5:h~ | C5:h B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w | r:w | E4:w | F4:h A4:h | G4:w",
+        "second": "r:w | r:w | r:w | E4:w | F4:h A4:h | G4:h. F4:q | E4:q D4:q C4:q B3:e A3:e | B3:w | A3:h B3:q C4:q | D4:w | G3:w | r:w | r:w",
+        "third": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | B3:w | C4:h E4:h | D4:h. C4:q | B3:w",
+        "fourth": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | E3:w | F3:h A3:h | G3:h. F3:q | E3:h D3:q C3:q | D3:h F3:h | G3:w"
+       },
+       "leads": "first",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 1,
+        "enters": {
+         "first": 0,
+         "second": 24,
+         "fourth": 56,
+         "third": 72
+        }
+       }
+      },
+      {
+       "good": false,
+       "say": "We let the third voice begin on D. The theme has the same steps there, but D doesn’t belong to the frame of this mode.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 171, bars 1–13. One note changed.",
+       "voices": {
+        "first": "B4:w | C5:h E5:h | D5:h. C5:q | B4:h C5:h~ | C5:q A4:e B4:e C5:h~ | C5:h B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w | r:w | E4:w | F4:h A4:h | G4:w",
+        "second": "r:w | r:w | r:w | E4:w | F4:h A4:h | G4:h. F4:q | E4:q D4:q C4:q B3:e A3:e | B3:w | A3:h B3:q C4:q | D4:w | G3:w | r:w | r:w",
+        "third": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | r:w | D4:w | C4:h E4:h | D4:h. C4:q | B3:w",
+        "fourth": "r:w | r:w | r:w | r:w | r:w | r:w | r:w | E3:w | F3:h A3:h | G3:h. F3:q | E3:h D3:q C3:q | D3:h F3:h | G3:w"
+       },
+       "leads": "first",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 1,
+        "enters": {
+         "first": 0,
+         "second": 24,
+         "fourth": 56,
+         "third": 72
+        }
+       },
+       "bars": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Every entry has the whole theme",
+     "id": "fg4-theme",
+     "text": "With three voices around it a theme is easily lost. Keep its steps and its rhythm in the first round, and let the other voices make way.",
+     "marks": [
+      "fgStep",
+      "fgTone",
+      "fgRhythm"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The first voice has the theme from the middle of bar 8. The others hold long notes or rest.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 172, bars 4–15",
+       "voices": {
+        "first": "r:w | r:w | r:w | r:w | r:h C5:h | B4:h C5:h | D5:w | C5:w~ | C5:w | r:w | r:w | r:w",
+        "second": "r:w | r:w | F4:w | E4:h F4:h | G4:w | F4:h E4:h | F4:q A4:q G4:q F4:q | E4:h F4:h~ | F4:h E4:h | D4:h C4:h~ | C4:h B3:h | C4:w",
+        "third": "C4:w | B3:h C4:h | D4:w | C4:h D4:h | E4:h D4:q C4:q | D4:h C4:h~ | C4:h Bb3:h~ | Bb3:h A3:h | G3:w | r:w | F3:w | E3:w",
+        "fourth": "F3:h E3:q F3:q | G3:h C3:h~ | C3:h B2:h | C3:w | r:w | r:w | r:w | C3:w~ | C3:w | B2:h C3:h | D3:w | C3:w"
+       },
+       "leads": "third",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "enters": {
+         "third": 0,
+         "second": 16,
+         "first": 36
+        }
+       },
+       "firstBar": 4
+      },
+      {
+       "good": false,
+       "say": "In bar 13 the theme of the third voice should come down to B. It falls to G, and its ending is gone.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 171, bars 4–13. One note changed.",
+       "voices": {
+        "first": "B4:h C5:h~ | C5:q A4:e B4:e C5:h~ | C5:h B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w | r:w | E4:w | F4:h A4:h | G4:w",
+        "second": "E4:w | F4:h A4:h | G4:h. F4:q | E4:q D4:q C4:q B3:e A3:e | B3:w | A3:h B3:q C4:q | D4:w | G3:w | r:w | r:w",
+        "third": "r:w | r:w | r:w | r:w | r:w | r:w | B3:w | C4:h E4:h | D4:h. C4:q | G3:w",
+        "fourth": "r:w | r:w | r:w | r:w | E3:w | F3:h A3:h | G3:h. F3:q | E3:h D3:q C3:q | D3:h F3:h | G3:w"
+       },
+       "leads": "second",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 2,
+        "enters": {
+         "second": 0,
+         "fourth": 32,
+         "third": 48
+        }
+       },
+       "firstBar": 4,
+       "bars": [
+        13
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fugue4-room": {
+   "title": "A voice needs room to move",
+   "intro": "Four voices have to share about three octaves. These rules keep them out of each other’s way.",
+   "rules": [
+    {
+     "rule": "Let a voice rest when it gets crowded",
+     "id": "fg4-crowd",
+     "text": "A voice between two others that are close to it can neither rise nor fall. Silence one of them until it can come back with the theme. Fux adds that it is better to see such a place coming than to repair it.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "All four voices are busy in bar 21. Then the first voice rests for three bars, the third and fourth follow in bar 26, and the lowest returns in bar 28.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 169, bars 21–28",
+       "voices": {
+        "first": "G4:w | r:w | r:w | r:w | A4:h C5:h~ | C5:h B4:h | A4:h D5:h~ | D5:w",
+        "second": "E4:q C4:e D4:e E4:q F4:q | G4:q D4:h E4:q | F4:h E4:h | r:h D4:h | F4:h E4:h | F4:h G4:h~ | G4:h F4:h~ | F4:w",
+        "third": "E3:w | D3:h D4:h~ | D4:h C4:h | Bb3:w | C4:w | r:w | r:w | r:w",
+        "fourth": "C3:w | B2:w | A2:h A3:h~ | A3:h G3:h | F3:w | r:w | r:w | D3:w"
+       },
+       "leads": "first",
+       "part": true,
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "enters": {
+         "first": 32,
+         "fourth": 56
+        }
+       },
+       "firstBar": 21
+      },
+      {
+       "good": true,
+       "say": "After the close on A only one voice goes on. Fux begins again from nothing and builds up to four.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 172, bars 26–34",
+       "voices": {
+        "first": "A4:w | r:w | C5:w | B4:h C5:h | D5:w | C5:h D5:h | E5:w | D5:h E5:h | A4:w",
+        "second": "E4:w | F4:w | E4:h F4:h | G4:w | F4:h G4:h | A4:w | G4:w | r:w | F4:w",
+        "third": "A3:w | r:w | r:w | r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w",
+        "fourth": "A2:w | r:w | r:w | r:w | r:w | F3:w | E3:h F3:h | G3:h C3:h~ | C3:w"
+       },
+       "leads": "second",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "enters": {
+         "second": 8,
+         "first": 16,
+         "third": 48
+        }
+       },
+       "firstBar": 26
+      }
+     ]
+    },
+    {
+     "rule": "Come back with the theme",
+     "id": "fg4-idle",
+     "text": "The rule for rests is the same as with three voices. A voice that was silent brings the theme.",
+     "marks": [
+      "fgIdle"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The first voice has been silent for five bars. In bar 22 it returns with the theme on B.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 171, bars 16–23",
+       "voices": {
+        "first": "A4:w | r:w | r:w | r:w | r:w | r:w | B4:w | C5:w",
+        "second": "C4:h E4:h | D4:h. C4:q | B3:q C4:q D4:h~ | D4:h C4:h | B3:h A3:h | B3:h C4:q D4:q | E4:w | r:w",
+        "third": "r:h E3:h | F3:h A3:h | G3:h. F3:q | E3:q F3:q G3:h~ | G3:h F#3:h | G#3:h A3:h~ | A3:h G#3:h | A3:w",
+        "fourth": "A2:w | r:w | B2:w | C3:h E3:h | D3:h. C3:q | B2:h A2:h | E3:w | r:w"
+       },
+       "leads": "third",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 2,
+        "enters": {
+         "third": 4,
+         "fourth": 16
+        }
+       },
+       "firstBar": 16
+      },
+      {
+       "good": false,
+       "say": "In bar 11 the first voice comes back after one bar, but it turns away from the theme.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 171, bars 9–18. One note changed.",
+       "voices": {
+        "first": "A4:w | r:w | G4:w | F4:h A4:h | G4:h. F4:q | E4:h A4:h~ | A4:h G#4:h | A4:w | r:w | r:w",
+        "second": "A3:h B3:q C4:q | D4:w | G3:w | r:w | r:w | r:w | B3:w | C4:h E4:h | D4:h. C4:q | B3:w",
+        "third": "r:w | B3:w | C4:h E4:h | D4:h. C4:q | B3:q C4:q D4:h~ | D4:h C4:q D4:q | E4:w | r:h E3:h | F3:h A3:h | G3:w",
+        "fourth": "F3:h A3:h | G3:h. F3:q | E3:h D3:q C3:q | D3:h F3:h | G3:w | A3:w | E3:w | A2:w | r:w | B2:w"
+       },
+       "leads": "third",
+       "part": true,
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 2,
+        "enters": {
+         "third": 8,
+         "second": 48,
+         "fourth": 72
+        }
+       },
+       "firstBar": 9,
+       "bars": [
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "Give each voice its share",
+     "id": "fg4-share",
+     "text": "Don’t favour one voice at the expense of the others. Each of them should have the theme, and each of them should have a rest.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "Follow the theme: it is in the first voice in bar 15, in the second in bar 18, and in the first again in bar 19.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 172, bars 13–26",
+       "voices": {
+        "first": "r:w | r:w | r:h F4:h | E4:h F4:h | G4:w | F4:w | r:h C5:h | B4:h C5:h | D5:w~ | D5:h C5:h | B4:q A4:q B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w",
+        "second": "D4:h C4:h~ | C4:h B3:h | C4:w | r:w | r:w | C4:w | B3:h C4:h | D4:h C4:h~ | C4:h B3:h | E4:w~ | E4:w~ | E4:w~ | E4:w~ | E4:w",
+        "third": "r:w | F3:w | E3:h F3:h | G3:h F3:h~ | F3:h E3:h | F3:q G3:q A3:q F3:q | G3:w | F3:h G3:h | A3:h G3:h~ | G3:h A3:h~ | A3:h G#3:h | C4:h. B3:e A3:e | B3:w | A3:w",
+        "fourth": "B2:h C3:h | D3:w | C3:h C4:h | Bb3:h A3:h | Bb3:w | A3:q G3:q F3:h~ | F3:h E3:h | D3:h E3:h | F3:h G3:h | C3:h. D3:q | E3:w~ | E3:w~ | E3:w | A2:w"
+       },
+       "leads": "first",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "enters": {
+         "first": 20,
+         "second": 40
+        }
+       },
+       "firstBar": 13
+      }
+     ]
+    }
+   ]
+  },
+  "fugue4-full": {
+   "title": "Fullness grows towards the end",
+   "intro": "You don’t need all four voices all the time. Keep them for the place where they make the greatest effect.",
+   "rules": [
+    {
+     "rule": "All four near the end",
+     "id": "fg4-together",
+     "text": "Joseph asks why the four voices so rarely sing together, except near the end. It isn’t required that the harmony is always full, says his teacher. While some voices are active, another rests, and takes up the theme again.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The last entries come in bars 25, 28 and 29. From there to the end nobody rests.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 169, bars 25–34",
+       "voices": {
+        "first": "A4:h C5:h~ | C5:h B4:h | A4:h D5:h~ | D5:h C5:q B4:q | A4:h G4:h | A4:h B4:h | C#5:q A4:q D5:h~ | D5:h C#5:q B4:q | C#5:w | D5:w",
+        "second": "F4:h E4:h | F4:h G4:h~ | G4:h F4:h~ | F4:q D4:q A3:q B3:q | C4:q D4:q E4:q C4:q | F4:h E4:q D4:q | E4:h F4:h | E4:w~ | E4:w | D4:w",
+        "third": "C4:w | r:w | r:w | r:w | A3:h C4:h~ | C4:h B3:h | A3:w~ | A3:w~ | A3:w | A3:w",
+        "fourth": "F3:w | r:w | r:w | D3:h F3:h~ | F3:h E3:h | D3:h G3:h~ | G3:q F3:q E3:q D3:q | A3:w | A2:w | D3:w"
+       },
+       "leads": "first",
+       "final": "D",
+       "fugue": {
+        "theme": "D4:w F4:w E4:w D4:h",
+        "answer": "A4:w C5:w B4:w A4:h",
+        "round": 2,
+        "last": true,
+        "enters": {
+         "first": 0,
+         "fourth": 24,
+         "third": 32
+        }
+       },
+       "firstBar": 25
+      }
+     ]
+    },
+    {
+     "rule": "Watch each pair of voices",
+     "id": "fg4-parallel",
+     "text": "Four voices make six pairs, and none of them may go in parallel fifths or octaves. Held notes help you here too. Between two inner voices, or an inner and an outer one, a hidden fifth or octave can’t always be avoided.",
+     "marks": [
+      "imParallel"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "The second voice holds E for five bars, while the others move around it.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 172, bars 20–26",
+       "voices": {
+        "first": "B4:h C5:h | D5:w~ | D5:h C5:h | B4:q A4:q B4:h~ | B4:h A4:h~ | A4:h G#4:h | A4:w",
+        "second": "D4:h C4:h~ | C4:h B3:h | E4:w~ | E4:w~ | E4:w~ | E4:w~ | E4:w",
+        "third": "F3:h G3:h | A3:h G3:h~ | G3:h A3:h~ | A3:h G#3:h | C4:h. B3:e A3:e | B3:w | A3:w",
+        "fourth": "D3:h E3:h | F3:h G3:h | C3:h. D3:q | E3:w~ | E3:w~ | E3:w | A2:w"
+       },
+       "leads": "first",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "enters": {}
+       },
+       "firstBar": 20
+      },
+      {
+       "good": false,
+       "say": "We changed the first note of bar 31 in the second voice. Now the two upper voices go from one fifth to the next.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 172, bars 28–34. One note changed.",
+       "voices": {
+        "first": "C5:w | B4:h C5:h | D5:w | C5:h D5:h | E5:w | D5:h E5:h | A4:w",
+        "second": "E4:h F4:h | G4:w | F4:h G4:h | F4:w | G4:w | r:w | F4:w",
+        "third": "r:w | r:w | r:w | r:w | C4:w | B3:h C4:h | D4:w",
+        "fourth": "r:w | r:w | r:w | F3:w | E3:h F3:h | G3:h C3:h~ | C3:w"
+       },
+       "leads": "first",
+       "part": true,
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "enters": {
+         "first": 0,
+         "third": 32
+        }
+       },
+       "firstBar": 28,
+       "bars": [
+        31
+       ]
+      }
+     ]
+    },
+    {
+     "rule": "The last chord",
+     "id": "fg4-end",
+     "text": "It has the first note of the mode in the lowest voice, and above it octave, fifth and major third. One voice leads up into it by a half step, and in the mode on E the G becomes G♯.",
+     "marks": [
+      "fgLead",
+      "fgEnd",
+      "fgClose"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "E goes up to F in the second voice. The third has the A, so the chord is full.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 172, bars 33–39",
+       "voices": {
+        "first": "D5:h E5:h | A4:h D5:h | r:h F4:h | E4:h F4:h | G4:w~ | G4:w | F4:w",
+        "second": "r:w | F4:w | E4:h F4:h | G4:h F4:h~ | F4:h E4:q D4:q | E4:w | F4:w",
+        "third": "B3:h C4:h | D4:w | C4:w | Bb3:h A3:h | D4:w | C4:h. Bb3:q | A3:w",
+        "fourth": "G3:h C3:h~ | C3:h Bb2:h~ | Bb2:h A2:h | G2:h D3:q C3:q | Bb2:w | C3:w | F2:w"
+       },
+       "leads": "first",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "last": true,
+        "enters": {}
+       },
+       "firstBar": 33
+      },
+      {
+       "good": true,
+       "say": "The close in the mode on E. Three voices hold their notes while the first one plays around the G♯.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 171, bars 28–33",
+       "voices": {
+        "first": "D4:h D5:h~ | D5:h C5:h | B4:q A4:q B4:h~ | B4:h A4:h~ | A4:h G#4:q F#4:q | G#4:w",
+        "second": "G4:h D4:h | E4:w~ | E4:w~ | E4:w | E4:w~ | E4:w",
+        "third": "B3:h A3:h | G#3:h A3:h~ | A3:h G#3:h | C4:w | B3:w~ | B3:w",
+        "fourth": "G3:h. F3:q | E3:w~ | E3:w | A2:w | E3:w~ | E3:w"
+       },
+       "leads": "first",
+       "final": "E",
+       "fugue": {
+        "theme": "B4:w C5:h E5:h D5:h. C5:q B4:q",
+        "answer": "E4:w F4:h A4:h G4:h. F4:q E4:q",
+        "round": 2,
+        "last": true,
+        "enters": {}
+       },
+       "firstBar": 28
+      },
+      {
+       "good": false,
+       "say": "Without the step from E to F the piece ends, but nothing led there.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 172, bars 33–39. One note changed.",
+       "voices": {
+        "first": "D5:h E5:h | A4:h D5:h | r:h F4:h | E4:h F4:h | G4:w~ | G4:w | F4:w",
+        "second": "r:w | F4:w | E4:h F4:h | G4:h F4:h~ | F4:h E4:q D4:q | A4:w | F4:w",
+        "third": "B3:h C4:h | D4:w | C4:w | Bb3:h A3:h | D4:w | C4:h. Bb3:q | A3:w",
+        "fourth": "G3:h C3:h~ | C3:h Bb2:h~ | Bb2:h A2:h | G2:h D3:q C3:q | Bb2:w | C3:w | F2:w"
+       },
+       "leads": "first",
+       "final": "F",
+       "fugue": {
+        "theme": "F3:w E3:h F3:h G3:w F3:h",
+        "answer": "C4:w B3:h C4:h D4:w C4:h",
+        "round": 2,
+        "last": true,
+        "enters": {}
+       },
+       "firstBar": 33,
+       "bars": [
+        39
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fugue4-rules": {
+   "title": "All the rules together",
+   "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples, and what you learned with three voices still holds.",
+   "list": true
+  },
+  "fugue4-more": {
+   "title": "Further practice",
+   "intro": "Fux gives examples in three modes and leaves the others to you.",
+   "groups": {
+    "voice": "Write one voice of a passage",
+    "all": "Write all four voices of a passage",
     "whole": "Write a whole fugue",
     "mistakes": "Find the mistakes"
    }

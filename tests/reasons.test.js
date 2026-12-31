@@ -5,13 +5,14 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { makeDrill, allFound, guessBar, guessReason, showNext } from '../js/drills.js';
 import { trueReasons, nearMiss, choicesHere } from '../js/reasons.js';
-import { roundOf } from '../js/fugue.js';
+import { roundOf, partOf } from '../js/fugue.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL('../content/' + path, import.meta.url)));
 const all = readdirSync(new URL('../content/exercises', import.meta.url)).filter((f) => f.endsWith('.json')).flatMap((f) => {
   const data = read('exercises/' + f);
   if (data.tunes) return data.exercises.map((e) => ({ ...e, notes: data.tunes[e.tune] }));
   if (data[0]?.rounds) return data.flatMap((piece) => piece.rounds.map((_, i) => roundOf(piece, i + 1))); // fugues
+  if (data[0]?.parts) return data.flatMap((piece) => piece.parts.map((_, i) => partOf(piece, i + 1)));
   return Array.isArray(data) ? data : [];
 });
 const drill = (id) => makeDrill(all.find((e) => e.id === id), all);
