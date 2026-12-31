@@ -5,6 +5,8 @@
 - A wide score now moves a bar earlier and glides, with part of the previous bar still in view.
 - In real music now asks one question at a time, with a Next button that clears the colours.
 - In real music for three voices (Palestrina and Byrd) and four voices (Palestrina and Victoria).
+- Voice swapping: Ideas and Rules are rewritten, with why each rule holds.
+- In real music now also follows imitation (Bach’s Invention 1) and voice swapping (Invention 6).
 - First species now has a piece of your own, with guidance in Practice and without it in Test: a cantus firmus, new or one you wrote before, and a second voice.
 - Your work, a new page, keeps the melodies and pieces you wrote, to play, name, continue or save.
 - Cantus firmus and first species have fewer exercises on the main path. The others are under Further practice.
