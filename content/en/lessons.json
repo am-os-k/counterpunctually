@@ -12356,7 +12356,7 @@
     {
      "rule": "Hidden fifths and octaves, as far as possible",
      "id": "quartet-hidden",
-     "text": "Fux goes the same way into a fifth or octave 30 times in his eleven answers. When the lowest voice takes part, it is the one that leaps, and the other voice moves a third at most. So the checker never calls it a mistake. It asks you to look again when the lowest voice doesn’t leap, when both voices leap, or when the outer voices do it without a step.",
+     "text": "Fux goes the same way into a fifth or octave 30 times in his eleven answers. When the lowest voice takes part, it is the one that leaps, and the other voice moves a third at most. So the checker never calls it a mistake. It asks you to look again when the lowest voice doesn’t leap, when the outer voices do it, because they are heard best, and when both voices leap.",
      "marks": [
       "quartetHidden",
       "quartetHiddenExcused",
