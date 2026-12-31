@@ -6,11 +6,16 @@ import { CELLS, restSizes } from './rhythm.js';
 const SVG = 'http://www.w3.org/2000/svg';
 // All sizes are in VexFlow's units, where two staff lines are 10 apart.
 const CLEF_WIDTH = 46; // and more when there is a key signature
-const KEYS = { '-3': 'Eb', '-2': 'Bb', '-1': 'F', 1: 'G', 2: 'D', 3: 'A' }; // the major key with that signature
+const KEYS = { '-3': 'Eb', '-2': 'Bb', '-1': 'F', 1: 'G', 2: 'D', 3: 'A', 4: 'E' }; // the major key with that signature
 const MIN_BAR = 58;
-const DURATION = { 1.5: 'wd', 1: 'w', 0.75: 'hd', 0.5: 'h', 0.375: 'qd', 0.25: 'q', 0.1875: '8d', 0.125: '8', 0.0625: '16' };
+const DURATION = { 1.5: 'wd', 1: 'w', 0.75: 'hd', 0.5: 'h', 0.375: 'qd', 0.25: 'q', 0.1875: '8d', 0.125: '8', 0.0625: '16', 0.03125: '32' };
 const DOTTED = [1.5, 0.75, 0.375, 0.1875];
 const TOP_LINE_STEP = { treble: 38, bass: 26 }; // F5 and A3
+
+const CLEF_STEPS = TOP_LINE_STEP.treble - TOP_LINE_STEP.bass;
+// In a score with short notes: the room after a bar line, for a new clef before one, for a sign before a note, and from a note to the next one.
+const LEAD = 12, SMALL_CLEF = 20, SIGN_ROOM = 10;
+const roomFor = (length) => 13 + 85 * Math.max(0, length - 0.03125) ** 0.8;
 
 const OVER_CLEF = { treble: 19, bass: 6 }, UNDER_CLEF = { treble: 17, bass: 2 }; // how far a clef and a bit of air reach outside the staff
 
@@ -22,6 +27,11 @@ const make = (tag, attributes, text) => {
 };
 
 const vexKey = (n) => `${n.name[0].toLowerCase()}${n.name.slice(1, -1)}/${n.name.slice(-1)}`;
+
+// turns: { 9: "treble", 13: "bass" } are the bars, counted from 0, where a staff changes its clef.
+export const clefIn = (bar, clef, turns = {}) => turns[Object.keys(turns).map(Number).filter((b) => b <= bar).at(-1)] ?? clef;
+// The step that would stand at the same height in the first clef of the staff.
+export const stepAs = (step, bar, clef, turns) => step + ({ treble: 0, bass: CLEF_STEPS }[clefIn(bar, clef, turns)] - { treble: 0, bass: CLEF_STEPS }[clef]);
 
 export class Score {
   constructor(box) {
@@ -42,6 +52,9 @@ export class Score {
   // clock: { span, begin, end } for bars that aren't one whole note, or a line that begins with an upbeat. "span" is the length
   // of a bar, and "begin" and "end" say when the line does, in whole notes from the beginning of the first bar.
   // measures: when each bar begins, and at the end when the last one is over, for a piece in which not all bars are equally long.
+  // Where a piece with "measures" has notes shorter than an eighth, it is "fine": each bar is as wide
+  // as its notes need, and the short notes of each beat share a beam.
+  // Its rests stand as they are written.
   // figures: what stands under the lowest staff, { bar, at, figures: [{ number, alter, alone }] }[]. pause: a fermata on the last note.
   // names: whose line each staff has, from the top down, in one or two short lines each: ["Cantus", "firmus"]. They stand over the clef.
   // selected: the place in the line that you are in. moment: something else to play from, { bar, at, length }, also where only another voice
@@ -56,7 +69,9 @@ export class Score {
     const count = this.slots.at(-1).bar + 1;
     this.clock = picture.clock ?? { span: 1, begin: 0, end: picture.measures?.at(-1) ?? count };
     const bars = this.clock.end - this.clock.begin; // in whole notes, which is the same unless there is a clock
-    this.shortest = picture.mixed ? 0.25 : Math.min(...this.slots.map((s) => s.length));
+    const least = Math.min(...this.slots.map((s) => s.length));
+    this.fine = Boolean(picture.measures) && least < 0.125;
+    this.shortest = this.fine ? least : picture.mixed ? 0.25 : Math.min(...this.slots.map((s) => s.length));
     const perBar = Math.round(1 / this.shortest);
     this.arrange();
     const signature = picture.signature ?? 0;
@@ -65,7 +80,11 @@ export class Score {
     this.scale = this.box.clientWidth < 700 ? 1.12 : !picture.cantus ? 1.4 : innerHeight < 880 ? 1.2 : 1.4; // smaller on low laptop screens
     let minBar = picture.tight ? 60 : picture.clock ? 160 : picture.mixed ? 148 : perBar > 2 ? 32 * perBar : perBar > 1 ? 37 * perBar : MIN_BAR;
     const small = picture.tight ? 56 : picture.clock ? 150 : picture.mixed ? 126 : perBar > 2 ? 30 * perBar : perBar > 1 ? 32 * perBar : 46;
-    if (picture.fit && (this.box.clientWidth >= 500 || this.box.clientWidth >= this.clefWidth + small * bars + 2)) { // an example is small enough to be seen whole, unless a long line would get too small to read
+    if (this.fine) {
+      const all = this.box.clientWidth / (this.clefWidth + this.spread(count, 0) + 2); // a few bars get a little smaller to be seen whole
+      this.scale = Math.min(this.box.clientWidth < 700 ? 1.05 : 1.2, all < 0.84 ? 2 : all);
+    }
+    if (picture.fit && !this.fine && (this.box.clientWidth >= 500 || this.box.clientWidth >= this.clefWidth + small * bars + 2)) { // an example is small enough to be seen whole, unless a long line would get too small to read
       minBar = small;
       this.scale = Math.min(this.scale, Math.max(0.85, this.box.clientWidth / (this.clefWidth + minBar * bars + 2)));
     }
@@ -79,6 +98,7 @@ export class Score {
       this.scale = Math.min(1.4, this.box.clientHeight / this.height, Math.max(1, whole));
     }
     const room = this.box.clientWidth / this.scale;
+    if (this.fine) minBar = this.spread(count, room - this.clefWidth - 2) / bars;
     this.bar = Math.max(minBar, (room - this.clefWidth - 2) / bars);
     const width = this.clefWidth + this.bar * bars + 2;
 
@@ -112,13 +132,15 @@ export class Score {
     }
 
     const whole = Array.from({ length: count }, (_, bar) => ({ bar, at: 0, length: 1 }));
-    for (const { top, notes, clef, from, slots = from === undefined ? whole : this.slots, ties, classes } of this.staves) {
+    for (const { top, notes, clef, from, slots = from === undefined ? whole : this.slots, ties, classes, turns } of this.staves) {
       const own = from !== undefined;
       for (let i = 0; i < count; i++) {
         const x = i === 0 ? 1 : this.left(i);
         const stave = new Stave(x, top - 40, i === 0 ? this.widthOf(0) + this.clefWidth - 1 : this.widthOf(i));
         stave.setStyle({ strokeStyle: lines, fillStyle: ink });
+        const here = clefIn(i, clef, turns);
         if (i === 0) stave.addClef(clef);
+        if (turns?.[i + 1]) stave.addEndClef(turns[i + 1], 'small');
         if (i === 0 && signature) stave.addKeySignature(KEYS[signature]);
         if (i === count - 1) stave.setEndBarType(picture.clock ? 2 : 3);
         stave.setContext(context).draw();
@@ -126,9 +148,9 @@ export class Score {
         for (const [k, slot] of slots.entries()) if (slot.bar === i) {
           const n = notes[k], held = own ? picture.ties?.[from + k] : ties?.[k];
           if (n) {
-            const sign = held ? false : n.alter !== (signs[n.step] ?? keyAlter(signature, n.step)) || n.alter !== keyAlter(signature, n.step);
+            const sign = held ? false : n.alter !== (signs[n.step] ?? keyAlter(signature, n.step)) || (!this.fine && n.alter !== keyAlter(signature, n.step)); // in long notes a sign is repeated, in short ones it holds for the bar
             if (!held) signs[n.step] = n.alter;
-            drawn.push({ slot, ...this.makeNote(n, { slot, kind: own ? picture.noteClass[from + k] : classes?.[k], sign, clef, colours, ink }) });
+            drawn.push({ slot, ...this.makeNote(n, { slot, kind: own ? picture.noteClass[from + k] : classes?.[k], sign, clef: here, colours, ink }) });
           }
         }
         const beams = this.beamed(drawn);
@@ -138,7 +160,7 @@ export class Score {
           context.closeGroup();
         }
         beams.forEach((beam) => beam.setContext(context).setStyle({ fillStyle: ink, strokeStyle: ink }).draw());
-        for (const slot of this.rests(slots, i)) this.drawRest({ stave, clef, context, ink, length: slot.length, slot });
+        for (const slot of this.rests(slots, i)) this.drawRest({ stave, clef: here, context, ink, length: slot.length, slot });
       }
     }
 
@@ -150,7 +172,7 @@ export class Score {
     const upbeat = this.clock.begin > 0 ? 1 : 0; // that bar has no number
     for (let i = upbeat; i < count; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + (picture.firstBar ?? 1) - upbeat));
     // Where the time changes: how many half notes a bar has now.
-    for (let i = 1; i < count; i++) if (picture.measures && this.widthOf(i) !== this.widthOf(i - 1)) front.append(make('text', { x: this.left(i) + 30, y: 11, class: 'label bar-number' }, `${2 * (picture.measures[i + 1] - picture.measures[i])}/2`));
+    for (let i = 1; i < count; i++) if (picture.measures && this.lengthOf(i) !== this.lengthOf(i - 1)) front.append(make('text', { x: this.left(i) + 30, y: 11, class: 'label bar-number' }, `${2 * (picture.measures[i + 1] - picture.measures[i])}/2`));
     for (const { name, top, clef } of this.staves) name?.forEach((word, k) => front.append(make('text', { x: 3, y: top - OVER_CLEF[clef] - 11 * (name.length - 1 - k), class: 'label voice-name' }, word)));
     if (picture.pause) front.append(this.fermata());
     (picture.figures ?? []).forEach((f) => f.figures.forEach((figure, k) => front.append(this.figure(figure, this.at({ ...f, length: 0.25 }), this.figureY + 14 * k))));
@@ -184,15 +206,23 @@ export class Score {
     vexNote.setStyle({ fillStyle: own_colour, strokeStyle: own_colour });
     vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
     if (variable) vexNote.setFlagStyle?.({ fillStyle: own_colour, strokeStyle: own_colour });
-    if (sign) vexNote.addModifier(new Accidental({ 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
+    if (sign) vexNote.addModifier(new Accidental({ 2: '##', 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
+    if (slot.sign) vexNote.addModifier(new window.VexFlow.Ornament({ '^': 'mordent', _: 'mordentInverted' }[slot.sign]), 0);
     if (DOTTED.includes(slot.length)) Dot.buildAndAttach([vexNote]);
     return { vexNote, kind };
   }
 
-  // In a chorale the short notes of one beat share a beam. Call this before they are drawn, so that they lose their flags.
+  // In a chorale, and where notes are very short, the short notes of one beat share a beam. In a bar of three eighths that is the whole bar. Call this before they are drawn, so that they lose their flags.
   beamed(drawn) {
-    if (!this.picture.clock) return [];
-    const beats = Object.values(Object.groupBy(drawn.filter(({ slot }) => slot.length < 0.25), ({ slot }) => Math.floor(slot.at * 4)));
+    if (!this.picture.clock && !this.fine) return [];
+    const beat = this.fine && drawn.length && this.lengthOf(drawn[0].slot.bar) === 0.375 ? 0.375 : 0.25;
+    let group = 0;
+    const short = drawn.filter(({ slot }) => slot.length < 0.25), beats = [];
+    short.forEach((d, k) => {
+      const before = short[k - 1]?.slot;
+      if (!before || Math.floor(before.at / beat) !== Math.floor(d.slot.at / beat) || (this.fine && before.at + before.length !== d.slot.at)) beats[group++] = [];
+      beats[group - 1].push(d);
+    });
     return beats.filter((notes) => notes.length > 1).map((notes) => new window.VexFlow.Beam(notes.map((d) => d.vexNote), true));
   }
 
@@ -218,6 +248,7 @@ export class Score {
       const opening = [1, 0.5, 0.25, 0.125].flatMap((length) => (at + length <= before ? [{ bar, at: (at += length) - length, length }] : []));
       return [...opening, ...alone];
     }
+    if (this.fine) return alone;
     const spans = [];
     for (const { at, length } of [...(before ? [{ at: 0, length: before }] : []), ...alone]) {
       if (spans.at(-1)?.end === at) spans.at(-1).end = at + length;
@@ -235,7 +266,7 @@ export class Score {
     const rest = new window.VexFlow.StaveNote({ keys: [length === 1 ? above : middle], duration: DURATION[length] + 'r', clef });
     rest.setStyle({ fillStyle: ink, strokeStyle: ink });
     if (DOTTED.includes(length)) window.VexFlow.Dot.buildAndAttach([rest]);
-    this.place(rest, stave, (length === 1 ? this.timeX(slot.bar, slot.at) + this.bar / 2 : this.at(slot)) - 6, context);
+    this.place(rest, stave, (length === 1 ? this.timeX(slot.bar, slot.at) + this.lengthOf(slot.bar) * this.bar / 2 : this.at(slot)) - 6, context);
   }
 
   // VexFlow would space the notes itself. Here each one gets its own place.
@@ -264,7 +295,7 @@ export class Score {
     const nameRoom = ({ name, clef }) => (name ? OVER_CLEF[clef] + 11 * name.length : 0);
     // Four staves stand close together, and closer still where no intervals are written between them.
     const four = staves.length > 3, bare = four && !this.picture.rows?.length;
-    let top = Math.max(four ? 32 : 40, nameRoom(staves[0]), 28 + over(staves[0])) + (this.picture.pause ? 10 : 0);
+    let top = Math.max(four ? 32 : 40, nameRoom(staves[0]), 28 + over(staves[0])) + (this.picture.pause ? 10 : this.fine ? 16 : 0);
     this.labelYs = [];
     this.staves = staves.map((staff, k) => {
       if (k) {
@@ -279,7 +310,7 @@ export class Score {
     if (staves.length === 1) { // the names of the leaps stand under the only staff
       this.labelY = top + 40 + Math.max(24, 20 + under(staves[0]));
       this.height = this.labelY + 10;
-    } else this.height = top + 40 + Math.max(18, (this.picture.ties ? 17 : 12) + under(staves.at(-1)));
+    } else this.height = top + 40 + Math.max(18, (this.picture.ties ? 17 : 12) + under(staves.at(-1))) + (this.fine ? 22 : 0); // room for beams
     if (this.picture.figures) {
       this.figureY = this.height + 8;
       this.height += 16 + 14 * (Math.max(1, ...this.picture.figures.map((f) => f.figures.length)) - 1);
@@ -288,14 +319,64 @@ export class Score {
 
   // "bar" is the width of a whole note.
   startOf(i) { return this.picture.measures?.[i] ?? i * this.clock.span; }
-  left(i) { return this.clefWidth + Math.max(0, this.startOf(i) - this.clock.begin) * this.bar; }
-  widthOf(i) { return (Math.min(this.clock.end, this.startOf(i + 1)) - Math.max(this.clock.begin, this.startOf(i))) * this.bar; }
+  left(i) {
+    if (this.fine) return this.clefWidth + this.grid[i].left;
+    return this.clefWidth + Math.max(0, this.startOf(i) - this.clock.begin) * this.bar;
+  }
+  // Where each moment stands in a bar with short notes: this.grid[bar] = { width, spots: [{ at, x }] }, with the end of the bar as the last spot.
+  // Long notes get less room than their length asks for. Returns the width of all bars together.
+  spread(count, room) {
+    const { measures, signature = 0 } = this.picture;
+    this.grid = Array.from({ length: count }, (_, bar) => {
+      const span = measures[bar + 1] - measures[bar], signed = new Set(), moments = new Set([0]);
+      for (const { notes, slots, from } of this.staves) {
+        const signs = {};
+        slots.forEach((s, k) => {
+          if (s.bar !== bar) return;
+          moments.add(s.at);
+          const n = this.picture.ties?.[from + k] ? null : notes[k];
+          if (n && n.alter !== (signs[n.step] ?? keyAlter(signature, n.step))) signed.add(s.at);
+          if (n) signs[n.step] = n.alter;
+        });
+      }
+      const begins = [...moments].sort((a, b) => a - b);
+      let x = LEAD;
+      const spots = begins.map((at, k) => {
+        const here = x += signed.has(at) ? SIGN_ROOM : 0;
+        x += roomFor((begins[k + 1] ?? span) - at);
+        return { at, x: here };
+      });
+      return { spots: [...spots, { at: span, x }], width: x + (this.staves.some((s) => s.turns?.[bar + 1]) ? SMALL_CLEF : 0) };
+    });
+    const total = this.grid.reduce((sum, { width }) => sum + width, 0), stretch = Math.max(1, room / total);
+    let left = 0;
+    for (const bar of this.grid) {
+      bar.width *= stretch;
+      bar.left = left;
+      left += bar.width;
+      for (const spot of bar.spots) if (spot.at) spot.x = bar.spots[0].x + (spot.x - bar.spots[0].x) * stretch;
+    }
+    return left;
+  }
+  // From one moment to another, for a mark.
+  reach({ bar, at, length }) { return this.fine ? Math.max(8, this.timeX(bar, at + length) - this.timeX(bar, at)) : length * this.bar; }
+  lengthOf(i) { return this.startOf(i + 1) - this.startOf(i); } // in whole notes
+  widthOf(i) {
+    if (this.fine) return this.grid[i].width;
+    return (Math.min(this.clock.end, this.startOf(i + 1)) - Math.max(this.clock.begin, this.startOf(i))) * this.bar;
+  }
   // Where a moment stands from left to right.
-  timeX(bar, at) { return this.clefWidth + (this.startOf(bar) + at - this.clock.begin) * this.bar; }
+  timeX(bar, at) {
+    if (this.fine) {
+      const { spots } = this.grid[bar], k = Math.max(1, spots.findIndex((s) => s.at >= at)), a = spots[k - 1], b = spots[k];
+      return this.left(bar) + a.x + (b.x - a.x) * (at - a.at) / (b.at - a.at);
+    }
+    return this.clefWidth + (this.startOf(bar) + at - this.clock.begin) * this.bar;
+  }
   // These count the notes of the line, not the bars.
   slotLeft(i) { return this.timeX(this.slots[i].bar, this.slots[i].at); }
-  slotWidth(i) { return this.slots[i].length * this.bar; }
-  spanOf({ bar, at, length }) { return { x: this.timeX(bar, at), width: length * this.bar }; }
+  slotWidth(i) { return this.reach(this.slots[i]); }
+  spanOf({ bar, at, length }) { return { x: this.timeX(bar, at), width: this.reach({ bar, at, length }) }; }
   timeOf({ bar, at }) { return this.startOf(bar) + at; }
   // Every moment when something begins, in whichever voice: { bar, at, length }[]. Each lasts until the next one.
   moments() {
@@ -306,14 +387,17 @@ export class Score {
   }
   // The moment under the mouse or finger, whichever staff that is on.
   momentAt(event) {
-    const x = (event.clientX - this.svg.getBoundingClientRect().left) / this.scale, all = this.moments();
+    const x = (event.clientX - this.svg.getBoundingClientRect().left) / this.scale + (this.fine ? 7 : 0), all = this.moments();
     return all.findLast((m) => this.timeX(m.bar, m.at) <= x) ?? all[0];
   }
   marked(i, wholeBar) { return { x: wholeBar ? this.left(this.slots[i].bar) : this.slotLeft(i), width: wholeBar ? this.widthOf(this.slots[i].bar) : this.slotWidth(i) }; }
   middle(i) { return this.at(this.slots[i]); }
   // Against shorter notes a whole note stands at the beginning of its bar, right under or over the first one.
   // Where the lengths are mixed, all notes stand at the beginning of their time.
-  at({ bar, at, length }) { return this.picture.clock ? this.timeX(bar, at + 0.095) : this.left(bar) + (this.picture.measures ? 4 : 0) + (at + (length === 1 ? this.shortest : this.picture.mixed ? Math.min(length, this.shortest) : length) / 2) * this.bar; }
+  at({ bar, at, length }) {
+    if (this.fine) return length === this.lengthOf(bar) && length > 0.5 ? this.timeX(bar, 0) + 8 : this.timeX(bar, at) + 6;
+    return this.picture.clock ? this.timeX(bar, at + 0.095) : this.left(bar) + (this.picture.measures ? 4 : 0) + (at + (length === 1 ? this.shortest : this.picture.mixed ? Math.min(length, this.shortest) : length) / 2) * this.bar;
+  }
   // The staff that place i of the line is on.
   staffOf(i = 0) { return this.staves.findLast((s) => s.from <= i) ?? this.staves.find((s) => s.from !== undefined); }
   yOf(step, staff) { return staff.top + (TOP_LINE_STEP[staff.clef] - step) * 5; }
@@ -356,6 +440,7 @@ export class Score {
 
   // The bow from a note to its second half after the bar line, on the side without the stem.
   tie(before, slot, step, staff) {
+    step = stepAs(step, slot.bar, staff.clef, staff.turns);
     const up = step >= TOP_LINE_STEP[staff.clef] - 4 ? -1 : 1; // the stem goes down from the middle line on
     const [from, to, y] = [this.at(before) + 3, this.at(slot) - 3, this.yOf(step, staff) + 7 * up];
     const bend = (depth) => `${(from + to) / 2} ${y + depth * up}`;
@@ -405,6 +490,16 @@ export class Score {
     });
   }
 
+  // While it plays, only the mark moves. Returns false when there is no mark yet.
+  follow(i) {
+    const mark = this.svg?.querySelector('.playing-bar');
+    if (!mark) return false;
+    this.picture.playing = i;
+    mark.setAttribute('x', this.slotLeft(i));
+    mark.setAttribute('width', this.slotWidth(i));
+    return true;
+  }
+
   // When the score is wider than the screen it moves as you turn a page: it stays still until you get to a bar that
   // isn't wholly in view, and then that bar goes to the left edge. Going back, it goes to the right edge.
   turnTo(i) { this.turnToMoment(this.slots[i]); }
@@ -420,7 +515,7 @@ export class Score {
         to = barStart(first);
       } else if (end > from + view + 1) to = start;
     } else { // a bar wider than the screen is turned through from note to note
-      const left = this.timeX(slot.bar, slot.at) * this.scale - edge, right = left + Math.min(slot.length * this.bar * this.scale, view / 2) + edge;
+      const left = this.timeX(slot.bar, slot.at) * this.scale - edge, right = left + Math.min(this.reach({ ...slot, length: Math.min(slot.length, this.lengthOf(slot.bar) - slot.at) }) * this.scale, view / 2) + edge;
       if (from < start - 1 || from + view > end + 1 || left < from - 1 || right > from + view + 1) to = right <= start + view ? start : Math.min(left, end - view);
     }
     to = Math.max(0, Math.min(to, this.box.scrollWidth - view));

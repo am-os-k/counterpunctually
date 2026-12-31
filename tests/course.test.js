@@ -18,6 +18,7 @@ import { check as checkQuartet2 } from '../js/quartet2.js';
 import * as imitation from '../js/imitation.js';
 import * as harmony from '../js/harmony.js';
 import { interval, note } from '../js/music.js';
+import { readPiece, placesIn } from '../js/pieces.js';
 
 const url = (path) => new URL('../' + path, import.meta.url);
 const read = (path) => JSON.parse(readFileSync(url(path)));
@@ -41,14 +42,14 @@ test('an exercise says how it opens with a mode that exists', () => {
   for (const e of inOrder) assert.ok([undefined, 'guided', 'practice'].includes(e.opens) && typeof e.start !== 'string', e.id);
 });
 
-test('every subject goes through the same six steps, the species with questions in between the cantus firmus and fifth species with real music, or only has the ideas so far, and everything has a name', () => {
+test('every subject goes through the same six steps, the species with questions in between the some with real music, or only has the ideas so far, and everything has a name', () => {
   for (const subject of course) {
     const text = subjects[subject.id];
     assert.ok(text.title && text.about);
     if (!subject.steps) continue;
     const ids = subject.steps.map((s) => s.id);
     if (ids.length > 1) {
-      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species5'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
+      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species5', 'imitation', 'swap'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
       assert.ok(text.done);
     } else assert.deepEqual(ids, ['ideas']);
     for (const step of subject.steps) {
@@ -290,4 +291,40 @@ test('the questions about dissonances in the pieces by Lassus have all the right
   assert.deepEqual(clashes(oculus, held.bars, first), held.questions[0].any);
   assert.deepEqual(clashes(oculus, close.bars, first), close.questions[0].any);
   assert.deepEqual(clashes(beatus, beatus.passages[1].bars, first), beatus.passages[1].questions[0].all);
+});
+
+const real = Object.values(pages).filter((p) => p.pieces).flatMap((p) => p.pieces);
+test('each question about a piece in free voices has its answer in the bars that are shown, and what is coloured is there', () => {
+  for (const { title, voices, passages, colour } of real) {
+    const piece = readPiece(voices), begins = new Set(piece.slots.filter((s) => !s.rest).map((s) => (s.at < 1 ? String(s.bar + 1 + s.at) : `${s.bar + 1}+${s.at}`)));
+    for (const { bars: [from, to], questions } of passages) for (const { ask, any, all, why, colour } of questions) {
+      assert.ok(why && (any ?? all).length, ask);
+      for (const place of any ?? all) assert.ok(begins.has(place) && parseFloat(place) >= from && parseFloat(place) < to + 1, `${title}: ${ask}`);
+      if (colour) assert.ok(placesIn(piece, colour).length, ask);
+    }
+    if (colour) assert.ok(placesIn(piece, colour).length);
+  }
+});
+test('the theme of the first Invention is coloured wherever it comes, upright or upside down, and nowhere else', () => {
+  const { voices, colour } = pages['imitation-real'].pieces[0], piece = readPiece(voices), counts = { 1: 0, '-1': 0 };
+  const SHAPE = [1, 1, 1, -2, 1, -2];
+  const found = Object.fromEntries(piece.names.map((name, v) => [name, piece.tracks[v].flatMap((slot, i) => {
+    const notes = piece.voices[v].slice(i, i + 7), slots = piece.tracks[v].slice(i, i + 7);
+    if (notes.length < 7 || !notes.every(Boolean) || !slots.every((s) => s.length === 1 / 16)) return [];
+    const way = [1, -1].find((way) => SHAPE.every((step, k) => notes[k + 1].step - notes[k].step === step * way));
+    if (!way) return [];
+    counts[way]++;
+    const begin = slot.bar + 1 + slot.at;
+    return [`${begin}-${begin + 0.375}`];
+  })]));
+  assert.deepEqual(found, colour);
+  assert.deepEqual(counts, { 1: 18, '-1': 19 }); // the page says so
+});
+test('an example against a cantus firmus has as many notes as its rhythm asks for, also when it is only to listen to', () => {
+  for (const [name, page] of Object.entries(pages)) for (const { examples } of [...(page.ideas ?? []), ...(page.rules ?? [])]) for (const { notes, cantus, rhythm, start } of examples) {
+    if (!rhythm || !notes || !cantus) continue;
+    const slots = slotsFrom(rhythm, start);
+    assert.equal(slots.length, notes.length, `${name}: ${notes.join(' ')}`);
+    assert.ok(slots.at(-1).bar < cantus.length, `${name}: ${notes.join(' ')}`);
+  }
 });

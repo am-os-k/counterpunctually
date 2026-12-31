@@ -136,7 +136,7 @@ function askInScore({ questions, after }, mark, finished, clear) {
     wanted.delete(place);
     if (questions[number].all && wanted.size) {
       mark([place], false, questions[number]);
-      return said.replaceChildren(el('span', 'good', ui.oneMoreNote));
+      return said.replaceChildren(el('span', 'good', wanted.size > 1 ? ui.moreNotes : ui.oneMoreNote));
     }
     answered();
   }
@@ -144,8 +144,8 @@ function askInScore({ questions, after }, mark, finished, clear) {
   return { node, pick };
 }
 
-const sourcesOf = () => el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', text)));
-const aboutPiece = ({ title, translation, about }) => [el('h2', '', title), el('p', '', el('em', '', translation), ' ', about)];
+const sourcesOf = () => el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', ...[text].flat().map((part) => (part.url ? link(part.url, '', part.link) : part)))));
+const aboutPiece = ({ title, translation, about }) => [el('h2', '', title), el('p', '', translation ? el('em', '', translation) : '', translation ? ' ' : '', about)];
 const closingText = () => [el('h2', '', page.closing.title), ...page.closing.text.map((text) => el('p', '', text))];
 
 // Chants to hear, with questions. What they have in common and what not comes when all are answered.
@@ -173,15 +173,17 @@ function chantSections() {
 // Whole pieces to hear, "duets" for two voices and "pieces" for more, and a few bars of each to look at closely, with a question. The answers are moments:
 // "29" is the beginning of bar 29, and "7.5" the middle of bar 7. The third half note
 // of a bar in triple time is "7+1". The intervals appear with the answer.
+// turns: the bars where a voice changes its clef, as in js/example.js. colour: a melody that comes back, { first: ["1.0625-1.5"] }. In a question it
+// is coloured there with the answer, and in a work everywhere, once all its questions are answered.
 // voices: in a question, the ones that it is about, as a list, or as one for each place: { "7.5": ["first"] }.
 function pieceSections(works, help) {
   let open = works.reduce((sum, work) => sum + work.passages.length, 0);
   const closing = el('div', '');
-  const passage = (work, clefs, { bars: [from, to], ...questions }) => {
+  const passage = (work, whole, done, { bars: [from, to], ...questions }) => {
     const cut = (voice) => voice.split(' | ').slice(from - 1, to).join(' | ');
     const example = makeExample({
       voices: Object.fromEntries(Object.entries(work.voices).map(([name, voice]) => [name, cut(voice)])), leads: work.leads, signature: work.signature,
-      part: true, labels: false, asked: true, clefs, firstBar: from,
+      part: true, labels: false, asked: true, clefs: whole.clefs, turns: work.turns, firstBar: from,
       onPick: ({ bar, at }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`),
     });
     examples.push(example);
@@ -189,7 +191,12 @@ function pieceSections(works, help) {
       const [bar, late] = place.split('+').map(Number);
       return { bar: Math.floor(bar) - from, at: late ?? bar % 1 };
     };
-    const asked = askInScore(questions, (places, all, { voices }) => { if (all) example.answer(places.map(momentOf), places.map((place) => (Array.isArray(voices) ? voices : voices?.[place]))); }, () => {
+    const asked = askInScore(questions, (places, all, { voices, colour }) => {
+      if (!all) return;
+      example.answer(places.map(momentOf), places.map((place) => (Array.isArray(voices) ? voices : voices?.[place])));
+      if (colour) example.colour(colour);
+    }, () => {
+      done();
       if (--open) return;
       closing.replaceChildren(...closingText());
       finish();
@@ -197,9 +204,11 @@ function pieceSections(works, help) {
     return el('div', 'passage', el('p', 'soft', t('barsFrom', { from, to })), example.node, asked.node);
   };
   const sections = works.map((work) => {
-    const whole = makeExample({ voices: work.voices, leads: work.leads, signature: work.signature, part: true, labels: false });
+    const whole = makeExample({ voices: work.voices, leads: work.leads, signature: work.signature, turns: work.turns, part: true, labels: false });
     examples.push(whole);
-    return el('section', 'rule', ...aboutPiece(work), el('p', 'soft', work.words), whole.node, ...work.passages.map((p) => passage(work, whole.clefs, p)));
+    let left = work.passages.length;
+    const done = () => { if (!--left && work.colour) whole.colour(work.colour); };
+    return el('section', 'rule', ...aboutPiece(work), work.words ? el('p', 'soft', work.words) : '', whole.node, ...work.passages.map((p) => passage(work, whole, done, p)));
   });
   return [el('p', 'soft', help), ...sections, closing, sourcesOf()];
 }

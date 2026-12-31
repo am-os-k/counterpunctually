@@ -1664,6 +1664,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "imitation-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "imitation-more",
     "groups": {
@@ -1932,6 +1939,13 @@
     "items": [
      "swap-mixed-2",
      "swap-by-beethoven-a-below"
+    ]
+   },
+   {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "swap-real"
     ]
    },
    {

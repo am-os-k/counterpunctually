@@ -2,15 +2,15 @@
 
 const LETTERS = 'CDEFGAB';
 const LETTER_SEMITONES = [0, 2, 4, 5, 7, 9, 11];
-const SIGN = { '-1': 'b', 0: '', 1: '#' };
+const SIGN = { '-1': 'b', 0: '', 1: '#', 2: '##' };
 
 // "C#5" -> { name, alter, step, midi }
 // step counts white keys (C4 = 28), midi counts all keys (C4 = 60).
 export function note(name) {
-  const m = /^([A-G])([#b]?)(-?\d)$/.exec(name);
+  const m = /^([A-G])(##|[#b]?)(-?\d)$/.exec(name);
   if (!m) throw new Error('Not a note: ' + name);
   const letter = LETTERS.indexOf(m[1]);
-  const alter = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0;
+  const alter = m[2] === '##' ? 2 : m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0;
   const octave = Number(m[3]);
   return {
     name,
@@ -26,7 +26,7 @@ export function fromStep(step, alter = 0) {
 
 // "C#5" -> "C♯" for reading aloud in a sentence.
 export function pretty(n) {
-  return n.name.replace(/-?\d/, '').replace('#', '♯').replace('b', '♭');
+  return n.name.replace(/-?\d/, '').replaceAll('#', '♯').replace('b', '♭');
 }
 
 // A key signature is a number: 2 is two sharps, -3 is three flats, 0 is none.
