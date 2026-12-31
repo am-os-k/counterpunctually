@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, simple fugues in two voices, and voices that change places (double counterpoint at the octave). An optional side branch, still a work in progress, is about harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. The species have short questions as well, by ear from second species on. Canon has only its ideas so far.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, simple fugues in two voices, and voices that change places (double counterpoint at the octave). An optional side branch, still a work in progress, is about harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. The cantus firmus ends with an optional look at two famous chants (the melodies from GregoBase, CC0). The species have short questions as well, by ear from second species on. Canon has only its ideas so far.
 
 ## Start it
 

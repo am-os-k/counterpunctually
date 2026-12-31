@@ -4,6 +4,7 @@ import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.
 import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
+import { chantCard } from './chant.js';
 import { stopPlaying } from './player.js';
 import { addMelody, noClose, removeMelody } from './mine.js';
 import { pretty } from './music.js';
@@ -86,6 +87,69 @@ const further = ({ text, link: label, url }) => el('p', '', text, ' ', link(url,
 const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', ...head.map((c) => el('th', '', c)))),
   el('tbody', '', ...rows.map((row) => el('tr', '', ...row.map((c) => el('td', '', c))))));
 
+// Chants to hear, with questions that you answer by clicking a note. The answers come after the questions.
+// "any": one of these notes is right. "all": each of these has to be clicked.
+function chantSections() {
+  let open = page.chants.length;
+  const cards = [];
+  const sections = page.chants.map((chant) => {
+    let number = 0, wanted = null;
+    const said = el('p', ''), asked = el('div', '');
+    said.setAttribute('aria-live', 'polite');
+    const card = chantCard(chant, pick);
+    examples.push(card);
+    cards.push({ card, chant });
+    const show = el('button', 'quiet', ui.showAnswer);
+    show.onclick = () => answered();
+    function next() {
+      const question = chant.questions[number];
+      if (!question) {
+        asked.append(chant.after ? el('p', '', chant.after) : '');
+        show.remove();
+        if (!--open) close();
+        return;
+      }
+      wanted = new Set(question.all ?? question.any);
+      asked.append(el('div', 'question', el('h3', '', question.ask)));
+      asked.lastChild.append(said, show);
+      said.replaceChildren();
+    }
+    function answered() {
+      const question = chant.questions[number];
+      card.mark(question.all ?? question.any, 'found');
+      said.replaceChildren();
+      asked.lastChild.replaceChildren(el('h3', '', question.ask), el('p', '', question.why));
+      number++;
+      wanted = null;
+      next();
+    }
+    function pick(place) {
+      if (!wanted) return;
+      if (!wanted.has(place)) return said.replaceChildren(el('span', 'bad', ui.notThatNote));
+      const question = chant.questions[number];
+      wanted.delete(place);
+      if (question.all && wanted.size) {
+        card.mark([place], 'found');
+        return said.replaceChildren(el('span', 'good', ui.oneMoreNote));
+      }
+      answered();
+    }
+    next();
+    return el('section', 'rule', el('h2', '', chant.title), el('p', '', el('em', '', chant.translation), ' ', chant.about), card.node, asked);
+  });
+
+  const closing = el('div', '');
+  function close() {
+    // Where a note is sung twice in a row.
+    for (const { card } of cards) card.mark(card.notes.flatMap((n, i) => (n.midi === card.notes[i - 1]?.midi ? [i - 1, i] : [])), 'repeat');
+    closing.replaceChildren(el('h2', '', page.closing.title), ...page.closing.text.map((text) => el('p', '', text)));
+    markPassed(page.id);
+    drawPath(page);
+  }
+  const sources = el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', text)));
+  return [el('p', 'soft', ui.chantHelp), ...sections, closing, sources];
+}
+
 // One question: wrong answers can be tried again, and the right one brings the explanation.
 function questionCard({ ask, answers, right, why }, onRight) {
   const said = el('p', '');
@@ -142,7 +206,7 @@ text?.querySelectorAll('[data-page]').forEach((a) => (a.href = addressOf(byId(a.
 const reasons = page.rules && step.subject.steps[0].items.find((e) => e.ideas);
 const next = el('div', 'onward', ...onward(page));
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
-if (page.rules || page.list || page.studies || page.faulty) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
+if (page.rules || page.list || page.studies || page.faulty || page.chants) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
   el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
   reasons ? el('p', '', link(`${addressOf(reasons)}#${page.id}`, '', ui.whyThese)) : '',
@@ -156,6 +220,7 @@ $('#lesson').replaceChildren(
   ...studiesOf(page).map(studySection),
   ...(page.faulty ?? []).map(faultySection),
   page.further ? further(page.further) : '',
+  ...(page.chants ? chantSections() : []),
   ...(page.questions ? [questions()] : []),
   ...(page.groups ? groups() : []),
   next,
