@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.66.0 (31 December 2026)
+
+- A wide score now moves a bar earlier and glides, with part of the previous bar still in view.
+- In real music now asks one question at a time, with a Next button that clears the colours.
+- In real music for three voices (Palestrina and Byrd) and four voices (Palestrina and Victoria).
+- First species now has a piece of your own, with guidance in Practice and without it in Test: a cantus firmus, new or one you wrote before, and a second voice.
+- Your work, a new page, keeps the melodies and pieces you wrote, to play, name, continue or save.
+- Cantus firmus and first species have fewer exercises on the main path. The others are under Further practice.
+- What’s new now opens on the latest version, with earlier ones folded away. Windows close when you click beside them, and Close stays in view.
+
 ## 0.65.0 (31 December 2026)
 
 - Fifth species has a new optional step, In real music: two pieces for two voices by Orlande de Lassus, to hear and look at.
