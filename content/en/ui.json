@@ -280,7 +280,8 @@
   "two": "Two voices",
   "three": "Three voices",
   "four": "Four voices",
-  "imitation": "Imitation and fugue"
+  "imitation": "Imitation and fugue",
+  "harmony": "Harmony"
  },
  "subjectsFinished": "{count} of {all} finished",
  "stepsDone": "{count} of {all} steps",

@@ -365,7 +365,8 @@ details.part[open] { padding-bottom: 10px; }
 #text li { margin-bottom: 5px; }
 #text .chapters { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 #text section { scroll-margin-top: 8px; }
-.first-note { border-left: 3px solid var(--accent); padding-left: 9px; }
+#first-note { max-width: 1080px; margin: 0 auto 8px; border-left: 3px solid var(--accent); padding-left: 9px; font-size: 0.9rem; line-height: 1.35; }
+@media (max-height: 500px) { #first-note { font-size: 0.75rem; margin-bottom: 4px; } }
 
 /* The row at the top, where it leaves on the way down (js/page.js) */
 header.scrolls { position: sticky; top: 0; z-index: 10; background: var(--page); transition: transform 0.2s; }

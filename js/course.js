@@ -33,8 +33,8 @@ function stepRow(step, i) {
     el('span', 'soft count', count && !done ? t('countDone', { count, all: items.length }) : ''));
 }
 
-// Further practice is never finished, so it doesn't count.
-const counted = (subject) => subject.steps.filter((step) => !step.page);
+// Further practice is never finished, and "In real music" is optional, so neither counts.
+const counted = (subject) => subject.steps.filter((step) => !step.page && step.id !== 'real');
 const isFinished = (subject) => counted(subject).every(isStepDone);
 
 // How far you are: in words, and as a line that fills up.

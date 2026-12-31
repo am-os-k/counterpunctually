@@ -22,6 +22,7 @@ import { askedFor, choraleParts } from './chorale.js';
 import { drillParts } from './drill.js';
 
 export function drawPanel() {
+  firstNote();
   const panel = $('#panel');
   panel.scrollTop = 0; // sideways on a phone the panel scrolls by itself
   if (drill && state.view !== 'fux') return panel.replaceChildren(...drillParts());
@@ -31,11 +32,15 @@ export function drawPanel() {
   panel.replaceChildren(...(note ? [el('p', 'soft', note)] : []), ...(state.result && state.showResult && state.view === 'mine' ? resultParts() : barParts(state.explain)));
 }
 
-// Until you have written a first note anywhere, an empty bar says how.
+// Until you have written a first note anywhere, a line above the piano says how.
 function firstNote() {
-  const written = Object.entries(allEntries()).some(([key, { value }]) => key.startsWith('lines.') && value && Object.entries(value).some(([mode, notes]) => mode !== 'cuts' && notes.some(Boolean)));
-  if (written) return '';
-  return el('p', 'first-note', ui[matchMedia('(pointer: coarse)').matches ? 'firstNoteTouch' : 'firstNotePointer'], ' ', link(pageAddress('how-it-works') + '#notes', '', ui.moreOnNotes));
+  const written = () => Object.entries(allEntries()).some(([key, { value }]) => key.startsWith('lines.') && value && Object.entries(value).some(([mode, notes]) => mode !== 'cuts' && notes.some(Boolean)));
+  let node = $('#first-note');
+  if (drill || written()) return node?.remove();
+  if (node) return;
+  node = el('p', '', ui[matchMedia('(pointer: coarse)').matches ? 'firstNoteTouch' : 'firstNotePointer'], ' ', link(pageAddress('how-it-works') + '#notes', '', ui.moreOnNotes));
+  node.id = 'first-note';
+  $('.input-bar').prepend(node);
 }
 
 function barParts(i) {
@@ -50,7 +55,7 @@ function barParts(i) {
     if (isRest(i) && !inTwo) return [heading(t('aRest')), ...restParts(i), back ?? ''];
     if (isRest(i)) return [heading(''), el('p', '', t(isGiven(i) ? 'restBefore' : 'restHere', { voice: voiceNames[slots[i].voice] })), isGiven(i) ? el('p', '', imitationTask()) : ''];
     const none = mixed && guided() && settings.hints && !allowedNow().length;
-    return [heading(''), firstNote(), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
+    return [heading(''), inTwo && !hasOwnNotes() && (!ex.plan || sideways.matches) ? el('p', '', imitationTask()) : '', ex.swapped && !hasOwnNotes() && sideways.matches ? el('p', '', swapTask()) : '', isFree(i) ? el('p', '', t('chooseLength')) : '', inChorale && guided() ? el('p', '', askedFor(i)) : '', el('p', '', t(none ? 'noneAtLength' : key)), holding ? el('p', '', t('holdOver', { note: pretty(l[i - 1]) })) : '',
       ...(mixed && guided() && settings.hints && isFree(i) ? lengthRemarks().map((m) => markBox(m, 'weak')) : [])];
   }
   if (ex.melody) return melodyParts(i, heading, back);
