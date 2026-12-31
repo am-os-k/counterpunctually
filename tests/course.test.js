@@ -49,7 +49,7 @@ test('every subject goes through the same six steps, the species with questions 
     if (!subject.steps) continue;
     const ids = subject.steps.map((s) => s.id);
     if (ids.length > 1) {
-      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species5', 'trio5', 'quartet5', 'imitation', 'fugue3', 'swap'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
+      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species5', 'trio5', 'quartet5', 'imitation', 'fugue2', 'fugue3', 'fugue4', 'swap'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
       assert.ok(text.done);
     } else assert.deepEqual(ids, ['ideas']);
     for (const step of subject.steps) {
@@ -334,6 +334,21 @@ test('the theme of the C minor fugue is coloured in its eight entries, and each 
     assert.equal(entry.length, theme.length);
     const other = shape(entry).flatMap((step, k) => (step === shape(theme)[k] ? [] : [k]));
     assert.ok(!other.length || other.join() === '2,3', other.join()); // the steps into and out of the fourth note
+  }
+});
+test('the themes of the E minor fugue and of Contrapunctus 1 are coloured where they come', () => {
+  for (const [id, first, length, count, ways] of [['fugue2-real', { first: ['1-2.6875'] }, 24, 9, 'steps'], ['fugue4-real', { second: ['1-5'] }, 12, 11, 'count']]) {
+    const { voices, colour } = pages[id].pieces[0], piece = readPiece(voices);
+    const notes = (spans) => placesIn(piece, spans).filter((i) => !piece.ties[i]).map((i) => piece.answer[i]);
+    const shape = (list) => list.slice(1).map((n, k) => n.step - list[k].step).join();
+    const theme = notes(first), entries = Object.entries(colour).flatMap(([name, list]) => list.map((span) => notes({ [name]: [span] })));
+    assert.equal(theme.length, length);
+    assert.equal(entries.length, count);
+    for (const entry of entries) {
+      // The last entry of the E minor fugue breaks off.
+      if (ways === 'steps') assert.ok(shape(theme).startsWith(shape(entry)) && [13, length].includes(entry.length), id);
+      else assert.equal(entry.length, length, id);
+    }
   }
 });
 test('an example against a cantus firmus has as many notes as its rhythm asks for, also when it is only to listen to', () => {
