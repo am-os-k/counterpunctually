@@ -1847,6 +1847,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "fugue2-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "fugue2-more",
     "groups": {
@@ -2010,6 +2017,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "fugue3-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "fugue3-more",
     "groups": {
@@ -2119,6 +2133,13 @@
      "fugue4-fux-f-1",
      "fugue4-fux-d-3",
      "fugue4-own-test"
+    ]
+   },
+   {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "fugue4-real"
     ]
    },
    {
