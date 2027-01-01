@@ -34,7 +34,7 @@ function draw() {
   }
   const question = left[0];
   const names = (notes) => notes.map((n) => n.name);
-  example = makeExample({ ...(question.excerpt ?? { notes: names(question.upper), cantus: names(question.lower) }), labels: given !== null });
+  example = makeExample({ ...(question.excerpt ?? { notes: names(question.upper), cantus: names(question.lower) }), labels: given !== null, listen: quiz.byEar && given === null ? text.listen : '' });
   const right = given === question.answer;
   const buttons = choices.map((id) => {
     const button = el('button', given === null ? '' : id === question.answer ? 'right' : id === given ? 'missed' : '', text.answers[id]);
@@ -51,12 +51,10 @@ function draw() {
     if (quiz.byEar && left.length) example.play();
   };
   const listening = quiz.byEar && given === null;
-  const listen = el('button', 'main listen', '▶ ' + text.listen);
-  listen.onclick = () => example.play();
   example.node.hidden = listening;
   if (listening) example.controls.hidden = false;
   $('#quiz').replaceChildren(
-    listening ? el('section', 'card quiz-panel listening', listen, example.controls) : '', example.node,
+    listening ? el('section', 'card quiz-panel listening', example.transport, example.controls) : '', example.node,
     el('section', 'card quiz-panel',
       el('h2', '', text.ask[quiz.quiz], el('span', 'soft count', fill(text.left, { count: left.length }))),
       el('div', 'reasons', ...buttons),
@@ -81,7 +79,7 @@ document.addEventListener('keydown', (e) => {
   if ($('#dialog').open || !left.length || e.target.matches('button, a, summary')) return;
   const number = Number(e.key);
   const choice = $$('.reasons button')[number - 1];
-  if (e.key === ' ') { e.preventDefault(); example.play(); }
+  if (e.key === ' ') { e.preventDefault(); example.toggle(); }
   else if (e.key === 'Enter') $('.quiz-panel > button.main:not(.listen)')?.click();
   else if (choice && !choice.disabled) choice.click();
 });

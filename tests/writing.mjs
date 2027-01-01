@@ -736,8 +736,14 @@ try {
       await go(place);
       await page.waitForSelector('.listen');
       assert.ok(!(await page.isVisible('.example-score')), 'no notes before the answer');
+      assert.ok(!(await page.isVisible('.listening button.stop')), 'nothing to stop yet');
       await page.click('.listen');
       await heard();
+      await page.click('.listen'); // pause
+      assert.ok(await page.isVisible('.listening button.stop'), 'stop stays after a pause');
+      await page.click('.listen'); // on from there
+      await page.click('.listening button.stop');
+      assert.ok(!(await page.isVisible('.listening button.stop')));
       let missed = 0, asked = 0;
       while (await page.locator('.reasons button').count()) {
         assert.ok(asked++ < 100, 'it ends');
