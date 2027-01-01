@@ -133,7 +133,9 @@ function askInScore({ questions, after, of }, card, mark, finished, clear, same,
     const question = questions[number], state = states[number];
     said = el('p', '');
     said.setAttribute('aria-live', 'polite');
-    const box = el('div', 'question', el('h3', '', question.ask, ticks[number].get() ? tick() : ''), said);
+    // One tick at a time: the line under the question has its own.
+    const line = state.done && state.own ? allFound(question.all?.length) : '';
+    const box = el('div', 'question', el('h3', '', question.ask, !line && ticks[number].get() ? tick() : ''), said);
     now.replaceChildren(box);
     const thin = question.hear && hear && (state.done || !question.hear.after) && el('button', 'hear', `▶ ${question.hear.say}`);
     if (thin) { thin.onclick = () => hear(question.hear); box.append(thin); }
@@ -148,8 +150,7 @@ function askInScore({ questions, after, of }, card, mark, finished, clear, same,
       box.append(reveal);
       return;
     }
-    if (state.own && allFound(question.all?.length)) said.append(allFound(question.all.length));
-    said.append(question.why);
+    said.append(line, question.why);
     if (question.chains) box.append(el('ul', '', ...question.all.map((place) => el('li', '', question.chains[place].say))));
     if (open() !== undefined) box.append(on);
   }

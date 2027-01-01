@@ -171,7 +171,9 @@ try {
       const count = await passages.count();
       for (let i = 0; i < count; i++) {
         const passage = passages.nth(i);
-        const done = async () => (await passage.locator('.question h3 .tick').count()) > 0;
+        // One tick: after the question, or in the line that says all is found.
+        const ticks = () => passage.locator('.question h3 .tick, .question .all-found').count();
+        const done = async () => (await ticks()) > 0;
         for (;;) {
           assert.equal(await page.locator('.page-done').count(), 0, 'not done before the last question');
           assert.ok(!(await done()));
@@ -184,7 +186,7 @@ try {
             await box.press('ArrowRight');
             await box.press('Enter');
           }
-          assert.ok(await done(), `passage ${i + 1}`);
+          assert.equal(await ticks(), 1, `passage ${i + 1}`);
           const next = passage.locator('.question button', { hasText: 'Next question' });
           if (!(await next.count())) break;
           await next.click();
