@@ -278,3 +278,19 @@ test('in Pergolesi the other singer was already sounding when the note to click 
     assert.ok(!beginsAt(piece, { bar: Math.floor(Number(place)) - 1, at: Number(place) % 1 }, other), `${place}`);
   }
 });
+
+test('in Pergolesi every new note that clashes with the other singer’s is an answer, or is said to be only passing', () => {
+  const [{ voices, passages }] = pages['trio4-real'].pieces, piece = readPiece(voices);
+  const singers = ['first', 'second'];
+  for (const { bars: [from, to], questions } of passages) {
+    const known = new Set(questions.flatMap((q) => [...(q.any ?? q.all), ...Object.keys(q.also ?? {})]).map(Number));
+    const found = [];
+    for (let bar = from - 1; bar < to; bar++) for (let at = 0; at < 1; at += 0.125) {
+      const now = placesAt(piece, { bar, at });
+      const [a, b] = singers.map((_, v) => piece.answer[now[v]]);
+      const begins = singers.map((name) => beginsAt(piece, { bar, at }, name));
+      if (a && b && begins[0] !== begins[1] && interval(a, b).kind === 'dissonant') found.push(bar + 1 + at);
+    }
+    assert.deepEqual(found, [...known].sort((x, y) => x - y));
+  }
+});

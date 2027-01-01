@@ -709,6 +709,7 @@
         {
          "ask": "Now the close. Click the new note that is dissonant with a held one, just before the end.",
          "entering": {"60": "lower"},
+         "also": {"58.25": "upper", "59.75": "lower"},
          "any": [
           "60"
          ],
@@ -769,7 +770,7 @@
     "text": [
      "No voice is given. The two take turns: while one holds a long note, the other moves. Rests let a voice breathe and come in again with new words. The other voice usually sings on, so the music rarely stops.",
      "You will have noticed that one voice often begins with the melody the other has just sung. That is imitation, a subject of its own later in the course. These pieces are not canons: after a while each voice goes its own way.",
-     "The rules are the ones you know. We put both pieces through the checker you have been using, and it found no mistake in either."
+     "The rules are the ones you know. Both pieces follow them from beginning to end: the checker you have been using marks no mistake in either."
     ]
    },
    "sources": [
@@ -817,7 +818,7 @@
        ],
        "questions": [
         {
-         "ask": "Click the new bass note that is dissonant with a note already sounding.",
+         "ask": "The soprano holds a note over the bar line. Click the new bass note that makes it a dissonance.",
          "entering": {"19": "fourth"},
          "any": [
           "19"
@@ -943,7 +944,7 @@
     "title": "What is different?",
     "text": [
      "Palestrina gives each voice the same melody at its own time, so your ear follows lines. Victoria often lets all voices speak at once, so your ear follows chords. Both prepare and resolve their dissonances with care.",
-     "We tested both pieces with those rules. In the Palestrina we found no mistake. In the Victoria we found three places that go beyond them: the two you have just looked at, and bar 20, where the soprano sings its F a moment early, before the harmony is ready for it.",
+     "The Palestrina follows those rules throughout. The Victoria goes beyond them in three places: the two you have just looked at, and bar 20, where the soprano sings its F a moment early, before the harmony is ready for it.",
      "Fux wrote his book more than a hundred years after these pieces, and named Palestrina as his model. The rules came from music like this, and not the other way round."
     ]
    },
@@ -20376,7 +20377,7 @@
    "closing": {
     "title": "What is different?",
     "text": [
-     "The theme is now coloured in the whole score above. We counted: its first seven notes come 37 times in 22 bars, 18 times upright and 19 times upside down. In the imitations by Fux and Bellermann the second voice follows for a few bars, and then both go on to something else. Bach makes a whole piece out of it.",
+     "The theme is now coloured in the whole score above. Its first seven notes come 37 times in 22 bars, 18 times upright and 19 times upside down. In the imitations by Fux and Bellermann the second voice follows for a few bars, and then both go on to something else. Bach makes a whole piece out of it.",
      "Three closes divide the piece, in bars 7, 15 and 22: on G, on A and at home on C. A fugue is built on such closes too.",
      "Bach is also freer than Fux. Look at the second half of the first bar. Just as the lower voice passes through D, the upper one leaps up to C, a seventh above it. Fux would have wanted a step there. In Bach’s music you hear the chord of C behind both voices, and a voice may leap from one of its notes to another."
     ]
@@ -24899,7 +24900,7 @@
     {
      "rule": "No augmented second",
      "id": "fb-augmented",
-     "text": "In minor the raised leading note stands far from the note below it. That step of three semitones is hard to sing. In the 270 chorale lines with figures that we compared, Bach’s voices never take it.",
+     "text": "In minor the raised leading note stands far from the note below it. That step of three semitones is hard to sing. In 270 of Bach’s chorale lines with figures, his voices never take it.",
      "marks": [
       "hAugmented"
      ],
@@ -25207,7 +25208,7 @@
     {
      "rule": "It goes down a step",
      "id": "fb2-resolve",
-     "text": "“Resolved by descending one degree”, say the old rules. The seventh leans on the note below it. In the lines that we compared, Bach lets it go down a step four times out of five. When it doesn’t, the checker asks you to have a look.",
+     "text": "“Resolved by descending one degree”, say the old rules. The seventh leans on the note below it. In his chorale lines with figures, Bach lets it go down a step four times out of five. When it doesn’t, the checker asks you to have a look.",
      "marks": [
       "hResolveSeventh"
      ],
@@ -25458,7 +25459,7 @@
     {
      "rule": "9 8: the octave comes late",
      "id": "fb2-nine",
-     "text": "The 9 stands in the place of the octave, with the third and the fifth. It is prepared in the same way, and then it goes down a step to the 8. In the 270 lines with figures that we compared, there are 24 ninths. Bach holds all but one of them over from the chord before.",
+     "text": "The 9 stands in the place of the octave, with the third and the fifth. It is prepared in the same way, and then it goes down a step to the 8. There are 24 ninths in 270 of his chorale lines with figures. Bach holds all but one of them over from the chord before.",
      "marks": [
       "hResolve"
      ],
@@ -25570,7 +25571,7 @@
     {
      "rule": "Find a chord that has both notes",
      "id": "mv-read",
-     "text": "Name the tune and the bass, and look for a triad that has them both. Often there are two or three. Then the chords beside it decide, and where the line is going. In the 1,013 lines that we compared, three chords out of four are plain triads, with the root or the third in the bass.",
+     "text": "Name the tune and the bass, and look for a triad that has them both. Often there are two or three. Then the chords beside it decide, and where the line is going. In 1,013 lines of Bach’s chorales, three chords out of four are plain triads, with the root or the third in the bass.",
      "marks": [
       "hNoChord",
       "hOutside"
@@ -25614,7 +25615,7 @@
     {
      "rule": "Look for the third first",
      "id": "mv-third",
-     "text": "When the tune and the bass have the same note, or a fifth, the third is up to you. Give it to one of the middle voices before you do anything else. In about 8,600 chords by Bach we found only 21 without a third.",
+     "text": "When the tune and the bass have the same note, or a fifth, the third is up to you. Give it to one of the middle voices before you do anything else. Of about 8,600 chords by Bach, only 21 have no third.",
      "marks": [
       "hNoThird"
      ],
@@ -25764,7 +25765,7 @@
     {
      "rule": "A raised or lowered note stays in its voice",
      "id": "mv-cross",
-     "text": "You may use sharps and flats that aren’t in the key, when they lead to one of its chords. A raised note usually goes up a semitone. If B♭ becomes B, or C becomes C♯, let the same voice do it. Two voices that contradict one another sound wrong. It happens in only 15 of the lines that we compared.",
+     "text": "You may use sharps and flats that aren’t in the key, when they lead to one of its chords. A raised note usually goes up a semitone. If B♭ becomes B, or C becomes C♯, let the same voice do it. Two voices that contradict one another sound wrong. It happens in only 15 of 1,013 lines of Bach’s chorales.",
      "marks": [
       "hCross"
      ],
@@ -25815,7 +25816,7 @@
     {
      "rule": "Stay, or take the nearest note",
      "id": "mv-stay",
-     "text": "If the next chord has the note that you are singing, you can keep it. Otherwise look a step up or down. In the lines that we compared, Bach’s middle voices stay or move a step three times out of four.",
+     "text": "If the next chord has the note that you are singing, you can keep it. Otherwise look a step up or down. In Bach’s chorales, the middle voices stay or move a step three times out of four.",
      "marks": [],
      "examples": [
       {
@@ -25990,7 +25991,7 @@
     {
      "rule": "On the beat, the bass agrees with the tune",
      "id": "bs-agree",
-     "text": "Choose a third, a fifth, a sixth or an octave below the tune. A dissonance is good as well, when one of the two comes to it by step, or has the note already, and leaves it by step. Only 13 of the 1,013 lines that we compared have one that is different. Kirnberger, Bach’s pupil, likes thirds and sixths best here, now and then a fifth, and an octave more rarely.",
+     "text": "Choose a third, a fifth, a sixth or an octave below the tune. A dissonance is good as well, when one of the two comes to it by step, or has the note already, and leaves it by step. Only 13 of 1,013 lines of Bach’s chorales have one that is different. Kirnberger, Bach’s pupil, likes thirds and sixths best here, now and then a fifth, and an octave more rarely.",
      "marks": [
       "hRub",
       "hTension",
@@ -27772,7 +27773,7 @@
        ],
        "questions": [
         {
-         "ask": "Just before the end a held note becomes dissonant. Click a new note that clashes with it.",
+         "ask": "Just before the end the middle voice holds a note over the bar line. Click a new note that makes it a dissonance.",
          "entering": {"59": ["first", "third"]},
          "any": [
           "59"
@@ -27889,12 +27890,12 @@
     "title": "What is different?",
     "text": [
      "Both pieces are built in the same way. Each part of the text has its own melody, and the voices pass it on. While one voice rests, the other two go on, so all three sound together only about two thirds of the time. That keeps three free voices clear.",
-     "We tested every pair of voices with the rules of this course, and with what Fux allows in three voices. In Palestrina we found no mistake. In Byrd we found the places you have just looked at: the cross relation, the leap to a seventh, and the early F with the held note that follows it.",
+     "In every pair of voices, Palestrina follows the rules of this course and stays within what Fux allows in three voices. Byrd breaks them in the places you have just looked at: the cross relation, the leap to a seventh, and the early F with the held note that follows it.",
      "None of these is careless. Each has a reason you can hear: a tune that stays the same, or a close with more pull. Learn the rule first, and you will hear when a composer steps over it."
     ]
    },
    "sources": [
-    "Palestrina: Missa Aeterna Christi munera, first printed in 1590, after the edition by Stephan Lück in Sammlung ausgezeichneter Kompositionen für die Kirche, Regensburg 1907. That edition halves the note lengths; here they have their original length. We left out its marks for loudness and speed. The flat on E in bar 58 is in that edition; we haven’t seen the print of 1590.",
+    "Palestrina: Missa Aeterna Christi munera, first printed in 1590, after the edition by Stephan Lück in Sammlung ausgezeichneter Kompositionen für die Kirche, Regensburg 1907. That edition halves the note lengths; here they have their original length. Its marks for loudness and speed are left out. The flat on E in bar 58 is in that edition, and has not been compared with the print of 1590.",
     "Byrd: Mass for Three Voices, printed in London about 1593, read from the original part books (archive.org). All sharps are in the print.",
     "The bar lines are ours, or the editor’s: the old prints have none. A bar here is one whole note long.",
     "The words and their translation stand above the score, because the notes here have no room for them."
@@ -28809,7 +28810,8 @@
        ],
        "questions": [
         {
-         "ask": "Click each new note that is dissonant with the note the other singer is already sounding. There are six.",
+         "ask": "Click each new note that is dissonant with the note the other singer is already sounding, so that the other then has to step down. There are six.",
+         "also": {"4.375": "first", "4.75": "second"},
          "all": [
           "1.5",
           "2",
@@ -28846,7 +28848,8 @@
        ],
        "questions": [
         {
-         "ask": "One more new note clashes with a held one before the singers rest. Click it.",
+         "ask": "Once more before the singers rest, a new note clashes with a held one, which then steps down. Click the new note.",
+         "also": {"5.875": "first"},
          "any": [
           "5.5"
          ],
@@ -28901,7 +28904,7 @@
        "questions": [
         {
          "ask": "Bach holds a note into a clash six times. Find all six: click the new note that clashes with the held one, then the note that the held one steps down to.",
-         "entering": {"4.25": "fourth", "4.75": "fourth", "6": "fourth", "6.5": "fourth", "7": "first", "8": "fourth"},
+         "entering": {"4.25": "fourth", "4.75": ["fourth", "first"], "6": "fourth", "6.5": ["fourth", "first"], "7": "first", "8": "fourth"},
          "all": [
           "4.25",
           "4.75",
@@ -28923,10 +28926,7 @@
           "4.75": {
            "from": "4.5",
            "to": "4.875",
-           "voices": [
-            "second",
-            "fourth"
-           ],
+           "voices": ["second", "fourth", "first"],
            "say": "Bar 3: the alto’s F is a fourth over the bass, and steps down to a third."
           },
           "6": {
@@ -28941,10 +28941,7 @@
           "6.5": {
            "from": "6.25",
            "to": "6.625",
-           "voices": [
-            "third",
-            "fourth"
-           ],
+           "voices": ["third", "fourth", "first"],
            "say": "Bar 5: the tenor’s E is a ninth over the bass. The bass moves on while it steps down, so the D arrives as a sixth."
           },
           "7": {
@@ -29064,7 +29061,7 @@
     "Johann Sebastian Bach, chorale BWV 281, printed in his Vierstimmige Choralgesänge, part 1 (1784), no. 7. The notes were typed from Philippe Hardy’s edition (Free Art License) and corrected after the 1784 print in two places: the bass sings F on the last beat of bar 4, and the tenor sings D, not D flat, in bar 7.",
     "The held notes are written with ties so that you can click the moment of the clash. The print writes most of them as one longer note.",
     "The other two: Johann Sebastian Bach, St Matthew Passion (BWV 244), the chorales “Befiehl du deine Wege” and “Wenn ich einmal soll scheiden”. Notes typed from Philippe Hardy’s edition (Free Art License), which follows the collection of 1784–87. The second is printed there a step higher; here it is in the key of the Passion, and the plain one is moved to match it.",
-    "One soprano note in bar 7 of “Wenn ich einmal” follows the print of 1784. Another digital edition of the Passion has F and E there in place of A and G, and we have not been able to check that against a score of the Passion itself."
+    "One soprano note in bar 7 of “Wenn ich einmal” follows the print of 1784. Another digital edition of the Passion has F and E there in place of A and G, and that reading has not been checked against a score of the Passion itself."
    ]
   },
   "canon-real": {
@@ -29147,7 +29144,7 @@
        "questions": [
         {
          "ask": "The two canon voices make a chain of held dissonances, as in fourth species. Find all three: click the new note that clashes with the held one, then the note that the held one steps down to.",
-         "entering": {"2": "second", "3": "second", "4": "second"},
+         "entering": {"2": ["second", "third"], "3": "second", "4": ["second", "third"]},
          "all": [
           "2",
           "3",
@@ -29157,10 +29154,7 @@
           "2": {
            "from": "1.5",
            "to": "2.5",
-           "voices": [
-            "first",
-            "second"
-           ],
+           "voices": ["first", "second", "third"],
            "say": "Bar 2: the top voice’s G is held, turns into a seventh, and steps down to a sixth."
           },
           "3": {
@@ -29175,10 +29169,7 @@
           "4": {
            "from": "3.5",
            "to": "4.25",
-           "voices": [
-            "first",
-            "second"
-           ],
+           "voices": ["first", "second", "third"],
            "say": "Bar 4: the held E is a seventh, and steps down to a sixth."
           }
          },

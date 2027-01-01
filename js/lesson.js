@@ -161,6 +161,8 @@ function askInScore({ questions, after }, mark, finished, clear, same, begins) {
     const question = questions[number], state = states[number];
     if (state.done) return;
     const { all, any, chains, entering } = question, { wanted, found } = state;
+    // A clash that is there too, but isn't the kind that is asked for.
+    if (question.also?.[place] && (!voice || voice === question.also[place])) return said.replaceChildren(el('span', 'soft', ui.alsoClash));
     // The answer that was tapped, or else the latest one whose notes still sound there.
     const expected = state.clash ? [chains[state.clash].to] : all ?? any;
     const time = (p) => p.split('+').reduce((sum, part) => sum + Number(part), 0);
