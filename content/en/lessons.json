@@ -6077,19 +6077,36 @@
      ],
      "examples": [
       {
-       "good": false,
-       "say": "The dissonance is released upwards. Fux forbids this.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 73",
+       "good": true,
+       "say": "Released downwards: G is held, becomes a fourth, and steps down to a third.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 73, shortened",
        "notes": [
-        "F4",
-        "F4",
         "G4",
-        "F4"
+        "G4",
+        "F4",
+        "E4"
        ],
        "cantus": [
-        "D4",
         "E4",
-        "D4"
+        "D4",
+        "C4"
+       ],
+       "slots": "held"
+      },
+      {
+       "good": false,
+       "say": "Released upwards: E is held, becomes a second, and steps up to a third. Fux forbids this.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 73, shortened",
+       "notes": [
+        "E4",
+        "E4",
+        "F4",
+        "G4"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "E4"
        ],
        "slots": "held",
        "bars": [
@@ -6098,17 +6115,17 @@
        ]
       },
       {
-       "say": "The same without the delay: three thirds, and nothing wrong with them.",
+       "say": "The second example without the delay: three thirds, and nothing wrong with them.",
        "from": "After Fux, Gradus ad Parnassum (1725), p. 73",
        "notes": [
+        "E4",
         "F4",
-        "G4",
-        "F4"
+        "G4"
        ],
        "cantus": [
+        "C4",
         "D4",
-        "E4",
-        "D4"
+        "E4"
        ]
       }
      ]
@@ -6157,6 +6174,23 @@
         1,
         2
        ]
+      },
+      {
+       "good": true,
+       "say": "Fux marks this as good: a tenth, a ninth and an octave.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 71. The last bar is ours.",
+       "notes": [
+        "E5",
+        "E5",
+        "D5",
+        "D5"
+       ],
+       "cantus": [
+        "C4",
+        "D4",
+        "B3"
+       ],
+       "slots": "held"
       }
      ]
     },
