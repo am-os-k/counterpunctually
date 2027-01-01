@@ -385,6 +385,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "species3-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "species3-more",
     "groups": {
