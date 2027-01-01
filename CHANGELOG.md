@@ -4,6 +4,7 @@
 
 - The speed is now remembered by the kind of music: whole notes, half notes, quarters, and faster ones each have their own. Each real piece remembers its own too, and starts at a speed that suits it.
 - Speeds you had set before start afresh.
+- Questions by ear: shorter rounds, with more questions if you want them, longer rounds under Further practice, and pause and stop buttons.
 
 ## 0.75.0 (1 January 2027)
 
