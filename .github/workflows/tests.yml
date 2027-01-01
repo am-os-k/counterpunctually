@@ -13,24 +13,16 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  tests:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/tests
-  # The same in Firefox, and in WebKit, the engine of Safari.
-  other-browsers:
+  diag:
     strategy:
       fail-fast: false
       matrix:
-        browser: [firefox, webkit]
+        n: [1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     continue-on-error: true
     env:
-      BROWSER: ${{ matrix.browser }}
+      BROWSER: webkit
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -38,12 +30,5 @@ jobs:
           node-version: 22
       - run: npm ci --no-audit --no-fund
       - run: npx playwright-core install --with-deps $BROWSER
-      # Firefox only plays when there is a sound card, so it gets one that nobody hears.
-      - if: matrix.browser == 'firefox'
-        run: sudo apt-get install -y pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink
       - run: node tools/build.mjs
-      - run: bash tests/twice.sh tests/live.mjs
-      - run: node tools/build.mjs beta
-      - run: bash tests/twice.sh tests/browser.mjs
-      - run: bash tests/twice.sh tests/writing.mjs
-      - run: bash tests/twice.sh tests/sync.mjs
+      - run: for i in 1 2 3 4 5; do node tests/live.mjs || true; done

@@ -31,12 +31,19 @@ async function copied(page) {
     const ready = await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((done) => setTimeout(done, 20000, false))]));
     if (ready) return;
     console.log(`the offline copy isn't ready after try ${tries}`);
+    console.log(await page.evaluate(async () => {
+      const r = await navigator.serviceWorker.getRegistration();
+      const kept = {};
+      for (const name of await caches.keys()) kept[name] = (await (await caches.open(name)).keys()).length;
+      return JSON.stringify({ at: location.href, installing: r?.installing?.state, waiting: r?.waiting?.state, active: r?.active?.state, registration: Boolean(r), controller: Boolean(navigator.serviceWorker.controller), kept });
+    }));
     await page.reload();
   }
   assert.fail('the offline copy was never ready');
 }
 
 const browser = await openBrowser();
+const asked = [];
 for (const redirects of [true, false]) {
   const server = createServer((request, response) => {
     const { pathname, search } = new URL(request.url, 'http://x');
@@ -44,6 +51,7 @@ for (const redirects of [true, false]) {
     if (redirects && path && !path.endsWith('/') && !isFile(path) && isFile(join(path, 'index.html'))) {
       return response.writeHead(301, { Location: pathname + '/' + search }).end();
     }
+    if (path === 'sw.js') asked.push('sw.js');
     const file = [!path || path.endsWith('/') ? path + 'index.html' : path].find(isFile);
     response.writeHead(file ? 200 : 404, { 'Content-Type': TYPES[extname(file ?? '404.html')] ?? 'text/plain' }).end(readFileSync(join(DIST, file ?? '404.html')));
   }).listen(0, '127.0.0.1');
@@ -54,6 +62,7 @@ for (const redirects of [true, false]) {
   const expected = (text) => cutOff(text) || (!redirects && /status of 404|404 \(Not Found\)/.test(text));
   const problems = [];
   const context = await browser.newContext();
+  context.on('serviceworker', (w) => console.log('worker', w.url()));
   context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack); });
   const page = await context.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !expected(m.text())) problems.push('console: ' + m.text()); });
@@ -86,6 +95,7 @@ for (const redirects of [true, false]) {
 
   // Then the copy on the device takes over, and everything works without the server.
   await page.goto(home);
+  console.log('sw.js asked', asked.length, 'times so far');
   await copied(page);
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller);
