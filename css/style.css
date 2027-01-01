@@ -420,6 +420,8 @@ th:last-child, td:last-child { padding-right: 0; }
 .question { margin-top: 20px; }
 .question h3 { font-size: 1rem; margin: 0 0 8px; }
 .question p { margin: 8px 0 0 !important; }
+.question > button { margin-top: 10px; }
+.question > .hear { display: block; }
 /* Several questions for one score: one at a time, and the score stays in view. */
 .question-steps { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .question-steps button { min-width: 44px; min-height: 36px; font-size: 1.25rem; line-height: 1; }
