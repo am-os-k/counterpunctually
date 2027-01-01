@@ -777,7 +777,7 @@
     {
      "title": "2. Beatus vir",
      "translation": "“Blessed is the man who dwells in wisdom.”",
-     "about": "Words from the book of Sirach. This time the lower voice begins.",
+     "about": "Words from the book of Sirach. This time the lower voice begins. Look at two places.",
      "words": "Beatus vir qui in sapientia morabitur, et qui in iustitia meditabitur, et in sensu cogitabit circumspectionem Dei.",
      "leads": "lower",
      "voices": {
@@ -785,6 +785,61 @@
       "lower": "D4:w~ | D4:w | C#4:w | D4:w | G3:h D4:h~ | D4:h D4:h | F4:h. E4:q | D4:q C4:q D4:h | A3:h F4:h~ | F4:q E4:q D4:h | C4:h A3:h | C4:h. D4:q | E4:q C4:q G4:h | C4:q D4:q E4:q C4:q | D4:q E4:q A3:q B3:q | C4:q A3:q D4:q E4:q | D4:q C4:q C4:q B3:e A3:e | B3:h. B3:q | A3:w | r:w | F4:w~ | F4:w | r:h D4:h | F4:h D4:h | A3:q B3:q C4:q D4:q | C4:h. B3:e A3:e | B3:h C4:h | D4:h C4:h~ | C4:q D4:q E4:q F4:q | G4:h. F4:e E4:e | D4:q E4:q F4:h | E4:h G4:h~ | G4:q F4:q F4:h~ | F4:h E4:h | F4:w~ | F4:w | r:h D4:h~ | D4:h A3:h | D4:w | C4:h A3:h~ | A3:h B3:h | C4:h. A3:q | F4:w | D4:w | r:h E4:h | F4:h G4:h~ | G4:h F4:h | E4:h D4:q E4:q | F4:q D4:q E4:q F4:q | G4:h G3:q A3:q | B3:q C4:q D4:h~ | D4:q E4:q F4:h | D4:w | r:h C#4:h | D4:h E4:h~ | E4:h D4:h | C4:h A3:h | F4:h. E4:q | D4:q C4:q D4:q B3:q | C4:q D4:q E4:q F4:q | E4:q D4:q D4:h~ | D4:q C#4:e B3:e C#4:h | D4:w~ | D4:w~ | D4:w~ | D4:w"
      },
      "passages": [
+      {
+       "bars": [
+        1,
+        16
+       ],
+       "questions": [
+        {
+         "ask": "The upper voice copies the lower one for a long time. One note goes another way, but the rest follows. Click the first and the last note of the copy.",
+         "all": [
+          "3",
+          "15.25"
+         ],
+         "voices": {
+          "3": [
+           "upper"
+          ],
+          "15.25": [
+           "upper"
+          ]
+         },
+         "entering": {
+          "3": "upper",
+          "15.25": "upper"
+         },
+         "copy": {
+          "by": "upper",
+          "of": "lower",
+          "from": "1",
+          "except": 1
+         },
+         "colour": {
+          "lower": [
+           "1-13.25"
+          ],
+          "upper": [
+           "3-15.25"
+          ]
+         },
+         "why": "From bar 3 to bar 15, twenty-one notes, a fifth higher and in the same rhythm. In bar 13 the lower voice leaps up a fifth, and two bars later the upper one leaps only a fourth. There the copy ends."
+        },
+        {
+         "ask": "Now find the note that Lassus changed: the one where the upper voice goes up, although the lower voice went down.",
+         "any": [
+          "5"
+         ],
+         "voices": [
+          "upper"
+         ],
+         "entering": {
+          "5": "upper"
+         },
+         "why": "The B flat in bar 5. The lower voice began with a half step down and back, D, C sharp, D. The upper voice goes a half step up and back, A, B flat, A. An exact copy would have G sharp here, and that clashes with the G that the lower voice sings at the same moment. So Lassus gives up one note of the copy and keeps the rest."
+        }
+       ]
+      },
       {
        "bars": [
         32,
@@ -27894,7 +27949,7 @@
            "5-11"
           ]
          },
-         "why": "From bar 5 to bar 11: ten notes, a fifth lower and in the same rhythm. Then the middle voice had stepped down, but the lowest one steps up. The upper voice enters in bar 10 with the same melody, an octave above the lowest. By then you know the tune and hear it at once."
+         "why": "From bar 5 to bar 11: ten notes, a fifth lower and in the same rhythm. Then the middle voice had stepped down, but the lowest one steps up. The upper voice enters in bar 10 with the same melody, an octave above the lowest. It follows for twelve notes, and changes the rhythm of two of them. By then you know the tune and hear it at once."
         }
        ]
       },
@@ -27979,7 +28034,7 @@
            "second"
           ]
          },
-         "why": "The lowest voice comes in after only one bar and the middle voice in bar 4. Palestrina waited four bars, and then five more. The lowest voice also stretches its first notes, but you still know the tune."
+         "why": "The lowest voice comes in after only one bar and the middle voice in bar 4. Palestrina waited four bars, and then five more. Neither copy is exact. The lowest voice sings the first six notes in another rhythm, stretching the first two. The middle voice changes the first leap: it falls a fifth where the upper voice fell a fourth. You still know the tune."
         }
        ]
       },
@@ -28554,7 +28609,7 @@
       {
        "bars": [
         1,
-        4
+        6
        ],
        "questions": [
         {
@@ -28573,7 +28628,7 @@
            "3-4.6875"
           ]
          },
-         "why": "In bar 3, on B, the fifth note of the key. This is the answer, and it keeps every step of the theme."
+         "why": "In bar 3, on B, the fifth note of the key. This is the answer, and it keeps every step of the theme. The copying doesn’t stop where the theme ends, in bar 5: the lower voice goes on with the running line that the upper one had in bar 3. So it is hard to say where the imitation ends."
         }
        ]
       },

@@ -294,7 +294,7 @@ test('the questions about dissonances in the pieces by Lassus have all the right
   assert.deepEqual(clashes(oculus, passing.bars, () => true), passing.questions[0].all);
   assert.deepEqual(clashes(oculus, held.bars, first), held.questions[0].any);
   assert.deepEqual(clashes(oculus, close.bars, first), close.questions[0].any);
-  assert.deepEqual(clashes(beatus, beatus.passages[0].bars, first), beatus.passages[0].questions[0].all);
+  assert.deepEqual(clashes(beatus, beatus.passages[1].bars, first), beatus.passages[1].questions[0].all);
 });
 
 const real = Object.values(pages).filter((p) => p.pieces).flatMap((p) => p.pieces);
