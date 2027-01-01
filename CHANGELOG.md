@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.74.0 (1 January 2027)
+
+- Real music with several questions: you see one question at a time, under “Question 1 of 3” with arrows. The colours in the score belong to that question, and come back when you return to it.
+- On a phone the score stays in view while you read. Held sideways, the questions stand beside it.
+
 ## 0.73.0 (1 January 2027)
 
 - Two voices, third species: In real music, Bach’s “Allein Gott”, a hymn tune over a running bass.
