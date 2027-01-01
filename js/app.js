@@ -8,8 +8,8 @@ import { t, ui, titleOf, titleOfPage } from './content.js';
 import { drawPath } from './path.js';
 import { midiInputs, pickInput, listenTo, midiSupported, connectMidi } from './midi.js';
 import {
-  mode, setMode, step, state, places, varied, ex, looking, LAST, isOpen, freeVoices, heard, switches, finding, inChorale, trio, mixed, guided, drill,
-  narrow, sideways, chosen,
+  mode, setMode, step, state, places, varied, ex, looking, LAST, isOpen, freeVoices, heard, switches, finding, trio, mixed, guided, drill,
+  narrow, sideways, chosen, speed,
 } from './exercise/open.js';
 import { drawScore, score } from './exercise/picture.js';
 import { notify, showTop, draw, drawControls, placeTools, sourceOf, drawPlay, showStaves, placeSpeed } from './exercise/screen.js';
@@ -73,7 +73,7 @@ $('#play').onclick = togglePlaying;
 $('#stop').onclick = stopAll;
 stopButton($('#stop'));
 
-speedControl($('.tempo'), inChorale);
+speedControl($('.tempo'), speed);
 soundControl($('#sound'), { chosen: () => state.playing === null && sound([state.explain]), failed: () => notify(t('soundFailed')) });
 $('#hints').checked = settings.hints;
 $('#hints').onchange = (e) => { keep({ hints: e.target.checked }); draw(); };

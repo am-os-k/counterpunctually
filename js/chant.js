@@ -6,6 +6,7 @@ import { note } from './music.js';
 import { settings } from './settings.js';
 import { playNotes, getReady } from './sound.js';
 import { play as playPiece, stopPlaying, speedControl, soundControl, showTransport, stopButton } from './player.js';
+import { speedOf } from './tempo.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const make = (tag, attributes, text) => {
@@ -36,7 +37,7 @@ export function readChant(phrases) {
 }
 
 // One chant: its score and the buttons that play it. onPick(place) is told which note you clicked.
-export function chantCard({ phrases, signature = 0 }, onPick = () => {}) {
+export function chantCard({ phrases, signature = 0 }, onPick = () => {}, speed = speedOf('half')) {
   const { notes, syllables, end } = readChant(phrases);
   const marks = new Map(); // place -> "found" or "repeat", the answers to the question in view
   const repeats = new Set(); // notes that stay marked as sung twice
@@ -47,7 +48,7 @@ export function chantCard({ phrases, signature = 0 }, onPick = () => {}) {
   showTransport(button, stop, 'idle');
   const list = el('select', 'sound', ...['piano', 'organ', 'harpsichord', 'recorder'].map((name) => new Option(ui[name], name)));
   list.setAttribute('aria-label', ui.sound);
-  const controls = el('div', 'controls', speedControl(el('label', 'tempo', Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2 }), el('output'))), soundControl(list));
+  const controls = el('div', 'controls', speedControl(el('label', 'tempo', Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2 }), el('output')), speed), soundControl(list));
   controls.hidden = true;
   let playing = null, paused = null, chosen = null, at = []; // at[place] = { x, y, top }
 
@@ -143,6 +144,7 @@ export function chantCard({ phrases, signature = 0 }, onPick = () => {}) {
       draw();
     };
     return playPiece({
+      speed,
       notes: () => notes.slice(place).map((n) => ({ midi: n.midi, at: n.at - from, length: n.length })),
       steps: notes.slice(place).map((n, i) => ({ place: place + i, at: n.at - from })),
       show(i) { playing = now = i; draw(); },

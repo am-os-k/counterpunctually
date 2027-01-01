@@ -20,6 +20,7 @@ import * as melody from '../melody.js';
 import { tiesOf, REST, withCuts, cutsOf } from '../rhythm.js';
 import { makeDrill, allFound, asFinished } from '../drills.js';
 import { settings } from '../settings.js';
+import { speedOf, groupOf } from '../tempo.js';
 import { store, isDrill } from '../page.js';
 import { inOrder, openItem, byFux, ui, t, stepOf } from '../content.js';
 
@@ -60,6 +61,8 @@ ex.clefs = { line: melody.bestClef(ex.answer?.filter(Boolean) ?? ex.range?.map(n
 export const mixed = ex.species === 5 || trio === 5; // here you choose the length of each note, so the places change with the line
 const fixedPlaces = ex.slots ?? (ex.cantus ?? ex.answer ?? Array(ex.bars).fill(null)).map((_, bar) => ({ bar, at: 0, length: 1 }));
 export const several = fixedPlaces.some((s) => s.length < 1);
+// Which speed this exercise shares, see js/tempo.js. Where you choose the length of each note, it is that of fifth species.
+export const speed = speedOf(inChorale ? 'chorale' : mixed ? 'quarter' : groupOf(fixedPlaces));
 export const rhythms = {}; // for each mode the places of its line, when they can change
 export const myPlaces = () => (mixed ? rhythms[mode] : isOpen ? ex.slots : fixedPlaces);
 export const varied = mixed || Boolean(ex.answerSlots); // the lines you can look at don't all have the same places

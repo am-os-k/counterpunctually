@@ -6,8 +6,9 @@ import { ui, t } from './content.js';
 import { Score } from './score.js';
 import { note, fromStep, fromMidi, inKey, pretty } from './music.js';
 import { CELLS, REST, put, cellOf, sizeOf, roomAt, fitting, dotted } from './rhythm.js';
-import { playNotes, notesFrom, newPlaces, getReady, quarters } from './sound.js';
+import { playNotes, notesFrom, newPlaces, getReady } from './sound.js';
 import { play, stopPlaying, playAgain, speedControl, soundControl, stopButton, showTransport } from './player.js';
+import { STARTS, groupOf, bpmOf } from './tempo.js';
 import { settings, keep } from './settings.js';
 import { buildPiano, paintPiano, revealKey } from './keyboard.js';
 import { midiInputs, pickInput, listenTo, midiSupported, connectMidi } from './midi.js';
@@ -162,6 +163,7 @@ function drawControls() {
     };
     return b;
   }));
+  $('.tempo').show?.();
   $('#voices').hidden = voices.length < 2;
   $('#voices').replaceChildren(...[null, ...voices.keys()].map((v) => {
     const b = el('button', '', v === null ? t('all') : nameOfVoice(v));
@@ -399,6 +401,11 @@ const markAt = (time) => {
 };
 
 let pause; // of what plays now
+// The speed goes with what you have written so far, see js/tempo.js.
+const speed = {
+  get key() { return groupOf(view.slots.filter((_, i) => view.line[i])); },
+  get start() { return STARTS[this.key]; },
+};
 function startPlaying(from = 0, loopFrom = from) {
   stopPlaying();
   state.paused = null;
@@ -416,6 +423,7 @@ function startPlaying(from = 0, loopFrom = from) {
   draw();
   notify(t('loading'));
   play({
+    speed,
     notes: () => voices.flatMap((_, v) => (heard.has(v) ? notesFrom(from, view.each[v].line, view.each[v].slots, view.each[v].ties) : [])),
     steps: newPlaces(view.slots.length, startOf).filter((i) => startOf(i) >= from && startOf(i) < end).map((i) => ({ place: i, at: startOf(i) - from })),
     show(i) { state.playing = i; now = startOf(i); if (!score.follow(i)) draw(); score.turnTo(i); },
@@ -469,7 +477,7 @@ box.addEventListener('click', (event) => {
 function saveAs(kind) {
   const title = work.name || usualName(), end = barsWritten(voices);
   const parts = score.voices().map((voice, v) => ({ ...voice, notes: voice.notes.filter((n) => n.start < end), name: voices.length > 1 ? nameOfVoice(v) : ui.voice }));
-  const piece = { title, about: '', signature, begin: 0, end, span: 1, bpm: quarters(settings.bpm), sound: settings.sound, parts };
+  const piece = { title, about: '', signature, begin: 0, end, span: 1, bpm: bpmOf(speed), sound: settings.sound, parts };
   return giveFile(kind === 'midi' ? new File([toMidi(piece)], fileName(title) + '.mid', { type: 'audio/midi' })
     : new File([toMusicXml(piece)], fileName(title) + '.musicxml', { type: 'application/vnd.recordare.musicxml+xml' }));
 }
@@ -598,7 +606,7 @@ getReady(settings.sound);
 $('#key').replaceChildren(...ui.keys.map((name, i) => new Option(name, i - 3)));
 $('#name').value = work.name ?? usualName();
 stopButton($('#stop'));
-speedControl($('.tempo'));
+speedControl($('.tempo'), speed);
 soundControl($('#sound'), { failed: () => notify(t('soundFailed')) });
 for (const query of [narrow, sideways]) query.addEventListener('change', () => { placeTools(); redraw(); });
 placeTools();

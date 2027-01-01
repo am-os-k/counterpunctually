@@ -15,10 +15,11 @@ import { withSwap, swapPicture } from './swap.js';
 import { Score, clefIn, stepAs } from './score.js';
 import { notesFrom, newPlaces, playNotes, getReady } from './sound.js';
 import { settings } from './settings.js';
+import { speedOf, groupOf } from './tempo.js';
 import { play as playPiece, playAgain, stopPlaying, speedControl, soundControl, showTransport, stopButton } from './player.js';
 
 // The speed and the sound are the same everywhere, also in the exercises.
-const newSpeed = (quick) => speedControl(el('label', 'tempo', Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2 }), el('output')), quick);
+const newSpeed = (speed) => speedControl(el('label', 'tempo', Object.assign(el('input'), { type: 'range', min: 40, max: 160, step: 2 }), el('output')), speed);
 function newSounds() {
   const list = el('select', 'sound', ...['piano', 'organ', 'harpsichord', 'recorder'].map((name) => new Option(ui[name], name)));
   list.setAttribute('aria-label', ui.sound);
@@ -47,11 +48,10 @@ function newSounds() {
 // colour(spans) marks a melody that comes back, as in placesIn of js/pieces.js. clear() takes the colours away again.
 // Returns { node, draw, play, controls, answer, clear, score, clefs }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, excerpt, clefs, turns, pickVoices = null, onPick = () => {} }) {
+export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, excerpt, clefs, turns, pickVoices = null, speed: own, onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = imitated ?? (!figures && voices && typeof Object.values(voices)[0] === 'string' && (voices.upper !== undefined || fugue) && imitation.makeExercise({ voices, leads, signature, part, excerpt, whole: true, ...(canon && { canon: { loose: true, ...canon } }), ...(fugue && { fugue }), ...(final && { final }) }));
   const piece = !pair && typeof voices?.first === 'string' && !hymn && pieces.readPiece(voices);
-  const quick = Boolean(hymn || (piece && piece.slots.some((s) => s.length < 0.125))); // the beat is a quarter note, not a half
   const free = pair || hymn || piece; // the voices have a rhythm of their own
   const names = piece ? piece.names : voices && namesOf(voices), three = free ? free.voices : names?.map((name) => voices[name].map((n) => n && note(n)));
   const { tracks, moving: h } = free ? free : three ? tracksOf({ voices, trio: species, moving, rhythm, start, divided }) : {};
@@ -64,6 +64,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   // "held" is the same as "rest", and there the same note again after a bar line is held over.
   // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
   const places = hymn || piece ? free.slots : rhythm && !three ? slotsFrom(rhythm, start) : slots ? slotsOf(cantus.length, slots === 'rest' || slots === 'held', slots === 4 ? 4 : 2) : three ? tracks.flatMap((slots, voice) => slots.map((slot) => ({ ...slot, voice }))) : line.map((_, bar) => ({ bar, at: 0, length: 1 }));
+  const speed = own ?? speedOf(hymn ? 'chorale' : groupOf(places.filter((_, k) => line[k])));
   const under = (i) => given[places[i].bar];
   const ties = tied ?? (piece ? piece.ties : hymn ? places.map((s) => Boolean(s.tied)) : pair ? line.map((_, i) => imitation.isHeld(pair, line, i)) : rhythm ? tiesOf(places, line).map((tie, i) => tie && !struck.includes(i + 1) && (!three || places[i].voice === h || held.includes(names[places[i].voice]))) : line.map((_, i) => (slots === 'held' || (three && places[i].voice === h && places[i].bar > 0)) && isTie(places, line, i)));
   const labelOf = (i, n) => {
@@ -131,7 +132,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   let paused = null; // the moment of a pause: the next play goes on from there
   let pause; // of what plays now
   let chosen = null; // the moment that you clicked on: { bar, at, length }
-  const controls = el('div', 'controls', newSpeed(quick), newSounds());
+  const controls = el('div', 'controls', newSpeed(speed), newSounds());
   controls.hidden = true;
   // The mark that moves along follows the voice with the most notes.
   const timeOf = (slot) => (piece ? pieces.timeOf(piece, slot) : hymn ? harmony.timeOf(hymn, slot) : slot.bar + slot.at);
@@ -206,7 +207,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     showTransport(button, stop, 'playing');
     draw();
     return playPiece({
-      chorale: quick,
+      speed,
       notes: () => notesOf(from),
       steps: lead.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
       show(i) { playing = i; now = startOf(i); if (!score.follow(i)) draw(); score.turnTo(i); },
@@ -296,5 +297,5 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', picker, el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw: drawFirst, limit, play, controls, answer, colour, clear, score, clefs: trio?.staves?.map((s) => s.clef) };
+  return { node: el('div', 'card example', picker, el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw: drawFirst, limit, play, controls, answer, colour, clear, speed, score, clefs: trio?.staves?.map((s) => s.clef) };
 }

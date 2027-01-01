@@ -6,6 +6,7 @@ import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 import { chantCard } from './chant.js';
+import { pieceSpeed } from './tempo.js';
 import { stopPlaying } from './player.js';
 import { addMelody, noClose, removeMelody } from './mine.js';
 import { composeSections } from './compose.js';
@@ -212,7 +213,7 @@ function chantSections() {
   let open = page.chants.length;
   const cards = [];
   const sections = page.chants.map((chant) => {
-    const card = chantCard(chant, (place) => asked.pick(place));
+    const card = chantCard(chant, (place) => asked.pick(place), pieceSpeed(page.id, chant));
     examples.push(card);
     cards.push(card);
     const asked = askInScore(chant, (places) => card.mark(places, 'found'), () => { if (!--open) close(); }, () => card.clear());
@@ -253,7 +254,7 @@ function pieceSections(works, help) {
     const piece = readPiece(voicesHere);
     const example = makeExample({
       voices: voicesHere, leads: work.leads, signature: work.signature,
-      part: true, excerpt: true, labels: false, asked: true, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from,
+      part: true, excerpt: true, labels: false, asked: true, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from, speed: pieceSpeed(page.id, work),
       onPick: ({ bar, at, voice }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`, voice),
     });
     examples.push(example);
@@ -285,7 +286,7 @@ function pieceSections(works, help) {
   };
   const sections = works.map((work) => {
     // one: a piece so short that the passage is all of it. Then it is shown once.
-    const whole = work.one ? {} : makeExample({ voices: work.voices, leads: work.leads, signature: work.signature, turns: work.turns, part: true, labels: false, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb });
+    const whole = work.one ? {} : makeExample({ speed: pieceSpeed(page.id, work), voices: work.voices, leads: work.leads, signature: work.signature, turns: work.turns, part: true, labels: false, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb });
     if (!work.one) examples.push(whole);
     let left = work.passages.length;
     const done = () => { if (!--left && work.colour) whole.colour(work.colour); };

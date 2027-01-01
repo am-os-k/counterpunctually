@@ -780,7 +780,7 @@ try {
     const slider = page.locator('.example .tempo input').first();
     await slider.focus();
     await key('End');
-    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cc.settings')).bpm), 160);
+    assert.equal(await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('cc.settings')).speeds)), [320]);
     await page.waitForSelector('.playing-bar'); // it goes on
     await page.locator('.example button').first().click(); // pause
     await page.fill('.example .tempo input >> nth=0', '80');
@@ -814,7 +814,7 @@ try {
     };
     const x = async (score, name) => Number(await score.locator(name).getAttribute('x'));
     await go('second-species/ideas');
-    await page.evaluate(() => localStorage.setItem('cc.settings', JSON.stringify({ sound: 'organ', bpm: 40 })));
+    await page.evaluate(() => localStorage.setItem('cc.settings', JSON.stringify({ sound: 'organ', speeds: { whole: 80, half: 80, quarter: 80, fast: 80, chorale: 40 } })));
 
     // An example: the lower voice moves on to G while the C above it is held.
     await go('imitation/ideas');

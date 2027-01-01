@@ -4,7 +4,8 @@
 import { $$, el } from './page.js';
 import { t, ui } from './content.js';
 import { settings, keep } from './settings.js';
-import { playNotes, silence, loadChosen, chooseSound, quarters } from './sound.js';
+import { bpmOf, unitOf, chooseBpm, keepBpm } from './tempo.js';
+import { playNotes, silence, loadChosen, chooseSound } from './sound.js';
 
 let current = null; // the piece that is playing, or about to
 
@@ -49,8 +50,8 @@ export const playAgain = () => current?.again();
 //   stopped()            it stopped, by itself or because something else begins
 //   again()              plays on from the place where it is now
 //   loaded(), failed()   the sound is there, or can't be loaded
-//   chorale              its beat is a quarter note
-export async function play({ notes, steps, show, end, ended = stopPlaying, stopped, again, loaded = () => {}, failed = () => {}, chorale = false }) {
+//   speed                how fast, see js/tempo.js
+export async function play({ notes, steps, show, end, ended = stopPlaying, stopped, again, loaded = () => {}, failed = () => {}, speed }) {
   if (current) stopPlaying();
   const piece = current = { timers: [], stopped, again };
   const fail = () => {
@@ -61,7 +62,7 @@ export async function play({ notes, steps, show, end, ended = stopPlaying, stopp
   try { await loadChosen(settings); } catch { return fail(); }
   loaded();
   if (current !== piece) return; // stopped while loading
-  const length = 240 / quarters(settings.bpm, chorale); // of a whole note, in seconds
+  const length = 240 / bpmOf(speed); // of a whole note, in seconds
   try { await playNotes(settings.sound, notes().map((n) => ({ midi: n.midi, at: n.at * length, length: n.length * length }))); } catch { return fail(); }
   if (current !== piece) return;
   const later = (at, run) => piece.timers.push(setTimeout(run, at * length * 1000));
@@ -72,20 +73,20 @@ export async function play({ notes, steps, show, end, ended = stopPlaying, stopp
 // ------------------------------------------------------- speed and sound
 
 // label: with a slider and a text in it. There can be several on a page, which move together.
-export function speedControl(label, chorale) {
+export function speedControl(label, speed) {
   const [slider, text] = label.children;
   slider.setAttribute('aria-label', t('tempo'));
   label.show = () => {
-    slider.value = settings.bpm;
-    text.textContent = t('bpm', { bpm: quarters(settings.bpm, chorale) });
+    slider.value = bpmOf(speed) / unitOf(speed);
+    text.textContent = t('bpm', { bpm: bpmOf(speed) });
     slider.setAttribute('aria-valuetext', text.textContent);
   };
   slider.oninput = () => {
-    settings.bpm = Number(slider.value);
+    chooseBpm(speed, Number(slider.value) * unitOf(speed));
     label.show();
     $$('.tempo').forEach((other) => other.show());
   };
-  slider.onchange = () => { keep({ bpm: settings.bpm }); playAgain(); };
+  slider.onchange = () => { keepBpm(speed); playAgain(); };
   label.show();
   return label;
 }

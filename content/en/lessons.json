@@ -771,7 +771,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 160
     },
     {
      "title": "2. Beatus vir",
@@ -804,7 +805,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 160
     }
    ],
    "closing": {
@@ -937,7 +939,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 132
     },
     {
      "title": "2. Victoria: O magnum mysterium, the ending",
@@ -1013,7 +1016,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 120
     }
    ],
    "closing": {
@@ -20473,7 +20477,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 76
     }
    ],
    "closing": {
@@ -24476,7 +24481,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 56
     }
    ],
    "closing": {
@@ -27924,7 +27930,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 132
     },
     {
      "title": "2. Byrd: Benedictus",
@@ -28032,7 +28039,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 132
     }
    ],
    "closing": {
@@ -28471,7 +28479,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 76
     }
    ],
    "closing": {
@@ -28683,7 +28692,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 66
     }
    ],
    "closing": {
@@ -28940,7 +28950,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 112
     }
    ],
    "closing": {
@@ -29058,7 +29069,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 50
     }
    ],
    "closing": {
@@ -29184,7 +29196,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 72
     },
     {
      "title": "2. A famous tune, set plainly",
@@ -29198,7 +29211,8 @@
       "fourth": "C3:q | F3:q E3:q A2:e B2:e C3:q | F2:q G2:q C3:q B2:q | A2:e B2:e C3:e D3:e E3:q E2:q | A2:h. A2:q | D3:q E3:q F3:e E3:e D3:q | C3:h C3:q C3:q | F3:e E3:e D3:e C#3:e D3:e E3:e F3:e G3:e | A3:h. F#3:q | G3:q F#3:q E3:q D3:q | C#3:q D3:q G2:q C3:q | D3:q E3:e F3:e G3:q G2:q | C3:h."
      },
      "pickVoices": true,
-     "passages": []
+     "passages": [],
+     "speed": 72
     },
     {
      "title": "3. Wenn ich einmal soll scheiden",
@@ -29270,7 +29284,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 60
     }
    ],
    "closing": {
@@ -29363,7 +29378,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 60
     },
     {
      "title": "2. Bach: Goldberg Variations, no. 18",
@@ -29472,7 +29488,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 56
     }
    ],
    "closing": {
@@ -29545,7 +29562,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 48
     }
    ],
    "closing": {
@@ -29658,7 +29676,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 76
     }
    ],
    "closing": {
@@ -29790,7 +29809,8 @@
         }
        ]
       }
-     ]
+     ],
+     "speed": 108
     }
    ],
    "closing": {

@@ -5,7 +5,7 @@ import { ui, t, byId, titleOf, stepOf, melodies } from './content.js';
 import { makeExample } from './example.js';
 import { stopPlaying } from './player.js';
 import { fileName, toMidi, toMusicXml } from './export.js';
-import { quarters } from './sound.js';
+import { bpmOf } from './tempo.js';
 import { settings } from './settings.js';
 import { note } from './music.js';
 import { makeMelody, check, ok } from './melody.js';
@@ -39,7 +39,7 @@ function namesOf(w) {
 function save(w, example, kind) {
   const title = w.name || usualName(w), names = namesOf(w), { begin, end, span } = example.score.clock;
   const piece = {
-    title, about: '', signature: w.signature ?? 0, begin, end, span, bpm: quarters(settings.bpm), sound: settings.sound,
+    title, about: '', signature: w.signature ?? 0, begin, end, span, bpm: bpmOf(example.speed), sound: settings.sound,
     parts: example.score.voices().map((voice, k) => ({ ...voice, name: names[k] })),
   };
   return giveFile(kind === 'midi' ? new File([toMidi(piece)], fileName(title) + '.mid', { type: 'audio/midi' })

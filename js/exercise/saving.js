@@ -1,11 +1,11 @@
 // Saves the line you look at as a file for another program.
 
 import { fileName, toMidi, toMusicXml } from '../export.js';
-import { quarters } from '../sound.js';
+import { bpmOf } from '../tempo.js';
 import { settings } from '../settings.js';
 import { $, giveFile, $$ } from '../page.js';
 import { stepOf, titleOf, ui, t } from '../content.js';
-import { state, blocked, heard, ex, switches, chosen, inChorale, trio, shown } from './open.js';
+import { state, blocked, heard, ex, switches, chosen, trio, shown, speed } from './open.js';
 import { score } from './picture.js';
 
 // The line that you look at, with the voices around it, as a file for another program. See js/export.js.
@@ -19,7 +19,7 @@ export function saveAs(kind) {
   const { begin, end, span } = score.clock;
   const piece = {
     title: `${stepOf(chosen).subject.title}: ${titleOf(chosen)}${view}`, about: $('#source').textContent, signature: ex.signature,
-    begin, end, span, bpm: quarters(settings.bpm, inChorale), sound: settings.sound, parts,
+    begin, end, span, bpm: bpmOf(speed), sound: settings.sound, parts,
   };
   const name = [chosen.piece ? fileName(titleOf(chosen)) : chosen.mine ? chosen.id : chosen.address.replaceAll('/', '-'), { fux: 'answer', draft: 'mistakes' }[state.view], ex.swapped && saved.includes('swapped') && (saved.length > 1 ? 'both-ways' : 'swapped')].filter(Boolean).join('-');
   return giveFile(kind === 'midi' ? new File([toMidi(piece)], name + '.mid', { type: 'audio/midi' })

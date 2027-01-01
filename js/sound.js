@@ -1,9 +1,5 @@
 // Plays the recorded notes in sounds/. An instrument is loaded only when it is first needed.
 
-// Quarter notes in a minute, the number that you see. What is kept is the number of beats: a beat is a half note, and in a chorale
-// a quarter. So one setting suits both, and a speed that somebody chose earlier still sounds the same.
-export const quarters = (beats, chorale) => (chorale ? beats : beats * 2);
-
 // The browser's own offline mixer makes one sound file of the notes, and its ordinary player plays it. Notes that were played live, one
 // by one as they came, sometimes began at a wrong pitch and jumped to the right one on a Mac and an iPhone, although the browser had
 // been given the right ones.

@@ -6,7 +6,7 @@ import { stopPlaying, play } from '../player.js';
 import { settings } from '../settings.js';
 import { $ } from '../page.js';
 import { t } from '../content.js';
-import { trio, chordOf, shownLine, ex, under, shown, piece, heard, tied, freeVoices, inChorale, threeRules, places, state, isEnded, barsWritten } from './open.js';
+import { trio, chordOf, shownLine, ex, under, shown, piece, heard, tied, freeVoices, inChorale, threeRules, places, state, isEnded, barsWritten, speed } from './open.js';
 import { timeOf, startOf, momentHere } from './line.js';
 import { drawScore, score } from './picture.js';
 import { notify, drawPlay } from './screen.js';
@@ -86,7 +86,7 @@ export function startPlaying(from = ex.begin ?? 0, loopFrom = from) {
   drawPlay();
   notify(t('loading'));
   play({
-    chorale: inChorale,
+    speed,
     notes: () => notesOf(from),
     steps: track.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
     show(i) { state.playing = i; now = startOf(i); drawScore(); score.turnTo(i); },

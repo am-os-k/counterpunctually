@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.76.0 (1 January 2027)
+
+- The speed is now remembered by the kind of music: whole notes, half notes, quarters, and faster ones each have their own. Each real piece remembers its own too, and starts at a speed that suits it.
+- Speeds you had set before start afresh.
+
 ## 0.75.0 (1 January 2027)
 
 - Real music with imitation: you now look for the first and the last note of a copied melody, so you have to compare the voices. A click inside the copy tells you so.

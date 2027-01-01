@@ -2,7 +2,7 @@
 
 import { store } from './store.js';
 
-export const settings = { mode: 'guided', hints: true, piano: true, sound: 'piano', bpm: 86, midi: false, midiName: '', ...store.get('settings', {}) };
+export const settings = { mode: 'guided', hints: true, piano: true, sound: 'piano', midi: false, midiName: '', ...store.get('settings', {}) };
 
 // Keeps what you change for the next time: keep({ hints: false }).
 export function keep(changes) {
