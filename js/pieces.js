@@ -2,7 +2,7 @@
 //
 // Each voice is written bar by bar, as in js/imitation.js: "r:w | A4:h. G4:q | F4:h~ | F4:w". What you write is what you see.
 // A bar is as long as the notes in it, so three half notes make a bar of triple time. "w." fills one.
-// "s" is a sixteenth and "t" a thirty-second note. "^" behind the length is a short trill and "_" a mordent. They are drawn, not played.
+// "s" is a sixteenth and "t" a thirty-second note. "^" behind the length is a short trill, "_" a mordent and "@" a fermata. They are drawn, not played.
 
 import { note, interval } from './music.js';
 
@@ -20,7 +20,7 @@ export function readPiece(written) {
     written[name].split('|').forEach((words, bar) => {
       let at = 0;
       for (const word of words.trim().split(/\s+/)) {
-        const [, pitch, letter, dot, sign, tie] = /^([A-G](?:##|[#b]?)\d|r):([whqest])(\.?)([\^_]?)(~?)$/.exec(word);
+        const [, pitch, letter, dot, sign, tie] = /^([A-G](?:##|[#b]?)\d|r):([whqest])(\.?)([\^_@]?)(~?)$/.exec(word);
         const length = LENGTHS[letter] * (dot ? 1.5 : 1);
         slots.push({ bar, at, length, voice, ...(pitch === 'r' && { rest: true }), ...(sign && { sign }) });
         line.push(pitch === 'r' ? null : note(pitch));

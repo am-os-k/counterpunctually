@@ -90,7 +90,7 @@ const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', .
 // Questions that you answer in the score above. With several for one score, they come one at a time: "Next question" takes the
 // colours away and puts the next one in the same place. What you have answered stays below it, and at the end all stand in order.
 function askInScore({ questions, after }, mark, finished, clear) {
-  let number = 0, wanted = null, found, said;
+  let number = 0, wanted = null, found, said, clash = null; // clash: found, but not yet followed to its step down
   const now = el('div', ''), before = el('div', ''), node = el('div', '', now, before);
   const show = el('button', 'quiet', ui.showAnswer), on = el('button', '');
   show.onclick = () => answered();
@@ -111,6 +111,7 @@ function askInScore({ questions, after }, mark, finished, clear) {
     }
     wanted = new Set(question.all ?? question.any);
     found = [];
+    clash = null;
     said = el('p', '');
     said.setAttribute('aria-live', 'polite');
     now.append(el('div', 'question', el('h3', '', question.ask), said, show));
@@ -120,7 +121,9 @@ function askInScore({ questions, after }, mark, finished, clear) {
     const question = questions[number];
     mark(question.all ?? question.any, true, question);
     wanted = null;
+    clash = null;
     said.replaceChildren(question.why);
+    if (question.chains) said.after(el('ul', '', ...question.all.map((place) => el('li', '', question.chains[place].say))));
     show.remove();
     if (questions.length > 1) {
       on.textContent = number < questions.length - 1 ? ui.nextQuestion : ui.nextItem;
@@ -133,14 +136,24 @@ function askInScore({ questions, after }, mark, finished, clear) {
   }
   function pick(place) {
     if (!wanted) return;
-    const { all } = questions[number];
+    const { all, chains } = questions[number];
+    if (clash) {
+      // A held dissonance is found in two clicks: where it clashes, and where the held note goes.
+      if (place !== chains[clash].to) return said.replaceChildren(el('span', 'bad', ui.notTheStep));
+      place = clash;
+      clash = null;
+    } else if (chains && wanted.has(place)) {
+      clash = place;
+      mark([...found], false, questions[number], clash);
+      return said.replaceChildren(el('span', 'good', ui.foundClash));
+    }
     if (found.includes(place)) return said.replaceChildren(el('span', 'soft', ui.foundAlready));
     if (!wanted.has(place)) return said.replaceChildren(el('span', 'bad', ui.notThatNote));
     wanted.delete(place);
     if (all && wanted.size) {
       found.push(place);
       mark([...found], false, questions[number]);
-      return said.replaceChildren(el('span', 'good', t('foundSome', { found: found.length, all: all.length })));
+      return said.replaceChildren(el('span', 'good', t('foundSome', { found: found.length, all: all.length })), chains ? ' ' + chains[place].say : '');
     }
     answered();
   }
@@ -187,7 +200,7 @@ function pieceSections(works, help) {
     const cut = (voice) => voice.split(' | ').slice(from - 1, to).join(' | ');
     const example = makeExample({
       voices: Object.fromEntries(Object.entries(work.voices).map(([name, voice]) => [name, cut(voice)])), leads: work.leads, signature: work.signature,
-      part: true, excerpt: true, labels: false, asked: true, clefs: whole.clefs, turns: work.turns, firstBar: from,
+      part: true, excerpt: true, labels: false, asked: true, pickVoices: work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from,
       onPick: ({ bar, at }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`),
     });
     examples.push(example);
@@ -195,7 +208,13 @@ function pieceSections(works, help) {
       const [bar, late] = place.split('+').map(Number);
       return { bar: Math.floor(bar) - from, at: late ?? bar % 1 };
     };
-    const asked = askInScore(questions, (places, all, { voices, colour }) => {
+    const asked = askInScore(questions, (places, all, { voices, colour, chains }, clash) => {
+      if (chains) {
+        // Each is shown from its preparation to its step down, and one that is half found up to the clash.
+        const shown = [...places.flatMap((place) => [chains[place].from, place, chains[place].to].map((at) => [at, chains[place].voices])),
+          ...(clash ? [chains[clash].from, clash].map((at) => [at, chains[clash].voices]) : [])];
+        return example.answer(shown.map(([at]) => momentOf(at)), shown.map(([, about]) => about), true);
+      }
       example.answer(places.map(momentOf), places.map((place) => (Array.isArray(voices) ? voices : voices?.[place])), !all);
       if (all && colour) example.colour(colour);
     }, () => {
@@ -204,14 +223,15 @@ function pieceSections(works, help) {
       closing.replaceChildren(...closingText());
       finish();
     }, () => example.clear());
-    return el('div', 'passage', el('p', 'soft', t('barsFrom', { from, to })), example.node, asked.node);
+    return el('div', 'passage', work.one ? '' : el('p', 'soft', t('barsFrom', { from, to })), example.node, asked.node);
   };
   const sections = works.map((work) => {
-    const whole = makeExample({ voices: work.voices, leads: work.leads, signature: work.signature, turns: work.turns, part: true, labels: false });
-    examples.push(whole);
+    // one: a piece so short that the passage is all of it. Then it is shown once.
+    const whole = work.one ? {} : makeExample({ voices: work.voices, leads: work.leads, signature: work.signature, turns: work.turns, part: true, labels: false });
+    if (!work.one) examples.push(whole);
     let left = work.passages.length;
     const done = () => { if (!--left && work.colour) whole.colour(work.colour); };
-    return el('section', 'rule', ...aboutPiece(work), work.words ? el('p', 'soft', work.words) : '', whole.node, ...work.passages.map((p) => passage(work, whole, done, p)));
+    return el('section', 'rule', ...aboutPiece(work), work.words ? el('p', 'soft', work.words) : '', whole.node ?? '', ...work.passages.map((p) => passage(work, whole, done, p)));
   });
   return [el('p', 'soft', help), ...sections, closing, sourcesOf()];
 }

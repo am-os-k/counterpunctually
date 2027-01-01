@@ -47,7 +47,7 @@ function newSounds() {
 // colour(spans) marks a melody that comes back, as in placesIn of js/pieces.js. clear() takes the colours away again.
 // Returns { node, draw, play, controls, answer, clear, score, clefs }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, excerpt, clefs, turns, onPick = () => {} }) {
+export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, excerpt, clefs, turns, pickVoices = null, onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = imitated ?? (!figures && voices && typeof Object.values(voices)[0] === 'string' && (voices.upper !== undefined || fugue) && imitation.makeExercise({ voices, leads, signature, part, excerpt, whole: true, ...(canon && { canon: { loose: true, ...canon } }), ...(fugue && { fugue }), ...(final && { final }) }));
   const piece = !pair && typeof voices?.first === 'string' && !hymn && pieces.readPiece(voices);
@@ -72,7 +72,8 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   };
   const all = line.filter(Boolean), steps = all.map((n) => n.step);
   // In imitation only the notes of the mistake are red, not the whole bar.
-  const numberOf = (bar) => bar + (hymn?.begin ? 0 : firstBar); // an upbeat is bar 0
+  const pickup = piece && firstBar === 1 && piece.measures[1] < piece.measures[2] - piece.measures[1];
+  const numberOf = (bar) => bar + (hymn?.begin || pickup ? 0 : firstBar); // an upbeat is bar 0
   const faults = (pair || hymn) && ['mistakes', 'weak'].flatMap((level) => (pair ? imitation : harmony).check(pair || hymn, line)[level]).filter((m) => bars.includes(numberOf(places[m.bar].bar)));
   const bad = (i) => pair || hymn ? faults.some((m) => m.places.includes(i)) : bars.includes(places[i].bar + 1) && (wrong ?? names).includes(names[places[i].voice]);
   // The notes that sound together at this moment.
@@ -169,9 +170,23 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     if (wrongOnes.length) score.reveal(places[Math.max(...wrongOnes)].bar);
   };
 
+  // pickVoices: a name for each voice. A button each to hear it or not, and one for all of them.
+  const heard = pickVoices && new Set(pickVoices.map((_, v) => v));
+  const voiceButtons = pickVoices && [ui.all, ...pickVoices].map((text) => el('button', '', text));
+  const showHeard = () => voiceButtons?.forEach((b, k) => b.setAttribute('aria-pressed', k ? heard.has(k - 1) : heard.size === pickVoices.length));
+  voiceButtons?.forEach((b, k) => (b.onclick = () => {
+    if (!k) pickVoices.forEach((_, v) => heard.add(v));
+    else if (!heard.delete(k - 1)) heard.add(k - 1);
+    else if (!heard.size) heard.add(k - 1); // one voice always sounds
+    showHeard();
+    playAgain();
+  }));
+  showHeard();
+  const picker = voiceButtons ? el('div', 'segments example-voices', ...voiceButtons) : '';
+
   // Everything from a moment to the end.
   const notesOf = (from) => [
-    ...notesFrom(from, turned?.getAttribute('aria-pressed') === 'true' ? line.map(both.move) : line, places, ties, timeOf),
+    ...notesFrom(from, turned?.getAttribute('aria-pressed') === 'true' ? line.map(both.move) : line.map((n, i) => (heard && !heard.has(places[i].voice) ? null : n)), places, ties, timeOf),
     ...notesFrom(from, given ?? [], (given ?? []).map((_, bar) => ({ bar, at: 0, length: 1 }))),
   ];
 
@@ -260,5 +275,5 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw: drawFirst, play, controls, answer, colour, clear, score, clefs: trio?.staves?.map((s) => s.clef) };
+  return { node: el('div', 'card example', picker, el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw: drawFirst, play, controls, answer, colour, clear, score, clefs: trio?.staves?.map((s) => s.clef) };
 }

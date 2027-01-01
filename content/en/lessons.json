@@ -252,7 +252,8 @@
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the held voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
-    "more": "More melodies, answers and mistakes."
+    "more": "More melodies, answers and mistakes.",
+    "real": "Optional. A chorale by Bach, to find the held notes that clash."
    },
    "names": {
     "examples": "Rules"
@@ -28857,6 +28858,115 @@
     "Giovanni Battista Pergolesi, Stabat Mater, first movement, bars 12 to 17, after an 18th-century manuscript copy in the Diocesan Library in Sandomierz, Poland (PL-SA 70/A II 10).",
     "Digital score: © 2022 Fryderyk Chopin Institute (polishscores.org), CC BY 4.0, creativecommons.org/licenses/by/4.0. We use the voices and the organ bass, write the key with four flats, and leave out the slurs.",
     "Left out: the violas, which fill in the harmony, and the violins, which mostly play along with the singers. The violins also play the opening alone, before the singers begin."
+   ]
+  },
+  "quartet4-real": {
+   "title": "In real music: a chorale by Bach",
+   "intro": "A chorale is a hymn in four voices, with the tune on top. Bach wrote hundreds. This short one is full of held notes, each one prepared, clashing and stepping down, as in your exercises.",
+   "pieces": [
+    {
+     "title": "Christus, der ist mein Leben",
+     "translation": "“Christ is my life.”",
+     "about": "A tune by Melchior Vulpius (1609), harmonised by Bach. Listen to all four voices, then to the alto and tenor. That is where the held notes are. The numbers that appear count the whole distance, so 14 is a seventh an octave further out.",
+     "signature": -1,
+     "voices": {
+      "first": "F4:q | A4:q G4:q A4:q Bb4:q | C5:h A4:q@ D5:q | C5:q Bb4:q A4:q G4:q | A4:h@ C5:q | D5:q E5:q F5:q E5:q | D5:h C5:q@ A4:q | Bb4:q A4:q G4:q G4:q | F4:h.@",
+      "second": "C4:q | F4:q G4:q F4:q F4:q | E4:e F4:e G4:e E4:e F4:q F4:q | F4:q~ F4:e E4:e F4:q~ F4:e E4:e | F4:h A4:q~ | A4:e G4:q C5:s Bb4:s A4:q A4:q | A4:q G4:q G4:q F4:q~ | F4:e E4:e F4:q F4:q E4:q | C4:h.",
+      "third": "A3:q | C4:q C4:q C4:q D4:q | G3:q C4:q C4:q Bb3:q | C4:q D4:e Bb3:e C4:q C4:q | C4:h F4:q | F4:q E4:q~ E4:e D4:e C4:q~ | C4:q B3:q E4:q C4:q | Bb3:q C4:q D4:q C4:e. Bb3:s | A3:h.",
+      "fourth": "F2:q | F3:q E3:q Eb3:q D3:q | C3:e D3:e E3:e C3:e F3:q Bb2:q | A2:q G2:q F2:e A2:e C3:q | F2:h F3:q | B2:q C3:q D3:e F3:e A3:e G3:e | F3:e D3:e G3:q C3:q F2:q | G2:q A2:q Bb2:q C3:q | F2:h."
+     },
+     "one": true,
+     "pickVoices": true,
+     "passages": [
+      {
+       "bars": [
+        1,
+        9
+       ],
+       "questions": [
+        {
+         "ask": "Bach holds a note into a clash six times. Find all six: click the moment of the clash, then the moment where the held note steps down.",
+         "all": [
+          "4.25",
+          "4.75",
+          "6",
+          "6.5",
+          "7",
+          "8"
+         ],
+         "chains": {
+          "4.25": {
+           "from": "4",
+           "to": "4.375",
+           "voices": [
+            "second",
+            "fourth"
+           ],
+           "say": "Bar 3: the alto’s F is a seventh over the bass, and steps down to a sixth."
+          },
+          "4.75": {
+           "from": "4.5",
+           "to": "4.875",
+           "voices": [
+            "second",
+            "fourth"
+           ],
+           "say": "Bar 3: the alto’s F is a fourth over the bass, and steps down to a third."
+          },
+          "6": {
+           "from": "5.75",
+           "to": "6.125",
+           "voices": [
+            "second",
+            "fourth"
+           ],
+           "say": "Bar 5: the alto’s A is a seventh over the bass, and steps down to a sixth."
+          },
+          "6.5": {
+           "from": "6.25",
+           "to": "6.625",
+           "voices": [
+            "third",
+            "fourth"
+           ],
+           "say": "Bar 5: the tenor’s E is a ninth over the bass. The bass moves on while it steps down, so the D arrives as a sixth."
+          },
+          "7": {
+           "from": "6.75",
+           "to": "7.25",
+           "voices": [
+            "third",
+            "first"
+           ],
+           "say": "Bar 6: the tenor’s C is a ninth below the soprano’s D, and steps down to a tenth. With the bass it agrees all along."
+          },
+          "8": {
+           "from": "7.75",
+           "to": "8.125",
+           "voices": [
+            "second",
+            "fourth"
+           ],
+           "say": "Bar 7: the alto’s F is a seventh over the bass, and steps down to a sixth."
+          }
+         },
+         "why": "Five of the six are held by the alto or tenor against the bass, and one against the soprano. Every one is prepared as a consonance, held, and let down by one step."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "closing": {
+    "title": "What is different?",
+    "text": [
+     "The held notes themselves are pure fourth species. Bach prepares each one for a full beat and lets it step down.",
+     "Around them he is freer than the exercises. The tune is on top and the held notes hide in the middle. The other voices don’t wait: they move in quarters and eighths, with passing notes, and in bar 5 the bass has already moved when the tenor arrives. Notes step down after half a beat as often as after a whole one."
+    ]
+   },
+   "sources": [
+    "Johann Sebastian Bach, chorale BWV 281, printed in his Vierstimmige Choralgesänge, part 1 (1784), no. 7. The notes were typed from Philippe Hardy’s edition (Free Art License) and corrected after the 1784 print in two places: the bass sings F on the last beat of bar 4, and the tenor sings D, not D flat, in bar 7.",
+    "The held notes are written with ties so that you can click the moment of the clash. The print writes most of them as one longer note."
    ]
   }
  },

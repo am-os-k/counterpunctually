@@ -170,3 +170,23 @@ test('in Pergolesi the questions about held dissonances between the singers have
   const [chain, last] = passages;
   assert.deepEqual(held, [...chain.questions[0].all, ...last.questions[0].any]);
 });
+
+test('in the Bach chorale every held dissonance is prepared, clashes, and steps down in the voice that holds it', () => {
+  const [{ voices, passages: [{ questions: [{ all, chains }] }] }] = pages['quartet4-real'].pieces;
+  const piece = readPiece(voices);
+  assert.deepEqual([...all].sort(), Object.keys(chains).sort()); // the order of the list is the order in the music
+  for (const [clash, { from, to, voices: [held, against] }] of Object.entries(chains)) {
+    const at = (place, name) => {
+      const time = Number(place) - 1, bar = Math.floor(time);
+      return placesAt(piece, { bar, at: time - bar })[piece.names.indexOf(name)];
+    };
+    const kind = (place) => interval(...[at(place, against), at(place, held)].map((i) => piece.answer[i]).sort((a, b) => a.midi - b.midi)).kind;
+    const [before, now, after] = [from, clash, to].map((place) => piece.answer[at(place, held)]);
+    assert.ok(piece.ties[at(clash, held)], clash);
+    assert.equal(before.midi, now.midi, clash);
+    assert.equal(steps({ n: now }, { n: after }), -1, clash);
+    assert.equal(kind(clash), 'dissonant', clash);
+    assert.notEqual(kind(from), 'dissonant', clash);
+    assert.notEqual(kind(to), 'dissonant', clash);
+  }
+});

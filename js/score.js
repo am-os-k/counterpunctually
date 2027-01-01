@@ -169,10 +169,12 @@ export class Score {
     this.front = front;
     (picture.ties || []).forEach((tie, i) => tie && front.append(this.tie(this.slots[i - 1], this.slots[i], picture.line[i].step, this.staffOf(i))));
     for (const staff of this.staves) staff.ties?.forEach((tie, k) => tie && front.append(this.tie(staff.slots[k - 1], staff.slots[k], staff.notes[k].step, staff)));
-    const upbeat = this.clock.begin > 0 ? 1 : 0; // that bar has no number
+    // A first bar that is shorter than the next is an upbeat, and the last bar then has what is left. Neither is a change of time.
+    const pickup = Boolean(picture.measures) && (picture.firstBar ?? 1) === 1 && picture.measures[1] < picture.measures[2] - picture.measures[1];
+    const upbeat = this.clock.begin > 0 || pickup ? 1 : 0; // that bar has no number
     for (let i = upbeat; i < count; i++) front.append(make('text', { x: perBar > 1 ? this.left(i) + 9 : this.at({ bar: i, at: 0, length: 1 }), y: 11, class: 'label bar-number' }, i + (picture.firstBar ?? 1) - upbeat));
     // Where the time changes: how many half notes a bar has now.
-    for (let i = 1; i < count; i++) if (picture.measures && this.lengthOf(i) !== this.lengthOf(i - 1)) front.append(make('text', { x: this.left(i) + 30, y: 11, class: 'label bar-number' }, `${2 * (picture.measures[i + 1] - picture.measures[i])}/2`));
+    for (let i = 1; i < count; i++) if (picture.measures && !(pickup && (i === 1 || i === count - 1)) && this.lengthOf(i) !== this.lengthOf(i - 1)) front.append(make('text', { x: this.left(i) + 30, y: 11, class: 'label bar-number' }, `${2 * (picture.measures[i + 1] - picture.measures[i])}/2`));
     for (const { name, top, clef } of this.staves) name?.forEach((word, k) => front.append(make('text', { x: 3, y: top - OVER_CLEF[clef] - 11 * (name.length - 1 - k), class: 'label voice-name' }, word)));
     if (picture.pause) front.append(this.fermata());
     (picture.figures ?? []).forEach((f) => f.figures.forEach((figure, k) => front.append(this.figure(figure, this.at({ ...f, length: 0.25 }), this.figureY + 14 * k))));
@@ -206,7 +208,8 @@ export class Score {
     vexNote.setLedgerLineStyle?.({ strokeStyle: ink });
     if (variable) vexNote.setFlagStyle?.({ fillStyle: own_colour, strokeStyle: own_colour });
     if (sign) vexNote.addModifier(new Accidental({ 2: '##', 1: '#', 0: 'n', '-1': 'b' }[n.alter]), 0);
-    if (slot.sign) vexNote.addModifier(new window.VexFlow.Ornament({ '^': 'mordent', _: 'mordentInverted' }[slot.sign]), 0);
+    if (slot.sign === '@') vexNote.addModifier(new window.VexFlow.Articulation('a@a').setPosition(3), 0);
+    else if (slot.sign) vexNote.addModifier(new window.VexFlow.Ornament({ '^': 'mordent', _: 'mordentInverted' }[slot.sign]), 0);
     if (DOTTED.includes(slot.length)) Dot.buildAndAttach([vexNote]);
     return { vexNote, kind };
   }

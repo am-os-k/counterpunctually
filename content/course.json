@@ -1549,6 +1549,13 @@
     ]
    },
    {
+     "id": "real",
+     "optional": true,
+     "items": [
+      "quartet4-real"
+     ]
+    },
+    {
     "id": "more",
     "page": "quartet4-more",
     "groups": {
