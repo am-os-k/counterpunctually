@@ -6,7 +6,7 @@ import { CELLS, restSizes } from './rhythm.js';
 const SVG = 'http://www.w3.org/2000/svg';
 // All sizes are in VexFlow's units, where two staff lines are 10 apart.
 const CLEF_WIDTH = 46; // and more when there is a key signature
-const KEYS = { '-3': 'Eb', '-2': 'Bb', '-1': 'F', 1: 'G', 2: 'D', 3: 'A', 4: 'E' }; // the major key with that signature
+const KEYS = { '-4': 'Ab', '-3': 'Eb', '-2': 'Bb', '-1': 'F', 1: 'G', 2: 'D', 3: 'A', 4: 'E' }; // the major key with that signature
 const MIN_BAR = 58;
 const GLIDE = 450; // milliseconds that a move of the score takes
 const DURATION = { 1.5: 'wd', 1: 'w', 0.75: 'hd', 0.5: 'h', 0.375: 'qd', 0.25: 'q', 0.1875: '8d', 0.125: '8', 0.0625: '16', 0.03125: '32' };

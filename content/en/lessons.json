@@ -165,6 +165,7 @@
     "mistakes": "Listen to the first half of each bar.",
     "practice": "First add the held voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
+    "real": "Optional. The same words by Palestrina and by Byrd, to hear three free voices at work.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -28770,6 +28771,91 @@
      },
      "."
     ]
+   ]
+  },
+  "trio4-real": {
+   "title": "In real music: Pergolesi’s Stabat Mater",
+   "intro": "A hundred and fifty years after Palestrina, the held note was as alive as ever. This is one of the most famous chains of held notes there is: two singers over a bass that never stops walking.",
+   "pieces": [
+    {
+     "title": "Stabat mater dolorosa",
+     "translation": "“The sorrowful mother stood.”",
+     "about": "Pergolesi wrote his Stabat Mater in 1736, the year he died, at 26. A soprano and an alto sing over the bass. This is their first line, from bar 12 of the first movement. Listen to all of it, and hear how one voice keeps climbing past the other.",
+     "words": "Stabat mater dolorosa.",
+     "signature": -4,
+     "voices": {
+      "first": "r:h G4:h~ | G4:q F4:q Bb4:h~ | Bb4:q Ab4:q Db5:h~ | Db5:q C5:e Bb4:e A4:h | Bb4:q Db5:h C5:e Bb4:e | Ab4:h G4:q r:q",
+      "second": "F4:h. E4:q | Ab4:h. G4:q | C5:h. Bb4:q | E4:h Eb4:q Db4:e C4:e | Db4:q. F4:e E4:h | F4:h E4:q r:q",
+      "third": "F3:e G3:e Ab3:e F3:e C3:e D3:e E3:e C3:e | F3:e G3:e Ab3:e F3:e Eb3:e F3:e G3:e Eb3:e | Ab3:e Bb3:e C4:e Ab3:e Bb3:e C4:e Db4:e Bb3:e | C4:e Bb3:e Ab3:e G3:e F3:e Gb3:e F3:e Eb3:e | Db3:e C3:e Db3:e Bb2:e C3:e Bb2:e Ab2:e G2:e | F2:e F3:e B2:e B2:e C3:e Db3:e C3:e Bb2:e"
+     },
+     "passages": [
+      {
+       "bars": [
+        1,
+        4
+       ],
+       "questions": [
+        {
+         "ask": "Here the two singers clash on a held note again and again. Find all six places.",
+         "all": [
+          "1.5",
+          "2",
+          "2.5",
+          "3",
+          "3.5",
+          "4"
+         ],
+         "voices": [
+          "first",
+          "second"
+         ],
+         "why": "One singer holds, the other comes in right next to it, and the held note steps down. Out of that step comes a third, so the note that came in is now at rest. Then it is that note’s turn to be held: the other singer leaps up over it. This is how the two climb, half a bar at a time."
+        },
+        {
+         "ask": "The singers keep crossing, so look at which note is lower. In five of the six places the lower note is held. Click the one where the upper note is held.",
+         "any": [
+          "4"
+         ],
+         "voices": [
+          "first",
+          "second"
+         ],
+         "why": "The soprano holds D flat while the alto drops to E below it: a diminished seventh. The D flat steps down to C. In the five places before, a second opened into a third. Here a seventh closes to a sixth, and the climbing stops."
+        }
+       ]
+      },
+      {
+       "bars": [
+        5,
+        6
+       ],
+       "questions": [
+        {
+         "ask": "One more held note clashes before the singers rest. Click it.",
+         "any": [
+          "5.5"
+         ],
+         "voices": [
+          "first",
+          "second"
+         ],
+         "why": "The soprano’s D flat is held while the alto comes in on E: a diminished seventh again. It steps down to C, and a moment later the line ends on the fifth step of the key, waiting to go on."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "closing": {
+    "title": "What is different?",
+    "text": [
+     "The heart of it is the fourth species you know. A note is consonant, is held while the other voice moves, becomes a dissonance and steps down. Each release prepares the next one.",
+     "Pergolesi goes further than the exercises. The held notes come twice in a bar, on the first and third beat of four. The alto leaps a diminished fourth and a diminished fifth, and moves from E to E flat. The diminished sevenths are sharper than anything you have written here. And the bass is not a slow third voice: it walks in eighth notes, with passing notes of its own."
+    ]
+   },
+   "sources": [
+    "Giovanni Battista Pergolesi, Stabat Mater, first movement, bars 12 to 17. We took the notes from a modern typesetting by the Digital and Cognitive Musicology Lab (EPFL) and have not yet compared them with an old print.",
+    "Left out: the violas, which fill in the harmony, and the violins, which mostly play along with the singers. The violins also play the opening alone, before the singers begin."
    ]
   }
  },

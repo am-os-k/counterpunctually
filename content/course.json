@@ -1026,6 +1026,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "trio4-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "trio4-more",
     "groups": {

@@ -151,3 +151,22 @@ test('the voices in the three-voice pieces begin where the questions about the s
     assert.deepEqual(entries.sort((a, b) => a - b).slice(1), all, title);
   }
 });
+
+test('in Pergolesi the questions about held dissonances between the singers have all the right answers, and no others', () => {
+  const [{ voices, passages }] = pages['trio4-real'].pieces;
+  const piece = readPiece(voices);
+  const places = [...new Set(piece.slots.map(({ bar, at }) => bar + at))].sort((a, b) => a - b);
+  const held = places.filter((time) => {
+    const bar = Math.floor(time), now = placesAt(piece, { bar, at: time - bar }).slice(0, 2), [a, b] = now.map((i) => piece.answer[i]);
+    const holds = now.map((i) => piece.slots[i].bar + piece.slots[i].at < time || piece.ties[i]);
+    // one singer holds, the other begins a new note against it, and the held one steps down next
+    return a && b && holds[0] !== holds[1] && interval(a, b).kind === 'dissonant' && steps(...now.flatMap((i, v) => {
+      if (!holds[v]) return [];
+      let next = i + 1;
+      while (piece.ties[next]) next += 1;
+      return [{ n: piece.answer[i] }, piece.answer[next] && { n: piece.answer[next] }];
+    })) === -1;
+  }).map((time) => String(time + 1));
+  const [chain, last] = passages;
+  assert.deepEqual(held, [...chain.questions[0].all, ...last.questions[0].any]);
+});
