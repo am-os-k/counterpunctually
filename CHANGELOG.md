@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.72.1 (1 January 2027)
+
+- In real music: notes that sound together now stand together, also where there are eighth notes, and a tap on a note that still sounds counts.
+- Pergolesi: each question now asks for the note that comes in and clashes, and the note that was already sounding turns grey.
+
 ## 0.72.0 (1 January 2027)
 
 - Compose, a new page in the menu: write one to four voices freely, see each interval from the lowest note, look at two voices with their motion, and keep your pieces in Your work.

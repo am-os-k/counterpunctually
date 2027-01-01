@@ -52,7 +52,7 @@ export class Score {
   // clock: { span, begin, end } for bars that aren't one whole note, or a line that begins with an upbeat. "span" is the length
   // of a bar, and "begin" and "end" say when the line does, in whole notes from the beginning of the first bar.
   // measures: when each bar begins, and at the end when the last one is over, for a piece in which not all bars are equally long.
-  // Where a piece with "measures" has notes shorter than an eighth, it is "fine": each bar is as wide
+  // Where a piece with "measures" has eighths or shorter notes, it is "fine": each bar is as wide
   // as its notes need, and the short notes of each beat share a beam.
   // Its rests stand as they are written.
   // figures: what stands under the lowest staff, { bar, at, figures: [{ number, alter, alone }] }[]. pause: a fermata on the last note.
@@ -61,6 +61,7 @@ export class Score {
   // has a note. It has a mark of its own, and so has the selected note when the whole bar around it is marked (wholeBar).
   // firstBar: the number of the first bar, when it is a passage from the middle of a piece.
   // tight: narrow bars, for a melody by itself in long notes.
+  // aligned: notes that begin together stand exactly together, whatever their lengths. For music that you only read.
   // mixed: the notes have different lengths, which can change while you write. Then every bar has room for four and a bit.
   draw(picture) {
     const { Renderer, Stave } = window.VexFlow;
@@ -70,8 +71,9 @@ export class Score {
     this.clock = picture.clock ?? { span: 1, begin: 0, end: picture.measures?.at(-1) ?? count };
     const bars = this.clock.end - this.clock.begin; // in whole notes, which is the same unless there is a clock
     const least = Math.min(...this.slots.map((s) => s.length));
-    this.fine = Boolean(picture.measures) && least < 0.125;
+    this.fine = Boolean(picture.measures) && least <= 0.125;
     this.shortest = this.fine ? least : picture.mixed ? 0.25 : Math.min(...this.slots.map((s) => s.length));
+    this.even = picture.aligned ? Math.min(0.25, least) : null; // how much time the place of a note stands for
     const perBar = Math.round(1 / this.shortest);
     this.arrange();
     const signature = picture.signature ?? 0;
@@ -394,13 +396,19 @@ export class Score {
     const x = (event.clientX - this.svg.getBoundingClientRect().left) / this.scale + (this.fine ? 7 : 0), all = this.moments();
     return all.findLast((m) => this.timeX(m.bar, m.at) <= x) ?? all[0];
   }
+  // The staff that is nearest to the mouse or finger, counted from the top.
+  staffAt(event) {
+    const y = (event.clientY - this.svg.getBoundingClientRect().top) / this.scale;
+    const far = this.staves.map(({ top }) => Math.abs(top + 20 - y));
+    return far.indexOf(Math.min(...far));
+  }
   marked(i, wholeBar) { return { x: wholeBar ? this.left(this.slots[i].bar) : this.slotLeft(i), width: wholeBar ? this.widthOf(this.slots[i].bar) : this.slotWidth(i) }; }
   middle(i) { return this.at(this.slots[i]); }
   // Against shorter notes a whole note stands at the beginning of its bar, right under or over the first one.
   // Where the lengths are mixed, all notes stand at the beginning of their time.
   at({ bar, at, length }) {
     if (this.fine) return length === this.lengthOf(bar) && length > 0.5 ? this.timeX(bar, 0) + 8 : this.timeX(bar, at) + 6;
-    return this.picture.clock ? this.timeX(bar, at + 0.095) : this.left(bar) + (this.picture.measures ? (length < 0.25 ? -3 : 4) : 0) + (at + (length === 1 ? this.shortest : this.picture.mixed ? Math.min(length, this.shortest) : length) / 2) * this.bar;
+    return this.picture.clock ? this.timeX(bar, at + 0.095) : this.left(bar) + (this.picture.measures ? 4 : 0) + (at + (this.even ?? (length === 1 ? this.shortest : this.picture.mixed ? Math.min(length, this.shortest) : length)) / 2) * this.bar;
   }
   // The staff that place i of the line is on.
   staffOf(i = 0) { return this.staves.findLast((s) => s.from <= i) ?? this.staves.find((s) => s.from !== undefined); }

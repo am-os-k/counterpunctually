@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readPiece, placesAt, timeOf, answerAt } from '../js/pieces.js';
+import { readPiece, placesAt, timeOf, answerAt, stillSounds } from '../js/pieces.js';
 import { contradicts, interval } from '../js/music.js';
 import { leapMark } from '../js/melody.js';
 import { motion, perfectAgain, sameWay } from '../js/species1.js';
@@ -240,5 +240,26 @@ test('in the Bach chorales every bar but the upbeat and the last one is full', (
   for (const { voices } of pages['quartet4-real'].pieces) {
     const { measures } = readPiece(voices);
     measures.slice(2, -1).forEach((start, k) => assert.equal(start - measures[k + 1], 1, `bar ${k + 1}`));
+  }
+});
+
+test('a tap on a note that still sounds counts, and a later note does not', () => {
+  const piece = readPiece(pages['trio4-real'].pieces[0].voices), singers = ['first', 'second'];
+  const at = (bar, late) => ({ bar, at: late });
+  assert.ok(stillSounds(piece, at(2, 0), at(2, 0.125), singers)); // the next eighth of the bass, under the same clash
+  assert.ok(stillSounds(piece, at(1, 0.5), at(1, 0.625), singers));
+  assert.ok(!stillSounds(piece, at(2, 0), at(2, 0.25), singers)); // the held note has stepped down
+  assert.ok(!stillSounds(piece, at(2, 0), at(1, 0.5), singers)); // and before it began
+});
+
+test('in Pergolesi the note to click is the one that comes in, and the other was already sounding', () => {
+  const [{ voices, passages }] = pages['trio4-real'].pieces, piece = readPiece(voices);
+  for (const { any, all, entering } of passages.flatMap((p) => p.questions)) for (const place of any ?? all) {
+    const bar = Math.floor(Number(place)) - 1, late = Number(place) % 1;
+    const now = placesAt(piece, { bar, at: late });
+    for (const [v, name] of ['first', 'second'].entries()) {
+      const begins = piece.slots[now[v]].bar === bar && piece.slots[now[v]].at === late && !piece.ties[now[v]];
+      assert.equal(begins, name === entering[place], `${place} ${name}`);
+    }
   }
 });
