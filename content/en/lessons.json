@@ -29220,7 +29220,10 @@
           "second",
           "third"
          ],
-         "why": "The G stands a tritone above the D flat of the bass. It is reached by step from A flat and moves on by step to F in the same direction: a passing note, just as in your third species."
+         "why": "The G stands a tritone above the D flat of the bass. It is reached by step from A flat and moves on by step to F in the same direction: a passing note, just as in your third species.",
+         "entering": {
+          "3.25": "second"
+         }
         },
         {
          "ask": "Now the middle voice against the tune, in bar 1. Find a note of the middle voice that clashes with the tune and is then left by a leap.",
@@ -29231,7 +29234,10 @@
           "first",
           "second"
          ],
-         "why": "The middle voice steps down to C under the B flat of the tune, a seventh, and then leaps down to F. Your third species would have walked on by step. Bach drops the clash instead, and it is the tune that settles it by stepping down to A flat on the next beat. The leap lets the running voice turn round and start afresh without slowing down."
+         "why": "The middle voice steps down to C under the B flat of the tune, a seventh, and then leaps down to F. Your third species would have walked on by step. Bach drops the clash instead, and it is the tune that settles it by stepping down to A flat on the next beat. The leap lets the running voice turn round and start afresh without slowing down.",
+         "entering": {
+          "2.4375": "second"
+         }
         }
        ]
       }
@@ -29287,7 +29293,12 @@
           "10.3125",
           "10.4375"
          ],
-         "why": "F sharp and G are reached by a leap, which your third species did not allow, and then move on by step. Only the E is a plain passing note, going down from F sharp to D."
+         "why": "F sharp and G are reached by a leap, which your third species did not allow, and then move on by step. Only the E is a plain passing note, going down from F sharp to D.",
+         "entering": {
+          "10.125": "second",
+          "10.3125": "second",
+          "10.4375": "second"
+         }
         }
        ]
       },
@@ -29305,7 +29316,13 @@
           "17.4375",
           "17.625"
          ],
-         "why": "Three of them are passing notes, reached and left by step in the same direction, as in your third species. The second one, G under the A, is reached by a leap from C."
+         "why": "Three of them are passing notes, reached and left by step in the same direction, as in your third species. The second one, G under the A, is reached by a leap from C.",
+         "entering": {
+          "17.125": "second",
+          "17.3125": "second",
+          "17.4375": "second",
+          "17.625": "second"
+         }
         },
         {
          "ask": "In bar 17, two notes of the bass that follow each other both clash with the tune. Find both.",
@@ -29313,7 +29330,11 @@
           "18.0625",
           "18.125"
          ],
-         "why": "G is reached by a leap and F sharp passes down to E. In your third species two clashes did not come in a row. Look at the first note of each beat, though: in both bars it makes a third or a sixth with the tune, if you leave out the octaves between them. That is what holds the running bass together."
+         "why": "G is reached by a leap and F sharp passes down to E. In your third species two clashes did not come in a row. Look at the first note of each beat, though: in both bars it makes a third or a sixth with the tune, if you leave out the octaves between them. That is what holds the running bass together.",
+         "entering": {
+          "18.0625": "second",
+          "18.125": "second"
+         }
         }
        ]
       }
