@@ -28786,7 +28786,7 @@
      "voices": {
       "first": "r:h G4:h~ | G4:q F4:q Bb4:h~ | Bb4:q Ab4:q Db5:h~ | Db5:q C5:e Bb4:e A4:h | Bb4:q Db5:h C5:e Bb4:e | Ab4:h G4:q r:q",
       "second": "F4:h. E4:q | Ab4:h. G4:q | C5:h. Bb4:q | E4:h Eb4:q Db4:e C4:e | Db4:q. F4:e E4:h | F4:h E4:q r:q",
-      "third": "F3:e G3:e Ab3:e F3:e C3:e D3:e E3:e C3:e | F3:e G3:e Ab3:e F3:e Eb3:e F3:e G3:e Eb3:e | Ab3:e Bb3:e C4:e Ab3:e Bb3:e C4:e Db4:e Bb3:e | C4:e Bb3:e Ab3:e G3:e F3:e Gb3:e F3:e Eb3:e | Db3:e C3:e Db3:e Bb2:e C3:e Bb2:e Ab2:e G2:e | F2:e F3:e B2:e B2:e C3:e Db3:e C3:e Bb2:e"
+      "third": "F3:e G3:e Ab3:e F3:e C3:e D3:e E3:e C3:e | F3:e G3:e Ab3:e F3:e Eb3:e F3:e G3:e Eb3:e | Ab3:e Bb3:e C4:e Ab3:e Bb3:e C4:e Db4:e Bb3:e | C4:e Bb3:e Ab3:e G3:e F3:e Gb3:e F3:e Eb3:e | Db3:e C3:e Db3:e Bb2:e C3:e Bb2:e Ab2:e G2:e | F2:e F3:e B2:e B2:e C3:e Db3:e C3:e B2:e"
      },
      "passages": [
       {
@@ -28854,7 +28854,8 @@
     ]
    },
    "sources": [
-    "Giovanni Battista Pergolesi, Stabat Mater, first movement, bars 12 to 17. We took the notes from a modern typesetting by the Digital and Cognitive Musicology Lab (EPFL) and have not yet compared them with an old print.",
+    "Giovanni Battista Pergolesi, Stabat Mater, first movement, bars 12 to 17, after an 18th-century manuscript copy in the Diocesan Library in Sandomierz, Poland (PL-SA 70/A II 10).",
+    "Digital score: © 2022 Fryderyk Chopin Institute (polishscores.org), CC BY 4.0, creativecommons.org/licenses/by/4.0. We use the voices and the organ bass, write the key with four flats, and leave out the slurs.",
     "Left out: the violas, which fill in the harmony, and the violins, which mostly play along with the singers. The violins also play the opening alone, before the singers begin."
    ]
   }
