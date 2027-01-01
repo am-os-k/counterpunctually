@@ -4554,8 +4554,8 @@
    ]
   },
   "species2-more-dissonances": {
-   "title": "Find the dissonances",
-   "intro": "Four more lines without mistakes. Every dissonance in them is a passing note in the second half of a bar.",
+   "title": "Four more lines",
+   "intro": "Find the dissonances in lines without mistakes, by Fux and others. Every dissonance in them is a passing note in the second half of a bar.",
    "find": [
     {
      "exercise": "fux2-c-above",
@@ -5967,8 +5967,8 @@
    ]
   },
   "species3-more-dissonances": {
-   "title": "Find the dissonances",
-   "intro": "Four more lines without mistakes. Most of the dissonances are passing notes, but watch for the cambiata.",
+   "title": "Four more lines",
+   "intro": "Find the dissonances in lines without mistakes, by Fux and others. Most of the dissonances are passing notes, but watch for the cambiata.",
    "find": [
     {
      "exercise": "fux3-f-below",
@@ -6917,8 +6917,8 @@
    ]
   },
   "species4-more-dissonances": {
-   "title": "Find the dissonances",
-   "intro": "Four more lines without mistakes. Each held dissonance is prepared as a consonance and steps down.",
+   "title": "Four more lines",
+   "intro": "Find the dissonances in lines without mistakes, by Fux and others. Each held dissonance is prepared as a consonance and steps down.",
    "find": [
     {
      "exercise": "fux4-f-below",
