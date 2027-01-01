@@ -62,6 +62,7 @@
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
     "practice": "Write four notes against each note of Fux’s melodies, and then a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
+    "real": "Optional. A chorale by Bach for two voices, with a running bass.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -28813,7 +28814,14 @@
           "first",
           "second"
          ],
-         "entering": {"1.5": "first", "2": "second", "2.5": "first", "3": "second", "3.5": "first", "4": "second"},
+         "entering": {
+          "1.5": "first",
+          "2": "second",
+          "2.5": "first",
+          "3": "second",
+          "3.5": "first",
+          "4": "second"
+         },
          "why": "Each time, one singer is holding, the other comes in right next to that note, and the held note steps down. Out of that step comes a third, so the note that came in is now at rest. Then it is that note’s turn to be held: the other singer leaps up over it. This is how the two climb, half a bar at a time."
         },
         {
@@ -28825,7 +28833,9 @@
           "first",
           "second"
          ],
-         "entering": {"4": "second"},
+         "entering": {
+          "4": "second"
+         },
          "why": "The soprano holds D flat while the alto drops to E below it: a diminished seventh. The D flat steps down to C. In the five places before, a second opened into a third. Here a seventh closes to a sixth, and the climbing stops."
         }
        ]
@@ -28845,7 +28855,9 @@
           "first",
           "second"
          ],
-         "entering": {"5.5": "second"},
+         "entering": {
+          "5.5": "second"
+         },
          "why": "The soprano’s D flat is held while the alto comes in on E: a diminished seventh again. It steps down to C, and a moment later the line ends on the fifth step of the key, waiting to go on."
         }
        ]
@@ -29214,27 +29226,32 @@
        ],
        "questions": [
         {
-         "ask": "In bar 1, on which beat does each of the upper voices begin with a dissonance against the bass?",
+         "ask": "Listen to the middle voice against the bass. On the second beat of bar 2 the middle voice walks down by step from A flat. Which of its notes clashes with the bass in passing?",
          "any": [
-          "2.25"
+          "3.25"
          ],
          "voices": [
-          "first",
           "second",
           "third"
          ],
-         "why": "The tune has B flat and the middle voice G over the F that the bass keeps repeating. The middle voice then leaps from one dissonance to another, which third species never allows. It is spelling out a new chord over a bass that stays where it is."
+         "why": "The G stands a tritone above the D flat of the bass. It is reached by step from A flat and moves on by step to F in the same direction: a passing note, just as in your third species.",
+         "entering": {
+          "3.25": "second"
+         }
         },
         {
-         "ask": "Still in bar 1: the bass leaves its F for an E. Which moment puts a diminished fifth between the tune and that E?",
+         "ask": "Now the middle voice against the tune, in bar 1. Find a note of the middle voice that clashes with the tune and is then left by a leap.",
          "any": [
-          "2.375"
+          "2.4375"
          ],
          "voices": [
           "first",
-          "third"
+          "second"
          ],
-         "why": "The B flat of the tune stands over E. It is a sharp sound, and it falls to A flat as the bass returns to F."
+         "why": "The middle voice steps down to C under the B flat of the tune, a seventh, and then leaps down to F. Your third species would have walked on by step. Bach drops the clash instead, and it is the tune that settles it by stepping down to A flat on the next beat. The leap lets the running voice turn round and start afresh without slowing down.",
+         "entering": {
+          "2.4375": "second"
+         }
         }
        ]
       }
@@ -29244,12 +29261,108 @@
    "closing": {
     "title": "What is different?",
     "text": [
-     "The middle voice is a third species line that never stops. It moves through chord after chord, by step and by leaps within each chord.",
-     "The bass is the big difference. It repeats one note again and again, which your exercises avoid. Over it, dissonances can fall on the beat and sound like longing rather than like mistakes."
+     "The middle voice is a third species line that never stops. Much of it moves by step, with passing notes like yours, but it also leaps far more freely than your lines, even away from a clash.",
+     "The bass is the big difference. It repeats one note again and again, which your exercises avoid. Over it, clashes can fall on the beat and sound like longing rather than like mistakes."
     ]
    },
    "sources": [
     "From the Mutopia Project’s score after the Bach-Gesellschaft edition (1893), by Gérard Gréco, CC BY-SA 4.0, creativecommons.org/licenses/by-sa/4.0. The first ending of the repeated part is left out, so the piece is played straight through. Ornaments and pauses are left out too."
+   ]
+  },
+  "species3-real": {
+   "title": "In real music: Bach’s “Allein Gott”",
+   "intro": "In third species you wrote four notes against one. Bach does something like it in this organ piece: a hymn tune in long notes above, and under it a bass that hardly ever stops running.",
+   "pieces": [
+    {
+     "title": "Allein Gott in der Höh sei Ehr, BWV 711",
+     "translation": "“To God alone on high be glory.”",
+     "about": "A chorale prelude for two voices. The bass plays alone at first, and the tune enters in bar 6. Here is the first part, 22 bars, which Bach has played twice. The bass mostly has four notes to a beat, while the tune takes a beat or two for each note. Listen to the whole section, then look at two places.",
+     "signature": 1,
+     "voices": {
+      "first": "r:q | r:h. | r:h. | r:h. | r:h. | r:h. | r:q r:q G4:e A4:e | B4:h C5:q | D5:h C5:q | B4:q A4:q. B4:s C5:s | B4:h.~ | B4:h.~ | B4:h.~ | B4:h r:q | r:h. | r:q r:q B4:q | B4:q A4:q B4:q | C5:q B4:q A4:q | G4:e. A4:s A4:q.^ G4:s A4:s | G4:h.~ | G4:h.~ | G4:h.~ | G4:h r:q",
+      "second": "G3:s F#3:s G3:s A3:s | B3:s G3:s D3:s B2:s G2:e E3:e A2:e C4:e | D4:s B3:s F#3:s D3:s B2:e G3:e E3:e C4:e | D3:e B3:e C3:e A3:e D3:s F#3:s A3:s C4:s | B3:e G3:e C#3:e A3:e D#3:s F#3:s A3:s B3:s | G3:e E3:e A2:e F3:e B2:s D3:s F3:s G3:s | E3:s C3:s G2:s E2:s C2:s C3:s E3:s C3:s B2:s E3:s A2:s F#3:s | G3:s D3:s B2:s D3:s G2:s G3:s B3:s G3:s F#3:s A3:s E3:s G3:s | F#3:s A3:s D4:s A3:s F#3:s A3:s G#3:s B3:s A3:s C4:s E4:s F#4:s | B3:s D4:s F#4:s G4:s C4:s G4:s F#4:s E4:s D4:s C4:s B3:s A3:s | G3:s B3:s D4:s B3:s G3:s B3:s F#3:s A3:s G3:s B3:s E3:s G3:s | F#3:s A3:s D#4:s A3:s F#3:s A3:s E3:s G3:s F#3:s A3:s D#3:s F#3:s | E3:s G3:s B3:s D#4:s E4:e D4:s C4:s B3:s A3:s G3:s F#3:s | G3:s E3:s B2:s G2:s E2:e C3:e F#2:e A3:e | B3:s G3:s D3:s B2:s G2:e E3:e C3:e A3:e | B2:e G3:e A2:e F#3:e B2:s D#3:s F#3:s A3:s | G3:s E3:s F#3:s G3:s C3:s G3:s F#3:s E3:s D3:s E3:s F#3:s G3:s | E3:s G3:s F#3:s E3:s D3:s E3:s F#3:s G3:s C3:s E3:s F#3:s G3:s | B2:s D3:s F#3:s G3:s C3:s G3:s C#3:s G3:s D3:s G3:s D#3:s F#3:s | E3:s G3:s B3:s D4:s C4:s E4:s B3:s D4:s C4:s E4:s A3:s C4:s | B3:s D4:s F4:s D4:s B3:s D4:s A3:s C4:s B3:s D4:s G3:s B3:s | C4:s G3:s E3:s G3:s C3:s C4:s D3:s C4:s E3:s C4:s F#3:s C4:s | B3:s G3:s D3:s B2:s G2:e E3:e A2:e C4:e"
+     },
+     "pickVoices": [
+      "Tune",
+      "Bass"
+     ],
+     "passages": [
+      {
+       "bars": [
+        7,
+        10
+       ],
+       "questions": [
+        {
+         "ask": "Listen to the bass against the tune. In bar 7, on one of the three beats the first bass note clashes with the tune. Find it.",
+         "all": [
+          "8.5"
+         ],
+         "why": "C in the tune over F sharp in the bass is a diminished fifth, on a beat. In your third species the first note of a beat had to be consonant. Bach allows the clash here and settles it soon after: in the next bar the tune rises to D and makes a sixth with the F sharp."
+        },
+        {
+         "ask": "In bar 9, three notes of the bass clash with the tune. Find all three.",
+         "all": [
+          "10.125",
+          "10.3125",
+          "10.4375"
+         ],
+         "why": "F sharp and G are reached by a leap, which your third species did not allow, and then move on by step. Only the E is a plain passing note, going down from F sharp to D.",
+         "entering": {
+          "10.125": "second",
+          "10.3125": "second",
+          "10.4375": "second"
+         }
+        }
+       ]
+      },
+      {
+       "bars": [
+        16,
+        18
+       ],
+       "questions": [
+        {
+         "ask": "The first note of each beat is consonant all through bars 16 and 17. Between the beats in bar 16, four notes of the bass clash with the tune. Find all four.",
+         "all": [
+          "17.125",
+          "17.3125",
+          "17.4375",
+          "17.625"
+         ],
+         "why": "Three of them are passing notes, reached and left by step in the same direction, as in your third species. The second one, G under the A, is reached by a leap from C.",
+         "entering": {
+          "17.125": "second",
+          "17.3125": "second",
+          "17.4375": "second",
+          "17.625": "second"
+         }
+        },
+        {
+         "ask": "In bar 17, two notes of the bass that follow each other both clash with the tune. Find both.",
+         "all": [
+          "18.0625",
+          "18.125"
+         ],
+         "why": "G is reached by a leap and F sharp passes down to E. In your third species two clashes did not come in a row. Look at the first note of each beat, though: in both bars it makes a third or a sixth with the tune, if you leave out the octaves between them. That is what holds the running bass together.",
+         "entering": {
+          "18.0625": "second",
+          "18.125": "second"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "closing": {
+    "title": "What to take with you",
+    "text": [
+     "The first notes of the beats carry the sound, and there Bach is almost as careful as your exercises. Between them he leaps about far more freely than you did, and fills the gaps with passing notes. That is why such a busy line can still sound settled."
+    ]
+   },
+   "sources": [
+    "Johann Sebastian Bach, “Allein Gott in der Höh sei Ehr”, BWV 711. The notes are typed from the engraving by Les Éditions Outremontaises (2008)."
    ]
   },
   "quartet1-real": {
@@ -29304,11 +29417,24 @@
        ],
        "questions": [
         {
-         "ask": "“And I will pray the Father”: now the voices enter one at a time. The soprano begins. Click the first note of the voice that follows it.",
+         "ask": "“And I will pray the Father”: now the voices enter one at a time, and the soprano begins. Click the first note of the voice that repeats the soprano’s melody.",
          "any": [
-          "5.75"
+          "7.25"
          ],
-         "why": "The tenor begins the same words two quarters later, an octave lower. Alto and bass join in bar 7. This is imitation, which has its own part of the course."
+         "entering": {
+          "7.25": "second"
+         },
+         "why": "The alto, in bar 7, sings the soprano’s melody a fifth lower, with the same rhythm at the start. The tenor, which comes in right after the soprano, only begins like it, with the three repeated notes. Then it goes its own way."
+        },
+        {
+         "ask": "Now the tenor’s melody. Click the first note of the voice that repeats it.",
+         "any": [
+          "7.5"
+         ],
+         "entering": {
+          "7.5": "fourth"
+         },
+         "why": "The bass repeats the tenor a fifth lower, only holding its first note longer. So the voices copy in two pairs: soprano and alto, tenor and bass. This is imitation, which has its own part of the course."
         }
        ]
       }

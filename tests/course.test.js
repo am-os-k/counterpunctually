@@ -49,7 +49,7 @@ test('every subject goes through the same six steps, the species with questions 
     if (!subject.steps) continue;
     const ids = subject.steps.map((s) => s.id);
     if (ids.length > 1) {
-      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species5', 'trio3', 'trio4', 'trio5', 'quartet1', 'quartet4', 'quartet5', 'imitation', 'fugue2', 'fugue3', 'fugue4', 'swap', 'canon'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
+      assert.deepEqual(ids, Object.keys(stepNames).filter((id) => (id === 'questions' ? subject.id === 'species1' : id === 'real' ? ['cantus', 'species3', 'species5', 'trio3', 'trio4', 'trio5', 'quartet1', 'quartet4', 'quartet5', 'imitation', 'fugue2', 'fugue3', 'fugue4', 'swap', 'canon'].includes(subject.id) : id === 'ear' ? /^(species[2-5]|trio\d|quartet\d)$/.test(subject.id) : true)));
       assert.ok(text.done);
     } else assert.deepEqual(ids, ['ideas']);
     for (const step of subject.steps) {

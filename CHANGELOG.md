@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.73.0 (1 January 2027)
+
+- Two voices, third species: In real music, Bach’s “Allein Gott”, a hymn tune over a running bass.
+- Three voices, third species: clearer questions about the middle voice in “Ich ruf zu dir”.
+- Four voices, first species: a corrected question on who imitates whom in Tallis’s “If ye love me”.
+- Real music: the buttons over a whole piece now carry the right voice names.
+
 ## 0.72.1 (1 January 2027)
 
 - In real music: notes that sound together now stand together, also where there are eighth notes, and a tap on a note that still sounds counts.

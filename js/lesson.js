@@ -276,7 +276,7 @@ function pieceSections(works, help) {
   };
   const sections = works.map((work) => {
     // one: a piece so short that the passage is all of it. Then it is shown once.
-    const whole = work.one ? {} : makeExample({ voices: work.voices, leads: work.leads, signature: work.signature, turns: work.turns, part: true, labels: false, pickVoices: work.pickVoices && ui.satb });
+    const whole = work.one ? {} : makeExample({ voices: work.voices, leads: work.leads, signature: work.signature, turns: work.turns, part: true, labels: false, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb });
     if (!work.one) examples.push(whole);
     let left = work.passages.length;
     const done = () => { if (!--left && work.colour) whole.colour(work.colour); };
