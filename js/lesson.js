@@ -1,5 +1,6 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
+import { readPiece } from './pieces.js';
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
 import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, t } from './content.js';
 import { drawPath } from './path.js';
@@ -193,6 +194,13 @@ function chantSections() {
 // turns: the bars where a voice changes its clef, as in js/example.js. colour: a melody that comes back, { first: ["1.0625-1.5"] }. In a question it
 // is coloured there with the answer, and in a work everywhere, once all its questions are answered.
 // voices: in a question, the ones that it is about, as a list, or as one for each place: { "7.5": ["first"] }.
+// A piece that starts with an upbeat counts its bars from the one after it.
+function upbeat(work) {
+  if (typeof work.voices.first !== 'string') return 0;
+  const [start, second, third] = readPiece(work.voices).measures;
+  return second - start < third - second ? 1 : 0;
+}
+
 function pieceSections(works, help) {
   let open = works.reduce((sum, work) => sum + work.passages.length, 0);
   const closing = el('div', '');
@@ -200,7 +208,7 @@ function pieceSections(works, help) {
     const cut = (voice) => voice.split(' | ').slice(from - 1, to).join(' | ');
     const example = makeExample({
       voices: Object.fromEntries(Object.entries(work.voices).map(([name, voice]) => [name, cut(voice)])), leads: work.leads, signature: work.signature,
-      part: true, excerpt: true, labels: false, asked: true, pickVoices: work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from,
+      part: true, excerpt: true, labels: false, asked: true, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from,
       onPick: ({ bar, at }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`),
     });
     examples.push(example);
@@ -223,7 +231,7 @@ function pieceSections(works, help) {
       closing.replaceChildren(...closingText());
       finish();
     }, () => example.clear());
-    return el('div', 'passage', work.one ? '' : el('p', 'soft', t('barsFrom', { from, to })), example.node, asked.node);
+    return el('div', 'passage', work.one ? '' : el('p', 'soft', t('barsFrom', { from: Math.max(1, from - upbeat(work)), to: to - upbeat(work) })), example.node, asked.node);
   };
   const sections = works.map((work) => {
     // one: a piece so short that the passage is all of it. Then it is shown once.

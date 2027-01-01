@@ -190,3 +190,33 @@ test('in the Bach chorale every held dissonance is prepared, clashes, and steps 
     assert.notEqual(kind(to), 'dissonant', clash);
   }
 });
+
+// What the questions on the pages say, checked against the notes.
+const between = (piece, place, low, high) => {
+  const time = Number(place) - 1, bar = Math.floor(time), at = placesAt(piece, { bar, at: time - bar });
+  return interval(...[low, high].map((name) => piece.answer[at[piece.names.indexOf(name)]]).sort((a, b) => a.midi - b.midi));
+};
+const momentsOf = (piece, from, to) => [...new Set(piece.slots.filter((s) => s.bar + 1 >= from && s.bar + 1 <= to).map((s) => s.bar + 1 + s.at))].sort((a, b) => a - b).map(String);
+
+test('in Pachelbel the fifths and the dissonances that the questions ask for are all there are', () => {
+  const [{ voices, passages: [fifths, clashes] }] = pages['canon-real'].pieces;
+  const piece = readPiece(voices);
+  assert.deepEqual(momentsOf(piece, 3, 4).filter((p) => /^P(5|12|19|26)$/.test(between(piece, p, 'fourth', 'first').label)), fifths.questions[0].all);
+  assert.deepEqual(momentsOf(piece, 7, 8).filter((p) => between(piece, p, 'fourth', 'first').kind === 'dissonant'), clashes.questions[0].all);
+});
+
+test('in the Goldberg canon each chain clashes and comes to rest in the two upper voices', () => {
+  const [, { voices, passages: [{ questions: [{ all, chains }] }] }] = pages['canon-real'].pieces;
+  const piece = readPiece(voices);
+  assert.deepEqual(all, Object.keys(chains));
+  for (const [clash, { from, to }] of Object.entries(chains)) {
+    assert.equal(between(piece, clash, 'second', 'first').kind, 'dissonant', clash);
+    for (const place of [from, to]) assert.notEqual(between(piece, place, 'second', 'first').kind, 'dissonant', place);
+  }
+});
+
+test('in Tallis the outer voices make a fifth or an octave where the question says', () => {
+  const [{ voices, passages: [{ questions: [{ all }] }] }] = pages['quartet1-real'].pieces;
+  const piece = readPiece(voices);
+  assert.deepEqual(momentsOf(piece, 1, 4).filter((p) => /^P(1|5|8|12|15|19|22)$/.test(between(piece, p, 'fourth', 'first').label)), all);
+});

@@ -920,6 +920,13 @@
     ]
    },
    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "trio3-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "trio3-more",
     "groups": {
@@ -1247,6 +1254,13 @@
      "quartet-mixed-2",
      "quartet-e-second",
      "quartet1-own-test"
+    ]
+   },
+   {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "quartet1-real"
     ]
    },
    {
@@ -2323,6 +2337,13 @@
      "canon-mixed-1",
      "canon-fux-sixth",
      "canon-own-test"
+    ]
+   },
+   {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "canon-real"
     ]
    },
    {
