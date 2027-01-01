@@ -1341,6 +1341,31 @@ try {
     await heard();
     assert.ok(await page.evaluate((speaker) => speaker === window.speaker, first));
   });
+
+  await step('Compose: two voices are written, measured, kept and found in Your work', async () => {
+    await open(COMPUTER);
+    await go('compose');
+    const numbers = () => page.$$eval('#score .label.interval', (all) => all.map((n) => n.textContent));
+    await page.keyboard.press('4');
+    for (const key of ['c', 'd']) await page.keyboard.press(key);
+    await page.keyboard.press('v');
+    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('2');
+    await page.keyboard.press('a');
+    assert.deepEqual(await numbers(), ['m3', 'P4']);
+    await page.click('[data-look=two]');
+    assert.equal(await page.locator('#score .motion').count(), 1);
+    await page.click('#play');
+    await page.click('#voice-menu summary');
+    await page.click('#remove-voice'); // while it plays
+    assert.deepEqual(await numbers(), []);
+    await page.click('#undo');
+    await page.reload();
+    await page.waitForSelector('#score .label.interval');
+    assert.deepEqual(await numbers(), ['m3', 'P4']);
+    await go('your-work');
+    await page.waitForSelector('.work .example-score svg');
+  });
 } finally {
   await browser.close();
   site.close();
