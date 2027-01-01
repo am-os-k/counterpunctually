@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.72.0 (1 January 2027)
+
+- Canon: In real music, the opening of Pachelbel’s Canon and Bach’s Goldberg Variation 18.
+- Three voices, third species: In real music, Bach’s “Ich ruf zu dir”, with buttons to hear single voices.
+- Four voices, first species: In real music, the first part of Tallis’s “If ye love me”.
+- Four voices, fourth species: In real music, three Bach chorales. Find the held dissonances in one, and hear where Bach leaves the rules in “Wenn ich einmal soll scheiden”, with buttons to hear single voices.
+
 ## 0.71.0 (1 January 2027)
 
 - Three voices, fourth species: In real music, the opening of Pergolesi’s Stabat Mater.

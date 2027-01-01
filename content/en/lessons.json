@@ -255,7 +255,7 @@
     "practice": "First add the held voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, answers and mistakes.",
-    "real": "Optional. A chorale by Bach, to find the held notes that clash."
+    "real": "Optional. Chorales by Bach: held notes that clash, and where he leaves the rules."
    },
    "names": {
     "examples": "Rules"
@@ -28864,19 +28864,19 @@
    ]
   },
   "quartet4-real": {
-   "title": "In real music: a chorale by Bach",
-   "intro": "A chorale is a hymn in four voices, with the tune on top. Bach wrote hundreds. This short one is full of held notes, each one prepared, clashing and stepping down, as in your exercises.",
+   "title": "In real music: chorales by Bach",
+   "intro": "A chorale is a hymn in four voices, with the tune on top. The first one here is full of held notes, each one prepared, clashing and stepping down, as in your exercises. Then comes one famous tune in two settings, where Bach shows what can be done by leaving the rules.",
    "pieces": [
     {
-     "title": "Christus, der ist mein Leben",
+     "title": "1. Christus, der ist mein Leben",
      "translation": "“Christ is my life.”",
      "about": "A tune by Melchior Vulpius (1609), harmonised by Bach. Listen to all four voices, then to the alto and tenor. That is where the held notes are. The numbers that appear count the whole distance, so 14 is a seventh an octave further out.",
      "signature": -1,
      "voices": {
-      "first": "F4:q | A4:q G4:q A4:q Bb4:q | C5:h A4:q@ D5:q | C5:q Bb4:q A4:q G4:q | A4:h@ C5:q | D5:q E5:q F5:q E5:q | D5:h C5:q@ A4:q | Bb4:q A4:q G4:q G4:q | F4:h.@",
-      "second": "C4:q | F4:q G4:q F4:q F4:q | E4:e F4:e G4:e E4:e F4:q F4:q | F4:q~ F4:e E4:e F4:q~ F4:e E4:e | F4:h A4:q~ | A4:e G4:q C5:s Bb4:s A4:q A4:q | A4:q G4:q G4:q F4:q~ | F4:e E4:e F4:q F4:q E4:q | C4:h.",
-      "third": "A3:q | C4:q C4:q C4:q D4:q | G3:q C4:q C4:q Bb3:q | C4:q D4:e Bb3:e C4:q C4:q | C4:h F4:q | F4:q E4:q~ E4:e D4:e C4:q~ | C4:q B3:q E4:q C4:q | Bb3:q C4:q D4:q C4:e. Bb3:s | A3:h.",
-      "fourth": "F2:q | F3:q E3:q Eb3:q D3:q | C3:e D3:e E3:e C3:e F3:q Bb2:q | A2:q G2:q F2:e A2:e C3:q | F2:h F3:q | B2:q C3:q D3:e F3:e A3:e G3:e | F3:e D3:e G3:q C3:q F2:q | G2:q A2:q Bb2:q C3:q | F2:h."
+      "first": "F4:q | A4:q G4:q A4:q Bb4:q | C5:h A4:q@ D5:q | C5:q Bb4:q A4:q G4:q | A4:h@ r:q C5:q | D5:q E5:q F5:q E5:q | D5:h C5:q@ A4:q | Bb4:q A4:q G4:q G4:q | F4:h.@",
+      "second": "C4:q | F4:q G4:q F4:q F4:q | E4:e F4:e G4:e E4:e F4:q F4:q | F4:q~ F4:e E4:e F4:q~ F4:e E4:e | F4:h r:q A4:q~ | A4:e G4:q C5:s Bb4:s A4:q A4:q | A4:q G4:q G4:q F4:q~ | F4:e E4:e F4:q F4:q E4:q | C4:h.",
+      "third": "A3:q | C4:q C4:q C4:q D4:q | G3:q C4:q C4:q Bb3:q | C4:q D4:e Bb3:e C4:q C4:q | C4:h r:q F4:q | F4:q E4:q~ E4:e D4:e C4:q~ | C4:q B3:q E4:q C4:q | Bb3:q C4:q D4:q C4:e. Bb3:s | A3:h.",
+      "fourth": "F2:q | F3:q E3:q Eb3:q D3:q | C3:e D3:e E3:e C3:e F3:q Bb2:q | A2:q G2:q F2:e A2:e C3:q | F2:h r:q F3:q | B2:q C3:q D3:e F3:e A3:e G3:e | F3:e D3:e G3:q C3:q F2:q | G2:q A2:q Bb2:q C3:q | F2:h."
      },
      "one": true,
      "pickVoices": true,
@@ -28958,18 +28958,98 @@
        ]
       }
      ]
+    },
+    {
+     "title": "2. A famous tune, set plainly",
+     "translation": "“Entrust your ways.” (Befiehl du deine Wege)",
+     "about": "The tune best known as “O Haupt voll Blut und Wunden” returns again and again in Bach’s St Matthew Passion. This is one of its calmer settings. Listen, and remember how it begins and ends. It is printed here a step lower than Bach wrote it, so that the tune has the same notes as in the next piece.",
+     "signature": 0,
+     "voices": {
+      "first": "E4:q | A4:q G4:q F4:q E4:q | D4:h E4:q@ B4:q | C5:q C5:q B4:e A4:e B4:q | A4:h.@ C5:q | B4:e A4:e G4:q A4:q B4:q | C5:h C5:q@ G4:q | A4:q G4:q F4:q F4:q | E4:h.@ C5:q | B4:e C5:e D5:q C5:q B4:q | A4:h B4:q@ E4:q | F4:q E4:q D4:q G4:q | E4:h.@",
+      "second": "C4:q | C4:q C4:q C4:e D4:e D4:e C4:e | C4:q B3:q C4:q D4:q | C4:e D4:e E4:q E4:q. D4:e | C4:h. E4:q | D4:e F4:e E4:e D4:e C4:q F4:q | F4:q E4:e D4:e E4:q E4:q | F4:q E4:q E4:q D4:q | C#4:h. D4:q | D4:q D4:q E4:e F#4:e G4:q | G4:q F#4:q G4:q C4:e B3:e | A3:e B3:e C4:q C4:e A3:e B3:q | C4:h.",
+      "third": "G3:q | F3:q G3:q A3:e G3:e G3:q | A3:q G3:q G3:q G#3:q | A3:q A3:q A3:q G#3:q | A3:h. A3:e G3:e | F3:e A3:e C4:e B3:e A3:e G3:e F3:e G3:e | A3:q G3:e F3:e G3:q C4:q | C4:q Bb3:q A3:q A3:q | A3:h. A3:q | G3:q A3:q G3:e A3:e B3:e G3:e | E4:q D4:q D4:q G3:q | F3:q G3:q G3:q G3:q | G3:h.",
+      "fourth": "C3:q | F3:q E3:q A2:e B2:e C3:q | F2:q G2:q C3:q B2:q | A2:e B2:e C3:e D3:e E3:q E2:q | A2:h. A2:q | D3:q E3:q F3:e E3:e D3:q | C3:h C3:q C3:q | F3:e E3:e D3:e C#3:e D3:e E3:e F3:e G3:e | A3:h. F#3:q | G3:q F#3:q E3:q D3:q | C#3:q D3:q G2:q C3:q | D3:q E3:e F3:e G3:q G2:q | C3:h."
+     },
+     "pickVoices": true,
+     "passages": []
+    },
+    {
+     "title": "3. Wenn ich einmal soll scheiden",
+     "translation": "“When one day I must depart, do not depart from me.”",
+     "about": "The same tune, sung very quietly just after Jesus has died. The verse goes on: “When my heart is most afraid, tear me from my fears by your own fear and pain.” Here Bach leaves your rules behind to say it. Listen to the whole piece first. In performance the first four bars are sung twice.",
+     "signature": 0,
+     "voices": {
+      "first": "E4:q | A4:q G4:q F4:q E4:q | D4:h E4:q@ B4:q | C5:q B4:e C5:s D5:s C5:q B4:e A4:e | A4:h.@ C5:q | B4:e A4:e G4:q A4:q B4:q | C5:h C5:q@ G4:q | A4:q G4:q A4:e G4:e F4:q | E4:h.@ C5:q | B4:e C5:e D5:q C5:q B4:q | A4:h B4:q@ E4:q | F4:q E4:q D4:q G4:e F4:e | E4:h.@",
+      "second": "C4:q | C4:e D4:e E4:q A3:e B3:e C4:q | C4:q B3:q C4:q E4:q | E4:q F4:q E4:q D4:e C4:e | C4:h. E4:q | F#4:q E4:q F4:q F4:q | G4:q F4:q E4:q E4:q | E4:e D4:e C#4:e D4:e E4:q. D4:e | D4:q C#4:h A4:q | G4:q G4:q G4:e A4:e B4:e G4:e | G4:q F#4:q G4:q C4:q | D4:q C4:q D4:q E4:e D4:e | D4:q C4:q B3:q",
+      "third": "A3:q | A3:e B3:e C4:q D4:q G3:q | A3:q G3:q G3:q B3:q | A3:q A3:q A3:q G#3:q | E3:h. A3:e G3:e | F#3:q B3:q C4:q D4:q | C4:e Bb3:q Ab3:e G3:q C4:e Bb3:e | A3:q Bb3:q A3:q A3:q | A3:h. D4:q | D4:q D4:e E4:s F4:s E4:q D4:q | E4:q D4:q D4:q G3:q | G3:q G3:q G3:e A3:e Bb3:q | B3:q A3:q G#3:q",
+      "fourth": "A3:e G3:e | F3:q E3:q D3:q C3:q | F#2:q G2:q C3:q G#2:q | A2:q D3:q E3:q E2:q | A2:h. A3:q | D#3:q E3:q Eb3:q D3:q | E3:q F3:q C3:q C3:q | F3:q E3:e D3:e C#3:q D3:q | A2:h. F#3:q | G3:e A3:e B3:q E3:e F#3:e G3:q | C#3:q D3:q G2:q C3:q | B2:q C3:q Bb2:e A2:e G2:q | G#2:q A2:q E2:q"
+     },
+     "one": true,
+     "pickVoices": true,
+     "passages": [
+      {
+       "bars": [
+        1,
+        13
+       ],
+       "questions": [
+        {
+         "ask": "Listen to the bass in bars 1 and 2. Twice it falls by a leap that your rules forbid. Click the two notes that it lands on.",
+         "all": [
+          "3",
+          "3.75"
+         ],
+         "voices": [
+          "fourth"
+         ],
+         "why": "C down to F sharp is a diminished fifth, and C down to G sharp a diminished fourth. Both are hard to sing and sound like something giving way. Where the tune of the plain setting rests on easy chords, this bass is already uneasy under the words about departing."
+        },
+        {
+         "ask": "In bar 5, where the words reach “most afraid”, the bass climbs a half step and then creeps down by half steps. Click the moment where it sings E flat.",
+         "any": [
+          "6.5"
+         ],
+         "voices": [
+          "first",
+          "fourth"
+         ],
+         "why": "E, E flat, D: twice the same letter or the next one, by the smallest step there is. Your exercises never change E into E flat. Over the E flat the soprano sings A, an augmented fourth, struck without any preparation."
+        },
+        {
+         "ask": "In bar 6 the tenor slides down to a note that is very far from this key. Click where it sings A flat.",
+         "any": [
+          "7.375"
+         ],
+         "voices": [
+          "third",
+          "fourth"
+         ],
+         "why": "For half a beat the chord is F minor, with an A flat that A minor does not have. It is the darkest sound of the piece, on the way to “my heart”. Then the line comes to rest on C."
+        },
+        {
+         "ask": "Now click the last chord, and listen to it again beside the end of the plain setting.",
+         "any": [
+          "13.5"
+         ],
+         "why": "The plain setting closes on C, bright and settled. This one ends on E, with a G sharp: the way the mode on E ends, as in your exercises. The same last note of the tune now sounds open, like a question."
+        }
+       ]
+      }
+     ]
     }
    ],
    "closing": {
     "title": "What is different?",
     "text": [
-     "The held notes themselves are pure fourth species. Bach prepares each one for a full beat and lets it step down.",
-     "Around them he is freer than the exercises. The tune is on top and the held notes hide in the middle. The other voices don’t wait: they move in quarters and eighths, with passing notes, and in bar 5 the bass has already moved when the tenor arrives. Notes step down after half a beat as often as after a whole one."
+     "In the first chorale the held notes are pure fourth species. Bach prepares each one for a full beat and lets it step down. Around them he is freer than the exercises: the held notes hide in the middle voices, the others move with passing notes, and in bar 5 the bass has already moved when the tenor arrives.",
+     "In the last one the rules are the background that makes the exceptions heard. A leap you were told to avoid, a half step that no mode has, a chord from far away: each comes where the words ask for it, and the tune on top hardly changes."
     ]
    },
    "sources": [
     "Johann Sebastian Bach, chorale BWV 281, printed in his Vierstimmige Choralgesänge, part 1 (1784), no. 7. The notes were typed from Philippe Hardy’s edition (Free Art License) and corrected after the 1784 print in two places: the bass sings F on the last beat of bar 4, and the tenor sings D, not D flat, in bar 7.",
-    "The held notes are written with ties so that you can click the moment of the clash. The print writes most of them as one longer note."
+    "The held notes are written with ties so that you can click the moment of the clash. The print writes most of them as one longer note.",
+    "The other two: Johann Sebastian Bach, St Matthew Passion (BWV 244), the chorales “Befiehl du deine Wege” and “Wenn ich einmal soll scheiden”. Notes typed from Philippe Hardy’s edition (Free Art License), which follows the collection of 1784–87. The second is printed there a step higher; here it is in the key of the Passion, and the plain one is moved to match it.",
+    "One soprano note in bar 7 of “Wenn ich einmal” follows the print of 1784. Another digital edition of the Passion has F and E there in place of A and G, and we have not been able to check that against a score of the Passion itself."
    ]
   },
   "canon-real": {

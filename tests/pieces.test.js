@@ -220,3 +220,25 @@ test('in Tallis the outer voices make a fifth or an octave where the question sa
   const piece = readPiece(voices);
   assert.deepEqual(momentsOf(piece, 1, 4).filter((p) => /^P(1|5|8|12|15|19|22)$/.test(between(piece, p, 'fourth', 'first').label)), all);
 });
+
+test('in the chorale from the St Matthew Passion the questions point at the notes that they name', () => {
+  const [, plain, { voices, passages: [{ questions }] }] = pages['quartet4-real'].pieces;
+  const piece = readPiece(voices);
+  const heard = (place, name) => {
+    const time = Number(place) - 1, bar = Math.floor(time);
+    return piece.answer[placesAt(piece, { bar, at: time - bar })[piece.names.indexOf(name)]].name;
+  };
+  const [leaps, flat, far, last] = questions;
+  assert.deepEqual(leaps.all.map((place) => heard(place, 'fourth')), ['F#2', 'G#2']);
+  assert.equal(heard(flat.any[0], 'fourth'), 'Eb3');
+  assert.equal(heard(far.any[0], 'third'), 'Ab3');
+  assert.deepEqual(['first', 'second', 'third', 'fourth'].map((name) => heard(last.any[0], name)), ['E4', 'B3', 'G#3', 'E2']);
+  assert.equal(readPiece(plain.voices).measures.length, piece.measures.length);
+});
+
+test('in the Bach chorales every bar but the upbeat and the last one is full', () => {
+  for (const { voices } of pages['quartet4-real'].pieces) {
+    const { measures } = readPiece(voices);
+    measures.slice(2, -1).forEach((start, k) => assert.equal(start - measures[k + 1], 1, `bar ${k + 1}`));
+  }
+});
