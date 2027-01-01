@@ -2,6 +2,7 @@
 
 ## 0.72.0 (1 January 2027)
 
+- Compose, a new page in the menu: write one to four voices freely, see each interval from the lowest note, look at two voices with their motion, and keep your pieces in Your work.
 - Canon: In real music, the opening of Pachelbel’s Canon and Bach’s Goldberg Variation 18.
 - Three voices, third species: In real music, Bach’s “Ich ruf zu dir”, with buttons to hear single voices.
 - Four voices, first species: In real music, the first part of Tallis’s “If ye love me”.

@@ -1,6 +1,6 @@
 // "Your work": every melody and piece that you wrote yourself, to play, to go on with and to take along.
 
-import { $, el, link, addressOf, giveFile, startPage } from './page.js';
+import { $, el, link, addressOf, giveFile, startPage, pageAddress } from './page.js';
 import { ui, t, byId, titleOf, stepOf, melodies } from './content.js';
 import { makeExample } from './example.js';
 import { stopPlaying } from './player.js';
@@ -12,6 +12,8 @@ import { makeMelody, check, ok } from './melody.js';
 import { openPart } from './compose.js';
 import { placesFor, voicesOf } from './practice.js';
 import { pictureOf } from './work-picture.js';
+import { COMPOSE } from './build.js';
+import { NAMES, compositions, asWritten, decode, saveComposition } from './composition.js';
 import { works, saveWork, removeWork, isFinished, exercisesOf, takeEarlier } from './works.js';
 
 await document.fonts.ready;
@@ -28,6 +30,7 @@ const about = (w) => el('p', 'soft', [subjectOf(w), dayOf(w.finished ?? w.made)]
 // The names of the voices, from the top down.
 function namesOf(w) {
   const cantus = ui.staffNames.cantus.replace('|', ' ');
+  if (w.voices) return w.voices.map((_, v) => (w.voices.length > 1 ? t(NAMES[w.voices.length][v]) : ui.voice));
   if (w.kind === 'cantus') return [cantus];
   if (w.free) return voicesOf(w.kind).map((name) => t(name));
   if (['above', 'below'].includes(w.position)) return w.position === 'above' ? [ui.yourLine, cantus] : [cantus, ui.yourLine];
@@ -36,7 +39,7 @@ function namesOf(w) {
 function save(w, example, kind) {
   const title = w.name || usualName(w), names = namesOf(w), { begin, end, span } = example.score.clock;
   const piece = {
-    title, about: '', signature: 0, begin, end, span, bpm: quarters(settings.bpm), sound: settings.sound,
+    title, about: '', signature: w.signature ?? 0, begin, end, span, bpm: quarters(settings.bpm), sound: settings.sound,
     parts: example.score.voices().map((voice, k) => ({ ...voice, name: names[k] })),
   };
   return giveFile(kind === 'midi' ? new File([toMidi(piece)], fileName(title) + '.mid', { type: 'audio/midi' })
@@ -51,7 +54,7 @@ function button(text, onclick, className = '') {
 
 // Remove takes the card away and leaves a way back.
 function removable(w, node, redraw = () => {}) {
-  const back = button(ui.workBack, () => { saveWork(w); show(true); redraw(); remove.focus(); });
+  const back = button(ui.workBack, () => { (w.voices ? saveComposition : saveWork)(w); show(true); redraw(); remove.focus(); });
   const gone = el('p', 'soft', ui.workRemoved, ' ', back);
   const show = (there) => { node.hidden = !there; gone.hidden = there; };
   const remove = button(ui.workRemove, () => { stopPlaying(); removeWork(w); show(false); back.focus(); }, 'quiet');
@@ -90,13 +93,31 @@ function openCard(w) {
   return card.node;
 }
 
+// A composition from the page "Compose".
+function composedCard(w) {
+  const voices = w.voices.map(({ clef, line }) => ({ clef, grid: decode(line) }));
+  const example = makeExample({ voices: asWritten(voices), clefs: voices.map((v) => v.clef), signature: w.signature });
+  examples.push(example);
+  const title = w.name || t('compositionName', { day: dayOf(w.made) });
+  const count = voices.length > 1 ? t('composedOn', { voices: voices.length }) : ui.composedOne;
+  const node = el('section', 'work', el('strong', '', title), el('p', 'soft', `${ui.compose} · ${count} · ${dayOf(w.changed ?? w.made)}`), example.node);
+  const card = removable(w, node, example.draw);
+  const saveAs = (kind) => save({ ...w, name: title, kind: 'compose' }, example, kind);
+  node.append(el('div', 'work-buttons', link(`${pageAddress('compose')}?work=${w.id}`, 'button', ui.openComposition),
+    el('span', 'saves', el('span', 'soft', ui.saveAs + ' '), button(ui.saveScore, () => saveAs('score')), ' ', button(ui.saveMidi, () => saveAs('midi'))),
+    card.remove));
+  return card.node;
+}
+
 await startPage(ui, () => examples.forEach((example) => example.draw()));
 document.title = `${ui.yourWork} · ${ui.appName}`;
+const composed = COMPOSE ? compositions() : [];
 const all = works(), finished = all.filter(isFinished), open = all.filter((w) => !isFinished(w));
 $('#lesson').replaceChildren(
   el('h1', '', ui.yourWork),
-  el('p', 'lead', all.length ? ui.workIntro : ui.workNone),
-  all.length ? '' : el('p', '', link(addressOf(byId('own-1')), 'button main', ui.workFirst)),
+  el('p', 'lead', all.length + composed.length ? ui.workIntro : ui.workNone),
+  all.length + composed.length ? '' : el('p', '', link(addressOf(byId('own-1')), 'button main', ui.workFirst)),
+  ...composed.map(composedCard),
   ...finished.map(finishedCard),
   open.length ? el('h2', '', t('workOpen')) : '',
   ...open.map(openCard),

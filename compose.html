@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compose · Counterpunctually</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Set the theme before anything is drawn, so the page doesn't flash.
+    try { document.documentElement.dataset.theme = localStorage.getItem('cc.theme') || ''; } catch {}
+    // Installed on an iPhone: css/style.css keeps the top free there.
+    if (navigator.standalone) document.documentElement.classList.add('ios-app');
+    // The browser may offer to install the app before the rest has loaded. js/install.js uses it.
+    addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); window.installPrompt = event; });
+  </script>
+  <script src="vendor/vexflow/vexflow-bravura.js" defer></script>
+  <script type="module" src="js/compose-page.js"></script>
+</head>
+<body class="exercise composing">
+  <!-- Words marked data-t come from content/en/ui.json -->
+  <header>
+    <a class="app-name" href="./" data-t="appName"></a>
+    <span class="spacer"></span>
+    <button id="help" class="quiet" data-t="help"></button>
+    <details id="more" class="popup"><summary class="quiet" data-t="more"></summary><div class="menu"></div></details>
+    <button id="theme" class="quiet" data-label="theme"></button>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1 data-t="compose"></h1>
+        <input type="text" id="name" class="work-name" maxlength="80" data-label="workName">
+      </div>
+      <div class="segments" id="looks" role="group" data-label="look">
+        <button data-look="all" data-t="allVoices"></button>
+        <button data-look="two" data-t="twoVoices"></button>
+      </div>
+    </div>
+
+    <section class="card score-card">
+      <div class="over">
+        <details id="voice-menu" class="popup">
+          <summary data-t="voicesMenu"></summary>
+          <div class="menu">
+            <button id="add-above" data-t="addAbove"></button>
+            <button id="add-below" data-t="addBelow"></button>
+            <button id="remove-voice" data-t="removeVoice"></button>
+            <label><span data-t="clefOfVoice"></span>
+              <select id="clef">
+                <option value="treble" data-t="trebleClef"></option>
+                <option value="bass" data-t="bassClef"></option>
+              </select></label>
+          </div>
+        </details>
+        <label id="key-label"><span data-t="key"></span> <select id="key"></select></label>
+        <div class="segments" id="pair" role="group" data-label="whichTwo" hidden></div>
+      </div>
+      <div id="score" tabindex="0"></div>
+    </section>
+
+    <section class="transport">
+      <!-- Only on a phone held sideways, where the top of the page stays out of sight -->
+      <button id="show-top" class="quiet" data-label="showTop" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="bars" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="cross" d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg></button>
+      <span class="playpair"><button id="play"></button><button id="stop" hidden></button></span>
+      <div class="segments" id="voices" role="group"></div>
+      <label class="tempo"><input type="range" id="bpm" min="40" max="160" step="2"> <output id="bpm-text"></output></label>
+      <span class="spacer"></span>
+      <div id="tools">
+        <div class="segments" id="lengths" role="group" data-label="noteLength">
+          <button data-size="8" data-label="wholeNote"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="10" cy="19" rx="5.4" ry="3.4" fill="none" stroke-width="2.2"/></svg></button>
+          <button data-size="4" data-label="halfNote"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="8" cy="19" rx="4.6" ry="3.2" transform="rotate(-20 8 19)" fill="none" stroke-width="1.8"/><path d="M12.3 17.6V3"/></svg></button>
+          <button data-size="2" data-label="quarterNote"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="8" cy="19" rx="4.8" ry="3.4" transform="rotate(-20 8 19)" class="full"/><path d="M12.3 17.6V3"/></svg></button>
+          <button data-size="1" data-label="eighthNote"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="8" cy="19" rx="4.8" ry="3.4" transform="rotate(-20 8 19)" class="full"/><path d="M12.3 17.6V3c.6 3.8 5 4.4 3.6 9.5"/></svg></button>
+          <button id="dot" data-label="dot"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="7" cy="19" rx="4.8" ry="3.4" transform="rotate(-20 7 19)" class="full"/><path d="M11.3 17.6V3"/><circle cx="16.5" cy="18" r="1.6" class="full"/></svg></button>
+          <button id="rest" data-label="rest"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M8 3l4 5c-3 2.4-2.6 4 .8 7.4-3.6-1.4-5.4.8-2.6 4.4"/></svg></button>
+          <button id="tie" data-label="tie"><svg viewBox="0 0 20 24" aria-hidden="true"><ellipse cx="4" cy="14" rx="3.3" ry="2.4" transform="rotate(-20 4 14)" class="full"/><path d="M7 13V3"/><ellipse cx="14" cy="14" rx="3.3" ry="2.4" transform="rotate(-20 14 14)" class="full"/><path d="M17 13V3M4 18.5q5 4 10 0"/></svg></button>
+        </div>
+        <button data-alter="-1" data-label="flat">♭</button>
+        <button data-alter="0" data-label="natural">♮</button>
+        <button data-alter="1" data-label="sharp">♯</button>
+        <button id="delete" data-label="delete">⌫</button>
+        <button id="undo" data-label="undo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5 3.5 7.5l4 4M4 7.5h7.5a4.5 4.5 0 0 1 0 9H7"/></svg></button>
+      </div>
+      <div class="go">
+        <details id="options" class="popup">
+          <summary data-t="options"></summary>
+          <div class="menu">
+            <label id="sound-label"><span data-t="sound"></span>
+              <select id="sound">
+                <option value="piano" data-t="piano"></option>
+                <option value="organ" data-t="organ"></option>
+                <option value="harpsichord" data-t="harpsichord"></option>
+                <option value="recorder" data-t="recorder"></option>
+              </select></label>
+            <div class="menu-row"><span data-t="midi"></span>
+              <button id="midi-connect" data-t="midiConnect"></button>
+              <select id="midi" data-label="midi" hidden></select></div>
+            <label><span data-t="loop"></span> <input type="checkbox" id="loop"></label>
+            <div class="menu-row" role="group" data-label="saveAs"><span data-t="saveAs"></span>
+              <span class="saves"><button data-save="score" data-t="saveScore"></button> <button data-save="midi" data-t="saveMidi"></button></span></div>
+            <small class="soft" data-t="saveHelp"></small>
+            <button id="new" data-t="newPiece"></button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="panel" aria-live="polite"></section>
+  </main>
+
+  <footer class="input-bar">
+    <p id="notice" role="status"></p>
+    <div class="edit">
+      <span class="spacer"></span>
+      <button id="fold" aria-controls="piano"></button>
+      <!-- Only on a phone. A keyboard has arrow keys for this. -->
+      <div id="move">
+        <button id="to-before" data-label="noteBefore"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+        <button id="to-after" data-label="noteAfter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div id="piano"></div>
+  </footer>
+
+<dialog id="dialog">
+    <form method="dialog"><button data-t="close"></button></form>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>

@@ -17,6 +17,8 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
 const APP = ['css', 'js', 'content', 'sounds', 'vendor', 'icons', 'icon.svg', 'manifest.webmanifest', 'VERSION', 'LICENSE',
   ...readdirSync(ROOT).filter((name) => name.endsWith('.html'))];
+// Pages that the live version doesn't have yet.
+const BETA_ONLY = ['compose.html'];
 // These are kept on the device when they are first used, not before. The piano is there from the start.
 const LATER = /^(sounds\/(?!piano\/|sounds\.json)|content\/en\/sources\/images\/|phone\.html|stats\.html|js\/stats\.js)/;
 
@@ -25,6 +27,7 @@ if (!['', 'beta'].includes(channel)) throw new Error('Unknown version: ' + chann
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST);
+if (!channel) for (const name of BETA_ONLY) APP.splice(APP.indexOf(name), 1);
 for (const name of APP) cpSync(join(ROOT, name), join(DIST, name), { recursive: true, filter: (path) => !path.endsWith('.DS_Store') });
 
 // "What's new" in the live version lists only what has been published there, from its own file.
@@ -122,7 +125,7 @@ const worker = readFileSync(join(ROOT, 'web/sw.js'), 'utf8');
 const build = hash(JSON.stringify([list(), PAGES]) + worker + channel);
 const buildFile = join(DIST, 'js/build.js');
 writeFileSync(buildFile, fillIn(fillIn(fillIn(readFileSync(buildFile, 'utf8'), "BUILD = 'dev'", `BUILD = '${build}'`), "CHANNEL = ''", `CHANNEL = '${channel}'`),
-  'OWN_ADDRESSES = false', 'OWN_ADDRESSES = true').replace('FOLDERS = false', `FOLDERS = ${FOLDERS}`));
+  'OWN_ADDRESSES = false', 'OWN_ADDRESSES = true').replace('FOLDERS = false', `FOLDERS = ${FOLDERS}`).replace('COMPOSE = true', `COMPOSE = ${Boolean(channel)}`));
 
 const files = list();
 const first = Object.keys(files).filter((path) => !LATER.test(path));

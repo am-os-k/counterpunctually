@@ -3,7 +3,7 @@
 import { $, el, load, loadHtml, fill, openDialog, giveFile, pathHere } from './page.js';
 import { allEntries, makeBackup, readBackup, restore } from './store.js';
 import { loadUpdate, updateReady } from './install.js';
-import { CHANNEL, OWN_ADDRESSES } from './build.js';
+import { CHANNEL, COMPOSE, OWN_ADDRESSES } from './build.js';
 import { readCode, showCode } from './code.js';
 import { canCount, isCounting, setCounting, startCounting } from './count.js';
 import { SERVER, ask, changeCode, joinSync, removeCopy, startSync, startSyncing, stopHere, syncNow, syncState } from './sync.js';
@@ -54,6 +54,7 @@ export async function startMenu() {
   menu.querySelector('.menu').replaceChildren(
     update,
     item(words.work, () => location.assign(OWN_ADDRESSES ? 'your-work' : 'your-work.html')),
+    COMPOSE ? item(words.compose, () => location.assign(OWN_ADDRESSES ? 'compose' : 'compose.html')) : '',
     item(words.whatsNew, async () => openDialog(...whatsNew(await loadHtml('whats-new'))),
       el('small', 'soft', fill(CHANNEL ? words.versionBeta : words.version, { version }))),
     SERVER ? item(words.sync, showSync, syncNote) : '',
