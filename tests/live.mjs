@@ -53,10 +53,11 @@ for (const redirects of [true, false]) {
   // Without the server's "/" the first try is a 404, which the console reports.
   const expected = (text) => cutOff(text) || (!redirects && /status of 404|404 \(Not Found\)/.test(text));
   const problems = [];
-  const context = await browser.newContext();
+  let context = await browser.newContext();
   context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack); });
-  const page = await context.newPage();
-  page.on('console', (m) => { if (m.type() === 'error' && !expected(m.text())) problems.push('console: ' + m.text()); });
+  let page = await context.newPage();
+  const listen = () => page.on('console', (m) => { if (m.type() === 'error' && !expected(m.text())) problems.push('console: ' + m.text()); });
+  listen();
   // With or without the server's "/", it is the same address.
   const plain = (address) => address.replace(/^(\/[^?#]*[^/?#])\/(?=$|[#?])/, '$1');
   const at = async (address) => {
@@ -84,7 +85,13 @@ for (const redirects of [true, false]) {
   await page.waitForFunction(() => document.documentElement.dataset.item === 'not-found');
   problems.length = 0;
 
-  // Then the copy on the device takes over, and everything works without the server.
+  // Then the copy on the device takes over, and everything works without the server. This starts on a clean device:
+  // WebKit on Linux can leave the worker "installing" for ever when pages were left quickly while it began.
+  await context.close();
+  context = await browser.newContext();
+  context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack); });
+  page = await context.newPage();
+  listen();
   await page.goto(home);
   await copied(page);
   await page.reload();
