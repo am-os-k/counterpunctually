@@ -38,7 +38,7 @@
   },
   "closeFifth": {
    "title": "Before the close",
-   "why": "Fux begins the last bar but one with a fifth, so that the line steps into the close. Here you have {anInterval}."
+   "why": "Fux begins the last bar but one with a fifth, so that the line steps into the close. Here the bar begins with {anInterval}."
   },
   "sixthDown2": {
    "title": "Minor sixth downwards",

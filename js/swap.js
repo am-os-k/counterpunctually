@@ -21,7 +21,7 @@ export function withSwap(ex) {
 const OWN = {
   notHeld: 'swapStrong', dissonanceLeap: 'swapPass', dissonanceRow: 'swapPass', neighbour: 'swapNeighbour',
   restDissonance: 'swapPass', unprepared: 'swapPrepare', resolution: 'swapResolve', seventhBelow: 'swapSeventh',
-  startAbove: 'swapStart', startBelow: 'swapStart', firstUnison: 'swapOctave', leapIntoOctave: 'swapLeap', crossing: 'swapWide',
+  startAbove: 'swapStart', startBelow: 'swapStart', firstUnison: 'swapOctave', leapIntoOctave: 'swapLeap', crossing: 'swapWide', crossingClose: 'swapWide',
 };
 const WEAK = ['swapOctave', 'swapWide', 'swapNeighbour']; // Fux only advises here
 // Nothing new: a line can only be too far away on one side, and a fifth that is wrong after the swap was a fourth on the beat before it.

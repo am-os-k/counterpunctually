@@ -3174,7 +3174,8 @@
      "text": "This is Bellermann’s. Wider intervals are hard to sing in tune and sound empty. The voices may cross now and then, he writes, but not at the close. When they do, they are harder to follow.",
      "marks": [
       "farApart",
-      "crossing"
+      "crossing",
+      "crossingClose"
      ],
      "examples": [
       {

@@ -10,10 +10,11 @@ import { canKeep, addMelody, noClose } from '../mine.js';
 import { workOf, exercisesOf } from '../works.js';
 import {
   drill, state, shownLine, places, placeName, guided, mode, trio, ex, mixed, LAST, isRest, freeVoices, isGiven, isCopied, voiceNames, sideways, isFree,
-  inChorale, isOpen, isEnded, openTest, check, shown, barOf, barName, act, chosen, line,
+  inChorale, isOpen, isEnded, openTest, check, candidates, mine, shown, barOf, barName, act, chosen, line,
 } from './open.js';
 import { allowedNow, hasOwnNotes, lengthRemarks } from './line.js';
-import { markBox, remarksHere, markText, farewell } from './parts.js';
+import { markBox, remarksHere, markText, farewell, listed } from './parts.js';
+import { sameNote, smallFix } from '../remarks.js';
 import { melodyParts } from './alone.js';
 import { twoParts } from './two.js';
 import { freeParts } from './free-two.js';
@@ -31,7 +32,7 @@ export function drawPanel() {
   // Where the old teacher does something that Fux doesn't, a note says so beside his line.
   const note = state.view === 'fux' && faulty.notes[ex.id];
   if (drill?.list) return panel.replaceChildren(el('p', '', faulty.lines[drill.id].better), ...barParts(state.explain));
-  panel.replaceChildren(...(note ? [el('p', 'soft', note)] : []), ...(state.result && state.showResult && state.view === 'mine' ? resultParts() : barParts(state.explain)));
+  panel.replaceChildren(...(note ? [el('p', 'soft', note)] : []), ...unusualParts(), ...(state.result && state.showResult && state.view === 'mine' ? resultParts() : barParts(state.explain)));
 }
 
 // Until you have written a first note anywhere, a line above the piano says how.
@@ -91,28 +92,88 @@ function resultParts() {
   const { mistakes, weak } = state.result, ownWork = chosen.piece || chosen.blank === 'all';
   const count = mistakes.length;
   const title = count === 0 ? t(mode === 'test' ? 'resultPassTest' : 'resultPass') : count === 1 ? t('resultFailOne') : t('resultFail', { count });
-  const row = (m) => {
-    const { title: name, why } = markText(m);
-    const where = m.bar === null ? t('wholeLine') : m.from !== undefined && barOf(m.from) !== barOf(m.bar) ? t('bar', { bar: `${barOf(m.from)}–${barOf(m.bar)}` }) : barName(barOf(m.bar));
-    const button = el('button', 'row ' + m.level, el('span', 'where', where), el('span', '', el('strong', '', name), el('span', 'why', why)));
-    button.onclick = () => {
-      if (m.bar === null) return;
-      state.showResult = false;
-      act.select(m.bar);
-      act.sound(m.from !== undefined ? [m.from, m.bar] : [m.bar], m.id.startsWith('swap') ? 'swapped' : 'both');
-    };
-    const rule = ruleLink(m.id, chosen);
-    return el('div', 'result', button, rule);
-  };
   const parts = [el('h2', count ? 'bad' : 'good', title), ...(!count && ownWork ? savedParts() : []), freeVoices ? el('p', '', recognised(line())) : '', ...mistakes.map(row)];
-  if (weak.length) parts.push(el('h3', '', t('resultWeak')), ...weak.map(row));
-  else if (!count) parts.push(el('p', '', t('resultWeakNone')));
+  const warnings = weak.filter(isWarning), remarks = weak.filter((m) => !isWarning(m));
+  if (warnings.length) parts.push(el('h3', 'bad', t('resultWarn')), ...warnings.map(row));
+  const several = freeVoices || isOpen || ex.own?.length > 1;
+  if (remarks.length) parts.push(el('h3', '', t(ex.melody ? 'resultWeakMelody' : several ? 'resultWeakLines' : 'resultWeak')), ...remarkRows(remarks, true));
+  else if (!count && !warnings.length) parts.push(el('p', '', t('resultWeakNone')));
   if (!count) {
     if (!chosen.next) parts.push(el('p', 'soft', t(chosen.piece ? 'pieceNoAnswer' : !ex.answer ? 'noAnswer' : ex.versions ? 'answersCompare' : chosen.answerBy ? 'answerCompare' : 'resultCompare', { ...chosen, count: ex.versions?.length })));
     if (inChorale && !ex.versions) parts.push(el('p', 'soft', t('sameAsBach', { same: harmony.sameAsAnswer(ex, line()), all: line().length })));
     parts.push(...farewell());
   }
   return parts;
+}
+
+const isWarning = (m) => m.id === 'crossingClose';
+
+function whereOf(m) {
+  return m.bar === null ? t('wholeLine') : m.from !== undefined && barOf(m.from) !== barOf(m.bar) ? t('bar', { bar: `${barOf(m.from)}–${barOf(m.bar)}` }) : barName(barOf(m.bar));
+}
+
+// A click on a mark goes to its bar and lets you hear it.
+function goTo(m) {
+  if (m.bar === null) return;
+  state.showResult = false;
+  act.select(m.bar);
+  act.sound(m.from !== undefined ? [m.from, m.bar] : [m.bar], m.id.startsWith('swap') ? 'swapped' : 'both');
+}
+
+const inWords = (m) => {
+  const { title, why } = markText(m);
+  return [el('strong', '', title), el('span', 'why', why)];
+};
+
+function row(m) {
+  const button = el('button', 'row ' + m.level, el('span', 'where', whereOf(m)), el('span', '', ...inWords(m)));
+  button.onclick = () => goTo(m);
+  return el('div', 'result', button, ruleLink(m.id, chosen));
+}
+
+// Remarks on one note make one box. "own": the line is yours, so a way out may be named.
+function remarkRows(marks, own) {
+  return sameNote(marks).map(({ at, marks: group }) => {
+    if (group.length === 1) return row(group[0]);
+    const place = (i) => placeName(i).toLowerCase();
+    const fix = own && fixFor(group);
+    const button = el('button', 'row weak', el('span', 'where', barName(barOf(at))), el('span', '',
+      el('strong', '', t('sameNoteTitle', { count: group.length })),
+      el('span', 'why', t('sameNoteWhy', { note: pretty(shownLine()[at]), place: place(at) })),
+      ...group.flatMap(inWords),
+      fix ? el('span', 'why', t('sameNoteFix', { changes: listed(fix.map(({ i, n }) => t('sameNoteChange', { note: pretty(n), old: pretty(line()[i]), place: place(i) }))) })) : ''));
+    button.onclick = () => goTo(group.find((m) => m.bar === at) ?? group[0]);
+    // Each rule once, named after its remark, so that the links can be told apart.
+    const rules = new Map();
+    for (const m of group) {
+      const rule = ruleLink(m.id, chosen);
+      if (!rule || rules.has(rule.href)) continue;
+      rule.textContent = markText(m).title;
+      rules.set(rule.href, rule);
+    }
+    return el('div', 'result', button, rules.size ? el('p', 'rules', el('span', 'soft', t('seeRules')), ...rules.values()) : '');
+  });
+}
+
+// Only for one line of fixed places against a cantus firmus. It takes a moment to search, so what was found is kept.
+const fixes = new Map();
+function fixFor(group) {
+  if (ex.melody || trio || freeVoices || isOpen || inChorale || mixed) return null;
+  const key = JSON.stringify([line().map((n) => n?.name), group.map((m) => [m.id, m.bar])]);
+  if (!fixes.has(key)) fixes.set(key, smallFix(mine(), line(), group, { check, candidates }));
+  return fixes.get(key);
+}
+
+// Beside the teacher's line: what the same checker finds in it, folded away until you ask.
+let unfolded = false;
+function unusualParts() {
+  if (state.view !== 'fux' || drill || inChorale || !ex.answer) return [];
+  const { mistakes, weak } = check(shown(), shownLine());
+  if (!mistakes.length && !weak.length) return [];
+  const box = el('details', 'unusual', el('summary', '', t('unusual', { name: chosen.answerBy ?? 'Fux' })), el('p', 'soft', t('unusualWhy')), ...mistakes.map(row), ...remarkRows(weak, false));
+  box.open = unfolded;
+  box.ontoggle = () => (unfolded = box.open);
+  return [box];
 }
 
 // What you wrote from the first note to the last is kept in "Your work".
