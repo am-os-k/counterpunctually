@@ -423,6 +423,8 @@ th:last-child, td:last-child { padding-right: 0; }
 /* A question that is done: see js/finished.js. */
 .question .all-found { display: block; margin-bottom: 4px; }
 .page-done { margin: 14px 0 4px; }
+/* With nothing to read after the last question, the same button would stand there twice. */
+#lesson:has(> section.rule:last-of-type .page-done):has(> #closing:empty) > .onward:last-child { display: none; }
 .flash .vf-note.found text { stroke: var(--good); stroke-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .flash .vf-note.found text { animation: found-flash 0.6s ease-in-out 2; }
@@ -430,6 +432,8 @@ th:last-child, td:last-child { padding-right: 0; }
 }
 .chant-head.found { stroke: var(--good); stroke-width: 0; }
 @keyframes found-flash { 50% { stroke-width: 4px; } }
+.question > button { margin-top: 10px; }
+.question > .hear { display: block; }
 /* Several questions for one score: one at a time, and the score stays in view. */
 .question-steps { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .question-steps button { min-width: 44px; min-height: 36px; font-size: 1.25rem; line-height: 1; }

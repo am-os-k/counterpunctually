@@ -196,11 +196,24 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     ...notesFrom(from, given ?? [], (given ?? []).map((_, bar) => ({ bar, at: 0, length: 1 }))),
   ];
 
-  // from: when to begin, in whole notes from the beginning of the first bar.
-  function play(from = hymn ? hymn.begin : 0) {
+  // A piece with one voice thinned out: of that voice only the notes at these moments, each held until the next one.
+  // The other voices sound as written. Returns the notes, and the places where the mark stops.
+  function thinned({ voice, moments }) {
+    const v = piece.names.indexOf(voice), end = piece.measures.at(-1);
+    const kept = moments.map((m) => places.findIndex((s) => s.voice === v && s.bar === m.bar && s.at === m.at));
+    const stops = [...kept.map(startOf), end];
+    const others = notesFrom(0, line.map((n, i) => (places[i].voice === v ? null : n)), places, ties, timeOf);
+    return { notes: [...others, ...kept.map((i, k) => ({ midi: line[i].midi, at: stops[k], length: stops[k + 1] - stops[k] }))], marks: kept };
+  }
+
+  // from: when to begin, in whole notes from the beginning of the first bar. thin: play it thinned out, see above.
+  let thin = null;
+  function play(from = hymn ? hymn.begin : 0, only = null) {
     let now = from;
     stopPlaying();
     paused = null;
+    thin = only;
+    const bare = only && thinned(only);
     pause = () => {
       stopPlaying();
       paused = now;
@@ -213,11 +226,11 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     draw();
     return playPiece({
       speed,
-      notes: () => notesOf(from),
-      steps: lead.filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
+      notes: () => (bare ? bare.notes.filter((n) => n.at + n.length > from).map((n) => ({ ...n, at: Math.max(0, n.at - from), length: n.at + n.length - Math.max(from, n.at) })) : notesOf(from)),
+      steps: (bare?.marks ?? lead).filter((i) => startOf(i) >= from).map((i) => ({ place: i, at: startOf(i) - from })),
       show(i) { playing = i; now = startOf(i); if (!score.follow(i)) draw(); score.turnTo(i); },
       end: (piece ? piece.measures.at(-1) : hymn ? hymn.end : places.at(-1).bar + 1) - from,
-      again: () => play(now),
+      again: () => play(now, only),
       stopped() {
         playing = null;
         showState('idle');
@@ -225,7 +238,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
       },
     });
   }
-  button.onclick = () => (playing !== null ? pause() : play(paused ?? undefined));
+  button.onclick = () => (playing !== null ? pause() : play(paused ?? undefined, paused === null ? null : thin));
   stop.onclick = () => {
     stopPlaying();
     paused = null;

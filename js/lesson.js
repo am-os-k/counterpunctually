@@ -96,7 +96,7 @@ const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', .
 // an arrow to each side. The colours in the score are those of the question in view, and come back with it.
 // same(answer, tapped, question): does a tap there mean that answer too?
 // card: the one with the score. finished() says whether that was the last question of the page.
-function askInScore({ questions, after, of }, card, mark, finished, clear, same, begins) {
+function askInScore({ questions, after, of }, card, mark, finished, clear, same, begins, hear) {
   const ticks = questions.map((question) => remembered(page.id, question, of));
   const states = questions.map((question) => ({ wanted: new Set(question.all ?? question.any), found: [], clash: null, done: false }));
   let number = 0, said, over = false; // clash: found, but not yet followed to its step down
@@ -135,6 +135,8 @@ function askInScore({ questions, after, of }, card, mark, finished, clear, same,
     said.setAttribute('aria-live', 'polite');
     const box = el('div', 'question', el('h3', '', question.ask, ticks[number].get() ? tick() : ''), said);
     now.replaceChildren(box);
+    const thin = question.hear && hear && (state.done || !question.hear.after) && el('button', 'hear', `▶ ${question.hear.say}`);
+    if (thin) { thin.onclick = () => hear(question.hear); box.append(thin); }
     count.textContent = t('questionOf', { number: number + 1, count: questions.length });
     back.disabled = !number;
     ahead.disabled = number === questions.length - 1;
@@ -253,6 +255,8 @@ function chantSections() {
 // is coloured there with the answer, and in a work everywhere, once all its questions are answered.
 // copy: in a question about imitation, which voice (by) repeats the melody of which other one (of, which begins it at from). Then "all" has the first
 // and the last note of the copy. except: how many of its notes are changed. goesOn: the copying itself goes on after the last note that is asked for.
+// hear: a button that plays the passage with one voice (voice) thinned out to the notes at these places (places). say: what is on it.
+// after: only once the question is answered, when it would give the answer away.
 // voices: in a question, the ones that it is about, as a list, or as one for each place: { "7.5": ["first"] }.
 // A piece that starts with an upbeat counts its bars from the one after it.
 function upbeat(work) {
@@ -298,7 +302,7 @@ function pieceSections(works, help) {
       // A tap on a note that still sounds counts for the moment where it began to matter.
       const about = chains?.[answer]?.voices ?? (Array.isArray(voices) ? voices : voices?.[answer]) ?? (piece.names.length === 2 ? piece.names : null);
       return Boolean(about) && stillSounds(piece, momentOf(answer), momentOf(tapped), about);
-    }, (place, voice) => beginsAt(piece, momentOf(place), voice));
+    }, (place, voice) => beginsAt(piece, momentOf(place), voice), ({ voice, places }) => example.play(undefined, { voice, moments: places.map(momentOf) }));
     return withQuestions(work.one ? '' : el('p', 'soft', t('barsFrom', { from: Math.max(1, from - upbeat(work)), to: to - upbeat(work) })), example, asked);
   };
   const sections = works.map((work) => {
