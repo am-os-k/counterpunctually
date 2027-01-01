@@ -260,11 +260,11 @@ test('where a question asks for one note of a moment, that note begins there', (
       if (!entering) continue;
       assert.deepEqual(Object.keys(entering).sort(), [...(all ?? any)].sort(), `${id}: ${ask}`);
       for (const [place, voices] of Object.entries(entering)) {
-        const bar = Math.floor(Number(place)) - 1, late = Number(place) % 1, length = piece.measures[bar + 1] - piece.measures[bar];
+        const bar = Math.floor(Number(place)) - 1, late = Number(place) % 1;
         for (const voice of [voices].flat()) {
-          assert.ok(beginsAt(piece, { bar, at: late * length }, voice), `${id} ${place} ${voice}`);
+          assert.ok(beginsAt(piece, { bar, at: late }, voice), `${id} ${place} ${voice}`);
           // The held note of a chain is never the one that is asked for.
-          if (chains) assert.ok(!beginsAt(piece, { bar: Math.floor(Number(chains[place].from)) - 1, at: (Number(chains[place].from) % 1) * length }, voice) || chains[place].voices.includes(voice));
+          if (chains) assert.ok(!beginsAt(piece, { bar: Math.floor(Number(chains[place].from)) - 1, at: Number(chains[place].from) % 1 }, voice) || chains[place].voices.includes(voice));
         }
       }
     }
