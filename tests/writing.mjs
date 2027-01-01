@@ -896,7 +896,7 @@ try {
     }
     await page.waitForSelector('#panel h2.good');
     await shot('mine-done');
-    assert.match(await text('#panel'), /no answer by a teacher/);
+    assert.match(await text('#panel'), /no teacher’s answer to this melody/);
     await page.click('#ahead a');
     await page.waitForURL(home + 'first-species/melodies#own-melodies');
     assert.match(await page.locator('#own-melodies a:has-text("Line above")').textContent(), /✓/);
