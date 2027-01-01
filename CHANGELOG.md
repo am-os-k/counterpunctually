@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.74.1 (1 January 2027)
+
+- Real music: questions about clashes ask for the new note, and the note already sounding turns grey.
+- Pergolesi and a few others: a tap on a clash that only passes by is no longer called wrong.
+- Course texts no longer say “we tested” and the like; they say what the music does.
+
 ## 0.74.0 (1 January 2027)
 
 - Real music with several questions: you see one question at a time, under “Question 1 of 3” with arrows. The colours in the score belong to that question, and come back when you return to it.
