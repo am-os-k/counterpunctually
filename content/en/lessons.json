@@ -28814,7 +28814,14 @@
           "first",
           "second"
          ],
-         "entering": {"1.5": "first", "2": "second", "2.5": "first", "3": "second", "3.5": "first", "4": "second"},
+         "entering": {
+          "1.5": "first",
+          "2": "second",
+          "2.5": "first",
+          "3": "second",
+          "3.5": "first",
+          "4": "second"
+         },
          "why": "Each time, one singer is holding, the other comes in right next to that note, and the held note steps down. Out of that step comes a third, so the note that came in is now at rest. Then it is that note’s turn to be held: the other singer leaps up over it. This is how the two climb, half a bar at a time."
         },
         {
@@ -28826,7 +28833,9 @@
           "first",
           "second"
          ],
-         "entering": {"4": "second"},
+         "entering": {
+          "4": "second"
+         },
          "why": "The soprano holds D flat while the alto drops to E below it: a diminished seventh. The D flat steps down to C. In the five places before, a second opened into a third. Here a seventh closes to a sixth, and the climbing stops."
         }
        ]
@@ -28846,7 +28855,9 @@
           "first",
           "second"
          ],
-         "entering": {"5.5": "second"},
+         "entering": {
+          "5.5": "second"
+         },
          "why": "The soprano’s D flat is held while the alto comes in on E: a diminished seventh again. It steps down to C, and a moment later the line ends on the fifth step of the key, waiting to go on."
         }
        ]
@@ -29406,11 +29417,24 @@
        ],
        "questions": [
         {
-         "ask": "“And I will pray the Father”: now the voices enter one at a time. The soprano begins. Click the first note of the voice that follows it.",
+         "ask": "“And I will pray the Father”: now the voices enter one at a time, and the soprano begins. Click the first note of the voice that repeats the soprano’s melody.",
          "any": [
-          "5.75"
+          "7.25"
          ],
-         "why": "The tenor begins the same words two quarters later, an octave lower. Alto and bass join in bar 7. This is imitation, which has its own part of the course."
+         "entering": {
+          "7.25": "second"
+         },
+         "why": "The alto, in bar 7, sings the soprano’s melody a fifth lower, with the same rhythm at the start. The tenor, which comes in right after the soprano, only begins like it, with the three repeated notes. Then it goes its own way."
+        },
+        {
+         "ask": "Now the tenor’s melody. Click the first note of the voice that repeats it.",
+         "any": [
+          "7.5"
+         ],
+         "entering": {
+          "7.5": "fourth"
+         },
+         "why": "The bass repeats the tenor a fifth lower, only holding its first note longer. So the voices copy in two pairs: soprano and alto, tenor and bass. This is imitation, which has its own part of the course."
         }
        ]
       }
