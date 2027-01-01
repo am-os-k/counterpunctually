@@ -45,6 +45,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/find.js` | find the dissonances: a whole line by an old teacher, and where it clashes with the cantus firmus |
 | `js/listen.js` | the questions by ear for every species after the first, cut from the old answers |
 | `js/review.js`, `js/review-questions.js`, `js/reviewpage.js` | the mixed review and its page `review.html`: which ideas come up and when, the questions made from the course, and the screen |
+| `js/finished.js` | a question in a score that is done: the line when all is found, and the tick |
 | `js/quizwhy.js`, `js/marktext.js` | the reason under an answered question, and a mistake in words |
 | `js/music.js` | notes and intervals |
 | `js/app.js` | `exercise.html`: its buttons, keys and MIDI. The rest of that page is in `js/exercise/`, in the order of the next rows; each file uses only what comes before it |
