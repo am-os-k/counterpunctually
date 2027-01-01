@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.77.0 (2 January 2027)
+
+- Two voices, second, third and fourth species: a new step, Dissonances, where you find every dissonance in two lines by Fux, with four more lines under Further practice. If you had finished one of these species, it shows as unfinished until you do the new step.
+- Real music: when you have found everything it says so, finished questions get a tick, and the end of the page tells you that you’ve finished it.
+- Lassus’s “Beatus vir”: two new questions, on how far the upper voice copies the lower one and which note Lassus changed.
+- Palestrina, Byrd and Bach’s E minor fugue: the explanations say where the copy departs from the original, or where it has no clear end.
+- Bach’s “Allein Gott”: new questions. You find the simple line under the fast bass notes, and can hear it by itself with the tune, and a second line that climbs by half steps. The bar numbers over the score now match the text.
+- “Alma Redemptoris Mater”: the question about the highest note is gone, since you had already found it as the home note.
+- A finished exercise still offers Fux’s answer, or the other teacher’s, when you come back to it.
+
 ## 0.76.0 (1 January 2027)
 
 - The speed is now remembered by the kind of music: whole notes, half notes, quarters, and faster ones each have their own. Each real piece remembers its own too, and starts at a speed that suits it.
