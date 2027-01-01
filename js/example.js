@@ -253,13 +253,17 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
       const found = moments.map((moment, k) => pieces.answerAt(piece, moment, about[k]));
       found.forEach(({ places }, k) => {
         for (const i of places) {
-          const old = fresh[k] && piece.slots[i].voice !== piece.names.indexOf(fresh[k]);
+          const old = fresh[k] && ![fresh[k]].flat().includes(piece.names[piece.slots[i].voice]);
           if (!old) trio.noteClass[i] = 'found';
           else if (trio.noteClass[i] !== 'found') trio.noteClass[i] = 'given';
         }
       });
       trio.rows = pieceRows(found.map((f) => f.labels), moments.map((m) => ({ ...m, length: 0.25 })));
-    } else for (const { bar, at } of moments) places.forEach((s, i) => { if (s.bar === bar && s.at === at) trio.noteClass[i] = 'found'; });
+    } else moments.forEach(({ bar, at }, k) => places.forEach((s, i) => {
+      if (s.bar !== bar || s.at !== at) return;
+      if (!fresh[k] || [fresh[k]].flat().includes(Object.keys(voices ?? {})[s.voice])) trio.noteClass[i] = 'found';
+      else if (trio.noteClass[i] !== 'found') trio.noteClass[i] = 'given';
+    }));
     if (pair && !partial) trio.rows = pairRows();
     draw();
     score.turnToMoment({ ...(partial ? moments.at(-1) : moments[0]), length: 0.25 });
@@ -277,7 +281,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     draw();
   }
   const playHere = () => play(timeOf(chosen));
-  box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.momentAt(event), true, piece ? piece.names[score.staffAt(event)] : undefined));
+  box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.momentAt(event), true, piece || pair ? (piece?.names ?? Object.keys(voices ?? {}))[score.staffAt(event)] : undefined));
   box.tabIndex = 0;
   box.onkeydown = (event) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];

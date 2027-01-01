@@ -1,6 +1,6 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
-import { readPiece, stillSounds } from './pieces.js';
+import { readPiece, stillSounds, beginsAt } from './pieces.js';
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
 import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, t } from './content.js';
 import { drawPath } from './path.js';
@@ -92,7 +92,7 @@ const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', .
 // Questions that you answer in the score above. With several for one score you see one at a time, under "Question 1 of 3" with
 // an arrow to each side. The colours in the score are those of the question in view, and come back with it.
 // same(answer, tapped, question): does a tap there mean that answer too?
-function askInScore({ questions, after }, mark, finished, clear, same) {
+function askInScore({ questions, after }, mark, finished, clear, same, begins) {
   const states = questions.map((question) => ({ wanted: new Set(question.all ?? question.any), found: [], clash: null, done: false }));
   let number = 0, said, over = false; // clash: found, but not yet followed to its step down
   const many = questions.length > 1;
@@ -165,18 +165,20 @@ function askInScore({ questions, after }, mark, finished, clear, same) {
     const expected = state.clash ? [chains[state.clash].to] : all ?? any;
     const time = (p) => p.split('+').reduce((sum, part) => sum + Number(part), 0);
     if (same && !expected.includes(place)) place = expected.filter((p) => same(p, place, question)).sort((a, b) => time(a) - time(b)).at(-1) ?? place;
+    // Where the question asks for one note of those that sound at a moment, another one is not the answer.
+    const other = () => entering && voice && ![entering[place]].flat().includes(voice) && el('span', 'bad', begins?.(place, voice) ? ui.notThatNote : ui.oldNote);
     if (state.clash) {
       // A held dissonance is found in two clicks: where it clashes, and where the held note goes.
       if (place !== chains[state.clash].to) return said.replaceChildren(el('span', 'bad', ui.notTheStep));
       place = state.clash;
       state.clash = null;
     } else if (chains && wanted.has(place)) {
+      if (other()) return said.replaceChildren(other());
       state.clash = place;
       colours();
       return said.replaceChildren(el('span', 'good', ui.foundClash));
     }
-    // Where the question asks for the note that comes in, the one that was already there is not it.
-    if (entering && voice && expected.includes(place) && voice !== entering[place]) return said.replaceChildren(el('span', 'bad', ui.oldNote));
+    else if (expected.includes(place) && other()) return said.replaceChildren(other());
     if (found.includes(place)) return said.replaceChildren(el('span', 'soft', ui.foundAlready));
     if (!wanted.has(place)) return said.replaceChildren(el('span', 'bad', ui.notThatNote));
     wanted.delete(place);
@@ -258,7 +260,8 @@ function pieceSections(works, help) {
         // Each is shown from its preparation to its step down, and one that is half found up to the clash.
         const shown = [...places.flatMap((place) => [chains[place].from, place, chains[place].to].map((at) => [at, chains[place].voices])),
           ...(clash ? [chains[clash].from, clash].map((at) => [at, chains[clash].voices]) : [])];
-        return example.answer(shown.map(([at]) => momentOf(at)), shown.map(([, about]) => about), true);
+        // Where it clashes, only the note that comes in is marked as new.
+        return example.answer(shown.map(([at]) => momentOf(at)), shown.map(([, about]) => about), true, shown.map(([at]) => entering?.[at]));
       }
       example.answer(places.map(momentOf), places.map((place) => (Array.isArray(voices) ? voices : voices?.[place])), !all, places.map((place) => entering?.[place]));
       if (all && colour) example.colour(colour);
@@ -271,7 +274,7 @@ function pieceSections(works, help) {
       // A tap on a note that still sounds counts for the moment where it began to matter.
       const about = chains?.[answer]?.voices ?? (Array.isArray(voices) ? voices : voices?.[answer]) ?? (piece.names.length === 2 ? piece.names : null);
       return Boolean(about) && stillSounds(piece, momentOf(answer), momentOf(tapped), about);
-    });
+    }, (place, voice) => beginsAt(piece, momentOf(place), voice));
     return withQuestions(work.one ? '' : el('p', 'soft', t('barsFrom', { from: Math.max(1, from - upbeat(work)), to: to - upbeat(work) })), example, asked);
   };
   const sections = works.map((work) => {

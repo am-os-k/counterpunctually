@@ -390,7 +390,7 @@
   "chantHelp": "Click a note to hear it, and to answer the question under the score.",
   "notThatNote": "Not that one. Try another note.",
   "oldNote": "That note was already sounding. Click the one that comes in against it.",
-  "foundClash": "Yes. Now click the moment where the held note steps down.",
+  "foundClash": "Yes. Now click the note that the held one steps down to.",
   "notTheStep": "Not there. Follow the held note to its next note.",
   "satb": ["Soprano", "Alto", "Tenor", "Bass"],
   "foundSome": "Yes. {found} of {all} found.",

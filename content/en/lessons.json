@@ -671,7 +671,8 @@
        ],
        "questions": [
         {
-         "ask": "Where do the voices clash in passing? Find all five dissonances.",
+         "ask": "Click each note that is dissonant with the note the other voice is already sounding. There are five, all in passing.",
+         "entering": {"9.75": "upper", "10.75": "lower", "11.25": "lower", "12.75": "lower", "13.75": "upper"},
          "all": [
           "9.75",
           "10.75",
@@ -690,7 +691,8 @@
        ],
        "questions": [
         {
-         "ask": "Where does a dissonance fall on the first beat of a bar? Click it.",
+         "ask": "In one bar a new note on the first beat is dissonant with a held one. Click the new note.",
+         "entering": {"29": "lower"},
          "any": [
           "29"
          ],
@@ -705,7 +707,8 @@
        ],
        "questions": [
         {
-         "ask": "How does it close? Click the held dissonance that prepares the end.",
+         "ask": "Now the close. Click the new note that is dissonant with a held one, just before the end.",
+         "entering": {"60": "lower"},
          "any": [
           "60"
          ],
@@ -748,7 +751,8 @@
        ],
        "questions": [
         {
-         "ask": "The lower voice is held into a dissonance twice in a row. Click both places.",
+         "ask": "The lower voice is held into a dissonance twice in a row. Click the two new notes that are dissonant with it.",
+         "entering": {"33": "upper", "34": "upper"},
          "all": [
           "33",
           "34"
@@ -813,7 +817,8 @@
        ],
        "questions": [
         {
-         "ask": "Where is a note held into a dissonance with the bass? Click that moment.",
+         "ask": "Click the new bass note that is dissonant with a note already sounding.",
+         "entering": {"19": "fourth"},
          "any": [
           "19"
          ],
@@ -832,7 +837,8 @@
        ],
        "questions": [
         {
-         "ask": "On the first beat of three bars in a row, a held note clashes with the bass. Click all three places.",
+         "ask": "On the first beat of three bars in a row, the bass brings a note that clashes with a held one. Click those three bass notes.",
+         "entering": {"29": "fourth", "30": "fourth", "31": "fourth"},
          "all": [
           "29",
           "30",
@@ -917,7 +923,8 @@
        ],
        "questions": [
         {
-         "ask": "Where does the soprano begin a fourth above the bass? Click that moment.",
+         "ask": "The soprano comes in with one note a fourth above the bass. Click that note.",
+         "entering": {"47.5": "first"},
          "any": [
           "47.5"
          ],
@@ -27765,14 +27772,12 @@
        ],
        "questions": [
         {
-         "ask": "Which held dissonance prepares the end? Click it.",
+         "ask": "Just before the end a held note becomes dissonant. Click a new note that clashes with it.",
+         "entering": {"59": ["first", "third"]},
          "any": [
           "59"
          ],
-         "voices": [
-          "second",
-          "third"
-         ],
+         "voices": ["first", "second", "third"],
          "why": "The middle voice holds its F while the lowest voice moves to C: a fourth above the lowest note. The G in the upper voice rubs against it too. The F steps down to E, after a small turn, and the chord is full. Remember this place: Byrd ends in the same way."
         }
        ]
@@ -27823,6 +27828,7 @@
        "questions": [
         {
          "ask": "One voice has just sung C. Then another sings C sharp. Click the C sharp.",
+         "entering": {"13": "first"},
          "any": [
           "13"
          ],
@@ -27832,7 +27838,8 @@
          "why": "The middle voice ends bar 12 on a plain C, and the upper voice begins bar 13 with C sharp. That is a cross relation. The course calls it a mistake. English composers of Byrd’s time liked its sharp taste."
         },
         {
-         "ask": "Now find a dissonance that comes by a leap instead of a step.",
+         "ask": "Now find a dissonance that comes by a leap instead of a step. Click that note.",
+         "entering": {"13.75": "second"},
          "any": [
           "13.75"
          ],
@@ -27852,6 +27859,7 @@
        "questions": [
         {
          "ask": "Near the end one voice sings its next note a little too early. Click that note.",
+         "entering": {"29.25": "second"},
          "any": [
           "29.25"
          ],
@@ -27861,7 +27869,8 @@
          "why": "The middle voice moves to F while the other two still sing E and C. The F comes a quarter note before its place, and then it is sung again. This is called an anticipation. Fux would let the note pass on by step."
         },
         {
-         "ask": "The F is sung again and held. Click the first beat where it clashes with the upper voice.",
+         "ask": "The F is sung again and held. Click the new note that is dissonant with it.",
+         "entering": {"30": "first"},
          "any": [
           "30"
          ],
@@ -28891,7 +28900,8 @@
        ],
        "questions": [
         {
-         "ask": "Bach holds a note into a clash six times. Find all six: click the moment of the clash, then the moment where the held note steps down.",
+         "ask": "Bach holds a note into a clash six times. Find all six: click the new note that clashes with the held one, then the note that the held one steps down to.",
+         "entering": {"4.25": "fourth", "4.75": "fourth", "6": "fourth", "6.5": "fourth", "7": "first", "8": "fourth"},
          "all": [
           "4.25",
           "4.75",
@@ -29008,7 +29018,8 @@
          "why": "C down to F sharp is a diminished fifth, and C down to G sharp a diminished fourth. Both are hard to sing and sound like something giving way. Where the tune of the plain setting rests on easy chords, this bass is already uneasy under the words about departing."
         },
         {
-         "ask": "In bar 5, where the words reach “most afraid”, the bass climbs a half step and then creeps down by half steps. Click the moment where it sings E flat.",
+         "ask": "In bar 5, where the words reach “most afraid”, the bass climbs a half step and then creeps down by half steps. Click the E flat that it sings.",
+         "entering": {"6.5": "fourth"},
          "any": [
           "6.5"
          ],
@@ -29019,7 +29030,8 @@
          "why": "E, E flat, D: twice the same letter or the next one, by the smallest step there is. Your exercises never change E into E flat. Over the E flat the soprano sings A, an augmented fourth, struck without any preparation."
         },
         {
-         "ask": "In bar 6 the tenor slides down to a note that is very far from this key. Click where it sings A flat.",
+         "ask": "In bar 6 the tenor slides down to a note that is very far from this key, an A flat. Click it.",
+         "entering": {"7.375": "third"},
          "any": [
           "7.375"
          ],
@@ -29099,7 +29111,8 @@
        ],
        "questions": [
         {
-         "ask": "Now the first violin moves twice as fast as the bass, as in second species. Find the three dissonances between the two.",
+         "ask": "Now the first violin moves twice as fast as the bass, as in second species. Click the three violin notes that are dissonant with the bass.",
+         "entering": {"7.375": "first", "7.875": "first", "8.875": "first"},
          "all": [
           "7.375",
           "7.875",
@@ -29133,7 +29146,8 @@
        ],
        "questions": [
         {
-         "ask": "The two canon voices make a chain of held dissonances, as in fourth species. Find all three: click the clash, then the moment where the held note reaches the note below.",
+         "ask": "The two canon voices make a chain of held dissonances, as in fourth species. Find all three: click the new note that clashes with the held one, then the note that the held one steps down to.",
+         "entering": {"2": "second", "3": "second", "4": "second"},
          "all": [
           "2",
           "3",

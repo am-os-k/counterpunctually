@@ -42,6 +42,12 @@ export const timeOf = (piece, { bar, at }) => piece.measures[bar] + at;
 // The place in the row of what each voice does at this moment, a rest too.
 export const placesAt = (piece, { bar, at }) => piece.tracks.map((slots, v) => piece.starts[v] + slots.findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at)));
 
+// Does this voice begin a note here, not one that it holds over?
+export function beginsAt(piece, moment, voice) {
+  const i = placesAt(piece, moment)[piece.names.indexOf(voice)], slot = piece.slots[i];
+  return piece.measures[slot.bar] + slot.at === timeOf(piece, moment) && piece.answer[i] !== null && !piece.ties[i];
+}
+
 // Do these voices still sing at "to" what they began or held at "from"? Then a tap there means the same thing.
 export function stillSounds(piece, from, to, voices) {
   if (timeOf(piece, to) < timeOf(piece, from)) return false;

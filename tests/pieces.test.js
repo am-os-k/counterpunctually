@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { readPiece, placesAt, timeOf, answerAt, stillSounds } from '../js/pieces.js';
+import { readPiece, placesAt, timeOf, answerAt, stillSounds, beginsAt } from '../js/pieces.js';
 import { contradicts, interval } from '../js/music.js';
 import { leapMark } from '../js/melody.js';
 import { motion, perfectAgain, sameWay } from '../js/species1.js';
@@ -252,14 +252,29 @@ test('a tap on a note that still sounds counts, and a later note does not', () =
   assert.ok(!stillSounds(piece, at(2, 0), at(1, 0.5), singers)); // and before it began
 });
 
-test('in Pergolesi the note to click is the one that comes in, and the other was already sounding', () => {
+test('where a question asks for one note of a moment, that note begins there', () => {
+  for (const [id, page] of Object.entries(pages)) for (const work of [...(page.pieces ?? []), ...(page.duets ?? [])]) {
+    if (typeof work.voices === 'undefined') continue;
+    const piece = readPiece(work.voices);
+    for (const { ask, any, all, entering, chains } of work.passages.flatMap((p) => p.questions ?? [p])) {
+      if (!entering) continue;
+      assert.deepEqual(Object.keys(entering).sort(), [...(all ?? any)].sort(), `${id}: ${ask}`);
+      for (const [place, voices] of Object.entries(entering)) {
+        const bar = Math.floor(Number(place)) - 1, late = Number(place) % 1, length = piece.measures[bar + 1] - piece.measures[bar];
+        for (const voice of [voices].flat()) {
+          assert.ok(beginsAt(piece, { bar, at: late * length }, voice), `${id} ${place} ${voice}`);
+          // The held note of a chain is never the one that is asked for.
+          if (chains) assert.ok(!beginsAt(piece, { bar: Math.floor(Number(chains[place].from)) - 1, at: (Number(chains[place].from) % 1) * length }, voice) || chains[place].voices.includes(voice));
+        }
+      }
+    }
+  }
+});
+
+test('in Pergolesi the other singer was already sounding when the note to click comes in', () => {
   const [{ voices, passages }] = pages['trio4-real'].pieces, piece = readPiece(voices);
   for (const { any, all, entering } of passages.flatMap((p) => p.questions)) for (const place of any ?? all) {
-    const bar = Math.floor(Number(place)) - 1, late = Number(place) % 1;
-    const now = placesAt(piece, { bar, at: late });
-    for (const [v, name] of ['first', 'second'].entries()) {
-      const begins = piece.slots[now[v]].bar === bar && piece.slots[now[v]].at === late && !piece.ties[now[v]];
-      assert.equal(begins, name === entering[place], `${place} ${name}`);
-    }
+    const other = entering[place] === 'first' ? 'second' : 'first';
+    assert.ok(!beginsAt(piece, { bar: Math.floor(Number(place)) - 1, at: Number(place) % 1 }, other), `${place}`);
   }
 });
