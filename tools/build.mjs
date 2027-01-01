@@ -27,6 +27,11 @@ rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST);
 for (const name of APP) cpSync(join(ROOT, name), join(DIST, name), { recursive: true, filter: (path) => !path.endsWith('.DS_Store') });
 
+// "What's new" in the live version lists only what has been published there, from its own file.
+const liveNews = join(DIST, 'content/en/whats-new-main.html');
+if (!channel) cpSync(liveNews, join(DIST, 'content/en/whats-new.html'));
+rmSync(liveNews);
+
 // ------------------------------------------------------------- addresses
 
 // The live version leaves out the subjects that are only in the beta ("betaOnly" in content/course.json).

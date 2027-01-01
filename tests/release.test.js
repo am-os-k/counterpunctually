@@ -16,6 +16,11 @@ test('the version is the same everywhere, and says what is new', () => {
   assert.match(read('content/en/whats-new.html'), /<h2>What's new<\/h2>\s*<h3 data-about="[^"]+">/);
 });
 
+// content/en/whats-new-main.html is what the main site shows: an entry is added each time something is published there.
+test('the main site has its own list of what is new', () => {
+  assert.match(read('content/en/whats-new-main.html'), /<h2>What's new<\/h2>\s*<h3 data-about="[^"]+">/);
+});
+
 test('ids that people have progress under never disappear, and new ones are listed', async () => {
   const known = JSON.parse(read('content/ids.json'));
   globalThis.fetch = async (path) => new Response(read(path)); // reads the course the way a page does

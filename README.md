@@ -80,7 +80,7 @@ On your own computer there is no build step: change a file and reload the page.
 ## Online
 
 - A push to the branch `beta` is tested and then published at https://am-os-k.github.io/counterpunctually/.
-- The main site, https://counterpunctually.org, is published the same way from the branch `live` (`.github/workflows/live.yml`), only when someone decides to. It leaves out what `content/course.json` marks `betaOnly` or `soon`.
+- The main site, https://counterpunctually.org, is published the same way from the branch `live` (`.github/workflows/live.yml`), only when someone decides to. It leaves out what `content/course.json` marks `betaOnly` or `soon`. Its "What's new" is `content/en/whats-new-main.html`: add an entry for what goes there, each time.
 - Work happens on branches. When it is ready it goes to `beta`, and from there to `main`.
 - People's progress is saved under the ids of the exercises, so an id never changes. After adding exercises, run `node tools/ids.mjs`.
 - Online each page has its own address: the `address` of its subject in `content/course.json`, and a name made from its id (`js/content.js`). A new subject needs an address, which then never changes. Make links with `addressOf(e)`.

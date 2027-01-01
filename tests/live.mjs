@@ -75,6 +75,9 @@ for (const redirects of [true, false]) {
   };
 
   await visit(PAGES);
+  // Its "What's new" is the main site's own list.
+  const news = await (await fetch(home + 'content/en/whats-new.html')).text();
+  assert.equal(news, readFileSync(new URL('../content/en/whats-new-main.html', import.meta.url), 'utf8'));
   console.log(`✓ pages and moved links, ${redirects ? 'with' : 'without'} the server's "/"`);
 
   await page.goto(home + 'no-such-page');
