@@ -28800,7 +28800,7 @@
        ],
        "questions": [
         {
-         "ask": "Here the two singers clash on a held note again and again. Find all six places.",
+         "ask": "Click each new note that is dissonant with the note the other singer is already sounding. There are six.",
          "all": [
           "1.5",
           "2",
@@ -28813,10 +28813,11 @@
           "first",
           "second"
          ],
-         "why": "One singer holds, the other comes in right next to it, and the held note steps down. Out of that step comes a third, so the note that came in is now at rest. Then it is that note’s turn to be held: the other singer leaps up over it. This is how the two climb, half a bar at a time."
+         "entering": {"1.5": "first", "2": "second", "2.5": "first", "3": "second", "3.5": "first", "4": "second"},
+         "why": "Each time, one singer is holding, the other comes in right next to that note, and the held note steps down. Out of that step comes a third, so the note that came in is now at rest. Then it is that note’s turn to be held: the other singer leaps up over it. This is how the two climb, half a bar at a time."
         },
         {
-         "ask": "The singers keep crossing, so look at which note is lower. In five of the six places the lower note is held. Click the one where the upper note is held.",
+         "ask": "The singers keep crossing, so look at which note is lower. In five of the six places the note already sounding is the lower one. Click the new note in the place where it is the upper one.",
          "any": [
           "4"
          ],
@@ -28824,6 +28825,7 @@
           "first",
           "second"
          ],
+         "entering": {"4": "second"},
          "why": "The soprano holds D flat while the alto drops to E below it: a diminished seventh. The D flat steps down to C. In the five places before, a second opened into a third. Here a seventh closes to a sixth, and the climbing stops."
         }
        ]
@@ -28835,7 +28837,7 @@
        ],
        "questions": [
         {
-         "ask": "One more held note clashes before the singers rest. Click it.",
+         "ask": "One more new note clashes with a held one before the singers rest. Click it.",
          "any": [
           "5.5"
          ],
@@ -28843,6 +28845,7 @@
           "first",
           "second"
          ],
+         "entering": {"5.5": "second"},
          "why": "The soprano’s D flat is held while the alto comes in on E: a diminished seventh again. It steps down to C, and a moment later the line ends on the fifth step of the key, waiting to go on."
         }
        ]

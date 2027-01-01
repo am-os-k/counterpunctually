@@ -1,6 +1,6 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
-import { readPiece } from './pieces.js';
+import { readPiece, stillSounds } from './pieces.js';
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
 import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, t } from './content.js';
 import { drawPath } from './path.js';
@@ -90,7 +90,8 @@ const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', .
 
 // Questions that you answer in the score above. With several for one score, they come one at a time: "Next question" takes the
 // colours away and puts the next one in the same place. What you have answered stays below it, and at the end all stand in order.
-function askInScore({ questions, after }, mark, finished, clear) {
+// same(answer, tapped, question): does a tap there mean that answer too?
+function askInScore({ questions, after }, mark, finished, clear, same) {
   let number = 0, wanted = null, found, said, clash = null; // clash: found, but not yet followed to its step down
   const now = el('div', ''), before = el('div', ''), node = el('div', '', now, before);
   const show = el('button', 'quiet', ui.showAnswer), on = el('button', '');
@@ -135,9 +136,14 @@ function askInScore({ questions, after }, mark, finished, clear) {
       finished();
     }
   }
-  function pick(place) {
+  // voice: whose staff was clicked. A click from the keyboard has none.
+  function pick(place, voice) {
     if (!wanted) return;
-    const { all, chains } = questions[number];
+    const { all, any, chains, entering } = questions[number];
+    // The answer that was tapped, or else the latest one whose notes still sound there.
+    const expected = clash ? [chains[clash].to] : all ?? any;
+    const time = (p) => p.split('+').reduce((sum, part) => sum + Number(part), 0);
+    if (same && !expected.includes(place)) place = expected.filter((p) => same(p, place, questions[number])).sort((a, b) => time(a) - time(b)).at(-1) ?? place;
     if (clash) {
       // A held dissonance is found in two clicks: where it clashes, and where the held note goes.
       if (place !== chains[clash].to) return said.replaceChildren(el('span', 'bad', ui.notTheStep));
@@ -148,6 +154,8 @@ function askInScore({ questions, after }, mark, finished, clear) {
       mark([...found], false, questions[number], clash);
       return said.replaceChildren(el('span', 'good', ui.foundClash));
     }
+    // Where the question asks for the note that comes in, the one that was already there is not it.
+    if (entering && voice && expected.includes(place) && voice !== entering[place]) return said.replaceChildren(el('span', 'bad', ui.oldNote));
     if (found.includes(place)) return said.replaceChildren(el('span', 'soft', ui.foundAlready));
     if (!wanted.has(place)) return said.replaceChildren(el('span', 'bad', ui.notThatNote));
     wanted.delete(place);
@@ -206,31 +214,37 @@ function pieceSections(works, help) {
   const closing = el('div', '');
   const passage = (work, whole, done, { bars: [from, to], ...questions }) => {
     const cut = (voice) => voice.split(' | ').slice(from - 1, to).join(' | ');
+    const voicesHere = Object.fromEntries(Object.entries(work.voices).map(([name, voice]) => [name, cut(voice)]));
+    const piece = readPiece(voicesHere);
     const example = makeExample({
-      voices: Object.fromEntries(Object.entries(work.voices).map(([name, voice]) => [name, cut(voice)])), leads: work.leads, signature: work.signature,
+      voices: voicesHere, leads: work.leads, signature: work.signature,
       part: true, excerpt: true, labels: false, asked: true, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from,
-      onPick: ({ bar, at }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`),
+      onPick: ({ bar, at, voice }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`, voice),
     });
     examples.push(example);
     const momentOf = (place) => {
       const [bar, late] = place.split('+').map(Number);
       return { bar: Math.floor(bar) - from, at: late ?? bar % 1 };
     };
-    const asked = askInScore(questions, (places, all, { voices, colour, chains }, clash) => {
+    const asked = askInScore(questions, (places, all, { voices, colour, chains, entering }, clash) => {
       if (chains) {
         // Each is shown from its preparation to its step down, and one that is half found up to the clash.
         const shown = [...places.flatMap((place) => [chains[place].from, place, chains[place].to].map((at) => [at, chains[place].voices])),
           ...(clash ? [chains[clash].from, clash].map((at) => [at, chains[clash].voices]) : [])];
         return example.answer(shown.map(([at]) => momentOf(at)), shown.map(([, about]) => about), true);
       }
-      example.answer(places.map(momentOf), places.map((place) => (Array.isArray(voices) ? voices : voices?.[place])), !all);
+      example.answer(places.map(momentOf), places.map((place) => (Array.isArray(voices) ? voices : voices?.[place])), !all, places.map((place) => entering?.[place]));
       if (all && colour) example.colour(colour);
     }, () => {
       done();
       if (--open) return;
       closing.replaceChildren(...closingText());
       finish();
-    }, () => example.clear());
+    }, () => example.clear(), (answer, tapped, { voices, chains }) => {
+      // A tap on a note that still sounds counts for the moment where it began to matter.
+      const about = chains?.[answer]?.voices ?? (Array.isArray(voices) ? voices : voices?.[answer]) ?? (piece.names.length === 2 ? piece.names : null);
+      return Boolean(about) && stillSounds(piece, momentOf(answer), momentOf(tapped), about);
+    });
     return el('div', 'passage', work.one ? '' : el('p', 'soft', t('barsFrom', { from: Math.max(1, from - upbeat(work)), to: to - upbeat(work) })), example.node, asked.node);
   };
   const sections = works.map((work) => {

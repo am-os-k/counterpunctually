@@ -140,7 +140,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   const lead = free ? newPlaces(places.length, startOf) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
 
   const draw = () => score.draw({
-    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm || pair || piece), firstBar, tight: Boolean(fugue?.alone),
+    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm || pair || piece), aligned: Boolean(part && (pair || piece)), firstBar, tight: Boolean(fugue?.alone),
     range: [all[steps.indexOf(Math.min(...steps))], all[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(all), cantus: given && bestClef(given) },
@@ -229,13 +229,14 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
 
   // You hear what sounds at that moment in every voice, also the notes that began before it.
   // Arrows only move and sound. A click, or Enter, gives the moment as your answer.
-  function choose(moment, answers = true) {
+  // voice: whose staff was clicked, in a piece of several voices.
+  function choose(moment, answers = true, voice) {
     stopPlaying();
     chosen = moment;
     controls.hidden = false;
     draw();
     playNotes(settings.sound, notesOf(timeOf(chosen)).filter((n) => !n.at).map(({ midi }) => ({ midi, at: 0, length: 1.3 }))).catch(() => {});
-    if (answers) onPick(moment);
+    if (answers) onPick(voice ? { ...moment, voice } : moment);
   }
   // Takes the colours and intervals of an answer away again.
   const unanswered = trio && { classes: [...trio.noteClass], rows: trio.rows };
@@ -245,10 +246,18 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     draw();
   }
   // partial: only some of what there is to find. Then the intervals of a whole passage in two voices wait.
-  function answer(moments, about = [], partial = false) {
+  // fresh: for each moment the voice that comes in there, if the question is about that. Then only its note is the answer,
+  // and what was already sounding is shown more quietly.
+  function answer(moments, about = [], partial = false, fresh = []) {
     if (piece) {
       const found = moments.map((moment, k) => pieces.answerAt(piece, moment, about[k]));
-      for (const i of found.flatMap((f) => f.places)) trio.noteClass[i] = 'found';
+      found.forEach(({ places }, k) => {
+        for (const i of places) {
+          const old = fresh[k] && piece.slots[i].voice !== piece.names.indexOf(fresh[k]);
+          if (!old) trio.noteClass[i] = 'found';
+          else if (trio.noteClass[i] !== 'found') trio.noteClass[i] = 'given';
+        }
+      });
       trio.rows = pieceRows(found.map((f) => f.labels), moments.map((m) => ({ ...m, length: 0.25 })));
     } else for (const { bar, at } of moments) places.forEach((s, i) => { if (s.bar === bar && s.at === at) trio.noteClass[i] = 'found'; });
     if (pair && !partial) trio.rows = pairRows();
@@ -260,7 +269,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     draw();
   }
   const playHere = () => play(timeOf(chosen));
-  box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.momentAt(event)));
+  box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.momentAt(event), true, piece ? piece.names[score.staffAt(event)] : undefined));
   box.tabIndex = 0;
   box.onkeydown = (event) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];

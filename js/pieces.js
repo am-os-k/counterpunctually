@@ -42,6 +42,18 @@ export const timeOf = (piece, { bar, at }) => piece.measures[bar] + at;
 // The place in the row of what each voice does at this moment, a rest too.
 export const placesAt = (piece, { bar, at }) => piece.tracks.map((slots, v) => piece.starts[v] + slots.findLastIndex((s) => s.bar < bar || (s.bar === bar && s.at <= at)));
 
+// Do these voices still sing at "to" what they began or held at "from"? Then a tap there means the same thing.
+export function stillSounds(piece, from, to, voices) {
+  if (timeOf(piece, to) < timeOf(piece, from)) return false;
+  const first = placesAt(piece, from), later = placesAt(piece, to);
+  return voices.every((name) => {
+    const v = piece.names.indexOf(name);
+    let i = later[v];
+    while (i > first[v] && piece.ties[i]) i -= 1;
+    return i === first[v] && piece.answer[i] !== null;
+  });
+}
+
 // The places of a melody that comes back: { first: ["1.0625-1.5"] } has the notes that begin there, up to and with the last moment.
 // Moments are written as on the page, with 1 for the first bar. from: the bar that the score begins with.
 export const placesIn = (piece, spans, from = 1) => Object.entries(spans).flatMap(([name, list]) => {
