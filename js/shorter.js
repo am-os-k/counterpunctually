@@ -99,7 +99,7 @@ function noteMarks(ex, i, n) {
   if (!four(ex) && !held(ex) && !ex.part && i === ex.slots.length - 3 && iv.kind !== 'dissonant' && iv.simple !== 5 && (ex.above || ex.final !== 'E')) add('closeFifth', 'weak');
 
   if (iv.number > 10) add('farApart', 'weak');
-  if (ex.above ? n.midi < under(ex, i).midi : n.midi > under(ex, i).midi) add('crossing', 'weak');
+  if (ex.above ? n.midi < under(ex, i).midi : n.midi > under(ex, i).midi) add(!ex.part && ex.slots[i].bar >= ex.cantus.length - 2 ? 'crossingClose' : 'crossing', 'weak');
   if (isRaisedLeadingNote(ex, n) && !(four(ex) ? inClosingBar(ex, i) : isClose(ex, i))) add('earlyLeadingNote', 'weak');
   return [...marks, ...crossMarks(ex, ex.slots[i].bar, i, n, strong, ex.slots[i].at + ex.slots[i].length === 1)];
 }
@@ -242,7 +242,7 @@ export function check(ex, line) {
     if (i > 1 && before && line[i - 2]) marks.push(...turnMarks(ex, i, line[i - 2], before, n));
   });
   // When the voices stay crossed or far apart for a while, once is enough.
-  for (const id of ['crossing', 'farApart']) {
+  for (const id of ['crossing', 'crossingClose', 'farApart']) {
     const places = new Set(marks.filter((m) => m.id === id).map((m) => m.bar));
     for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === id && places.has(marks[k].bar - 1)) marks.splice(k, 1);
   }

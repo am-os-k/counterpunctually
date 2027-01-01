@@ -67,7 +67,7 @@ function barMarks(ex, i, n) {
   }
 
   if (iv.number > 10) add('farApart', 'weak', { interval: iv });
-  if (ex.above ? n.midi < ex.cantus[i].midi : n.midi > ex.cantus[i].midi) add('crossing', 'weak');
+  if (ex.above ? n.midi < ex.cantus[i].midi : n.midi > ex.cantus[i].midi) add(!ex.part && i >= ex.cantus.length - 2 ? 'crossingClose' : 'crossing', 'weak');
   if (isRaisedLeadingNote(ex, n) && i !== last(ex) - 1) add('earlyLeadingNote', 'weak');
   return [...marks, ...crossMarks(ex, i, i, n)];
 }

@@ -217,6 +217,10 @@
    "title": "Voices cross",
    "why": "{Line} passes to the other side of the cantus here. That is allowed. Fux does it in 9 of his 46 answers in two voices, and Bellermann finds it quite all right now and then, though never at the close. The voices do get harder to follow, so don’t let it last."
   },
+  "crossingClose": {
+   "title": "Voices cross at the close",
+   "why": "{Line} is on the other side of the cantus at the close. Bellermann says the voices should never cross here, and none of Fux’s answers in two voices does. Stay on your own side for the ending."
+  },
   "earlyLeadingNote": {
    "title": "Early raised note",
    "why": "The raised note usually waits for the close. Used earlier, it can sound like an ending."
