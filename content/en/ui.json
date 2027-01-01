@@ -397,6 +397,8 @@
   "foundAlready": "You have found that one already.",
   "showAnswer": "Show me",
   "nextQuestion": "Next question",
+  "previousQuestion": "Previous question",
+  "questionOf": "Question {number} of {count}",
   "sources": "Sources",
  "pathLabel": "Steps of {title}",
  "noteLength": "Note length",

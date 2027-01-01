@@ -16,6 +16,7 @@ window.VexFlow.setFonts('Bravura', 'Academico');
 const page = await openItem((e) => e.reading, path[0]);
 const step = stepOf(page);
 const examples = [];
+const kept = []; // the scores that have several questions
 
 function exampleCard(data) {
   const example = makeExample({ ...data, side: data.good === undefined ? null : el('strong', data.good ? 'good' : 'bad', data.good ? ui.soundsRight : ui.soundsWrong) });
@@ -88,70 +89,90 @@ const further = ({ text, link: label, url }) => el('p', '', text, ' ', link(url,
 const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', ...head.map((c) => el('th', '', c)))),
   el('tbody', '', ...rows.map((row) => el('tr', '', ...row.map((c) => el('td', '', c))))));
 
-// Questions that you answer in the score above. With several for one score, they come one at a time: "Next question" takes the
-// colours away and puts the next one in the same place. What you have answered stays below it, and at the end all stand in order.
+// Questions that you answer in the score above. With several for one score you see one at a time, under "Question 1 of 3" with
+// an arrow to each side. The colours in the score are those of the question in view, and come back with it.
 // same(answer, tapped, question): does a tap there mean that answer too?
 function askInScore({ questions, after }, mark, finished, clear, same) {
-  let number = 0, wanted = null, found, said, clash = null; // clash: found, but not yet followed to its step down
-  const now = el('div', ''), before = el('div', ''), node = el('div', '', now, before);
-  const show = el('button', 'quiet', ui.showAnswer), on = el('button', '');
-  show.onclick = () => answered();
-  on.onclick = () => {
-    clear();
-    on.remove();
-    before.append(now.firstChild);
-    number++;
-    next();
+  const states = questions.map((question) => ({ wanted: new Set(question.all ?? question.any), found: [], clash: null, done: false }));
+  let number = 0, said, over = false; // clash: found, but not yet followed to its step down
+  const many = questions.length > 1;
+  const count = el('span', 'soft'), now = el('div', ''), on = el('button', '', ui.nextQuestion);
+  const arrow = (text, label, by) => {
+    const button = el('button', '', text);
+    button.setAttribute('aria-label', label);
+    button.onclick = () => go(number + by);
+    return button;
   };
-  function next() {
-    const question = questions[number];
-    if (!question) {
-      now.replaceWith(...before.childNodes);
-      node.append(after ? el('p', '', after) : '');
-      before.remove();
-      return finished();
-    }
-    wanted = new Set(question.all ?? question.any);
-    found = [];
-    clash = null;
+  const back = arrow('‹', ui.previousQuestion, -1), ahead = arrow('›', ui.nextQuestion, 1);
+  count.setAttribute('aria-live', 'polite');
+  const node = el('div', 'asked', many ? el('div', 'question-steps', back, count, ahead) : '', now);
+  // The first one that still waits for its answer, looking on from here.
+  const open = () => states.map((_, i) => (number + 1 + i) % states.length).find((i) => !states[i].done);
+  on.onclick = () => {
+    go(open());
+    node.scrollIntoView({ block: 'nearest' });
+  };
+  // The colours that belong to where this question stands.
+  function colours() {
+    const question = questions[number], { found, clash, done } = states[number];
+    if (done) mark(question.all ?? question.any, true, question);
+    else if (found.length || clash) mark([...found], false, question, clash);
+  }
+  function go(to) {
+    number = to;
+    clear();
+    show();
+    colours();
+  }
+  function show() {
+    const question = questions[number], state = states[number];
     said = el('p', '');
     said.setAttribute('aria-live', 'polite');
-    now.append(el('div', 'question', el('h3', '', question.ask), said, show));
-    now.scrollIntoView({ block: 'nearest' });
+    const card = el('div', 'question', el('h3', '', question.ask), said);
+    now.replaceChildren(card);
+    count.textContent = t('questionOf', { number: number + 1, count: questions.length });
+    back.disabled = !number;
+    ahead.disabled = number === questions.length - 1;
+    if (!state.done) {
+      if (state.found.length) said.append(el('span', 'good', t('foundSome', { found: state.found.length, all: question.all.length })));
+      else if (state.clash) said.append(el('span', 'good', ui.foundClash));
+      const reveal = el('button', 'quiet', ui.showAnswer);
+      reveal.onclick = () => answered();
+      card.append(reveal);
+      return;
+    }
+    said.append(question.why);
+    if (question.chains) card.append(el('ul', '', ...question.all.map((place) => el('li', '', question.chains[place].say))));
+    if (open() !== undefined) card.append(on);
   }
   function answered() {
-    const question = questions[number];
-    mark(question.all ?? question.any, true, question);
-    wanted = null;
-    clash = null;
-    said.replaceChildren(question.why);
-    if (question.chains) said.after(el('ul', '', ...question.all.map((place) => el('li', '', question.chains[place].say))));
-    show.remove();
-    if (questions.length > 1) {
-      on.textContent = number < questions.length - 1 ? ui.nextQuestion : ui.nextItem;
-      now.firstChild.append(on);
-      on.focus({ preventScroll: true });
-    } else {
-      if (after) node.append(el('p', '', after));
-      finished();
-    }
+    states[number].done = true;
+    states[number].clash = null;
+    show();
+    colours();
+    if (open() !== undefined) return on.focus({ preventScroll: true });
+    if (over) return;
+    over = true;
+    if (after) node.append(el('p', '', after));
+    finished();
   }
   // voice: whose staff was clicked. A click from the keyboard has none.
   function pick(place, voice) {
-    if (!wanted) return;
-    const { all, any, chains, entering } = questions[number];
+    const question = questions[number], state = states[number];
+    if (state.done) return;
+    const { all, any, chains, entering } = question, { wanted, found } = state;
     // The answer that was tapped, or else the latest one whose notes still sound there.
-    const expected = clash ? [chains[clash].to] : all ?? any;
+    const expected = state.clash ? [chains[state.clash].to] : all ?? any;
     const time = (p) => p.split('+').reduce((sum, part) => sum + Number(part), 0);
-    if (same && !expected.includes(place)) place = expected.filter((p) => same(p, place, questions[number])).sort((a, b) => time(a) - time(b)).at(-1) ?? place;
-    if (clash) {
+    if (same && !expected.includes(place)) place = expected.filter((p) => same(p, place, question)).sort((a, b) => time(a) - time(b)).at(-1) ?? place;
+    if (state.clash) {
       // A held dissonance is found in two clicks: where it clashes, and where the held note goes.
-      if (place !== chains[clash].to) return said.replaceChildren(el('span', 'bad', ui.notTheStep));
-      place = clash;
-      clash = null;
+      if (place !== chains[state.clash].to) return said.replaceChildren(el('span', 'bad', ui.notTheStep));
+      place = state.clash;
+      state.clash = null;
     } else if (chains && wanted.has(place)) {
-      clash = place;
-      mark([...found], false, questions[number], clash);
+      state.clash = place;
+      colours();
       return said.replaceChildren(el('span', 'good', ui.foundClash));
     }
     // Where the question asks for the note that comes in, the one that was already there is not it.
@@ -161,13 +182,19 @@ function askInScore({ questions, after }, mark, finished, clear, same) {
     wanted.delete(place);
     if (all && wanted.size) {
       found.push(place);
-      mark([...found], false, questions[number]);
+      colours();
       return said.replaceChildren(el('span', 'good', t('foundSome', { found: found.length, all: all.length })), chains ? ' ' + chains[place].say : '');
     }
     answered();
   }
-  next();
-  return { node, pick };
+  show();
+  return { node, pick, several: many };
+}
+
+// A score with its questions. With several, a phone keeps the score in view, and held sideways has them beside it.
+function withQuestions(above, example, asked) {
+  if (asked.several) kept.push(example);
+  return el('div', asked.several ? 'passage several' : 'passage', above, example.node, asked.node);
 }
 
 const sourcesOf = () => el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', ...[text].flat().map((part) => (part.url ? link(part.url, '', part.link) : part)))));
@@ -183,7 +210,7 @@ function chantSections() {
     examples.push(card);
     cards.push(card);
     const asked = askInScore(chant, (places) => card.mark(places, 'found'), () => { if (!--open) close(); }, () => card.clear());
-    return el('section', 'rule', ...aboutPiece(chant), card.node, asked.node);
+    return el('section', 'rule', ...aboutPiece(chant), withQuestions('', card, asked));
   });
 
   const closing = el('div', '');
@@ -245,7 +272,7 @@ function pieceSections(works, help) {
       const about = chains?.[answer]?.voices ?? (Array.isArray(voices) ? voices : voices?.[answer]) ?? (piece.names.length === 2 ? piece.names : null);
       return Boolean(about) && stillSounds(piece, momentOf(answer), momentOf(tapped), about);
     });
-    return el('div', 'passage', work.one ? '' : el('p', 'soft', t('barsFrom', { from: Math.max(1, from - upbeat(work)), to: to - upbeat(work) })), example.node, asked.node);
+    return withQuestions(work.one ? '' : el('p', 'soft', t('barsFrom', { from: Math.max(1, from - upbeat(work)), to: to - upbeat(work) })), example, asked);
   };
   const sections = works.map((work) => {
     // one: a piece so short that the passage is all of it. Then it is shown once.
@@ -300,7 +327,20 @@ const groups = () => step.groups.map((group) => el('section', 'card part', el('h
   el('div', 'exercise-buttons', ...(group.page ? [group.page] : group.items).map((e, i) => link(addressOf(e), 'button', el('span', 'soft', `${i + 1} `),
     e.changes ? '' : titleOf(e), isDone(e) ? el('span', 'good', ' ✓') : null)))));
 
-const drawAll = () => examples.forEach((example) => example.draw());
+// A score that stays in view while you read leaves room for the reading: its staves get smaller if need be. The height of the
+// page is the one that doesn't change when a phone's browser hides its bars.
+function hold() {
+  document.body.style.setProperty('--header', `${$('header').offsetHeight}px`);
+  const height = document.documentElement.clientHeight, sideways = innerWidth > 500 && height <= 500;
+  for (const example of kept) {
+    example.limit?.(Math.round(sideways ? height - 100 : height * 0.5));
+    example.node.classList.toggle('held', example.node.offsetHeight < height * 0.95); // a long chant scrolls with the page
+  }
+}
+const drawAll = () => {
+  examples.forEach((example) => example.draw());
+  hold();
+};
 await startPage(ui, drawAll);
 document.title = titleOfPage(page);
 const text = page.html ? await loadHtml(page.html) : null;

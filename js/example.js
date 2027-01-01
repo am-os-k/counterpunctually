@@ -145,7 +145,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     above: !below,
     clefs: { line: bestClef(all), cantus: given && bestClef(given) },
     playing: playing ?? (paused === null ? null : placeAt(paused)), // after a pause the mark stays
-    fit: true, moment: playing === null ? chosen : null,
+    fit: true, fitHeight: Boolean(box.style.height), moment: playing === null ? chosen : null,
     playLabel: chosen && t(chosen.at ? 'playNote' : numberOf(chosen.bar) ? 'playHere' : 'playUpbeat', { bar: numberOf(chosen.bar) }),
     noteClass: line.map((_, i) => (bars.includes(i + 1) ? 'wrong' : '')),
     labels: line.map((n, i) => (given && labels && n ? labelOf(i, n) : null)),
@@ -268,6 +268,14 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     for (const i of pieces.placesIn(piece, spans, firstBar)) if (trio.noteClass[i] !== 'found') trio.noteClass[i] = 'copy';
     draw();
   }
+  // Makes the staves small enough to stand in this height, or as large as usual where they do anyway.
+  function limit(height) {
+    box.style.height = '';
+    draw();
+    if (box.offsetHeight <= height) return;
+    box.style.height = `${height}px`;
+    draw();
+  }
   const playHere = () => play(timeOf(chosen));
   box.onclick = (event) => (event.target.closest('.play-here') ? playHere() : choose(score.momentAt(event), true, piece ? piece.names[score.staffAt(event)] : undefined));
   box.tabIndex = 0;
@@ -284,5 +292,5 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', picker, el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw: drawFirst, play, controls, answer, colour, clear, score, clefs: trio?.staves?.map((s) => s.clef) };
+  return { node: el('div', 'card example', picker, el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw: drawFirst, limit, play, controls, answer, colour, clear, score, clefs: trio?.staves?.map((s) => s.clef) };
 }

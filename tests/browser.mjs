@@ -121,6 +121,29 @@ try {
     await context.close();
   });
 
+  await step('several questions for one score come one at a time, each with its own colours', async () => {
+    for (const options of [{ viewport: { width: 1280, height: 800 } }, PHONE]) {
+      const { context, page } = await open(options);
+      await page.goto(home + 'three-voices-third-species/real');
+      await ready(page);
+      const passage = page.locator('.passage.several').first();
+      const number = () => passage.locator('.question-steps span').textContent();
+      const coloured = () => passage.locator('svg .found').count();
+      assert.equal(await number(), 'Question 1 of 2');
+      assert.equal(await passage.locator('.question').count(), 1);
+      await passage.locator('.question button', { hasText: 'Show me' }).click();
+      const first = await coloured();
+      assert.ok(first);
+      await passage.getByRole('button', { name: 'Next question' }).last().click();
+      assert.equal(await number(), 'Question 2 of 2');
+      assert.equal(await passage.locator('.question').count(), 1);
+      assert.equal(await coloured(), 0);
+      await passage.getByRole('button', { name: 'Previous question' }).click();
+      assert.equal(await coloured(), first);
+      await context.close();
+    }
+  });
+
   await step("what's new shows the newest version, and closes beside the window", async () => {
     for (const options of [{ viewport: { width: 1280, height: 800 } }, PHONE]) {
       const { context, page } = await open(options);

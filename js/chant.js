@@ -38,7 +38,8 @@ export function readChant(phrases) {
 // One chant: its score and the buttons that play it. onPick(place) is told which note you clicked.
 export function chantCard({ phrases, signature = 0 }, onPick = () => {}) {
   const { notes, syllables, end } = readChant(phrases);
-  const marks = new Map(); // place -> "found" or "repeat"
+  const marks = new Map(); // place -> "found" or "repeat", the answers to the question in view
+  const repeats = new Set(); // notes that stay marked as sung twice
   const box = el('div', 'chant-score');
   box.tabIndex = 0;
   getReady(settings.sound);
@@ -108,7 +109,7 @@ export function chantCard({ phrases, signature = 0 }, onPick = () => {}) {
         s.places.forEach((place, n) => {
           const found = { x: s.x + 6 + n * STEP, y: staffTop + (TOP_LINE - notes[place].step) * 5, top };
           at[place] = found;
-          const kind = place === playing || (playing === null && place === paused) ? 'playing' : marks.get(place) ?? '';
+          const kind = place === playing || (playing === null && place === paused) ? 'playing' : marks.get(place) ?? (repeats.has(place) ? 'repeat' : '');
           if (found.y >= staffTop + 50) svg.append(make('path', { d: `M${found.x - 8} ${staffTop + 50} h16`, class: 'chant-ledger' }));
           svg.append(make('ellipse', { cx: found.x, cy: found.y, rx: 5.6, ry: 4.3, class: 'chant-head ' + kind, transform: `rotate(-20 ${found.x} ${found.y})` }));
           if (kind === 'playing') back.append(make('rect', { x: found.x - STEP / 2, y: top + 10, width: STEP, height: HEIGHT - 30, rx: 4, class: 'playing-bar' }));
@@ -204,7 +205,7 @@ export function chantCard({ phrases, signature = 0 }, onPick = () => {}) {
     node: el('div', 'card chant', el('div', 'chant-buttons', el('span', 'playpair', button, stop), controls), box),
     notes,
     draw,
-    mark(places, kind) { places.forEach((place) => marks.set(place, kind)); draw(); },
+    mark(places, kind) { places.forEach((place) => (kind === 'repeat' ? repeats.add(place) : marks.set(place, kind))); draw(); },
     clear() { marks.clear(); chosen = null; draw(); },
   };
 }

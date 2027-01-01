@@ -420,6 +420,26 @@ th:last-child, td:last-child { padding-right: 0; }
 .question { margin-top: 20px; }
 .question h3 { font-size: 1rem; margin: 0 0 8px; }
 .question p { margin: 8px 0 0 !important; }
+/* Several questions for one score: one at a time, and the score stays in view. */
+.question-steps { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.question-steps button { min-width: 44px; min-height: 36px; font-size: 1.25rem; line-height: 1; }
+.question-steps + div .question { margin-top: 10px; }
+.asked { scroll-margin-bottom: 12px; }
+.passage.several > .card.held { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; }
+/* The play button stands beside the voices, to save height. */
+@media (max-width: 700px), (max-height: 500px) {
+  .passage.several > .example { grid-template-columns: auto minmax(0, 1fr); padding: 8px 0 0; }
+  .passage.several > .example > .example-voices { grid-column: 2; grid-row: 1; margin: 0; justify-self: center; }
+  .passage.several > .example > .example-side { grid-column: 1; grid-row: 1; padding-left: 8px; }
+  .passage.several > .example > :is(.example-score, .controls) { grid-column: 1 / -1; }
+}
+body:has(header.scrolls:not(.away)) .passage.several > .card.held { top: var(--header, 0px); }
+@media (min-width: 501px) and (max-height: 500px) {
+  .passage.several { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 34%, 280px); column-gap: 12px; align-items: start; }
+  .passage.several > p { grid-column: 1 / -1; }
+  .passage.several > .asked { position: sticky; top: 0; font-size: 0.9rem; line-height: 1.45; }
+  .passage.several .question-steps { margin-top: 8px; }
+}
 .answers { display: grid; gap: 6px; }
 .answers button { text-align: left; padding: 8px 14px; }
 .onward { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 26px 0 10px; }
