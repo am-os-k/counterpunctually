@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.71.0 (1 January 2027)
+
+- Three voices, fourth species: In real music, the opening of Pergolesi’s Stabat Mater.
+
 ## 0.70.0 (31 December 2026)
 
 - Mixed review: once you have finished two subjects, the first page has a button for eight short questions from all of them. What you miss comes back sooner.
