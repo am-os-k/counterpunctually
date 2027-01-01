@@ -128,7 +128,7 @@ const PARTS = {
   },
   ear({ quiz, answers: choices, question }) {
     const names = (notes) => notes.map((n) => n.name);
-    example = makeExample({ ...(question.excerpt ?? { notes: names(question.upper), cantus: names(question.lower) }), labels: Boolean(answered) });
+    example = makeExample({ ...(question.excerpt ?? { notes: names(question.upper), cantus: names(question.lower) }), labels: Boolean(answered), listen: answered ? '' : lessons.quiz.listen });
     const choose = (id) => answer(id, id === question.answer);
     const text = lessons.quiz;
     return [heading(text.ask[quiz.quiz]), el('div', 'reasons', ...choiceButtons(choices, (id) => text.answers[id], answered ? [question.answer] : [], choose)),
@@ -180,12 +180,9 @@ function draw(same = false) {
     return;
   }
   const listening = question.quiz?.byEar && !answered;
-  const listen = el('button', 'main listen', '▶ ' + lessons.quiz.listen);
-  const current = example;
-  listen.onclick = () => current.play();
   example.node.hidden = listening;
   if (listening) example.controls.hidden = false;
-  $('#quiz').replaceChildren(listening ? el('section', 'card quiz-panel listening', listen, example.controls) : '', example.node, card(...panel));
+  $('#quiz').replaceChildren(listening ? el('section', 'card quiz-panel listening', example.transport, example.controls) : '', example.node, card(...panel));
   if (!listening) example.draw();
   // A long line scrolls. The bar that the question or the answer is about is brought into view.
   const about = question.form !== 'ear' && (answered || question.form !== 'find') ? question.bar : null;
@@ -203,7 +200,7 @@ else newRound();
 document.addEventListener('keydown', (e) => {
   if ($('#dialog').open || e.target.matches('button, a, summary, .example-score')) return;
   const choice = $$('#quiz .reasons button')[Number(e.key) - 1];
-  if (e.key === ' ' && example) { e.preventDefault(); example.play(); }
+  if (e.key === ' ' && example) { e.preventDefault(); example.toggle(); }
   else if (e.key === 'Enter') $('#quiz .quiz-panel > button.main:not(.listen)')?.click();
   else if (choice && !choice.disabled) choice.click();
 });

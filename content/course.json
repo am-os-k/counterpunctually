@@ -306,6 +306,10 @@
       "second-by-bellermann-a-below-1",
       "second-by-bellermann-c-below-1"
      ],
+     "ear": [
+      "species2-more-hear-second-note",
+      "species2-more-hear-passing-notes"
+     ],
      "mistakes": [
       "second-2",
       "second-5",
@@ -425,6 +429,10 @@
       "third-fux-a-above",
       "third-bellermann-c6-above"
      ],
+     "ear": [
+      "species3-more-hear-figure",
+      "species3-more-hear-dissonances"
+     ],
      "mistakes": [
       "third-2",
       "third-mixed-1",
@@ -533,6 +541,10 @@
       "fourth-by-fetis-c-above",
       "fourth-by-fetis-c-below"
      ],
+     "ear": [
+      "species4-more-hear-held-note",
+      "species4-more-hear-suspension"
+     ],
      "mistakes": [
       "fourth-6",
       "fourth-mixed-1",
@@ -632,6 +644,10 @@
      "masters": [
       "fifth-by-fetis-c-below-1",
       "fifth-by-fetis-c-below-2"
+     ],
+     "ear": [
+      "species5-more-hear-rhythm",
+      "species5-more-hear-release"
      ],
      "mistakes": [
       "fifth-5",
@@ -750,6 +766,10 @@
       "trio-one-a-middle",
       "trio-one-c-lower"
      ],
+     "ear": [
+      "trio-more-hear-chord",
+      "trio-more-hear-outer-voices"
+     ],
      "mistakes": [
       "trio-2",
       "trio-4",
@@ -853,6 +873,10 @@
       "trio2-one-f-middle",
       "trio2-one-f-upper",
       "trio2-one-f-lower"
+     ],
+     "ear": [
+      "trio2-more-hear-second-note",
+      "trio2-more-hear-passing-notes"
      ],
      "mistakes": [
       "trio2-1",
@@ -970,6 +994,10 @@
      "haydn": [
       "trio3-haydn"
      ],
+     "ear": [
+      "trio3-more-hear-figure",
+      "trio3-more-hear-dissonances"
+     ],
      "mistakes": [
       "trio3-2",
       "trio3-6",
@@ -1086,6 +1114,10 @@
       "trio4-one-bellermann-c-upper",
       "trio4-one-bellermann-c-middle"
      ],
+     "ear": [
+      "trio4-more-hear-held-note",
+      "trio4-more-hear-suspension"
+     ],
      "mistakes": [
       "trio4-2",
       "trio4-5",
@@ -1191,6 +1223,10 @@
       "trio5-albrechtsberger-c-upper",
       "trio5-albrechtsberger-e-lower",
       "trio5-albrechtsberger-e-upper"
+     ],
+     "ear": [
+      "trio5-more-hear-rhythm",
+      "trio5-more-hear-release"
      ],
      "mistakes": [
       "trio5-5",
@@ -1303,6 +1339,10 @@
       "quartet-two-f-second",
       "quartet-two-f-third"
      ],
+     "ear": [
+      "quartet-more-hear-chord",
+      "quartet-more-hear-outer-voices"
+     ],
      "mistakes": [
       "quartet-5",
       "quartet-6",
@@ -1397,6 +1437,9 @@
      ],
      "haydn": [
       "quartet2-haydn"
+     ],
+     "ear": [
+      "quartet2-more-hear-passing-notes"
      ],
      "mistakes": [
       "quartet2-6",
@@ -1498,6 +1541,10 @@
       "quartet3-one-e-second-third",
       "quartet3-one-e-third-fourth"
      ],
+     "ear": [
+      "quartet3-more-hear-figure",
+      "quartet3-more-hear-dissonances"
+     ],
      "mistakes": [
       "quartet3-4",
       "quartet3-6",
@@ -1594,6 +1641,10 @@
      "one": [
       "quartet4-one-d-first-second"
      ],
+     "ear": [
+      "quartet4-more-hear-held-note",
+      "quartet4-more-hear-suspension"
+     ],
      "mistakes": [
       "quartet4-2",
       "quartet4-7",
@@ -1688,6 +1739,10 @@
      ],
      "one": [
       "quartet5-one-d-first-second"
+     ],
+     "ear": [
+      "quartet5-more-hear-rhythm",
+      "quartet5-more-hear-suspension"
      ],
      "mistakes": [
       "quartet5-5",

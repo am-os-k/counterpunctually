@@ -4493,6 +4493,7 @@
     "melodies": "Your own line against any melody",
     "masters": "With an answer by Bellermann, Beethoven, Albrechtsberger or Fétis",
     "fux": "More melodies by Fux",
+    "ear": "By ear",
     "mistakes": "Find the mistakes",
     "albrechtsberger": "Faulty lines by Albrechtsberger, 1790"
    }
@@ -5862,6 +5863,7 @@
     "melodies": "Your own line against any melody",
     "fux": "More melodies by Fux",
     "masters": "With an answer by Bellermann, Beethoven or Fétis",
+    "ear": "By ear",
     "mistakes": "Find the mistakes",
     "albrechtsberger": "Faulty lines by Albrechtsberger, 1790"
    }
@@ -6768,6 +6770,7 @@
     "melodies": "Your own line against any melody",
     "fux": "More melodies by Fux",
     "masters": "With an answer by Bellermann, Beethoven, Albrechtsberger or Fétis",
+    "ear": "By ear",
     "mistakes": "Find the mistakes"
    }
   },
@@ -7880,6 +7883,7 @@
     "melodies": "Your own line against any melody",
     "fux": "More melodies by Fux",
     "masters": "With an answer by Fétis",
+    "ear": "By ear",
     "mistakes": "Find the mistakes",
     "albrechtsberger": "Faulty lines by Albrechtsberger, 1790"
    }
@@ -9105,6 +9109,7 @@
     "masters": "With an answer by Albrechtsberger, Cherubini or Fétis",
     "fux": "More melodies by Fux",
     "one": "Add one voice",
+    "ear": "By ear",
     "mistakes": "Find the mistakes"
    }
   },
@@ -9942,6 +9947,7 @@
     "masters": "With an answer by Albrechtsberger",
     "fux": "More melodies by Fux",
     "one": "Add one voice",
+    "ear": "By ear",
     "mistakes": "Find the mistakes"
    }
   },
@@ -11088,6 +11094,7 @@
     "answers": "With an answer by Fux or Bellermann",
     "one": "Add one voice",
     "byAlbrechtsberger": "With an answer by Albrechtsberger",
+    "ear": "By ear",
     "mistakes": "Find the mistakes"
    }
   },
@@ -12114,6 +12121,7 @@
     "melodies": "Two voices with any melody",
     "answers": "With an answer by Fux or Bellermann",
     "one": "Add one voice",
+    "ear": "By ear",
     "mistakes": "Find the mistakes"
    }
   },
@@ -13321,6 +13329,7 @@
     "melodies": "Two voices with any melody",
     "answers": "With an answer by Fux or Albrechtsberger",
     "one": "Add the free voice",
+    "ear": "By ear",
     "mistakes": "Find the mistakes"
    }
   },
@@ -14850,6 +14859,7 @@
     "melodies": "The other melodies",
     "answers": "More answers by Fux, and by Beethoven, Albrechtsberger and Cherubini",
     "one": "Add one voice, or two",
+    "ear": "By ear",
     "mistakes": "More mistakes"
    }
   },
@@ -15893,6 +15903,7 @@
     "answers": "More answers by Fux",
     "one": "Add one voice",
     "beethoven": "Beethoven’s exercises, corrected by Haydn",
+    "ear": "By ear",
     "mistakes": "More mistakes"
    }
   },
@@ -17085,6 +17096,7 @@
     "melodies": "Three voices with any melody",
     "answers": "More answers by Fux",
     "one": "Add one voice",
+    "ear": "By ear",
     "mistakes": "More mistakes"
    }
   },
@@ -18314,6 +18326,7 @@
     "melodies": "Three voices with any melody",
     "answers": "More answers by Fux",
     "one": "Add one voice",
+    "ear": "By ear",
     "mistakes": "More mistakes"
    }
   },
@@ -19504,6 +19517,7 @@
     "melodies": "Three voices with any melody",
     "answers": "More answers by Fux",
     "one": "Add one voice",
+    "ear": "By ear",
     "mistakes": "More mistakes"
    }
   },
@@ -29993,7 +30007,7 @@
   "byEar": "by ear",
   "byEarHelp": "Listen, then answer. The notes appear after your answer.",
   "help": "A question you miss comes back until you get it right.",
-  "restart": "New questions",
+  "restart": "More questions",
   "listen": "Listen",
   "next": "Next",
   "because": {

@@ -732,12 +732,18 @@ try {
   });
 
   await step('questions by ear: listen, miss one, and go on until all are right', async () => {
-    for (const place of ['fourth-species/hear-suspension', 'four-voices-third-species/hear-figure']) {
+    for (const [place, count] of [['fourth-species/hear-suspension', 3], ['four-voices-third-species/hear-figure', 4], ['third-species/more-hear-figure', 8]]) {
       await go(place);
       await page.waitForSelector('.listen');
       assert.ok(!(await page.isVisible('.example-score')), 'no notes before the answer');
+      assert.ok(!(await page.isVisible('.listening button.stop')), 'nothing to stop yet');
       await page.click('.listen');
       await heard();
+      await page.click('.listen'); // pause
+      assert.ok(await page.isVisible('.listening button.stop'), 'stop stays after a pause');
+      await page.click('.listen'); // on from there
+      await page.click('.listening button.stop');
+      assert.ok(!(await page.isVisible('.listening button.stop')));
       let missed = 0, asked = 0;
       while (await page.locator('.reasons button').count()) {
         assert.ok(asked++ < 100, 'it ends');
@@ -750,7 +756,7 @@ try {
         assert.ok(!said.includes('undefined'), said);
         await page.click('.quiz-panel > button.main');
       }
-      assert.equal(asked, 8 + missed, 'a question you miss comes back');
+      assert.equal(asked, count + missed, 'a question you miss comes back');
       await page.waitForSelector('.quiz-panel .onward a');
     }
   });

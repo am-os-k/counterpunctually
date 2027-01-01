@@ -26,13 +26,20 @@ test('every species after the first, in two, three and four voices, has question
     assert.equal(ids[ids.indexOf('ear') + 1], 'mistakes');
     for (const item of ear.items) assert.ok(item.byEar && item.from, subject.id);
   }
-  assert.equal(heard.length, subjects.flatMap((s) => s.steps).filter((s) => s.id === 'ear').flatMap((s) => s.items).length);
+  // Each step by ear has short rounds, and further practice has the same kinds of question in longer ones.
+  const further = species.filter((s) => s.id !== 'species1').flatMap((s) => {
+    const short = s.steps.find((t) => t.id === 'ear').items, long = s.steps.find((t) => t.id === 'more').groups.flatMap((g) => g.items).filter((e) => e.from && e.quiz);
+    assert.deepEqual(long.map((e) => e.quiz), short.map((e) => e.quiz), s.id);
+    for (const item of short) assert.ok(item.count <= 5, item.id);
+    return long;
+  });
+  assert.equal(heard.length, 2 * further.length);
 });
 
 for (const data of heard) {
   test(`${data.id}: every answer comes up, has its words, and stands in the old answer`, () => {
     const answers = data.answers ?? KINDS[data.quiz].answers, { bars } = KINDS[data.quiz], seen = new Set();
-    assert.ok(text.ask[data.quiz] && titleOf(data) && stepOf(data).id === 'ear');
+    assert.ok(text.ask[data.quiz] && titleOf(data) && ['ear', 'more'].includes(stepOf(data).id));
     for (const id of answers) assert.ok(text.answers[id] && text.because[data.quiz][id], id);
     for (let seed = 1; seed <= 25; seed++) {
       const questions = makeHeard(data, answered[data.from], seeded(seed * 7919));

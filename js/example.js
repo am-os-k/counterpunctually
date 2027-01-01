@@ -46,9 +46,10 @@ function newSounds() {
 // With voices written as in js/pieces.js it is real music for three or more free voices. There answer(moments, voices) colours those voices
 // only, a list for each moment, and shows the intervals at that moment. asked: such a passage has room for them from the start. clefs: those of the whole piece, for a passage. turns: { second: { 9: "treble" } }, the bars where a voice changes its clef.
 // colour(spans) marks a melody that comes back, as in placesIn of js/pieces.js. clear() takes the colours away again.
-// Returns { node, draw, play, controls, answer, clear, score, clefs }. Call draw() once the node is on the page.
+// listen: a word beside the triangle, for a question by ear. transport (play, pause and stop) can then stand elsewhere.
+// Returns { node, draw, play, toggle, transport, controls, answer, clear, score, clefs }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, excerpt, clefs, turns, pickVoices = null, speed: own, onPick = () => {} }) {
+export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, excerpt, clefs, turns, pickVoices = null, speed: own, listen = '', onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = imitated ?? (!figures && voices && typeof Object.values(voices)[0] === 'string' && (voices.upper !== undefined || fugue) && imitation.makeExercise({ voices, leads, signature, part, excerpt, whole: true, ...(canon && { canon: { loose: true, ...canon } }), ...(fugue && { fugue }), ...(final && { final }) }));
   const piece = !pair && typeof voices?.first === 'string' && !hymn && pieces.readPiece(voices);
@@ -58,8 +59,10 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   const line = free ? free.answer : three ? three.flat() : notes.map((n) => n && note(n)), given = cantus && cantus.map(note);
   const box = el('div', 'example-score');
   getReady(settings.sound);
-  const button = el('button', ''), stop = stopButton(el('button', 'stop'));
-  showTransport(button, stop, 'idle');
+  const button = el('button', listen ? 'main listen' : ''), stop = stopButton(el('button', 'stop'));
+  const transport = el('span', 'playpair', button, stop);
+  const showState = (state) => showTransport(button, stop, state, listen);
+  showState('idle');
   // Two or four notes against one: slots is 2 or 4, or "rest" when a line in halves comes in after a rest.
   // "held" is the same as "rest", and there the same note again after a bar line is held over.
   // With a rhythm each note has its own length: see js/rhythm.js. start: 0 when it doesn't come in after a rest.
@@ -199,12 +202,12 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     pause = () => {
       stopPlaying();
       paused = now;
-      showTransport(button, stop, 'paused');
+      showState('paused');
       draw();
     };
     controls.hidden = false;
     playing = placeAt(from);
-    showTransport(button, stop, 'playing');
+    showState('playing');
     draw();
     return playPiece({
       speed,
@@ -215,7 +218,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
       again: () => play(now),
       stopped() {
         playing = null;
-        showTransport(button, stop, 'idle');
+        showState('idle');
         if (box.isConnected) draw();
       },
     });
@@ -224,7 +227,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   stop.onclick = () => {
     stopPlaying();
     paused = null;
-    showTransport(button, stop, 'idle');
+    showState('idle');
     draw();
   };
 
@@ -297,5 +300,5 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     event.preventDefault();
     event.stopPropagation();
   };
-  return { node: el('div', 'card example', picker, el('div', 'example-side', el('span', 'playpair', button, stop), turned, side), box, controls), draw: drawFirst, limit, play, controls, answer, colour, clear, speed, score, clefs: trio?.staves?.map((s) => s.clef) };
+  return { node: el('div', 'card example', picker, el('div', 'example-side', transport, turned, side), box, controls), draw: drawFirst, limit, play, toggle: () => button.click(), transport, controls, answer, colour, clear, speed, score, clefs: trio?.staves?.map((s) => s.clef) };
 }
