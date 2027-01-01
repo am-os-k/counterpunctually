@@ -195,6 +195,19 @@ try {
     await shot('checked');
   });
 
+  await step('a finished exercise still offers Fux’s answer when you come back', async () => {
+    await go('about');
+    await go('first-species/fux-d-above');
+    await page.click('[data-mode=practice]');
+    assert.ok(await page.isVisible('[data-view=fux]'));
+    await page.click('[data-view=fux]');
+    assert.equal(await page.getAttribute('[data-view=fux]', 'aria-pressed'), 'true');
+    assert.ok(await page.isDisabled('#clear'), 'Fux’s line is there to read, not to write');
+    await shot('finished-again');
+    await page.click('[data-view=mine]');
+    assert.deepEqual(await saved('fux-d-above', 'practice'), fux.answer);
+  });
+
   await step('playing: the bar moves on, and Space pauses it and goes on', async () => {
     await page.fill('#bpm', '160');
     await page.click('#play');

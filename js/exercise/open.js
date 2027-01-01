@@ -213,11 +213,13 @@ export const state = {
   playing: null, // the bar being played
   paused: null, // { at, loopFrom } after a pause: the next play goes on from there
   undo: [],
-  solved: false, // a drill that you have repaired, now or before: the teacher's line stays at hand
+  solved: false, // finished, now or before: the teacher's line stays at hand
   lost: false, // repaired before repairs were kept, so yours isn't there
   playVoice: 'both', // with two voices: which of them you hear, or both
   size: 4, // with mixed lengths: the length of the next note, in eighth notes
 };
+// An exercise that you finished before still offers the old answer.
+if (!drill) state.solved = Boolean(store.get('done.' + ex.id, false));
 // A drill that you finished opens as you left it.
 if (drill) {
   const done = Boolean(store.get('done.' + ex.id, false));

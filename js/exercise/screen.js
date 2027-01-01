@@ -76,8 +76,8 @@ export function drawControls() {
   if (ex.versions) $('#source').textContent = sourceOf(chosen);
   $('#modes').hidden = Boolean(drill) || MODES.length < 2;
   $$('#modes button').forEach((b) => (b.hidden = !MODES.includes(b.dataset.mode)));
-  // Fux's answer comes after Check. The version with the mistakes stays at hand while you repair it.
-  $('#views').hidden = finding() || (!drill && (!ex.answer || (!state.result && !reading)));
+  // Fux's answer comes after Check, and stays once you have finished. The version with the mistakes stays at hand while you repair it.
+  $('#views').hidden = finding() || (!drill && (!ex.answer || (!state.result && !state.solved && !reading)));
   $('[data-view=draft]').hidden = !drill;
   $$('[data-view=fux]').forEach((b) => (b.hidden = !(state.result || state.solved) || !ex.answer));
   $('[data-view=mine]').hidden = state.lost;

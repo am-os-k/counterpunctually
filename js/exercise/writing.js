@@ -311,7 +311,10 @@ export function runCheck() {
     state.solved = true;
     saveRepair();
   }
-  if (!state.result.mistakes.length && !drill?.shown) tick();
+  if (!state.result.mistakes.length && !drill?.shown) {
+    state.solved = true;
+    tick();
+  }
   redraw();
   $('#panel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
