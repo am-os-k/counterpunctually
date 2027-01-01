@@ -8,6 +8,7 @@ import { makeExample } from './example.js';
 import { chantCard } from './chant.js';
 import { pieceSpeed } from './tempo.js';
 import { stopPlaying } from './player.js';
+import { allFound, flash, remembered, tick } from './finished.js';
 import { addMelody, noClose, removeMelody } from './mine.js';
 import { composeSections } from './compose.js';
 
@@ -93,7 +94,9 @@ const table = ({ head, rows }) => el('table', '', el('thead', '', el('tr', '', .
 // Questions that you answer in the score above. With several for one score you see one at a time, under "Question 1 of 3" with
 // an arrow to each side. The colours in the score are those of the question in view, and come back with it.
 // same(answer, tapped, question): does a tap there mean that answer too?
-function askInScore({ questions, after }, mark, finished, clear, same, begins) {
+// card: the one with the score. finished() says whether that was the last question of the page.
+function askInScore({ questions, after, of }, card, mark, finished, clear, same, begins) {
+  const ticks = questions.map((question) => remembered(page.id, question, of));
   const states = questions.map((question) => ({ wanted: new Set(question.all ?? question.any), found: [], clash: null, done: false }));
   let number = 0, said, over = false; // clash: found, but not yet followed to its step down
   const many = questions.length > 1;
@@ -129,8 +132,8 @@ function askInScore({ questions, after }, mark, finished, clear, same, begins) {
     const question = questions[number], state = states[number];
     said = el('p', '');
     said.setAttribute('aria-live', 'polite');
-    const card = el('div', 'question', el('h3', '', question.ask), said);
-    now.replaceChildren(card);
+    const box = el('div', 'question', el('h3', '', question.ask, ticks[number].get() ? tick() : ''), said);
+    now.replaceChildren(box);
     count.textContent = t('questionOf', { number: number + 1, count: questions.length });
     back.disabled = !number;
     ahead.disabled = number === questions.length - 1;
@@ -138,24 +141,27 @@ function askInScore({ questions, after }, mark, finished, clear, same, begins) {
       if (state.found.length) said.append(el('span', 'good', t('foundSome', { found: state.found.length, all: question.all.length })));
       else if (state.clash) said.append(el('span', 'good', ui.foundClash));
       const reveal = el('button', 'quiet', ui.showAnswer);
-      reveal.onclick = () => answered();
-      card.append(reveal);
+      reveal.onclick = () => answered(false);
+      box.append(reveal);
       return;
     }
+    if (state.own && allFound(question.all?.length)) said.append(allFound(question.all.length));
     said.append(question.why);
-    if (question.chains) card.append(el('ul', '', ...question.all.map((place) => el('li', '', question.chains[place].say))));
-    if (open() !== undefined) card.append(on);
+    if (question.chains) box.append(el('ul', '', ...question.all.map((place) => el('li', '', question.chains[place].say))));
+    if (open() !== undefined) box.append(on);
   }
-  function answered() {
-    states[number].done = true;
-    states[number].clash = null;
+  // own: you found it yourself, and didn't ask to be shown.
+  function answered(own) {
+    Object.assign(states[number], { done: true, clash: null, own });
+    if (own) ticks[number].set();
     show();
     colours();
+    if (own && questions[number].all?.length > 1) flash(card);
     if (open() !== undefined) return on.focus({ preventScroll: true });
     if (over) return;
     over = true;
     if (after) node.append(el('p', '', after));
-    finished();
+    if (finished()) node.append(pageDone());
   }
   // voice: whose staff was clicked. A click from the keyboard has none.
   function pick(place, voice) {
@@ -192,10 +198,17 @@ function askInScore({ questions, after }, mark, finished, clear, same, begins) {
       colours();
       return said.replaceChildren(el('span', 'good', t('foundSome', { found: found.length, all: all.length })), chains ? ' ' + chains[place].say : '');
     }
-    answered();
+    answered(true);
   }
   show();
   return { node, pick, several: many };
+}
+
+// Under the last question of the page: that you are done, and the way on.
+function pageDone() {
+  const more = page.closing && el('button', 'quiet', `${page.closing.title} ↓`);
+  if (more) more.onclick = () => $('#closing').scrollIntoView();
+  return el('div', 'onward page-done', el('p', '', el('strong', 'good', '✓ ' + ui.pageDone)), ...onward(page, 'button main'), more ?? '');
 }
 
 // A score with its questions. With several, a phone keeps the score in view, and held sideways has them beside it.
@@ -204,9 +217,10 @@ function withQuestions(above, example, asked) {
   return el('div', asked.several ? 'passage several' : 'passage', above, example.node, asked.node);
 }
 
-const sourcesOf = () => el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', ...[text].flat().map((part) => (part.url ? link(part.url, '', part.link) : part)))));
+const sourcesOf = () => (page.sources ? el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', ...[text].flat().map((part) => (part.url ? link(part.url, '', part.link) : part))))) : '');
 const aboutPiece = ({ title, translation, about }) => [el('h2', '', title), el('p', '', translation ? el('em', '', translation) : '', translation ? ' ' : '', about)];
-const closingText = () => [el('h2', '', page.closing.title), ...page.closing.text.map((text) => el('p', '', text))];
+const closingBox = () => Object.assign(el('div', ''), { id: 'closing' });
+const closingText = () => (page.closing ? [el('h2', '', page.closing.title), ...page.closing.text.map((text) => el('p', '', text))] : []);
 
 // Chants to hear, with questions. What they have in common and what not comes when all are answered.
 function chantSections() {
@@ -216,16 +230,17 @@ function chantSections() {
     const card = chantCard(chant, (place) => asked.pick(place), pieceSpeed(page.id, chant));
     examples.push(card);
     cards.push(card);
-    const asked = askInScore(chant, (places) => card.mark(places, 'found'), () => { if (!--open) close(); }, () => card.clear());
+    const asked = askInScore({ ...chant, of: chant.title }, card.node, (places) => card.mark(places, 'found'), () => !--open && close(), () => card.clear());
     return el('section', 'rule', ...aboutPiece(chant), withQuestions('', card, asked));
   });
 
-  const closing = el('div', '');
+  const closing = closingBox();
   function close() {
     // Where a note is sung twice in a row.
     for (const card of cards) card.mark(card.notes.flatMap((n, i) => (n.midi === card.notes[i - 1]?.midi ? [i - 1, i] : [])), 'repeat');
     closing.replaceChildren(...closingText());
     finish();
+    return true;
   }
   return [el('p', 'soft', ui.chantHelp), ...sections, closing, sourcesOf()];
 }
@@ -247,7 +262,7 @@ function upbeat(work) {
 
 function pieceSections(works, help) {
   let open = works.reduce((sum, work) => sum + work.passages.length, 0);
-  const closing = el('div', '');
+  const closing = closingBox();
   const passage = (work, whole, done, { bars: [from, to], ...questions }) => {
     const cut = (voice) => voice.split(' | ').slice(from - 1, to).join(' | ');
     const voicesHere = Object.fromEntries(Object.entries(work.voices).map(([name, voice]) => [name, cut(voice)]));
@@ -262,7 +277,7 @@ function pieceSections(works, help) {
       const [bar, late] = place.split('+').map(Number);
       return { bar: Math.floor(bar) - from, at: late ?? bar % 1 };
     };
-    const asked = askInScore(questions, (places, all, { voices, colour, chains, entering }, clash) => {
+    const asked = askInScore({ ...questions, of: voicesHere }, example.node, (places, all, { voices, colour, chains, entering }, clash) => {
       if (chains) {
         // Each is shown from its preparation to its step down, and one that is half found up to the clash.
         const shown = [...places.flatMap((place) => [chains[place].from, place, chains[place].to].map((at) => [at, chains[place].voices])),
@@ -274,9 +289,10 @@ function pieceSections(works, help) {
       if (all && colour) example.colour(colour);
     }, () => {
       done();
-      if (--open) return;
+      if (--open) return false;
       closing.replaceChildren(...closingText());
       finish();
+      return true;
     }, () => example.clear(), (answer, tapped, { voices, chains }) => {
       // A tap on a note that still sounds counts for the moment where it began to matter.
       const about = chains?.[answer]?.voices ?? (Array.isArray(voices) ? voices : voices?.[answer]) ?? (piece.names.length === 2 ? piece.names : null);

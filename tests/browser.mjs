@@ -144,6 +144,46 @@ try {
     }
   });
 
+  await step('a question says when all is found, keeps its tick, and the last one says that the page is done', async () => {
+    for (const options of [{ viewport: { width: 1280, height: 800 } }, PHONE]) {
+      const { context, page } = await open(options);
+      await page.goto(home + 'fifth-species/real');
+      await ready(page);
+      const passages = page.locator('.passage');
+      const count = await passages.count();
+      for (let i = 0; i < count; i++) {
+        const passage = passages.nth(i);
+        const done = async () => (await passage.locator('.question h3 .tick').count()) > 0;
+        for (;;) {
+          assert.equal(await page.locator('.page-done').count(), 0, 'not done before the last question');
+          assert.ok(!(await done()));
+          // With the keyboard: every moment from the first on, until all is found.
+          const box = passage.locator('.example-score');
+          await box.focus();
+          for (let k = 0; k < 40; k++) await box.press('ArrowLeft');
+          await box.press('Enter');
+          for (let k = 0; k < 60 && !(await done()); k++) {
+            await box.press('ArrowRight');
+            await box.press('Enter');
+          }
+          assert.ok(await done(), `passage ${i + 1}`);
+          const next = passage.locator('.question button', { hasText: 'Next question' });
+          if (!(await next.count())) break;
+          await next.click();
+        }
+      }
+      assert.ok((await page.locator('.all-found', { hasText: 'All 5 found' }).count()) === 1);
+      assert.equal(await page.locator('.page-done').count(), 1);
+      assert.ok(await page.locator('.page-done a').count());
+      await page.reload();
+      await ready(page);
+      await page.waitForSelector('.question h3 .tick');
+      assert.equal(await page.locator('.passage .question h3 .tick').count(), count, 'the ticks are still there');
+      assert.equal(await page.locator('.page-done, .all-found').count(), 0);
+      await context.close();
+    }
+  });
+
   await step("what's new shows the newest version, and closes beside the window", async () => {
     for (const options of [{ viewport: { width: 1280, height: 800 } }, PHONE]) {
       const { context, page } = await open(options);
