@@ -403,7 +403,7 @@ const markAt = (time) => {
 let pause; // of what plays now
 // The speed goes with what you have written so far, see js/tempo.js.
 const speed = {
-  get key() { return groupOf(view.slots.filter((_, i) => view.line[i])); },
+  get key() { return groupOf(view?.slots.filter((_, i) => view.line[i]) ?? []); },
   get start() { return STARTS[this.key]; },
 };
 function startPlaying(from = 0, loopFrom = from) {

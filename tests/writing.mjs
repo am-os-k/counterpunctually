@@ -780,7 +780,7 @@ try {
     const slider = page.locator('.example .tempo input').first();
     await slider.focus();
     await key('End');
-    assert.equal(await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('cc.settings')).speeds)), [320]);
+    assert.deepEqual(await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('cc.settings')).speeds)), [320]);
     await page.waitForSelector('.playing-bar'); // it goes on
     await page.locator('.example button').first().click(); // pause
     await page.fill('.example .tempo input >> nth=0', '80');
