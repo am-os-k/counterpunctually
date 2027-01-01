@@ -554,7 +554,7 @@
        "why": "On A, once, at the start of the second phrase."
       },
       {
-       "ask": "What happens after a leap? Click the two notes of the largest leap.",
+       "ask": "Where is the largest leap? Click its two notes.",
        "all": [
         7,
         8
@@ -629,12 +629,11 @@
        "why": "From F up to the F above, in one great wave, on the first syllable alone."
       },
       {
-       "ask": "What happens after its largest leap? Click the two notes of that leap.",
-       "all": [
-        20,
-        21
+       "ask": "Its largest leap falls a fifth, from C to F. What happens next? Click the note that answers the leap.",
+       "any": [
+        22
        ],
-       "why": "It falls a fifth, from C to F, then climbs back by step. Bellermann asks for just that."
+       "why": "The G. After the fall the melody turns round and climbs back by step: G, A, B♭. Bellermann asks for just that."
       }
      ]
     }
@@ -643,7 +642,7 @@
     "title": "What is different?",
     "text": [
      "The first chant gives each syllable one note. The second spends sixteen on its first syllable. It also repeats notes (now marked in blue), which you were told to avoid. In your exercise every note is equally long, so a repeated one stops the line. A singer can lean on it and move on.",
-     "The ideas are the same in both: a home, a high point, and an answer to every leap. The rules help you practise them. These melodies show how far they can carry you."
+     "The ideas are the same in both: a home, a high point, and an answer to a large leap. The rules help you practise them. These melodies show how far they can carry you."
     ]
    },
    "sources": [
@@ -657,7 +656,7 @@
     {
      "title": "1. Oculus non vidit",
      "translation": "“Eye has not seen, nor ear heard.”",
-     "about": "Words from Paul’s first letter to the Corinthians. Listen to the whole piece first. Then look at three places.",
+     "about": "Words from Paul’s first letter to the Corinthians. Listen to the whole piece first. Then look at four places.",
      "words": "Oculus non vidit, nec auris audivit, nec in cor hominis ascendit, quae praeparavit Deus his qui diligunt illum.",
      "leads": "upper",
      "voices": {
@@ -667,13 +666,60 @@
      "passages": [
       {
        "bars": [
+        1,
+        10
+       ],
+       "questions": [
+        {
+         "ask": "The upper voice begins, and the lower voice copies its first phrase. Click the first and the last note of the copy.",
+         "all": [
+          "4",
+          "9"
+         ],
+         "voices": {
+          "4": [
+           "lower"
+          ],
+          "9": [
+           "lower"
+          ]
+         },
+         "entering": {
+          "4": "lower",
+          "9": "lower"
+         },
+         "copy": {
+          "by": "lower",
+          "of": "upper",
+          "from": "1"
+         },
+         "colour": {
+          "upper": [
+           "1-6"
+          ],
+          "lower": [
+           "4-9"
+          ]
+         },
+         "why": "From bar 4 to bar 9, eight notes, a fifth lower and in the same rhythm. Both voices rest after their last note. Then the upper voice begins a new phrase, and the lower one copies that too, this time an octave lower. This is imitation, and it has its own part of the course."
+        }
+       ]
+      },
+      {
+       "bars": [
         9,
         13
        ],
        "questions": [
         {
          "ask": "Click each note that is dissonant with the note the other voice is already sounding. There are five, all in passing.",
-         "entering": {"9.75": "upper", "10.75": "lower", "11.25": "lower", "12.75": "lower", "13.75": "upper"},
+         "entering": {
+          "9.75": "upper",
+          "10.75": "lower",
+          "11.25": "lower",
+          "12.75": "lower",
+          "13.75": "upper"
+         },
          "all": [
           "9.75",
           "10.75",
@@ -693,7 +739,9 @@
        "questions": [
         {
          "ask": "In one bar a new note on the first beat is dissonant with a held one. Click the new note.",
-         "entering": {"29": "lower"},
+         "entering": {
+          "29": "lower"
+         },
          "any": [
           "29"
          ],
@@ -709,8 +757,13 @@
        "questions": [
         {
          "ask": "Now the close. Click the new note that is dissonant with a held one, just before the end.",
-         "entering": {"60": "lower"},
-         "also": {"58.25": "upper", "59.75": "lower"},
+         "entering": {
+          "60": "lower"
+         },
+         "also": {
+          "58.25": "upper",
+          "59.75": "lower"
+         },
          "any": [
           "60"
          ],
@@ -733,28 +786,16 @@
      "passages": [
       {
        "bars": [
-        5,
-        9
-       ],
-       "questions": [
-        {
-         "ask": "Where does the lower voice climb above the upper one? Click that moment.",
-         "any": [
-          "7"
-         ],
-         "why": "The upper voice drops to D while the lower one rises to F. Two equal voices share the same space, so they may cross for a moment. Each line stays easy to sing."
-        }
-       ]
-      },
-      {
-       "bars": [
         32,
         36
        ],
        "questions": [
         {
          "ask": "The lower voice is held into a dissonance twice in a row. Click the two new notes that are dissonant with it.",
-         "entering": {"33": "upper", "34": "upper"},
+         "entering": {
+          "33": "upper",
+          "34": "upper"
+         },
          "all": [
           "33",
           "34"
@@ -770,7 +811,7 @@
     "title": "What is different?",
     "text": [
      "No voice is given. The two take turns: while one holds a long note, the other moves. Rests let a voice breathe and come in again with new words. The other voice usually sings on, so the music rarely stops.",
-     "You will have noticed that one voice often begins with the melody the other has just sung. That is imitation, a subject of its own later in the course. These pieces are not canons: after a while each voice goes its own way.",
+     "One voice often begins with the melody the other has just sung, as in the first passage. These pieces are not canons: after a while each voice goes its own way.",
      "The rules are the ones you know. Both pieces follow them from beginning to end: the checker you have been using marks no mistake in either."
     ]
    },
@@ -799,16 +840,42 @@
      "passages": [
       {
        "bars": [
-        9,
-        13
+        1,
+        16
        ],
        "questions": [
         {
-         "ask": "Where do all four voices sound together for the first time? Click that moment.",
-         "any": [
-          "12"
+         "ask": "The tenor begins alone. The soprano, the third voice to enter, copies its melody for a long time. Click the first and the last note of the copy.",
+         "all": [
+          "8",
+          "16"
          ],
-         "why": "In bar 12, when the bass comes in. The voices enter one by one with the same melody: tenor, alto, soprano, bass. Two bars later the tenor falls silent. Even with four voices, it is rare that all of them sing for long."
+         "voices": {
+          "8": [
+           "first"
+          ],
+          "16": [
+           "first"
+          ]
+         },
+         "entering": {
+          "8": "first",
+          "16": "first"
+         },
+         "copy": {
+          "by": "first",
+          "of": "third",
+          "from": "1"
+         },
+         "colour": {
+          "third": [
+           "1-9"
+          ],
+          "first": [
+           "8-16"
+          ]
+         },
+         "why": "From bar 8 to the beginning of bar 16: eleven notes, an octave higher and in the same rhythm. Then the soprano steps down to G where the tenor fell to F. The bass enters in bar 12 and copies the same eleven notes. The alto, in bar 5, is freer: its fifth note falls a third, where the tenor falls a fourth."
         }
        ]
       },
@@ -820,7 +887,9 @@
        "questions": [
         {
          "ask": "The soprano holds a note over the bar line. Click the new bass note that makes it a dissonance.",
-         "entering": {"19": "fourth"},
+         "entering": {
+          "19": "fourth"
+         },
          "any": [
           "19"
          ],
@@ -840,7 +909,11 @@
        "questions": [
         {
          "ask": "On the first beat of three bars in a row, the bass brings a note that clashes with a held one. Click those three bass notes.",
-         "entering": {"29": "fourth", "30": "fourth", "31": "fourth"},
+         "entering": {
+          "29": "fourth",
+          "30": "fourth",
+          "31": "fourth"
+         },
          "all": [
           "29",
           "30",
@@ -926,7 +999,9 @@
        "questions": [
         {
          "ask": "The soprano comes in with one note a fourth above the bass. Click that note.",
-         "entering": {"47.5": "first"},
+         "entering": {
+          "47.5": "first"
+         },
          "any": [
           "47.5"
          ],
@@ -20236,18 +20311,31 @@
       {
        "bars": [
         1,
-        2
+        3
        ],
        "questions": [
         {
-         "ask": "The upper voice begins alone, with a theme of eight quick notes. Where does the lower voice bring the same theme? Click its first note.",
-         "any": [
-          "1.5625"
+         "ask": "The upper voice begins alone, and the lower voice copies it. Click the first and the last note of the copy.",
+         "all": [
+          "1.5625",
+          "2"
          ],
          "voices": {
           "1.5625": [
            "second"
+          ],
+          "2": [
+           "second"
           ]
+         },
+         "entering": {
+          "1.5625": "second",
+          "2": "second"
+         },
+         "copy": {
+          "by": "second",
+          "of": "first",
+          "from": "1.0625"
          },
          "colour": {
           "first": [
@@ -20257,27 +20345,40 @@
            "1.5625-2"
           ]
          },
-         "why": "Half a bar later and an octave lower. The upper voice has just finished, so you know the theme when it comes back."
+         "why": "Eight notes, half a bar later and an octave lower. On the next note the upper voice leaps up and the lower one down, so the copy is over. These eight notes are the theme."
         },
         {
-         "ask": "Then the theme comes once more in both voices, on another note. Click the moment where the upper voice begins it.",
-         "any": [
-          "2.0625"
+         "ask": "In bar 2 the upper voice begins the theme again, on G, and the lower voice copies it again. How far does it go this time? Click the first and the last note of the copy.",
+         "all": [
+          "2.5625",
+          "2.9375"
          ],
          "voices": {
-          "2.0625": [
-           "first"
+          "2.5625": [
+           "second"
+          ],
+          "2.9375": [
+           "second"
           ]
+         },
+         "entering": {
+          "2.5625": "second",
+          "2.9375": "second"
+         },
+         "copy": {
+          "by": "second",
+          "of": "first",
+          "from": "2.0625"
          },
          "colour": {
           "first": [
-           "2.0625-2.5"
+           "2.0625-2.4375"
           ],
           "second": [
-           "2.5625-3"
+           "2.5625-2.9375"
           ]
          },
-         "why": "It is on G now, a fifth higher, and the lower voice follows after half a bar again. You have heard the theme four times in two bars."
+         "why": "One note less. After seven notes the upper voice leaps up a fifth, to D, but the lower one only a fourth, to C. Bach keeps the quick notes and changes how they go on, so he can lead the music where he wants."
         }
        ]
       },
@@ -24246,28 +24347,41 @@
       {
        "bars": [
         1,
-        8
+        9
        ],
        "questions": [
         {
-         "ask": "The line that comes down begins in the upper voice. Where does the lower voice take it over? Click its first note.",
-         "any": [
-          "5.0625"
+         "ask": "The line that comes down begins in the upper voice. Later the lower voice copies all of it. Click the first and the last note of the copy.",
+         "all": [
+          "5.0625",
+          "9"
          ],
          "voices": {
           "5.0625": [
            "second"
+          ],
+          "9": [
+           "second"
           ]
+         },
+         "entering": {
+          "5.0625": "second",
+          "9": "second"
+         },
+         "copy": {
+          "by": "second",
+          "of": "first",
+          "from": "1.0625"
          },
          "colour": {
           "first": [
-           "1.0625-4"
+           "1.0625-5"
           ],
           "second": [
-           "5.0625-8"
+           "5.0625-9"
           ]
          },
-         "why": "In bar 5 the voices change places. The line that comes down is two octaves lower now, and the one that climbs is an octave higher. Bach had left them so far apart that one octave wouldn’t have been enough."
+         "why": "From bar 5 to the first note of bar 9, two octaves lower. Meanwhile the upper voice has the line that climbs, an octave higher than before: the voices have changed places. Bach had left them so far apart that one octave wouldn’t have been enough."
         },
         {
          "ask": "On the last beat of bar 1 there is a fifth, G♯ and D♯, with an octave in between. Click the same place after the swap.",
@@ -24278,7 +24392,7 @@
           "first",
           "second"
          ],
-         "why": "The fifth has become a fourth, again with an octave in between. It does no harm. The D♯ was there before, it is held, and then it steps down. That is how Fux wants a fifth to be treated."
+         "why": "The fifth has become a fourth, again with an octave in between. Fux wants such a note to be held and then to step down. Bach’s D♯ is held, but it only slips to D natural, which still clashes with the G♯. It comes to rest at the next bar line, when the upper voice moves up to A."
         }
        ]
       },
@@ -27726,24 +27840,41 @@
       {
        "bars": [
         1,
-        12
+        13
        ],
        "questions": [
         {
-         "ask": "The middle voice begins alone. Click the two moments where another voice comes in with the same melody.",
+         "ask": "The middle voice begins alone. The lowest voice enters next and copies it. Click the first and the last note of the copy.",
          "all": [
           "5",
-          "10"
+          "11"
          ],
          "voices": {
           "5": [
            "third"
           ],
-          "10": [
-           "first"
+          "11": [
+           "third"
           ]
          },
-         "why": "The lowest voice comes in at bar 5, a fifth lower, and the upper voice at bar 10, an octave above that. Each sings the same rising melody in the same rhythm. By the time the third voice begins, you know the tune and hear it at once."
+         "entering": {
+          "5": "third",
+          "11": "third"
+         },
+         "copy": {
+          "by": "third",
+          "of": "second",
+          "from": "1"
+         },
+         "colour": {
+          "second": [
+           "1-7"
+          ],
+          "third": [
+           "5-11"
+          ]
+         },
+         "why": "From bar 5 to bar 11: ten notes, a fifth lower and in the same rhythm. Then the middle voice had stepped down, but the lowest one steps up. The upper voice enters in bar 10 with the same melody, an octave above the lowest. By then you know the tune and hear it at once."
         }
        ]
       },
@@ -27775,11 +27906,20 @@
        "questions": [
         {
          "ask": "Just before the end the middle voice holds a note over the bar line. Click a new note that makes it a dissonance.",
-         "entering": {"59": ["first", "third"]},
+         "entering": {
+          "59": [
+           "first",
+           "third"
+          ]
+         },
          "any": [
           "59"
          ],
-         "voices": ["first", "second", "third"],
+         "voices": [
+          "first",
+          "second",
+          "third"
+         ],
          "why": "The middle voice holds its F while the lowest voice moves to C: a fourth above the lowest note. The G in the upper voice rubs against it too. The F steps down to E, after a small turn, and the chord is full. Remember this place: Byrd ends in the same way."
         }
        ]
@@ -27830,7 +27970,9 @@
        "questions": [
         {
          "ask": "One voice has just sung C. Then another sings C sharp. Click the C sharp.",
-         "entering": {"13": "first"},
+         "entering": {
+          "13": "first"
+         },
          "any": [
           "13"
          ],
@@ -27841,7 +27983,9 @@
         },
         {
          "ask": "Now find a dissonance that comes by a leap instead of a step. Click that note.",
-         "entering": {"13.75": "second"},
+         "entering": {
+          "13.75": "second"
+         },
          "any": [
           "13.75"
          ],
@@ -27861,7 +28005,9 @@
        "questions": [
         {
          "ask": "Near the end one voice sings its next note a little too early. Click that note.",
-         "entering": {"29.25": "second"},
+         "entering": {
+          "29.25": "second"
+         },
          "any": [
           "29.25"
          ],
@@ -27872,7 +28018,9 @@
         },
         {
          "ask": "The F is sung again and held. Click the new note that is dissonant with it.",
-         "entering": {"30": "first"},
+         "entering": {
+          "30": "first"
+         },
          "any": [
           "30"
          ],
@@ -27891,7 +28039,7 @@
     "title": "What is different?",
     "text": [
      "Both pieces are built in the same way. Each part of the text has its own melody, and the voices pass it on. While one voice rests, the other two go on, so all three sound together only about two thirds of the time. That keeps three free voices clear.",
-     "In every pair of voices, Palestrina follows the rules of this course and stays within what Fux allows in three voices. Byrd breaks them in the places you have just looked at: the cross relation, the leap to a seventh, and the early F with the held note that follows it.",
+     "In every pair of voices, Palestrina follows the rules of this course and stays within what Fux allows in three voices. Byrd breaks them in the places you have just looked at: the cross relation, the leap to a seventh, and the early F with the held note that follows it. He also lets the outer voices sing two fifths in a row, from bar 13 into bar 14. They move in opposite directions, so the course calls that weak and not wrong.",
      "None of these is careless. Each has a reason you can hear: a tune that stays the same, or a close with more pull. Learn the rule first, and you will hear when a composer steps over it."
     ]
    },
@@ -28135,14 +28283,28 @@
        ],
        "questions": [
         {
-         "ask": "The theme is two bars long. Where does the upper voice answer it? Click its first note.",
-         "any": [
-          "3.125"
+         "ask": "The theme is two bars long, and the upper voice answers it. Click the first and the last note of the answer.",
+         "all": [
+          "3.125",
+          "5"
          ],
          "voices": {
           "3.125": [
            "first"
+          ],
+          "5": [
+           "first"
           ]
+         },
+         "entering": {
+          "3.125": "first",
+          "5": "first"
+         },
+         "copy": {
+          "by": "first",
+          "of": "second",
+          "from": "1.125",
+          "except": 1
          },
          "colour": {
           "second": [
@@ -28152,7 +28314,7 @@
            "3.125-5"
           ]
          },
-         "why": "In bar 3, a fifth higher. The theme begins on C, the first note of the key, and the answer on G, the fifth, as in the fugues you know."
+         "why": "From bar 3 to the first note of bar 5, a fifth higher. The theme begins on C, the first note of the key, and the answer on G, the fifth, as in the fugues you know. One note of it is changed: that is the next question."
         },
         {
          "ask": "One note of the answer is not a fifth above the theme. Click it.",
@@ -28205,12 +28367,13 @@
         {
          "ask": "The lowest voice enters with the theme. Which voice has the run down the scale now? Click its first note.",
          "any": [
-          "7.125"
+          "7.125",
+          "7"
          ],
          "voices": [
           "first"
          ],
-         "why": "The upper one. In bar 3 the run was below the theme and here it is above, so the two ideas have changed places. Bach wrote them to work either way up, as you did when you swapped voices."
+         "why": "The upper one. It grows out of the F that is held over the bar line. In bar 3 the run was below the theme and here it is above, so the two ideas have changed places. Bach wrote them to work either way up, as you did when you swapped voices."
         }
        ]
       },
@@ -28343,7 +28506,7 @@
    "pieces": [
     {
      "title": "Fugue no. 10 in E minor",
-     "about": "Listen to the whole fugue first. The upper voice begins alone with the theme, two bars of quick notes. Then look at six places.",
+     "about": "Listen to the whole fugue first. The upper voice begins alone with the theme, two bars of quick notes. Then look at five places.",
      "signature": 1,
      "voices": {
       "first": "E4:s G4:s B4:s E5:s D#5:s E5:s D5:s E5:s C#5:s E5:s C5:s E5:s | B4:s E5:s D#5:s E5:s A#4:s C#5:s G4:s F#4:s G4:s A#4:s F#4:s E4:s | D4:e B4:e r:s F#5:s G5:s F#5:s E5:s D5:s C#5:s E5:s | D5:q~ D5:s C#5:s B4:s A#4:s B4:s C#5:s A#4:s B4:s | C#5:s F#4:s A#4:s C#5:s E5:s A#4:s C#5:s E5:s G5:s F#5:s E5:s G5:s | F#5:s E5:s D5:s C#5:s B4:s A#4:s G#4:s F#4:s D5:q~ | D5:s E4:s G#4:s B4:s D5:s G#4:s B4:s D5:s F5:s E5:s D5:s F5:s | E5:s D5:s C5:s B4:s A4:s G#4:s F#4:s E4:s C5:q~ | C5:s A4:s D4:s E4:s F#4:s G4:s A4:s B4:s C5:s D5:s E5:s F#5:s | G5:s F#5:s A5:s G5:s F#5:s E5:s D5:s C5:s B4:s G5:s A4:s F#5:s | G4:s B4:s D5:s G5:s F#5:s G5:s F5:s G5:s E5:s G5:s Eb5:s G5:s | D5:s G5:s F#5:s G5:s C#5:s E5:s Bb4:s A4:s Bb4:s C5:s A4:s G4:s | F#4:e D5:e r:s A5:s B5:s A5:s G5:s F#5:s E5:s G5:s | F#5:q~ F#5:s E5:s D5:s C#5:s D5:s E5:s C#5:s D5:s | E5:s D5:s C#5:s B4:s A4:s G#4:s E5:s D5:s C#5:s B4:s A4:s G4:s | F#4:e D4:e F#4:e A4:e D5:e F#4:e | D5:s C5:s B4:s A4:s G4:s F#4:s D5:s C5:s B4:s A4:s G4:s F4:s | E4:e C4:e E4:e G4:e C5:e E4:e | E5:s D5:s C5:s B4:s A4:s G#4:s E5:s D5:s C5:s B4:s A4:s G#4:s | A4:s C5:s E5:s A5:s r:s E5:s F5:s E5:s D5:s C5:s B4:s D5:s | C5:q~ C5:s B4:s A4:s G#4:s A4:s F#4:s D#4:s B4:s | E4:s G4:s B4:s E5:s D#5:s E5:s D5:s E5:s C#5:s E5:s C5:s E5:s | B4:s E5:s D#5:s E5:s A#4:s C#5:s G4:s F#4:s G4:s A#4:s F#4:s E4:s | D#4:e B4:e r:s B5:s C6:s B5:s A5:s G5:s F#5:s A5:s | G5:q~ G5:s F#5:s E5:s D#5:s E5:s F#5:s D5:s E5:s | C#5:e A5:e r:s A5:s Bb5:s A5:s G5:s F5:s E5:s G5:s | F5:q~ F5:s E5:s D5:s C#5:s D5:s E5:s C5:s D5:s | B4:e G5:e r:s A4:s B4:s C5:s D5:s E5:s F5:s D5:s | E5:s D5:s G5:s F5:s E5:s D5:s C#5:s Bb4:s A4:s Bb4:s G4:s A4:s | F4:e D5:e r:s A5:s Bb5:s A5:s G5:s F5:s E5:s G5:s | F5:q~ F5:s E5:s D5:s C5:s D5:s C5:s D5:s E5:s | A4:s C5:s E5:s A5:s G#5:s A5:s G5:s A5:s F#5:s A5:s F5:s A5:s | E5:s A5:s G#5:s A5:s D#5:s F#5:s C5:s B4:s C5:s D#5:s B4:s A4:s | G#4:e E4:e G#4:e B4:e E5:e G#4:e | E5:s D5:s C5:s B4:s A4:s G#4:s E5:s D5:s C5:s B4:s A4:s G4:s | F#4:e D4:e F#4:e A4:e D5:e F#4:e | D5:s C5:s B4:s A4:s G4:s F#4:s D5:s C5:s B4:s A4:s G4:s F#4:s | B4:s A4:s G4:s F#4:s E4:s D#4:s B4:s A4:s G4:s F#4:s E4:s D#4:s | E4:s G4:s B4:s E5:s D#5:s E5:s D5:s E5:s C#5:s E5:s C5:s E5:s | B4:s A4:s G4:s C5:s B4:s A4:s B4:s G#4:s A4:s G4:s A4:s F#4:s | G4:s F#4:s G4:s A4:s D#4:s F#4:s C4:s B3:s C4:s D#4:s B3:s A3:s | G#3:h.",
@@ -28425,20 +28588,29 @@
       },
       {
        "bars": [
-        19,
-        19
+        18,
+        20
        ],
        "questions": [
         {
-         "ask": "Here the two voices do something that you have learned to avoid. Click where it begins.",
-         "any": [
-          "19"
+         "ask": "For a while the two voices do something together that you have learned to avoid. Click where it begins, and the last note of it.",
+         "all": [
+          "19",
+          "20.1875"
          ],
          "voices": [
           "first",
           "second"
          ],
-         "why": "They run in octaves for more than a whole bar, here two octaves apart. In the species that would be a chain of mistakes. Bach does it on purpose: for a moment the two voices become one strong line, and it closes the first part of the fugue."
+         "colour": {
+          "first": [
+           "19-20.1875"
+          ],
+          "second": [
+           "19-20.1875"
+          ]
+         },
+         "why": "They run in octaves for all of bar 19 and the first four notes of bar 20, two octaves apart. In the species that would be a chain of mistakes. Bach does it on purpose: for a moment the two voices become one strong line, and it closes the first part of the fugue."
         }
        ]
       },
@@ -28464,44 +28636,35 @@
            "22-23.6875"
           ]
          },
-         "why": "The lower one, in A minor. Then the upper voice answers in bar 22. In bar 1 it was the other way round, with the theme on top first."
+         "why": "The lower one, in A minor. Then the upper voice answers in bar 22. In bar 1 it was the other way round, with the theme on top first. Bars 20 to 38 are bars 1 to 19 again, moved to other keys and with the voices exchanged. It works because Bach wrote the two lines so that either can be on top, as you did when you swapped voices."
         }
        ]
       },
       {
        "bars": [
-        24,
-        25
-       ],
-       "questions": [
-        {
-         "ask": "Bar 5 began with a leap up in the lower voice, followed by running notes. Which voice has that here? Click its first note.",
-         "any": [
-          "24"
-         ],
-         "voices": [
-          "first"
-         ],
-         "why": "The upper one. Bars 20 to 38 are bars 1 to 19 again, moved to other keys and with the voices exchanged. It works because Bach wrote the two lines so that either can be on top, as you did when you swapped voices."
-        }
-       ]
-      },
-      {
-       "bars": [
-        38,
+        37,
         42
        ],
        "questions": [
         {
-         "ask": "The octaves come back. Click where they begin.",
-         "any": [
-          "38"
+         "ask": "The octaves come back. Click where they begin, and the last note of them.",
+         "all": [
+          "38",
+          "39.1875"
          ],
          "voices": [
           "first",
           "second"
          ],
-         "why": "In bar 38, at the same point of the second part as bar 19 was in the first."
+         "colour": {
+          "first": [
+           "38-39.1875"
+          ],
+          "second": [
+           "38-39.1875"
+          ]
+         },
+         "why": "They begin in bar 38 and last just as long as before, at the same point of the second part as bar 19 was in the first. Now the voices are one octave apart."
         },
         {
          "ask": "Click where the upper voice begins the theme for the last time.",
@@ -28550,7 +28713,7 @@
   },
   "fugue4-real": {
    "title": "In real music: Bach’s Contrapunctus 1",
-   "intro": "In the last years of his life Johann Sebastian Bach worked on The Art of Fugue, a set of fugues that all grow from one theme in D minor. It was printed after his death in 1750. The first one, which he called Contrapunctus 1, is the plainest of them.",
+   "intro": "In the last years of his life Johann Sebastian Bach worked on The Art of Fugue, a set of fugues that all grow from one theme in D minor. He died in 1750, and it was printed after that. The first one, which he called Contrapunctus 1, is the plainest of them.",
    "pieces": [
     {
      "title": "Contrapunctus 1",
@@ -28587,17 +28750,33 @@
       {
        "bars": [
         1,
-        8
+        9
        ],
        "questions": [
         {
-         "ask": "Where does the highest voice answer? Click its first note.",
-         "any": [
-          "5"
+         "ask": "The highest voice answers the theme. Click the first and the last note of the answer.",
+         "all": [
+          "5",
+          "9"
          ],
-         "voices": [
-          "first"
-         ],
+         "voices": {
+          "5": [
+           "first"
+          ],
+          "9": [
+           "first"
+          ]
+         },
+         "entering": {
+          "5": "first",
+          "9": "first"
+         },
+         "copy": {
+          "by": "first",
+          "of": "second",
+          "from": "1",
+          "except": 1
+         },
          "colour": {
           "second": [
            "1-5"
@@ -28606,7 +28785,7 @@
            "5-9"
           ]
          },
-         "why": "In bar 5, on A, the fifth note of the key."
+         "why": "From bar 5 to the first note of bar 9, beginning on A, the fifth note of the key. One note of it is changed: that is the next question."
         },
         {
          "ask": "The theme begins with a leap up of a fifth. The answer doesn’t copy it. Click the note that it leaps to.",
@@ -28812,7 +28991,10 @@
        "questions": [
         {
          "ask": "Click each new note that is dissonant with the note the other singer is already sounding, so that the other then has to step down. There are six.",
-         "also": {"4.375": "first", "4.75": "second"},
+         "also": {
+          "4.375": "first",
+          "4.75": "second"
+         },
          "all": [
           "1.5",
           "2",
@@ -28859,7 +29041,9 @@
        "questions": [
         {
          "ask": "Once more before the singers rest, a new note clashes with a held one, which then steps down. Click the new note.",
-         "also": {"5.875": "first"},
+         "also": {
+          "5.875": "first"
+         },
          "any": [
           "5.5"
          ],
@@ -28916,7 +29100,20 @@
        "questions": [
         {
          "ask": "Bach holds a note into a clash six times. Find all six: click the new note that clashes with the held one, then the note that the held one steps down to.",
-         "entering": {"4.25": "fourth", "4.75": ["fourth", "first"], "6": "fourth", "6.5": ["fourth", "first"], "7": "first", "8": "fourth"},
+         "entering": {
+          "4.25": "fourth",
+          "4.75": [
+           "fourth",
+           "first"
+          ],
+          "6": "fourth",
+          "6.5": [
+           "fourth",
+           "first"
+          ],
+          "7": "first",
+          "8": "fourth"
+         },
          "all": [
           "4.25",
           "4.75",
@@ -28938,7 +29135,11 @@
           "4.75": {
            "from": "4.5",
            "to": "4.875",
-           "voices": ["second", "fourth", "first"],
+           "voices": [
+            "second",
+            "fourth",
+            "first"
+           ],
            "say": "Bar 3: the alto’s F is a fourth over the bass, and steps down to a third."
           },
           "6": {
@@ -28953,7 +29154,11 @@
           "6.5": {
            "from": "6.25",
            "to": "6.625",
-           "voices": ["third", "fourth", "first"],
+           "voices": [
+            "third",
+            "fourth",
+            "first"
+           ],
            "say": "Bar 5: the tenor’s E is a ninth over the bass. The bass moves on while it steps down, so the D arrives as a sixth."
           },
           "7": {
@@ -28963,7 +29168,7 @@
             "third",
             "first"
            ],
-           "say": "Bar 6: the tenor’s C is a ninth below the soprano’s D, and steps down to a tenth. With the bass it agrees all along."
+           "say": "Bar 6: the tenor’s C is a ninth below the soprano’s D, and steps down to a tenth. The bass moves to D under it as well, so there the C becomes a seventh."
           },
           "8": {
            "from": "7.75",
@@ -28998,7 +29203,7 @@
     {
      "title": "3. Wenn ich einmal soll scheiden",
      "translation": "“When one day I must depart, do not depart from me.”",
-     "about": "The same tune, sung very quietly just after Jesus has died. The verse goes on: “When my heart is most afraid, tear me from my fears by your own fear and pain.” Here Bach leaves your rules behind to say it. Listen to the whole piece first. In performance the first four bars are sung twice.",
+     "about": "The same tune, often sung very quietly, just after Jesus has died. The verse goes on: “When my heart is most afraid, tear me from my fears by your own fear and pain.” Here Bach leaves your rules behind to say it. Listen to the whole piece first. In performance the first four bars are sung twice.",
      "signature": 0,
      "voices": {
       "first": "E4:q | A4:q G4:q F4:q E4:q | D4:h E4:q@ B4:q | C5:q B4:e C5:s D5:s C5:q B4:e A4:e | A4:h.@ C5:q | B4:e A4:e G4:q A4:q B4:q | C5:h C5:q@ G4:q | A4:q G4:q A4:e G4:e F4:q | E4:h.@ C5:q | B4:e C5:e D5:q C5:q B4:q | A4:h B4:q@ E4:q | F4:q E4:q D4:q G4:e F4:e | E4:h.@",
@@ -29027,35 +29232,41 @@
          "why": "C down to F sharp is a diminished fifth, and C down to G sharp a diminished fourth. Both are hard to sing and sound like something giving way. Where the tune of the plain setting rests on easy chords, this bass is already uneasy under the words about departing."
         },
         {
-         "ask": "In bar 5, where the words reach “most afraid”, the bass climbs a half step and then creeps down by half steps. Click the E flat that it sings.",
-         "entering": {"6.5": "fourth"},
-         "any": [
-          "6.5"
+         "ask": "Your exercises never change a note into its own sharp, flat or natural. Here it happens at two moments, one in the middle and one just before the end. Click a changed note at each.",
+         "all": [
+          "6.5",
+          "13"
          ],
-         "voices": [
-          "first",
-          "fourth"
-         ],
-         "why": "E, E flat, D: twice the same letter or the next one, by the smallest step there is. Your exercises never change E into E flat. Over the E flat the soprano sings A, an augmented fourth, struck without any preparation."
+         "voices": {
+          "6.5": [
+           "fourth"
+          ],
+          "13": [
+           "third",
+           "fourth"
+          ]
+         },
+         "entering": {
+          "6.5": "fourth",
+          "13": [
+           "third",
+           "fourth"
+          ]
+         },
+         "why": "In bar 5 the bass goes from E to E flat, and then on to D, so it creeps down by half steps as the words reach “most afraid”. Just before the last chord two voices push upward at once: the tenor from B flat to B, the bass from G to G sharp. Bach does this in calmer pieces too. The first chorale on this page has the same slide, E, E flat, D, in the bass of bar 1."
         },
         {
-         "ask": "In bar 6 the tenor slides down to a note that is very far from this key, an A flat. Click it.",
-         "entering": {"7.375": "third"},
-         "any": [
-          "7.375"
-         ],
-         "voices": [
-          "third",
-          "fourth"
-         ],
-         "why": "For half a beat the chord is F minor, with an A flat that A minor does not have. It is the darkest sound of the piece, on the way to “my heart”. Then the line comes to rest on C."
-        },
-        {
-         "ask": "Now click the last chord, and listen to it again beside the end of the plain setting.",
+         "ask": "The plain setting ends on a chord of C. This one ends with the same last note of the tune, but on another chord. Click the note that makes this chord major.",
          "any": [
           "13.5"
          ],
-         "why": "The plain setting closes on C, bright and settled. This one ends on E, with a G sharp: the way the mode on E ends, as in your exercises. The same last note of the tune now sounds open, like a question."
+         "voices": [
+          "third"
+         ],
+         "entering": {
+          "13.5": "third"
+         },
+         "why": "The G sharp in the tenor. The chord is E major, the way the mode on E ends, as in your exercises. Under the plain setting the same last note sounds settled. Here it sounds open, like a question."
         }
        ]
       }
@@ -29065,7 +29276,7 @@
    "closing": {
     "title": "What is different?",
     "text": [
-     "In the first chorale the held notes are pure fourth species. Bach prepares each one for a full beat and lets it step down. Around them he is freer than the exercises: the held notes hide in the middle voices, the others move with passing notes, and in bar 5 the bass has already moved when the tenor arrives.",
+     "In the first chorale the held notes are fourth species at heart. Bach prepares each one for a full beat and lets it step down. Around them he is freer than the exercises: the held notes hide in the middle voices, the others move with passing notes, and in bar 5 the bass has already moved when the tenor arrives.",
      "In the last one the rules are the background that makes the exceptions heard. A leap you were told to avoid, a half step that no mode has, a chord from far away: each comes where the words ask for it, and the tune on top hardly changes."
     ]
    },
@@ -29078,7 +29289,7 @@
   },
   "canon-real": {
    "title": "In real music: two canons",
-   "intro": "Here are two canons that many people know by ear. In both, one voice follows another over a bass that takes no part in the game.",
+   "intro": "Here are two famous canons. In both, one voice follows another over a bass that takes no part in the game.",
    "pieces": [
     {
      "title": "1. Pachelbel: Canon in D, the opening",
@@ -29094,34 +29305,51 @@
      "passages": [
       {
        "bars": [
-        3,
-        6
-       ],
-       "questions": [
-        {
-         "ask": "In bars 3 and 4 the first violin and the bass move note against note. Find the three places where they are a fifth apart.",
-         "all": [
-          "3.25",
-          "3.75",
-          "4.25"
-         ],
-         "voices": [
-          "first",
-          "fourth"
-         ],
-         "why": "There are never two in a row: each fifth has a third before and after it. The bass leaps while the violin mostly moves by step, so thirds and fifths take turns. In bar 5 the second violin takes over this line, and the first goes on with a new one."
-        }
-       ]
-      },
-      {
-       "bars": [
-        7,
+        5,
         8
        ],
        "questions": [
         {
-         "ask": "Now the first violin moves twice as fast as the bass, as in second species. Click the three violin notes that are dissonant with the bass.",
-         "entering": {"7.375": "first", "7.875": "first", "8.875": "first"},
+         "ask": "In bars 5 and 6 the first violin plays a new line of eight notes. Another violin copies it. Click the first and the last note of the copy.",
+         "all": [
+          "7",
+          "8.75"
+         ],
+         "voices": {
+          "7": [
+           "second"
+          ],
+          "8.75": [
+           "second"
+          ]
+         },
+         "entering": {
+          "7": "second",
+          "8.75": "second"
+         },
+         "copy": {
+          "by": "second",
+          "of": "first",
+          "from": "5",
+          "goesOn": true
+         },
+         "colour": {
+          "first": [
+           "5-6.75"
+          ],
+          "second": [
+           "7-8.75"
+          ]
+         },
+         "why": "The second violin, two bars later and on the same notes. At that moment the third violin enters with what the first played in bars 3 and 4. So everything the first violin plays has to fit with itself, two bars later and four bars later. The copying goes on like this almost to the last note."
+        },
+        {
+         "ask": "From bar 7 the first violin moves twice as fast as the bass, as in second species. Click the three violin notes that are dissonant with the bass.",
+         "entering": {
+          "7.375": "first",
+          "7.875": "first",
+          "8.875": "first"
+         },
          "all": [
           "7.375",
           "7.875",
@@ -29151,12 +29379,56 @@
       {
        "bars": [
         1,
-        4
+        5
        ],
        "questions": [
         {
+         "ask": "The middle voice begins, and its first phrase ends with the F sharp before the rest. Click the first and the last note of the same phrase in the top voice.",
+         "all": [
+          "1.5",
+          "4.5"
+         ],
+         "voices": {
+          "1.5": [
+           "first"
+          ],
+          "4.5": [
+           "first"
+          ]
+         },
+         "entering": {
+          "1.5": "first",
+          "4.5": "first"
+         },
+         "copy": {
+          "by": "first",
+          "of": "second",
+          "from": "1",
+          "goesOn": true
+         },
+         "colour": {
+          "second": [
+           "1-4"
+          ],
+          "first": [
+           "1.5-4.5"
+          ]
+         },
+         "why": "From the middle of bar 1 to the middle of bar 4: the same line, half a bar later and a sixth higher. It doesn’t stop there. The top voice copies the middle one until the last bars."
+        },
+        {
          "ask": "The two canon voices make a chain of held dissonances, as in fourth species. Find all three: click the new note that clashes with the held one, then the note that the held one steps down to.",
-         "entering": {"2": ["second", "third"], "3": "second", "4": ["second", "third"]},
+         "entering": {
+          "2": [
+           "second",
+           "third"
+          ],
+          "3": "second",
+          "4": [
+           "second",
+           "third"
+          ]
+         },
          "all": [
           "2",
           "3",
@@ -29166,7 +29438,11 @@
           "2": {
            "from": "1.5",
            "to": "2.5",
-           "voices": ["first", "second", "third"],
+           "voices": [
+            "first",
+            "second",
+            "third"
+           ],
            "say": "Bar 2: the top voice’s G is held, turns into a seventh, and steps down to a sixth."
           },
           "3": {
@@ -29181,11 +29457,18 @@
           "4": {
            "from": "3.5",
            "to": "4.25",
-           "voices": ["first", "second", "third"],
+           "voices": [
+            "first",
+            "second",
+            "third"
+           ],
            "say": "Bar 4: the held E is a seventh, and steps down to a sixth."
           }
          },
-         "why": "Because each voice repeats the other a sixth apart, one is always holding while the other moves on. So the held notes come one after another, bar by bar."
+         "why": "Two things make this chain. The top voice comes half a bar later, so one voice is holding while the other moves. And the tune comes down by step, so each held note has somewhere to go.",
+         "also": {
+          "3.75": "second"
+         }
         }
        ]
       }
@@ -29231,17 +29514,19 @@
        ],
        "questions": [
         {
-         "ask": "Listen to the middle voice against the bass. On the second beat of bar 2 the middle voice walks down by step from A flat. Which of its notes clashes with the bass in passing?",
-         "any": [
-          "3.25"
+         "ask": "Listen to the middle voice against the bass. On the second beat of bar 2 it plays G, F, E, F over a D flat. Two of these four notes clash with the bass. Click both.",
+         "all": [
+          "3.25",
+          "3.375"
          ],
          "voices": [
           "second",
           "third"
          ],
-         "why": "The G stands a tritone above the D flat of the bass. It is reached by step from A flat and moves on by step to F in the same direction: a passing note, just as in your third species.",
+         "why": "The G comes by step from A flat and goes on down to F: a passing note, just as in your third species. The E comes by step from F and turns back to F: a neighbour note. Both touch the clash lightly, and each F agrees with the bass.",
          "entering": {
-          "3.25": "second"
+          "3.25": "second",
+          "3.375": "second"
          }
         },
         {
@@ -29281,7 +29566,7 @@
     {
      "title": "Allein Gott in der Höh sei Ehr, BWV 711",
      "translation": "“To God alone on high be glory.”",
-     "about": "A chorale prelude for two voices. The bass plays alone at first, and the tune enters in bar 6. Here is the first part, 22 bars, which Bach has played twice. The bass mostly has four notes to a beat, while the tune takes a beat or two for each note. Listen to the whole section, then look at two places.",
+     "about": "A chorale prelude for two voices. The bass plays alone at first, and the tune enters in bar 6. Here is the first part, 22 bars, which Bach has played twice. The bass mostly has four notes to a beat, while the tune takes a beat or two for each note. Listen to the whole section, then look at three places.",
      "signature": 1,
      "voices": {
       "first": "r:q | r:h. | r:h. | r:h. | r:h. | r:h. | r:q r:q G4:e A4:e | B4:h C5:q | D5:h C5:q | B4:q A4:q. B4:s C5:s | B4:h.~ | B4:h.~ | B4:h.~ | B4:h r:q | r:h. | r:q r:q B4:q | B4:q A4:q B4:q | C5:q B4:q A4:q | G4:e. A4:s A4:q.^ G4:s A4:s | G4:h.~ | G4:h.~ | G4:h.~ | G4:h r:q",
@@ -29323,6 +29608,34 @@
       },
       {
        "bars": [
+        12,
+        16
+       ],
+       "questions": [
+        {
+         "ask": "At the beginning of the piece the bass played alone. In these bars it plays the same melody again, a third lower. Compare them, and click the note where it begins again.",
+         "any": [
+          "14",
+          "13.6875"
+         ],
+         "voices": [
+          "second"
+         ],
+         "entering": {
+          "14": "second",
+          "13.6875": "second"
+         },
+         "colour": {
+          "second": [
+           "13.6875-16.6875"
+          ]
+         },
+         "why": "In bar 13, while the tune holds its last long note. From there the bass follows its own opening note for note for three bars. The note just before the bar line belongs to it too. So the bass is more than a filling: it has a melody of its own, and that frames the lines of the hymn."
+        }
+       ]
+      },
+      {
+       "bars": [
         16,
         18
        ],
@@ -29335,24 +29648,12 @@
           "17.4375",
           "17.625"
          ],
-         "why": "Three of them are passing notes, reached and left by step in the same direction, as in your third species. The second one, G under the A, is reached by a leap from C.",
+         "why": "Three of them are passing notes, reached and left by step in the same direction, as in your third species. The second one, G under the A, is reached by a leap from C. In both bars the first note of each beat makes a third or a sixth with the tune, if you leave out the octaves between them. That is what holds the running bass together.",
          "entering": {
           "17.125": "second",
           "17.3125": "second",
           "17.4375": "second",
           "17.625": "second"
-         }
-        },
-        {
-         "ask": "In bar 17, two notes of the bass that follow each other both clash with the tune. Find both.",
-         "all": [
-          "18.0625",
-          "18.125"
-         ],
-         "why": "G is reached by a leap and F sharp passes down to E. In your third species two clashes did not come in a row. Look at the first note of each beat, though: in both bars it makes a third or a sixth with the tune, if you leave out the octaves between them. That is what holds the running bass together.",
-         "entering": {
-          "18.0625": "second",
-          "18.125": "second"
          }
         }
        ]
@@ -29418,28 +29719,74 @@
       {
        "bars": [
         5,
-        8
+        10
        ],
        "questions": [
         {
-         "ask": "“And I will pray the Father”: now the voices enter one at a time, and the soprano begins. Click the first note of the voice that repeats the soprano’s melody.",
-         "any": [
-          "7.25"
+         "ask": "“And I will pray the Father”: now the voices enter one at a time, and the soprano begins. One voice copies its melody. Click the first and the last note of the copy.",
+         "all": [
+          "7.25",
+          "8.75"
          ],
-         "entering": {
-          "7.25": "second"
+         "voices": {
+          "7.25": [
+           "second"
+          ],
+          "8.75": [
+           "second"
+          ]
          },
-         "why": "The alto, in bar 7, sings the soprano’s melody a fifth lower, with the same rhythm at the start. The tenor, which comes in right after the soprano, only begins like it, with the three repeated notes. Then it goes its own way."
+         "entering": {
+          "7.25": "second",
+          "8.75": "second"
+         },
+         "copy": {
+          "by": "second",
+          "of": "first",
+          "from": "5.25"
+         },
+         "colour": {
+          "first": [
+           "5.25-6.75"
+          ],
+          "second": [
+           "7.25-8.75"
+          ]
+         },
+         "why": "The alto, a fifth lower, for six notes. Then the soprano goes up and the alto goes down. The tenor, which comes in right after the soprano, only shares the three repeated notes, and then goes its own way."
         },
         {
-         "ask": "Now the tenor’s melody. Click the first note of the voice that repeats it.",
-         "any": [
-          "7.5"
+         "ask": "Now the tenor’s melody. Another voice copies that one. Click the first and the last note of the copy.",
+         "all": [
+          "7.5",
+          "9.5"
          ],
-         "entering": {
-          "7.5": "fourth"
+         "voices": {
+          "7.5": [
+           "fourth"
+          ],
+          "9.5": [
+           "fourth"
+          ]
          },
-         "why": "The bass repeats the tenor a fifth lower, only holding its first note longer. So the voices copy in two pairs: soprano and alto, tenor and bass. This is imitation, which has its own part of the course."
+         "entering": {
+          "7.5": "fourth",
+          "9.5": "fourth"
+         },
+         "copy": {
+          "by": "fourth",
+          "of": "third",
+          "from": "5.75"
+         },
+         "colour": {
+          "third": [
+           "5.75-7.5"
+          ],
+          "fourth": [
+           "7.5-9.5"
+          ]
+         },
+         "why": "The bass, a fifth lower, for seven notes, up to the rest. It only holds its first note longer and its last one shorter. So the voices copy in two pairs: soprano and alto, tenor and bass. This is imitation, which has its own part of the course."
         }
        ]
       }

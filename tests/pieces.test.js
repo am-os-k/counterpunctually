@@ -122,9 +122,7 @@ test('the questions about held dissonances and moving together in the four-voice
     const now = placesAt(piece, m), bass = piece.answer[now[3]];
     return bass && now.slice(0, 3).some((i) => piece.answer[i] && piece.ties[i] && piece.slots[i].at === m.at && piece.slots[i].bar === m.bar && interval(bass, piece.answer[i]).kind === 'dissonant');
   }).map(([place]) => place);
-  const [entries, held, chain] = palestrina.passages;
-  const full = (place) => placesAt(palestrina.piece, place).every((i) => palestrina.piece.answer[i]);
-  assert.equal(moments(palestrina.piece, [1, entries.bars[1]]).find(([, m]) => full(m))[0], entries.questions[0].any[0]);
+  const [, held, chain] = palestrina.passages;
   assert.deepEqual(heldAgainstBass(palestrina.piece, held.bars), held.questions[0].any);
   assert.deepEqual(heldAgainstBass(palestrina.piece, chain.bars), chain.questions[0].all);
   const [together] = victoria.passages;
@@ -144,12 +142,71 @@ test('in three voices Palestrina keeps the rules, and Byrd leaves them only wher
   ]);
 });
 
-test('the voices in the three-voice pieces begin where the questions about the shared melody say', () => {
-  for (const { title, voices, passages: [{ questions: [{ all }] }] } of pages['trio5-real'].pieces) {
-    const piece = readPiece(voices);
-    const entries = piece.tracks.map((slots, v) => slots.find((_, k) => piece.answer[piece.starts[v] + k])).map((s) => `${s.bar + 1 + s.at}`);
-    assert.deepEqual(entries.sort((a, b) => a - b).slice(1), all, title);
+test('in Byrd the voices begin where the question about the shared melody says', () => {
+  const { voices, passages: [{ questions: [{ all }] }] } = pages['trio5-real'].pieces[1], piece = readPiece(voices);
+  const entries = piece.tracks.map((slots, v) => slots.find((_, k) => piece.answer[piece.starts[v] + k])).map((s) => `${s.bar + 1 + s.at}`);
+  assert.deepEqual(entries.sort((a, b) => a - b).slice(1), all);
+});
+
+// Each note of a voice with its place as on the page, its length with what it is held over, and null for a rest.
+function lineOf(piece, name) {
+  const v = piece.names.indexOf(name), line = [];
+  piece.tracks[v].forEach((slot, k) => {
+    const i = piece.starts[v] + k;
+    if (piece.ties[i]) line.at(-1).length += slot.length;
+    else line.push({ n: piece.answer[i], place: slot.bar + 1 + slot.at, length: slot.length });
+  });
+  return line;
+}
+
+test('where a question asks how far a copy goes, it is exact up to its last note and no further', () => {
+  let count = 0;
+  for (const [id, page] of Object.entries(pages)) for (const work of [...(page.pieces ?? []), ...(page.duets ?? [])]) {
+    if (typeof work.voices !== 'object') continue;
+    for (const { ask, all, copy, colour } of work.passages.flatMap((p) => p.questions ?? [p])) {
+      if (!copy) continue;
+      count += 1;
+      const piece = readPiece(work.voices), from = (name, place) => {
+        const line = lineOf(piece, name);
+        return line.slice(line.findIndex((x) => x.place === Number(place)));
+      };
+      const first = from(copy.of, copy.from), second = from(copy.by, all[0]), last = second.findIndex((x) => x.place === Number(all[1]));
+      const apart = first[0].n.step - second[0].n.step;
+      const same = (k) => (first[k].n && second[k].n ? first[k].n.step - second[k].n.step === apart : first[k].n === second[k].n);
+      assert.ok(last > 0, `${id}: ${ask}`);
+      const changed = second.slice(0, last + 1).filter((_, k) => !same(k)).length;
+      assert.equal(changed, copy.except ?? 0, `${id}: ${ask}`);
+      // Where both rest, the phrase is over. Otherwise the next note is another one.
+      if (!copy.goesOn) assert.ok(!same(last + 1) || !first[last + 1].n, `${id}: ${ask} goes on`);
+      assert.deepEqual(colour[copy.by], [`${all[0]}-${all[1]}`], `${id}: ${ask}`);
+      assert.equal(colour[copy.of][0], `${copy.from}-${first[last].place}`, `${id}: ${ask}`);
+    }
   }
+  assert.ok(count > 10);
+});
+
+test('in the fugue in E minor the voices run in octaves exactly from the first to the last moment that the questions ask for', () => {
+  const [{ voices, passages }] = pages['fugue2-real'].pieces, piece = readPiece(voices);
+  const together = (place) => {
+    const [a, b] = ['first', 'second'].map((name) => lineOf(piece, name).find((x) => x.place === place && x.n));
+    return Boolean(a && b && (a.n.midi - b.n.midi) % 12 === 0);
+  };
+  const runs = passages.flatMap((p) => p.questions).filter((q) => /octaves|together/.test(q.ask));
+  assert.equal(runs.length, 2);
+  for (const { all } of runs) {
+    const [begin, end] = all.map(Number), moments = momentsOf(piece, Math.floor(begin) - 1, Math.ceil(end) + 1).map(Number);
+    assert.ok(moments.filter((m) => m >= begin && m <= end).every(together));
+    assert.ok(!together(moments.findLast((m) => m < begin)) && !together(moments.find((m) => m > end)));
+  }
+});
+
+test('in Bach’s “Allein Gott” the bass plays its opening again where the question says', () => {
+  const [{ voices, passages }] = pages['species3-real'].pieces, piece = readPiece(voices), line = lineOf(piece, 'second');
+  const { any, colour } = passages.flatMap((p) => p.questions).find((q) => /same melody again/.test(q.ask));
+  const [begin, end] = colour.second[0].split('-').map(Number), again = line.filter((x) => x.place >= begin && x.place <= end);
+  const at = line.findIndex((x) => x.place === 1.1875), opening = line.slice(at, at + again.length);
+  assert.deepEqual(again.map((x) => [x.n.step + 2, x.length]), opening.map((x) => [x.n.step, x.length]));
+  assert.ok(any.map(Number).every((p) => again.some((x) => x.place === p)));
 });
 
 test('in Pergolesi the questions about held dissonances between the singers have all the right answers, and no others', () => {
@@ -198,15 +255,14 @@ const between = (piece, place, low, high) => {
 };
 const momentsOf = (piece, from, to) => [...new Set(piece.slots.filter((s) => s.bar + 1 >= from && s.bar + 1 <= to).map((s) => s.bar + 1 + s.at))].sort((a, b) => a - b).map(String);
 
-test('in Pachelbel the fifths and the dissonances that the questions ask for are all there are', () => {
-  const [{ voices, passages: [fifths, clashes] }] = pages['canon-real'].pieces;
+test('in Pachelbel the dissonances that the question asks for are all there are', () => {
+  const [{ voices, passages: [{ questions: [, clashes] }] }] = pages['canon-real'].pieces;
   const piece = readPiece(voices);
-  assert.deepEqual(momentsOf(piece, 3, 4).filter((p) => /^P(5|12|19|26)$/.test(between(piece, p, 'fourth', 'first').label)), fifths.questions[0].all);
-  assert.deepEqual(momentsOf(piece, 7, 8).filter((p) => between(piece, p, 'fourth', 'first').kind === 'dissonant'), clashes.questions[0].all);
+  assert.deepEqual(momentsOf(piece, 5, 8).filter((p) => between(piece, p, 'fourth', 'first').kind === 'dissonant'), clashes.all);
 });
 
 test('in the Goldberg canon each chain clashes and comes to rest in the two upper voices', () => {
-  const [, { voices, passages: [{ questions: [{ all, chains }] }] }] = pages['canon-real'].pieces;
+  const [, { voices, passages: [{ questions: [, { all, chains }] }] }] = pages['canon-real'].pieces;
   const piece = readPiece(voices);
   assert.deepEqual(all, Object.keys(chains));
   for (const [clash, { from, to }] of Object.entries(chains)) {
@@ -228,10 +284,15 @@ test('in the chorale from the St Matthew Passion the questions point at the note
     const time = Number(place) - 1, bar = Math.floor(time);
     return piece.answer[placesAt(piece, { bar, at: time - bar })[piece.names.indexOf(name)]].name;
   };
-  const [leaps, flat, far, last] = questions;
+  const [leaps, changed, last] = questions;
   assert.deepEqual(leaps.all.map((place) => heard(place, 'fourth')), ['F#2', 'G#2']);
-  assert.equal(heard(flat.any[0], 'fourth'), 'Eb3');
-  assert.equal(heard(far.any[0], 'third'), 'Ab3');
+  const found = new Set();
+  for (const name of piece.names) lineOf(piece, name).forEach(({ n, place }, i, line) => {
+    const before = line[i - 1]?.n;
+    if (n && before && before.step === n.step && before.midi !== n.midi) found.add(`${place}`);
+  });
+  assert.deepEqual([...found].sort((a, b) => a - b), changed.all);
+  assert.equal(heard(last.any[0], 'third'), 'G#3');
   assert.deepEqual(['first', 'second', 'third', 'fourth'].map((name) => heard(last.any[0], name)), ['E4', 'B3', 'G#3', 'E2']);
   assert.equal(readPiece(plain.voices).measures.length, piece.measures.length);
 });

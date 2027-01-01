@@ -389,6 +389,7 @@
   "barsFrom": "Bars {from} to {to}",
   "chantHelp": "Click a note to hear it, and to answer the question under the score.",
   "notThatNote": "Not that one. Try another note.",
+  "insideCopy": "That note belongs to the copy, but it is in the middle of it. Look for where it begins and where it ends.",
   "alsoClash": "That one is dissonant too, but it only passes by. The held note doesn’t have to step down from it. Try another note.",
   "oldNote": "That note was already sounding. Click the one that comes in against it.",
   "foundClash": "Yes. Now click the note that the held one steps down to.",

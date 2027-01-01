@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.75.0 (1 January 2027)
+
+- Real music with imitation: you now look for the first and the last note of a copied melody, so you have to compare the voices. A click inside the copy tells you so.
+- New questions for the two canons and for “Wenn ich einmal soll scheiden”, and a changed question or two on most other real music pages.
+- Corrected explanations, among them the D♯ in Bach’s sixth Invention, the bass of the Passion chorale, and the clashes in “Ich ruf zu dir”.
+
 ## 0.74.1 (1 January 2027)
 
 - Real music: questions about clashes ask for the new note, and the note already sounding turns grey.

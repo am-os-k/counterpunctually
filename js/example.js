@@ -269,7 +269,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     score.turnToMoment({ ...(partial ? moments.at(-1) : moments[0]), length: 0.25 });
   }
   function colour(spans) {
-    for (const i of pieces.placesIn(piece, spans, firstBar)) if (trio.noteClass[i] !== 'found') trio.noteClass[i] = 'copy';
+    for (const i of pieces.placesIn(piece || pieces.readPiece(voices), spans, firstBar)) if (trio.noteClass[i] !== 'found') trio.noteClass[i] = 'copy';
     draw();
   }
   // Makes the staves small enough to stand in this height, or as large as usual where they do anyway.

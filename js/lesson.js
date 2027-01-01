@@ -160,7 +160,7 @@ function askInScore({ questions, after }, mark, finished, clear, same, begins) {
   function pick(place, voice) {
     const question = questions[number], state = states[number];
     if (state.done) return;
-    const { all, any, chains, entering } = question, { wanted, found } = state;
+    const { all, any, chains, entering, copy } = question, { wanted, found } = state;
     // A clash that is there too, but isn't the kind that is asked for.
     if (question.also?.[place] && (!voice || voice === question.also[place])) return said.replaceChildren(el('span', 'soft', ui.alsoClash));
     // The answer that was tapped, or else the latest one whose notes still sound there.
@@ -168,7 +168,9 @@ function askInScore({ questions, after }, mark, finished, clear, same, begins) {
     const time = (p) => p.split('+').reduce((sum, part) => sum + Number(part), 0);
     if (same && !expected.includes(place)) place = expected.filter((p) => same(p, place, question)).sort((a, b) => time(a) - time(b)).at(-1) ?? place;
     // Where the question asks for one note of those that sound at a moment, another one is not the answer.
-    const other = () => entering && voice && ![entering[place]].flat().includes(voice) && el('span', 'bad', begins?.(place, voice) ? ui.notThatNote : ui.oldNote);
+    const other = () => entering && voice && ![entering[place]].flat().includes(voice) && el('span', 'bad', copy || begins?.(place, voice) ? ui.notThatNote : ui.oldNote);
+    // A note in the middle of a copied melody, where the first and the last one are asked for.
+    if (copy && voice === copy.by && !expected.includes(place) && time(place) > time(all[0]) && time(place) < time(all[1])) return said.replaceChildren(el('span', 'soft', ui.insideCopy));
     if (state.clash) {
       // A held dissonance is found in two clicks: where it clashes, and where the held note goes.
       if (place !== chains[state.clash].to) return said.replaceChildren(el('span', 'bad', ui.notTheStep));
@@ -232,6 +234,8 @@ function chantSections() {
 // of a bar in triple time is "7+1". The intervals appear with the answer.
 // turns: the bars where a voice changes its clef, as in js/example.js. colour: a melody that comes back, { first: ["1.0625-1.5"] }. In a question it
 // is coloured there with the answer, and in a work everywhere, once all its questions are answered.
+// copy: in a question about imitation, which voice (by) repeats the melody of which other one (of, which begins it at from). Then "all" has the first
+// and the last note of the copy. except: how many of its notes are changed. goesOn: the copying itself goes on after the last note that is asked for.
 // voices: in a question, the ones that it is about, as a list, or as one for each place: { "7.5": ["first"] }.
 // A piece that starts with an upbeat counts its bars from the one after it.
 function upbeat(work) {
