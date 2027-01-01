@@ -423,9 +423,9 @@ th:last-child, td:last-child { padding-right: 0; }
 /* A question that is done: see js/finished.js. */
 .question .all-found { display: block; margin-bottom: 4px; }
 .page-done { margin: 14px 0 4px; }
-.flash .note.found text { stroke: var(--good); stroke-width: 0; }
+.flash .vf-note.found text { stroke: var(--good); stroke-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .flash .note.found text { animation: found-flash 0.6s ease-in-out 2; }
+  .flash .vf-note.found text { animation: found-flash 0.6s ease-in-out 2; }
   .flash .chant-head.found { animation: found-flash 0.6s ease-in-out 2; }
 }
 .chant-head.found { stroke: var(--good); stroke-width: 0; }
