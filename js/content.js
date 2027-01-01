@@ -276,6 +276,9 @@ export function titleOf(e) {
   return byWhom(t('exerciseTitle', { mode, position: ui.positions[e.position] }));
 }
 
+// Who wrote the answer of an exercise, and where it stands.
+export const sourceOfAnswer = (e) => (e.answerBy ? t(e.book ? 'answerByIn' : 'answerBy', e) : t('exerciseSource', e));
+
 // What comes after this item, as a button. After the last step of a subject, a word about what you can do now.
 export function onward(e, className = 'button main') {
   if (e.next) { // the cantus firmus of a piece of your own: then come the other voices

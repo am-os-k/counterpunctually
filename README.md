@@ -2,7 +2,7 @@
 
 Learn counterpoint from historical sources.
 
-A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, simple fugues in two voices, canon in two voices, and voices that change places (double counterpoint at the octave). An optional side branch, still a work in progress, is about harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. The cantus firmus ends with an optional look at two famous chants (the melodies from GregoBase, CC0). The species have short questions as well, by ear from second species on.
+A free, step-by-step course in counterpoint, based on Fux. It has the cantus firmus and the five species for two voices, for three and four voices, imitation, simple fugues in two voices, canon in two voices, and voices that change places (double counterpoint at the octave). An optional side branch, still a work in progress, is about harmony as Bach taught it: figured bass, the middle voices, and your own bass. Each goes through the same steps: ideas, examples, mistakes, practice, test, further practice. The cantus firmus ends with an optional look at two famous chants (the melodies from GregoBase, CC0). The species have short questions as well, by ear from second species on. In second, third and fourth species for two voices you also look for every dissonance in lines by Fux.
 
 ## Start it
 
@@ -42,6 +42,7 @@ MIDI keyboards work in Firefox and Brave, not in Safari.
 | `js/practice.js`, `js/mine.js` | the exercises without an answer: any melody, and the ones you wrote yourself, in every species |
 | `js/drills.js` | spot the mistake |
 | `js/quiz.js`, `js/quizpage.js` | the short questions, and their page `quiz.html` |
+| `js/find.js` | find the dissonances: a whole line by an old teacher, and where it clashes with the cantus firmus |
 | `js/listen.js` | the questions by ear for every species after the first, cut from the old answers |
 | `js/review.js`, `js/review-questions.js`, `js/reviewpage.js` | the mixed review and its page `review.html`: which ideas come up and when, the questions made from the course, and the screen |
 | `js/quizwhy.js`, `js/marktext.js` | the reason under an answered question, and a mistake in words |

@@ -453,8 +453,10 @@ body:has(header.scrolls:not(.away)) .passage.several > .card.held { top: var(--h
 :root[data-theme='dark'] #source-text img { filter: invert(0.88); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) #source-text img { filter: invert(0.88); } }
 
-/* First species has seven steps, so they need the short form sooner. */
+/* Seven steps or more need the short form sooner. */
 @media (max-width: 940px) { .steps:has(a:nth-child(7)) a:not([aria-current]) .name { display: none; } }
+@media (max-width: 1020px) { .steps:has(a:nth-child(8)) a:not([aria-current]) .name { display: none; } }
+@media (max-width: 1140px) { .steps:has(a:nth-child(9)) a:not([aria-current]) .name { display: none; } }
 
 @media (max-width: 700px) {
   .steps { justify-content: space-between; }

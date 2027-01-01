@@ -230,6 +230,12 @@
     ]
    },
    {
+    "id": "find",
+    "items": [
+     "species2-dissonances"
+    ]
+   },
+   {
     "id": "ear",
     "items": [
      "species2-hear-second-note",
@@ -306,6 +312,9 @@
       "second-by-bellermann-a-below-1",
       "second-by-bellermann-c-below-1"
      ],
+     "find": [
+      "species2-more-dissonances"
+     ],
      "ear": [
       "species2-more-hear-second-note",
       "species2-more-hear-passing-notes"
@@ -353,6 +362,12 @@
      "species3-ends",
      "species3-lines",
      "species3-rules"
+    ]
+   },
+   {
+    "id": "find",
+    "items": [
+     "species3-dissonances"
     ]
    },
    {
@@ -429,6 +444,9 @@
       "third-fux-a-above",
       "third-bellermann-c6-above"
      ],
+     "find": [
+      "species3-more-dissonances"
+     ],
      "ear": [
       "species3-more-hear-figure",
       "species3-more-hear-dissonances"
@@ -474,6 +492,12 @@
      "species4-ends",
      "species4-free",
      "species4-rules"
+    ]
+   },
+   {
+    "id": "find",
+    "items": [
+     "species4-dissonances"
     ]
    },
    {
@@ -540,6 +564,9 @@
       "fourth-by-albrechtsberger-a-above",
       "fourth-by-fetis-c-above",
       "fourth-by-fetis-c-below"
+     ],
+     "find": [
+      "species4-more-dissonances"
      ],
      "ear": [
       "species4-more-hear-held-note",

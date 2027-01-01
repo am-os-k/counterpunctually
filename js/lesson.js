@@ -2,7 +2,7 @@
 
 import { readPiece, stillSounds, beginsAt } from './pieces.js';
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, t } from './content.js';
+import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, sourceOfAnswer, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 import { chantCard } from './chant.js';
@@ -10,6 +10,7 @@ import { pieceSpeed } from './tempo.js';
 import { stopPlaying } from './player.js';
 import { addMelody, noClose, removeMelody } from './mine.js';
 import { composeSections } from './compose.js';
+import { dissonancesIn } from './find.js';
 
 await document.fonts.ready;
 window.VexFlow.setFonts('Bravura', 'Academico');
@@ -205,8 +206,8 @@ function withQuestions(above, example, asked) {
 }
 
 const sourcesOf = () => el('details', '', el('summary', '', ui.sources), ...page.sources.map((text) => el('p', 'soft', ...[text].flat().map((part) => (part.url ? link(part.url, '', part.link) : part)))));
-const aboutPiece = ({ title, translation, about }) => [el('h2', '', title), el('p', '', translation ? el('em', '', translation) : '', translation ? ' ' : '', about)];
-const closingText = () => [el('h2', '', page.closing.title), ...page.closing.text.map((text) => el('p', '', text))];
+const aboutPiece = ({ title, translation, about, from }) => [el('h2', '', title), from ? el('p', 'from', from) : el('p', '', translation ? el('em', '', translation) : '', translation ? ' ' : '', about)];
+const closingText = () => (page.closing ? [el('h2', '', page.closing.title), ...page.closing.text.map((text) => el('p', '', text))] : []);
 
 // Chants to hear, with questions. What they have in common and what not comes when all are answered.
 function chantSections() {
@@ -254,7 +255,7 @@ function pieceSections(works, help) {
     const piece = readPiece(voicesHere);
     const example = makeExample({
       voices: voicesHere, leads: work.leads, signature: work.signature,
-      part: true, excerpt: true, labels: false, asked: true, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from, speed: pieceSpeed(page.id, work),
+      part: true, excerpt: true, labels: false, asked: true, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from, speed: work.exercise ? undefined : pieceSpeed(page.id, work),
       onPick: ({ bar, at, voice }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`, voice),
     });
     examples.push(example);
@@ -292,8 +293,14 @@ function pieceSections(works, help) {
     const done = () => { if (!--left && work.colour) whole.colour(work.colour); };
     return el('section', 'rule', ...aboutPiece(work), work.words ? el('p', 'soft', work.words) : '', whole.node ?? '', ...work.passages.map((p) => passage(work, whole, done, p)));
   });
-  return [el('p', 'soft', help), ...sections, closing, sourcesOf()];
+  return [el('p', 'soft', help), ...sections, closing, page.sources ? sourcesOf() : ''];
 }
+
+// Whole lines by the old teachers, to find every dissonance in. Each is a short piece with one question.
+const findSections = () => pieceSections(page.find.map(({ exercise, ask, why }) => {
+  const e = byId(exercise), { bars, all, entering, ...music } = dissonancesIn(e);
+  return { exercise, title: titleOf({ ...e, answerBy: undefined }), from: sourceOfAnswer(e), ...music, one: true, passages: [{ bars: [1, bars], questions: [{ ask, all, entering, why }] }] };
+}), ui.findHelp);
 
 // One question: wrong answers can be tried again, and the right one brings the explanation.
 function questionCard({ ask, answers, right, why }, onRight) {
@@ -382,6 +389,7 @@ $('#lesson').replaceChildren(
   ...(page.chants ? chantSections() : []),
   ...(page.duets ? pieceSections(page.duets, ui.duetHelp) : []),
   ...(page.pieces ? pieceSections(page.pieces, ui.pieceHelp) : []),
+  ...(page.find ? findSections() : []),
   ...(page.questions ? [questions()] : []),
   ...(page.groups ? groups() : []),
   next,

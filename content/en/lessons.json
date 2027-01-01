@@ -41,6 +41,7 @@
    "steps": {
     "ideas": "Why the two halves of a bar are not the same, and what that makes possible.",
     "examples": "What follows from each idea: every rule in a good and a bad example.",
+    "find": "Find every passing note in two lines by Fux.",
     "ear": "Hear a passing note go by, in lines by Fux and others.",
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. Say where it goes wrong and why, then repair it.",
     "practice": "Write two notes against each note of Fux’s melodies, and then a piece that is all your own.",
@@ -58,6 +59,7 @@
    "steps": {
     "ideas": "How a quick line keeps its direction, and one famous exception.",
     "examples": "What follows from each idea: every rule in a good and a bad example.",
+    "find": "Find the passing notes and the cambiata in two lines by Fux.",
     "ear": "Name the figures and dissonances in the quarter notes, in lines by Fux and others.",
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
     "practice": "Write four notes against each note of Fux’s melodies, and then a piece that is all your own.",
@@ -76,6 +78,7 @@
    "steps": {
     "ideas": "What a suspension is, and a question that Fux could not answer.",
     "examples": "What follows from each idea: every rule in a good and a bad example.",
+    "find": "Find the held notes that clash in two lines by Fux.",
     "ear": "Name the held notes and suspensions, in lines by Fux and others.",
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
     "practice": "Hold notes over the bar line against Fux’s melodies, and then a piece that is all your own.",
@@ -453,6 +456,7 @@
   "ideas": "Ideas",
   "examples": "Examples",
   "questions": "Intervals & motions",
+  "find": "Dissonances",
   "ear": "By ear",
   "mistakes": "Mistakes",
   "practice": "Practice",
@@ -4533,6 +4537,48 @@
    "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
    "list": true
   },
+  "species2-dissonances": {
+   "title": "Find the dissonances",
+   "intro": "In second species a dissonance may only pass by. These two lines by Fux have no mistakes, so every dissonance in them is a passing note. Look for it in the second half of a bar, with a step before it and a step after it.",
+   "find": [
+    {
+     "exercise": "fux2-f-above",
+     "ask": "Click each note of the upper voice that is dissonant with the cantus firmus. There are four.",
+     "why": "Each one stands in the second half of its bar, with a step into it and a step out of it in the same direction. In bars 3, 4 and 6 the line passes down, in bar 9 up. That is two seconds, a diminished fifth and a seventh, and none of them lasts longer than a half note."
+    },
+    {
+     "exercise": "fux2-g-below",
+     "ask": "Click each note of the lower voice that is dissonant with the cantus firmus. There are five.",
+     "why": "All five are fourths, and the one in bar 3 is augmented. A fourth sounds milder than a second or a seventh, so it is easy to read past. But with only two voices it counts as a dissonance, and Fux treats it like the others: each time the line steps down through it."
+    }
+   ]
+  },
+  "species2-more-dissonances": {
+   "title": "Find the dissonances",
+   "intro": "Four more lines without mistakes. Every dissonance in them is a passing note in the second half of a bar.",
+   "find": [
+    {
+     "exercise": "fux2-c-above",
+     "ask": "Click each note of the upper voice that is dissonant with the cantus firmus. There are three.",
+     "why": "A second in bar 4, a fourth in bar 6 and an augmented fourth in bar 9. The first passes down, the other two pass up."
+    },
+    {
+     "exercise": "fux2-e-above",
+     "ask": "Click each note of the upper voice that is dissonant with the cantus firmus. There are three.",
+     "why": "Sevenths in bars 2 and 8, both passing down, and a ninth in bar 5, passing up. A ninth is a second with an octave added, and just as dissonant."
+    },
+    {
+     "exercise": "second-by-bellermann-d-below",
+     "ask": "Click each note of the lower voice that is dissonant with the cantus firmus. There are four.",
+     "why": "A seventh, a fourth, a second and another seventh, in bars 3, 4, 6 and 9. All four pass up."
+    },
+    {
+     "exercise": "second-by-albrechtsberger-c-below",
+     "ask": "Click each note of the lower voice that is dissonant with the cantus firmus. There are five.",
+     "why": "Two fourths, an augmented fourth, a diminished fifth and a seventh. All five pass down. The augmented fourth and the diminished fifth are the same distance on a keyboard, and both count as dissonances."
+    }
+   ]
+  },
   "species2-more": {
    "title": "Further practice",
    "intro": "“The drop hollows the stone, not by force, but by falling often,” says Fux. Do as many of these as you like, in any order.",
@@ -4540,6 +4586,7 @@
     "melodies": "Your own line against any melody",
     "masters": "With an answer by Bellermann, Beethoven, Albrechtsberger or Fétis",
     "fux": "More melodies by Fux",
+    "find": "Find the dissonances",
     "ear": "By ear",
     "mistakes": "Find the mistakes",
     "albrechtsberger": "Faulty lines by Albrechtsberger, 1790"
@@ -5903,6 +5950,48 @@
    "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
    "list": true
   },
+  "species3-dissonances": {
+   "title": "Find the dissonances",
+   "intro": "With four notes to a bar there is room for more than one dissonance. The first note is always a consonance, and any of the other three may pass. In these lines by Fux, look at where each dissonance stands in its bar.",
+   "find": [
+    {
+     "exercise": "fux3-e-above",
+     "ask": "Click each note of the upper voice that is dissonant with the cantus firmus. There are eight.",
+     "why": "All eight are passing notes, with a step into them and a step out of them in the same direction. Most stand on the second or the fourth quarter. In bars 1 and 4 it is the third one that passes, between two consonances."
+    },
+    {
+     "exercise": "fux3-d-below",
+     "ask": "Click each note of the lower voice that is dissonant with the cantus firmus. There are nine.",
+     "why": "Eight of them pass by step. The other is the B in bar 3: the line steps down to it and then leaps down a third. That is the cambiata, the one figure where Fux lets you leap away from a dissonance. Two steps up make up for the leap."
+    }
+   ]
+  },
+  "species3-more-dissonances": {
+   "title": "Find the dissonances",
+   "intro": "Four more lines without mistakes. Most of the dissonances are passing notes, but watch for the cambiata.",
+   "find": [
+    {
+     "exercise": "fux3-f-below",
+     "ask": "Click each note of the lower voice that is dissonant with the cantus firmus. There are ten.",
+     "why": "All ten are passing notes. In bars 1, 2, 8 and 11 the dissonance stands on the third quarter, between two consonances."
+    },
+    {
+     "exercise": "third-by-bellermann-e-above",
+     "ask": "Click each note of the upper voice that is dissonant with the cantus firmus. There are nine.",
+     "why": "All nine are passing notes. In bar 4 the line passes up through the ninth and then down through it again, and in bar 5 down and then up."
+    },
+    {
+     "exercise": "third-by-bellermann-c-below",
+     "ask": "Click each note of the lower voice that is dissonant with the cantus firmus. There are eight.",
+     "why": "Seven are passing notes. The B in bar 3 belongs to a cambiata: a step down to the dissonance, a leap down of a third, and two steps up."
+    },
+    {
+     "exercise": "third-by-bellermann-d-below-3",
+     "ask": "Click each note of the lower voice that is dissonant with the cantus firmus. There are eleven.",
+     "why": "Three of them belong to a cambiata, in bars 3, 6 and 9. Each time the line steps down to the dissonance, leaps down a third and steps up twice. The other eight pass by step."
+    }
+   ]
+  },
   "species3-more": {
    "title": "Further practice",
    "intro": "The modes of G, A and C Fux leaves to Joseph for “private study”. You find them, and all the others, under “Write against any melody”.",
@@ -5910,6 +5999,7 @@
     "melodies": "Your own line against any melody",
     "fux": "More melodies by Fux",
     "masters": "With an answer by Bellermann, Beethoven or Fétis",
+    "find": "Find the dissonances",
     "ear": "By ear",
     "mistakes": "Find the mistakes",
     "albrechtsberger": "Faulty lines by Albrechtsberger, 1790"
@@ -6810,6 +6900,48 @@
    "intro": "To look things up. You don’t have to learn these by heart. Each one leads to its examples.",
    "list": true
   },
+  "species4-dissonances": {
+   "title": "Find the dissonances",
+   "intro": "In fourth species the dissonance comes on the strong half of the bar. The line holds its note, the cantus firmus moves, and the two clash until the line steps down. Not every held note becomes a dissonance, so look at each bar line.",
+   "find": [
+    {
+     "exercise": "fux4-e-above",
+     "ask": "Click each held note after the bar line where it becomes a dissonance. There are three.",
+     "why": "In bars 3 and 9 the held note becomes a seventh and steps down to a sixth. In bar 7 it becomes a fourth and steps down to a third. The other held notes are still consonances after the bar line."
+    },
+    {
+     "exercise": "fux4-d-below",
+     "ask": "Click each held note after the bar line where it becomes a dissonance. There are six.",
+     "why": "Here the held voice is the lower one. All six are seconds, and each opens into a third when the line steps down."
+    }
+   ]
+  },
+  "species4-more-dissonances": {
+   "title": "Find the dissonances",
+   "intro": "Four more lines without mistakes. Each held dissonance is prepared as a consonance and steps down.",
+   "find": [
+    {
+     "exercise": "fux4-f-below",
+     "ask": "Click each held note after the bar line where it becomes a dissonance. There are five.",
+     "why": "Seconds in bars 2, 7 and 11, which open into thirds. Fourths in bars 3 and 9, which open into fifths."
+    },
+    {
+     "exercise": "fourth-by-bellermann-d-above-1",
+     "ask": "Click each held note after the bar line where it becomes a dissonance. There are six.",
+     "why": "Four fourths, in bars 3, 4, 7 and 8, step down to thirds. The second in bar 5 steps down to a unison, and the seventh in bar 10 to a sixth."
+    },
+    {
+     "exercise": "fourth-by-bellermann-c-below",
+     "ask": "Click each held note after the bar line where it becomes a dissonance. There are six.",
+     "why": "Five seconds open into thirds. The fourth in bar 3 opens into a fifth."
+    },
+    {
+     "exercise": "fourth-by-beethoven-d-above",
+     "ask": "Click each held note after the bar line where it becomes a dissonance. There are five.",
+     "why": "Sevenths in bars 2, 6, 7 and 10 step down to sixths. The fourth in bar 8 steps down to a third."
+    }
+   ]
+  },
   "species4-more": {
    "title": "Further practice",
    "intro": "“You will never exercise yourself enough” in this species, says Fux.",
@@ -6817,6 +6949,7 @@
     "melodies": "Your own line against any melody",
     "fux": "More melodies by Fux",
     "masters": "With an answer by Bellermann, Beethoven, Albrechtsberger or Fétis",
+    "find": "Find the dissonances",
     "ear": "By ear",
     "mistakes": "Find the mistakes"
    }
