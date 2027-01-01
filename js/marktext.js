@@ -33,7 +33,9 @@ export function textOfMark(m, { ex, line, isOpen = false, voiceNames = ui.voiceN
   Object.assign(values, lineWords(line));
   const id = ex.melody && m.id === 'octaveDown' ? 'octaveDownMelody' : ex.signature && /^foreignNote/.test(m.id) ? 'foreignNoteInKey' : ex.imitation && ex.names.length > 2 && words.marks[m.id + 'Many'] ? m.id + 'Many' : m.id; // with more than two voices it says which ones
   const { title, why } = words.marks[id];
-  const hint = /^close/.test(m.id) && raises(ex) ? ' ' + words.raiseHint : '';
+  // Only where a semitone up is all that is missing: a minor sixth above, or a major third below.
+  const short = /^closeAbove2?$/.test(m.id) ? m.interval.simple === 6 && m.interval.quality === 'm' : /^closeBelow2?$/.test(m.id) && m.interval.simple === 3 && m.interval.quality === 'M';
+  const hint = short && raises(ex) ? ' ' + words.raiseHint : '';
   const all = fill(why, values) + hint;
   return { title: fill(title, values), why: isOpen ? all.replace(/the cantus( firmus)?/g, t('otherVoice')) : all, source: ruleSource(id) };
 }

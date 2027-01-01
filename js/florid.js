@@ -70,7 +70,7 @@ function marksOneWay(ex, notes, k) {
 
   marks.push(...foreignMarks(ex, r.n, barAt(r.start) === ex.cantus.length - 2 && !ex.part).map((m) => ({ ...m, bar: r.start, interval: iv })));
   if (iv.number > 10) add('farApart', 'weak', { interval: iv });
-  if (ex.above ? r.n.midi < ex.cantus[barAt(r.start)].midi : r.n.midi > ex.cantus[barAt(r.start)].midi) add('crossing', 'weak');
+  if (ex.above ? r.n.midi < ex.cantus[barAt(r.start)].midi : r.n.midi > ex.cantus[barAt(r.start)].midi) add(!ex.part && barAt(r.start) >= ex.cantus.length - 2 ? 'crossingClose' : 'crossing', 'weak');
 
   const first = !ex.part && k === 0 && (r.start <= HALF || r.rested);
   if (first && (iv.kind !== 'perfect' || (iv.simple === 5 && r.n.midi < ex.cantus[0].midi))) add(ex.above ? 'startAbove' : 'startBelow', 'mistake', { interval: iv });
@@ -250,7 +250,7 @@ export function check(ex, line) {
   const notes = notesOf(slots, line);
   const marks = notes.flatMap((_, k) => marksAt(ex, notes, k));
   // When the voices stay crossed or far apart for a while, once is enough.
-  for (const id of ['crossing', 'farApart', 'swapWide']) {
+  for (const id of ['crossing', 'crossingClose', 'farApart', 'swapWide']) {
     const times = new Set(marks.filter((m) => m.id === id).map((m) => m.bar));
     const before = (cell) => notes[notes.findIndex((r) => r.start === cell) - 1]?.start;
     for (let k = marks.length - 1; k >= 0; k--) if (marks[k].id === id && times.has(before(marks[k].bar))) marks.splice(k, 1);

@@ -462,6 +462,11 @@ body:has(header.scrolls:not(.away)) .passage.several > .card.held { top: var(--h
 .rule-link { white-space: nowrap; }
 .result { margin-bottom: 8px; }
 .result .rule-link { margin-left: 12px; font-size: 0.95rem; }
+.result button strong ~ strong { margin-top: 10px; }
+.result .rules { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 0 12px; font-size: 0.95rem; }
+.result .rules .rule-link { margin-left: 0; }
+.unusual { margin-bottom: 16px; }
+.unusual summary { cursor: pointer; padding: 6px 0; color: var(--accent); }
 #source-text h1 { margin-top: 18px; }
 #source-text img { display: block; max-width: 100%; margin: 14px 0; border-radius: 4px; }
 :root[data-theme='dark'] #source-text img { filter: invert(0.88); }
