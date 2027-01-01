@@ -430,6 +430,8 @@ th:last-child, td:last-child { padding-right: 0; }
 }
 .chant-head.found { stroke: var(--good); stroke-width: 0; }
 @keyframes found-flash { 50% { stroke-width: 4px; } }
+.question > button { margin-top: 10px; }
+.question > .hear { display: block; }
 /* Several questions for one score: one at a time, and the score stays in view. */
 .question-steps { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .question-steps button { min-width: 44px; min-height: 36px; font-size: 1.25rem; line-height: 1; }

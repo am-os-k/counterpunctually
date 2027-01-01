@@ -200,13 +200,15 @@ test('in the fugue in E minor the voices run in octaves exactly from the first t
   }
 });
 
-test('in Bach’s “Allein Gott” the bass plays its opening again where the question says', () => {
-  const [{ voices, passages }] = pages['species3-real'].pieces, piece = readPiece(voices), line = lineOf(piece, 'second');
-  const { any, colour } = passages.flatMap((p) => p.questions).find((q) => /same melody again/.test(q.ask));
-  const [begin, end] = colour.second[0].split('-').map(Number), again = line.filter((x) => x.place >= begin && x.place <= end);
-  const at = line.findIndex((x) => x.place === 1.1875), opening = line.slice(at, at + again.length);
-  assert.deepEqual(again.map((x) => [x.n.step + 2, x.length]), opening.map((x) => [x.n.step, x.length]));
-  assert.ok(any.map(Number).every((p) => again.some((x) => x.place === p)));
+test('in Bach’s “Allein Gott” the first notes of the beats make five sixths in a row, and the lowest notes climb by half steps', () => {
+  const [{ voices, passages }] = pages['species3-real'].pieces, piece = readPiece(voices);
+  const [sixths, climb] = passages.flatMap((p) => p.questions).filter((q) => q.hear);
+  const intervals = sixths.hear.places.map((place) => interval(...placesAt(piece, momentOf(place)).map((i) => piece.answer[i]).reverse()).label);
+  assert.deepEqual(intervals.map((label) => (label.slice(1) - 1) % 7 + 1), [3, 6, 6, 6, 6, 6]);
+  assert.deepEqual(sixths.all, sixths.hear.places.slice(1));
+  const midi = climb.all.map((place) => piece.answer[placesAt(piece, momentOf(place))[1]].midi);
+  assert.deepEqual(midi, midi.map((_, k) => midi[0] + k));
+  assert.deepEqual(climb.all, climb.hear.places);
 });
 
 test('in Pergolesi the questions about held dissonances between the singers have all the right answers, and no others', () => {

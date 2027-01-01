@@ -29645,7 +29645,7 @@
     {
      "title": "Allein Gott in der Höh sei Ehr, BWV 711",
      "translation": "“To God alone on high be glory.”",
-     "about": "A chorale prelude for two voices. The bass plays alone at first, and the tune enters in bar 6. Here is the first part, 22 bars, which Bach has played twice. The bass mostly has four notes to a beat, while the tune takes a beat or two for each note. Listen to the whole section, then look at three places.",
+     "about": "A chorale prelude for two voices. The bass plays alone at first, and the tune enters in bar 6. Here is the first part, 22 bars, which Bach has played twice. The bass mostly has four notes to a beat, while the tune takes a beat or two for each note. Listen to the whole section, then look at two places.",
      "signature": 1,
      "voices": {
       "first": "r:q | r:h. | r:h. | r:h. | r:h. | r:h. | r:q r:q G4:e A4:e | B4:h C5:q | D5:h C5:q | B4:q A4:q. B4:s C5:s | B4:h.~ | B4:h.~ | B4:h.~ | B4:h r:q | r:h. | r:q r:q B4:q | B4:q A4:q B4:q | C5:q B4:q A4:q | G4:e. A4:s A4:q.^ G4:s A4:s | G4:h.~ | G4:h.~ | G4:h.~ | G4:h r:q",
@@ -29658,82 +29658,96 @@
      "passages": [
       {
        "bars": [
-        7,
-        10
-       ],
-       "questions": [
-        {
-         "ask": "Listen to the bass against the tune. In bar 7, on one of the three beats the first bass note clashes with the tune. Find it.",
-         "all": [
-          "8.5"
-         ],
-         "why": "C in the tune over F sharp in the bass is a diminished fifth, on a beat. In your third species the first note of a beat had to be consonant. Bach allows the clash here and settles it soon after: in the next bar the tune rises to D and makes a sixth with the F sharp."
-        },
-        {
-         "ask": "In bar 9, three notes of the bass clash with the tune. Find all three.",
-         "all": [
-          "10.125",
-          "10.3125",
-          "10.4375"
-         ],
-         "why": "F sharp and G are reached by a leap, which your third species did not allow, and then move on by step. Only the E is a plain passing note, going down from F sharp to D.",
-         "entering": {
-          "10.125": "second",
-          "10.3125": "second",
-          "10.4375": "second"
-         }
-        }
-       ]
-      },
-      {
-       "bars": [
-        12,
-        16
-       ],
-       "questions": [
-        {
-         "ask": "At the beginning of the piece the bass played alone. In these bars it plays the same melody again, a third lower. Compare them, and click the note where it begins again.",
-         "any": [
-          "14",
-          "13.6875"
-         ],
-         "voices": [
-          "second"
-         ],
-         "entering": {
-          "14": "second",
-          "13.6875": "second"
-         },
-         "colour": {
-          "second": [
-           "13.6875-16.6875"
-          ]
-         },
-         "why": "In bar 13, while the tune holds its last long note. From there the bass follows its own opening note for note for three bars. The note just before the bar line belongs to it too. So the bass is more than a filling: it has a melody of its own, and that frames the lines of the hymn."
-        }
-       ]
-      },
-      {
-       "bars": [
-        16,
+        17,
         18
        ],
        "questions": [
         {
-         "ask": "The first note of each beat is consonant all through bars 16 and 17. Between the beats in bar 16, four notes of the bass clash with the tune. Find all four.",
+         "ask": "A first species is hidden in here: take only the first bass note of each beat. There are six. Five of them make a sixth with the tune, if you leave out the octave between them. Click those five.",
+         "all": [
+          "17.25",
+          "17.5",
+          "18",
+          "18.25",
+          "18.5"
+         ],
+         "voices": [
+          "first",
+          "second"
+         ],
+         "hear": {
+          "say": "Hear only those six with the tune",
+          "voice": "second",
+          "places": [
+           "17",
+           "17.25",
+           "17.5",
+           "18",
+           "18.25",
+           "18.5"
+          ]
+         },
+         "why": "Five sixths in a row, after a third on the first beat. The score says 13, which is a sixth and an octave. Tune and bass rise together and come down together: C, D, E, D, C under A, B, C, B, A. The fast notes only fill in that simple pair of lines, as they did in your third species."
+        },
+        {
+         "ask": "Now look between the beats. In bar 16, four notes of the bass clash with the tune. Find all four.",
          "all": [
           "17.125",
           "17.3125",
           "17.4375",
           "17.625"
          ],
-         "why": "Three of them are passing notes, reached and left by step in the same direction, as in your third species. The second one, G under the A, is reached by a leap from C. In both bars the first note of each beat makes a third or a sixth with the tune, if you leave out the octaves between them. That is what holds the running bass together.",
+         "why": "Three of them are passing notes, reached and left by step in the same direction, as in your third species. The second one, G under the A, is reached by a leap from C.",
          "entering": {
           "17.125": "second",
           "17.3125": "second",
           "17.4375": "second",
           "17.625": "second"
          }
+        }
+       ]
+      },
+      {
+       "bars": [
+        19,
+        20
+       ],
+       "questions": [
+        {
+         "ask": "Here the bass seems to jump around. But a second line is hidden in it, which climbs by half steps up to the first note of bar 19. It begins on the B at the start of bar 18. Click all six notes of the climb.",
+         "all": [
+          "19",
+          "19.25",
+          "19.375",
+          "19.5",
+          "19.625",
+          "20"
+         ],
+         "voices": [
+          "second"
+         ],
+         "entering": {
+          "19": "second",
+          "19.25": "second",
+          "19.375": "second",
+          "19.5": "second",
+          "19.625": "second",
+          "20": "second"
+         },
+         "hear": {
+          "say": "Hear only the climb with the tune",
+          "voice": "second",
+          "places": [
+           "19",
+           "19.25",
+           "19.375",
+           "19.5",
+           "19.625",
+           "20"
+          ],
+          "after": true
+         },
+         "why": "B, C, C sharp, D, D sharp, E. The notes between them stay higher, mostly on G. So one voice sounds like two: one that climbs and one that stays where it is."
         }
        ]
       }
@@ -29744,7 +29758,7 @@
    "closing": {
     "title": "What to take with you",
     "text": [
-     "The first notes of the beats carry the sound, and there Bach is almost as careful as your exercises. Between them he leaps about far more freely than you did, and fills the gaps with passing notes. That is why such a busy line can still sound settled."
+     "The first notes of the beats carry the sound, and there Bach is almost as careful as your exercises. Between them he leaps about far more freely than you did. But the leaps have a plan too: they can hide a second line. That is why such a busy bass can still sound settled."
     ]
    },
    "sources": [
