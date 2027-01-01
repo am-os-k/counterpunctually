@@ -42,6 +42,7 @@ function newSounds() {
 // swap: the line also stands on the other side of the cantus, an octave away, and a button plays that version. "swapBars" has the notes that are red there.
 // imitated: an imitation of your own as js/work-picture.js makes it, in place of the voices.
 // firstBar: the number of the first bar, for a passage from the middle of a piece.
+// uncounted: 1 when that piece starts with an upbeat, which is a bar in the notes but has no number.
 // onPick(moment): told where you clicked, for a question about the music. In imitation, answer(moments) then colours the notes that begin or are held over there and shows the intervals.
 // With voices written as in js/pieces.js it is real music for three or more free voices. There answer(moments, voices) colours those voices
 // only, a list for each moment, and shows the intervals at that moment. asked: such a passage has room for them from the start. clefs: those of the whole piece, for a passage. turns: { second: { 9: "treble" } }, the bars where a voice changes its clef.
@@ -49,7 +50,7 @@ function newSounds() {
 // listen: a word beside the triangle, for a question by ear. transport (play, pause and stop) can then stand elsewhere.
 // Returns { node, draw, play, toggle, transport, controls, answer, clear, score, clefs }. Call draw() once the node is on the page.
 // The play button starts at the beginning. A click on a note lets you hear all voices at that moment, and the triangle above it plays from there. The speed and the sound appear once you use the example.
-export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, imitated, asked, excerpt, clefs, turns, pickVoices = null, speed: own, listen = '', onPick = () => {} }) {
+export function makeExample({ notes, slots, rhythm, start, tied, struck = [], signature = 0, cantus = null, below = false, bars = [], labels = true, side = null, voices, wrong, trio: species, moving, divided, held = [], leads, part, canon, fugue, final, figures, key, time, upbeat, only, swap, swapBars = [], firstBar = 1, uncounted = 0, imitated, asked, excerpt, clefs, turns, pickVoices = null, speed: own, listen = '', onPick = () => {} }) {
   const hymn = figures && harmony.makeExercise({ voices, figures, key, time, upbeat, signature, write: only ?? Object.keys(voices), only, part, whole: true });
   const pair = imitated ?? (!figures && voices && typeof Object.values(voices)[0] === 'string' && (voices.upper !== undefined || fugue) && imitation.makeExercise({ voices, leads, signature, part, excerpt, whole: true, ...(canon && { canon: { loose: true, ...canon } }), ...(fugue && { fugue }), ...(final && { final }) }));
   const piece = !pair && typeof voices?.first === 'string' && !hymn && pieces.readPiece(voices);
@@ -77,7 +78,8 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   const all = line.filter(Boolean), steps = all.map((n) => n.step);
   // In imitation only the notes of the mistake are red, not the whole bar.
   const pickup = piece && firstBar === 1 && piece.measures[1] < piece.measures[2] - piece.measures[1];
-  const numberOf = (bar) => bar + (hymn?.begin || pickup ? 0 : firstBar); // an upbeat is bar 0
+  const firstNumber = firstBar > 1 ? firstBar - uncounted : 1;
+  const numberOf = (bar) => bar + (hymn?.begin || pickup ? 0 : firstNumber); // an upbeat is bar 0
   const faults = (pair || hymn) && ['mistakes', 'weak'].flatMap((level) => (pair ? imitation : harmony).check(pair || hymn, line)[level]).filter((m) => bars.includes(numberOf(places[m.bar].bar)));
   const bad = (i) => pair || hymn ? faults.some((m) => m.places.includes(i)) : bars.includes(places[i].bar + 1) && (wrong ?? names).includes(names[places[i].voice]);
   // The notes that sound together at this moment.
@@ -144,7 +146,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   const lead = free ? newPlaces(places.length, startOf) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
 
   const draw = () => score.draw({
-    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm || pair || piece), aligned: Boolean(part && (pair || piece)), firstBar, tight: Boolean(fugue?.alone),
+    line, cantus: given, signature, slots: places, ties, mixed: Boolean(rhythm || pair || piece), aligned: Boolean(part && (pair || piece)), firstBar: firstNumber, tight: Boolean(fugue?.alone),
     range: [all[steps.indexOf(Math.min(...steps))], all[steps.indexOf(Math.max(...steps))]],
     above: !below,
     clefs: { line: bestClef(all), cantus: given && bestClef(given) },

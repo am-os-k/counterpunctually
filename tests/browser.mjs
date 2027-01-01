@@ -56,7 +56,25 @@ const MOVED = { 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas', 'lesso
   'cantus-firmus': '#cantus', 'first-species/': '#species1' };
 const at = (page, address) => page.waitForURL(home + address, { timeout: 10000 });
 
+const REAL = Object.entries(JSON.parse(readFileSync(join(ROOT, 'content/en/lessons.json'))).pages).filter(([, page]) => (page.pieces ?? page.duets)?.some((work) => work.passages?.length)).map(([id]) => id);
+
 try {
+  await step('in real music the numbers over the score are the bars that the heading names', async () => {
+    const { context, page } = await open({ viewport: { width: 1280, height: 800 } });
+    let compared = 0;
+    for (const id of REAL) {
+      await page.goto(`${home}lesson.html?id=${id}`);
+      await page.waitForFunction(() => document.querySelector('.passage') && [...document.querySelectorAll('.passage')].every((one) => one.querySelector('.bar-number')));
+      const passages = await page.locator('.passage').evaluateAll((all) => all.map((one) => [one.textContent.match(/Bars (\d+) to (\d+)/)?.slice(1).map(Number), [...one.querySelectorAll('.bar-number')].map((n) => n.textContent).filter((n) => !n.includes('/')).map(Number)]));
+      for (const [bars, numbers] of passages) {
+        if (!bars) continue; // a piece that is shown once, as a whole
+        assert.deepEqual(numbers, Array.from({ length: bars[1] - bars[0] + 1 }, (_, i) => bars[0] + i), `${id}, bars ${bars.join(' to ')}`);
+        compared++;
+      }
+    }
+    assert.ok(compared > 30, `only ${compared} passages compared`);
+    await context.close();
+  });
   for (const [name, options] of [['computer', { viewport: { width: 1280, height: 800 } }], ['phone', PHONE]]) {
     await step(`every page opens, ${name}`, async () => {
       const { context, page } = await open(options);

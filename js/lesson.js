@@ -269,7 +269,7 @@ function pieceSections(works, help) {
     const piece = readPiece(voicesHere);
     const example = makeExample({
       voices: voicesHere, leads: work.leads, signature: work.signature,
-      part: true, excerpt: true, labels: false, asked: true, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from, speed: pieceSpeed(page.id, work),
+      part: true, excerpt: true, labels: false, asked: true, pickVoices: Array.isArray(work.pickVoices) ? work.pickVoices : work.pickVoices && ui.satb, clefs: whole.clefs, turns: work.turns, firstBar: from, uncounted: upbeat(work), speed: pieceSpeed(page.id, work),
       onPick: ({ bar, at, voice }) => asked.pick(at < 1 ? String(from + bar + at) : `${from + bar}+${at}`, voice),
     });
     examples.push(example);
