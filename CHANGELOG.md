@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.80.0 (2 January 2027)
+
+- Three paths through the course: Read and listen, Short and Full, chosen on the first page, and "I already know the theory". Nothing is locked, and switching keeps what you have done.
+- The first page shows where you are and what is left of that section. Everything else is under All sections, where finished sections open too.
+- Two voices and the cantus firmus on the full path: three mistakes per section, one line to find dissonances in, and 12 short questions on intervals and motions instead of 32. The rest is still there.
+- "One more" beside "Next", wherever there is more of the same kind.
+- The questions after the ideas can be skipped.
+- At the end of a section: do what the short path left out, or an extra pass. At the end of a path, a window offers what comes next.
+
 ## 0.79.0 (2 January 2027)
 
 - Three stages: the version on GitHub Pages is now the alpha (red). The main site and its beta (orange, under /beta/) can be published together to bunny.net, each from its own branch.

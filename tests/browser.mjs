@@ -33,6 +33,8 @@ const browser = await openBrowser();
 const problems = [];
 async function open(options) {
   const context = await browser.newContext(options);
+  // The checks walk the whole course, so they choose the full path. The paths are checked in tests/paths.mjs.
+  await context.addInitScript(() => { try { if (!localStorage.getItem('cc.path')) localStorage.setItem('cc.path', '"full"'); } catch {} });
   context.on('request', (r) => { if (!r.url().startsWith(home) && !/^(blob|data):/.test(r.url())) problems.push('outside request: ' + r.url()); });
   context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack); });
   const page = await context.newPage();
@@ -80,7 +82,7 @@ try {
       const { context, page } = await open(options);
       for (const path of PAGES) {
         await page.goto(home + path);
-        await ready(page);
+        await ready(page).catch((error) => { console.log("STUCK at", path, problems); throw error; });
         const wide = await page.evaluate(() => document.documentElement.scrollWidth) - page.viewportSize().width; // on a phone innerWidth grows along
         assert.ok(wide <= 0, `${path || 'index.html'} is ${wide} pixels too wide`);
       }
@@ -120,6 +122,8 @@ try {
     const { context, page } = await open(PHONE);
     await page.goto(home);
     await ready(page);
+    assert.ok(!(await page.isVisible('#part-cantus .step')), 'all sections are folded');
+    await page.click('#all-sections > summary');
     await page.waitForSelector('#part-cantus[open] .step');
     assert.ok(!(await page.isVisible('#species1 > summary')));
     await page.click('#part-two > summary');
@@ -136,6 +140,42 @@ try {
     await page.evaluate(() => scrollTo(0, 300));
     await page.waitForFunction(() => !document.querySelector('header').classList.contains('away'));
     assert.equal(await away(), false);
+    await context.close();
+  });
+
+  await step('the path you choose decides what comes next, and a section ends with an offer of more', async () => {
+    const { context, page } = await open({ ...PHONE, serviceWorkers: 'block' });
+    await page.addInitScript(() => localStorage.getItem('cc.path') === '"full"' && !localStorage.getItem('test.chose') && localStorage.removeItem('cc.path'));
+    await page.goto(home);
+    await ready(page);
+    assert.equal(await page.getAttribute('.choose .choice:nth-of-type(2)', 'aria-pressed'), 'true', 'short is offered');
+    await page.evaluate(() => localStorage.setItem('test.chose', '1'));
+    await page.click('.choose button.start');
+    await at(page, 'cantus-firmus/ideas');
+    await page.click('.questions .skip');
+    await at(page, 'cantus-firmus/even');
+    const finish = (ids) => page.evaluate((list) => list.forEach((id) => localStorage.setItem('cc.done.' + id, 'true')), ids);
+    await finish(['cantus-even', 'cantus-home', 'cantus-leaps', 'cantus-shape', 'cantus-rules', 'leaps-1']);
+    await page.goto(home);
+    await ready(page);
+    assert.match(await page.textContent('.now'), /step 4 of 5.*Practice/);
+    const buttons = () => page.evaluate(async () => {
+      const course = await import(new URL('js/content.js', document.baseURI));
+      return course.onward(course.byId('own-5')).map((part) => part.textContent);
+    });
+    await finish(['own-1', 'own-5']);
+    await page.reload();
+    await ready(page);
+    assert.ok((await buttons()).includes('Do the rest of this section'));
+    // The last of the path asks once what is next.
+    const all = await page.evaluate(async () => (await import(new URL('js/content.js', document.baseURI))).path.map((e) => e.id));
+    await finish(all);
+    await page.reload();
+    await page.waitForSelector('#dialog[open]');
+    await page.click('#dialog-body button.main');
+    await ready(page);
+    assert.match(await page.textContent('.path-now'), /Full path/);
+    assert.ok(!(await page.isVisible('#dialog[open]')));
     await context.close();
   });
 
@@ -249,7 +289,7 @@ try {
       };
       for (const exercise of ['trio-d-lower', 'trio2-d-middle', 'trio3-d-lower', 'trio4-d-upper', 'trio5-d-upper', 'quartet-d-third', 'quartet3-d-fourth-second', 'quartet5-d-first-second', 'imitation-fux-octave', 'fugue2-fux-d-3', 'fugue3-fux-f-3', 'fugue4-fux-f-3', 'swap-fux-d-above', 'swap-by-beethoven-c-below', 'figured-chorale-248-5', 'figured-one-330-1', 'figured2-chorale-80-4', 'middle-chorale-292-3', 'bass-alone-138-1', 'bass-chorale-31-3', 'fux-d-above', 'fux5-d-above', 'own-1']) {
         await page.goto(home + 'exercise.html?exercise=' + exercise);
-        await ready(page);
+        await ready(page).catch((error) => { console.log("STUCK at", path, problems); throw error; });
         await page.waitForSelector('#score svg');
         await visible('#show-top', '#play', '#options summary', '#score svg', '#panel', '#fold', '#to-before', '#to-after', '#next', '#piano');
         await page.tap('#fold');
@@ -308,7 +348,7 @@ try {
       const chosen = () => page.evaluate(() => [document.querySelector('#panel h2').textContent.trim(), localStorage.getItem('cc.lines.' + JSON.parse(localStorage.getItem('cc.last')))]);
       for (const exercise of ['fux-d-above', 'fux2-d-above', 'fux5-d-above', 'trio-d-lower']) {
         await page.goto(home + 'exercise.html?exercise=' + exercise);
-        await ready(page);
+        await ready(page).catch((error) => { console.log("STUCK at", path, problems); throw error; });
         await page.waitForSelector('#score svg');
         const wide = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.edit button')].map((b) => b.getBoundingClientRect().right)));
         assert.ok(wide <= viewport.width, `the buttons of ${exercise} end at ${wide} of ${viewport.width}`);

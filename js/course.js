@@ -1,10 +1,10 @@
 // The first page: a Continue button, and the whole course in parts that open and close, with what you have done.
 
-import { $, store, el, link, addressOf, pageAddress, loadHtml, startPage } from './page.js';
+import { $, store, el, link, addressOf, pageAddress, loadHtml, openDialog, startPage } from './page.js';
 import { works } from './works.js';
 import { CHANNEL, COMPOSE } from './build.js';
 import { compositions } from './composition.js';
-import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, titleOf, stepOf, counted, isFinished, finishedSubjects, REVIEW_NEEDS, t } from './content.js';
+import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, beginOf, stepOf, counted, isFinished, finishedSubjects, REVIEW_NEEDS, chosenPath, PATHS, passOffer, t } from './content.js';
 
 const BETA = 'beta/'; // beside the main site, see tools/build.mjs
 
@@ -15,28 +15,54 @@ document.title = `${ui.appName}: ${ui.subtitle}`;
 const last = byId(store.get('last', ''));
 // The main site and its beta share progress, so what you opened last can be something that isn't here.
 const known = inOrder.includes(last);
-const started = known || path.some(isDone);
+const started = known || inOrder.some(isDone);
 const way = known ? pathOf(stepOf(last).subject.branch) : path;
-const onPath = way.includes(last) ? last : known ? stepOf(last).items[0] : path[0];
-const isOpen = (e) => !e.groups && !isDone(e); // the page for further practice is never "done"
-const next = started ? way.slice(way.indexOf(onPath)).find(isOpen) ?? path.find(isOpen) ?? last : path[0];
+const from = way.includes(last) ? last : way.find((e) => known && stepOf(e).subject === stepOf(last).subject) ?? way[0];
+// The page for further practice is never "done", and what is optional never holds you up.
+const isOpen = (e) => !e.groups && !isDone(e) && !stepOf(e).optional;
+const next = started ? way.slice(way.indexOf(from)).find(isOpen) ?? path.find(isOpen) ?? path[0] : path[0];
+
+// How much you want to do. A choice counts at once; for someone new, "Start" keeps what is chosen.
+function choice(withStart) {
+  const chosen = chosenPath();
+  const keep = (id, theory) => {
+    store.set('path', id);
+    store.set('knowsTheory', theory);
+  };
+  const box = el('input');
+  box.type = 'checkbox';
+  box.checked = store.get('knowsTheory', false);
+  box.onchange = () => { keep(chosenPath(), box.checked); location.reload(); };
+  const theory = el('label', 'theory', box, ' ' + ui.knowsTheory);
+  theory.hidden = chosen === 'read';
+  const options = PATHS.map((id) => {
+    const [title, about] = ui.paths[id];
+    const button = el('button', 'choice', el('strong', '', title), el('span', 'soft', about));
+    button.setAttribute('aria-pressed', id === chosen);
+    button.onclick = () => { keep(id, box.checked); location.reload(); };
+    return button;
+  });
+  let start = '';
+  if (withStart) {
+    start = el('button', 'main start', ui.start);
+    start.onclick = () => { keep(chosenPath(), box.checked); location.assign(addressOf(path[0])); };
+  }
+  return el('section', 'card part choose', el('h2', '', ui.pathQuestion), ...options, theory, start, el('p', 'soft', ui.pathNote));
+}
 
 const welcome = await loadHtml('welcome');
-const begin = link(addressOf(next), 'button main', started ? ui.continue : ui.start);
-const where = el('span', 'soft', started ? t('youAreHere', { subject: stepOf(next).subject.title, step: stepOf(next).title, item: titleOf(next) }) : '');
-const intro = el('div', 'welcome', ...welcome.childNodes,
-  el('p', '', link(pageAddress('about'), '', ui.about), ...(COMPOSE ? [' · ', link(pageAddress('compose'), '', ui.compose)] : []),
-    ...(works().length || (COMPOSE && compositions().length) ? [' · ', link(pageAddress('your-work'), '', ui.yourWork)] : [])),
-  el('p', 'where', begin, where),
-  CHANNEL === 'beta' ? el('p', 'soft', ui.betaNote + ' ', link('/', '', ui.toMainSite)) : '',
-  finishedSubjects().length < REVIEW_NEEDS ? '' : el('p', 'where', link(pageAddress('review'), 'button', ui.review), el('span', 'soft', ui.reviewAbout)));
+const links = el('p', '', link(pageAddress('about'), '', ui.about), ...(COMPOSE ? [' · ', link(pageAddress('compose'), '', ui.compose)] : []),
+  ...(works().length || (COMPOSE && compositions().length) ? [' · ', link(pageAddress('your-work'), '', ui.yourWork)] : []));
+const beta = CHANNEL === 'beta' ? el('p', 'soft', ui.betaNote + ' ', link('/', '', ui.toMainSite)) : '';
+const review = finishedSubjects().length < REVIEW_NEEDS ? '' : el('p', 'where', link(pageAddress('review'), 'button', ui.review), el('span', 'soft', ui.reviewAbout));
 
 function stepRow(step, i) {
-  const items = step.page ? step.groups.flatMap((g) => g.items) : step.items;
+  const items = step.page ? step.groups.flatMap((g) => g.items) : step.items.length ? step.items : step.all;
   const count = items.filter(isDone).length;
   const done = isStepDone(step);
-  return link(addressOf(step.items.find((e) => !isDone(e)) ?? step.items[0]), 'step' + (done ? ' done' : ''),
-    el('span', 'number', done ? '✓' : i + 1),
+  // A step that isn't on your path has no number, but you can always go there.
+  return link(addressOf(beginOf(step)), 'step' + (done ? ' done' : ''),
+    el('span', 'number', done ? '✓' : step.items.length ? i + 1 : '·'),
     el('span', '', el('strong', '', step.title), el('span', 'soft', step.about)),
     el('span', 'soft count', count && !done ? t('countDone', { count, all: items.length }) : ''));
 }
@@ -49,6 +75,15 @@ function progress(count, all, text) {
   meter.setAttribute('aria-hidden', 'true');
   return el('span', 'progress' + (count === all ? ' done' : ''), el('span', '', (count === all ? '✓ ' : '') + t(text, { count, all })), meter);
 }
+function stepRows(subject) {
+  let number = 0;
+  return subject.steps.map((step) => stepRow(step, step.items.length ? number++ : number));
+}
+// A finished subject offers another pass.
+const again = (subject) => {
+  const offer = isFinished(subject) && !subject.unfinished ? passOffer([subject], 'button') : [];
+  return offer.length ? [el('div', 'onward', ...offer)] : [];
+};
 const stepsProgress = (subject) => (subject.unfinished ? el('span', 'progress', ui.ideasOnly)
   : progress(counted(subject).filter(isStepDone).length, counted(subject).length, 'stepsDone'));
 
@@ -65,7 +100,7 @@ const later = (subject) => el('p', 'later', el('strong', '', subject.title), el(
 
 const subjectRow = (subject) => (subject.steps.length
   ? fold('subject', subject.id, [el('span', '', el('strong', '', numberOf(subject), subject.title), el('span', 'soft', aboutOf(subject))), stepsProgress(subject)],
-    ...subject.steps.map(stepRow))
+    ...stepRows(subject), ...again(subject))
   : later(subject));
 
 function partCard(id, list) {
@@ -80,7 +115,7 @@ function partCard(id, list) {
   // A part with a single subject shows its steps at once.
   if (list.length === 1) {
     const [subject] = list;
-    const steps = el('div', '', ...subject.steps.map(stepRow));
+    const steps = el('div', '', ...stepRows(subject), ...again(subject));
     steps.id = subject.id;
     return fold('card part', 'part-' + id, [el('span', '', title, el('span', 'soft', aboutOf(subject))), stepsProgress(subject)], steps);
   }
@@ -99,7 +134,71 @@ const branches = [...new Set(subjects.map((s) => s.branch).filter(Boolean))].map
   node.id = 'branch-' + id;
   return node;
 });
-$('#course').replaceChildren(intro, ...parts, ...main.filter((s) => !s.part).map(later), ...branches);
+const everything = [...parts, ...main.filter((s) => !s.part).map(later), ...branches];
+const subject = stepOf(next).subject;
+// The whole main path is done.
+const finished = main.filter((s) => counted(s).length && !s.unfinished).every(isFinished);
+
+// Where you are, with one button.
+function now() {
+  const step = stepOf(next), here = subject.steps.filter((s) => s.items.length && !s.page && !s.optional);
+  const done = step.items.filter(isDone).length;
+  return el('section', 'card part now',
+    el('p', 'soft', here.includes(step) ? t('stepOfAll', { subject: subject.title, number: here.indexOf(step) + 1, all: here.length }) : subject.title),
+    el('h2', '', step.title),
+    done && done < step.items.length ? el('p', 'soft', t('countDone', { count: done, all: step.items.length })) : '',
+    el('p', '', link(addressOf(next), 'button main', ui.continue)));
+}
+// The steps of this subject that are still to do, and what comes after.
+function section() {
+  const onWay = subject.steps.filter((s) => s.items.length && !s.page);
+  const rows = stepRows(subject);
+  const done = [], open = [];
+  for (const step of onWay) (isStepDone(step) ? done : open).push(step);
+  const row = (step) => {
+    const node = rows[subject.steps.indexOf(step)];
+    if (step === stepOf(next)) node.setAttribute('aria-current', 'step');
+    return node;
+  };
+  const after = path.map((e) => stepOf(e).subject).find((s) => main.indexOf(s) > main.indexOf(subject));
+  return el('section', 'card part section',
+    el('h2', '', numberOf(subject), subject.title),
+    done.length ? el('details', 'done-steps', el('summary', 'soft', t('stepsAreDone', { steps: done.map((s) => s.title).join(', ') })), ...done.map(row)) : '',
+    ...open.map(row),
+    after ? el('p', 'soft', t('afterThis', { title: after.title })) : '');
+}
+
+if (!started) {
+  $('#course').replaceChildren(el('div', 'welcome', ...welcome.childNodes, links, beta), choice(true),
+    fold('all-sections', 'all-sections', [el('strong', '', ui.allSections)], ...everything));
+} else {
+  const change = el('button', 'quiet', ui.pathChange);
+  const chooser = choice(false);
+  chooser.hidden = true;
+  change.onclick = () => { chooser.hidden = !chooser.hidden; };
+  const end = finished ? el('section', 'card part now', el('h2', '', t('pathDone', { path: ui.paths[chosenPath()][0] })), ...endOffer()) : null;
+  $('#course').replaceChildren(
+    el('p', 'path-now soft', t('pathNow', { path: ui.paths[chosenPath()][0] }), ' · ', change),
+    chooser,
+    end ?? now(),
+    ...(end || subject.unfinished ? [] : [section()]),
+    review,
+    fold('all-sections', 'all-sections', [el('strong', '', ui.allSections)], ...everything),
+    el('div', 'welcome', links, beta));
+}
+
+// At the end of a path: after the short one the full one, and after that a pass across all sections.
+function endOffer() {
+  if (chosenPath() === 'full') return [el('div', 'onward', ...passOffer(main.filter((s) => s.steps.length && !s.unfinished), 'button main'))];
+  const full = el('button', 'main', ui.doFull);
+  full.onclick = () => { store.set('path', 'full'); location.reload(); };
+  return [el('p', '', ui.pathDoneFull), full];
+}
+// Asked once, in a window of its own.
+if (finished && !store.get('offered.' + chosenPath())) {
+  store.set('offered.' + chosenPath(), true);
+  openDialog(el('h2', '', t('pathDone', { path: ui.paths[chosenPath()][0] })), ...endOffer());
+}
 
 // Opens the way to a place on this page, such as "#species2", and goes there.
 function reveal(place) {
@@ -111,7 +210,7 @@ function showHash() {
   reveal(place);
   place.scrollIntoView();
 }
-// The subject you are working on is open.
-reveal(document.getElementById(stepOf(next).subject.id));
+// In "All sections", the subject you are working on is open.
+for (let node = document.getElementById(subject.id); node && node.id !== 'all-sections'; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true;
 showHash();
 addEventListener('hashchange', showHash);

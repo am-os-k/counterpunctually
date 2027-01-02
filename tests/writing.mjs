@@ -36,6 +36,8 @@ let page;
 async function open(options) {
   await page?.context().close();
   const context = await browser.newContext(options);
+  // The checks walk the whole course, so they choose the full path.
+  await context.addInitScript(() => { try { if (!localStorage.getItem('cc.path')) localStorage.setItem('cc.path', '"full"'); } catch {} });
   context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(`${e.error().stack || e.error()} (${e.page()?.url()})`); });
   // Listens to what the app really plays: the loudest moment in the last 0.7 seconds of the file that the player is in.
   await context.addInitScript(() => {

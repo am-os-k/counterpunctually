@@ -61,7 +61,8 @@ export function moveText(from, to, i) {
 
 // What comes after this exercise: the button itself stands beside Options, in every view. The rest is for the panel.
 export const isMain = (part) => part.matches('a.main');
+export const isMore = (part) => part.matches('a.more'); // "One more", which stands beside it
 export function farewell() {
-  const rest = onward(chosen).filter((part) => !isMain(part));
+  const rest = onward(chosen).filter((part) => !isMain(part) && !isMore(part));
   return rest.length ? [el('div', 'onward', ...rest)] : [];
 }

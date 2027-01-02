@@ -23,11 +23,23 @@
    {
     "id": "mistakes",
     "items": [
-     "find-repeat",
      "ending-1",
      "leaps-1",
-     "leaps-3",
      "shape-1"
+    ],
+    "short": [
+     "leaps-1"
+    ],
+    "more": [
+     "leaps-3",
+     "find-repeat",
+     "leaps-2",
+     "shape-2",
+     "home-1",
+     "home-2",
+     "find-outline",
+     "find-chord",
+     "find-down"
     ]
    },
    {
@@ -36,6 +48,9 @@
      "home-3",
      "shape-3",
      "own-1"
+    ],
+    "short": [
+     "own-1"
     ]
    },
    {
@@ -43,6 +58,9 @@
     "items": [
      "find-two",
      "find-three",
+     "own-5"
+    ],
+    "short": [
      "own-5"
     ]
    },
@@ -75,6 +93,8 @@
       "ending-3"
      ],
      "mistakes": [
+      "find-repeat",
+      "leaps-3",
       "home-1",
       "home-2",
       "leaps-2",
@@ -113,8 +133,10 @@
     "items": [
      "consonance-2",
      "motion-1",
-     "rules-1",
      "rules-2"
+    ],
+    "more": [
+     "rules-1"
     ]
    },
    {
@@ -122,9 +144,17 @@
     "items": [
      "pupil-1",
      "pupil-2",
+     "single-2"
+    ],
+    "short": [
+     "pupil-1"
+    ],
+    "more": [
+     "single-5",
      "pupil-3",
-     "single-2",
-     "single-5"
+     "single-4",
+     "single-10",
+     "single-1"
     ]
    },
    {
@@ -133,6 +163,9 @@
      "fux-d-above",
      "fux-e-below",
      "species1-own"
+    ],
+    "short": [
+     "fux-d-above"
     ]
    },
    {
@@ -141,6 +174,9 @@
      "mixed-1",
      "fux-g-above",
      "species1-own-test"
+    ],
+    "short": [
+     "fux-g-above"
     ]
    },
    {
@@ -184,6 +220,8 @@
       "find-1"
      ],
      "mistakes": [
+      "pupil-3",
+      "single-5",
       "single-1",
       "single-3",
       "single-4",
@@ -203,6 +241,9 @@
       "species1-albrechtsberger",
       "first-albrechtsberger-below",
       "first-albrechtsberger-above"
+     ],
+     "questions": [
+      "rules-1"
      ]
     }
    }
@@ -233,6 +274,9 @@
     "id": "find",
     "items": [
      "species2-dissonances"
+    ],
+    "more": [
+     "species2-more-dissonances"
     ]
    },
    {
@@ -247,9 +291,16 @@
     "items": [
      "second-pupil",
      "second-1",
-     "second-3",
+     "second-3"
+    ],
+    "short": [
+     "second-pupil"
+    ],
+    "more": [
+     "second-6",
      "second-4",
-     "second-6"
+     "second-2",
+     "second-beethoven"
     ]
    },
    {
@@ -258,6 +309,9 @@
      "fux2-d-above",
      "fux2-e-below",
      "species2-own"
+    ],
+    "short": [
+     "fux2-d-above"
     ]
    },
    {
@@ -266,6 +320,9 @@
      "second-mixed-2",
      "fux2-g-above",
      "species2-own-test"
+    ],
+    "short": [
+     "fux2-g-above"
     ]
    },
    {
@@ -320,6 +377,8 @@
       "species2-more-hear-passing-notes"
      ],
      "mistakes": [
+      "second-4",
+      "second-6",
       "second-2",
       "second-5",
       "second-mixed-1",
@@ -368,6 +427,9 @@
     "id": "find",
     "items": [
      "species3-dissonances"
+    ],
+    "more": [
+     "species3-more-dissonances"
     ]
    },
    {
@@ -382,9 +444,15 @@
     "items": [
      "third-1",
      "third-3",
-     "third-4",
+     "third-4"
+    ],
+    "short": [
+     "third-3"
+    ],
+    "more": [
      "third-5",
-     "third-6"
+     "third-6",
+     "third-2"
     ]
    },
    {
@@ -393,6 +461,9 @@
      "fux3-d-above",
      "fux3-e-below",
      "species3-own"
+    ],
+    "short": [
+     "fux3-d-above"
     ]
    },
    {
@@ -401,6 +472,9 @@
      "third-mixed-2",
      "fux3-f-above",
      "species3-own-test"
+    ],
+    "short": [
+     "fux3-f-above"
     ]
    },
    {
@@ -452,6 +526,8 @@
       "species3-more-hear-dissonances"
      ],
      "mistakes": [
+      "third-5",
+      "third-6",
       "third-2",
       "third-mixed-1",
       "third-mixed-3",
@@ -498,6 +574,9 @@
     "id": "find",
     "items": [
      "species4-dissonances"
+    ],
+    "more": [
+     "species4-more-dissonances"
     ]
    },
    {
@@ -510,11 +589,17 @@
    {
     "id": "mistakes",
     "items": [
-     "fourth-1",
-     "fourth-2",
      "fourth-3",
-     "fourth-4",
-     "fourth-5"
+     "fourth-1",
+     "fourth-2"
+    ],
+    "short": [
+     "fourth-2"
+    ],
+    "more": [
+     "fourth-beethoven",
+     "fourth-5",
+     "fourth-4"
     ]
    },
    {
@@ -523,6 +608,9 @@
      "fux4-d-above",
      "fux4-e-below",
      "species4-own"
+    ],
+    "short": [
+     "fux4-d-above"
     ]
    },
    {
@@ -531,6 +619,9 @@
      "fourth-mixed-2",
      "fux4-f-above",
      "species4-own-test"
+    ],
+    "short": [
+     "fux4-f-above"
     ]
    },
    {
@@ -573,6 +664,8 @@
       "species4-more-hear-suspension"
      ],
      "mistakes": [
+      "fourth-4",
+      "fourth-5",
       "fourth-6",
       "fourth-mixed-1",
       "fourth-mixed-3",
@@ -621,10 +714,16 @@
     "id": "mistakes",
     "items": [
      "fifth-pupil",
-     "fifth-1",
      "fifth-2",
-     "fifth-3",
      "fifth-4"
+    ],
+    "short": [
+     "fifth-pupil"
+    ],
+    "more": [
+     "fifth-1",
+     "fifth-3",
+     "fifth-7"
     ]
    },
    {
@@ -633,6 +732,9 @@
      "fux5-d-above",
      "fux5-e-below",
      "species5-own"
+    ],
+    "short": [
+     "fux5-d-above"
     ]
    },
    {
@@ -641,6 +743,9 @@
      "fifth-mixed-2",
      "fux5-f-above",
      "species5-own-test"
+    ],
+    "short": [
+     "fux5-f-above"
     ]
    },
    {
@@ -677,6 +782,8 @@
       "species5-more-hear-release"
      ],
      "mistakes": [
+      "fifth-1",
+      "fifth-3",
       "fifth-5",
       "fifth-mixed-1",
       "fifth-mixed-3",
@@ -1644,13 +1751,13 @@
     ]
    },
    {
-     "id": "real",
-     "optional": true,
-     "items": [
-      "quartet4-real"
-     ]
-    },
-    {
+    "id": "real",
+    "optional": true,
+    "items": [
+     "quartet4-real"
+    ]
+   },
+   {
     "id": "more",
     "page": "quartet4-more",
     "groups": {

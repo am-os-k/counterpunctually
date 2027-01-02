@@ -10,7 +10,7 @@ import {
   mixed, isFree, tied, looking, LAST, repaired, passed, isFull, several, blocked, isRest, isGiven, trio, inChorale, piece, freeVoices, isOpen, isEnded, barsWritten,
 } from './open.js';
 import { activeBar, hasOwnNotes, lengthHere, cellHere, tieHere, withDot } from './line.js';
-import { isMain } from './parts.js';
+import { isMain, isMore } from './parts.js';
 import { swapTask } from './swapping.js';
 import { fugueTask, canonTask, imitationTask } from './pair.js';
 import { drawScore, staffNames } from './picture.js';
@@ -102,12 +102,13 @@ export function drawControls() {
   $('#to-after').disabled = state.selected >= LAST();
   $('#clear').hidden = Boolean(drill);
   $('#revert').hidden = reading || !repaired();
-  const ahead = (passed() && !looking()) || state.lost ? onward(chosen).find(isMain) : null;
+  const after = (passed() && !looking()) || state.lost ? onward(chosen) : [];
+  const ahead = after.find(isMain), more = after.find(isMore);
   if (ahead && (narrow.matches || sideways.matches)) {
     ahead.setAttribute('aria-label', ahead.textContent);
     ahead.textContent = ahead.dataset.short ?? t('nextItem');
   }
-  $('#ahead').replaceChildren(ahead ?? '');
+  $('#ahead').replaceChildren(ahead ?? '', ahead ? more ?? '' : '');
   $('#ends').hidden = !isOpen;
   $('#end').hidden = isEnded();
   $('#end').disabled = Boolean(blocked()) || barsWritten() < 3;

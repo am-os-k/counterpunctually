@@ -146,7 +146,7 @@ const PARTS = {
 function ideaOf({ card, question }) {
   if (card.type === 'mistake') return { name: words.reasons[card.mark], at: ruleLink(card.mark, question.data) };
   const subject = card.sources[0].subject;
-  const rules = subject.steps.find((s) => s.id === 'examples')?.items.at(-1);
+  const rules = subject.steps.find((s) => s.id === 'examples')?.all.at(-1);
   const at = rules && link(addressOf(rules), 'rule-link', ui.seeRule);
   return { name: card.type === 'ear' ? lessons.quiz.titles[card.quiz] : t('reviewIdeaNote', { subject: subject.title }), at };
 }

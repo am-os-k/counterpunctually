@@ -2,7 +2,7 @@
 
 import { readPiece, stillSounds, beginsAt } from './pieces.js';
 import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, sourceOfAnswer, t } from './content.js';
+import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, sourceOfAnswer, chosenPath, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 import { chantCard } from './chant.js';
@@ -349,7 +349,14 @@ function questionCard({ ask, answers, right, why }, onRight) {
 
 function questions() {
   let open = page.questions.length;
-  return el('section', 'card questions', el('h2', '', ui.checkYourself), el('p', 'soft', ui.checkYourselfHelp),
+  // For who would rather go on: the page counts as read.
+  const skip = el('button', 'quiet skip', ui.skipQuestions);
+  skip.onclick = () => {
+    finish();
+    const on = $('#lesson .onward a.main') ?? $('#lesson .onward a');
+    if (on) location.assign(on.href);
+  };
+  return el('section', 'card questions', el('div', 'questions-head', el('h2', '', ui.checkYourself), skip), el('p', 'soft', ui.checkYourselfHelp),
     ...page.questions.map((q) => questionCard(q, () => {
       open--;
       if (!open) finish();
@@ -389,10 +396,10 @@ text?.querySelectorAll('[data-example]').forEach((place) => {
 });
 text?.querySelectorAll('[data-page]').forEach((a) => (a.href = addressOf(byId(a.dataset.page))));
 // Where rules follow from an idea, the page leads back to it.
-const reasons = page.rules && step.subject.steps[0].items.find((e) => e.ideas);
+const reasons = page.rules && step.subject.steps[0].all.find((e) => e.ideas);
 const next = el('div', 'onward', ...onward(page, page.compose ? 'button' : undefined)); // there the main button begins a piece
 // A page with examples counts as read when you go on from it. The ideas count when you have answered the questions.
-if (page.rules || page.list || page.studies || page.faulty || page.chants || page.duets || page.pieces) next.querySelector('a').addEventListener('click', () => markPassed(page.id));
+if (page.rules || page.list || page.studies || page.faulty || page.chants || page.duets || page.pieces || chosenPath() === 'read') next.querySelector('a')?.addEventListener('click', () => markPassed(page.id));
 $('#lesson').replaceChildren(
   el('h1', '', page.title), page.intro ? el('p', 'lead', page.intro) : '',
   reasons ? el('p', '', link(`${addressOf(reasons)}#${page.id}`, '', ui.whyThese)) : '',
@@ -401,7 +408,7 @@ $('#lesson').replaceChildren(
   ...(text ? text.childNodes : []),
   page.table ? table(page.table) : '',
   ...(page.rules ?? []).map(ruleSection),
-  ...(page.list ? step.items.filter((e) => e.rules).map(listSection) : []),
+  ...(page.list ? step.all.filter((e) => e.rules).map(listSection) : []),
   ...(page.compose ? composeSections(page, examples) : []),
   page.write ? ownSection() : '',
   ...studiesOf(page).map(studySection),

@@ -71,7 +71,7 @@ function draw() {
 await startPage(ui, () => left.length && !example.node.hidden && example.draw());
 document.title = titleOfPage(quiz);
 $('#title').textContent = titleOf(quiz);
-$('#mode-help').textContent = (stepOf(quiz).items[0] === quiz ? stepOf(quiz).about + ' ' : '') + (quiz.byEar ? text.byEarHelp + ' ' : '') + text.help;
+$('#mode-help').textContent = (stepOf(quiz).all[0] === quiz ? stepOf(quiz).about + ' ' : '') + (quiz.byEar ? text.byEarHelp + ' ' : '') + text.help;
 drawPath(quiz);
 draw();
 

@@ -417,6 +417,19 @@ th:last-child, td:last-child { padding-right: 0; }
 .work-name:hover { border-color: var(--edge); }
 .work-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
 .questions { padding: 18px 20px; margin-top: 34px; }
+.questions-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+/* The first page: the choice of path, where you are, and everything else folded away. */
+.choose .choice { display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 8px 0; }
+.choose .choice strong, .choose .choice span { display: block; }
+.choose .choice[aria-pressed='true'] { border: 2px solid var(--accent); padding: 9px 13px; }
+.choose .theory { display: block; margin: 12px 0; }
+.now p { margin: 6px 0; }
+.now .onward { margin: 12px 0 4px; }
+.section .step[aria-current] { background: var(--tint); }
+.done-steps > summary { cursor: pointer; padding: 8px 0; }
+.path-now { margin: 14px 0 0; }
+.all-sections > summary { cursor: pointer; padding: 12px 4px; }
+.pass-about { flex-basis: 100%; margin: 0; }
 .question { margin-top: 20px; }
 .question h3 { font-size: 1rem; margin: 0 0 8px; }
 .question p { margin: 8px 0 0 !important; }

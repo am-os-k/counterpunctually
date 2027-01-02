@@ -12,7 +12,7 @@ import * as species1 from './species1.js';
 import * as shorter from './shorter.js';
 import * as melody from './melody.js';
 
-const itemsOf = (subject) => subject.steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)]).filter(Boolean);
+const itemsOf = (subject) => subject.steps.flatMap((step) => [...step.all, ...step.groups.flatMap((g) => g.items)]).filter(Boolean);
 const two = (rules) => ({ cantus: { rules: melody, make: melody.makeMelody }, species1: { rules: species1, make: species1.makeExercise } }[rules] ?? { rules: shorter, make: shorter.makeExercise });
 // The answers that a note can be taken out of. With three or four voices, and in fifth species, there are none here.
 const NOTES = {

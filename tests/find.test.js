@@ -16,9 +16,9 @@ const NUMBERS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 
 const pages = Object.entries(lessons.pages).filter(([, page]) => page.find).map(([id, page]) => ({ id, ...page }));
 const lines = pages.flatMap((page) => page.find.map((line) => ({ ...line, page, e: byId(line.exercise), music: dissonancesIn(byId(line.exercise)) })));
 
-test('second, third and fourth species each have a short page and a longer one for further practice', () => {
+test('second, third and fourth species each have a page with one line and a longer one for further practice', () => {
   assert.deepEqual(pages.map(({ id }) => id), [2, 3, 4].flatMap((n) => [`species${n}-dissonances`, `species${n}-more-dissonances`]));
-  for (const { id, find } of pages) assert.equal(find.length, id.includes('more') ? 4 : 2);
+  for (const { id, find } of pages) assert.equal(find.length, id.includes('more') ? 5 : 1);
   assert.equal(new Set(lines.map((l) => l.exercise)).size, lines.length, 'no line twice');
 });
 

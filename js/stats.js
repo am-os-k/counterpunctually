@@ -92,7 +92,7 @@ function draw() {
   const seen = new Set();
   const row = (e, title) => { seen.add(e.id); return [title, String(total(days, 'open.' + e.id)), String(total(days, 'done.' + e.id))]; };
   const parts = subjects.filter((s) => s.steps.length).map((subject) => {
-    const rows = subject.steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)].map((e) => row(e, `${step.title}: ${titleOf(e)} (${e.id})`)));
+    const rows = subject.steps.flatMap((step) => [...step.all, ...step.groups.flatMap((g) => g.items)].map((e) => row(e, `${step.title}: ${titleOf(e)} (${e.id})`)));
     const used = rows.filter(([, opened, done]) => opened !== '0' || done !== '0');
     return el('section', 'card part', el('h2', '', subject.title), used.length ? table(['', 'Opened', 'Finished'], used) : '',
       used.length < rows.length ? el('p', 'soft', `Not opened in this period: ${rows.length - used.length} of ${rows.length}.`) : '');

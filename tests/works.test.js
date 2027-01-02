@@ -113,7 +113,7 @@ test('a new melody of every mode and length can be finished, and so can a second
 const RULES = { 1: species1, 2: shorter, 3: shorter, 4: shorter, 5: florid, trio, trio2, trio3, trio4, trio5, quartet, quartet2, quartet3: trio3, quartet4: trio4, quartet5: trio5 };
 
 test('every species has a piece of your own with and without help, for every number of voices', () => {
-  const kinds = (step) => subjects.flatMap((s) => s.steps.filter((x) => x.id === step).flatMap((x) => x.items.at(-1).compose?.kind ?? []));
+  const kinds = (step) => subjects.flatMap((s) => s.steps.filter((x) => x.id === step).flatMap((x) => x.all.at(-1).compose?.kind ?? []));
   assert.deepEqual(kinds('practice').map(String).sort(), [...Object.keys(RULES), ...Object.keys(OPEN)].sort());
   assert.deepEqual(kinds('test'), kinds('practice'));
 });

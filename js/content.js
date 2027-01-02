@@ -151,12 +151,17 @@ const find = (id) => everything.find((e) => e.id === id);
 // The course: subjects, each with six steps. The ones with a "branch" are beside the main path, and tools/build.mjs leaves out
 // the ones with "betaOnly" when it makes the live version. First species has one more, with questions, and the other species have one with questions by ear. A step is a row of items: pages to read, and exercises.
 // The last step, further practice, is one page that lists its exercises in groups.
+//
+// A step has "all" its items, and "items": the ones on the way through the course that you chose (see chosenPath below).
+// course.json lists under "items" what the full path asks for, under "short" what the short one keeps of them, and under
+// "more" what comes first after "One more".
+export const isDone = (e) => store.get('done.' + e.id, false);
 export const subjects = course.map((subject) => {
   const text = lessons.subjects[subject.id];
   const made = { ...subject, ...text };
   made.steps = (subject.steps ?? []).map((step) => ({
     ...step, subject: made, title: text.names?.[step.id] ?? lessons.steps[step.id], about: text.steps[step.id],
-    items: (step.items ?? [step.page]).map(find),
+    all: (step.items ?? [step.page]).map(find),
     groups: Object.entries(step.groups ?? {}).map(([id, items]) => {
       const first = find(items[0]);
       const all = first.reading && first.write ? [first, ...onMelodies[first.write]] : items.map(find); // that page brings its own exercises
@@ -168,7 +173,36 @@ export const subjects = course.map((subject) => {
   return made;
 });
 export const steps = subjects.flatMap((subject) => subject.steps);
-const placed = new Map(steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)].map((e) => [e, step])));
+const itemsOf = (step) => [...step.all, ...step.groups.flatMap((g) => g.items)];
+const placed = new Map(steps.flatMap((step) => itemsOf(step).map((e) => [e, step])));
+
+// How much of the course you chose on the first page: 'read' (ideas, rules and real music), 'short' (a few exercises
+// as well) or 'full'. With "knowsTheory" the ideas and rules stay away from your way. Nothing is ever locked.
+export const PATHS = ['read', 'short', 'full'];
+const begun = [...placed.keys()].some(isDone);
+export const chosenPath = () => store.get('path') ?? (begun ? 'full' : 'short');
+export const knowsTheory = () => chosenPath() !== 'read' && store.get('knowsTheory', false);
+// Someone new who finishes something without having chosen keeps the short path, which is the one that was offered.
+if (!begun && !store.get('path')) {
+  globalThis.addEventListener?.('cc-changed', (e) => {
+    if (e.detail.key.startsWith('done.') && !store.get('path')) store.set('path', 'short');
+  });
+}
+const READING = ['ideas', 'examples'], ALWAYS = [...READING, 'real', 'more'];
+function onWay(step) {
+  const way = chosenPath();
+  if (knowsTheory() && READING.includes(step.id)) return [];
+  if (ALWAYS.includes(step.id) || way === 'full') return step.all;
+  if (way === 'read') return [];
+  // A subject that has no choice of exercises yet gives one of each: the first mistake, the first line to write and,
+  // in the test, the line against an old melody.
+  if (!step.subject.steps.some((s) => s.short)) {
+    if (step.id === 'mistakes' || step.id === 'practice') return step.all.slice(0, 1);
+    return step.id === 'test' ? [step.all.at(-2) ?? step.all[0]] : [];
+  }
+  return step.all.filter((e) => step.short?.includes(e.id));
+}
+for (const step of steps) step.items = onWay(step);
 // A piece belongs to the page where you began it. One from a newer version can come from a page that isn't here.
 for (const e of pieces) {
   const step = placed.get(find(e.item));
@@ -181,18 +215,22 @@ export const byId = (id) => { const e = find(id); return placed.has(e) ? e : und
 // Each item has an address of its own: the one of its subject, and a name made from its id. Ids never change, so
 // addresses don't either. "species1-ideas" is first-species/ideas, and "second-4" is second-species/mistake-4.
 const nameOf = (id) => id.replace(/^(second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|canon|figured\d?|middle|bass)-(?=\d)/, 'mistake-').replace(/^(cantus|species\d|first|second|third|fourth|fifth|trio\d?|quartet\d?|imitation|fugue\d?|swap|figured\d?|middle|bass|canon)-/, '');
-for (const step of steps) for (const e of [...step.items, ...step.groups.flatMap((g) => g.items)]) e.address = e.mine ? 'exercise.html?exercise=' + e.id : `${step.subject.address}/${nameOf(e.id)}`; // only this device knows your own
+for (const step of steps) for (const e of itemsOf(step)) e.address = e.mine ? 'exercise.html?exercise=' + e.id : `${step.subject.address}/${nameOf(e.id)}`; // only this device knows your own
 
 // The path you follow with "Next": everything except the exercises for further practice. Each side branch has a path of its own.
 export const pathOf = (branch) => steps.filter((step) => step.subject.branch === branch).flatMap((step) => step.items);
 export const path = pathOf(undefined);
-export const inOrder = steps.flatMap((step) => [...step.items, ...step.groups.flatMap((g) => g.items)]);
+export const inOrder = steps.flatMap(itemsOf);
 
-export const isDone = (e) => store.get('done.' + e.id, false);
-export const isStepDone = (step) => !step.page && step.items.every(isDone);
+// Where a step begins: its first item that isn't done yet, also when it isn't on your way.
+export const beginOf = (step) => {
+  const list = step.items.length ? step.items : step.all;
+  return list.find((e) => !isDone(e)) ?? list[0];
+};
+export const isStepDone = (step) => !step.page && step.items.length > 0 && step.items.every(isDone);
 // A subject is finished when its steps are. Further practice is never finished, and "In real music" is optional, so neither counts.
-export const counted = (subject) => subject.steps.filter((step) => !step.page && step.id !== 'real');
-export const isFinished = (subject) => counted(subject).every(isStepDone);
+export const counted = (subject) => subject.steps.filter((step) => !step.page && step.id !== 'real' && step.items.length > 0);
+export const isFinished = (subject) => counted(subject).length > 0 && counted(subject).every(isStepDone);
 // The mixed review opens once this many are finished, on the main path.
 export const REVIEW_NEEDS = 2;
 export const finishedSubjects = () => subjects.filter((s) => !s.branch && s.steps.length > 0 && !s.unfinished && isFinished(s));
@@ -279,6 +317,90 @@ export function titleOf(e) {
 // Who wrote the answer of an exercise, and where it stands.
 export const sourceOfAnswer = (e) => (e.answerBy ? t(e.book ? 'answerByIn' : 'answerBy', e) : t('exerciseSource', e));
 
+// "One more": what there is of the same kind as the items of a step, besides the ones that the step asks for.
+const ALIKE = {
+  questions: ['questions'], find: ['find'], ear: ['ear'], mistakes: ['mistakes'],
+  practice: ['fill', 'write', 'fux', 'bellermann', 'masters', 'answers', 'one'],
+};
+export function extrasOf(step) {
+  if (!ALIKE[step.id]) return [];
+  const further = step.subject.steps.find((s) => s.page);
+  const groupIds = Object.keys(course.find((s) => s.id === step.subject.id).steps.find((s) => s.page)?.groups ?? {});
+  const alike = ALIKE[step.id].flatMap((id) => further?.groups[groupIds.indexOf(id)]?.items ?? []);
+  const list = [...step.all.filter((e) => !step.items.includes(e)), ...(step.more ?? []).map(find), ...alike];
+  return [...new Set(list)].filter((e) => !e.mine && !step.items.includes(e) && !e.studies && !e.list);
+}
+const mainStepsOf = (subject) => subject.steps.filter((s) => !s.page);
+
+// The button for one more, if there is one left to do.
+function oneMore(step, e) {
+  const other = extrasOf(step).find((x) => x !== e && !isDone(x));
+  if (!other) return [];
+  const node = link(addressOf(other), 'button more', ui.oneMore);
+  node.dataset.short = ui.oneMore;
+  return [node];
+}
+
+// Extra passes. A pass is a small set that is put together when you start it, from what you haven't done by then, and "Next"
+// leads through it. It is kept under "pass.<subject>", or "pass.all" for one across all sections.
+const PASS_SIZE = { questions: 1, find: 1, ear: 1, mistakes: 2, practice: 2 };
+const exerciseSteps = (subject) => mainStepsOf(subject).filter((s) => PASS_SIZE[s.id] || s.id === 'test');
+const shuffle = (list) => list.map((e) => [Math.random(), e]).sort((a, b) => a[0] - b[0]).map(([, e]) => e);
+
+// What the next pass through these subjects would be, or nothing. "rest": what your path left out of them.
+// "new": more of each kind. "repeat": when there is nothing new, some that you did before.
+export function passFor(list) {
+  const rest = list.length === 1 && chosenPath() !== 'full'
+    ? exerciseSteps(list[0]).flatMap((s) => s.all).filter((e) => !isDone(e)) : [];
+  if (rest.length) return { kind: 'rest', ids: rest.map((e) => e.id) };
+  const pick = (done) => Object.entries(PASS_SIZE).flatMap(([id, size]) => {
+    const all = [...new Set(list.flatMap((subject) => exerciseSteps(subject).filter((s) => s.id === id).flatMap((s) => [...s.all, ...extrasOf(s)])))].filter((e) => isDone(e) === done);
+    return (list.length > 1 || done ? shuffle(all) : all).slice(0, size);
+  });
+  const fresh = pick(false);
+  if (fresh.length) return { kind: 'new', ids: fresh.map((e) => e.id) };
+  const old = pick(true);
+  return old.length ? { kind: 'repeat', ids: old.map((e) => e.id) } : null;
+}
+
+// "2 mistakes, 2 lines to write"
+export function whatIsIn(ids) {
+  const kinds = ids.map((id) => {
+    const e = find(id), step = stepOf(e);
+    const home = mainStepsOf(step.subject).find((s) => s.all.includes(e) || extrasOf(s).includes(e)) ?? step;
+    return home.id === 'test' ? (e.changes || e.list ? 'mistakes' : 'practice') : home.id;
+  });
+  return Object.keys(PASS_SIZE).map((kind) => {
+    const count = kinds.filter((k) => k === kind).length;
+    return count ? t(count === 1 ? 'passOne' : 'passMany', { count, what: ui.passKinds[kind][count === 1 ? 0 : 1] }) : '';
+  }).filter(Boolean).join(', ');
+}
+
+// The button that starts a pass through one subject, or across all of them, with a line on what is in it.
+export function passOffer(list, className = 'button more') {
+  const pass = passFor(list);
+  if (!pass) return [];
+  const key = 'pass.' + (list.length === 1 ? list[0].id : 'all');
+  const n = (store.get(key)?.n ?? 0) + (pass.kind === 'rest' ? 0 : 1);
+  const label = pass.kind === 'rest' ? ui.passRest : pass.kind === 'repeat' ? ui.passRepeat : n === 1 ? ui.passSecond : ui.passAnother;
+  const node = link(addressOf(find(pass.ids[0])), className, label);
+  node.dataset.short = label;
+  node.addEventListener('click', () => store.set(key, { ids: pass.ids, n, repeat: pass.kind === 'repeat' }));
+  return [node, el('p', 'soft pass-about', (pass.kind === 'repeat' ? ui.passNothingNew + ' ' : '') + whatIsIn(pass.ids))];
+}
+
+// The pass that this item is part of, and what comes after it there. "next" is missing at its end.
+function inPass(e) {
+  for (const key of [stepOf(e).subject.id, 'all']) {
+    const pass = store.get('pass.' + key), at = pass?.ids.indexOf(e.id) ?? -1;
+    if (at < 0) continue;
+    const open = pass.ids.filter((id) => id !== e.id && byId(id) && !isDone(byId(id)));
+    if (pass.repeat) return { next: byId(pass.ids[at + 1]) };
+    if (open.length || at === pass.ids.length - 1) return { next: byId(open.find((id) => pass.ids.indexOf(id) > at) ?? open[0]) };
+  }
+  return null;
+}
+
 // What comes after this item, as a button. After the last step of a subject, a word about what you can do now.
 export function onward(e, className = 'button main') {
   if (e.next) { // the cantus firmus of a piece of your own: then come the other voices
@@ -290,22 +412,47 @@ export function onward(e, className = 'button main') {
   }
   if (e.piece) return onward(find(e.item), className);
   const step = stepOf(e), { branch } = step.subject;
-  const path = pathOf(branch), here = path.indexOf(e);
+  const path = pathOf(branch);
+  let here = path.indexOf(e);
+  const pass = inPass(e);
+  if (pass) {
+    if (pass.next) return [link(addressOf(pass.next), className, t('nextItem'))];
+    const after = steps.find((s) => s.items.length && s.subject.branch === branch && steps.indexOf(s) > steps.indexOf(step) && s.subject !== step.subject)?.subject;
+    return [
+      el('p', 'finished', ui.passDone),
+      after ? link(addressOf(after.steps.find((s) => s.items.length).items[0]), className, t('nextSubject', { title: after.title })) : link('./', className, t('toFirstPage')),
+      ...passOffer([step.subject]),
+    ];
+  }
   const list = step.groups.find((g) => g.page && g.page !== e && g.items.includes(e))?.page;
   if (list) {
     const back = link(addressOf(list) + (e.mine ? '#own-melodies' : ''), className, t(list.faulty ? 'backToLines' : 'backToMelodies'));
     back.dataset.short = t('backShort');
     return [back];
   }
-  if (here < 0) return [link(addressOf(byId(step.page)), className, t('backToMore'))]; // further practice
-  const next = path[here + 1];
+  // Off your way, but one of a step's own or one more of its kind: then on from where that step stands.
+  const home = here < 0 ? mainStepsOf(step.subject).find((s) => s.all.includes(e) || extrasOf(s).includes(e)) : step;
+  if (here < 0) {
+    if (!home) return [link(addressOf(byId(step.page)), className, t('backToMore'))]; // further practice
+    const order = steps.filter((s) => s.subject.branch === branch);
+    const before = order.slice(0, order.indexOf(home) + 1).flatMap((s) => s.items);
+    here = before.length - 1;
+    const rest = here < 0 ? [link(addressOf(path[0]), className, t('nextItem'))] : goOn(path[here], here);
+    return [...rest, ...oneMore(home, e)];
+  }
+  const last = !step.items.includes(path[here + 1]);
+  return [...goOn(e, here), ...(last ? oneMore(step, e) : [])];
+
+  function goOn(at, i) {
+  const step = stepOf(at);
+  const next = path[i + 1];
   const after = next && stepOf(next);
   if (after === step) return [link(addressOf(next), className, t('nextItem'))];
   if (after && after.id !== 'more' && !after.optional && after.subject === step.subject) return [link(addressOf(next), className, t('nextStep', { step: after.title }))];
-  if (!next && (step.subject.unfinished || branch)) return [link('./', className, t('toFirstPage'))];
+  if (!next) return [link('./', className, t('toFirstPage'))];
   if (step.page || step.subject.unfinished) return next ? [link(addressOf(next), className, t('nextSubject', { title: after.subject.title }))] : [];
   // The test is done.
-  const subject = steps.find((s) => s.id === 'ideas' && s.subject.branch === branch && steps.indexOf(s) > steps.indexOf(step))?.subject;
+  const subject = steps.find((s) => s.items.length && s.subject.branch === branch && s.subject !== step.subject && steps.indexOf(s) > steps.indexOf(step))?.subject;
   // Then there can be an optional step, and after it further practice.
   const extra = after?.optional && after.subject === step.subject ? after : null;
   const tested = step.optional ? step.subject.steps[step.subject.steps.indexOf(step) - 1] : step;
@@ -314,8 +461,10 @@ export function onward(e, className = 'button main') {
   return [
     finished ? el('p', 'finished', step.subject.done) : null,
     extra ? link(addressOf(next), className, t('nextStep', { step: extra.title })) : null,
-    subject ? link(addressOf(subject.steps[0].items[0]), main, t('nextSubject', { title: subject.title })) : null,
+    subject ? link(addressOf(subject.steps.find((s) => s.items.length).items[0]), main, t('nextSubject', { title: subject.title })) : null,
     link(addressOf(extra ? byId(step.subject.steps.at(-1).page) : next), subject ? 'button' : main, lessons.steps.more),
     !subject && branch ? link('./', 'button', t('toFirstPage')) : null,
+    ...(finished && isFinished(step.subject) ? passOffer([step.subject]) : []),
   ].filter(Boolean);
+  }
 }
