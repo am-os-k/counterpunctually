@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.78.0 (2 January 2027)
+
+- Two voices, third species, In real music: a second piece, the end of Scheidt’s “Da Jesus an dem Kreuze stund” (1624), before Bach’s “Allein Gott”. You follow a shape that keeps coming back, hear the first species under it, and find the dissonances. A short text at the end compares the two.
+- Remarks on your line are clearer, and you can ask what is unusual in the old answer.
+- The ideas and rules: where only a wrong example stood, a correct one by Fux now stands beside it, in first, second, fourth and fifth species for two voices and in fourth species for four.
+- Lines that go very low now stand in the bass clef, such as Fux’s Fig. 74 in fourth species.
+- Finished questions show one tick instead of two.
+
 ## 0.77.0 (2 January 2027)
 
 - Two voices, second, third and fourth species: a new step, Dissonances, where you find every dissonance in two lines by Fux, with four more lines under Further practice. If you had finished one of these species, it shows as unfinished until you do the new step.
@@ -7,7 +15,6 @@
 - Lassus’s “Beatus vir”: two new questions, on how far the upper voice copies the lower one and which note Lassus changed.
 - Palestrina, Byrd and Bach’s E minor fugue: the explanations say where the copy departs from the original, or where it has no clear end.
 - Bach’s “Allein Gott”: new questions. You find the simple line under the fast bass notes, and can hear it by itself with the tune, and a second line that climbs by half steps. The bar numbers over the score now match the text.
-- Two voices, third species, In real music: a second piece, the end of Scheidt’s “Da Jesus an dem Kreuze stund” (1624), before Bach’s “Allein Gott”. You follow a shape that keeps coming back, hear the first species under it, and find the dissonances.
 - “Alma Redemptoris Mater”: the question about the highest note is gone, since you had already found it as the home note.
 - A finished exercise still offers Fux’s answer, or the other teacher’s, when you come back to it.
 
