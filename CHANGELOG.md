@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.82.1 (2 January 2027)
+
+- Course texts no longer say “ours”, “we” or “our” about their own choices. They say that a bar or a mistake was added, or a note changed.
+- Second, third and fourth species start with the rule on how to begin.
+- Fourth species: a wrong example stands before Beethoven’s free bar.
+
 ## 0.82.0 (2 January 2027)
 
 - The More menu is gone. Syncing and saving have a page of their own, and About, What’s new, Send feedback and Install stand at the bottom of each page. On a phone a line about installing stands at the top.
