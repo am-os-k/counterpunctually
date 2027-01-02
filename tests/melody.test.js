@@ -132,4 +132,5 @@ test('whatever a violin can play is in the treble clef', () => {
   assert.equal(clef('G3 A3 B3 A3 G3'), 'treble');
   assert.equal(clef('F3 A3 B3 A3 G3'), 'bass');
   assert.equal(clef('F3 A4 D5 C5 B4'), 'treble', 'one low note doesn’t put a high voice in the bass clef');
+  assert.equal(clef('D3 D3 D4 D4 C4 C4 B3 B3 E4 E4 D4 D4 F4 F4 E4 E4 D4 D4 C#4 D4'), 'bass', 'Fux, Fig. 74: a low D is too far under the treble staff');
 });

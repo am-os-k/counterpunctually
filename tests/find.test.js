@@ -9,7 +9,8 @@ globalThis.fetch = async (path) => new Response(readFileSync(file(path)));
 const { lessons, byId, stepOf, inOrder, sourceOfAnswer } = await import('../js/content.js');
 const { dissonancesIn } = await import('../js/find.js');
 const { readPiece, placesAt, beginsAt } = await import('../js/pieces.js');
-const { interval } = await import('../js/music.js');
+const { interval, note } = await import('../js/music.js');
+const { bestClef } = await import('../js/melody.js');
 
 const NUMBERS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
 const pages = Object.entries(lessons.pages).filter(([, page]) => page.find).map(([id, page]) => ({ id, ...page }));
@@ -80,5 +81,13 @@ test('the intervals in the explanations are there', () => {
       const { quality, number } = interval(lower, upper);
       return quality + number;
     }).join(' '), said[e.id], e.id);
+  }
+});
+
+test('both voices stand in a clef that suits them', () => {
+  for (const { e } of lines) for (const names of [e.answer, e.cantus]) {
+    const notes = names.map(note), lowest = Math.min(...notes.map((n) => n.midi));
+    if (lowest >= note('G3').midi) assert.equal(bestClef(notes), 'treble', e.id);
+    if (lowest <= note('D3').midi) assert.equal(bestClef(notes), 'bass', e.id);
   }
 });

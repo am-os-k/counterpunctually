@@ -122,9 +122,11 @@ export function judgeWith({ check, openNotes }, ex, line, i, n) {
 }
 
 // Most readers find the treble clef easier, so everything that a violin can play is in the treble clef: its lowest note
-// is G3. A voice that goes lower gets the clef that needs the fewest ledger lines.
+// is G3. A voice that goes lower gets the clef that needs the fewest ledger lines, and always the bass clef once it has a note
+// with four of them under the treble staff: D3 or lower.
 export function bestClef(notes) {
   if (!notes.some((n) => n.midi < 55)) return 'treble';
+  if (notes.some((n) => n.step <= 22)) return 'bass';
   const outside = (bottom, top) => notes.reduce((sum, n) => sum + Math.max(0, bottom - n.step, n.step - top), 0);
   return outside(18, 26) < outside(30, 38) ? 'bass' : 'treble'; // G2 to A3, E4 to F5
 }
