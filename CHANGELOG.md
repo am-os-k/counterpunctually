@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.79.0 (2 January 2027)
+
+- Three stages: the version on GitHub Pages is now the alpha (red). The main site and its beta (orange, under /beta/) can be published together to bunny.net, each from its own branch.
+- A check that the main site can read progress saved by the beta.
+
 ## 0.78.0 (2 January 2027)
 
 - Two voices, third species, In real music: a second piece, the end of Scheidt’s “Da Jesus an dem Kreuze stund” (1624), before Bach’s “Allein Gott”. You follow a shape that keeps coming back, hear the first species under it, and find the dissonances. A short text at the end compares the two.

@@ -1,0 +1,103 @@
+{
+ "app": "counterpunctually",
+ "format": 2,
+ "version": "0.79.0",
+ "saved": "2027-01-02T12:00:00.000Z",
+ "entries": {
+  "done.cantus-ideas": {
+   "value": true,
+   "changed": 1
+  },
+  "done.fux-d-above": {
+   "value": true,
+   "changed": 2
+  },
+  "answered.fux-d-above": {
+   "value": true,
+   "changed": 3
+  },
+  "lines.fux-d-above": {
+   "value": {
+    "guided": [
+     "A4",
+     null
+    ],
+    "practice": [
+     "r",
+     "C#5"
+    ],
+    "test": [
+     null,
+     null
+    ],
+    "cuts": {
+     "guided": "-oah"
+    }
+   },
+   "changed": 4
+  },
+  "melody.d4f4e4d4": {
+   "value": true,
+   "changed": 5
+  },
+  "work.p1": {
+   "value": {
+    "kind": "cantus",
+    "item": "own-1",
+    "made": 1,
+    "final": "D",
+    "bars": 3,
+    "cantus": [
+     "D4",
+     "E4",
+     "D4"
+    ],
+    "modes": {
+     "cantus": "test"
+    },
+    "finished": 2
+   },
+   "changed": 6
+  },
+  "work.c1": {
+   "value": {
+    "kind": "compose",
+    "made": 1,
+    "name": "one",
+    "signature": 0,
+    "voices": [
+     {
+      "clef": "treble",
+      "line": "C4"
+     }
+    ]
+   },
+   "changed": 7
+  },
+  "review.intervals": {
+   "value": {
+    "level": 2,
+    "due": 5
+   },
+   "changed": 8
+  },
+  "review.round": {
+   "value": 3,
+   "changed": 9
+  },
+  "last": {
+   "value": "fux-d-above",
+   "changed": 10
+  },
+  "settings": {
+   "value": {
+    "mode": "guided",
+    "sound": "organ",
+    "speeds": {
+     "whole": 90
+    }
+   },
+   "changed": 11
+  }
+ }
+}

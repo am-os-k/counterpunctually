@@ -1,5 +1,5 @@
 // Reads, writes, listens and repairs in a real browser, as someone who takes the course.
-// First `npm install` and `node tools/build.mjs beta`, then:
+// First `npm install` and `node tools/build.mjs alpha`, then:
 //
 //     node tests/writing.mjs
 //

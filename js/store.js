@@ -15,8 +15,9 @@
 // New features can add new keys at any time. A version that doesn't know a key keeps it and passes it on.
 // FORMAT only goes up when the shape of an existing piece changes. Then add a step to UPGRADES and an
 // example to tests/formats/, so that older backups, browsers and synced copies keep working.
-// The beta and the main site share synced progress. A version with a lower FORMAT stops syncing with a higher one,
-// so when FORMAT goes up, publish the main site together with the beta.
+// The main site and its beta share this storage, and every version shares synced progress. So the main site must be
+// able to read what the beta saves: tests/compat.mjs checks that before they are published. A new kind of piece goes
+// into tests/saved.json, and when FORMAT goes up, the main site and the beta are published with it together.
 
 export const FORMAT = 2;
 const UPGRADES = {

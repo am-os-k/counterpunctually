@@ -17,7 +17,7 @@ const site = createServer((request, response) => {
   const path = new URL(request.url, 'http://x').pathname.slice(1) || 'index.html';
   try {
     let data = readFileSync(new URL('../' + path, import.meta.url));
-    if (path === 'js/build.js') data = String(data).replace("'dev'", "'test'").replace("CHANNEL = ''", "CHANNEL = 'beta'");
+    if (path === 'js/build.js') data = String(data).replace("'dev'", "'test'").replace("CHANNEL = ''", "CHANNEL = 'alpha'");
     if (path === 'js/sync.js') data = String(data).replace(/SERVER = '.*'/, `SERVER = '${fakes.address}'`);
     response.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'text/plain' }).end(data);
   } catch { response.writeHead(404).end(); }
@@ -187,9 +187,9 @@ try {
   await ready(visitor);
   await visitor.goto(home + '/exercise.html?exercise=own-1');
   await ready(visitor);
-  for (let i = 0; i < 100 && !countFile()['beta.open.own-1']; i++) await visitor.waitForTimeout(100);
+  for (let i = 0; i < 100 && !countFile()['alpha.open.own-1']; i++) await visitor.waitForTimeout(100);
   const version = readFileSync(new URL('../VERSION', import.meta.url), 'utf8').trim();
-  assert.deepEqual(countFile(), Object.fromEntries(['day', 'on.computer', 'version.' + version, 'week', 'month', 'new', 'open.cantus-ideas', 'done.cantus-ideas', 'open.own-1'].map((name) => ['beta.' + name, 1])));
+  assert.deepEqual(countFile(), Object.fromEntries(['day', 'on.computer', 'version.' + version, 'week', 'month', 'new', 'open.cantus-ideas', 'done.cantus-ideas', 'open.own-1'].map((name) => ['alpha.' + name, 1])));
   say('a visit counts once a day, without saying whose it is');
 
   await visitor.click('#help');
@@ -197,7 +197,7 @@ try {
   await visitor.goto(home + '/exercise.html?exercise=own-2');
   await ready(visitor);
   await visitor.waitForTimeout(3500);
-  assert.ok(!countFile()['beta.open.own-2']);
+  assert.ok(!countFile()['alpha.open.own-2']);
   say('and not at all for who says no');
 
   await visitor.goto(home + '/stats.html');

@@ -7,7 +7,7 @@ import { countState, isCounting, setCounting } from './count.js';
 
 const KEY = 'cc.stats'; // the key, kept in this browser
 const PERIODS = { 7: '7 days', 31: '31 days', 92: '3 months', 365: 'A year' };
-const show = { days: 31, channel: 'beta' };
+const show = { days: 31, channel: 'alpha' };
 let report;
 
 const button = (text, pressed, onclick) => {
@@ -117,7 +117,7 @@ function draw() {
   $('#stats').replaceChildren(
     el('h1', '', 'Counts'),
     el('p', 'soft', 'Devices, not people: someone with a Mac and a phone counts twice. Each thing counts once a day for each device.'),
-    el('div', 'filters', choose('channel', { beta: 'Beta', live: 'Live' }), choose('days', PERIODS)),
+    el('div', 'filters', choose('channel', { alpha: 'Alpha', beta: 'Beta', live: 'Main' }), choose('days', PERIODS)),
     el('div', 'tiles', tile('Today', read(isoDay(0), 'day'), 'devices'), tile('This week', total(thisWeek, 'week'), 'devices, since Monday'),
       tile('This month', total(thisMonth, 'month'), 'devices'), tile('New', total(days, 'new'), 'devices, ' + PERIODS[show.days].toLowerCase())),
     chart(days),

@@ -10,7 +10,8 @@ async function isFolder() {
   try { return (await fetch(location.pathname + '/', { method: 'HEAD' })).ok; } catch { return false; }
 }
 
-const item = byAddress(pathHere());
+// An address under beta/ belongs to the beta: the main site's page of that name is not what was asked for.
+const item = pathHere().startsWith('beta/') ? undefined : byAddress(pathHere());
 if (await isFolder()) location.replace(location.pathname + '/' + location.search + location.hash);
 else if (item) location.replace(addressOf(item) + location.hash);
 else {

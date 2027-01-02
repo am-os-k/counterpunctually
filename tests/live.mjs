@@ -1,5 +1,5 @@
-// The live version as bunny.net shows it: at the root of a domain, each address a folder. First
-// `npm install` and `node tools/build.mjs`, then:
+// The main site and its beta as bunny.net shows them: at the root of a domain and under beta/, each address a folder.
+// First `npm install`, `node tools/build.mjs` and `node tools/build.mjs beta`, then:
 //
 //     node tests/live.mjs
 //
@@ -17,7 +17,8 @@ const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
 const isFile = (path) => Boolean(statSync(join(DIST, path), { throwIfNoEntry: false })?.isFile());
 
-const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/own-1', 'first-species/fux-d-above', 'fifth-species/real', 'sources/bellermann-melody', 'about', 'how-it-works', 'your-work', 'install'];
+const PAGES = ['', 'cantus-firmus/ideas', 'cantus-firmus/own-1', 'first-species/fux-d-above', 'fifth-species/real', 'sources/bellermann-melody', 'about', 'how-it-works', 'your-work', 'install',
+  'beta/', 'beta/cantus-firmus/ideas', 'beta/three-voices-first-species/ideas', 'beta/compose', 'beta/your-work'];
 // Addresses that lead somewhere else, and where.
 const MOVED = { 'cantus-firmus': '#cantus', 'lesson.html?lesson=cantus-ideas': 'cantus-firmus/ideas' };
 
@@ -81,6 +82,25 @@ for (const redirects of [true, false]) {
   assert.equal(news, readFileSync(new URL('../content/en/whats-new-main.html', import.meta.url), 'utf8'));
   console.log(`✓ pages and moved links, ${redirects ? 'with' : 'without'} the server's "/"`);
 
+  // What is saved in the beta is there on the main site, also pieces of a kind that the main site doesn't offer.
+  await page.goto(home + 'beta/');
+  await shows('beta/');
+  assert.ok(await page.evaluate(() => document.documentElement.classList.contains('beta')));
+  await page.evaluate(async () => {
+    const { store } = await import('/beta/js/store.js');
+    store.set('done.cantus-ideas', true);
+    store.set('work.p1', { kind: 'trio', item: 'trio1-ideas', made: 1, final: 'D', bars: 6, free: true, moving: 'top', cantus: null, line: null });
+    store.set('work.c1', { kind: 'compose', made: 1, signature: 0, voices: [{ clef: 'treble', line: 'C4' }] });
+    store.set('last', 'trio1-ideas');
+  });
+  for (const path of ['', 'your-work', 'cantus-firmus/ideas']) { await page.goto(home + path); await shows(path); }
+  await page.goto(home);
+  await shows('');
+  assert.ok(!(await page.evaluate(() => document.documentElement.classList.contains('beta'))));
+  assert.equal(await page.evaluate(async () => (await import('/js/store.js')).store.get('done.cantus-ideas')), true);
+  assert.deepEqual(problems.splice(0), []);
+  console.log('✓ progress from the beta on the main site');
+
   await page.goto(home + 'no-such-page');
   await page.waitForFunction(() => document.documentElement.dataset.item === 'not-found');
   problems.length = 0;
@@ -96,6 +116,14 @@ for (const redirects of [true, false]) {
   await copied(page);
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller);
+  await page.goto(home + 'beta/');
+  await shows('beta/');
+  await copied(page);
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.scriptURL.endsWith('/beta/sw.js'));
+  // Neither has thrown away the copy of the other.
+  const names = await page.evaluate(() => caches.keys());
+  assert.deepEqual(names.map((name) => name.startsWith('counterpunctually.beta-')).sort(), [false, true], names.join(' '));
   server.closeAllConnections();
   server.close();
   // The pictures of a source text are only kept once they have been looked at, so that page is left out.

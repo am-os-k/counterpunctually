@@ -96,7 +96,7 @@ function hideOnScroll(header) {
 
 // Fills in the words marked data-t, and makes the buttons at the top work.
 export async function startPage(ui, onTheme = () => {}) {
-  if (CHANNEL === 'beta') document.documentElement.classList.add('beta'); // the public version stays plain
+  if (CHANNEL) document.documentElement.classList.add(CHANNEL); // alpha or beta: the main site stays plain
   $$('[data-t]').forEach((node) => (node.textContent = ui[node.dataset.t]));
   $$('[data-label]').forEach((node) => {
     node.setAttribute('aria-label', ui[node.dataset.label]);

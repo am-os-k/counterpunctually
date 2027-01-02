@@ -56,7 +56,7 @@ export async function startMenu() {
     item(words.work, () => location.assign(OWN_ADDRESSES ? 'your-work' : 'your-work.html')),
     COMPOSE ? item(words.compose, () => location.assign(OWN_ADDRESSES ? 'compose' : 'compose.html')) : '',
     item(words.whatsNew, async () => openDialog(...whatsNew(await loadHtml('whats-new'))),
-      el('small', 'soft', fill(CHANNEL ? words.versionBeta : words.version, { version }))),
+      el('small', 'soft', fill({ alpha: words.versionAlpha, beta: words.versionBeta }[CHANNEL] ?? words.version, { version }))),
     SERVER ? item(words.sync, showSync, syncNote) : '',
     item(words.progress, showProgress),
     item(words.install, () => location.assign(OWN_ADDRESSES ? 'install' : 'install.html')),

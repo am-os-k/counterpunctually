@@ -5,6 +5,7 @@
  "whatsNew": "What's new",
  "earlier": "All earlier updates",
  "version": "Version {version}",
+ "versionAlpha": "Version {version}, alpha",
  "versionBeta": "Version {version}, beta",
  "sync": "Sync between devices",
  "progress": "Save or restore progress",

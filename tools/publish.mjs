@@ -1,5 +1,5 @@
-// Puts dist/ (made by "node tools/build.mjs") into a bunny.net storage zone, which is where the main site lives, and
-// then empties the cache of the pull zone in front of it. .github/workflows/live.yml runs it.
+// Puts dist/ (the main site, with the beta in dist/beta/: see tools/build.mjs) into a bunny.net storage zone, and then
+// empties the cache of the pull zone in front of it. .github/workflows/live.yml runs it.
 //
 //     BUNNY_STORAGE_ZONE      the name of the storage zone
 //     BUNNY_STORAGE_PASSWORD  its password (not the key of the whole account)
@@ -52,11 +52,13 @@ async function eightAtATime(list, run) {
 
 const local = readdirSync(DIST, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
   .map((f) => relative(DIST, join(f.parentPath, f.name)).split(sep).join('/'));
-// An empty or half-made folder must never replace the site.
-for (const path of ['index.html', 'sw.js', '404.html']) {
-  if (!local.includes(path) || !statSync(join(DIST, path)).size) throw new Error(`${path} is missing: run "node tools/build.mjs" first`);
+// An empty or half-made folder must never replace the site, and publishing without the beta would remove it.
+for (const path of ['index.html', 'sw.js', '404.html', 'beta/index.html', 'beta/sw.js']) {
+  if (!local.includes(path) || !statSync(join(DIST, path)).size) throw new Error(`${path} is missing: run "node tools/build.mjs" and "node tools/build.mjs beta" first`);
 }
-if (/CHANNEL = 'beta'/.test(readFileSync(join(DIST, 'js/build.js'), 'utf8'))) throw new Error('This is a beta build. The main site gets "node tools/build.mjs".');
+for (const [path, channel] of [['js/build.js', ''], ['beta/js/build.js', 'beta']]) {
+  if (!readFileSync(join(DIST, path), 'utf8').includes(`CHANNEL = '${channel}'`)) throw new Error(`${path} is not from the ${channel || 'main'} build`);
+}
 
 // What is there now: every file with its sha256, and every folder.
 const there = new Map();
@@ -78,7 +80,7 @@ while (open.length) {
 
 const sha = (data) => createHash('sha256').update(data).digest('hex').toUpperCase();
 const changed = local.filter((path) => there.get(path) !== sha(readFileSync(join(DIST, path))));
-const rank = (path) => (path === 'sw.js' ? 2 : path.endsWith('.html') ? 1 : 0);
+const rank = (path) => (/(^|\/)sw\.js$/.test(path) ? 2 : path.endsWith('.html') ? 1 : 0);
 for (const step of [0, 1, 2]) {
   await eightAtATime(changed.filter((path) => rank(path) === step), async (path) => {
     const body = readFileSync(join(DIST, path));

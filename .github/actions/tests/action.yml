@@ -13,8 +13,9 @@ runs:
       run: |
         npm ci --no-audit --no-fund
         node tools/build.mjs
-        bash tests/twice.sh tests/live.mjs
         node tools/build.mjs beta
+        bash tests/twice.sh tests/live.mjs
+        node tools/build.mjs alpha
         bash tests/twice.sh tests/browser.mjs
         bash tests/twice.sh tests/writing.mjs
         bash tests/twice.sh tests/sync.mjs

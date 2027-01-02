@@ -1,25 +1,31 @@
-# The main site, https://counterpunctually.org, on bunny.net. It only changes when someone says so: by a push to the
-# branch "live", or with the button "Run workflow" on that branch. It is tested first. The settings it needs are secrets
-# of the environment "live" (see tools/publish.mjs).
-name: live
+# The main site, https://counterpunctually.org, and its beta, https://counterpunctually.org/beta/, on bunny.net.
+# The main site is the branch "live", the beta is the branch "site-beta". A push to either publishes both, each from its
+# own branch, after testing both. They only change when someone says so. The settings needed are secrets of the
+# environment "live" (see tools/publish.mjs).
+name: site
 on:
   push:
-    branches: [live]
+    branches: [live, site-beta]
   workflow_dispatch:
 concurrency:
-  group: live
+  group: site
 permissions:
   contents: read
 jobs:
   tests:
+    strategy:
+      matrix:
+        branch: [live, site-beta]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.branch }}
       - uses: ./.github/actions/tests
   publish:
     needs: tests
-    if: github.ref == 'refs/heads/live'
+    if: github.ref == 'refs/heads/live' || github.ref == 'refs/heads/site-beta'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -27,11 +33,22 @@ jobs:
       url: https://counterpunctually.org
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: live
+          path: main
+      - uses: actions/checkout@v7
+        with:
+          ref: site-beta
+          path: beta
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node tools/build.mjs
-      - run: node tools/publish.mjs
+      - run: node main/tests/compat.mjs beta main
+      - run: |
+          node main/tools/build.mjs
+          node beta/tools/build.mjs beta
+          mv beta/dist/beta main/dist/beta
+      - run: node main/tools/publish.mjs
         env:
           BUNNY_STORAGE_ZONE: ${{ secrets.BUNNY_STORAGE_ZONE }}
           BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}

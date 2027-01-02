@@ -1,12 +1,12 @@
-# Every push to the beta branch is tested, and then published on GitHub Pages:
+# The alpha. Every push to the branch "beta" (the branch kept its name) is tested, and then published on GitHub Pages:
 # https://am-os-k.github.io/counterpunctually/
-name: beta
+name: alpha
 on:
   push:
     branches: [beta]
   workflow_dispatch:
 concurrency:
-  group: beta
+  group: alpha
 jobs:
   tests:
     runs-on: ubuntu-latest

@@ -1,12 +1,12 @@
-# Runs the tests on every push to a work branch. main only gets commits that passed here, and beta.yml and live.yml test
+# Runs the tests on every push to a work branch. main only gets commits that passed here, and alpha.yml and live.yml test
 # again before publishing.
 # Work in progress may fail, and GitHub sends a mail for every run that does. So here a failed job doesn't make the run fail:
 # the job itself is red, and node tools/passed.mjs <commit> says whether every job passed. Nothing goes to main or beta before that.
-# A mail then always means that the beta could not be published.
+# A mail then always means that the alpha or the main site could not be published.
 name: tests
 on:
   push:
-    branches-ignore: [beta, main, live]
+    branches-ignore: [beta, main, live, site-beta]
 permissions:
   contents: read
 concurrency:
@@ -42,8 +42,9 @@ jobs:
       - if: matrix.browser == 'firefox'
         run: sudo apt-get install -y pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink
       - run: node tools/build.mjs
-      - run: bash tests/twice.sh tests/live.mjs
       - run: node tools/build.mjs beta
+      - run: bash tests/twice.sh tests/live.mjs
+      - run: node tools/build.mjs alpha
       - run: bash tests/twice.sh tests/browser.mjs
       - run: bash tests/twice.sh tests/writing.mjs
       - run: bash tests/twice.sh tests/sync.mjs

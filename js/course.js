@@ -2,20 +2,22 @@
 
 import { $, store, el, link, addressOf, pageAddress, loadHtml, startPage } from './page.js';
 import { works } from './works.js';
-import { COMPOSE } from './build.js';
+import { CHANNEL, COMPOSE } from './build.js';
 import { compositions } from './composition.js';
 import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, titleOf, stepOf, counted, isFinished, finishedSubjects, REVIEW_NEEDS, t } from './content.js';
 
-const BETA = 'https://am-os-k.github.io/counterpunctually/';
+const BETA = 'beta/'; // beside the main site, see tools/build.mjs
 
 await startPage(ui);
 document.title = `${ui.appName}: ${ui.subtitle}`;
 
 // Continue with the first item after the last one you opened that isn't done yet, on the main path or in a side branch.
 const last = byId(store.get('last', ''));
-const started = inOrder.includes(last);
-const way = started ? pathOf(stepOf(last).subject.branch) : path;
-const onPath = way.includes(last) ? last : started ? stepOf(last).items[0] : path[0];
+// The main site and its beta share progress, so what you opened last can be something that isn't here.
+const known = inOrder.includes(last);
+const started = known || path.some(isDone);
+const way = known ? pathOf(stepOf(last).subject.branch) : path;
+const onPath = way.includes(last) ? last : known ? stepOf(last).items[0] : path[0];
 const isOpen = (e) => !e.groups && !isDone(e); // the page for further practice is never "done"
 const next = started ? way.slice(way.indexOf(onPath)).find(isOpen) ?? path.find(isOpen) ?? last : path[0];
 
@@ -26,6 +28,7 @@ const intro = el('div', 'welcome', ...welcome.childNodes,
   el('p', '', link(pageAddress('about'), '', ui.about), ...(COMPOSE ? [' · ', link(pageAddress('compose'), '', ui.compose)] : []),
     ...(works().length || (COMPOSE && compositions().length) ? [' · ', link(pageAddress('your-work'), '', ui.yourWork)] : [])),
   el('p', 'where', begin, where),
+  CHANNEL === 'beta' ? el('p', 'soft', ui.betaNote + ' ', link('/', '', ui.toMainSite)) : '',
   finishedSubjects().length < REVIEW_NEEDS ? '' : el('p', 'where', link(pageAddress('review'), 'button', ui.review), el('span', 'soft', ui.reviewAbout)));
 
 function stepRow(step, i) {
@@ -69,7 +72,7 @@ function partCard(id, list) {
   const title = el('h2', '', ui.parts[id] ?? '');
   const open = list.filter((s) => s.steps.length);
   if (!open.length && list.some((s) => s.soon)) {
-    // Only in the live version: the beta has it already.
+    // Only on the main site: the beta has it already.
     const node = el('section', 'card part soon', title, el('p', 'soft', ui.inTheMaking + ' ', link(`${BETA}#part-${id}`, '', ui.tryInBeta)));
     node.id = 'part-' + id;
     return node;

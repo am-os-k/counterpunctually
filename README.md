@@ -82,12 +82,15 @@ On your own computer there is no build step: change a file and reload the page.
 
 ## Online
 
-- A push to the branch `beta` is tested and then published at https://am-os-k.github.io/counterpunctually/.
-- The main site, https://counterpunctually.org, is published the same way from the branch `live` (`.github/workflows/live.yml`), only when someone decides to. It leaves out what `content/course.json` marks `betaOnly` or `soon`. Its "What's new" is `content/en/whats-new-main.html`: add an entry for what goes there, each time.
-- Work happens on branches. When it is ready it goes to `beta`, and from there to `main`.
+- There are three stages:
+  - **alpha**, https://am-os-k.github.io/counterpunctually/, red: where new things go first, and may break. A push to the branch `beta` (the branch kept its name) is tested and then published there.
+  - **beta**, https://counterpunctually.org/beta/, orange: tested, but not yet gone through thoroughly. The branch `site-beta`.
+  - **main**, https://counterpunctually.org: what has been gone through and approved. The branch `live`.
+- The main site and its beta are published together (`.github/workflows/live.yml`), only when someone decides to. They share progress in the browser, so `tests/compat.mjs` first checks that the main site reads what the beta saves. The main site leaves out what `content/course.json` marks `betaOnly` or `soon`. Its "What's new" is `content/en/whats-new-main.html`: add an entry for what goes there, each time.
+- Work happens on branches. When it is ready it goes to `beta` (alpha) and `main`, and from there, when someone says so, to `site-beta` and `live`.
 - People's progress is saved under the ids of the exercises, so an id never changes. After adding exercises, run `node tools/ids.mjs`.
 - Online each page has its own address: the `address` of its subject in `content/course.json`, and a name made from its id (`js/content.js`). A new subject needs an address, which then never changes. Make links with `addressOf(e)`.
-- `tools/build.mjs` knows where each version stands on its web server: the beta in `/counterpunctually/`, the live one at the top, where each page is a folder with an `index.html`.
+- `tools/build.mjs` knows where each version stands on its web server: the alpha in `/counterpunctually/`, the beta in `/beta/`, the main site at the top. On bunny.net each page is a folder with an `index.html`.
 - New kinds of progress can be added under a new key, without changing the server. When the shape of an existing piece changes, raise `FORMAT` in `js/store.js`; a test tells you if you forget.
 - The function in `server/` keeps working with apps of every age: add to it, but never change what a request means.
 
@@ -99,8 +102,9 @@ Those run without installing anything. To test the online version in Chrome (or 
 
     npm install
     node tools/build.mjs
-    node tests/live.mjs
     node tools/build.mjs beta
+    node tests/live.mjs
+    node tools/build.mjs alpha
     node tests/browser.mjs
     node tests/writing.mjs
     node tests/sync.mjs

@@ -2,7 +2,7 @@
 :root {
   color-scheme: light;
   --page: #f6f4ef; --card: #fffefb; --ink: #23252b; --soft: #686b73; --edge: #dcd8ce; --staff: #a5a29a;
-  --beta: #dc9a35; --accent: #2f5f9e; --on-accent: #ffffff; --good: #2c7a4b; --bad: #b8362e; --warn: #8a6414; --tint: #e9e5da;
+  --alpha: #b3261e; --beta: #dc9a35; --accent: #2f5f9e; --on-accent: #ffffff; --good: #2c7a4b; --bad: #b8362e; --warn: #8a6414; --tint: #e9e5da;
   --pictogram: url('../icons/pictogram-light.svg');
 }
 :root[data-theme='dark'] {
@@ -502,7 +502,7 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 @media (max-width: 700px) { #more summary { padding: 7px 6px; font-size: 0.85rem; min-height: 0; } }
 /* Narrow phones: the buttons move closer together, and on the narrowest the pictogram stands alone. */
 @media (max-width: 400px) { header { gap: 0; } header button, #more summary { padding-inline: 4px; } }
-@media (max-width: 365px) { a.app-name, .beta a.app-name { gap: 0; column-gap: 0; font-size: 0; } }
+@media (max-width: 365px) { a.app-name, :is(.alpha, .beta) a.app-name { gap: 0; column-gap: 0; font-size: 0; } }
 /* What's new: the versions before the newest are folded. */
 #dialog-body details.version, #dialog-body details.older { margin: 0; padding: 9px 0; border-top: 1px solid var(--edge); }
 .version summary strong { margin-right: 8px; font-weight: 600; }
@@ -705,17 +705,22 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   .composing .against td { padding-right: 6px; }
 }
 
-/* The beta looks like itself: an orange line along the top and a label beside the name. js/page.js sets the class. */
-.beta::before { content: ''; position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 4px; background: var(--beta); }
-.beta.ios-app::before { top: env(safe-area-inset-top); } /* below the clock and the camera */
-.beta a.app-name::after { content: 'BETA'; padding: 1px 7px; border-radius: 6px; background: var(--beta); color: #1c1b19; font-size: 0.75rem; letter-spacing: 0.03em; line-height: 1.5; }
+/* Alpha and beta look like themselves: a red or an orange line along the top and a label beside the name.
+   js/page.js sets the class. */
+.alpha { --channel: var(--alpha); --on-channel: #ffffff; }
+.beta { --channel: var(--beta); --on-channel: #1c1b19; }
+:is(.alpha, .beta)::before { content: ''; position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 4px; background: var(--channel); }
+:is(.alpha, .beta).ios-app::before { top: env(safe-area-inset-top); } /* below the clock and the camera */
+:is(.alpha, .beta) a.app-name::after { padding: 1px 7px; border-radius: 6px; background: var(--channel); color: var(--on-channel); font-size: 0.75rem; letter-spacing: 0.03em; line-height: 1.5; }
 @media (max-width: 500px) { /* the row at the top is full already */
   header { padding-inline: 10px; }
   /* The label stands under the name: beside it there is no room where letters are wide. */
-  .beta a.app-name { display: grid; grid-template-columns: auto auto; column-gap: 7px; align-items: center; line-height: 1.1; }
-  .beta a.app-name::before { grid-row: span 2; }
-  .beta a.app-name::after { justify-self: start; padding-inline: 4px; border-radius: 4px; font-size: 0.58rem; line-height: 1.4; }
+  :is(.alpha, .beta) a.app-name { display: grid; grid-template-columns: auto auto; column-gap: 7px; align-items: center; line-height: 1.1; }
+  :is(.alpha, .beta) a.app-name::before { grid-row: span 2; }
+  :is(.alpha, .beta) a.app-name::after { justify-self: start; padding-inline: 4px; border-radius: 4px; font-size: 0.58rem; line-height: 1.4; }
 }
+.alpha a.app-name::after { content: 'ALPHA'; }
+.beta a.app-name::after { content: 'BETA'; }
 /* Upright phone: the stop button must not take the room of the speed. */
 @media (max-width: 500px) {
   .transport:has(#voices) { gap: 5px; }

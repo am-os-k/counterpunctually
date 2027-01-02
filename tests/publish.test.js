@@ -58,7 +58,8 @@ const publish = (root, password = 'secret') => new Promise((done) => {
   (error, out, err) => done({ ok: !error, text: out + err }));
 });
 
-const SITE = { 'index.html': 'first', 'sw.js': 'worker', '404.html': 'gone', 'js/build.js': "CHANNEL = ''", 'a/old/index.html': 'x', 'a/b/index.html': 'y' };
+const SITE = { 'index.html': 'first', 'sw.js': 'worker', '404.html': 'gone', 'js/build.js': "CHANNEL = ''", 'a/old/index.html': 'x', 'a/b/index.html': 'y',
+  'beta/index.html': 'beta', 'beta/sw.js': 'beta worker', 'beta/js/build.js': "CHANNEL = 'beta'" };
 
 test('only changes are sent, the service worker last, and what is gone is removed', async () => {
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
@@ -66,8 +67,8 @@ test('only changes are sent, the service worker last, and what is gone is remove
   try {
     roots.push(folder(SITE));
     assert.ok((await publish(roots[0])).ok);
-    assert.equal(files.size, 6);
-    assert.equal(log.at(-2), 'put sw.js');
+    assert.equal(files.size, 9);
+    assert.deepEqual(log.slice(-3, -1).sort(), ['put beta/sw.js', 'put sw.js']);
     assert.equal(log.at(-1), 'purge');
 
     files.set('bunnycdn_errors/404.html', Buffer.from('theirs'));
@@ -83,7 +84,8 @@ test('only changes are sent, the service worker last, and what is gone is remove
     // Nothing is touched with a wrong password, a beta build or a folder that isn't a whole site.
     log = [];
     assert.ok(!(await publish(roots[1], 'wrong')).ok);
-    roots.push(folder({ ...SITE, 'js/build.js': "CHANNEL = 'beta'" }), folder({ 'index.html': 'only this' }));
+    const { 'beta/index.html': left, ...noBeta } = SITE;
+    roots.push(folder({ ...SITE, 'js/build.js': "CHANNEL = 'alpha'" }), folder(noBeta));
     assert.ok(!(await publish(roots[2])).ok);
     assert.ok(!(await publish(roots[3])).ok);
     assert.deepEqual(log, []);

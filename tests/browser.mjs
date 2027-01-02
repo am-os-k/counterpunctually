@@ -1,4 +1,4 @@
-// Opens the published version (dist/) in a real browser. First `npm install` and `node tools/build.mjs beta`, then:
+// Opens the published version (dist/) in a real browser. First `npm install` and `node tools/build.mjs alpha`, then:
 //
 //     node tests/browser.mjs
 //
@@ -337,11 +337,11 @@ try {
     await context.close();
   });
 
-  await step('pause and stop, also from the triangle above a note, and the look of the beta', async () => {
+  await step('pause and stop, also from the triangle above a note, and the look of the alpha', async () => {
     const { context, page } = await open(PHONE);
     await page.goto(home + 'first-species/fux-d-above');
     await ready(page);
-    assert.ok(await page.evaluate(() => document.documentElement.classList.contains('beta')));
+    assert.ok(await page.evaluate(() => document.documentElement.classList.contains('alpha')));
     for (const key of ['a', 'Enter', 'a', 'Enter', 'ArrowLeft']) await page.keyboard.press(key);
     await page.waitForTimeout(300);
     // Safari gives a click to whatever holds the pointer, so the score must not take hold of a finger on the triangle.
