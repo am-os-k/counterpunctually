@@ -201,7 +201,7 @@ test('in the fugue in E minor the voices run in octaves exactly from the first t
 });
 
 test('in Bach’s “Allein Gott” the first notes of the beats make five sixths in a row, and the lowest notes climb by half steps', () => {
-  const [{ voices, passages }] = pages['species3-real'].pieces, piece = readPiece(voices);
+  const [, { voices, passages }] = pages['species3-real'].pieces, piece = readPiece(voices);
   const [sixths, climb] = passages.flatMap((p) => p.questions).filter((q) => q.hear);
   const intervals = sixths.hear.places.map((place) => interval(...placesAt(piece, momentOf(place)).map((i) => piece.answer[i]).reverse()).label);
   assert.deepEqual(intervals.map((label) => (label.slice(1) - 1) % 7 + 1), [3, 6, 6, 6, 6, 6]);
@@ -209,6 +209,30 @@ test('in Bach’s “Allein Gott” the first notes of the beats make five sixth
   const midi = climb.all.map((place) => piece.answer[placesAt(piece, momentOf(place))[1]].midi);
   assert.deepEqual(midi, midi.map((_, k) => midi[0] + k));
   assert.deepEqual(climb.all, climb.hear.places);
+});
+
+test('in Scheidt the shape, the sixths and the dissonances are where the questions say, and every dissonance passes', () => {
+  const [{ voices, passages }] = pages['species3-real'].pieces, piece = readPiece(voices);
+  const [shape, sixths, clashes] = passages.flatMap((p) => p.questions);
+  const bass = piece.tracks[1].map((s, k) => ({ bar: s.bar + 1, at: s.at, place: String(s.bar + 1 + s.at), n: piece.voices[1][k] }));
+  const moves = (bar) => bass.filter((x) => x.bar === bar).map(({ n }, _, all) => n.step - all[0].n.step).join(' ');
+  const bars = piece.tracks[1].map((s) => s.bar + 1).filter((bar, i, all) => all.indexOf(bar) === i);
+  assert.equal(moves(1), '0 -2 1 0');
+  assert.deepEqual(bars.filter((bar) => bar > 1 && moves(bar) === moves(1)).map(String), shape.all);
+
+  const sixth = (place) => (between(piece, place, 'second', 'first').number - 1) % 7 === 5;
+  assert.equal(sixths.hear.places.at(-1), sixths.any[0]);
+  assert.ok(sixths.hear.places.slice(0, -1).every(sixth) && !sixth(sixths.any[0]));
+
+  const found = bass.filter(({ place, bar, at }) => piece.answer[placesAt(piece, { bar: bar - 1, at })[0]] && between(piece, place, 'second', 'first').kind === 'dissonant');
+  for (const x of found) {
+    const i = bass.indexOf(x), into = x.n.step - bass[i - 1].n.step;
+    assert.ok(x.at > 0 && Math.abs(into) === 1 && bass[i + 1].n.step - x.n.step === into, x.place);
+  }
+  const [{ bars: [from, to] }] = passages.slice(1);
+  const here = found.filter(({ bar }) => bar >= from && bar <= to);
+  assert.deepEqual(here.map(({ place }) => place), clashes.all);
+  assert.ok(here.every((x) => bass[bass.indexOf(x) - 1].n.step < x.n.step)); // all upwards, as the page says
 });
 
 test('in Pergolesi the questions about held dissonances between the singers have all the right answers, and no others', () => {

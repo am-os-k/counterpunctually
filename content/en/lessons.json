@@ -29893,11 +29893,112 @@
    ]
   },
   "species3-real": {
-   "title": "In real music: Bach’s “Allein Gott”",
-   "intro": "In third species you wrote four notes against one. Bach does something like it in this organ piece: a hymn tune in long notes above, and under it a bass that hardly ever stops running.",
+   "title": "In real music: two hymn tunes by Scheidt and Bach",
+   "intro": "In third species you wrote four notes against one. Here are two organ pieces for two voices that do something like it: a hymn tune in long notes above, and under it a bass that hardly ever stops. Scheidt’s is the older one, and it stays closest to your exercises.",
    "pieces": [
     {
-     "title": "Allein Gott in der Höh sei Ehr, BWV 711",
+     "title": "1. Scheidt: Da Jesus an dem Kreuze stund",
+     "translation": "“When Jesus hung upon the cross.”",
+     "about": "Samuel Scheidt printed this set of variations in 1624. This is the end of the fourth one, its last two lines of the tune. The note values are doubled here, so that each bar has one note of the tune over four of the bass, as in your exercises. From bar 3 on, the bass goes long, short, long, short. The piece ends on a full chord, of which you see the top and bottom note. Listen to the whole passage, then look at two places.",
+     "signature": 0,
+     "voices": {
+      "first": "r:w | B4:w | C5:w | B4:w | A4:w | G#4:w | A4:w | F4:w | E4:w~ | E4:w | r:w | D4:w | E4:w | E4:w | A4:w | A4:w | G4:w | F4:w | E4:w~ | E4:w | E4:w~ | E4:w | E4:w~ | E4:w",
+      "second": "B3:q G3:q C4:q B3:q | D4:q B3:q E4:q D4:q | E4:q. C4:e F4:q. E4:e | D4:q. B3:e E4:q. D4:e | C4:q. A3:e D4:q. C4:e | B3:q. E3:e E4:q. D4:e | C#4:q. A3:e B3:q. C#4:e | D4:q. D3:e F3:q. G3:e | A3:q. E3:e F3:q. G3:e | A3:q. A2:e B2:q. C#3:e | D3:q. D3:e E3:q. F#3:e | G3:q. G2:e A2:q. B2:e | C3:q. G3:e A3:q. B3:e | C4:q. C3:e D3:q. E3:e | F3:q. C4:e D4:q. E4:e | F4:q. F3:e A3:q. B3:e | C4:q. G3:e B3:q. C4:e | D4:q. D3:e F3:q. G3:e | A3:q. A2:e C3:q. D3:e | E3:q. A3:e C4:q. D4:e | E4:q. E3:e F#3:q. G#3:e | A3:q. A2:e C3:q. D3:e | E3:w~ | E3:w"
+     },
+     "pickVoices": [
+      "Tune",
+      "Bass"
+     ],
+     "passages": [
+      {
+       "bars": [
+        1,
+        8
+       ],
+       "questions": [
+        {
+         "ask": "The bass begins alone with a shape of four notes: down a third, up a fourth, down a step. B, G, C, B. It comes back four times, a little higher or lower. Click the first note of each of the four.",
+         "all": [
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         "voices": [
+          "second"
+         ],
+         "entering": {
+          "2": "second",
+          "3": "second",
+          "4": "second",
+          "5": "second"
+         },
+         "why": "D, E, D, C. Each time the shape moves along with the tune: up a step when the tune goes up, down a step when it goes down. In bar 6 it breaks off, just where the tune reaches its G sharp. So a bass can keep running on one small idea, and still always have somewhere to go."
+        },
+        {
+         "ask": "Now take only the first bass note of each bar, from bar 2 on. They follow the tune a sixth below it. In which bar does that stop? Click the first bass note of that bar.",
+         "any": [
+          "8"
+         ],
+         "voices": [
+          "first",
+          "second"
+         ],
+         "entering": {
+          "8": "second"
+         },
+         "hear": {
+          "say": "Hear only those first notes with the tune",
+          "voice": "second",
+          "places": [
+           "2",
+           "3",
+           "4",
+           "5",
+           "6",
+           "7",
+           "8"
+          ]
+         },
+         "why": "In bar 8. There it is a third. Before it come six sixths in a row: D, E, D, C, B, C sharp under B, C, B, A, G sharp, A. Without the notes between them, this is a first species. Then the tune drops to F while the bass steps up to D, and that ends the chain."
+        }
+       ]
+      },
+      {
+       "bars": [
+        13,
+        20
+       ],
+       "questions": [
+        {
+         "ask": "Find the dissonances. In these eight bars there are seven. Click each bass note that clashes with the tune.",
+         "all": [
+          "13.875",
+          "14.5",
+          "15.875",
+          "16.875",
+          "18.875",
+          "19.875",
+          "20.875"
+         ],
+         "why": "All seven are passing notes, reached by step and left by step in the same direction, and here always upwards. None of them comes on the first note of a bar. That is the rule you practised, and Scheidt keeps to it in this whole passage.",
+         "entering": {
+          "13.875": "second",
+          "14.5": "second",
+          "15.875": "second",
+          "16.875": "second",
+          "18.875": "second",
+          "19.875": "second",
+          "20.875": "second"
+         }
+        }
+       ]
+      }
+     ],
+     "speed": 120
+    },
+    {
+     "title": "2. Bach: Allein Gott in der Höh sei Ehr, BWV 711",
      "translation": "“To God alone on high be glory.”",
      "about": "A chorale prelude for two voices. The bass plays alone at first, and the tune enters in bar 6. Here is the first part, 22 bars, which Bach has played twice. The bass mostly has four notes to a beat, while the tune takes a beat or two for each note. Listen to the whole section, then look at two places.",
      "signature": 1,
@@ -30010,12 +30111,16 @@
     }
    ],
    "closing": {
-    "title": "What to take with you",
+    "title": "What is different?",
     "text": [
-     "The first notes of the beats carry the sound, and there Bach is almost as careful as your exercises. Between them he leaps about far more freely than you did. But the leaps have a plan too: they can hide a second line. That is why such a busy bass can still sound settled."
+     "Under both basses lies the same thing: a simple first species, with sixths in a row. The fast notes go around it.",
+     "Scheidt keeps to your rules. He works with one small shape at a time, and wherever his bass clashes with the tune, the note is only passing by.",
+     "Bach’s bass is freer. Of the four clashes that you found in bar 16, three are passing notes too, but one is reached by a leap. His leaps have a plan as well: they can hide a second line, such as the one that climbs by half steps. That is why such a busy bass can still sound settled."
     ]
    },
    "sources": [
+    "Samuel Scheidt, “Da Jesus an dem Kreuze stund”, fourth variation, bars 117 to 128 of the whole set, from his Tabulatura Nova, part 1 (Hamburg, 1624).",
+    "Digital score: Samuel Scheidt, Tabulatura Nova, CAMAT Corpus Editions, after Max Seiffert’s edition of 1892 (Denkmäler deutscher Tonkunst), github.com/egorpol/DdT_1_vol_1, CC BY 4.0, creativecommons.org/licenses/by/4.0. We double the note values and leave out the two middle notes of the last chord.",
     "Johann Sebastian Bach, “Allein Gott in der Höh sei Ehr”, BWV 711. The notes are typed from the engraving by Les Éditions Outremontaises (2008)."
    ]
   },
