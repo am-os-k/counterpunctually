@@ -7,6 +7,7 @@
 - The ideas and rules: where only a wrong example stood, a correct one by Fux now stands beside it, in first, second, fourth and fifth species for two voices and in fourth species for four.
 - Lines that go very low now stand in the bass clef, such as Fux’s Fig. 74 in fourth species.
 - Finished questions show one tick instead of two.
+- The moving mark now waits on a rest at the start of a line, instead of going to the first note before it sounds.
 
 ## 0.77.0 (2 January 2027)
 
