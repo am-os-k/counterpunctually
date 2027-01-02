@@ -6,7 +6,7 @@ import { loadUpdate, updateReady } from './install.js';
 import { CHANNEL, COMPOSE, OWN_ADDRESSES } from './build.js';
 import { readCode, showCode } from './code.js';
 import { canCount, isCounting, setCounting, startCounting } from './count.js';
-import { SERVER, ask, changeCode, joinSync, removeCopy, startSync, startSyncing, stopHere, syncNow, syncState } from './sync.js';
+import { SERVER, ask, canMailCodes, changeCode, joinSync, mailCode, removeCopy, startSync, startSyncing, stopHere, syncNow, syncState, useMailedCode } from './sync.js';
 
 let words;
 let version;
@@ -96,25 +96,56 @@ function statusLine() {
   return node;
 }
 
+function codeField() {
+  const field = el('input', 'code');
+  field.autocomplete = 'off';
+  field.spellcheck = false;
+  field.placeholder = 'XXXX-XXXX-XXXX-XXXX-XXXX-XXXX';
+  return field;
+}
+
+// A field for a code and the button that connects this device with it.
+function connect(problem, use) {
+  const say = words.syncPage;
+  const field = codeField();
+  const join = async () => {
+    const code = readCode(field.value);
+    if (!code) { problem.textContent = say.typo; field.focus(); return; }
+    if ((await attempt(problem, async () => { await use(code); return true; }))) location.reload();
+  };
+  field.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); join(); } };
+  return [el('label', 'message', say.enter, field), el('p', '', button(say.join, join))];
+}
+
+// A code that belongs to an email address, for who would rather not keep one.
+function byEmail() {
+  const say = words.syncPage.mail;
+  const problem = statusLine();
+  const email = el('input');
+  email.type = 'email';
+  email.autocomplete = 'email';
+  const entry = el('div');
+  const send = async () => {
+    const address = email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(address) || !email.checkValidity()) { problem.textContent = words.feedbackPage.wrongEmail; email.focus(); return; }
+    if (!(await attempt(problem, () => mailCode(address)))) return;
+    entry.replaceChildren(el('p', '', say.sent), ...connect(problem, useMailedCode));
+  };
+  email.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); send(); } };
+  return el('details', '', el('summary', '', say.title), el('p', 'soft', say.about), el('label', 'message', say.address, email), el('p', '', button(say.send, send)), entry, problem);
+}
+
 function showSync() {
   const say = words.syncPage;
   const state = syncState();
   const problem = statusLine();
   const heading = el('h2', '', words.sync);
   if (!state) {
-    const field = el('input', 'code');
-    field.autocomplete = 'off';
-    field.spellcheck = false;
-    field.placeholder = 'XXXX-XXXX-XXXX-XXXX-XXXX-XXXX';
-    const join = async () => {
-      const code = readCode(field.value);
-      if (!code) { problem.textContent = say.typo; field.focus(); return; }
-      if ((await attempt(problem, async () => { await joinSync(code); return true; }))) location.reload();
-    };
-    field.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); join(); } };
+    const mail = el('div');
     openDialog(heading, el('p', '', say.text), el('p', 'soft', say.privacy),
       el('h3', '', say.firstDevice), el('p', '', button(say.start, async () => { if (await attempt(problem, async () => { await startSync(); return true; })) showSync(); }, 'main')),
-      el('h3', '', say.otherDevice), el('label', 'message', say.enter, field), el('p', '', button(say.join, join)), problem);
+      el('h3', '', say.otherDevice), ...connect(problem, joinSync), problem, mail);
+    canMailCodes().then((can) => { if (can) mail.append(byEmail()); });
     return;
   }
   const code = el('p', 'code', showCode(state.code));
@@ -126,8 +157,8 @@ function showSync() {
   openDialog(heading, el('p', '', say.yourCode), code, el('p', 'reasons', copy, button(say.now, async () => {
     const news = await attempt(problem, async () => ({ came: await syncNow() }));
     if (news?.came) location.reload(); else if (news) showSync();
-  })), el('p', '', el('strong', '', say.keepIt)), problem, when,
-  el('details', '', el('summary', '', say.more), risky(say.change, say.changeAbout, changeCode), risky(say.stop, say.stopAbout, stopHere), risky(say.remove, say.removeAbout, removeCopy)));
+  })), el('p', '', el('strong', '', state.mail ? say.mail.keepIt : say.keepIt)), problem, when,
+  el('details', '', el('summary', '', say.more), risky(say.change, state.mail ? say.mail.changeAbout : say.changeAbout, changeCode), risky(say.stop, say.stopAbout, stopHere), risky(say.remove, say.removeAbout, removeCopy)));
 }
 
 function showProgress() {

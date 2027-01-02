@@ -51,7 +51,7 @@ const isEmpty = (entries) => !Object.keys(entries).length;
 async function exchange(state, mayBeNew = true) {
   const vault = await openCode(state.code);
   const seal = (entries) => vault.seal(JSON.stringify(makeBackup(entries, String(FORMAT))));
-  const next = { code: state.code, drop: state.drop, epoch: state.epoch, have: state.have ?? 0, sent: { ...state.sent }, full: state.full, at: Date.now() };
+  const next = { code: state.code, drop: state.drop, epoch: state.epoch, have: state.have ?? 0, sent: { ...state.sent }, full: state.full, mail: state.mail, at: Date.now() };
   if (!(Date.now() - next.full < MONTH)) next.sent = {};
   let news = false;
   // Usually once. Again when the server turns out to have another copy than this device thought.
@@ -121,6 +121,22 @@ export const joinSync = (code) => inTurn(async () => {
   const [state, news] = await exchange({ code }, false);
   keep(state);
   return news;
+});
+
+// Whether the server can email codes. It can't until its settings are filled in.
+export async function canMailCodes() {
+  try { return (await (await fetch(SERVER)).json()).off_until_you_want_them.emailCode === 'on'; } catch { return false; }
+}
+
+export const mailCode = (email) => ask({ op: 'email-code', email });
+
+// A code that came by email. There may be nothing under it yet.
+export const useMailedCode = (code) => inTurn(async () => {
+  try {
+    const [state, news] = await exchange({ code, mail: true });
+    keep(state);
+    return news;
+  } catch (error) { throw error.message === 'gone' ? new Problem('ended') : error; }
 });
 
 // Moves everything to another code. The old one stops working on every device.

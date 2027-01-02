@@ -36,7 +36,16 @@
   "stop": "Stop on this device",
   "stopAbout": "Your progress stays here, and your other devices go on syncing.",
   "remove": "Remove the online copy",
-  "removeAbout": "Syncing stops on all devices, and the code stops working. Every device keeps its own progress."
+  "removeAbout": "Syncing stops on all devices, and the code stops working. Every device keeps its own progress.",
+  "mail": {
+   "title": "Or have a code emailed to you",
+   "about": "Lose it, and you can have it sent again. The app doesn't keep your address; the mail service (Scaleway, France) logs it. Unlike a code made here, an emailed code can be worked out by whoever runs this site.",
+   "address": "Your email address",
+   "send": "Email me my code",
+   "sent": "Sent. Look in your mail, also in the spam folder, and enter the code here.",
+   "keepIt": "If you lose the code, have it emailed to you again.",
+   "changeAbout": "For when someone else has seen your code. The old one stops working, so enter the new one on your other devices. The new one is made here, so it can't be emailed."
+  }
  },
  "counts": {
   "title": "Counting visits",
@@ -52,7 +61,8 @@
   "big": "This is too much to send.",
   "busy": "That was a lot at once. Try again in a while.",
   "full": "A lot of messages came in today. Please try again tomorrow.",
-  "server": "Something went wrong on the server. Please try again later."
+  "server": "Something went wrong on the server. Please try again later.",
+  "ended": "This code was switched off. Have your code emailed to you again to get the new one."
  },
  "progressPage": {
   "text": "Your progress is kept only in this browser. A file with your progress is a backup, and it takes your work to another device.",

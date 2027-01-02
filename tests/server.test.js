@@ -153,3 +153,18 @@ test('counts and email codes are off until they have a key', async () => {
   assert.equal((await send({ op: 'email-code', email: 'me@example.org' }))[0], 429);
   assert.ok(![...fakes.files.values()].some((file) => file.includes(codes[0].slice(0, 9))));
 });
+
+test('an address whose code was ended gets a new one, and keeps getting that one', async () => {
+  const mailed = async (sender) => {
+    fakes.mails.length = 0;
+    assert.equal((await send({ op: 'email-code', email: 'again@example.org' }, { 'X-Forwarded-For': sender }))[0], 200);
+    return readCode(/([0-9A-Z]{4}-){5}[0-9A-Z]{4}/.exec(fakes.mails[0].text)[0]);
+  };
+  const first = await mailed('2.0.0.1');
+  const { id } = await openCode(first);
+  await send({ op: 'sync', id, format: 1, add: 'AAAA' });
+  await send({ op: 'end', id });
+  const second = await mailed('2.0.0.2');
+  assert.notEqual(second, first);
+  assert.equal(await mailed('2.0.0.3'), second);
+});

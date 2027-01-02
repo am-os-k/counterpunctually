@@ -172,6 +172,38 @@ try {
   assert.ok([...fakes.files.entries()].some(([name, file]) => name.startsWith('feedback/') && JSON.parse(file).message === 'Lovely'));
   say('feedback arrives');
 
+  await mac.click('#dialog form button');
+  await menu(mac, 'Sync between');
+  await mac.waitForSelector('#dialog input.code');
+  await mac.waitForTimeout(500);
+  assert.ok(!(await mac.isVisible('#dialog summary:has-text("emailed")')), 'not offered while the server cannot email');
+  await mac.click('#dialog form button');
+  process.env.EMAIL_CODE_KEY = 'k'.repeat(32);
+  const byEmail = async (page) => {
+    fakes.mails.length = 0;
+    await menu(page, 'Sync between');
+    await page.click('#dialog summary:has-text("emailed")');
+    await page.fill('#dialog input[type=email]', 'me@example');
+    await click(page, 'Email me my code');
+    await page.waitForSelector('#dialog details .bad:has-text("look right")');
+    await page.fill('#dialog input[type=email]', 'me@example.org');
+    await click(page, 'Email me my code');
+    await page.waitForSelector('#dialog details input.code');
+    const code = /([0-9A-Z]{4}-){5}[0-9A-Z]{4}/.exec(fakes.mails[0].text)[0];
+    await page.fill('#dialog details input.code', code);
+    await Promise.all([page.waitForEvent('load'), page.click('#dialog details button:has-text("Connect")')]);
+    await ready(page);
+    return code;
+  };
+  const mailed = await byEmail(mac);
+  assert.equal((await get(mac, 'sync')).code, mailed.replaceAll('-', ''));
+  const other = await device();
+  assert.equal(await byEmail(other), mailed);
+  assert.ok(await bothDone(other), 'the second device gets the work');
+  await menu(other, 'Sync between');
+  await other.waitForSelector('#dialog strong:has-text("emailed to you again")');
+  say('a code by email connects a first and a second device');
+
   process.env.COUNTS_KEY = 'numbers';
   const guest = await browser.newContext();
   await guest.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));

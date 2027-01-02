@@ -23,11 +23,14 @@ import { setting, inTurn, tooMany } from './shared.js';
 const isData = (x) => typeof x === 'string' && /^[A-Za-z0-9+/]+=*$/.test(x);
 const whole = (x) => (Number.isInteger(x) && x > 0 ? x : 0);
 
+const keyOf = (id) => `progress/${id}.json`;
+export const isEnded = async (storage, id) => Boolean(JSON.parse((await storage.get(keyOf(id))) ?? '{}').gone);
+
 export function mailbox(storage, request, sender) {
   const { op, id } = request;
   if (typeof id !== 'string' || !/^[0-9a-f]{32}$/.test(id)) return [400, { error: 'id' }];
   if (tooMany('id', id, setting('SYNCS_PER_10_MIN', 200), 10) || tooMany('from', sender, 5 * setting('SYNCS_PER_10_MIN', 200), 10)) return [429, { error: 'slow down' }];
-  const key = `progress/${id}.json`;
+  const key = keyOf(id);
   return inTurn(key, async () => {
     const text = await storage.get(key);
     const kept = text ? JSON.parse(text) : null;

@@ -20,7 +20,7 @@ import { bucket } from './s3.js';
 import { mailbox } from './mailbox.js';
 import { DAILY_SETTINGS, daily, saveFeedback } from './feedback.js';
 import { count, report } from './counts.js';
-import { EMAIL_CODE_SETTINGS, emailCode } from './email-code.js';
+import { EMAIL_CODE_SETTINGS, emailCode, emailCodesOn } from './email-code.js';
 import { addOne, day, env, setting } from './shared.js';
 
 let store;
@@ -33,7 +33,7 @@ const OPS = {
   daily: (request) => daily(storage(), request),
   count: (request, sender) => count(storage(), request, sender),
   report: (request) => report(storage(), request),
-  'email-code': (request, sender) => emailCode(request, sender),
+  'email-code': (request, sender) => emailCode(storage(), request, sender),
 };
 
 async function health() {
@@ -43,7 +43,7 @@ async function health() {
   if (needed === 'on') {
     try { await storage().get('health-check'); answer = 'ok'; } catch (error) { answer = error.message; }
   }
-  return { service: 'counterpunctually', protocol: 1, sync: needed, storage: answer, off_until_you_want_them: { daily: missing(DAILY_SETTINGS), counts: missing(['COUNTS_KEY']), emailCode: missing(EMAIL_CODE_SETTINGS) } };
+  return { service: 'counterpunctually', protocol: 1, sync: needed, storage: answer, off_until_you_want_them: { daily: missing(DAILY_SETTINGS), counts: missing(['COUNTS_KEY']), emailCode: emailCodesOn() ? 'on' : missing(EMAIL_CODE_SETTINGS) === 'on' ? { tooShort: ['EMAIL_CODE_KEY'] } : missing(EMAIL_CODE_SETTINGS) } };
 }
 
 export async function handle(event) {
