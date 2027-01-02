@@ -92,6 +92,7 @@ const COMES_ALONG = {
   'swap-leap': ['swapOctave'], 'swap-fifth-beat': ['eighthsLeap', 'flatDown'], // as Fux wrote them
   'cn-steps': ['imApart'], // Prout's voices are further apart
   'fb2-nine': ['hBigLeap'], // Bach's bass goes down an octave
+  free: ['earlyLeadingNote'], // Beethoven's four bars, where the checker remarks on his C sharp too
 };
 const WHOLE = ['twoPeaks', 'manyLeaps', 'wholeInside', 'imIdle']; // these say nothing about a few bars
 const ENDS = ['melodyStart', 'melodyEnd', 'melodyClose', 'melodyCloseLeap', 'startAbove', 'startBelow', 'ending', 'closeAbove', 'closeBelow', 'noLeaps', 'unisonInside', 'foreignNoteNoSharp',

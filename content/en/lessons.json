@@ -4016,6 +4016,60 @@
    "intro": "Look at each note of your line by its place in the bar: the strong half first, then the weak one.",
    "rules": [
     {
+     "rule": "You may begin with a rest",
+     "id": "rest",
+     "text": "The line comes in halfway through the bar. That lets you hear both voices from the start, and Fux does it in all but one of his examples.",
+     "marks": [
+      "startAbove",
+      "startBelow"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "Fux’s line above the melody in E comes in on a fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 1–4",
+       "notes": [
+        "B4",
+        "C5",
+        "B4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "slots": "rest"
+      },
+      {
+       "good": false,
+       "say": "A sixth to begin with. The first note is still the beginning, so it has to be a perfect consonance.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 60, bars 1–4. Three notes changed.",
+       "notes": [
+        "C5",
+        "E5",
+        "C5",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "slots": "rest",
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
+    {
      "rule": "A consonance in the strong half",
      "id": "strong",
      "text": "Never a second, fourth or seventh there, and in this species there is no exception.",
@@ -4769,60 +4823,6 @@
        "slots": 2
       }
      ]
-    },
-    {
-     "rule": "You may begin with a rest",
-     "id": "rest",
-     "text": "The line comes in halfway through the bar. That lets you hear both voices from the start, and Fux does it in all but one of his examples.",
-     "marks": [
-      "startAbove",
-      "startBelow"
-     ],
-     "examples": [
-      {
-       "good": true,
-       "say": "Fux’s line above the melody in E comes in on a fifth.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 60, bars 1–4",
-       "notes": [
-        "B4",
-        "C5",
-        "B4",
-        "A4",
-        "B4",
-        "C5"
-       ],
-       "cantus": [
-        "E4",
-        "C4",
-        "D4",
-        "C4"
-       ],
-       "slots": "rest"
-      },
-      {
-       "good": false,
-       "say": "A sixth to begin with. The first note is still the beginning, so it has to be a perfect consonance.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 60, bars 1–4. Three notes changed.",
-       "notes": [
-        "C5",
-        "E5",
-        "C5",
-        "A4",
-        "B4",
-        "C5"
-       ],
-       "cantus": [
-        "E4",
-        "C4",
-        "D4",
-        "C4"
-       ],
-       "slots": "rest",
-       "bars": [
-        1
-       ]
-      }
-     ]
     }
    ]
   },
@@ -5109,6 +5109,74 @@
    "title": "Every step leads somewhere",
    "intro": "Look at the first note of the bar, and then at every dissonance: what comes before it, and what comes after.",
    "rules": [
+    {
+     "rule": "Begin at once, on a perfect consonance",
+     "id": "start3",
+     "text": "None of Joseph’s six lines begins with a rest.",
+     "marks": [
+      "startAbove",
+      "startBelow"
+     ],
+     "examples": [
+      {
+       "good": true,
+       "say": "In E he begins on the fifth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 1–4",
+       "notes": [
+        "B4",
+        "G4",
+        "A4",
+        "B4",
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "slots": 4
+      },
+      {
+       "good": false,
+       "say": "A sixth is not firm enough for the beginning.",
+       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 1–4. One note changed.",
+       "notes": [
+        "C5",
+        "G4",
+        "A4",
+        "B4",
+        "C5",
+        "B4",
+        "A4",
+        "G4",
+        "F4",
+        "G4",
+        "A4",
+        "B4",
+        "C5"
+       ],
+       "cantus": [
+        "E4",
+        "C4",
+        "D4",
+        "C4"
+       ],
+       "slots": 4,
+       "bars": [
+        1
+       ]
+      }
+     ]
+    },
     {
      "rule": "A consonance on the first note",
      "id": "first",
@@ -5749,74 +5817,6 @@
        "below": true
       }
      ]
-    },
-    {
-     "rule": "Begin at once, on a perfect consonance",
-     "id": "start3",
-     "text": "None of Joseph’s six lines begins with a rest.",
-     "marks": [
-      "startAbove",
-      "startBelow"
-     ],
-     "examples": [
-      {
-       "good": true,
-       "say": "In E he begins on the fifth.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 67, bars 1–4",
-       "notes": [
-        "B4",
-        "G4",
-        "A4",
-        "B4",
-        "C5",
-        "B4",
-        "A4",
-        "G4",
-        "F4",
-        "G4",
-        "A4",
-        "B4",
-        "C5"
-       ],
-       "cantus": [
-        "E4",
-        "C4",
-        "D4",
-        "C4"
-       ],
-       "slots": 4
-      },
-      {
-       "good": false,
-       "say": "A sixth is not firm enough for the beginning.",
-       "from": "After Fux, Gradus ad Parnassum (1725), p. 67, bars 1–4. One note changed.",
-       "notes": [
-        "C5",
-        "G4",
-        "A4",
-        "B4",
-        "C5",
-        "B4",
-        "A4",
-        "G4",
-        "F4",
-        "G4",
-        "A4",
-        "B4",
-        "C5"
-       ],
-       "cantus": [
-        "E4",
-        "C4",
-        "D4",
-        "C4"
-       ],
-       "slots": 4,
-       "bars": [
-        1
-       ]
-      }
-     ]
     }
    ]
   },
@@ -6338,6 +6338,31 @@
    "intro": "You hold a note by playing it again after the bar line. The two halves are joined by a bow and sound as one long note.",
    "rules": [
     {
+     "rule": "Begin with a rest",
+     "id": "start4",
+     "text": "The line comes in halfway through the bar, on a perfect consonance, and is held from the start.",
+     "marks": [],
+     "examples": [
+      {
+       "good": true,
+       "say": "The beginning of Joseph’s line above the melody in F.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 75, bars 1–3",
+       "notes": [
+        "F4",
+        "F4",
+        "E4",
+        "E4"
+       ],
+       "cantus": [
+        "F3",
+        "G3",
+        "A3"
+       ],
+       "slots": "held"
+      }
+     ]
+    },
+    {
      "rule": "Held, and still a consonance",
      "id": "consonant",
      "text": "From there the line is free to step or leap.",
@@ -6854,31 +6879,6 @@
        "slots": "held"
       }
      ]
-    },
-    {
-     "rule": "Begin with a rest",
-     "id": "start4",
-     "text": "The line comes in halfway through the bar, on a perfect consonance, and is held from the start.",
-     "marks": [],
-     "examples": [
-      {
-       "good": true,
-       "say": "The beginning of Joseph’s line above the melody in F.",
-       "from": "Fux, Gradus ad Parnassum (1725), p. 75, bars 1–3",
-       "notes": [
-        "F4",
-        "F4",
-        "E4",
-        "E4"
-       ],
-       "cantus": [
-        "F3",
-        "G3",
-        "A3"
-       ],
-       "slots": "held"
-      }
-     ]
     }
    ]
   },
@@ -6937,11 +6937,36 @@
      "rule": "Two free notes where it does not work",
      "id": "free",
      "text": "Then the rules of second species hold, until there is a new opportunity.",
-     "marks": [],
+     "marks": [
+      "resolution"
+     ],
      "examples": [
       {
+       "good": false,
+       "say": "Here the B is held and clashes with the F. A held dissonance has to step down, but this one leaps up to D.",
+       "from": "After Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 26, bars 8–11. One note changed.",
+       "notes": [
+        "B4",
+        "B4",
+        "D5",
+        "D5",
+        "C#5",
+        "D5"
+       ],
+       "cantus": [
+        "G4",
+        "F4",
+        "E4",
+        "D4"
+       ],
+       "slots": "held",
+       "bars": [
+        2
+       ]
+      },
+      {
        "good": true,
-       "say": "Beethoven lets go for one bar. That way he reaches the D he needs for the last suspension.",
+       "say": "Beethoven lets go for one bar. Held, the B could only step down to A, and he needs the D there for the last suspension.",
        "from": "Beethoven, from G. Nottebohm, Beethovens Studien (1873), p. 26, bars 8–11",
        "notes": [
         "B4",
