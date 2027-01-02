@@ -2275,6 +2275,20 @@
         4
        ],
        "below": true
+      },
+      {
+       "good": true,
+       "say": "The corrected line begins an octave lower. It goes up into the same fifth while the melody goes down.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 48, bars 2–3",
+       "notes": [
+        "D3",
+        "A3"
+       ],
+       "cantus": [
+        "F4",
+        "E4"
+       ],
+       "below": true
       }
      ]
     },
@@ -3800,6 +3814,24 @@
         2,
         3
        ]
+      },
+      {
+       "good": true,
+       "say": "The corrected line in the same three bars: two sixths and a fifth on the strong halves.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 59, bars 8–10",
+       "notes": [
+        "E5",
+        "B4",
+        "D5",
+        "A4",
+        "B4"
+       ],
+       "cantus": [
+        "G4",
+        "F4",
+        "E4"
+       ],
+       "slots": 2
       }
      ]
     },
@@ -7782,6 +7814,24 @@
         2,
         4
        ]
+      },
+      {
+       "good": true,
+       "say": "Here the line makes a detour to E, but then A comes, and the seventh has its sixth.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 80, bars 9–11",
+       "notes": [
+        "B4",
+        "B4",
+        "E4",
+        "A4",
+        "A4"
+       ],
+       "cantus": [
+        "D4",
+        "C4",
+        "B3"
+       ],
+       "rhythm": "h qqh h"
       }
      ]
     }
@@ -17881,6 +17931,42 @@
         "first",
         "fourth"
        ]
+      },
+      {
+       "good": true,
+       "say": "As Fux writes it: when the D is released to C, the lowest voice has an A. So D over D is not followed by C over C.",
+       "from": "Fux, Gradus ad Parnassum (1725), p. 133, bars 2–5",
+       "voices": {
+        "first": [
+         "A4",
+         "D5",
+         "D5",
+         "C5",
+         "C5",
+         "B4",
+         "B4"
+        ],
+        "second": [
+         "F4",
+         "E4",
+         "D4",
+         "G4"
+        ],
+        "third": [
+         "A3",
+         "A3",
+         "D3",
+         "D4"
+        ],
+        "fourth": [
+         "D3",
+         "A2",
+         "B2",
+         "G2"
+        ]
+       },
+       "trio": 4,
+       "moving": "first"
       }
      ]
     }
