@@ -1,10 +1,9 @@
 // The first page: a Continue button, and the whole course in parts that open and close, with what you have done.
 
 import { $, store, el, link, addressOf, pageAddress, loadHtml, openDialog, startPage } from './page.js';
-import { works } from './works.js';
 import { CHANNEL, COMPOSE } from './build.js';
-import { compositions } from './composition.js';
-import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, beginOf, stepOf, counted, isFinished, finishedSubjects, REVIEW_NEEDS, chosenPath, PATHS, passOffer, wantsReal, setRealMusic, isSkipped, t } from './content.js';
+import { deviceKind, standalone } from './install.js';
+import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, beginOf, stepOf, counted, isFinished, finishedSubjects, REVIEW_NEEDS, chosenPath, passOffer, wantsReal, setRealMusic, isSkipped, t } from './content.js';
 
 const BETA = 'beta/'; // beside the main site, see tools/build.mjs
 
@@ -35,7 +34,7 @@ function choice(withStart) {
   box.onchange = () => { keep(chosenPath(), box.checked); location.reload(); };
   const theory = el('label', 'theory', box, ' ' + ui.knowsTheory);
   theory.hidden = chosen === 'read';
-  const options = PATHS.map((id) => {
+  const options = ['short', 'full', 'read'].map((id) => {
     const [title, about] = ui.paths[id];
     const button = el('button', 'choice', el('strong', '', title), el('span', 'soft', about));
     button.setAttribute('aria-pressed', id === chosen);
@@ -54,12 +53,23 @@ function choice(withStart) {
     start = el('button', 'main start', ui.start);
     start.onclick = () => { keep(chosenPath(), box.checked); location.assign(addressOf(path[0])); };
   }
-  return el('section', 'card part choose', el('h2', '', ui.pathQuestion), ...options, theory, music, start, el('p', 'soft', ui.pathNote));
+  return el('section', 'card part choose', el('h2', '', withStart ? ui.startQuestion : ui.pathQuestion), ...options, theory, music,
+    ...(withStart ? [el('p', 'soft', ui.startNote), el('p', 'begin', start, link(pageAddress('about'), '', ui.about))] : [el('p', 'soft', ui.pathNote)]));
 }
 
 const welcome = await loadHtml('welcome');
-const links = el('p', '', link(pageAddress('about'), '', ui.about), ...(COMPOSE ? [' · ', link(pageAddress('compose'), '', ui.compose)] : []),
-  ...(works().length || (COMPOSE && compositions().length) ? [' · ', link(pageAddress('your-work'), '', ui.yourWork)] : []));
+// Your own writing, and on a phone how to keep the course at hand.
+const mine = el('p', 'reasons mine', ...(COMPOSE ? [link(pageAddress('compose'), 'button', ui.compose)] : []), link(pageAddress('your-work'), 'button', ui.yourWork));
+// On a phone a line about installing stands at the top, until you close it. It is about this device, so it isn't synced.
+const closed = () => { try { return localStorage.getItem('install.closed'); } catch { return null; } };
+const install = [];
+if (!standalone() && !closed() && ['iphone', 'android'].includes(deviceKind().system)) {
+  const close = el('button', 'quiet', '×');
+  close.setAttribute('aria-label', ui.close);
+  const line = el('p', 'install-line', link(pageAddress('install'), '', ui.installLine), close);
+  close.onclick = () => { try { localStorage.setItem('install.closed', '1'); } catch { /* not saved */ } line.remove(); };
+  install.push(line);
+}
 const beta = CHANNEL === 'beta' ? el('p', 'soft', ui.betaNote + ' ', link('/', '', ui.toMainSite)) : '';
 const review = finishedSubjects().length < REVIEW_NEEDS ? '' : el('p', 'where', link(pageAddress('review'), 'button', ui.review), el('span', 'soft', ui.reviewAbout));
 
@@ -84,8 +94,9 @@ function progress(count, all, text) {
 }
 function stepRows(subject) {
   let number = 0;
-  // Real music that you didn't want stays out of sight.
-  return subject.steps.map((step) => (step.id === 'real' && wantsReal() === false ? '' : stepRow(step, step.items.length ? number++ : number)));
+  // Off the full path you see what is on yours, and nothing else.
+  const shown = (step) => chosenPath() === 'full' || (!step.page && step.items.length > 0);
+  return subject.steps.map((step) => (shown(step) ? stepRow(step, step.items.length ? number++ : number) : ''));
 }
 // A finished subject offers another pass.
 const again = (subject) => {
@@ -147,37 +158,36 @@ const subject = stepOf(next).subject;
 // The whole main path is done.
 const finished = main.filter((s) => counted(s).length && !s.unfinished).every(isFinished);
 
+// How many voices sound here, where the title of the subject doesn't say.
+const withVoices = (s) => [s.title, ui.voicesIn[s.id] ?? ui.voicesIn[s.part]].filter(Boolean).join(', ');
+
 // Where you are, with one button.
 function now() {
   const step = stepOf(next), here = subject.steps.filter((s) => s.items.length && !s.page && (s.id !== 'real' || wantsReal() === true));
   const done = step.items.filter(isDone).length;
   return el('section', 'card part now',
-    el('p', 'soft', here.includes(step) ? t('stepOfAll', { subject: subject.title, number: here.indexOf(step) + 1, all: here.length }) : subject.title),
+    el('p', 'soft', here.includes(step) ? t('stepOfAll', { subject: withVoices(subject), number: here.indexOf(step) + 1, all: here.length }) : withVoices(subject)),
     el('h2', '', step.title),
     done && done < step.items.length ? el('p', 'soft', t('countDone', { count: done, all: step.items.length })) : '',
     el('p', '', link(addressOf(next), 'button main', ui.continue)));
 }
-// The steps of this subject that are still to do, and what comes after.
+// All the steps of this subject that are on your way, and what comes after.
 function section() {
-  const onWay = subject.steps.filter((s) => s.items.length && !s.page);
   const rows = stepRows(subject);
-  const done = [], open = [];
-  for (const step of onWay) (isStepDone(step) ? done : open).push(step);
-  const row = (step) => {
-    const node = rows[subject.steps.indexOf(step)];
+  const onWay = subject.steps.flatMap((step, i) => (step.items.length && !step.page ? [[step, rows[i]]] : []));
+  for (const [step, node] of onWay) {
     if (step === stepOf(next)) node.setAttribute('aria-current', 'step');
-    return node;
-  };
+    else if (isStepDone(step)) node.classList.add('brief'); // a tick and the name are enough
+  }
   const after = path.map((e) => stepOf(e).subject).find((s) => main.indexOf(s) > main.indexOf(subject));
   return el('section', 'card part section',
-    el('h2', '', numberOf(subject), subject.title),
-    done.length ? el('details', 'done-steps', el('summary', 'soft', t('stepsAreDone', { steps: done.map((s) => s.title).join(', ') })), ...done.map(row)) : '',
-    ...open.map(row),
+    el('h2', '', numberOf(subject), withVoices(subject)),
+    ...onWay.map(([, node]) => node),
     after ? el('p', 'soft', t('afterThis', { title: after.title })) : '');
 }
 
 if (!started) {
-  $('#course').replaceChildren(el('div', 'welcome', ...welcome.childNodes, links, beta), choice(true),
+  $('#course').replaceChildren(...install, el('div', 'welcome', ...welcome.childNodes, beta), choice(true),
     fold('all-sections', 'all-sections', [el('strong', '', ui.allSections)], ...everything));
 } else {
   const change = el('button', 'quiet', ui.pathChange);
@@ -188,13 +198,15 @@ if (!started) {
   const add = el('button', 'quiet', ui.addRealMusic);
   add.onclick = () => { setRealMusic(true); location.reload(); };
   $('#course').replaceChildren(
+    ...install,
     el('p', 'path-now soft', t('pathNow', { path: ui.paths[chosenPath()][0] }), ' · ', change, ...(wantsReal() === false ? [' · ', add] : [])),
     chooser,
     end ?? now(),
     ...(end || subject.unfinished ? [] : [section()]),
+    mine,
     review,
     fold('all-sections', 'all-sections', [el('strong', '', ui.allSections)], ...everything),
-    el('div', 'welcome', links, beta));
+    el('div', 'welcome', beta));
 }
 
 // At the end of a path: after the short one the full one, and after that a pass across all sections.

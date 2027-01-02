@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.82.0 (2 January 2027)
+
+- The More menu is gone. Syncing and saving have a page of their own, and About, What’s new, Send feedback and Install stand at the bottom of each page. On a phone a line about installing stands at the top.
+- A shorter welcome on the first visit.
+- The first page shows all the steps of the section you are in, done ones included, and says how many voices it has.
+- On Short and on Read and listen, All sections shows only what is on your path.
+
 ## 0.81.0 (2 January 2027)
 
 - Real music counts towards a finished section on the full path.

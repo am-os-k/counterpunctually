@@ -67,7 +67,7 @@ for (const redirects of [true, false]) {
   };
   const shows = async (address) => {
     await at(address);
-    await page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
+    await page.waitForFunction(() => document.querySelector('.foot button') && document.title);
     assert.notEqual(await page.evaluate(() => document.documentElement.dataset.item), 'not-found', address);
   };
   const visit = async (pages) => {

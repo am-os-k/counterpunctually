@@ -126,7 +126,6 @@
  "theme": "Light or dark",
  "help": "How it works",
  "close": "Close",
- "more": "More",
  "bar": "Bar {bar}",
  "barVoice": "Bar {bar}, {voice} voice",
  "barVoiceFirst": "Bar {bar}, {voice} voice, first note",
@@ -378,7 +377,7 @@
  "ideasOnly": "Ideas only",
  "inTheMaking": "In the making.",
  "tryInBeta": "You can already try it in the beta.",
- "betaNote": "This is the beta: newer things that haven’t been checked thoroughly yet. Tell us what you find under More, Send feedback.",
+ "betaNote": "This is the beta: newer things that haven’t been checked thoroughly yet. Tell us what you find with Send feedback at the bottom of the page.",
  "toMainSite": "Go to the main site",
  "back": "Back",
  "firstNotePointer": "To write a note, click your staff at the height you want, or press A to G.",
@@ -406,16 +405,16 @@
  },
  "pathQuestion": "How much do you want to do?",
  "paths": {
-  "read": ["Read and listen", "Ideas and rules, and real music if you like. No exercises."],
-  "short": ["Short", "The same, plus about 3 exercises in each section."],
-  "full": ["Full", "All the exercises on the main path, with more if you want."]
+  "read": ["Read and listen", "Only the ideas and rules with examples, without exercises."],
+  "short": ["Short", "The ideas and rules, and a few core exercises in each section."],
+  "full": ["Full", "All types of exercises, and analysis of real music by composers such as Bach."]
  },
  "knowsTheory": "I already know the theory",
  "pathNote": "You can change this at any time. Everything you finish still counts.",
  "pathNow": "{path} path",
  "pathChange": "Change",
  "stepOfAll": "{subject} · step {number} of {all}",
- "stepsAreDone": "✓ Done: {steps}",
+ "voicesIn": {"cantus": "one voice", "two": "two voices", "imitation": "two voices", "canon": "two voices"},
  "afterThis": "After this: {title}",
  "allSections": "All sections",
  "pathDone": "You have finished the {path} path.",
@@ -605,5 +604,9 @@
  "realYes": "Yes, add it",
  "realNo": "No thanks",
  "realLeftOut": "Left out. If you change your mind, you can add real music on the main page.",
- "realGoOn": "Go on"
+ "realGoOn": "Go on",
+ "saveAndSync": "Save and sync",
+ "installLine": "Install Counterpunctually as an app →",
+ "startQuestion": "How would you like to start?",
+ "startNote": "You can change this at any time."
 }

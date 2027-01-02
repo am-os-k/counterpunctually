@@ -41,9 +41,14 @@ async function device() {
   await ready(page);
   return page;
 }
-const ready = (page) => page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
-const menu = async (page, name) => { await page.click('#more summary'); await page.click(`#more .menu button:has-text("${name}")`); };
-const click = (page, name) => page.click(`#dialog-body button:has-text("${name}")`);
+const ready = (page) => page.waitForFunction(() => document.querySelector('.foot button') && document.title);
+// Syncing has a page of its own, behind the link at the top. Feedback is at the bottom.
+const menu = async (page, name) => {
+  if (name !== 'Sync between') return page.click(`.foot button:has-text("${name}")`);
+  await Promise.all([page.waitForEvent('load'), page.click('#more a')]);
+  await page.waitForSelector('#save section h2');
+};
+const click = (page, name) => page.click(`:is(#save, #dialog-body) button:has-text("${name}")`);
 const put = (page, entries) => page.evaluate(async (all) => { const { store } = await import('./js/store.js'); for (const [key, value] of Object.entries(all)) store.set(key, value); }, entries);
 const get = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem('cc.' + k)), key);
 const bothDone = async (page) => (await get(page, 'done.fux-d-above')) && get(page, 'done.own-2');
@@ -66,7 +71,7 @@ try {
   await put(mac, { 'done.fux-d-above': true, 'lines.own-1': line('D4'), settings: { bpm: 100 } });
   await menu(mac, 'Sync between');
   await click(mac, 'Make a code');
-  const code = await mac.textContent('#dialog p.code');
+  const code = await mac.textContent('#save p.code');
   assert.match(code, /^([0-9A-Z]{4}-){5}[0-9A-Z]{4}$/);
   const stored = [...fakes.files.entries()].flat().join(' ');
   assert.ok(!stored.includes(code) && !stored.includes(code.replaceAll('-', '')) && !stored.includes('fux'), 'the server can read neither the code nor the progress');
@@ -75,10 +80,10 @@ try {
   const phone = await device();
   await put(phone, { 'done.own-2': true, settings: { bpm: 60 } });
   await menu(phone, 'Sync between');
-  await phone.fill('#dialog input.code', code.slice(0, -1) + (code.endsWith('7') ? '8' : '7'));
+  await phone.fill('#save input.code', code.slice(0, -1) + (code.endsWith('7') ? '8' : '7'));
   await click(phone, 'Connect');
-  await phone.waitForSelector('#dialog .bad:has-text("typing mistake")');
-  await phone.fill('#dialog input.code', code.toLowerCase());
+  await phone.waitForSelector('#save .bad:has-text("typing mistake")');
+  await phone.fill('#save input.code', code.toLowerCase());
   await Promise.all([phone.waitForEvent('load'), click(phone, 'Connect')]);
   await ready(phone);
   assert.ok(await bothDone(phone));
@@ -120,7 +125,7 @@ try {
   assert.ok(boxOf().base && !boxOf().packages.length);
   const third = await device();
   await menu(third, 'Sync between');
-  await third.fill('#dialog input.code', code);
+  await third.fill('#save input.code', code);
   await Promise.all([third.waitForEvent('load'), click(third, 'Connect')]);
   assert.ok(await bothDone(third));
   assert.deepEqual(await get(third, 'compositions.1'), { from: 'a newer version' });
@@ -138,33 +143,32 @@ try {
   await mac.waitForTimeout(500); // the page shows the news by opening again
   await ready(mac);
   await menu(mac, 'Sync between');
-  await mac.click('#dialog details summary');
+  await mac.click('#save details summary');
   await click(mac, 'Make a new code');
-  await mac.waitForFunction((old) => document.querySelector('#dialog p.code').textContent !== old, code);
+  await mac.waitForFunction((old) => document.querySelector('#save p.code').textContent !== old, code);
   await menu(phone, 'Sync between');
   await click(phone, 'Sync now');
-  await phone.waitForSelector('#dialog .bad:has-text("no longer works")');
+  await phone.waitForSelector('#save .bad:has-text("no longer works")');
   assert.deepEqual(await get(phone, 'lines.own-1'), line('E4'));
-  await phone.click('#dialog details summary');
+  await phone.click('#save details summary');
   await click(phone, 'Stop on this device');
-  await phone.fill('#dialog input.code', await mac.textContent('#dialog p.code'));
+  await phone.fill('#save input.code', await mac.textContent('#save p.code'));
   await Promise.all([phone.waitForEvent('load'), click(phone, 'Connect')]);
   say('a new code replaces the old one, and nothing is lost');
 
   await mac.context().setOffline(true);
   await click(mac, 'Sync now');
-  await mac.waitForSelector('#dialog .bad:has-text("No connection")');
+  await mac.waitForSelector('#save .bad:has-text("No connection")');
   await mac.context().setOffline(false);
   await click(mac, 'Sync now');
   await mac.waitForFunction(() => !JSON.parse(localStorage.getItem('cc.sync')).problem);
-  await mac.click('#dialog details summary');
+  await mac.click('#save details summary');
   await click(mac, 'Remove the online copy');
-  await mac.waitForSelector('#dialog input.code');
+  await mac.waitForSelector('#save input.code');
   assert.ok([...fakes.files.values()].every((file) => file === '{"gone":true}'));
   assert.ok(await bothDone(mac));
   say('without a connection it waits, and the online copy can be removed');
 
-  await mac.click('#dialog form button');
   await menu(mac, 'feedback');
   await mac.fill('#dialog textarea', 'Lovely');
   await click(mac, 'Send');
@@ -174,24 +178,23 @@ try {
 
   await mac.click('#dialog form button');
   await menu(mac, 'Sync between');
-  await mac.waitForSelector('#dialog input.code');
+  await mac.waitForSelector('#save input.code');
   await mac.waitForTimeout(500);
-  assert.ok(!(await mac.isVisible('#dialog summary:has-text("emailed")')), 'not offered while the server cannot email');
-  await mac.click('#dialog form button');
+  assert.ok(!(await mac.isVisible('#save summary:has-text("emailed")')), 'not offered while the server cannot email');
   process.env.EMAIL_CODE_KEY = 'k'.repeat(32);
   const byEmail = async (page) => {
     fakes.mails.length = 0;
     await menu(page, 'Sync between');
-    await page.click('#dialog summary:has-text("emailed")');
-    await page.fill('#dialog input[type=email]', 'me@example');
+    await page.click('#save summary:has-text("emailed")');
+    await page.fill('#save input[type=email]', 'me@example');
     await click(page, 'Email me my code');
-    await page.waitForSelector('#dialog details .bad:has-text("look right")');
-    await page.fill('#dialog input[type=email]', 'me@example.org');
+    await page.waitForSelector('#save details .bad:has-text("look right")');
+    await page.fill('#save input[type=email]', 'me@example.org');
     await click(page, 'Email me my code');
-    await page.waitForSelector('#dialog details input.code');
+    await page.waitForSelector('#save details input.code');
     const code = /([0-9A-Z]{4}-){5}[0-9A-Z]{4}/.exec(fakes.mails[0].text)[0];
-    await page.fill('#dialog details input.code', code);
-    await Promise.all([page.waitForEvent('load'), page.click('#dialog details button:has-text("Connect")')]);
+    await page.fill('#save details input.code', code);
+    await Promise.all([page.waitForEvent('load'), page.click('#save details button:has-text("Connect")')]);
     await ready(page);
     return code;
   };
@@ -201,7 +204,7 @@ try {
   assert.equal(await byEmail(other), mailed);
   assert.ok(await bothDone(other), 'the second device gets the work');
   await menu(other, 'Sync between');
-  await other.waitForSelector('#dialog strong:has-text("emailed to you again")');
+  await other.waitForSelector('#save strong:has-text("emailed to you again")');
   say('a code by email connects a first and a second device');
 
   process.env.COUNTS_KEY = 'numbers';

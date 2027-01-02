@@ -77,7 +77,7 @@ async function open(options) {
 }
 async function go(path) {
   await page.goto(home + path);
-  await page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
+  await page.waitForFunction(() => document.querySelector('.foot button') && document.title);
   await page.evaluate(() => document.fonts.ready);
 }
 async function shot(name) {
@@ -276,12 +276,7 @@ try {
     await heard();
   });
 
-  await step('a menu opens with the keyboard and closes with a click elsewhere', async () => {
-    await page.focus('#more summary');
-    await key('Enter');
-    assert.ok(await page.isVisible('#more .menu'));
-    await page.click('#title');
-    assert.ok(!(await page.isVisible('#more .menu')));
+  await step('How it works opens at the part about notes, and back again', async () => {
     const here = page.url();
     await page.click('#help');
     await page.waitForSelector('#text #notes li');
@@ -1318,8 +1313,7 @@ try {
   });
 
   await step('phone: you can type in the windows of an exercise', async () => {
-    await page.tap('#more summary');
-    await page.tap('#more .menu button:has-text("feedback")');
+    await page.tap('.foot button:has-text("feedback")');
     await keepsFocus('#dialog textarea');
     await keepsFocus('#dialog input[type=email]');
     await page.tap('#dialog form button');

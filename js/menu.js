@@ -1,9 +1,10 @@
-// The More menu at the top of every page: what's new, progress, installing and feedback. A new version shows here too.
+// What every page has around it: "Save and sync" at the top, where a new version shows too, and at the bottom the quiet
+// things: about the course, what's new, feedback and installing.
 
-import { $, el, load, loadHtml, fill, openDialog, giveFile, pathHere } from './page.js';
+import { $, el, link, load, loadHtml, fill, openDialog, giveFile, pageAddress, pathHere } from './page.js';
 import { allEntries, makeBackup, readBackup, restore } from './store.js';
-import { loadUpdate, updateReady } from './install.js';
-import { CHANNEL, COMPOSE, OWN_ADDRESSES } from './build.js';
+import { loadUpdate, standalone, updateReady } from './install.js';
+import { CHANNEL } from './build.js';
 import { readCode, showCode } from './code.js';
 import { canCount, isCounting, setCounting, startCounting } from './count.js';
 import { SERVER, ask, canMailCodes, changeCode, joinSync, mailCode, removeCopy, startSync, startSyncing, stopHere, syncNow, syncState, useMailedCode } from './sync.js';
@@ -34,39 +35,37 @@ function whatsNew(text) {
 export async function startMenu() {
   words = await load('content/en/menu.json');
   version = (await (await fetch('VERSION')).text()).trim();
-  const menu = $('#more');
-  const syncNote = el('small', 'soft');
-  const drawNote = () => {
-    const state = syncState();
-    syncNote.textContent = !state ? words.syncPage.off : state.problem ? words.syncPage.trouble : words.syncPage.on;
+  const top = $('#more');
+  const save = link(pageAddress('save'), 'quiet', words.save);
+  const drawSave = () => {
+    save.classList.toggle('trouble', Boolean(syncState()?.problem));
+    save.title = syncState()?.problem ? words.syncPage.trouble : '';
   };
-  drawNote();
-  addEventListener('cc-sync', drawNote);
-  const item = (text, open, ...more) => button(el('span', '', text, ...more), () => { menu.open = false; open(); }, 'quiet');
-  const update = button(el('span', '', words.update, el('small', '', words.updateAbout)), () => { update.disabled = true; loadUpdate(); }, 'main update');
+  drawSave();
+  addEventListener('cc-sync', drawSave);
+  const update = button(words.update, () => { update.disabled = true; loadUpdate(); }, 'main update');
+  update.title = words.updateAbout;
   const drawUpdate = () => {
     update.hidden = !updateReady();
-    menu.classList.toggle('has-update', updateReady());
-    if (updateReady()) menu.querySelector('summary').setAttribute('aria-label', words.moreWithUpdate);
+    top.classList.toggle('has-update', updateReady());
   };
   drawUpdate();
   addEventListener('cc-update', drawUpdate);
-  menu.querySelector('.menu').replaceChildren(
-    update,
-    item(words.work, () => location.assign(OWN_ADDRESSES ? 'your-work' : 'your-work.html')),
-    COMPOSE ? item(words.compose, () => location.assign(OWN_ADDRESSES ? 'compose' : 'compose.html')) : '',
-    item(words.whatsNew, async () => openDialog(...whatsNew(await loadHtml('whats-new'))),
-      el('small', 'soft', fill({ alpha: words.versionAlpha, beta: words.versionBeta }[CHANNEL] ?? words.version, { version }))),
-    SERVER ? item(words.sync, showSync, syncNote) : '',
-    item(words.progress, showProgress),
-    item(words.install, () => location.assign(OWN_ADDRESSES ? 'install' : 'install.html')),
-    item(words.feedback, showFeedback),
-    item(words.about, () => location.assign(OWN_ADDRESSES ? 'about' : 'about.html')),
-  );
-  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+  top.replaceChildren(update, save);
+  const news = fill({ alpha: words.versionAlpha, beta: words.versionBeta }[CHANNEL] ?? words.version, { version });
+  $('#dialog').before(el('footer', 'foot',
+    link(pageAddress('about'), '', words.about),
+    button(`${words.whatsNew} · ${news}`, async () => openDialog(...whatsNew(await loadHtml('whats-new'))), 'quiet news'),
+    button(words.feedback, showFeedback, 'quiet'),
+    standalone() ? null : link(pageAddress('install'), '', words.install)));
   startSyncing();
   startCounting(version);
+}
+
+// The page "Save and sync": the same progress on all your devices, and a file to keep or to bring back.
+export function showSaving(sync, progress) {
+  if (SERVER) showSync(sync);
+  showProgress(progress);
 }
 
 // Under "How it works": what is counted, and a way to say no.
@@ -81,7 +80,7 @@ export function countChoice() {
 
 // Runs one of the actions of js/sync.js. The buttons wait, and a problem is shown in words.
 async function attempt(problem, run) {
-  const buttons = $('#dialog-body').querySelectorAll('button');
+  const buttons = (problem.closest('#save') ?? $('#dialog-body')).querySelectorAll('button');
   buttons.forEach((b) => (b.disabled = true));
   problem.textContent = '';
   try { return await run(); } catch (error) {
@@ -135,15 +134,16 @@ function byEmail() {
   return el('details', '', el('summary', '', say.title), el('p', 'soft', say.about), el('label', 'message', say.address, email), el('p', '', button(say.send, send)), entry, problem);
 }
 
-function showSync() {
+function showSync(box) {
   const say = words.syncPage;
   const state = syncState();
   const problem = statusLine();
   const heading = el('h2', '', words.sync);
+  const show = () => showSync(box);
   if (!state) {
     const mail = el('div');
-    openDialog(heading, el('p', '', say.text), el('p', 'soft', say.privacy),
-      el('h3', '', say.firstDevice), el('p', '', button(say.start, async () => { if (await attempt(problem, async () => { await startSync(); return true; })) showSync(); }, 'main')),
+    box.replaceChildren(heading, el('p', '', say.text), el('p', 'soft', say.privacy),
+      el('h3', '', say.firstDevice), el('p', '', button(say.start, async () => { if (await attempt(problem, async () => { await startSync(); return true; })) show(); }, 'main')),
       el('h3', '', say.otherDevice), ...connect(problem, joinSync), problem, mail);
     canMailCodes().then((can) => { if (can) mail.append(byEmail()); });
     return;
@@ -152,16 +152,16 @@ function showSync() {
   const copy = button(say.copy, async () => { try { await navigator.clipboard.writeText(showCode(state.code)); copy.textContent = say.copied; } catch { getSelection().selectAllChildren(code); } });
   problem.textContent = words.problems[state.problem] ?? '';
   const when = state.at ? el('p', 'soft', fill(say.last, { time: new Date(state.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) })) : null;
-  const act = (run) => async () => { if (await attempt(problem, async () => { await run(); return true; })) showSync(); };
+  const act = (run) => async () => { if (await attempt(problem, async () => { await run(); return true; })) show(); };
   const risky = (label, about, run) => el('div', '', button(label, act(run)), el('p', 'soft', about));
-  openDialog(heading, el('p', '', say.yourCode), code, el('p', 'reasons', copy, button(say.now, async () => {
+  box.replaceChildren(heading, el('p', '', say.yourCode), code, el('p', 'reasons', copy, button(say.now, async () => {
     const news = await attempt(problem, async () => ({ came: await syncNow() }));
-    if (news?.came) location.reload(); else if (news) showSync();
-  })), el('p', '', el('strong', '', state.mail ? say.mail.keepIt : say.keepIt)), problem, when,
+    if (news?.came) location.reload(); else if (news) show();
+  })), el('p', '', el('strong', '', state.mail ? say.mail.keepIt : say.keepIt)), problem, ...(when ? [when] : []),
   el('details', '', el('summary', '', say.more), risky(say.change, state.mail ? say.mail.changeAbout : say.changeAbout, changeCode), risky(say.stop, say.stopAbout, stopHere), risky(say.remove, say.removeAbout, removeCopy)));
 }
 
-function showProgress() {
+function showProgress(box) {
   const say = words.progressPage;
   const problem = statusLine();
   const picker = el('input');
@@ -179,7 +179,7 @@ function showProgress() {
       problem.textContent = say[error.message] ?? say.wrong;
     }
   };
-  openDialog(el('h2', '', words.progress), el('p', '', say.text),
+  box.replaceChildren(el('h2', '', words.progress), el('p', '', say.text),
     el('p', 'reasons', button(say.save, saveFile), button(say.restore, () => picker.click())), picker, problem, el('p', 'soft', say.adds));
 }
 

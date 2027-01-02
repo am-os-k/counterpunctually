@@ -427,7 +427,7 @@ th:last-child, td:last-child { padding-right: 0; }
 .now p { margin: 6px 0; }
 .now .onward { margin: 12px 0 4px; }
 .section .step[aria-current] { background: var(--tint); }
-.done-steps > summary { cursor: pointer; padding: 8px 0; }
+.section .step.brief strong + .soft { display: none; }
 .path-now { margin: 14px 0 0; }
 .all-sections > summary { cursor: pointer; padding: 12px 4px; }
 .pass-about { flex-basis: 100%; margin: 0; }
@@ -505,17 +505,10 @@ body:has(header.scrolls:not(.away)) .passage.several > .card.held { top: var(--h
 }
 
 /* The More menu, and the windows it opens */
-#more summary { padding: 6px 12px; min-height: 36px; color: var(--soft); border-radius: 7px; }
-#more summary:hover, #more[open] summary { color: var(--ink); }
-#more .menu { width: 250px; padding: 6px; }
-#more .menu button { display: block; width: 100%; min-height: 42px; padding: 6px 12px; text-align: left; white-space: normal; color: var(--ink); }
-#more .menu button:hover { background: var(--tint); }
-#more .menu small { display: block; }
 .message { display: grid; gap: 4px; justify-items: stretch; margin-bottom: 8px; }
 textarea, input.code, input[type='email'] { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--edge); border-radius: 7px; padding: 8px 10px; resize: vertical; }
-@media (max-width: 700px) { #more summary { padding: 7px 6px; font-size: 0.85rem; min-height: 0; } }
 /* Narrow phones: the buttons move closer together, and on the narrowest the pictogram stands alone. */
-@media (max-width: 400px) { header { gap: 0; } header button, #more summary { padding-inline: 4px; } }
+@media (max-width: 400px) { header { gap: 0; } header button, #more a { padding-inline: 4px; } }
 @media (max-width: 365px) { a.app-name, :is(.alpha, .beta) a.app-name { gap: 0; column-gap: 0; font-size: 0; } }
 /* What's new: the versions before the newest are folded. */
 #dialog-body details.version, #dialog-body details.older { margin: 0; padding: 9px 0; border-top: 1px solid var(--edge); }
@@ -542,10 +535,6 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 .letter p:last-child { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* A new version is ready */
-#more.has-update summary::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
-#more .menu button.update { color: var(--on-accent); padding-block: 8px; margin-bottom: 6px; }
-#more .menu button.update:hover { background: var(--accent); }
-#more .menu button.update[hidden] { display: none; }
 .update small { font-weight: 400; }
 
 /* How to install */
@@ -764,3 +753,22 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
 .chant-ledger { stroke: var(--ink); stroke-width: 1; }
 .chant-bar { stroke: var(--staff); stroke-width: 1; fill: none; }
 .label.chant-word { font: 11px system-ui, sans-serif; fill: var(--ink); stroke: none; }
+
+/* The top row and the bottom of every page */
+#more { display: flex; align-items: center; gap: 4px; }
+#more a { padding: 6px 12px; color: var(--soft); text-decoration: none; white-space: nowrap; }
+#more a:hover { color: var(--ink); }
+#more a.trouble::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--accent); }
+#more .update[hidden] { display: none; }
+.foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 20px; box-sizing: border-box; width: 100%; max-width: 1120px; margin: 24px auto 0; padding: 8px 20px 24px; font-size: 0.85rem; }
+.foot a, .foot button { color: var(--soft); font: inherit; padding: 6px 0; min-height: 0; }
+.mine .button { flex: 1; text-align: center; }
+.install-line { margin: 0 0 8px; }
+@media (max-width: 700px) { #more a { padding: 7px 5px; font-size: 0.85rem; } }
+.install-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.begin { display: flex; align-items: center; gap: 20px; }
+/* On a narrow phone the two links take two lines each, so that the row fits */
+@media (max-width: 430px) {
+  #more a, #help { white-space: normal; max-width: 5.4em; padding: 4px; line-height: 1.2; text-align: center; font-size: 0.8rem; }
+  #more .update { font-size: 0.8rem; padding-inline: 6px; }
+}

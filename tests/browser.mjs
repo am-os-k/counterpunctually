@@ -35,15 +35,22 @@ async function open(options) {
   const context = await browser.newContext(options);
   // The checks walk the whole course, so they choose the full path. The paths are checked in tests/paths.mjs.
   await context.addInitScript(() => { try { if (!localStorage.getItem('cc.path')) localStorage.setItem('cc.path', '"full"'); } catch {} });
-  context.on('request', (r) => { if (!r.url().startsWith(home) && !/^(blob|data):/.test(r.url())) problems.push('outside request: ' + r.url()); });
+  // "Save and sync" asks the sync server whether it can email a code. Nothing else goes outside.
+  const asksServer = (r) => r.method() === 'GET' && r.url().endsWith('.scw.cloud/') && /\/save$/.test(r.frame().url());
+  context.on('request', (r) => { if (!r.url().startsWith(home) && !/^(blob|data):/.test(r.url()) && !asksServer(r)) problems.push('outside request: ' + r.url()); });
   context.on('weberror', (e) => { if (!cutOff(e.error().message)) problems.push(e.error().stack); });
   const page = await context.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !cutOff(m.text())) problems.push('console: ' + m.text()); });
   return { context, page };
 }
-const ready = (page) => page.waitForFunction(() => document.querySelector('#more .menu button') && document.title);
+const ready = (page) => page.waitForFunction(() => document.querySelector('.foot button') && document.title);
 const controlled = (page) => page.waitForFunction(() => navigator.serviceWorker.controller);
-const menu = async (page, name) => { await page.click('#more summary'); await page.click(`#more .menu button:has-text("${name}")`); };
+// Saving and restoring is on the page behind the link at the top. What's new and feedback are at the bottom.
+const menu = async (page, name) => {
+  if (name !== 'progress') return page.click(`.foot button:has-text("${name}")`);
+  await Promise.all([page.waitForEvent('load'), page.click('#more a')]);
+  await page.waitForSelector('#save section h2');
+};
 async function step(name, run) {
   await run();
   assert.deepEqual(problems.splice(0), [], name);
@@ -148,7 +155,7 @@ try {
     await page.addInitScript(() => localStorage.getItem('cc.path') === '"full"' && !localStorage.getItem('test.chose') && localStorage.removeItem('cc.path'));
     await page.goto(home);
     await ready(page);
-    assert.equal(await page.getAttribute('.choose .choice:nth-of-type(2)', 'aria-pressed'), 'true', 'short is offered');
+    assert.equal(await page.getAttribute('.choose .choice:nth-of-type(1)', 'aria-pressed'), 'true', 'short is offered');
     await page.evaluate(() => localStorage.setItem('test.chose', '1'));
     await page.click('.choose button.start');
     await at(page, 'cantus-firmus/ideas');
@@ -163,6 +170,9 @@ try {
       const course = await import(new URL('js/content.js', document.baseURI));
       return course.onward(course.byId('cantus-real')).map((part) => part.textContent);
     });
+    // The section shows every step, and All sections only what is on this path.
+    assert.equal(await page.locator('.section .step').count(), 6);
+    assert.equal(await page.locator('.all-sections a.step', { hasText: 'Further practice' }).count(), 0);
     await finish(['own-1', 'own-5']);
     await page.reload();
     await ready(page);
@@ -467,7 +477,7 @@ try {
     const line = await page.evaluate(() => localStorage.getItem('cc.lines.fux-d-above'));
     assert.ok(line, 'the note was saved');
     await menu(page, 'progress');
-    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#dialog button:has-text("Save to a file")')]);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#save button:has-text("Save to a file")')]);
     assert.match(download.suggestedFilename(), /^counterpunctually-progress-\d{4}-\d\d-\d\d\.json$/);
     const file = join(folder, 'backup.json');
     await download.saveAs(file);
@@ -477,9 +487,9 @@ try {
     await ready(second.page);
     await menu(second.page, 'progress');
     writeFileSync(join(folder, 'wrong.json'), '{}');
-    await second.page.setInputFiles('#dialog input[type=file]', join(folder, 'wrong.json'));
-    await second.page.waitForSelector('#dialog .bad:has-text("Nothing was changed")');
-    await Promise.all([second.page.waitForEvent('load'), second.page.setInputFiles('#dialog input[type=file]', file)]);
+    await second.page.setInputFiles('#save input[type=file]', join(folder, 'wrong.json'));
+    await second.page.waitForSelector('#save .bad:has-text("Nothing was changed")');
+    await Promise.all([second.page.waitForEvent('load'), second.page.setInputFiles('#save input[type=file]', file)]);
     await ready(second.page);
     assert.equal(await second.page.evaluate(() => localStorage.getItem('cc.lines.fux-d-above')), line);
     assert.equal(await second.page.evaluate(() => localStorage.getItem('cc.done.fux-d-above')), 'true');
@@ -487,7 +497,6 @@ try {
   });
 
   await step('feedback asks for a message first', async () => { // tests/sync.mjs really sends one
-    await page.click('#dialog form button');
     await menu(page, 'feedback');
     await page.click('#dialog button.main');
     await page.waitForSelector('#dialog .bad:has-text("Write a message")');
@@ -521,17 +530,15 @@ try {
     // It waits until you choose, also on the next page.
     await page.goto(home + 'install');
     await page.waitForSelector('#more.has-update');
-    await page.click('#more summary');
-    // The text stays inside the box and in line with the other items, also on a phone.
+    // The button fits in the top row, also on a narrow phone.
     for (const width of [1280, 390, 320]) {
       await page.setViewportSize({ width, height: 800 });
-      const box = await page.evaluate(() => [...document.querySelectorAll('#more .menu button')].slice(0, 2).map((b) => ({ over: b.scrollWidth - b.clientWidth, left: b.querySelector('span').getBoundingClientRect().left })));
-      assert.ok(box[0].over <= 0, `the update text is ${box[0].over} pixels too wide at ${width}`);
-      assert.equal(box[0].left, box[1].left);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(over <= 0, `the top row is ${over} pixels too wide at ${width}`);
     }
     await page.setViewportSize({ width: 390, height: 800 });
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
-    await page.click('#more .menu button:first-child:has-text("Load update")');
+    await page.click('#more button.update:has-text("Load update")');
     await shows(page, 'next');
     await ready(page);
     await page.setViewportSize({ width: 1280, height: 800 });
