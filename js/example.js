@@ -13,7 +13,7 @@ import * as harmony from './harmony.js';
 import * as pieces from './pieces.js';
 import { withSwap, swapPicture } from './swap.js';
 import { Score, clefIn, stepAs } from './score.js';
-import { notesFrom, newPlaces, playNotes, getReady } from './sound.js';
+import { notesFrom, newPlaces, markAt, playNotes, getReady } from './sound.js';
 import { settings } from './settings.js';
 import { speedOf, groupOf } from './tempo.js';
 import { play as playPiece, playAgain, stopPlaying, speedControl, soundControl, showTransport, stopButton } from './player.js';
@@ -133,7 +133,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
     turned.onclick = () => { turned.setAttribute('aria-pressed', turned.getAttribute('aria-pressed') === 'false'); playAgain(); };
   }
   const score = new Score(box);
-  let playing = null; // a place in the line
+  let playing = null; // a place in the line, or the time of an opening rest
   let paused = null; // the moment of a pause: the next play goes on from there
   let pause; // of what plays now
   let chosen = null; // the moment that you clicked on: { bar, at, length }
@@ -142,7 +142,7 @@ export function makeExample({ notes, slots, rhythm, start, tied, struck = [], si
   // The mark that moves along follows the voice with the most notes.
   const timeOf = (slot) => (piece ? pieces.timeOf(piece, slot) : hymn ? harmony.timeOf(hymn, slot) : slot.bar + slot.at);
   const startOf = (i) => timeOf(places[i]);
-  const placeAt = (time) => lead.findLast((i) => startOf(i) <= time) ?? lead[0];
+  const placeAt = (time) => markAt(lead, startOf, time);
   const lead = free ? newPlaces(places.length, startOf) : places.flatMap(({ voice }, i) => (three && voice !== Math.max(h, 0) ? [] : i));
 
   const draw = () => score.draw({
