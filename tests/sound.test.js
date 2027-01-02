@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolveObjectURL } from 'node:buffer';
+import { markAt } from '../js/sound.js';
 
 let mixed = []; // the notes of the last mix
 let slow = null; // a promise that the mixer waits for
@@ -114,4 +115,11 @@ test('the sound file says how long it is, and holds the sound', () => {
   assert.deepEqual([20, 22, 32, 34].map((at) => view.getUint16(at, true)), [1, 1, 2, 16]);
   assert.deepEqual([24, 28, 40].map((at) => view.getUint32(at, true)), [44100, 88200, 6]);
   assert.deepEqual([44, 46, 48].map((at) => view.getInt16(at, true)), [16383, -32767, 32767]);
+});
+
+test('before the first note of the line the mark stands on the opening rest, not on that note', () => {
+  const starts = [0.5, 1, 1.5], timeOf = (i) => starts[i];
+  assert.deepEqual(markAt([0, 1, 2], timeOf, 0), { bar: 0, at: 0, length: 0.5 });
+  assert.equal(markAt([0, 1, 2], timeOf, 0.5), 0);
+  assert.equal(markAt([0, 1, 2], timeOf, 1.25), 1);
 });

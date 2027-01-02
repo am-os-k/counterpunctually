@@ -130,7 +130,7 @@ export class Score {
       back.append(make('rect', { ...this.spanOf(here), y: 16, height: this.height - 22, rx: 5, class: picture.selected == null ? 'selected-bar' : 'selected-note' }));
     }
     if (picture.playing != null) {
-      back.append(make('rect', { x: this.slotLeft(picture.playing), y: 16, width: this.slotWidth(picture.playing), height: this.height - 22, rx: 5, class: 'playing-bar' }));
+      back.append(make('rect', { ...this.markSpan(picture.playing), y: 16, height: this.height - 22, rx: 5, class: 'playing-bar' }));
     }
 
     const whole = Array.from({ length: count }, (_, bar) => ({ bar, at: 0, length: 1 }));
@@ -384,6 +384,8 @@ export class Score {
   slotWidth(i) { return this.reach(this.slots[i]); }
   spanOf({ bar, at, length }) { return { x: this.timeX(bar, at), width: this.reach({ bar, at, length }) }; }
   timeOf({ bar, at }) { return this.startOf(bar) + at; }
+  // Where the mark that moves along stands: on a place in the line, or on a stretch of time, see markAt in js/sound.js.
+  markSpan(mark) { return typeof mark === 'number' ? { x: this.slotLeft(mark), width: this.slotWidth(mark) } : this.spanOf(mark); }
   // Every moment when something begins, in whichever voice: { bar, at, length }[]. Each lasts until the next one.
   moments() {
     const whole = Array.from({ length: this.slots.at(-1).bar + 1 }, (_, bar) => ({ bar, at: 0 }));
@@ -507,8 +509,9 @@ export class Score {
     const mark = this.svg?.querySelector('.playing-bar');
     if (!mark) return false;
     this.picture.playing = i;
-    mark.setAttribute('x', this.slotLeft(i));
-    mark.setAttribute('width', this.slotWidth(i));
+    const { x, width } = this.markSpan(i);
+    mark.setAttribute('x', x);
+    mark.setAttribute('width', width);
     return true;
   }
 

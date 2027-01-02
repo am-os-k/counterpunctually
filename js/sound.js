@@ -210,3 +210,10 @@ export function notesFrom(start, line, slots, ties = [], timeOf = timeIn) {
 
 // The places where something new begins, in whichever voice, from left to right. timeOf(i) says when.
 export const newPlaces = (count, timeOf) => Array.from({ length: count }, (_, i) => i).sort((a, b) => timeOf(a) - timeOf(b)).filter((i, k, all) => !k || timeOf(i) > timeOf(all[k - 1]));
+
+// Where the mark that moves along stands at a moment: the last of these places that has begun. Before the first of them there
+// is an opening rest, which has no place of its own. The mark then gets that stretch of time itself: { bar, at, length }.
+export function markAt(places, timeOf, time) {
+  if (places.length && time < timeOf(places[0])) return { bar: 0, at: 0, length: timeOf(places[0]) };
+  return places.findLast((i) => timeOf(i) <= time) ?? places[0];
+}

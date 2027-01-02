@@ -1,7 +1,7 @@
 // What you hear on the exercise page: single notes, and the whole piece from a place on.
 
 import * as three from '../trio.js';
-import { playNotes, notesFrom, newPlaces } from '../sound.js';
+import { playNotes, notesFrom, newPlaces, markAt } from '../sound.js';
 import { stopPlaying, play } from '../player.js';
 import { settings } from '../settings.js';
 import { $ } from '../page.js';
@@ -65,10 +65,7 @@ function notesOf(start) {
 // In imitation it goes to every new note of yours, in whichever voice.
 const marked = () => (freeVoices || inChorale ? newPlaces(places().length, startOf) : [...places().keys()].filter((i) => !trio || places()[i].voice === (ex.moving < 0 ? ex.own[0] : ex.moving)));
 // Where the mark stands at a moment. It also stays on the score after a pause.
-export function placeAt(time) {
-  const track = marked();
-  return track.findLast((i) => startOf(i) <= time) ?? track[0];
-}
+export const placeAt = (time) => markAt(marked(), startOf, time);
 
 // from: when to begin, in whole notes from the beginning of the first bar. loopFrom: where a loop goes back to.
 export function startPlaying(from = ex.begin ?? 0, loopFrom = from) {
