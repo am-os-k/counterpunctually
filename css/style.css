@@ -772,3 +772,6 @@ textarea, input.code, input[type='email'] { font: inherit; color: inherit; backg
   #more a, #help { white-space: normal; max-width: 5.4em; padding: 4px; line-height: 1.2; text-align: center; font-size: 0.8rem; }
   #more .update { font-size: 0.8rem; padding-inline: 6px; }
 }
+/* With a new version waiting there is one more thing in the row: on a narrow screen it goes to a second line */
+header, #more { flex-wrap: wrap; }
+#more { min-width: 0; justify-content: flex-end; }

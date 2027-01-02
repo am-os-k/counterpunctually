@@ -89,7 +89,7 @@ try {
       const { context, page } = await open(options);
       for (const path of PAGES) {
         await page.goto(home + path);
-        await ready(page).catch((error) => { console.log("STUCK at", path, problems); throw error; });
+        await ready(page);
         const wide = await page.evaluate(() => document.documentElement.scrollWidth) - page.viewportSize().width; // on a phone innerWidth grows along
         assert.ok(wide <= 0, `${path || 'index.html'} is ${wide} pixels too wide`);
       }
@@ -322,7 +322,7 @@ try {
       };
       for (const exercise of ['trio-d-lower', 'trio2-d-middle', 'trio3-d-lower', 'trio4-d-upper', 'trio5-d-upper', 'quartet-d-third', 'quartet3-d-fourth-second', 'quartet5-d-first-second', 'imitation-fux-octave', 'fugue2-fux-d-3', 'fugue3-fux-f-3', 'fugue4-fux-f-3', 'swap-fux-d-above', 'swap-by-beethoven-c-below', 'figured-chorale-248-5', 'figured-one-330-1', 'figured2-chorale-80-4', 'middle-chorale-292-3', 'bass-alone-138-1', 'bass-chorale-31-3', 'fux-d-above', 'fux5-d-above', 'own-1']) {
         await page.goto(home + 'exercise.html?exercise=' + exercise);
-        await ready(page).catch((error) => { console.log("STUCK at", path, problems); throw error; });
+        await ready(page);
         await page.waitForSelector('#score svg');
         await visible('#show-top', '#play', '#options summary', '#score svg', '#panel', '#fold', '#to-before', '#to-after', '#next', '#piano');
         await page.tap('#fold');
@@ -381,7 +381,7 @@ try {
       const chosen = () => page.evaluate(() => [document.querySelector('#panel h2').textContent.trim(), localStorage.getItem('cc.lines.' + JSON.parse(localStorage.getItem('cc.last')))]);
       for (const exercise of ['fux-d-above', 'fux2-d-above', 'fux5-d-above', 'trio-d-lower']) {
         await page.goto(home + 'exercise.html?exercise=' + exercise);
-        await ready(page).catch((error) => { console.log("STUCK at", path, problems); throw error; });
+        await ready(page);
         await page.waitForSelector('#score svg');
         const wide = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.edit button')].map((b) => b.getBoundingClientRect().right)));
         assert.ok(wide <= viewport.width, `the buttons of ${exercise} end at ${wide} of ${viewport.width}`);
