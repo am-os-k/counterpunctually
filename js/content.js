@@ -188,10 +188,14 @@ if (!begun && !store.get('path')) {
     if (e.detail.key.startsWith('done.') && !store.get('path')) store.set('path', 'short');
   });
 }
-const READING = ['ideas', 'examples'], ALWAYS = [...READING, 'real', 'more'];
+// Real music counts on the full path. On the others you are asked at the first piece: true, false, or null before that.
+export const wantsReal = () => (chosenPath() === 'full' ? true : store.get('realMusic', null));
+export const isSkipped = (e) => chosenPath() !== 'full' && !isDone(e) && store.get('skipped.' + e.id, false);
+const READING = ['ideas', 'examples'], ALWAYS = [...READING, 'more'];
 function onWay(step) {
   const way = chosenPath();
   if (knowsTheory() && READING.includes(step.id)) return [];
+  if (step.id === 'real') return wantsReal() === false ? [] : step.all;
   if (ALWAYS.includes(step.id) || way === 'full') return step.all;
   if (way === 'read') return [];
   // A subject that has no choice of exercises yet gives one of each: the first mistake, the first line to write and,
@@ -228,8 +232,17 @@ export const beginOf = (step) => {
   return list.find((e) => !isDone(e)) ?? list[0];
 };
 export const isStepDone = (step) => !step.page && step.items.length > 0 && step.items.every(isDone);
-// A subject is finished when its steps are. Further practice is never finished, and "In real music" is optional, so neither counts.
-export const counted = (subject) => subject.steps.filter((step) => !step.page && step.id !== 'real' && step.items.length > 0);
+// A subject is finished when its steps are. Further practice is never finished, so it doesn't count. Real music counts once you
+// have it on your path, except where you skipped it or had finished the subject before you added it.
+const realCounts = (step) => wantsReal() === true && !step.items.every(isSkipped) && !(chosenPath() !== 'full' && store.get('realLater', []).includes(step.subject.id));
+export const counted = (subject) => subject.steps.filter((step) => !step.page && step.items.length > 0 && (step.id !== 'real' || realCounts(step)));
+// Everything but the real music is done: time to offer more.
+const practised = (subject) => counted(subject).some((s) => s.id !== 'real') && counted(subject).every((s) => s.id === 'real' || isStepDone(s));
+// Turned on from the first page, real music leaves what you had finished as it is.
+export function setRealMusic(on) {
+  if (on) store.set('realLater', subjects.filter(isFinished).filter((s) => !s.steps.some((step) => step.id === 'real' && isStepDone(step))).map((s) => s.id));
+  store.set('realMusic', on);
+}
 export const isFinished = (subject) => counted(subject).length > 0 && counted(subject).every(isStepDone);
 // The mixed review opens once this many are finished, on the main path.
 export const REVIEW_NEEDS = 2;
@@ -448,23 +461,20 @@ export function onward(e, className = 'button main') {
   const next = path[i + 1];
   const after = next && stepOf(next);
   if (after === step) return [link(addressOf(next), className, t('nextItem'))];
-  if (after && after.id !== 'more' && !after.optional && after.subject === step.subject) return [link(addressOf(next), className, t('nextStep', { step: after.title }))];
+  if (after && after.id !== 'more' && after.subject === step.subject) return [link(addressOf(next), className, t('nextStep', { step: after.title }))];
   if (!next) return [link('./', className, t('toFirstPage'))];
   if (step.page || step.subject.unfinished) return next ? [link(addressOf(next), className, t('nextSubject', { title: after.subject.title }))] : [];
   // The test is done.
   const subject = steps.find((s) => s.items.length && s.subject.branch === branch && s.subject !== step.subject && steps.indexOf(s) > steps.indexOf(step))?.subject;
-  // Then there can be an optional step, and after it further practice.
-  const extra = after?.optional && after.subject === step.subject ? after : null;
-  const tested = step.optional ? step.subject.steps[step.subject.steps.indexOf(step) - 1] : step;
+  // Then comes further practice.
+  const tested = step.id === 'real' ? step.subject.steps[step.subject.steps.indexOf(step) - 1] : step;
   const finished = tested.items.every(isDone);
-  const main = extra ? 'button' : className;
   return [
     finished ? el('p', 'finished', step.subject.done) : null,
-    extra ? link(addressOf(next), className, t('nextStep', { step: extra.title })) : null,
-    subject ? link(addressOf(subject.steps.find((s) => s.items.length).items[0]), main, t('nextSubject', { title: subject.title })) : null,
-    link(addressOf(extra ? byId(step.subject.steps.at(-1).page) : next), subject ? 'button' : main, lessons.steps.more),
+    subject ? link(addressOf(subject.steps.find((s) => s.items.length).items[0]), className, t('nextSubject', { title: subject.title })) : null,
+    link(addressOf(next), subject ? 'button' : className, lessons.steps.more),
     !subject && branch ? link('./', 'button', t('toFirstPage')) : null,
-    ...(finished && isFinished(step.subject) ? passOffer([step.subject]) : []),
+    ...(finished && practised(step.subject) ? passOffer([step.subject]) : []),
   ].filter(Boolean);
   }
 }

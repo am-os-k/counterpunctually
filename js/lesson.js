@@ -1,8 +1,8 @@
 // A page to read: the ideas with a few questions, a set of rules with examples, or the list for further practice.
 
 import { readPiece, stillSounds, beginsAt } from './pieces.js';
-import { $, el, link, addressOf, loadHtml, markPassed, startPage } from './page.js';
-import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, sourceOfAnswer, chosenPath, t } from './content.js';
+import { $, store, el, link, addressOf, loadHtml, markPassed, openDialog, startPage } from './page.js';
+import { ui, lessons, mine, path, openItem, titleOfPage, stepOf, isDone, titleOf, onward, studiesOf, linesAgainst, byId, noCloseText, sourceOfAnswer, chosenPath, wantsReal, setRealMusic, t } from './content.js';
 import { drawPath } from './path.js';
 import { makeExample } from './example.js';
 import { chantCard } from './chant.js';
@@ -427,3 +427,33 @@ drawAll();
 if (location.hash) $(location.hash)?.scrollIntoView();
 let resizing;
 addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(drawAll, 100); });
+
+// Off the full path, real music is yours to take or leave: asked at the first piece, and each page can be skipped.
+if (step.id === 'real' && chosenPath() !== 'full' && wantsReal() !== false) {
+  // On to what comes next. Where the section offers more at its end, you get to see that first.
+  const moveOn = () => {
+    const parts = onward(page, 'button main');
+    if (parts.some((part) => part.classList.contains('pass-about'))) openDialog(el('div', 'onward', ...parts));
+    else {
+      const on = parts.find((part) => part.tagName === 'A');
+      if (on) location.assign(on.href);
+    }
+  };
+  const skip = el('button', 'quiet skip', ui.skipPage);
+  skip.onclick = () => {
+    store.set('skipped.' + page.id, true);
+    moveOn();
+  };
+  $('#lesson h1').after(el('p', 'skip-page', skip));
+  if (wantsReal() === null) {
+    const yes = el('button', 'main', ui.realYes), no = el('button', '', ui.realNo);
+    yes.onclick = () => { setRealMusic(true); $('#dialog').close(); };
+    no.onclick = () => {
+      setRealMusic(false);
+      const go = el('button', 'main', ui.realGoOn);
+      go.onclick = moveOn;
+      openDialog(el('p', '', ui.realLeftOut), go);
+    };
+    openDialog(el('h2', '', ui.realQuestion), el('p', '', chosenPath() === 'read' ? ui.realWhatRead : ui.realWhat), el('div', 'onward', yes, no));
+  }
+}

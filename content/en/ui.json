@@ -406,7 +406,7 @@
  },
  "pathQuestion": "How much do you want to do?",
  "paths": {
-  "read": ["Read and listen", "Ideas, rules and real music. No exercises."],
+  "read": ["Read and listen", "Ideas and rules, and real music if you like. No exercises."],
   "short": ["Short", "The same, plus about 3 exercises in each section."],
   "full": ["Full", "All the exercises on the main path, with more if you want."]
  },
@@ -595,5 +595,15 @@
  "parallelMotion": "parallel motion",
  "similarMotion": "similar motion",
  "qualities": {"P": "perfect", "M": "major", "m": "minor", "A": "augmented", "d": "diminished"},
- "intervalNames": ["unison", "second", "third", "fourth", "fifth", "sixth", "seventh", "octave", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "two octaves"]
+ "intervalNames": ["unison", "second", "third", "fourth", "fifth", "sixth", "seventh", "octave", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "two octaves"],
+ "realMusic": "Include real music",
+ "addRealMusic": "Add real music",
+ "skipPage": "Skip this page",
+ "realQuestion": "Add real music to your path?",
+ "realWhat": "See how composers used what you just learned, with a few questions about each piece.",
+ "realWhatRead": "Listen to and read about how composers used what you just read.",
+ "realYes": "Yes, add it",
+ "realNo": "No thanks",
+ "realLeftOut": "Left out. If you change your mind, you can add real music on the main page.",
+ "realGoOn": "Go on"
 }

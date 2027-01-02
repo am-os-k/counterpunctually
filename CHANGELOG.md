@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.81.0 (2 January 2027)
+
+- Real music counts towards a finished section on the full path.
+- On Short and on Read and listen you are asked at the first piece whether you want real music. With yes, each page can be skipped. With no, it stays out of sight until you add it on the first page.
+
 ## 0.80.0 (2 January 2027)
 
 - Three paths through the course: Read and listen, Short and Full, chosen on the first page, and "I already know the theory". Nothing is locked, and switching keeps what you have done.

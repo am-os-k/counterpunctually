@@ -161,7 +161,7 @@ try {
     assert.match(await page.textContent('.now'), /step 4 of 5.*Practice/);
     const buttons = () => page.evaluate(async () => {
       const course = await import(new URL('js/content.js', document.baseURI));
-      return course.onward(course.byId('own-5')).map((part) => part.textContent);
+      return course.onward(course.byId('cantus-real')).map((part) => part.textContent);
     });
     await finish(['own-1', 'own-5']);
     await page.reload();
@@ -176,6 +176,29 @@ try {
     await ready(page);
     assert.match(await page.textContent('.path-now'), /Full path/);
     assert.ok(!(await page.isVisible('#dialog[open]')));
+    await context.close();
+  });
+
+  await step('off the full path you are asked about real music, and can leave it out, skip it and add it again', async () => {
+    const { context, page } = await open({ ...PHONE, serviceWorkers: 'block' });
+    await page.addInitScript(() => !localStorage.getItem('test.real') && (localStorage.setItem('test.real', '1'), localStorage.setItem('cc.path', '"short"')));
+    await page.goto(home + 'cantus-firmus/real');
+    await page.waitForSelector('#dialog[open]');
+    await page.click('#dialog-body button:has-text("No thanks")');
+    await page.click('#dialog-body button:has-text("Go on")');
+    await at(page, 'first-species/ideas');
+    await page.goto(home);
+    await ready(page);
+    assert.equal(await page.locator('.section a', { hasText: 'In real music' }).count(), 0);
+    await page.click('.path-now button:has-text("Add real music")');
+    await ready(page);
+    assert.equal(await page.locator('.section a', { hasText: 'In real music' }).count(), 1);
+    await page.goto(home + 'cantus-firmus/real');
+    await ready(page);
+    assert.ok(!(await page.isVisible('#dialog[open]')), 'asked only once');
+    await page.click('.skip-page .skip');
+    await at(page, 'first-species/ideas');
+    assert.equal(await page.evaluate(() => localStorage.getItem('cc.skipped.cantus-real')), 'true');
     await context.close();
   });
 

@@ -423,6 +423,7 @@ th:last-child, td:last-child { padding-right: 0; }
 .choose .choice strong, .choose .choice span { display: block; }
 .choose .choice[aria-pressed='true'] { border: 2px solid var(--accent); padding: 9px 13px; }
 .choose .theory { display: block; margin: 12px 0; }
+.skip-page { text-align: right; margin: 0; }
 .now p { margin: 6px 0; }
 .now .onward { margin: 12px 0 4px; }
 .section .step[aria-current] { background: var(--tint); }

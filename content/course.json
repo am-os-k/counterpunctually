@@ -66,7 +66,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "cantus-real"
     ]
@@ -479,7 +478,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "species3-real"
     ]
@@ -750,7 +748,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "species5-real"
     ]
@@ -1086,7 +1083,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "trio3-real"
     ]
@@ -1203,7 +1199,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "trio4-real"
     ]
@@ -1325,7 +1320,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "trio5-real"
     ]
@@ -1435,7 +1429,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "quartet1-real"
     ]
@@ -1752,7 +1745,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "quartet4-real"
     ]
@@ -1852,7 +1844,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "quartet5-real"
     ]
@@ -1954,7 +1945,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "imitation-real"
     ]
@@ -2072,7 +2062,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "fugue2-real"
     ]
@@ -2242,7 +2231,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "fugue3-real"
     ]
@@ -2363,7 +2351,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "fugue4-real"
     ]
@@ -2457,7 +2444,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "swap-real"
     ]
@@ -2537,7 +2523,6 @@
    },
    {
     "id": "real",
-    "optional": true,
     "items": [
      "canon-real"
     ]

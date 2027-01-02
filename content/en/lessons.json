@@ -10,7 +10,7 @@
     "mistakes": "Now listen for yourself. Say where a melody goes wrong and why, then repair it.",
     "practice": "Fill gaps in Fux’s melodies, then write your own.",
     "test": "On your own, without help.",
-    "real": "Optional. Two famous chants, to hear what you have learned at work.",
+    "real": "Two famous chants, to hear what you have learned at work.",
     "more": "More melodies, for as long as you like."
    },
    "names": {
@@ -64,7 +64,7 @@
     "mistakes": "The lines are by Fux, with a mistake put in. Say where it goes wrong and why, then repair it.",
     "practice": "Write four notes against each note of Fux’s melodies, and then a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
-    "real": "Optional. A chorale by Bach for two voices, with a running bass.",
+    "real": "A chorale by Bach for two voices, with a running bass.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -100,7 +100,7 @@
     "mistakes": "The mistake in the first line is Fux’s own invention: in his book the pupil Joseph makes it. In the others a mistake was put in. Say where it goes wrong and why, then repair it.",
     "practice": "Choose the length of each note yourself, against Fux’s melodies, and then a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
-    "real": "Optional. Two complete pieces by Lassus, to hear free counterpoint at work.",
+    "real": "Two complete pieces by Lassus, to hear free counterpoint at work.",
     "more": "More melodies and mistakes."
    },
    "names": {
@@ -152,7 +152,7 @@
     "mistakes": "The mistake can be in any of the four notes of a bar.",
     "practice": "First add the quick voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
-    "real": "Optional. A chorale prelude by Bach, with three voices at three speeds.",
+    "real": "A chorale prelude by Bach, with three voices at three speeds.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -170,7 +170,7 @@
     "mistakes": "Listen to the first half of each bar.",
     "practice": "First add the held voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
-    "real": "Optional. The same words by Palestrina and by Byrd, to hear three free voices at work.",
+    "real": "The same words by Palestrina and by Byrd, to hear three free voices at work.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -188,7 +188,7 @@
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the free voice to a piece by Fux, then write two voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
-    "real": "Optional. The same words by Palestrina and by Byrd, to hear three free voices at work.",
+    "real": "The same words by Palestrina and by Byrd, to hear three free voices at work.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -206,7 +206,7 @@
     "mistakes": "One is Beethoven’s own, found by his teacher Haydn. The others were put in by us, in Fux’s answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add one voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
-    "real": "Optional. An anthem by Tallis that begins note against note.",
+    "real": "An anthem by Tallis that begins note against note.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -259,7 +259,7 @@
     "practice": "First add the held voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
     "more": "More melodies, answers and mistakes.",
-    "real": "Optional. Chorales by Bach: held notes that clash, and where he leaves the rules."
+    "real": "Chorales by Bach: held notes that clash, and where he leaves the rules."
    },
    "names": {
     "examples": "Rules"
@@ -276,7 +276,7 @@
     "mistakes": "Put in by us, in Fux’s own answers. Say where it goes wrong and why, then repair it.",
     "practice": "First add the free voice to a piece by Fux, then write three voices yourself, and last a piece that is all your own.",
     "test": "On your own, without help. The last piece is yours from the first note to the last.",
-    "real": "Optional. Palestrina and Victoria, to hear four free voices at work.",
+    "real": "Palestrina and Victoria, to hear four free voices at work.",
     "more": "More melodies, answers and mistakes."
    },
    "names": {
@@ -293,7 +293,7 @@
     "mistakes": "Put in by us, in pieces by Fux and Bellermann. Say where it goes wrong and why, then repair it.",
     "practice": "The first voice is given. You write the one that follows.",
     "test": "On your own, without help.",
-    "real": "Optional. Bach’s first Invention, a whole piece made out of imitation.",
+    "real": "Bach’s first Invention, a whole piece made out of imitation.",
     "more": "More second voices, both voices, inverted imitation and mistakes."
    },
    "names": {
@@ -310,7 +310,7 @@
     "mistakes": "First ones that we put into Fux’s fugues, then Beethoven’s own. Say where it goes wrong and why, then repair it.",
     "practice": "Answer two themes, then write a fugue one round at a time.",
     "test": "On your own, without help.",
-    "real": "Optional. Bach’s Fugue in E minor from The Well-Tempered Clavier.",
+    "real": "Bach’s Fugue in E minor from The Well-Tempered Clavier.",
     "more": "More themes, more rounds, whole fugues and mistakes."
    },
    "names": {
@@ -327,7 +327,7 @@
     "mistakes": "Four that we put into Fux’s fugues, and one passage by Beethoven with two mistakes of his own. Say where it goes wrong and why, then repair it.",
     "practice": "Let the third voice in twice, and then lead a fugue home.",
     "test": "On your own, without help.",
-    "real": "Optional. Bach’s Fugue in C minor from The Well-Tempered Clavier.",
+    "real": "Bach’s Fugue in C minor from The Well-Tempered Clavier.",
     "more": "More passages, whole fugues and mistakes."
    },
    "names": {
@@ -344,7 +344,7 @@
     "mistakes": "Four that we put into Fux’s fugues, and one passage by Beethoven with two mistakes of his own. Say where it goes wrong and why, then repair it.",
     "practice": "Bring in the last voice twice, and then lead a fugue home.",
     "test": "On your own, without help.",
-    "real": "Optional. The first fugue of Bach’s The Art of Fugue.",
+    "real": "The first fugue of Bach’s The Art of Fugue.",
     "more": "More passages, whole fugues and mistakes."
    },
    "names": {
@@ -361,7 +361,7 @@
     "mistakes": "Put in by us, in pieces by Fux, Albrechtsberger and Beethoven. Say where it goes wrong and why, then repair it.",
     "practice": "You write one line that has to work both above the melody and below it.",
     "test": "On your own, without help.",
-    "real": "Optional. Bach’s sixth Invention, in which two lines keep changing places.",
+    "real": "Bach’s sixth Invention, in which two lines keep changing places.",
     "more": "Your own line against any melody, one more by Albrechtsberger, and more mistakes."
    },
    "names": {
@@ -434,7 +434,7 @@
     "mistakes": "Put in by us, in canons made from pieces by Fux and Bellermann. Say where it goes wrong and why, then repair it.",
     "practice": "You write the first voice, and the second copies it as you go.",
     "test": "On your own, without help.",
-    "real": "Optional. Two well-known canons, by Pachelbel and Bach.",
+    "real": "Two well-known canons, by Pachelbel and Bach.",
     "more": "More canons to write, longer ones to go on with, and mistakes."
    },
    "names": {

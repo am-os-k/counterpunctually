@@ -4,7 +4,7 @@ import { $, store, el, link, addressOf, pageAddress, loadHtml, openDialog, start
 import { works } from './works.js';
 import { CHANNEL, COMPOSE } from './build.js';
 import { compositions } from './composition.js';
-import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, beginOf, stepOf, counted, isFinished, finishedSubjects, REVIEW_NEEDS, chosenPath, PATHS, passOffer, t } from './content.js';
+import { ui, lessons, subjects, path, pathOf, inOrder, byId, isDone, isStepDone, beginOf, stepOf, counted, isFinished, finishedSubjects, REVIEW_NEEDS, chosenPath, PATHS, passOffer, wantsReal, setRealMusic, isSkipped, t } from './content.js';
 
 const BETA = 'beta/'; // beside the main site, see tools/build.mjs
 
@@ -18,8 +18,8 @@ const known = inOrder.includes(last);
 const started = known || inOrder.some(isDone);
 const way = known ? pathOf(stepOf(last).subject.branch) : path;
 const from = way.includes(last) ? last : way.find((e) => known && stepOf(e).subject === stepOf(last).subject) ?? way[0];
-// The page for further practice is never "done", and what is optional never holds you up.
-const isOpen = (e) => !e.groups && !isDone(e) && !stepOf(e).optional;
+// The page for further practice is never "done", and what you skipped doesn't come back by itself.
+const isOpen = (e) => !e.groups && !isDone(e) && !isSkipped(e);
 const next = started ? way.slice(way.indexOf(from)).find(isOpen) ?? path.find(isOpen) ?? path[0] : path[0];
 
 // How much you want to do. A choice counts at once; for someone new, "Start" keeps what is chosen.
@@ -42,12 +42,19 @@ function choice(withStart) {
     button.onclick = () => { keep(id, box.checked); location.reload(); };
     return button;
   });
+  // Real music: once you have been asked, you can turn it on and off here.
+  const real = el('input');
+  real.type = 'checkbox';
+  real.checked = wantsReal() === true;
+  real.onchange = () => { setRealMusic(real.checked); location.reload(); };
+  const music = el('label', 'theory', real, ' ' + ui.realMusic);
+  music.hidden = chosen === 'full' || wantsReal() === null;
   let start = '';
   if (withStart) {
     start = el('button', 'main start', ui.start);
     start.onclick = () => { keep(chosenPath(), box.checked); location.assign(addressOf(path[0])); };
   }
-  return el('section', 'card part choose', el('h2', '', ui.pathQuestion), ...options, theory, start, el('p', 'soft', ui.pathNote));
+  return el('section', 'card part choose', el('h2', '', ui.pathQuestion), ...options, theory, music, start, el('p', 'soft', ui.pathNote));
 }
 
 const welcome = await loadHtml('welcome');
@@ -77,7 +84,8 @@ function progress(count, all, text) {
 }
 function stepRows(subject) {
   let number = 0;
-  return subject.steps.map((step) => stepRow(step, step.items.length ? number++ : number));
+  // Real music that you didn't want stays out of sight.
+  return subject.steps.map((step) => (step.id === 'real' && wantsReal() === false ? '' : stepRow(step, step.items.length ? number++ : number)));
 }
 // A finished subject offers another pass.
 const again = (subject) => {
@@ -141,7 +149,7 @@ const finished = main.filter((s) => counted(s).length && !s.unfinished).every(is
 
 // Where you are, with one button.
 function now() {
-  const step = stepOf(next), here = subject.steps.filter((s) => s.items.length && !s.page && !s.optional);
+  const step = stepOf(next), here = subject.steps.filter((s) => s.items.length && !s.page && (s.id !== 'real' || wantsReal() === true));
   const done = step.items.filter(isDone).length;
   return el('section', 'card part now',
     el('p', 'soft', here.includes(step) ? t('stepOfAll', { subject: subject.title, number: here.indexOf(step) + 1, all: here.length }) : subject.title),
@@ -177,8 +185,10 @@ if (!started) {
   chooser.hidden = true;
   change.onclick = () => { chooser.hidden = !chooser.hidden; };
   const end = finished ? el('section', 'card part now', el('h2', '', t('pathDone', { path: ui.paths[chosenPath()][0] })), ...endOffer()) : null;
+  const add = el('button', 'quiet', ui.addRealMusic);
+  add.onclick = () => { setRealMusic(true); location.reload(); };
   $('#course').replaceChildren(
-    el('p', 'path-now soft', t('pathNow', { path: ui.paths[chosenPath()][0] }), ' · ', change),
+    el('p', 'path-now soft', t('pathNow', { path: ui.paths[chosenPath()][0] }), ' · ', change, ...(wantsReal() === false ? [' · ', add] : [])),
     chooser,
     end ?? now(),
     ...(end || subject.unfinished ? [] : [section()]),
